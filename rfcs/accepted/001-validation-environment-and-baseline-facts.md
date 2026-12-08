@@ -190,7 +190,7 @@ The evidence is the three records. Each observation refers to a file of the reco
 
 ## 13. Work breakdown
 
-The Handoffs are carried out one after another.
+The Handoffs are in [`handoffs/001-validation-environment-and-baseline-facts/`](../handoffs/001-validation-environment-and-baseline-facts/README.md). They are carried out one after another.
 
 | Handoff | Content | Depends on |
 |---|---|---|
@@ -222,3 +222,4 @@ No release is affected.
 |---|---|
 | 2026-12-08 | Proposed. |
 | 2026-12-09 | Accepted by the project owner, who provided the host of section 4.3. Moved to `accepted/`. Header brought to the form of RFC 000. |
+| 2026-12-09 | Handoffs are kept in `rfcs/handoffs/`, as RFC 000 provides. |
