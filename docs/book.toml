@@ -1,0 +1,12 @@
+[book]
+title = "kulea OS Documentation"
+description = "Proposed documentation baseline for kulea OS, a desktop operating system distribution built on OpenBSD."
+authors = ["nabbisen"]
+language = "en"
+src = "src"
+
+[build]
+create-missing = false
+
+[output.html]
+git-repository-url = "https://github.com/nabbisen/kulea-os"
