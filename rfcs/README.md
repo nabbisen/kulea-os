@@ -1,18 +1,48 @@
-# RFCs
+# kulea OS RFCs
 
-An RFC plans one unit of work of the kulea OS project. The rules are in [RFC 000: RFC Lifecycle Policy](000-rfc-lifecycle-policy.md).
+An RFC plans one unit of work of the kulea OS project. The lifecycle of RFCs, their folders, and their numbering follow [RFC 000 — RFC lifecycle policy](./done/000-rfc-lifecycle-policy.md), in its 5-folder variant: the folder of an RFC is its state.
 
-The roadmap is [KOS-PMG-01](../docs/src/project/roadmap.md). The backlog with the validation tasks is [KOS-PMG-04](../docs/src/project/backlog.md).
+| Folder | State |
+|---|---|
+| `proposed/` | Open for review. Work does not start. |
+| `accepted/` | Review complete. Work may start. |
+| `done/` | Implemented. |
+| `archive/` | Withdrawn or superseded. |
 
-## Index
+## Accepted
 
-| RFC | Title | Covers | State | Date |
-|---|---|---|---|---|
-| [001](001-validation-environment-and-baseline-facts.md) | Validation environment, release facts, and base conformance | VT-032, VT-039, VT-027, BL-012 | Proposed | 2026-12-08 |
+| ID | Title | Covers |
+|----|-------|--------|
+| 001 | [Validation environment, release facts, and base conformance](./accepted/001-validation-environment-and-baseline-facts.md) | VT-032, VT-039, VT-027, BL-012 |
+
+## Proposed
+
+None.
+
+## Implemented
+
+| ID | Title |
+|----|-------|
+| 000 | [RFC lifecycle policy](./done/000-rfc-lifecycle-policy.md) |
+
+## Archive
+
+None.
+
+## Conventions of this project
+
+RFC 000 leaves the content of an RFC to each project. These are the conventions of kulea OS.
+
+1. **The documentation in `docs/src` is the specification.** An RFC does not replace it. An RFC that changes the specification names the documents and statements it changes, and they are updated as part of its work.
+2. **An RFC makes no architectural decision.** A choice between alternatives with architectural effect is an Architecture Decision Record, decided under [KOS-PMG-02](../docs/src/project/decisions.md).
+3. **An RFC is required** for every backlog item and validation task of [KOS-PMG-04](../docs/src/project/backlog.md), and for every change to an approved document that changes a requirement, a decision, or a specified interface. An editorial correction needs no RFC and is entered in [`CHANGELOG.md`](../CHANGELOG.md).
+4. **Authority** follows [KOS-FND-01](../docs/src/foundation/charter.md), section 6. Decisions on goals, major scope, compatibility, the acceptance of security risk, and release timing are reserved to the project owner.
+5. **Results of validation tasks** are recorded under `validation/`, in the form that RFC 001 defines in its section 5.1.
+6. **Developer Handoffs** are working files of the project team and are identified as `H-NNN-NN`: the number of the RFC and a sequence number. They are not kept in `rfcs/handoffs/`.
 
 ## Planned work
 
-The work below follows from the approved roadmap and has no RFC yet. A number is assigned when an RFC is drafted. The order is the order of KOS-PMG-04, section 4.
+The work below follows from the roadmap, [KOS-PMG-01](../docs/src/project/roadmap.md), and has no RFC yet. A number is assigned when an RFC is created. The order is the order of KOS-PMG-04, section 4.
 
 | Phase | Theme | Covers |
 |---|---|---|

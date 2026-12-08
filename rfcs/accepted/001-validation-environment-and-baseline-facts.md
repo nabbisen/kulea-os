@@ -1,13 +1,8 @@
-# RFC 001: Validation environment, release facts, and base conformance
+# RFC 001 — Validation environment, release facts, and base conformance
 
-| Field | Value |
-|---|---|
-| State | Proposed |
-| Date | 2026-12-08 |
-| Covers | VT-032, VT-039, VT-027, BL-012 (KOS-PMG-04) |
-| Related ADRs | ADR-0001 (Accepted), ADR-0019 (Proposed) |
-| Decision by | Project owner. The RFC needs a resource that is not yet provided: the host of the test rig (section 4.3). |
-| Documents changed | KOS-OPS-02, KOS-OPS-03, KOS-ARC-02, KOS-REF-02, and each document in which VT-039 finds a statement to correct (section 14) |
+**Status.** Accepted
+**Tracks.** The first group of Phase 1 (KOS-PMG-04, section 4.2): validation tasks VT-032, VT-039, and VT-027, and backlog item BL-012. Related decisions: ADR-0001 (Accepted) and ADR-0019 (Proposed).
+**Touches.** The new directory `validation/`. After the review of the records: KOS-OPS-02, KOS-OPS-03, KOS-ARC-02, KOS-REF-02, and each document in which VT-039 finds a statement to correct (section 14).
 
 ## 1. Summary
 
@@ -61,7 +56,7 @@ The documentation baseline was written without running OpenBSD. It states this l
 
 One amd64 computer with hardware virtualization as the host of the test rig for Phase 1. The needs are: QEMU with KVM for the account that runs the tests, UEFI firmware for QEMU, `signify`, 100 GB of free disk space, and 16 GB of memory for two guests at a time.
 
-The workstation on which the documentation baseline was written meets these needs except for one: `signify` is not installed, and installing it needs administrator rights. With the acceptance of this RFC the project owner names the host and installs `signify` on it.
+On 2026-12-09 the project owner provided the host: a workstation that meets these needs, with `signify` installed.
 
 ## 5. Design
 
@@ -205,7 +200,7 @@ The Handoffs are carried out one after another.
 | H-001-04 | Step 2 of the rig | H-001-01 |
 | H-001-05 | Step 3 of the rig | H-001-04 |
 
-After the review of each record, the architecture role updates the documents of section 14. After H-001-05 it writes the supplement of BL-012 and closes the RFC under section 9 of the policy.
+After the review of each record, the architecture role updates the documents of section 14. After H-001-05 it writes the supplement of BL-012 and, when the acceptance criteria of section 12 are met, moves the RFC to `done/`.
 
 ## 14. Effect on documents and releases
 
@@ -226,3 +221,4 @@ No release is affected.
 | Date | Change |
 |---|---|
 | 2026-12-08 | Proposed. |
+| 2026-12-09 | Accepted by the project owner, who provided the host of section 4.3. Moved to `accepted/`. Header brought to the form of RFC 000. |
