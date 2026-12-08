@@ -12,7 +12,7 @@
 
 ## 1. Context
 
-kulea OS installs to a whole disk and preselects disk encryption. A current copy of the user's data on separate storage is therefore the only protection against a lost passphrase, a failed disk, and a reinstallation. ADR-0023 proposes that the portability of user data between systems is also provided by encrypted backup and restore. The Backup program (KC-06 in [KOS-ARC-01](../architecture/system.md), section 6) is the graphical front end for this function. This ADR decides which program writes and reads the backup, and in which format.
+kulea OS installs to a whole disk and preselects disk encryption. A current copy of the user's data on separate storage is therefore the only protection against a lost passphrase, a failed disk, and a reinstallation. ADR-0023 decides that the portability of user data between systems is also provided by encrypted backup and restore. The Backup program (KC-06 in [KOS-ARC-01](../architecture/system.md), section 6) is the graphical front end for this function. This ADR decides which program writes and reads the backup, and in which format.
 
 The following facts bear on the decision.
 

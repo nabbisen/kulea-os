@@ -4,11 +4,13 @@
 |---|---|
 | Decision ID | ADR-0001 |
 | Title | Distribution model: integration layer on an unmodified OpenBSD release |
-| Status | Proposed |
+| Status | Accepted |
 | Date | 2026-12-08 |
 | Decision owner | Project owner |
 | Evidence class | Verified |
 | Decision gate | G0 |
+| Decision date | 2026-12-08 |
+| Conditions | None. VT-027 verifies the decided approach after the decision (section 8). |
 
 ## 1. Context
 
@@ -92,7 +94,7 @@ Alternative A also has a cost: a default that the project wants and that OpenBSD
 
 ## 6. Selected approach
 
-**Recommendation:** Install the official OpenBSD file sets unmodified and add kulea OS as packages, default configuration, and installation media. No fork, no rebuilt base system, no private base patches.
+**Decision:** Install the official OpenBSD file sets unmodified and add kulea OS as packages, default configuration, and installation media. No fork, no rebuilt base system, no private base patches.
 
 The approach is alternative A, with these rules:
 

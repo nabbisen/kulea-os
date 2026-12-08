@@ -3,15 +3,15 @@
 | Field | Value |
 |---|---|
 | Document ID | KOS-ARC-01 |
-| Version | 0.1.0 |
-| Status | Proposed — pending project-owner approval |
+| Version | 1.0.0 |
+| Status | Approved by the project owner on 2026-12-08 |
 | Date | 2026-12-08 |
 
 ## 1. Purpose
 
 This document defines the structure of kulea OS: its layers, the components that the project authors, the rules that govern how those components relate to OpenBSD, and the inventory against which the project's maintenance scope is measured. The other KOS-ARC documents and the KOS-SEC documents elaborate individual layers and refer to the identifiers defined here.
 
-The architecture described here is the specified design. It follows the recommendations of the Proposed ADRs listed in [KOS-PMG-02](../project/decisions.md) and has no implementation ([KOS-REF-03](../reference/conventions.md), section 6).
+The architecture described here is the specified design. It follows the ADRs listed in [KOS-PMG-02](../project/decisions.md), of which those with the status Proposed are recommendations, and has no implementation ([KOS-REF-03](../reference/conventions.md), section 6).
 
 ## 2. Overview
 

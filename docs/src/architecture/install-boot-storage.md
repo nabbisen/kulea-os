@@ -3,15 +3,15 @@
 | Field | Value |
 |---|---|
 | Document ID | KOS-ARC-05 |
-| Version | 0.1.0 |
-| Status | Proposed — pending project-owner approval |
+| Version | 1.0.0 |
+| Status | Approved by the project owner on 2026-12-08 |
 | Date | 2026-12-08 |
 
 ## 1. Purpose
 
 This document specifies layer L4 of [KOS-ARC-01](system.md): the installation media, the installation workflow, the storage layout, disk encryption, the start of an installed system and its recovery, the first start with the Setup Assistant, and the architecture of backup and restore. It covers the components Installer (KC-01), installation back end (KC-02), Setup Assistant (KC-03), and Backup (KC-06).
 
-The design follows the recommendations of ADR-0012, ADR-0013, ADR-0023, and ADR-0029, which are Proposed. It is the specified design and has no implementation ([KOS-REF-03](../reference/conventions.md), section 6). Nothing described here has been executed on OpenBSD. Statements about OpenBSD are taken from its sources and manual and carry a source identifier. They describe the 8.0-current source tree and are checked against the release branch by VT-039. Where the design depends on behavior that has to be observed, the validation task that establishes it is named ([KOS-PMG-04](../project/backlog.md), section 3).
+The design follows ADR-0023, which is Accepted, and the recommendations of ADR-0012, ADR-0013, and ADR-0029, which are Proposed. It is the specified design and has no implementation ([KOS-REF-03](../reference/conventions.md), section 6). Nothing described here has been executed on OpenBSD. Statements about OpenBSD are taken from its sources and manual and carry a source identifier. They describe the 8.0-current source tree and are checked against the release branch by VT-039. Where the design depends on behavior that has to be observed, the validation task that establishes it is named ([KOS-PMG-04](../project/backlog.md), section 3).
 
 ADR-0012 states the outcome when validation task VT-001 or VT-002 does not confirm the graphical installation path: the standard installer path of section 10 is then the installation path of the first general release, and sections 2.2 and 3.1 to 3.4 are deferred.
 

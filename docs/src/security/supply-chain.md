@@ -3,15 +3,15 @@
 | Field | Value |
 |---|---|
 | Document ID | KOS-SEC-06 |
-| Version | 0.1.0 |
-| Status | Proposed — pending project-owner approval |
+| Version | 1.0.0 |
+| Status | Approved by the project owner on 2026-12-08 |
 | Date | 2026-12-08 |
 
 ## 1. Purpose
 
 This document specifies how software reaches a kulea OS system without unauthorized change: the chain of artifacts from their origin to the installed system, the trust anchors and the signing keys of the project, the procedure under which the keys are generated and used, the verification at installation, update, and upgrade, the review of compiled-in dependencies, the integrity of builds, the protection of the repository, the response to a compromise, the handling of firmware, and the limits of all of these.
 
-It serves NFR-SEC-004, NFR-SEC-013, NFR-SEC-017, NFR-MNT-003, NFR-MNT-004, and NFR-MNT-008 ([KOS-REQ-02](../requirements/non-functional.md)), and FR-INS-012 to FR-INS-014 ([KOS-REQ-01](../requirements/functional.md)). It follows the recommendations of ADR-0004, ADR-0005, ADR-0020, and ADR-0021, which are Proposed ([KOS-PMG-02](../project/decisions.md)).
+It serves NFR-SEC-004, NFR-SEC-013, NFR-SEC-017, NFR-MNT-003, NFR-MNT-004, and NFR-MNT-008 ([KOS-REQ-02](../requirements/non-functional.md)), and FR-INS-012 to FR-INS-014 ([KOS-REQ-01](../requirements/functional.md)). It follows ADR-0004, which is Accepted, and the recommendations of ADR-0005, ADR-0020, and ADR-0021, which are Proposed ([KOS-PMG-02](../project/decisions.md)).
 
 The update and upgrade mechanics are specified in [KOS-ARC-06](../architecture/packages-updates.md). The threat scenarios that this document answers are those of trust boundary TB-3 in [KOS-SEC-01](threat-model.md) and [KOS-SEC-03](privilege-trust.md), section 3.
 

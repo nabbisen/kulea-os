@@ -3,15 +3,15 @@
 | Field | Value |
 |---|---|
 | Document ID | KOS-ARC-02 |
-| Version | 0.1.0 |
-| Status | Proposed — pending project-owner approval |
+| Version | 1.0.0 |
+| Status | Approved by the project owner on 2026-12-08 |
 | Date | 2026-12-08 |
 
 ## 1. Purpose
 
 This document specifies how kulea OS is built on OpenBSD: which parts of an installed system come from OpenBSD unmodified, through which documented interfaces the project adds its own content, how a new OpenBSD release is adopted, and where the installed system differs from a standard OpenBSD installation. It owns three registers that other documents refer to: the deviation register (section 6), the upstream interface inventory (section 7), and the re-verification procedure for the platform constraints (section 8).
 
-The document elaborates layer L1 of [KOS-ARC-01](system.md), section 3, and architecture rules AR-1, AR-2, and AR-10. It follows the recommendations of ADR-0001 and ADR-0002, which are Proposed. It describes the specified design. No part of it has been implemented or executed on OpenBSD ([KOS-REF-03](../reference/conventions.md), section 6). Where a statement depends on behavior that has to be observed on the baseline release, the validation task that establishes it is named ([KOS-PMG-04](../project/backlog.md), section 3).
+The document elaborates layer L1 of [KOS-ARC-01](system.md), section 3, and architecture rules AR-1, AR-2, and AR-10. It follows ADR-0001 and ADR-0002, which are Accepted. It describes the specified design. No part of it has been implemented or executed on OpenBSD ([KOS-REF-03](../reference/conventions.md), section 6). Where a statement depends on behavior that has to be observed on the baseline release, the validation task that establishes it is named ([KOS-PMG-04](../project/backlog.md), section 3).
 
 ## 2. Integration model
 

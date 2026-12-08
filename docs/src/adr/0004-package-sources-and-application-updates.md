@@ -4,11 +4,13 @@
 |---|---|
 | Decision ID | ADR-0004 |
 | Title | Package sources and application update strategy |
-| Status | Proposed |
+| Status | Accepted |
 | Date | 2026-12-08 |
 | Decision owner | Project owner |
 | Evidence class | Verified |
 | Decision gate | G0 |
+| Decision date | 2026-12-08 |
+| Conditions | None. VT-007 verifies the decided approach after the decision (section 8). |
 
 ## 1. Context
 
@@ -93,7 +95,7 @@ Alternatives B and C require build hosts sized for the largest applications, a b
 
 ## 6. Selected approach
 
-**Recommendation:** Third-party software comes only from OpenBSD's release packages and its updated stable packages. The project does not build a package overlay from the development ports tree. A written policy governs security-critical application updates.
+**Decision:** Third-party software comes only from OpenBSD's release packages and its updated stable packages. The project does not build a package overlay from the development ports tree. A written policy governs security-critical application updates.
 
 The approach is alternative A. Its rules are:
 

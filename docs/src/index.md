@@ -2,16 +2,16 @@
 
 kulea OS is a general-purpose desktop operating system distribution built on OpenBSD. An installation consists of an unmodified OpenBSD release, packages from the OpenBSD package collection, and a distribution layer that the kulea OS project maintains.
 
-This book is the proposed documentation baseline of the project. It specifies the product, its architecture, its security design, and the way the project operates. It addresses the people who decide on, design, build, and review kulea OS. Documentation for the users of the product is a deliverable of the project (the user guide, FR-DOC-001) and does not exist yet.
+This book is the documentation baseline of the project. It specifies the product, its architecture, its security design, and the way the project operates. It addresses the people who decide on, design, build, and review kulea OS. Documentation for the users of the product is a deliverable of the project (the user guide, FR-DOC-001) and does not exist yet.
 
 ## Status
 
 | Item | State |
 |---|---|
-| Documentation baseline | Version 0.1.0, Proposed — pending project-owner approval |
+| Documentation baseline | Version 1.0.0, approved by the project owner on 2026-12-08 |
 | Date | 2026-12-08 |
 | Baseline OpenBSD release | OpenBSD 8.0 |
-| Architecture decisions | 32 Architecture Decision Records, all with the status Proposed |
+| Architecture decisions | 32 Architecture Decision Records: 8 Accepted, 24 Proposed |
 | Software | No kulea OS software has been released |
 
 Statements in the present tense describe the specified system. They do not state that a behavior has been implemented, tested, or released ([KOS-REF-03](reference/conventions.md), section 6). A decision takes effect only when the project owner accepts its Architecture Decision Record ([KOS-PMG-02](project/decisions.md)).

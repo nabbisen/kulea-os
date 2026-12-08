@@ -3,15 +3,15 @@
 | Field | Value |
 |---|---|
 | Document ID | KOS-OPS-06 |
-| Version | 0.1.0 |
-| Status | Proposed — pending project-owner approval |
+| Version | 1.0.0 |
+| Status | Approved by the project owner on 2026-12-08 |
 | Date | 2026-12-08 |
 
 ## 1. Purpose
 
 This document defines how kulea OS handles licenses: the license of the work that the project authors (section 2), the terms for work contributed to upstream projects (section 3), the licenses under which third-party code may be compiled into kulea OS components (section 4), the obligations that arise from redistributing OpenBSD file sets and packages (section 5) and firmware (section 6), the treatment of fonts and media formats (section 7), the use of names, marks, and artwork (section 8), and the terms for contributors (section 9).
 
-The policy decision is recorded in ADR-0022, which is Proposed. The requirements that this document serves are NFR-LIC-001 to NFR-LIC-007 in [KOS-REQ-02](../requirements/non-functional.md).
+The policy decision is recorded in ADR-0022, which is Accepted. The requirements that this document serves are NFR-LIC-001 to NFR-LIC-007 in [KOS-REQ-02](../requirements/non-functional.md).
 
 Two limits apply to the whole document.
 
@@ -337,7 +337,7 @@ At the date of this document the record contains no entry. An inspection of the 
 
 ## 9. Contributor terms
 
-The following terms are proposed for approval by the project owner together with ADR-0022.
+ADR-0022, section 6, rule 6, decides the principle: contributions are received under the license under which the project publishes them, without an assignment of copyright. The following terms apply that principle. They are proposed, and the project owner decides them before the first contribution from outside the project team ([KOS-PMG-02](../project/decisions.md), section 7).
 
 1. **Inbound license.** A contribution to a project repository is licensed to the project and to all recipients under the Apache License, Version 2.0, the license under which the project publishes it. Section 5 of the license states this as the default for contributions ([S-APACHE-2]).
 2. **Copyright.** Contributors keep the copyright in their contributions. The project asks for no assignment of copyright and for no contributor license agreement.

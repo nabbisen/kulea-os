@@ -4,11 +4,13 @@
 |---|---|
 | Decision ID | ADR-0002 |
 | Title | OpenBSD baseline selection and release alignment |
-| Status | Proposed |
+| Status | Accepted |
 | Date | 2026-12-08 |
 | Decision owner | Project owner |
 | Evidence class | Policy |
 | Decision gate | G0 |
+| Decision date | 2026-12-08 |
+| Conditions | The objectives of 7 and 21 days apply from the first general release. The project owner confirms or changes the values before it, on the intervals measured during the development previews (section 6, rule 7). VT-008 verifies the decided approach after the decision (section 8). |
 
 ## 1. Context
 
@@ -98,7 +100,7 @@ A small team carries a risk of missing the objective when an adoption coincides 
 
 ## 6. Selected approach
 
-**Recommendation:** Use the most recent OpenBSD release as the baseline. Publish one kulea OS release series per OpenBSD release, with an upgrade path within 7 days and installation media within 21 days of the OpenBSD release. Never deliver snapshots.
+**Decision:** Use the most recent OpenBSD release as the baseline. Publish one kulea OS release series per OpenBSD release, with an upgrade path within 7 days and installation media within 21 days of the OpenBSD release. Never deliver snapshots.
 
 The approach is alternative A, with these rules:
 

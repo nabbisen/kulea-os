@@ -3,8 +3,8 @@
 | Field | Value |
 |---|---|
 | Document ID | KOS-OPS-03 |
-| Version | 0.1.0 |
-| Status | Proposed — pending project-owner approval |
+| Version | 1.0.0 |
+| Status | Approved by the project owner on 2026-12-08 |
 | Date | 2026-12-08 |
 
 ## 1. Purpose

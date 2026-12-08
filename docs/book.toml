@@ -1,6 +1,6 @@
 [book]
 title = "kulea OS Documentation"
-description = "Proposed documentation baseline for kulea OS, a desktop operating system distribution built on OpenBSD."
+description = "Documentation baseline for kulea OS, a desktop operating system distribution built on OpenBSD."
 authors = ["nabbisen"]
 language = "en"
 src = "src"

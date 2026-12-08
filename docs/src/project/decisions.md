@@ -3,15 +3,15 @@
 | Field | Value |
 |---|---|
 | Document ID | KOS-PMG-02 |
-| Version | 0.1.0 |
-| Status | Proposed — pending project-owner approval |
+| Version | 1.0.0 |
+| Status | Approved by the project owner on 2026-12-08 |
 | Date | 2026-12-08 |
 
 ## 1. Purpose
 
 This document defines how architectural decisions are made and recorded in the kulea OS project, and lists every Architecture Decision Record (ADR) with its status. The ADRs themselves are in the `adr/` directory. A decision takes effect only when the project owner accepts its ADR (RC-2).
 
-At the date of this document every ADR has the status Proposed. No architectural decision of the project has been accepted.
+At the date of this document the eight ADRs with gate G0 are Accepted and the other 24 have the status Proposed (section 5.5).
 
 ## 2. ADR status values
 
@@ -22,7 +22,7 @@ At the date of this document every ADR has the status Proposed. No architectural
 | Rejected | The project owner declined the proposal. The ADR is kept as the record of the alternatives and the reasons. |
 | Superseded | A later ADR replaces this one. The header of the ADR names the ADR that replaces it. |
 
-An Accepted ADR is not edited, except to change its status to Superseded. A change of decision is made by a new ADR.
+An Accepted ADR is not edited, with two exceptions: its status changes to Superseded, and its header records the result of a condition or of a validation task that the ADR names. A change of decision is made by a new ADR.
 
 ## 3. Decision process
 
@@ -78,17 +78,17 @@ The gate is the latest point at which a decision is needed. Phases are defined i
 
 The column Validation names the validation tasks whose results decide the ADR. Section 8 of each ADR names every task that contributes evidence to it. A dash means that the recommendation depends on no validation task.
 
-| ADR | Title | Status | Recommendation in brief | Evidence class | Validation | Gate |
+| ADR | Title | Status | Selected approach in brief | Evidence class | Validation | Gate |
 |---|---|---|---|---|---|---|
-| [ADR-0001](../adr/0001-distribution-model.md) | Distribution model: integration layer on an unmodified OpenBSD release | Proposed | Install the official OpenBSD file sets unmodified and add kulea OS as packages, default configuration, and installation media. No fork, no rebuilt base system, no private base patches. | Verified | VT-027 | G0 |
-| [ADR-0002](../adr/0002-baseline-and-release-alignment.md) | OpenBSD baseline selection and release alignment | Proposed | Use the most recent OpenBSD release as the baseline. Publish one kulea OS release series per OpenBSD release, with an upgrade path within 7 days and installation media within 21 days of the OpenBSD release. Never deliver snapshots. | Policy | VT-008 | G0 |
-| [ADR-0003](../adr/0003-architectures-and-hardware-tiers.md) | Target architectures and hardware support tiers | Proposed | amd64 is the only architecture eligible for Tier 1 and Tier 2. arm64 on Apple Silicon and Raspberry Pi 4 is limited to Tier 3 until OpenBSD provides updated packages for arm64 and the listed hardware gaps are closed. | Verified | VT-034, VT-035 | G0 |
-| [ADR-0004](../adr/0004-package-sources-and-application-updates.md) | Package sources and application update strategy | Proposed | Third-party software comes only from OpenBSD's release packages and its updated stable packages. The project does not build a package overlay from the development ports tree. A written policy governs security-critical application updates. | Verified | VT-007 | G0 |
+| [ADR-0001](../adr/0001-distribution-model.md) | Distribution model: integration layer on an unmodified OpenBSD release | Accepted | Install the official OpenBSD file sets unmodified and add kulea OS as packages, default configuration, and installation media. No fork, no rebuilt base system, no private base patches. | Verified | VT-027 | G0 |
+| [ADR-0002](../adr/0002-baseline-and-release-alignment.md) | OpenBSD baseline selection and release alignment | Accepted | Use the most recent OpenBSD release as the baseline. Publish one kulea OS release series per OpenBSD release, with an upgrade path within 7 days and installation media within 21 days of the OpenBSD release. Never deliver snapshots. | Policy | VT-008 | G0 |
+| [ADR-0003](../adr/0003-architectures-and-hardware-tiers.md) | Target architectures and hardware support tiers | Accepted | amd64 is the only architecture eligible for Tier 1 and Tier 2. arm64 on Apple Silicon and Raspberry Pi 4 is limited to Tier 3 until OpenBSD provides updated packages for arm64 and the listed hardware gaps are closed. | Verified | VT-034, VT-035 | G0 |
+| [ADR-0004](../adr/0004-package-sources-and-application-updates.md) | Package sources and application update strategy | Accepted | Third-party software comes only from OpenBSD's release packages and its updated stable packages. The project does not build a package overlay from the development ports tree. A written policy governs security-critical application updates. | Verified | VT-007 | G0 |
 | [ADR-0005](../adr/0005-kulea-package-repository-scope.md) | kulea package repository scope | Proposed | The kulea repository contains only packages authored by the project, named `kulea-*` and signed with the project's package key. | Verified | VT-009 | G1 |
 | [ADR-0006](../adr/0006-programming-language-policy.md) | Programming language policy | Proposed | Rust on the stable channel of the baseline release for project-authored programs. C for contributions to upstream projects. Shell and make for packaging and build glue within stated limits. No Python in shipped or release-critical tooling. | Verified | VT-031 | G1 |
 | [ADR-0007](../adr/0007-gui-toolkit.md) | GUI toolkit for distribution applications | Proposed | GTK 4 through the gtk4-rs bindings. | Validation pending | VT-017 | G1 |
 | [ADR-0008](../adr/0008-privilege-elevation-model.md) | Privilege elevation model for graphical administration | Proposed | A single privilege-separated Privileged Helper daemon with a fixed operation catalog, three authorization classes, and authentication through BSD Authentication. | Validation pending | VT-012, VT-013 | G1 |
-| [ADR-0009](../adr/0009-default-desktop-profile-xfce.md) | Default desktop profile: Xfce on X11 | Proposed | Xfce 4.20 on X11 from official packages, with default configuration supplied by the project. | Validation pending | VT-015 | G0 |
+| [ADR-0009](../adr/0009-default-desktop-profile-xfce.md) | Default desktop profile: Xfce on X11 | Accepted | Xfce 4.20 on X11 from official packages, with default configuration supplied by the project. | Validation pending | VT-015 | G0 |
 | [ADR-0010](../adr/0010-alternative-desktop-profile-niri.md) | Alternative desktop profile: niri on Wayland | Proposed | Not part of the first general release. Scheduled afterward as an experimental profile on amd64 hardware with kernel mode setting, subject to stated conditions. | Validation pending | VT-016 | G3 |
 | [ADR-0011](../adr/0011-display-manager-and-sessions.md) | Display manager and session selection | Proposed | `xenodm(1)` from the base system, configured through its own configuration option without changing files of the base system. One session type at sign-in in the first general release. | Validation pending | VT-015, VT-019 | G1 |
 | [ADR-0012](../adr/0012-installation-architecture.md) | Installation architecture | Proposed | A graphical front end that drives the unmodified OpenBSD installation script with a generated response file, with the standard text installer always available on the media. | Validation pending | VT-001, VT-002, VT-003 | G2 |
@@ -101,12 +101,12 @@ The column Validation names the validation tasks whose results decide the ADR. S
 | [ADR-0019](../adr/0019-build-ci-and-verification-environments.md) | Build, CI, and verification environments | Proposed | Deliverables are built natively on the baseline release without network access. Verification tools that are unavailable on OpenBSD run in a Linux lane on platform-independent code only. | Validation pending | VT-032 | G1 |
 | [ADR-0020](../adr/0020-release-signing-and-trust-anchors.md) | Release signing, key management, and trust anchors | Proposed | `signify(1)` keys per release series, generated and used offline under a two-person procedure, with the next series' public keys shipped in the current series. | Validation pending | VT-025 | G2 |
 | [ADR-0021](../adr/0021-packaging-of-kulea-software.md) | Packaging of kulea-authored software | Proposed | OpenBSD packages built with the ports framework from a project ports directory, with vendored dependencies. | Validation pending | VT-009, VT-011 | G1 |
-| [ADR-0022](../adr/0022-licensing.md) | Licensing of kulea-authored work and third-party redistribution | Proposed | Apache License 2.0 for project-authored work, the upstream project's license for contributions, and redistribution only of software and firmware whose license permits it. | Policy | VT-036, VT-037, VT-038 | G0 |
-| [ADR-0023](../adr/0023-live-environment-and-workspace-portability.md) | Live environment and workspace portability scope | Proposed | Installation media carry a single-purpose installation environment. A persistent live desktop is not part of the first general release. Portability of user data is provided by encrypted backup and restore. | Verified | — | G0 |
+| [ADR-0022](../adr/0022-licensing.md) | Licensing of kulea-authored work and third-party redistribution | Accepted | Apache License 2.0 for project-authored work, the upstream project's license for contributions, and redistribution only of software and firmware whose license permits it. | Policy | VT-036, VT-037, VT-038 | G0 |
+| [ADR-0023](../adr/0023-live-environment-and-workspace-portability.md) | Live environment and workspace portability scope | Accepted | Installation media carry a single-purpose installation environment. A persistent live desktop is not part of the first general release. Portability of user data is provided by encrypted backup and restore. | Verified | — | G0 |
 | [ADR-0024](../adr/0024-accessibility-baseline.md) | Accessibility baseline | Proposed | WCAG 2.2 Level AA, as applied to software by WCAG2ICT, for project-authored components, the assistive functions of Xfce on X11, and a published conformance statement for every release. | Validation pending | VT-018 | G1 |
 | [ADR-0025](../adr/0025-localization-and-input-methods.md) | Localization and input methods | Proposed | English as the reference language and Japanese as the first additional language. Message catalogs for all interface text. A packaged input method framework and engine selected by evaluation. | Validation pending | VT-019 | G1 |
 | [ADR-0026](../adr/0026-versioning-and-release-identification.md) | Versioning and release identification | Proposed | Versions of the form `MAJOR.MINOR.PATCH` without a prefix, one MINOR per baseline release, and the baseline release shown with every version. | Policy | — | G1 |
-| [ADR-0027](../adr/0027-privacy-and-telemetry.md) | Privacy and telemetry | Proposed | No telemetry and no installation identifier. Every automatic network connection is documented. | Policy | VT-026 | G0 |
+| [ADR-0027](../adr/0027-privacy-and-telemetry.md) | Privacy and telemetry | Accepted | No telemetry and no installation identifier. Every automatic network connection is documented. | Policy | VT-026 | G0 |
 | [ADR-0028](../adr/0028-administrative-account-model.md) | Administrative account model | Proposed | The account created at installation is an administrator. Direct root login is disabled. Further accounts are standard accounts unless an administrator changes their role. | Validation pending | VT-012, VT-014 | G1 |
 | [ADR-0029](../adr/0029-backup-engine.md) | Backup engine and repository format | Proposed | The packaged restic program, operated by the Backup front end, with encrypted repositories that are restorable without kulea OS. | Validation pending | VT-040 | G1 |
 | [ADR-0030](../adr/0030-default-application-set.md) | Default application set | Proposed | One application per listed function, selected by published criteria from the official packages. The extended-support release of Firefox is the proposed default browser. | Validation pending | VT-020 | G2 |
@@ -133,6 +133,21 @@ The column Validation names the validation tasks whose results decide the ADR. S
 | ADR-0026 | ADR-0002, ADR-0020 | A release series corresponds to one baseline release, and the names of the keys contain the number of that baseline. |
 | ADR-0032 | ADR-0027 | The scheduled update check is an automatic connection that the privacy decision documents. |
 | ADR-0030 | ADR-0025, ADR-0027 | The default applications provide the additional language, and the rule on data reporting of packaged applications applies to them. |
+
+### 5.5 Decisions of the project owner
+
+The column Selected approach of section 5.3 states the recommendation of an ADR with the status Proposed and the decision of an ADR with the status Accepted.
+
+| ADR | Decision | Date | Conditions |
+|---|---|---|---|
+| [ADR-0001](../adr/0001-distribution-model.md) | Accepted | 2026-12-08 | None. VT-027 verifies the decided approach after the decision (section 8). |
+| [ADR-0002](../adr/0002-baseline-and-release-alignment.md) | Accepted | 2026-12-08 | The objectives of 7 and 21 days apply from the first general release. The project owner confirms or changes the values before it, on the intervals measured during the development previews (section 6, rule 7). VT-008 verifies the decided approach after the decision (section 8). |
+| [ADR-0003](../adr/0003-architectures-and-hardware-tiers.md) | Accepted | 2026-12-08 | None. VT-034 and VT-035 follow the decision (section 8). |
+| [ADR-0004](../adr/0004-package-sources-and-application-updates.md) | Accepted | 2026-12-08 | None. VT-007 verifies the decided approach after the decision (section 8). |
+| [ADR-0009](../adr/0009-default-desktop-profile-xfce.md) | Accepted | 2026-12-08 | Accepted on condition of VT-015. A result of VT-013 or VT-015 that contradicts a fact of section 1 reopens this ADR (section 8). The session power design follows section 6, rule 5, on the result of VT-013, which is recorded in this header before gate G1. |
+| [ADR-0022](../adr/0022-licensing.md) | Accepted | 2026-12-08 | None. VT-036, VT-037, and VT-038 follow the decision (section 8). |
+| [ADR-0023](../adr/0023-live-environment-and-workspace-portability.md) | Accepted | 2026-12-08 | None. |
+| [ADR-0027](../adr/0027-privacy-and-telemetry.md) | Accepted | 2026-12-08 | None. VT-026 verifies the decided approach after the decision (section 8). |
 
 ## 6. Decisions required before development starts
 

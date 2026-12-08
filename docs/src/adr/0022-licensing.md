@@ -4,11 +4,13 @@
 |---|---|
 | Decision ID | ADR-0022 |
 | Title | Licensing of kulea-authored work and third-party redistribution |
-| Status | Proposed |
+| Status | Accepted |
 | Date | 2026-12-08 |
 | Decision owner | Project owner |
 | Evidence class | Policy |
 | Decision gate | G0 |
+| Decision date | 2026-12-08 |
+| Conditions | None. VT-036, VT-037, and VT-038 follow the decision (section 8). |
 
 ## 1. Context
 
@@ -95,7 +97,7 @@ Apache-2.0 also states that it grants no permission to use the names and marks o
 
 ## 6. Selected approach
 
-**Recommendation:** Apache License 2.0 for project-authored work, the upstream project's license for contributions, and redistribution only of software and firmware whose license permits it.
+**Decision:** Apache License 2.0 for project-authored work, the upstream project's license for contributions, and redistribution only of software and firmware whose license permits it.
 
 The rules are:
 

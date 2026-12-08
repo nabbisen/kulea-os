@@ -3,8 +3,8 @@
 | Field | Value |
 |---|---|
 | Document ID | KOS-ARC-06 |
-| Version | 0.1.0 |
-| Status | Proposed — pending project-owner approval |
+| Version | 1.0.0 |
+| Status | Approved by the project owner on 2026-12-08 |
 | Date | 2026-12-08 |
 
 ## 1. Purpose
@@ -13,7 +13,7 @@ This document specifies layer L5 of the architecture ([KOS-ARC-01](system.md), s
 
 It serves the requirements FR-SWM-001 to FR-SWM-007 and FR-UPD-001 to FR-UPD-019 ([KOS-REQ-01](../requirements/functional.md)), and NFR-SEC-004, NFR-CMP-002 to NFR-CMP-004, NFR-REL-001, NFR-REL-004, and NFR-REL-005 ([KOS-REQ-02](../requirements/non-functional.md)).
 
-The design follows the recommendations of ADR-0004, ADR-0005, ADR-0020, ADR-0021, and ADR-0032, which are Proposed ([KOS-PMG-02](../project/decisions.md)). It is a specified design and has no implementation ([KOS-REF-03](../reference/conventions.md), section 6).
+The design follows ADR-0004, which is Accepted, and the recommendations of ADR-0005, ADR-0020, ADR-0021, and ADR-0032, which are Proposed ([KOS-PMG-02](../project/decisions.md)). It is a specified design and has no implementation ([KOS-REF-03](../reference/conventions.md), section 6).
 
 Statements about OpenBSD tools are taken from their manual pages and from their sources in a development tree that is later than the 8.0 release. They are re-verified against the 8.0 release branch by VT-039. Nothing in this document was observed on a running system. Where the design depends on the run-time behavior of a tool, the section names the validation task that establishes it ([KOS-PMG-04](../project/backlog.md)).
 

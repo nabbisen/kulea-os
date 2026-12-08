@@ -4,11 +4,13 @@
 |---|---|
 | Decision ID | ADR-0023 |
 | Title | Live environment and workspace portability scope |
-| Status | Proposed |
+| Status | Accepted |
 | Date | 2026-12-08 |
 | Decision owner | Project owner |
 | Evidence class | Verified |
 | Decision gate | G0 |
+| Decision date | 2026-12-08 |
+| Conditions | None. |
 
 ## 1. Context
 
@@ -111,7 +113,7 @@ The decision is independent of the outcome of ADR-0012. When the graphical insta
 
 ## 6. Selected approach
 
-**Recommendation:** Installation media carry a single-purpose installation environment. A persistent live desktop is not part of the first general release. Portability of user data is provided by encrypted backup and restore.
+**Decision:** Installation media carry a single-purpose installation environment. A persistent live desktop is not part of the first general release. Portability of user data is provided by encrypted backup and restore.
 
 The approach is alternative A, with these rules:
 

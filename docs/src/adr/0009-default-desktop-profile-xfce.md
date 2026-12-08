@@ -4,11 +4,13 @@
 |---|---|
 | Decision ID | ADR-0009 |
 | Title | Default desktop profile: Xfce on X11 |
-| Status | Proposed |
+| Status | Accepted |
 | Date | 2026-12-08 |
 | Decision owner | Project owner |
 | Evidence class | Validation pending |
 | Decision gate | G0 |
+| Decision date | 2026-12-08 |
+| Conditions | Accepted on condition of VT-015. A result of VT-013 or VT-015 that contradicts a fact of section 1 reopens this ADR (section 8). The session power design follows section 6, rule 5, on the result of VT-013, which is recorded in this header before gate G1. |
 
 ## 1. Context
 
@@ -123,7 +125,7 @@ Doing nothing is not an alternative. Without a default profile there is no objec
 
 ## 6. Selected approach
 
-**Recommendation:** Xfce 4.20 on X11 from official packages, with default configuration supplied by the project.
+**Decision:** Xfce 4.20 on X11 from official packages, with default configuration supplied by the project.
 
 The rules of the decision are:
 
@@ -131,7 +133,7 @@ The rules of the decision are:
 2. **Version.** The profile uses the Xfce version that the baseline release packages: 4.20 for OpenBSD 8.0. A later series is adopted with the baseline release that packages it.
 3. **Display path.** The session is an X11 session on the X server of the base system, started by `xenodm(1)` (ADR-0011). The first general release contains no Wayland session.
 4. **Unmodified packages.** The default configuration is delivered in a directory of the profile package that precedes `/etc/xdg` in the configuration search path of the session. No file of an official package is replaced or edited (NFR-CMP-004).
-5. **Session power design.** The preferred design is the first variant of section 4: `_shutdown` membership, operation OP-05, and the hook scripts of `apmd(8)`. It is adopted when VT-013 shows, in a session without ConsoleKit session tracking, that shut down and restart operate from the session menu, that the suspend and hibernate entries of the profile operate through OP-05, and that the session is locked on resume on every suspend path. If the session actions of Xfce cannot be provided in this way, ConsoleKit2 and polkit are used for the session actions only, and the hook scripts remain. A suspend path on which VT-013 does not show the session locked on resume is disabled in the default configuration (NFR-SEC-009). The result is recorded in this ADR and in ADR-0008 before gate G1.
+5. **Session power design.** The preferred design is the first variant of section 4: `_shutdown` membership, operation OP-05, and the hook scripts of `apmd(8)`. It is adopted when VT-013 shows, in a session without ConsoleKit session tracking, that shut down and restart operate from the session menu, that the suspend and hibernate entries of the profile operate through OP-05, and that the session is locked on resume on every suspend path. If the session actions of Xfce cannot be provided in this way, ConsoleKit2 and polkit are used for the session actions only, and the hook scripts remain. A suspend path on which VT-013 does not show the session locked on resume is disabled in the default configuration (NFR-SEC-009). The result is recorded in the header of this ADR and in ADR-0008 before gate G1.
 6. **Services.** `apmd(8)` and the system message bus are part of the default service set of the profile ([KOS-ARC-07](../architecture/network-services.md), section 2).
 7. **One profile.** The Installer installs the default profile and offers no choice of desktop (NG-6). A further profile is the subject of ADR-0010.
 8. **Recorded alternatives.** MATE and LXQt remain the recorded alternatives. Their evaluation is completed only if a review trigger of rule 9 occurs.

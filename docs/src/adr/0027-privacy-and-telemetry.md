@@ -4,11 +4,13 @@
 |---|---|
 | Decision ID | ADR-0027 |
 | Title | Privacy and telemetry |
-| Status | Proposed |
+| Status | Accepted |
 | Date | 2026-12-08 |
 | Decision owner | Project owner |
 | Evidence class | Policy |
 | Decision gate | G0 |
+| Decision date | 2026-12-08 |
+| Conditions | None. VT-026 verifies the decided approach after the decision (section 8). |
 
 ## 1. Context
 
@@ -122,7 +124,7 @@ The original drafts take no position between these alternatives (fact 9).
 
 ## 6. Selected approach
 
-**Recommendation:** No telemetry and no installation identifier. Every automatic network connection is documented.
+**Decision:** No telemetry and no installation identifier. Every automatic network connection is documented.
 
 The approach is alternative A, with these rules.
 

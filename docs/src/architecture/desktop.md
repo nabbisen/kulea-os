@@ -3,15 +3,15 @@
 | Field | Value |
 |---|---|
 | Document ID | KOS-ARC-04 |
-| Version | 0.1.0 |
-| Status | Proposed — pending project-owner approval |
+| Version | 1.0.0 |
+| Status | Approved by the project owner on 2026-12-08 |
 | Date | 2026-12-08 |
 
 ## 1. Purpose
 
 This document specifies layer L6 of the system architecture ([KOS-ARC-01](system.md), section 3): the evaluation of the candidate desktop environments, the composition of the default desktop profile, sign-in and session start, the session services, the Session Agent (KC-09), the desktop profile packages (KC-13), the proposed alternative profile, and the interface contract between a desktop profile and the distribution layer.
 
-The content is the specified design. It follows the recommendations of ADR-0009, ADR-0010, ADR-0011, ADR-0016, ADR-0024, ADR-0025, ADR-0030, and ADR-0031, all of which have the status Proposed ([KOS-PMG-02](../project/decisions.md)). It has no implementation.
+The content is the specified design. It follows the recommendations of ADR-0009, ADR-0010, ADR-0011, ADR-0016, ADR-0024, ADR-0025, ADR-0030, and ADR-0031, of which ADR-0009 is Accepted and the others have the status Proposed ([KOS-PMG-02](../project/decisions.md)). It has no implementation.
 
 The evidence for this document is the content of the OpenBSD 8.0 package indexes, the OpenBSD ports and source trees, the Xenocara sources, and the documentation and repositories of the upstream projects. No candidate was installed or run for this document. A statement about run-time behavior on OpenBSD is therefore written as a design statement, and the validation task that establishes the behavior is named ([KOS-PMG-04](../project/backlog.md), section 3). Facts taken from the development trees are re-verified against the 8.0 release in VT-039.
 

@@ -4,11 +4,13 @@
 |---|---|
 | Decision ID | ADR-0003 |
 | Title | Target architectures and hardware support tiers |
-| Status | Proposed |
+| Status | Accepted |
 | Date | 2026-12-08 |
 | Decision owner | Project owner |
 | Evidence class | Verified |
 | Decision gate | G0 |
+| Decision date | 2026-12-08 |
+| Conditions | None. VT-034 and VT-035 follow the decision (section 8). |
 
 ## 1. Context
 
@@ -116,7 +118,7 @@ Alternative B also doubles the build, signing, and qualification work of every r
 
 ## 6. Selected approach
 
-**Recommendation:** amd64 is the only architecture eligible for Tier 1 and Tier 2. arm64 on Apple Silicon and Raspberry Pi 4 is limited to Tier 3 until OpenBSD provides updated packages for arm64 and the listed hardware gaps are closed.
+**Decision:** amd64 is the only architecture eligible for Tier 1 and Tier 2. arm64 on Apple Silicon and Raspberry Pi 4 is limited to Tier 3 until OpenBSD provides updated packages for arm64 and the listed hardware gaps are closed.
 
 The rules of the decision are:
 
