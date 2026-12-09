@@ -1,0 +1,14 @@
+     0.0s  QEMU started: 30-guest.sh RUNDIR DISK install
+     1.2s  event RTC_CHANGE {"offset": 0, "qom-path": "/machine/unattached/device[4]/rtc"}
+    26.6s  display unchanged since 14.4s: prompt of the installer
+    26.7s  display captured: 1-installer-prompt.png
+    26.7s  keys: 'a\n'
+    26.8s  event NIC_RX_FILTER_CHANGED {"path": "/machine/peripheral-anon/device[4]/virtio-backend"}
+    40.1s  display unchanged since 27.9s: question for the response file
+    40.1s  display captured: 2-response-file-question.png
+    40.1s  keys: 'http://10.0.2.100/install.conf\n'
+   353.4s  display captured: failed-stalled.png
+   353.4s  FAILED: display unchanged for 300 s during the installation
+   353.4s  display captured: failed.png
+   353.4s  event SHUTDOWN {"guest": false, "reason": "host-qmp-quit"}
+   353.5s  QEMU ended

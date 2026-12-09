@@ -1,0 +1,7 @@
+Base key of OpenBSD 8.0: comparison of three copies
+
+1 src tree, etc/signify/openbsd-80-base.pub:     RWSMSt0erHTctUxq2JDAgQRo64ztikp8JvQeiSPte3NZ0Geou0TkTEiE
+2 www tree, 80.html:                         RWSMSt0erHTctUxq2JDAgQRo64ztikp8JvQeiSPte3NZ0Geou0TkTEiE
+3 mirror, openbsd-80-base.pub:                RWSMSt0erHTctUxq2JDAgQRo64ztikp8JvQeiSPte3NZ0Geou0TkTEiE
+
+result: the three copies are equal

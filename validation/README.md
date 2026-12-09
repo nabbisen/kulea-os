@@ -1,0 +1,13 @@
+# Validation records
+
+This directory holds the records of the validation tasks of kulea OS (`VT-NNN`, [KOS-PMG-04](../docs/src/project/backlog.md), section 3). A record states what was observed on the baseline release, how the observation is repeated, and what follows from it for the documentation.
+
+The form of a record and its rules are defined in [RFC 001](../rfcs/accepted/001-validation-environment-and-baseline-facts.md), section 5.1.
+
+Nothing in this directory is a component of kulea OS. The files beside a record are the procedure and the evidence of that record.
+
+## Index
+
+| Task | Subject | State | Result | Record |
+|---|---|---|---|---|
+| VT-032 | Build and test environment | In progress, 2026-12-09 | Partly confirmed. Step 1 of 3: OpenBSD 8.0 installs in a QEMU guest without manual input, and key events, display capture, and the start from a recorded disk state work. The High Definition Audio device of QEMU gives no audio device. | [record](./vt-032/record.md) |

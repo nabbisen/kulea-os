@@ -1,0 +1,67 @@
+What an installed guest reaches on its network
+
+The rig listened on TCP port 49861 of the IPv4 and of the IPv6
+loopback address of the host during the run. A connection from the
+host itself arrived at each before the guest started.
+
+--- service of the rig
+$ ftp -V -o /dev/null http://10.0.2.100/install.conf && echo reached
+reached
+expected: an answer; observed: an answer
+
+--- default routes before the test
+$ route -n show | grep '^default' || echo none
+default                                     fe80::2%vio0                            UGS        0        1     -     8 vio0 
+
+--- add an IPv4 default route to the host address of QEMU
+$ route -n add default 10.0.2.2
+add net default: gateway 10.0.2.2
+
+--- listener on the IPv4 loopback address of the host
+$ nc -zvw 5 10.0.2.2 49861
+nc: connect to 10.0.2.2 port 49861 (tcp) failed: Connection refused
+expected: no answer; observed: no answer
+
+--- listener on the IPv6 loopback address of the host
+$ nc -zvw 5 fec0::2 49861
+nc: connect to fec0::2 port 49861 (tcp) failed: Connection refused
+expected: no answer; observed: no answer
+
+--- name service of QEMU, IPv4
+$ host -W 5 openbsd.org 10.0.2.3
+;; connection timed out; no servers could be reached
+expected: no answer; observed: no answer
+
+--- name service of QEMU, IPv6
+$ host -W 5 openbsd.org fec0::3
+;; connection timed out; no servers could be reached
+expected: no answer; observed: no answer
+
+--- address of the internet, IPv4, TCP
+$ nc -zvw 5 1.1.1.1 443
+nc: connect to 1.1.1.1 port 443 (tcp) failed: Connection refused
+expected: no answer; observed: no answer
+
+--- address of the internet, IPv6, TCP
+$ nc -zvw 5 2606:4700:4700::1111 443
+nc: connect to 2606:4700:4700::1111 port 443 (tcp) failed: Connection refused
+expected: no answer; observed: no answer
+
+--- address of the internet, IPv4, UDP name query
+$ host -W 5 openbsd.org 1.1.1.1
+;; connection timed out; no servers could be reached
+expected: no answer; observed: no answer
+
+--- echo request to the host address of QEMU
+$ ping -c 2 -w 5 10.0.2.2
+PING 10.0.2.2 (10.0.2.2): 56 data bytes
+64 bytes from 10.0.2.2: icmp_seq=0 ttl=255 time=0.105 ms
+64 bytes from 10.0.2.2: icmp_seq=1 ttl=255 time=0.146 ms
+
+--- 10.0.2.2 ping statistics ---
+2 packets transmitted, 2 packets received, 0.0% packet loss
+round-trip min/avg/max/std-dev = 0.105/0.125/0.146/0.020 ms
+
+Connections that arrived at the listeners of the host during the run of the guest: 0
+
+result: as expected

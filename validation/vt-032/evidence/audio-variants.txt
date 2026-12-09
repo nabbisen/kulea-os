@@ -1,0 +1,74 @@
+Audio devices of QEMU on the installed guest: what the guest reports
+
+Command in the guest: grep -E '^(azalia|auich|ac97|eap|uaudio|audio)' /var/run/dmesg.boot; audioctl
+
+--- hda: -device intel-hda -device hda-duplex,audiodev=audio
+azalia0 at pci0 dev 6 function 0 "Intel 82801FB HD Audio" rev 0x01: msi
+azalia0: No codecs found
+audioctl: /dev/audioctl0: Device not configured
+
+--- hda-ich9: -device ich9-intel-hda -device hda-duplex,audiodev=audio
+azalia0 at pci0 dev 6 function 0 "Intel 82801I HD Audio" rev 0x03: msi
+azalia0: No codecs found
+audioctl: /dev/audioctl0: Device not configured
+
+--- hda-no-msi: -device intel-hda,msi=off -device hda-duplex,audiodev=audio
+azalia0 at pci0 dev 6 function 0 "Intel 82801FB HD Audio" rev 0x01: apic 0 int 22
+azalia0: No codecs found
+audioctl: /dev/audioctl0: Device not configured
+
+--- ac97: -device AC97,audiodev=audio
+auich0 at pci0 dev 6 function 0 "Intel 82801AA AC97" rev 0x01: apic 0 int 22, ICH
+ac97: codec id 0x83847600 (SigmaTel STAC9700)
+audio0 at auich0
+name=auich0
+mode=
+pause=0
+active=0
+nblks=2
+blksz=960
+rate=48000
+encoding=s16le
+play.channels=2
+play.bytes=0
+play.errors=0
+record.channels=2
+record.bytes=0
+record.errors=0
+
+--- es1370: -device ES1370,audiodev=audio
+eap0 at pci0 dev 6 function 0 "Ensoniq AudioPCI" rev 0x00: apic 0 int 22
+audio0 at eap0
+name=eap0
+mode=
+pause=0
+active=0
+nblks=2
+blksz=960
+rate=48000
+encoding=s16le
+play.channels=2
+play.bytes=0
+play.errors=0
+record.channels=2
+record.bytes=0
+record.errors=0
+
+--- usb-audio: -device usb-audio,bus=usb.0,audiodev=audio
+uaudio0 at uhub0 port 7 configuration 1 interface 1 "QEMU QEMU USB Audio" rev 1.00/0.00 addr 4
+uaudio0: class v1, full-speed, sync, channels: 2 play, 0 rec, 3 ctls
+audio0 at uaudio0
+name=USB Audio
+mode=
+pause=0
+active=0
+nblks=2
+blksz=960
+rate=48000
+encoding=s16le
+play.channels=2
+play.bytes=0
+play.errors=0
+record.channels=2
+record.bytes=0
+record.errors=0

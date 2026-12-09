@@ -1,0 +1,3 @@
+1 unchanged file, unchanged list (expected: accepted): accepted
+2 one byte added to the file (expected: rejected): rejected
+3 one digit changed in the signed list (expected: rejected): rejected

@@ -1,0 +1,22 @@
+     0.0s  QEMU started: 30-guest.sh RUNDIR DISK install
+     1.2s  event RTC_CHANGE {"offset": -1, "qom-path": "/machine/unattached/device[4]/rtc"}
+    37.4s  display unchanged since 25.2s: prompt of the installer
+    37.4s  display captured: 1-installer-prompt.png
+    37.4s  keys: 'a\n'
+    38.7s  event NIC_RX_FILTER_CHANGED {"path": "/machine/peripheral-anon/device[4]/virtio-backend"}
+    52.2s  display unchanged since 38.8s: question for the response file
+    52.4s  display captured: 2-response-file-question.png
+    52.4s  keys: 'http://10.0.2.100/install.conf\n'
+   137.9s  event RTC_CHANGE {"offset": -2, "qom-path": "/machine/unattached/device[4]/rtc"}
+   137.9s  event RESET {"guest": true, "reason": "guest-reset"}
+   137.9s  installer restarted the machine after 83 s of installation
+   138.0s  display captured: 3-after-restart.png
+   139.0s  event RTC_CHANGE {"offset": -1, "qom-path": "/machine/unattached/device[4]/rtc"}
+   226.5s  display unchanged since 166.4s: first start of the installed system
+   226.6s  display captured: 4-first-start.png
+   226.6s  first start took 28 s
+   226.6s  total from the start of QEMU: 166 s
+   226.6s  event POWERDOWN {}
+   238.9s  event RTC_CHANGE {"offset": -1, "qom-path": "/machine/unattached/device[4]/rtc"}
+   239.4s  event SHUTDOWN {"guest": true, "reason": "guest-shutdown"}
+   239.5s  QEMU ended

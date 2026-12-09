@@ -1,0 +1,32 @@
+     0.0s  QEMU started: 30-guest.sh RUNDIR DISK snapshot
+     1.2s  event RTC_CHANGE {"offset": 0, "qom-path": "/machine/unattached/device[4]/rtc"}
+    14.4s  event NIC_RX_FILTER_CHANGED {"path": "/machine/peripheral-anon/device[3]/virtio-backend"}
+    45.9s  display unchanged since 25.6s: login prompt
+    45.9s  start of the installed system took 26 s
+    46.0s  display captured: 1-login-prompt.png
+    46.0s  keys: 'root\n'
+    48.4s  keys: '(password of root)'
+    54.9s  display captured: 2-signed-in.png
+    54.9s  keys: "{ echo '=== kernel version'; sysctl -n kern.version; echo '=== end'; } >/dev/cua00 2>&1\n"
+    63.0s  keys: "{ echo '=== machine'; sysctl hw.machine hw.model hw.ncpu hw.physmem hw.disknames; echo '=== end'; } >/dev/cua00 2>&1\n"
+    73.4s  keys: "{ echo '=== kernel message buffer of this start'; cat /var/run/dmesg.boot; echo '=== end'; } >/dev/cua00 2>&1\n"
+    83.3s  keys: "{ echo '=== audio device'; grep -E '^(azalia|audio)' /var/run/dmesg.boot; audioctl; echo '=== end'; } >/dev/cua00 2>&1\n"
+    93.9s  keys: "{ echo '=== devices without a driver'; grep -c 'not configured' /var/run/dmesg.boot; grep 'not configured' /var/run/dmesg.boot; echo '=== end'; } >/dev/cua00 2>&1\n"
+   108.1s  keys: "{ echo '=== boot configuration'; ls -l /etc/boot.conf; cat /etc/boot.conf; echo '=== end'; } >/dev/cua00 2>&1\n"
+   118.0s  keys: "{ echo '=== partitions of the target disk'; disklabel sd0; echo '=== end'; } >/dev/cua00 2>&1\n"
+   126.6s  keys: "{ echo '=== mounted filesystems'; mount; df -k; echo '=== end'; } >/dev/cua00 2>&1\n"
+   134.3s  keys: "{ echo '=== accounts'; id root; id tester; grep -c . /etc/master.passwd; echo '=== end'; } >/dev/cua00 2>&1\n"
+   144.0s  keys: "{ echo '=== enabled services'; rcctl ls on; echo '=== end'; } >/dev/cua00 2>&1\n"
+   151.4s  keys: "{ echo '=== network'; ifconfig vio0; route -n show -inet; cat /etc/hostname.vio0; echo '=== end'; } >/dev/cua00 2>&1\n"
+   161.8s  keys: "{ echo '=== forwarding of the mail of root'; cat /root/.forward; echo '=== end'; } >/dev/cua00 2>&1\n"
+   170.9s  keys: "{ echo '=== first-start programs left to run'; ls -l /etc/rc.firsttime; echo '=== end'; } >/dev/cua00 2>&1\n"
+   180.5s  keys: "{ echo '=== installed kernels'; ls -l /bsd /bsd.sp /bsd.rd /bsd.booted; echo '=== end'; } >/dev/cua00 2>&1\n"
+   190.1s  keys: "{ echo '=== one file of each set'; ls -d /usr/bin/ftp /usr/bin/cc /usr/games/fortune /usr/share/man/man1/ls.1 /usr/X11R6/bin/xterm /usr/X11R6/lib/X11/fonts/misc /usr/X11R6/bin/X /usr/X11R6/include/X11/Xlib.h; echo '=== end'; } >/dev/cua00 2>&1\n"
+   210.8s  keys: "{ echo '=== names of the files below /usr'; find /usr -type f ! -path '/usr/share/relink/*' | sort >/tmp/names; wc -l </tmp/names; sha256 -q /tmp/names; echo '=== end'; } >/dev/cua00 2>&1\n"
+   227.0s  keys: "{ echo '=== marker of an earlier run'; ls -l /root/rig-marker; echo '=== end'; } >/dev/cua00 2>&1\n"
+   235.9s  keys: 'echo RIG-OBSERVATION-COMPLETE >/dev/cua00\n'
+   241.4s  display captured: 3-after-commands.png
+   241.4s  event POWERDOWN {}
+   253.7s  event RTC_CHANGE {"offset": -2, "qom-path": "/machine/unattached/device[4]/rtc"}
+   254.2s  event SHUTDOWN {"guest": true, "reason": "guest-shutdown"}
+   254.2s  QEMU ended

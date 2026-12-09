@@ -1,0 +1,18 @@
+Start from a recorded disk state: SHA-256 of the files of the guest
+
+                      disk image, then variable store of the firmware
+before the runs       828b83d8ca20222bd8afea83d800cf78f3969d7fc819e8dffcae49f6f323aa32 0313535bfbfd53d440674a477d63a7de4a230e632cd386e6f228c51499c0577d
+after the first run   828b83d8ca20222bd8afea83d800cf78f3969d7fc819e8dffcae49f6f323aa32 0313535bfbfd53d440674a477d63a7de4a230e632cd386e6f228c51499c0577d
+after the second run  828b83d8ca20222bd8afea83d800cf78f3969d7fc819e8dffcae49f6f323aa32 0313535bfbfd53d440674a477d63a7de4a230e632cd386e6f228c51499c0577d
+
+The first run, after it created /root/rig-marker in the guest:
+=== marker written by this run
+-rw-r--r--  1 root  wheel  26 Dec  9 01:50 /root/rig-marker
+=== end
+
+The second run, before it wrote anything:
+=== marker of an earlier run
+ls: /root/rig-marker: No such file or directory
+=== end
+
+result: as expected

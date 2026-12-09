@@ -1,0 +1,22 @@
+     0.0s  QEMU started: 30-guest.sh RUNDIR DISK snapshot
+     1.2s  event RTC_CHANGE {"offset": 0, "qom-path": "/machine/unattached/device[4]/rtc"}
+    14.4s  event NIC_RX_FILTER_CHANGED {"path": "/machine/peripheral-anon/device[3]/virtio-backend"}
+    46.0s  display unchanged since 25.6s: login prompt
+    46.0s  keys: 'root\n'
+    48.4s  keys: '(password of root)'
+    54.8s  keys: "{ echo '=== service of the rig'; ftp -V -o /dev/null http://10.0.2.100/install.conf && echo reached; echo '=== end'; } >/dev/cua00 2>&1\n"
+    66.8s  keys: "{ echo '=== default routes before the test'; route -n show | grep '^default' || echo none; echo '=== end'; } >/dev/cua00 2>&1\n"
+    77.9s  keys: "{ echo '=== add an IPv4 default route to the host address of QEMU'; route -n add default 10.0.2.2; echo '=== end'; } >/dev/cua00 2>&1\n"
+    89.8s  keys: "{ echo '=== listener on the IPv4 loopback address of the host'; nc -zvw 5 10.0.2.2 49861; echo '=== end'; } >/dev/cua00 2>&1\n"
+   100.8s  keys: "{ echo '=== listener on the IPv6 loopback address of the host'; nc -zvw 5 fec0::2 49861; echo '=== end'; } >/dev/cua00 2>&1\n"
+   111.8s  keys: "{ echo '=== name service of QEMU, IPv4'; host -W 5 openbsd.org 10.0.2.3; echo '=== end'; } >/dev/cua00 2>&1\n"
+   121.5s  keys: "{ echo '=== name service of QEMU, IPv6'; host -W 5 openbsd.org fec0::3; echo '=== end'; } >/dev/cua00 2>&1\n"
+   131.2s  keys: "{ echo '=== address of the internet, IPv4, TCP'; nc -zvw 5 1.1.1.1 443; echo '=== end'; } >/dev/cua00 2>&1\n"
+   140.8s  keys: "{ echo '=== address of the internet, IPv6, TCP'; nc -zvw 5 2606:4700:4700::1111 443; echo '=== end'; } >/dev/cua00 2>&1\n"
+   151.5s  keys: "{ echo '=== address of the internet, IPv4, UDP name query'; host -W 5 openbsd.org 1.1.1.1; echo '=== end'; } >/dev/cua00 2>&1\n"
+   162.7s  keys: "{ echo '=== echo request to the host address of QEMU'; ping -c 2 -w 5 10.0.2.2; echo '=== end'; } >/dev/cua00 2>&1\n"
+   172.9s  keys: 'echo RIG-REACH-RECORDED >/dev/cua00\n'
+   177.8s  event POWERDOWN {}
+   190.1s  event RTC_CHANGE {"offset": -1, "qom-path": "/machine/unattached/device[4]/rtc"}
+   190.6s  event SHUTDOWN {"guest": true, "reason": "guest-shutdown"}
+   190.7s  QEMU ended
