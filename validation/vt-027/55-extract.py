@@ -91,6 +91,13 @@ def main():
                 label, seconds = entry.split("\t", 1)
                 times[label] = seconds
 
+    # The script that measures the patch files, when this run used it.
+    if "patchfiles-script" in times:
+        seen = {l[len("=== patchfiles script "):] for l in lines
+                if l.startswith("=== patchfiles script ")}
+        if seen != {times["patchfiles-script"]}:
+            records.fail("the script that the guest ran for the patch files is not the one "
+                         f"that the host offered: {sorted(seen)} against {times['patchfiles-script']}")
     begins = [i for i, line in enumerate(lines)
               if line.startswith("=== measurement begin ")]
     if not begins:

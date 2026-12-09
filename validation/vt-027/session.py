@@ -21,8 +21,12 @@ PROGRAM = "validation/vt-027/measure.pl"
 OFFER_DIR = os.path.join(rig.WORK, "served", "vt-027")
 URL = "http://10.0.2.100/vt-027/measure.pl"
 ROOT_PASSWORD = "rig-root-password"      # test account of the response file
-RELINK_WAIT = 900        # longest wait for the kernel relinking, seconds
-MEASURE_WAIT = 1800      # longest wait for one measurement, seconds
+# The heat guard (guard.py) stops the whole run while the host is hot. The
+# clocks of the procedure go on, so the limits below are long: they are
+# there to end a run in which the guest is stuck, not to measure speed.
+LONG = 6 * 3600          # seconds
+RELINK_WAIT = LONG       # longest wait for the kernel relinking
+MEASURE_WAIT = LONG      # longest wait for one measurement
 
 
 def offer(name="measure.pl", source=PROGRAM):
@@ -39,7 +43,7 @@ def offer(name="measure.pl", source=PROGRAM):
 def start_session(guest, relink=True):
     """Wait for the login prompt, sign in as root, and wait until the
     relinking of the kernel (reorder_kernel(8), started by rc(8)) has ended."""
-    ready = guest.wait_still(20, 600, "login prompt")
+    ready = guest.wait_still(20, LONG, "login prompt")
     guest.log(f"start of the installed system took {ready:.0f} s")
     rig.sign_in(guest, "root", ROOT_PASSWORD)
     guest.capture("signed-in.png")
@@ -103,3 +107,24 @@ def note_session(run, lines):
     """Add lines about timing to session.txt of the run."""
     with open(os.path.join(run, "session.txt"), "a", encoding="utf-8") as f:
         f.write("\n".join(lines) + "\n")
+
+
+def run_patchfiles(guest, measure_sha256):
+    """WP-6: let the guest verify and measure the members of the installed
+    patches. The script is retrieved like the measuring program; the guest
+    prints its checksum before it runs it. Returns the seconds."""
+    script = offer("patchfiles.sh", "validation/vt-027/patchfiles.sh")
+    guest.log(f"patch script offered, SHA-256 {script}")
+    note_session(guest.run, [f"patchfiles-script\t{script}"])
+    guest.type(f"S=$(ftp -V -o - {URL}); export S\n")
+    time.sleep(3)
+    guest.type(f"P=$(ftp -V -o - {URL.replace('measure.pl', 'patchfiles.sh')})\n")
+    time.sleep(3)
+    offset = serial_size(guest)
+    started = time.monotonic()
+    guest.type("{ echo \"=== patchfiles script $(print -r -- \"$P\" | sha256 -q)\"; "
+               "ksh -c \"$P\"; } >/dev/cua00 2>&1\n")
+    wait_after(guest, offset, "=== patch files done", MEASURE_WAIT)
+    seconds = time.monotonic() - started
+    guest.log(f"patch files took {seconds:.0f} s")
+    return seconds

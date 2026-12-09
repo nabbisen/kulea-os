@@ -4,11 +4,15 @@
 usage: python3 -I validation/vt-027/guard.py LABEL -- COMMAND [ARGUMENT...]
 
 Before the start, the guard waits until the load average of one minute is not
-above half the number of processors, and until the temperature of the host is
-below the stop limit. It starts the command at the lowest scheduling priority
+above the number of processors (the host is not saturated), and until the
+temperature of the host is below the stop limit. The run itself has the lowest
+priority, so that it takes only what others leave. It starts the command at the lowest scheduling priority
 (nice -n 19, ionice -c 3). While the command runs, it reads the temperature
 every few seconds. At 85 degrees Celsius it stops the whole process group of
 the command, and it continues the group when the temperature is below 70.
+A stopped group also stops the clocks of the command: the command must not
+depend on a time limit that a pause can use up. The procedure files of
+VT-027 use limits of several hours for this reason.
 
 The temperature is the highest value that the host reports for any sensor.
 No sensor name is read or printed. The guard writes a line for each run to
@@ -49,10 +53,13 @@ def hottest():
     return max(values) if values else None
 
 
-def wait_cool(group=None):
-    """Wait until the temperature is below the resume limit."""
+def wait_cool(child=None):
+    """Wait until the temperature is below the resume limit, or until the
+    command has ended (it can be killed from outside while it is stopped)."""
     paused = 0.0
     while True:
+        if child is not None and child.poll() is not None:
+            return paused
         temp = hottest()
         if temp is not None and temp < RESUME_BELOW:
             return paused
@@ -68,7 +75,7 @@ def main():
         print("guard: the host reports no temperature: cannot guard", file=sys.stderr)
         return 125
 
-    limit = (os.cpu_count() or 1) / 2
+    limit = float(os.cpu_count() or 1)
     waited = 0
     while os.getloadavg()[0] > limit:
         if waited >= LOAD_WAIT:
@@ -104,9 +111,12 @@ def main():
             peak = max(peak, temp)
             if temp >= STOP_AT and child.poll() is None:
                 pauses += 1
-                os.killpg(child.pid, signal.SIGSTOP)
-                paused_for += wait_cool()
-                os.killpg(child.pid, signal.SIGCONT)
+                try:
+                    os.killpg(child.pid, signal.SIGSTOP)
+                    paused_for += wait_cool(child)
+                    os.killpg(child.pid, signal.SIGCONT)
+                except ProcessLookupError:
+                    pass
     duration = time.monotonic() - started
 
     line = (f"{time.strftime('%Y-%m-%dT%H:%M:%SZ', time.gmtime())}\t{label}\t"
