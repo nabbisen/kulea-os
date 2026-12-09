@@ -7,7 +7,7 @@
 | Date | 2026-12-09 (runs), 2026-12-10 (record, and its changes after the review) |
 | Baseline release | OpenBSD 8.0, amd64. State A: as released, after the first start. State B: with the 35 binary patches of its errata that the mirror offered on 2026-12-09, installed by `syspatch(8)` in the guest. |
 | Carried out by | The developer role |
-| State | Complete, subject to the review of the architecture role (section 7, item 1). Changed after the first review (section 7, item 2). |
+| State | Complete. Reviewed by the architecture role on 2026-12-10 in two passes, and changed after the first (section 7, items 1 and 2). |
 | Result | Confirmed, with findings. In both states every difference between the installed system and the eight file sets, with the archives that the installer unpacks from them, has a class and a rule: 35 in state A and 140 in state B. Two measurements in one session do not differ. Two starts differ in 24 paths of the sets, which rules explain. Three deliberate changes are reported, and the procedure fails; so does a patched file at the content of the sets. Objects that no set holds are counted and listed, not classified: 1,348 in state A and 1,455 in state B. |
 
 ## 1. Question
@@ -210,7 +210,7 @@ The runs of the record, with the commands of steps 4, 8 and 9:
 
 | No | Observation | Evidence |
 |---|---|---|
-| O-23 | After the three changes of run D, the comparison with the empty deviation list reported 37 differences: 34 explained as in state A, and 3 "not explained". The three are `/etc/shells` (size 258 to 276, and SHA-256), `/etc/fbtab` (mode 0644 to 0666) and `/usr/share/misc/birthtoken` (absent). The comparison ended with status 1. | [`evidence/detection.txt`](./evidence/detection.txt), [`evidence/differences-D.txt`](./evidence/differences-D.txt) |
+| O-23 | After the three changes of run D, the comparison with the empty deviation list reported 38 differences: 35 explained as in state A, and 3 "not explained". The three are `/etc/shells` (size 258 to 276, and SHA-256), `/etc/fbtab` (mode 0644 to 0666) and `/usr/share/misc/birthtoken` (absent). The comparison ended with status 1. | [`evidence/detection.txt`](./evidence/detection.txt), [`evidence/differences-D.txt`](./evidence/differences-D.txt) |
 | O-24 | Second comparison of the same measurement, with a deviation list that registers `/etc/shells` with its size and SHA-256: one deviation, two "not explained", status 1. | [`evidence/detection.txt`](./evidence/detection.txt) |
 | O-25 | A deviation list with one entry that matches no difference of state A (the entry for `/etc/shells` of O-24) makes the comparison of A1-1 fail with status 1, and the output names the line of the entry. | [`evidence/unused-deviation.txt`](./evidence/unused-deviation.txt) |
 | O-26 | A copy of B1-1 in which the record of `/usr/lib/libssl.so.60.2` (a file of patch 013 that is not relinked) is replaced by the record of the reference makes the comparison of state B fail with status 1. The file is reported as "not explained": it has the attributes of the sets, and the newest installed patch that holds it has other ones. | [`evidence/unpatched.txt`](./evidence/unpatched.txt) |
@@ -259,8 +259,8 @@ The table holds all 24 rules of [`rules.txt`](./rules.txt), version 2. Each name
 
 Differences from the Handoff H-001-03 and from RFC 001, with the reason.
 
-1. **No push before the review.** The work is committed locally under `validation/` and waits for the review of the architecture role, as the Handoff requires. The state "Complete" holds subject to that review.
-2. **Changes after the first review.** The review of 2026-12-10 required changes. They were made on the host with the stored measurements; no guest ran again. The commits of the first version stay in the history.
+1. **Review before the push.** The work was committed locally and reviewed by the architecture role before it was published, as the Handoff requires. The reviewer wrote the Handoff and did not do the work. It rebuilt the reference list and the counts of differences with code of its own, compared the stored measurements with the serial logs, read the cited source lines of the rules, and tried changed copies of the measurements against the comparison. It ran no guest.
+2. **Changes after the first review.** The review of 2026-12-10 required changes. They were made on the host with the stored measurements; no guest ran again. The first version was not published: its record and one evidence file held figures of the host, so the later commits were combined into one before the push.
    - The kernel archive `usr/share/relink/kernel.tgz` is part of the reference (O-3, O-8). The Handoff named the two archives of `/etc` only. The installer unpacks the kernel archive without `tar -p`, so the reference states owner, group, and mode as the source gives them (`20-reference.py`, its description).
    - A file that an installed patch holds must not have the attributes of the sets when its patch brings other ones (O-26).
    - The guard waits again while the load average is above half the number of processors, which is the rule of the project owner. The first version had raised the limit to the number of processors. Every run of the record started within the rule (O-5).
