@@ -212,11 +212,11 @@ The complete list of differences with their classes is evidence in the repositor
 1. RFC 001, section 7, applies completely. No `sudo`, no host package, one guest at a time.
 2. Programs that read a set or the output of a guest run with `python3 -I` and without the directory of those files in their search paths.
 3. Before each commit, run `sh validation/vt-032/90-check.sh`. The repository is public.
-4. **The processor model of the host is not published.** This is a decision of the project owner of 2026-12-09 (VT-032 record, section 7). It covers every committed file: no processor name, no sensor or chip name, no temperature reading, no feature list. The record may say that the limits of item 5 were kept.
+4. **The processor model of the host is not published.** This is a decision of the project owner of 2026-12-09 (VT-032 record, section 7, item 6). It covers every committed file: no processor name, no sensor or chip name, no temperature reading, no feature list. The record may say that the limits of item 5 were kept.
 5. **Guest runs are heavy runs** under the resource rules of the team: lowest scheduling priority (`nice -n 19`, and `ionice -c 3`), the load check before the start, and the heat guard. State the load average before each run in the record. The rig recognizes a waiting guest by an unchanged display (VT-032 record, section 8, item 5). If a run fails in a way that points to timing under the lower priority, report it and do not drop the priority on your own.
 6. The passwords of the guest are those of the committed response file. No other secret enters a guest.
 
-Language and continuous integration: validation work is POSIX shell and Python 3 with the standard library (RFC 001, section 5.1). The Rust rules of the team do not apply to it. No pipeline exists yet, so nothing is watched after a push.
+Language and continuous integration: the procedure files are POSIX shell and Python 3 with the standard library on the host, and `sh(1)`, `ksh(1)`, and the tools of the base system in a guest (RFC 001, section 5.1, rule 7). The Rust rules of the team do not apply to it. No pipeline exists yet, so nothing is watched after a push.
 
 ## 11. Known risks
 
