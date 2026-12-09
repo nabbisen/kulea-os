@@ -46,6 +46,7 @@ The documentation was written from the development trees of OpenBSD as they were
 | Item | Value |
 |---|---|
 | Host, tools | As in the record of VT-032, section 3. Python 3.14.10, standard library only. |
+| Source register | KOS-REF-02, version 1.0.0. Version 1.0.1 contains the corrections that this record proposes. |
 | Development trees that were read | `src` at commit `9720849d`, `ports` at commit `0d297332`, as KOS-REF-02, section 3, states. Unchanged during the work. |
 | Guest for section 6.5 | The installed guest `run9` of VT-032, with the configuration of that record |
 
@@ -77,7 +78,7 @@ Each step is one command, run from the top directory of the repository. The work
 
 **Inventory.** A location is derived from the words of the cell "Source and location": an exact path of one tree, a name below a directory that the entry named before, or a pattern. A path that only the cell "Claims supported" names is added. 40 locations of 15 entries are assigned by hand in [`locations-by-hand.txt`](./locations-by-hand.txt), each with its reason, and 3 entries are marked there as having no location to compare. Words that look like a location and were not resolved are listed in [`evidence/inventory-unresolved.txt`](./evidence/inventory-unresolved.txt). A file name without a directory that only the claims name is listed there when it has the ending of a source file. Names with other endings, such as those of configuration files, are not (section 8, item 1). The 45 words are names of functions, variables, pages, and revisions, two header files of the system, and two files inside a cited directory.
 
-**Judgement.** An entry whose cited files are all identical needs no judgement. Every other entry has a block in [`judgements.txt`](./judgements.txt): the result, the difference, the reason, and the lines of the release on which it rests. Step 6 checks each basis against the release: a quoted text has to stand in the named lines of the named file, and a search has to match the stated count of lines. The 118 judgements rest on 702 quotations and 99 searches, and all check. The check shows that a basis exists. It does not show that the reason follows from it (section 8, item 3).
+**Judgement.** An entry whose cited files are all identical needs no judgement. Every other entry has a block in [`judgements.txt`](./judgements.txt): the result, the difference, the reason, and the lines of the release on which it rests. Step 6 checks each basis against the release: a quoted text has to stand in the named lines of the named file, and a search has to match the stated count of lines. The 118 judgements rest on 703 quotations and 100 searches, and all check. The check shows that a basis exists. It does not show that the reason follows from it (section 8, item 3).
 
 **What a judgement decides.** Whether the claims of the cell "Claims supported" hold on the text of the release.
 
@@ -120,7 +121,7 @@ The reasons and the release lines are in [`judgements.txt`](./judgements.txt).
 | S-PORTS-CI | Jenkins 2.568.1 (stable) and 2.575 (devel) |
 | S-PORTS-DISPLAY-MANAGERS | No port `x11/opensddm`. Defect of the entry: neither tree has a port of LightDM, which the claim names. |
 | S-PORTS-GTK | GTK 4 in version 4.22.5 |
-| S-PORTS-PIPEWIRE | A PulseAudio port that installs the daemon and a module for `sndio(7)`. The PipeWire port of the release disables its PulseAudio support. |
+| S-PORTS-PIPEWIRE | A PulseAudio port that installs the daemon and a module for `sndio(7)`. The PipeWire port of the release installs its PulseAudio compatibility service and has no configuration that starts it. |
 | S-PORTS-TREE | Go 1.27.1. 125 port Makefiles and one module file select the module `devel/cargo`. |
 | S-PORTS-USER-LIST | 370 active entries and 36 that are commented out |
 | S-PORTS-WAYLAND | Defect of the entry, in both trees: the description of the port `wayland/regreet` says that this greeter shows a list of X11 and Wayland sessions. The claim says that no such documentation exists. |
@@ -160,7 +161,7 @@ No claim rests on these points. A later use of the entry has to respect them.
 
 | Fact | Answer for OpenBSD 8.0 | Basis |
 |---|---|---|
-| Facts about the installation script | The release has revision 1.1292 of `install.sub`, not 1.1294. Two lines differ: the quoting of a mail subject and the pattern for `wxallowed`. Every claim holds, and every cited line range has the same numbers and text. | S-SRC-INSTALL-SUB, S-SRC-INSTALL-SUB-HN, S-SRC-VGA-APERTURE |
+| Facts about the installation script | The release has revision 1.1292 of `install.sub`, not 1.1294. Two lines differ: the quoting of a mail subject and the pattern for `wxallowed`. Every claim holds, and every cited line range has the same numbers. Both differing lines are inside cited ranges and change no stated fact. | S-SRC-INSTALL-SUB, S-SRC-INSTALL-SUB-HN, S-SRC-VGA-APERTURE |
 | Console scripts of `xenodm` | `GiveConsole` assigns `/dev/console`, `/dev/dri/card0`, and `/dev/dri/renderD128` to the user and the primary group of the account. `TakeConsole` returns them to `root:wheel` and sets `/dev/console` to mode 622. Neither names a video device. | S-XENOCARA-XENODM |
 | Ownership and mode of the video device nodes | Owner root, group wheel, mode 600, also while a user is signed in on the console | S-MAN-AUDIO-VIDEO, S-SRC-MAKEDEV-NODES; observed, O-6 |
 | Group that a console session receives | The groups of the account and no other. The release has no group `wscons` and no flag for it. | S-SRC-LOGIN-CAP, S-SRC-LOGIN-WSCONS; observed, O-7 |
@@ -199,6 +200,7 @@ The session of this observation is a sign-in with `login(1)` on the text console
    - It found five statements of the documents that section 9 did not list (C-3 in part, C-7 in part, C-8 with two documents, C-9) and one defect that exists in both trees (C-10).
    - Bases or wording of ten other judgements were corrected, and step 4 was separated from step 2, which had used the inventory of an earlier run.
    - The reviewer then read the corrected files a second time. That pass found the statements of ADR-0010 in C-8 and the case of S-PORTS-LXQT. Its last corrections were not reviewed again.
+   - After publication, on the same day, the architecture role found that one statement on S-PORTS-PIPEWIRE was inexact, which both passes of the review had not noticed: the PipeWire port of the release was said to have no PulseAudio service. It installs the service and does not start it. The judgement, section 6.2, and C-5 were corrected. The result of the entry is unchanged. A third pass of the reviewer, on the corrections of the documents, found that "every cited line" of the installation script having the same text was said too broadly: two cited lines differ without effect on a claim. Section 6.4 and C-11 were corrected.
 
 ## 8. Limits
 
@@ -226,13 +228,13 @@ The architecture role decides each after this record. No document is changed by 
 | C-2 | KOS-ARC-07, the key management values that `ifconfig(8)` accepts | Three values, without `sha256-802.1x` | S-MAN-IFCONFIG |
 | C-3 | KOS-ARC-04, "The Orca port builds one component with the Rust toolchain"; ADR-0024, fact 4, the same statement and its conclusion that the package exists only on the architectures of that toolchain | Not for Orca 50.2 of the baseline release. Remove the statements or bind them to the later version. | S-PORTS-A11Y |
 | C-4 | ADR-0007, "GTK 4 (4.24.2)" | 4.22.5 in the release ports tree. Check against the package index. | S-PORTS-GTK |
-| C-5 | ADR-0016, fact 10, "The PulseAudio package contains the client libraries only" | In the baseline release the port installs the daemon, and the PipeWire port has no PulseAudio service. Option B of the ADR rests on this fact and is to be examined again. | S-PORTS-PIPEWIRE |
+| C-5 | ADR-0016, fact 10, "The PulseAudio package contains the client libraries only" | In the baseline release the port installs the daemon, and the PipeWire port installs its PulseAudio compatibility service without starting it. Option B of the ADR rests on this fact and is to be examined again. | S-PORTS-PIPEWIRE |
 | C-6 | ADR-0006, "Go 1.27.3" and, in two places, "more than 130" ports that use the cargo module; ADR-0021, fact 4, "134 port Makefiles" | Go 1.27.1 in the release ports tree; 125 port Makefiles | S-PORTS-TREE |
 | C-7 | ADR-0021, fact 5, "367 entries" of the account registry and "the identifiers 0 to 122 and 32767" of the base system | 370 entries; identifiers 0 to 121 and 32767 | S-PORTS-USER-LIST, S-SRC-ETC |
 | C-8 | ADR-0011, fact 14, "The ports tree contains no documentation of a configuration that offers an X11 session and a Wayland session on one sign-in screen"; ADR-0010, fact 4, the same statement, and its consequence 1, "No documented login path starts both an X11 session and a Wayland session" | The description of the port `wayland/regreet` says that this greeter lists X11 and Wayland sessions. No README of a port documents such a configuration. Word the facts accordingly, and examine whether option D of ADR-0011 and consequence 1 of ADR-0010 are affected. | S-PORTS-WAYLAND |
 | C-9 | ADR-0008, fact 8, polkit "carries local patches for its authentication helper, its session monitor, and `pkexec`" | In the release the port has patches for the first two only. The entry holds; the statement is narrower than its claim. | S-PORTS-SESSION |
 | C-10 | ADR-0008, fact 2, "The authentication programs are set-user-ID root" | In both trees only `login_passwd` and `login_lchpass` are installed with mode 4555. The other styles are set-group-ID or have no elevated mode. Name the password style. | S-SRC-LIBEXEC-LOGIN (identical; a defect of the claim) |
-| C-11 | ADR-0012, KOS-ARC-05, and KOS-ARC-02, which name revision 1.1294 of the installation script | The release has revision 1.1292. The question texts and every cited line are the same. | S-SRC-INSTALL-SUB |
+| C-11 | ADR-0012, KOS-ARC-05, and KOS-ARC-02, which name revision 1.1294 of the installation script | The release has revision 1.1292. The question texts are the same. Two cited lines differ without effect on a stated fact. | S-SRC-INSTALL-SUB |
 | C-12 | ADR-0016, decision on video devices, "For OpenBSD 8.0, VT-039 establishes the ownership of the device nodes" | Record the answer of section 6.4: root, wheel, mode 600, and no group of the console session. The second case of the decision applies. | Section 6.4 |
 
 ### 9.2 Claims that do not hold and on which no statement rests

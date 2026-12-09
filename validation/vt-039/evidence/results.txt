@@ -238,7 +238,7 @@ S-PORTS-MEDIA	7	differs: to judge	differs, claim holds	16	0
 S-PORTS-MOZILLA-MODULE	7	differs: to judge	differs, claim holds	3	0	
 S-PORTS-NIRI	7	identical	identical	0	0	
 S-PORTS-OFFICE	7	differs: to judge	differs, claim holds	3	0	
-S-PORTS-PIPEWIRE	7	differs: to judge	differs, claim does not hold	10	2	
+S-PORTS-PIPEWIRE	7	differs: to judge	differs, claim does not hold	11	3	
 S-PORTS-PRINTING	7	differs: to judge	differs, claim holds	2	0	
 S-PORTS-QEMU	7	differs: to judge	differs, claim holds	2	0	
 S-PORTS-QT	7	differs: to judge	differs, claim holds	2	0	
