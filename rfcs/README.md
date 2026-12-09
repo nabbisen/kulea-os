@@ -17,7 +17,9 @@ An RFC plans one unit of work of the kulea OS project. The lifecycle of RFCs, th
 
 ## Proposed
 
-None.
+| ID | Title | Covers |
+|----|-------|--------|
+| 002 | [Classification of the installed objects that no file set contains](./proposed/002-objects-outside-the-file-sets.md) | VT-044 |
 
 ## Implemented
 
