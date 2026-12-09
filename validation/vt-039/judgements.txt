@@ -1,0 +1,1416 @@
+# VT-039: judgements on the entries of the source register whose cited
+# files are not identical in the OpenBSD 8.0 release.
+#
+# One block for each entry, in the order of the register. The form of a
+# block and the check of every "quote" and "search" against the release are
+# described in 40-results.py. A line number is that of the release file.
+# "-" in a difference means the release, "+" the development tree.
+
+== S-MAN-ACPIBTN
+result: differs, claim holds
+difference: Of the seven cited files, sys/arch/amd64/amd64/machdep.c differs. The release has revision 1.314. The development tree has revision 1.316, which adds the registration of the GHCB for SEV-SNP guests and a reset through the Reset Control register.
+quote: src sys/arch/amd64/amd64/machdep.c 1369-1370 | /* Tell the hypervisor about our GHCB. */ ghcb_paddr = addr;
+quote: src sys/arch/amd64/amd64/machdep.c 206-207 | int lid_action = 1; int pwr_action = 1;
+quote: src sys/dev/acpi/acpibtn.c 283 | if (acpi_record_event(sc->sc_acpi, APM_USER_SUSPEND_REQ))
+quote: src sys/dev/acpi/acpi.c 3547-3548 | if ((sc->sc_flags & SCFLAG_OPEN) == 0) return (1);
+quote: src sys/dev/acpi/acpivar.h 309 | #define SCFLAG_OPEN (SCFLAG_OREAD|SCFLAG_OWRITE)
+quote: src usr.sbin/apmd/apmd.c 757 | wait4(pid, &status, 0, 0);
+reason: The changed lines of machdep.c are in the early trap setup and in the reset of the machine. The defaults of lid_action and pwr_action are the same in the release. The manual page, the button driver, acpi.c, and the example lines of sysctl.conf are identical. The files that the claims name beside the location were compared as well: acpivar.h and acpi_apm.c are identical, and apmd.c differs only in a check of the battery state before the automatic action, which does not touch suspend(), hibernate(), resumed(), or do_etc_file(). Limit: the sentences under "Consequences" describe behaviour at run time. They follow from the quoted source text and were not observed.
+
+== S-MAN-AUDIO-VIDEO
+result: differs, claim does not hold
+difference: Four of the five cited files differ. The release has revision 1.124 of etc/MAKEDEV.common, in which the video device nodes have mode 600 and no group. The development tree has revision 1.127, which gives them mode 660 and the group wscons. The differences of video.4 (revision and date only), audio.c, and video.c do not touch the claims.
+quote: src etc/MAKEDEV.common 432 | _mkdev(vi, video*, {-M video$U c major_vi_c $U 600
+search: src etc/MAKEDEV.common | wscons root | 0
+quote: src etc/MAKEDEV.common 429-430 | M audioctl$U c major_au_c Add($U, 192) 660 _sndiop-})dnl
+quote: src share/man/man4/audio.4 68 | Silence is returned instead of the recorded samples.
+quote: src share/man/man4/video.4 44 | For security reasons video recording is blanked by default.
+quote: src sys/dev/audio.c 234 | int audio_record_enable = 0;
+quote: errata 004_video.patch 31 | if (!atomic_load_int(&video_record_enable))
+reason: The claim on the video device nodes does not hold: in the release they are created with mode 600, and MAKEDEV.common names the group wscons nowhere. The other claims hold: the sentences of audio(4) and video(4), the variables kern.audio.record and kern.video.record, the default 0 of both record switches, and mode 660 with group _sndiop for the audio device nodes are the same in the release.
+fails: video device nodes are mode 660 with group `wscons` in this tree | ADR-0016, KOS-ARC-02, KOS-REQ-05
+errata: 004_video.patch | The patch changes the handling of frame buffers in videoioctl and videommap of sys/dev/video.c and in two USB drivers. The test of the switch video_record_enable is unchanged context of one changed place, and the default of the switch is not changed. No claim is affected.
+
+== S-MAN-BIOCTL
+result: differs, claim holds
+difference: The release has revision 1.116 of the page. The development tree has revision 1.117, which removes three references to safte(4).
+quote: src sbin/bioctl/bioctl.8 94-95 | .Xr safte 4
+quote: src sbin/bioctl/bioctl.8 278 | .It Fl P
+quote: src sbin/bioctl/bioctl.8 310 | .It Fl s
+reason: The removed references are in the text on enclosures. No claim rests on them. The text on CRYPTO volumes, on key disks, and on the options -P and -s is the same in both versions.
+
+== S-MAN-BOOT8
+result: differs, claim holds
+difference: The manual page is identical. The file of the boot loader that the last claim names, sys/lib/libsa/softraid.c, differs: the release has revision 1.7, and revision 1.8 of the development tree initializes two list heads statically.
+quote: src sys/lib/libsa/softraid.c 1 | softraid.c,v 1.7 2024/04/25 18:31:49 kn
+quote: src sys/lib/libsa/softraid.c 39 | struct sr_boot_volume_head sr_volumes;
+quote: src sys/lib/libsa/softraid.c 152 | printf("Passphrase: ");
+reason: The claims on the manual page rest on a file that is identical. The prompt text is the same in the release, on the same line 152. The difference is two declarations.
+
+== S-MAN-DBUPDATE
+result: absent from the release
+difference: The directory usr.sbin/dbupdate exists in the development tree and not in the release archive. Erratum 005 of 2026-10-23 adds it to OpenBSD 8.0.
+search: src usr.sbin/Makefile | dbupdate | 0
+search: src distrib/sets/lists/base/mi | dbupdate | 0
+quote: errata 005_dbupdate.patch 4-5 | Add the dbupdate utility that can be used to update /etc/ssl/cert.pem and /usr/share/zoneinfo.
+quote: errata 005_dbupdate.patch 105 | kept simple as possible so that it can be run regularily as root
+quote: errata 005_dbupdate.patch 107 | .Xr cron 8 .
+quote: errata 005_dbupdate.patch 116 | .It Fl f
+quote: errata 005_dbupdate.patch 120-121 | .It Fl n +Dry run (prints out what it would have done).
+quote: errata 005_dbupdate.patch 7-9 | local overrides, place them in /etc/ssl/cert.local.pem.
+search: errata 005_dbupdate.patch | ^\+.*cert\.local\.pem | 3
+reason: OpenBSD 8.0 as released has no dbupdate(8): the release archive has neither the directory of the program nor a line for it in the list of the base set. The program is part of OpenBSD 8.0 with its errata. On the text of the patch, the claims on the two databases, on the regular run as root from cron(8), and on the options -f and -n hold. The claim on /etc/ssl/cert.local.pem holds for the program: the script of the patch prepends that file. The manual page of the patch does not name the file; the page that was read, of a later revision, does.
+errata: 005_dbupdate.patch | The patch adds the program, its manual page, and its lines in the lists of the sets. The claims hold on the text of the patch, with the limit on cert.local.pem that the reason states.
+
+== S-MAN-FW-UPDATE
+result: differs, claim holds
+difference: The release has revision 1.10 of the page. The development tree has revision 1.11, which adds the options -4 and -6.
+quote: src usr.sbin/fw_update/fw_update.8 25 | .Op Fl adFlnv
+quote: src usr.sbin/fw_update/fw_update.8 40-44 | exists purely to deal with firmware that may not be freely distributed with
+quote: src usr.sbin/fw_update/fw_update.8 76-77 | .It Fl n Dry run.
+quote: src usr.sbin/fw_update/fw_update.8 80 | .It Fl p Ar path
+quote: src usr.sbin/fw_update/fw_update.8 70 | Download SHA256.sig and firmware .tgz to the current directory.
+reason: The two added options select the address family of the file transfer. No claim rests on them. The description of the tool, the options -n and -p, and the text on the signed checksum list and on the firmware key are the same in both versions.
+
+== S-MAN-GLXINFO
+result: not compared, claim holds
+quote: xenocara app/glxinfo/glxinfo.1 41-42 | lists information about the GLX extension, OpenGL capable visuals, and the OpenGL renderer on an X server.
+quote: xenocara app/glxinfo/glxinfo.1 50-51 | .It Fl B Brief output mode, print only the basics.
+quote: xenocara app/glxinfo/glxinfo.c 552 | printf("OpenGL renderer string: %s\n", glRenderer);
+quote: xenocara lib/mesa/mk/config.mk 207 | WITH_GALLIUM_SOFTPIPE=yes
+quote: xenocara lib/mesa/mk/config.mk 210-213 | .if ${MACHINE_ARCH} == "powerpc" WITH_LLVM=no .else WITH_LLVM=yes
+quote: xenocara lib/mesa/src/gallium/drivers/softpipe/sp_screen.c 74 | return "softpipe";
+quote: xenocara lib/mesa/src/gallium/drivers/llvmpipe/lp_screen.c 1113 | "llvmpipe (LLVM " MESA_LLVM_VERSION_STRING ", %u bits)",
+search: xenocara app/glxinfo/glxinfo.1 | (?i)llvmpipe|softpipe|swrast | 0
+reason: The page source of the release has the quoted description and the option -B with the quoted text. Both claims hold. Named fact of VT-039, which is not a claim of this entry: the page names no renderer. The program prints the renderer string that the graphics library returns. The graphics library of the release (Mesa 25.0.7, lib/mesa/VERSION) builds two software rasterizers: softpipe on every architecture and llvmpipe on every architecture except powerpc. Their renderer strings are "softpipe" and "llvmpipe (LLVM <version>, <n> bits)". Limit: which of the two a running system selects, and the exact string that glxinfo prints on the reference machine, were not observed.
+
+== S-MAN-IFCONFIG
+result: differs, claim does not hold
+difference: The release has revision 1.414 of the page. The development tree has revision 1.417, which adds the key management value sha256-802.1x and states that the WPA commands enable WPA and that wpaprotos resets the other WPA parameters.
+quote: src sbin/ifconfig/ifconfig.8 1271-1275 | The supported values are .Dq psk , .Dq sha256-psk , and .Dq 802.1x .
+search: src sbin/ifconfig/ifconfig.8 | sha256-802 | 0
+search: src sbin/ifconfig/ifconfig.c | sha256-802 | 0
+quote: src sbin/ifconfig/ifconfig.8 1364-1365 | The default value is .Dq wpa2 .
+quote: src sbin/ifconfig/ifconfig.8 1021-1022 | The interface will automatically attempt to connect to networks on this list if they are found during a scan.
+reason: The register words the claim on key management without the values. The page that was read lists four values, and KOS-ARC-07 takes the four from this entry. The release lists three: psk, sha256-psk, and 802.1x. Neither the page nor ifconfig.c of the release contains sha256-802.1x. So the list of key management protocols that the entry supports does not hold for the release. The other claims hold: the default protocol version is wpa2, and the text on the scan, on the join list, and on media, address, and link information is not touched by the difference.
+fails: key management protocols and the default protocol version | ADR-0014, ADR-0027, KOS-ARC-02, KOS-ARC-07, KOS-OPS-03, KOS-REQ-03, KOS-SEC-01, KOS-SEC-03
+
+== S-MAN-INIT
+result: differs, claim holds
+difference: Of the three cited files, sbin/init/init.8 differs. The release has revision 1.51. The development tree has revision 1.52, which removes the reference to fbtab(5) from the list of related pages. The two ttys files are identical.
+quote: src sbin/init/init.8 314 | .Xr fbtab 5 ,
+quote: src sbin/init/init.8 88-89 | will require that the superuser password be entered before the system will start a single-user shell.
+quote: src etc/etc.amd64/ttys 6 | console "/usr/libexec/getty std.9600" vt220 off secure
+quote: src etc/etc.arm64/ttys 6 | console "/usr/libexec/getty std.115200" vt220 on secure
+reason: The removed line is a cross reference. No claim rests on it. The text on single-user mode and on the password check is the same in both versions, and the console entries of both architectures are marked secure in the release.
+
+== S-MAN-INSTALLBOOT
+result: differs, claim holds
+difference: Of the four cited files, usr.sbin/installboot/i386_installboot.c differs. The release has revision 1.51. The development tree has revision 1.52, which removes the leading underscore from the names of the symbols of the partition boot record.
+quote: src usr.sbin/installboot/i386_installboot.c 79 | {"_fs_bsize_p", 2},
+quote: src usr.sbin/installboot/i386_installboot.c 377 | * Copy BOOTIA32.EFI and BOOTX64.EFI to /efi/BOOT/.
+quote: src usr.sbin/installboot/i386_installboot.c 443 | /* Copy BOOTX64.EFI to /efi/openbsd/. */
+quote: src usr.sbin/installboot/installboot.8 46 | This is only implemented for amd64 and arm64 machines with UEFI
+reason: The changed lines set values in the boot record of a BIOS installation. The claims rest on the manual page, which is identical, and on the EFI code, which is the same in the release: the copies to /efi/BOOT and /efi/openbsd are in the unchanged part of i386_installboot.c, and efi_installboot.c and efi_bootmgr.c are identical.
+
+== S-MAN-MOUNT-NTFS
+result: differs, claim does not hold
+difference: The manual page is identical. Of the fifteen kernel configuration files on which the second claim rests, nine differ. In the release, the files of amd64 and i386 have the line "option NTFS", which the development tree removed after the release.
+quote: src sbin/mount_ntfs/mount_ntfs.8 85 | Only read-only operation is permitted, which is automatically enforced.
+quote: src sys/arch/amd64/conf/GENERIC 21 | option		NTFS		# NTFS support
+quote: src sys/arch/i386/conf/GENERIC 21 | option		NTFS		# NTFS support
+search: src sys/conf/GENERIC | NTFS | 0
+reason: The claim that the NTFS code is read-only holds: the manual page is identical and says so. The claim that no GENERIC kernel enables it does not hold for the release: the GENERIC kernels of amd64 and i386 of OpenBSD 8.0 are built with the option NTFS. The other architectures have no such line. See also S-SRC-KERNCONF.
+fails: no GENERIC kernel enables it | ADR-0031
+
+== S-MAN-NETSTAT
+result: differs, claim holds
+difference: Of the three cited files, usr.bin/netstat/main.c differs. The release has revision 1.126. The development tree has revision 1.128, which changes the kernel symbols that the routing display reads from a memory image.
+quote: src usr.bin/netstat/main.c 57-58 | #define N_AFMAP 0 { "_afmap"},
+quote: src usr.bin/netstat/netstat.1 207-209 | .It Fl l With the default display, show only listening sockets.
+quote: src usr.bin/netstat/if.c 81 | [IF_SHOW_FAIL] = { "fails", "Ifail", "Ofail", if_show_fails },
+reason: The changed lines belong to the display of routing tables with -r from a core file. No claim rests on them. The manual page and if.c are identical, so the options -I, -e, -l, and -f and the columns Ifail and Ofail are the same in the release.
+
+== S-MAN-PCIDUMP
+result: differs, claim holds
+difference: Of the two cited files, usr.sbin/pcidump/pcidump.c differs. The release has revision 1.73. The development tree has revision 1.75, which ends the walk of the extended capabilities on an empty register and removes line ends from warning texts.
+quote: src usr.sbin/pcidump/pcidump.c 933 | warn("unable to read PCI_MAPREG\n");
+quote: src usr.sbin/pcidump/pcidump.8 40 | utility displays the device address, vendor, and product name
+quote: src usr.sbin/pcidump/pcidump.8 62-63 | .It Fl v Shows detailed information about PCI devices.
+reason: The changed lines are in the display of extended capabilities and of CardBus registers. The claims rest on the manual page, which is identical.
+
+== S-MAN-PORTCHECK
+result: differs, claim holds
+difference: Of the two cited files, infrastructure/bin/portcheck of the ports tree differs. The release has revision 1.150. The development tree has revision 1.151, which renames the module gcc4 to gcc in the check of WANTLIB. The manual page is identical.
+quote: ports infrastructure/bin/portcheck 1317 | #   * stdc++ doesn't get into WANTLIB when gcc4.port.mk is used.
+quote: src share/man/man1/portcheck.1 37 | is used to validate the
+quote: src share/man/man1/portcheck.1 44 | that no bogus files exist.
+reason: The changed lines are in one check of library dependencies. The claims quote the manual page, which is identical in the release.
+
+== S-MAN-PORTS7
+result: differs, claim holds
+difference: Of the two cited files, share/man/man5/bsd.port.mk.5 differs. The release has revision 1.656. The development tree has revision 1.658, which renames the variables and the port of the GCC module (MODGCC4_ARCHS to MODGCC_ARCHS, lang/gcc/8 to lang/gcc). ports.7 is identical.
+quote: src share/man/man5/bsd.port.mk.5 1443-1445 | gcc 8 compiler from ports (heeds .Ev MODGCC4_ARCHS
+quote: src share/man/man5/bsd.port.mk.5 2854-2858 | will build ports as .Ev BUILD_USER and fetch distfiles as .Ev FETCH_USER .
+quote: src share/man/man5/bsd.port.mk.5 2850 | .Pa ${PORTSDIR}:${PORTSDIR}/mystuff .
+quote: src share/man/man5/bsd.port.mk.5 2079 | target to download packages missing from the repository from locations in
+quote: src share/man/man5/bsd.port.mk.5 1251 | .Sq _pbuild .
+quote: src share/man/man5/bsd.port.mk.5 2101 | .Sq _pfetch .
+reason: The changed lines are in the description of the variable COMPILER and in one example. No claim rests on them. The text on PORTS_PRIVSEP, BUILD_USER, FETCH_USER, PORTSDIR_PATH, FETCH_PACKAGES, the permission variables, and the targets is the same in the release.
+
+== S-MAN-RCSUBR
+result: differs, claim holds
+difference: Of the four cited files, etc/rc.d/rc.subr differs. The release has revision 1.168. The development tree has revision 1.181, which changes the check of names, the keys read from the run file, and the handling of the timer and its signals at start and stop. The two manual pages and etc/rc.d/sshd are identical.
+quote: src etc/rc.d/rc.subr 146 | _rc_alarm()
+quote: src etc/rc.d/sshd 1 | #!/bin/ksh
+quote: src etc/rc.d/sshd 5-7 | daemon="/usr/sbin/sshd" . /etc/rc.d/rc.subr
+quote: src share/man/man8/rc.subr.8 35-37 | .Nm daemon Ns = Ns Ar path_to_executable .Nm .\& .Pa /etc/rc.d/rc.subr
+search: src etc/rc.d | ^#!/bin/ksh | 77
+reason: The changed lines are inside the routines of rc.subr. The claims rest on the form of a control script, which the manual page and the example show unchanged. In the release, each of the 77 control scripts of etc/rc.d has the line #!/bin/ksh; the 78th file is rc.subr itself.
+
+== S-MAN-REGRESS
+result: differs, claim holds
+difference: The manual page is identical. In the directory regress, 116 files differ, 134 exist only in the development tree, and one exists only in the release. They are changes and additions of tests, most of them for relayd, mandoc, ssh, the network stack, pkgconf, and libcrypto.
+quote: src share/man/man5/bsd.regress.mk.5 55-57 | If a test fails, the line .Qq FAILED is printed to the standard output.
+quote: src share/man/man5/bsd.regress.mk.5 58 | By default, execution stops after the first test failure and
+quote: src share/man/man5/bsd.regress.mk.5 148 | .Qq SKIPPED
+quote: src share/man/man5/bsd.regress.mk.5 168 | .Qq DISABLED
+search: src regress/sys/kern/pledge/Makefile | SUBDIR | 1+
+search: src regress/sys/kern/unveil/Makefile | PROG | 1+
+search: src regress/usr.bin/signify/Makefile | REGRESS_TARGETS | 1+
+search: src regress/usr.sbin/pkg_add/Makefile | REGRESS_TARGETS | 1+
+search: src regress/usr.bin/doas/Makefile | REGRESS_TARGETS | 1+
+reason: The claims on the framework rest on the manual page, which is identical. The suites that the entry names exist in the release, and no file below regress/sys/kern/pledge, regress/sys/kern/unveil, regress/usr.bin/signify, regress/usr.sbin/pkg_add, or regress/usr.bin/doas is among the files that differ. The other differing files were described by kind from the list and were not read.
+
+== S-MAN-SECURELEVEL
+result: differs, claim holds
+difference: The release has revision 1.32 of the page. The development tree has revision 1.33, which removes one effect of level 2: that the filter and NAT rules of pf(4) may not be altered.
+quote: src share/man/man7/securelevel.7 107-109 | .It .Xr pf 4 filter and NAT rules may not be altered
+quote: src share/man/man7/securelevel.7 59-62 | .It \ 1 Em Secure mode .Bl -hyphen -compact .It default mode when system is multi-user
+quote: src share/man/man7/securelevel.7 115-117 | It is normally set at boot by .Xr rc 8 ,
+reason: The register words the claim on the effects without naming them, and the statement of KOS-SEC-02 that cites the entry names no effect of level 2. The release page describes the levels and names level 1 as the default of multi-user operation, set by rc(8). For a later use of the entry: in the release, level 2 also forbids changes of the pf(4) rules, which the page that was read no longer lists.
+
+== S-MAN-SHUTDOWN
+result: differs, claim holds
+difference: Of the three files, etc/group differs: the development tree adds the groups _ypbind and wscons. The manual page and the Makefile are identical.
+quote: src etc/group 86 | _shutdown:*:118:
+search: src etc/group | ^wscons: | 0
+reason: The line of the group _shutdown is the same in the release and has no members. The two added groups are not part of the claims.
+
+== S-MAN-SYSCTL2
+result: differs, claim holds
+difference: The release has revision 1.74 of the page. The development tree has revision 1.76. The two versions differ only in the revision line and in the date.
+quote: src lib/libc/sys/sysctl.2 1 | sysctl.2,v 1.74 2026/08/24
+quote: src lib/libc/sys/sysctl.2 2317 | .It Dv SWPENC_ENABLE Pq Va vm.swapencrypt.enable
+quote: src lib/libc/sys/sysctl.2 589 | .It Dv KERN_AUDIO_RECORD Pq Va kern.audio.record
+quote: src lib/libc/sys/sysctl.2 1197 | .It Dv KERN_VIDEO_RECORD Pq Va kern.video.record
+quote: src lib/libc/sys/sysctl.2 429 | .It Dv HW_BLOCKCPU Pq Va hw.blockcpu
+reason: The text of the page is the same in both versions. The four variables that the claims name are described in the release.
+
+== S-MAN-SYSMERGE
+result: differs, claim holds
+difference: The release has revision 1.80 of the page. The development tree has revision 1.82, which adds /etc/ssl/cert.pem to the files that are always skipped and a reference to dbupdate(8).
+quote: src usr.sbin/sysmerge/sysmerge.8 99-108 | .Pa /etc/spwd.db , .Pa /var/db/locate.database , .Pa /var/mail/root .
+search: src usr.sbin/sysmerge/sysmerge.8 | cert\.pem | 0
+quote: src usr.sbin/sysmerge/sysmerge.8 51-52 | and attempts to automatically upgrade them to the newest version, provided that they have no local changes.
+quote: src usr.sbin/sysmerge/sysmerge.8 78-82 | Batch mode. .Nm runs non-interactively, saving differing files for later manual processing.
+quote: src usr.sbin/sysmerge/sysmerge.8 96 | .Pa /etc/sysmerge.ignore .
+reason: The register words the claim on the files that are never processed without naming them. The release has such a list. It is the list that was read without /etc/ssl/cert.pem, and the statement of KOS-ARC-02 that cites the entry names only files that the release lists. The text on the automatic upgrade, on batch mode, on /etc/sysmerge.ignore, and on /var/sysmerge is the same in both versions.
+
+== S-MAN-SYSPATCH
+result: differs, claim holds
+difference: The release has revision 1.22 of the page. The development tree has revision 1.23, which adds the options -4 and -6.
+quote: src usr.sbin/syspatch/syspatch.8 25 | .Op Fl c | l | R | r
+quote: src usr.sbin/syspatch/syspatch.8 28 | is a utility to fetch, verify, install and revert
+quote: src usr.sbin/syspatch/syspatch.8 40 | Patches are cumulative and as such it is not possible to install only a subset
+quote: src usr.sbin/syspatch/syspatch.8 53 | Revert the most recently installed patch.
+quote: src usr.sbin/syspatch/syspatch.8 51 | Revert all patches.
+reason: The two added options select the address family of the file transfer. No claim rests on them. The sentences that the claims quote and the options -c, -l, -r, and -R are the same in the release.
+
+== S-MAN-SYSUPGRADE
+result: differs, claim holds
+difference: The release has revision 1.23 of the page. The development tree has revision 1.25, which adds the options -4 and -6 and lets -f force an already applied upgrade for releases as well as for snapshots.
+quote: src usr.sbin/sysupgrade/sysupgrade.8 58-59 | For snapshots, force an already applied upgrade. This option has no effect on releases.
+quote: src usr.sbin/sysupgrade/sysupgrade.8 70 | Only upgrades from one version to the next are tested.
+quote: src usr.sbin/sysupgrade/sysupgrade.8 84-85 | releases ship with the current key, the next key, and a collection of older keys.
+quote: src usr.sbin/sysupgrade/sysupgrade.8 37 | .Pa /home/_sysupgrade ,
+quote: src usr.sbin/sysupgrade/sysupgrade.8 97-99 | will complain if .Xr df 1 indicates insufficient space, and prevent the upgrade.
+reason: No claim rests on the options -4, -6, and -f. The text on the upgrade to the next release or snapshot, on the tested upgrade path, on /home/_sysupgrade, on the space in /usr, and on the keys of the next release is the same in both versions.
+
+== S-MAN-VIDEO1
+result: not compared, claim holds
+quote: xenocara app/video/video.1 142-144 | .It Fl q Query for encodings, frame sizes/rates, and controls. Display them and quit.
+reason: The page source of the release describes the option -q with the quoted text, which is the claim.
+
+== S-MAN-WSFB
+result: not compared, claim holds
+quote: xenocara driver/xf86-video-wsfb/man/wsfb.man 44-45 | .B wsfb is an
+quote: xenocara driver/xf86-video-wsfb/man/wsfb.man 46 | .BR __xservername__ (__appmansuffix__)
+quote: xenocara driver/xf86-video-wsfb/man/wsfb.man 47-49 | driver for OpenBSD and NetBSD wsdisplay framebuffer devices. This is a non-accelerated driver.
+reason: The page source of the release has the quoted sentence. The name of the X server is a placeholder in the source, which the build replaces; the installed page reads Xorg(1). The claim holds.
+
+== S-MAN-XBACKLIGHT
+result: not compared, claim holds
+quote: xenocara app/xbacklight/man/xbacklight.man 39-42 | .IP \-get Print out the current backlight brightness of each output with such a control. The brightness is represented as a percentage of the maximum brightness supported.
+reason: The page source of the release describes the option -get with the quoted text, which is the claim.
+
+== S-MAN-XENODM
+result: not compared, claim holds
+quote: xenocara app/xenodm/man/xenodm.man 350 | This specifies a program which is run (as root) before offering the
+quote: xenocara app/xenodm/man/xenodm.man 363 | This specifies a program which is run (as root) after the authentication
+quote: xenocara app/xenodm/man/xenodm.man 380 | This specifies a program which is run (as root) after the session terminates.
+quote: xenocara app/xenodm/man/xenodm.man 718 | It is run as root, so should be careful about security.
+quote: xenocara app/xenodm/man/xenodm.man 1014 | program is run as root when the user logs in.
+quote: xenocara app/xenodm/man/xenodm.man 1136 | Run as root, it contains commands that undo the effects of commands in
+quote: xenocara app/xenodm/man/xenodm.man 1027-1029 | In addition to any specified by .Ic DisplayManager.exportList , the following environment variables are passed:
+quote: xenocara app/xenodm/man/xenodm.man 1053-1054 | .Nm waits until this script exits before starting the user session.
+quote: xenocara app/xenodm/man/xenodm.man 488 | grabs the server and keyboard while reading the login name and password.
+quote: xenocara app/xenodm/man/xenodm.man 322-323 | This resource specifies the name of an user that will be logged in automatically, without displaying the xlogin widget.
+quote: xenocara app/xenodm/man/xenodm.man 588-592 | .It Ic DisplayManager. Ns Ar DISPLAY Ns Ic .listenTcp If set to .Cm true , enable the
+quote: xenocara app/xenodm/man/xenodm.man 601-602 | The default is .Cm false .
+reason: The page source of the release states each claim: the setup, startup, and reset programs run as root; the startup program receives the listed environment variables; xenodm waits for the startup program before the session; xenodm grabs the server and the keyboard while it reads the name and the password; the resource autoLogin signs in a named user without the login window. The statement of KOS-ARC-07 that the resource listenTcp is false by default is also in the release page, although the cell of the register does not list it.
+
+== S-MAN-XFT
+result: not compared, claim holds
+quote: xenocara lib/libXft/man/Xft.man 863 | 8 XftDrawString8 XftTextExtents8 XftTextRender8
+quote: xenocara lib/libXft/man/Xft.man 864 | 16 XftDrawString16 XftTextExtents16 XftTextRender16
+quote: xenocara lib/libXft/man/Xft.man 867 | 32 XftDrawString32 XftTextExtents32 XftTextRender32
+quote: xenocara lib/libXft/man/Xft.man 870 | UTF-8 XftDrawStringUtf8 XftTextExtentsUtf8 XftTextRenderUtf8
+quote: xenocara lib/libXft/man/Xft.man 891-892 | .B XftTextExtents8 computes the pixel extents on display
+quote: xenocara lib/libXft/man/Xft.man 894-899 | of no more than .I len glyphs of a .I string consisting of eight-bit characters when drawn with .IR font ,
+quote: xenocara lib/libXft/configure.ac 30 | AC_INIT([libXft], [2.3.9],
+reason: The page source of the release has a table with one drawing, one measuring, and one rendering function for each string encoding, and the quoted description of XftTextExtents8. The library of the release is libXft 2.3.9. The claims hold.
+
+== S-MAN-XIDLE
+result: not compared, claim holds
+quote: xenocara app/xidle/xidle.1 49-52 | will also run the program if it is sent a .Dv SIGUSR1 signal, or if the pointer sits in a corner of the screen for an amount of time.
+quote: xenocara app/xidle/xidle.1 53-55 | Signal and corner locking are always enabled, whether .Fl timeout is specified or not.
+quote: xenocara app/xidle/xidle.1 70 | Set the position to one of none, northwest, northeast, southwest, or southeast,
+quote: xenocara app/xidle/xidle.1 75-76 | Specify the full pathname of the program to run on any of the aforementioned events.
+quote: xenocara app/xidle/xidle.1 80-81 | is not specified, the default is .Xr xlock 1 .
+quote: xenocara app/xidle/xidle.1 84-88 | If .Fl timeout is not specified, .Nm won't run any program on inactivity.
+quote: xenocara app/xidle/xidle.1 146-148 | The maximum number of arguments for .Fl program , including the executable file, is currently set to 9.
+reason: The page source of the release has each quoted sentence of the claims, the option -no for the position none, xlock(1) as the default program, and the limit of 9 arguments in the section BUGS.
+
+== S-MAN-XORG
+result: not compared, claim holds
+quote: xenocara xserver/hw/xfree86/man/Xorg.man 249-250 | server log file. The default log file when running as root is .BI @logdir@/Xorg. n .log
+quote: xenocara xserver/configure.ac 442 | [ logdir="$localstatedir/log" ])
+quote: xenocara xserver/Makefile.bsd-wrapper 31 | CONFIGURE_ARGS= --localstatedir=/var --sysconfdir=/etc/X11 \
+quote: xenocara xserver/hw/xfree86/man/Xorg.man 56-58 | is the display number. This connection type is usually disabled by default, but may be enabled with the .B \-listen
+reason: The page source of the release names the log file with a placeholder for the directory. The build of the release sets the directory to /var/log, so the installed page names /var/log/Xorg.n.log, as KOS-ARC-08 states. The page says that the TCP connection type is usually disabled by default and is enabled with the option -listen. Both claims hold.
+
+== S-MAN-XQUERYKEYMAP
+result: not compared, claim holds
+quote: xenocara lib/libX11/man/XChangeKeyboardControl.man 142-145 | .B XQueryKeymap function returns a bit vector for the logical state of the keyboard, where each bit set to 1 indicates that the corresponding key is currently pressed down.
+quote: xenocara lib/libX11/man/XChangeKeyboardControl.man 67 | int XQueryKeymap\^(\^Display *\fIdisplay\fP, char \fIkeys_return\fP[32]\^);
+quote: xenocara lib/libX11/configure.ac 4 | AC_INIT([libX11], [1.8.13],
+reason: The page source of the release has the quoted sentence. The function has two arguments: the display connection, and the array in which it returns the result. The display connection is its only input. The library of the release is libX11 1.8.13. Limit: that any client connected to an X server can read the keys follows from the absence of any other input argument in this text; it was not observed on a running server.
+
+== S-MAN-XRANDR
+result: not compared, claim holds
+quote: xenocara app/xrandr/man/xrandr.man 90-92 | If invoked without any option, it will dump the state of the outputs, showing the existing modes for each of them, with a \&'+' after the preferred modes and a \&'*' after the current mode.
+quote: xenocara app/xrandr/man/xrandr.man 111-113 | .IP "\fB\-q\fP, \fB\-\-query" When this option is present, or when no configuration changes are requested, xrandr will display the current state of the system.
+reason: The page source of the release has both statements of the claims.
+
+== S-SRC-AMD64-MACHDEP
+result: differs, claim holds
+difference: Of the five files, machdep.c differs: the release has revision 1.314, the development tree 1.316. The later revisions register the GHCB for SEV-SNP guests and add a reset through the Reset Control register. The other four files are identical.
+quote: src sys/arch/amd64/amd64/machdep.c 1369 | /* Tell the hypervisor about our GHCB. */
+quote: src sys/arch/amd64/amd64/machdep.c 301 | printf("real mem = %lu (%luMB)\n", ptoa((psize_t)physmem),
+quote: src sys/arch/amd64/amd64/machdep.c 319 | printf("avail mem = %lu (%luMB)\n", ptoa((psize_t)uvmexp.free),
+quote: src sys/arch/amd64/amd64/identcpu.c 647 | printf(", patch %08llx", level);
+quote: src sys/arch/amd64/stand/efiboot/exec_i386.c 205 | "%s:/etc/firmware/amd/microcode_amd.bin",
+reason: The changed lines of machdep.c are in the early setup of encrypted guests and in the reset of the machine. No claim rests on them. The lines that print "real mem" and "avail mem" are in the release. The claims on the processor line, on the line bios0, and on the microcode file rest on files that are identical.
+
+== S-SRC-APMD
+result: differs, claim holds
+difference: Of the six files of the directory, apmd.c differs: the release has revision 1.113, the development tree 1.115, which ends the handling of a power event early when there is no battery or its state is unknown.
+quote: src usr.sbin/apmd/apmd.c 349 | logmsg(LOG_NOTICE, "system suspending");
+quote: src usr.sbin/apmd/apmd.c 389 | logmsg(LOG_NOTICE, "system hibernating");
+quote: src usr.sbin/apmd/apmd.c 408 | logmsg(LOG_NOTICE, "system resumed from sleep");
+quote: src usr.sbin/apmd/apmd.c 513 | openlog(__progname, LOG_CONS, LOG_DAEMON);
+quote: src etc/syslog.conf 4 | *.notice;auth,authpriv,cron,ftp,kern,lpr,mail,user.none	/var/log/messages
+reason: The added lines are in the automatic action on a low battery. The three messages, their priority, and the facility are the same in the release, and the default syslog.conf of the release writes notices of the daemon facility to /var/log/messages.
+
+== S-SRC-AUTOCONF
+result: differs, claim holds
+difference: The release has revision 1.98, the development tree 1.99, which initializes three queues statically and removes the function config_init.
+quote: src sys/kern/subr_autoconf.c 120 | config_init(void)
+quote: src sys/kern/subr_autoconf.c 313 | const char *msgs[3] = { "", " not configured\n", " unsupported\n" };
+reason: The difference is in the initialization of the lists of devices. The text " not configured" that the kernel prints for a device without a driver is the same in the release.
+
+== S-SRC-COMPILER-RT
+result: differs, claim holds
+difference: The three files of the src tree are identical. In the ports directory devel/llvm, 30 files differ or exist on one side only: the release still builds LLVM 21, version 23 is 23.1.2 in the release and 23.1.7 in the development tree, the development tree adds a flavor for the extraction of headers, and patches for lld and for code generation differ.
+quote: src gnu/lib/libclang_rt/Makefile 5-6 | SUBDIR+=ubsan_minimal
+quote: src gnu/llvm/compiler-rt/cmake/config-ix.cmake 936 | OS_NAME MATCHES "Android|Darwin|Linux|NetBSD|FreeBSD|Fuchsia|Windows")
+quote: ports devel/llvm/Makefile.inc 55 | -DLLVM_ENABLE_RUNTIMES="libcxx;libcxxabi;libunwind" \
+quote: ports devel/llvm/Makefile.inc 86 | PROJECTS ?=		clang;lld${LLDB_PROJ}
+quote: ports devel/llvm/Makefile 2 | SUBDIR +=	21
+search: ports devel/llvm/Makefile.inc | (?i)compiler.rt | 0
+search: src gnu/llvm/compiler-rt/lib/fuzzer/FuzzerPlatform.h | (?i)openbsd | 0
+reason: The claims on the base system rest on files that are identical. For the ports, the release names the same runtimes and projects as the development tree, and compiler-rt is not among them. None of the differing files of the ports changes the list of the runtimes or of the projects.
+
+== S-SRC-DBUPDATE
+result: absent from the release
+difference: The file usr.sbin/dbupdate/dbupdate.sh, like its whole directory, exists in the development tree and not in the release archive. Erratum 005 of 2026-10-23 adds it to OpenBSD 8.0.
+search: src usr.sbin/Makefile | dbupdate | 0
+search: src distrib/sets/lists/base/mi | dbupdate | 0
+quote: errata 005_dbupdate.patch 184 | [[ $(id -u) -ne 0 ]] && echo $PROG: need root privileges && exit 1
+quote: errata 005_dbupdate.patch 186 | CACHE=/var/dbupdate
+quote: errata 005_dbupdate.patch 188 | PUBKEY=/etc/signify/openbsd-${R}-base.pub
+quote: errata 005_dbupdate.patch 193-194 | https://ftp.openbsd.org/pub/OpenBSD/dbupdates/$R/SHA256.sig
+quote: errata 005_dbupdate.patch 209 | signify -C -q -p "${PUBKEY}" -x out-SHA256.sig
+search: errata 005_dbupdate.patch | ^\+.*installurl | 0
+reason: OpenBSD 8.0 as released has no dbupdate. The program is part of OpenBSD 8.0 with its errata. On the script of the patch, every claim holds: the test for root, the retrieval of the checksum list from the fixed host ftp.openbsd.org with ftp(1), the verification with signify -C and the base key of the release, no use of installurl(5), and the cache in /var/dbupdate.
+errata: 005_dbupdate.patch | The patch adds the script. The claims hold on the text of the patch.
+
+== S-SRC-DHCPLEASED
+result: differs, claim holds
+difference: The five named files are identical. In the directory, engine.c differs: the release has revision 1.70, the development tree 1.72, which rejects host and domain names that are not valid and simplifies the removal of a timer.
+quote: src sbin/dhcpleased/engine.c 1 | engine.c,v 1.70 2026/08/26 17:25:13 florian
+quote: src sbin/dhcpleased/bpf.c 135 | int			 flag = 1, fildrop = BPF_FILDROP_CAPTURE;
+quote: src sbin/dhcpleased/dhcpleased.c 905 | shutdown(udpsock, SHUT_RD);
+reason: The claims are about the sockets and the use of bpf(4), which are in the five named files, and these are identical. engine.c parses the replies and holds the state of the leases. Its changes do not touch a socket.
+
+== S-SRC-ETC
+result: differs, claim does not hold
+difference: Of the seven files, group and master.passwd differ: the development tree adds the account and the group _ypbind and the group wscons. The example doas.conf and the files sysctl.conf and ttys of amd64 and arm64 are identical.
+quote: src etc/group 88 | _rtrd:*:121:
+quote: src etc/master.passwd 68 | _rtrd:*:121:121::0:0:RPKI-to-Router Daemon:/var/empty:/sbin/nologin
+search: src etc/group | ^(wscons|_ypbind): | 0
+quote: src etc/examples/doas.conf 14 | permit keepenv :wheel
+quote: src etc/Makefile 54 | EXAMPLES_600=bgpd.conf doas.conf dvmrpd.conf eigrpd.conf hostapd.conf \
+quote: src etc/etc.amd64/ttys 12 | ttyC5	"/usr/libexec/getty std.9600"	vt220	on  secure
+quote: src etc/etc.amd64/ttys 6 | console	"/usr/libexec/getty std.9600"	vt220	off secure
+search: src etc/group | :122: | 0
+search: src etc/master.passwd | :122:122: | 0
+reason: The stated claims are about doas.conf and ttys, and these files are identical. In the release, doas.conf is installed as an example only and permits the group wheel, the console entry is marked secure, and the login program is on for ttyC0 to ttyC3 and ttyC5 on amd64. No stated claim rests on the account _ypbind or on the group wscons. The release has no group wscons: a statement that needs this group does not hold for the release, and such a statement is covered by S-SRC-LOGIN-CAP and S-SRC-LOGIN-WSCONS. One part of the claim, the default contents of configuration files that the documents name, does not hold in one point: ADR-0021 takes from the entry that the accounts of the base system use the identifiers 0 to 122 and 32767. In the release the highest identifier below 32766 is 121. The account and the group _ypbind with the identifier 122 are in the development tree only.
+fails: default contents of configuration files that the documents name (the range of the identifiers of the base system: 0 to 121 in the release, not 0 to 122) | ADR-0008, ADR-0017, ADR-0021, ADR-0027, ADR-0028, ADR-0032, KOS-ARC-02, KOS-ARC-05, KOS-ARC-06, KOS-SEC-01, KOS-SEC-03, KOS-SEC-04
+
+== S-SRC-ETC-DIST
+result: differs, claim holds
+difference: Both files differ. The release has revision 1.495 of etc/Makefile, which still installs /etc/fbtab, and revision 1.326 of 4.4BSD.dist. The development tree has 1.496 and 1.329: it removes fbtab and adds the directories /var/db/run, /var/db/dbupdate, and a directory snmpd.
+quote: src etc/Makefile 99 | cat fbtab.head etc.${MACHINE}/fbtab fbtab.tail > ${DESTDIR}/etc/fbtab && \
+quote: src etc/Makefile 108 | ${INSTALL} -c -o root -g wheel -m 600 pf.conf ${DESTDIR}/etc
+quote: src etc/Makefile 95-98 | chmod 644 ${DESTDIR}/etc/examples/sysctl.conf
+quote: src etc/mtree/4.4BSD.dist 23 | hotplug
+quote: src etc/mtree/4.4BSD.dist 81 | login.conf.d		mode=0755
+search: src etc/mtree/4.4BSD.dist | dbupdate | 0
+reason: The lines on pf.conf with mode 600, on the sample sysctl.conf under /etc/examples, and on the directories hotplug and login.conf.d below /etc are the same in the release. The changed lines are about fbtab and about directories below /var, and no claim rests on them.
+
+== S-SRC-ETC-MAKEFILE
+result: differs, claim holds
+difference: Both files differ. etc/Makefile: the release has revision 1.495, which still installs /etc/fbtab; the development tree has 1.496. distrib/amd64/iso/Makefile: the release has revision 1.51 with FSSIZE 1638400; the development tree has 1.52 with FSSIZE 1740800.
+quote: src distrib/amd64/iso/Makefile 4 | FSSIZE=		1638400
+quote: src etc/Makefile 270-271 | echo $@ must be called by root >&2; \
+quote: src etc/Makefile 299 | cksum -a sha256 BUILDINFO INSTALL.`arch -ks` \
+quote: src distrib/amd64/iso/Makefile 54 | # XXX no SHA256.sig
+quote: src distrib/amd64/iso/Makefile 30 | vnconfig -v ${FS} > vnd
+search: src etc/Makefile | signify -S|SHA256\.sig | 0
+reason: The targets do-release and sha are the same in the release: do-release stops unless it is called by root, and sha writes the file SHA256 with cksum and makes no signature. The image Makefile of the release carries the comment that there is no SHA256.sig and uses vnconfig and mount, which need root on an OpenBSD host. The differences are the installation of fbtab and the size of the image.
+
+== S-SRC-EXT2FS
+result: differs, claim holds
+difference: ext2fs.h is identical. ext2fs_vfsops.c: the release has revision 1.123, the development tree 1.124, which initializes the variable error in ext2fs_mount.
+quote: src sys/ufs/ext2fs/ext2fs_vfsops.c 163 | int error, flags;
+quote: src sys/ufs/ext2fs/ext2fs_vfsops.c 1108-1109 | printf("ext4fs: only read-only support right now\n");
+quote: src sys/ufs/ext2fs/ext2fs_vfsops.c 1098 | mask = tmp & ~(EXT2F_INCOMPAT_SUPP | EXT4F_RO_INCOMPAT_SUPP);
+reason: The one changed line is the initialization of a variable. The check of the feature flags in e2fs_sbcheck, which decides what mounts and what mounts read-only, is the same in the release.
+
+== S-SRC-FW-UPDATE
+result: differs, claim holds
+difference: patterns.c is identical. fw_update.sh: the release has revision 1.74, the development tree 1.75, which adds the options -4 and -6 and passes them to ftp(1).
+quote: src usr.sbin/fw_update/fw_update.sh 560 | echo "usage: ${0##*/} [-adFlnv] [-D path] [-p path] [driver | file ...]"
+quote: src usr.sbin/fw_update/fw_update.sh 539 | "${DMESG:-/var/run/dmesg.boot}")
+quote: src usr.sbin/fw_update/fw_update.sh 556 | FWPUB_KEY=${DESTDIR}/etc/signify/openbsd-${_version}-fw.pub
+quote: src usr.sbin/fw_update/fw_update.sh 244 | signify -qVep "$FWPUB_KEY" -x "$_sig" -m "$CFILE" \
+quote: src usr.sbin/fw_update/fw_update.sh 596-597 | if ! "$INSTALL" || "$LIST"; then
+reason: The difference is the choice of the address family for the retrieval. The options -l, -F, and -p, the use of /var/run/dmesg.boot, the key file, the verification with signify(1), and the test for root are the same in the release.
+
+== S-SRC-GENERIC-AMD64
+result: differs, claim holds
+difference: The release has revision 1.540, the development tree 1.545. The release still has the option NTFS and the device safte. The development tree removes both and adds the devices uncm and mwx.
+quote: src sys/arch/amd64/conf/GENERIC 21 | option		NTFS		# NTFS support
+quote: src sys/arch/amd64/conf/GENERIC 481 | safte*	at scsibus?			# SCSI accessed fault-tolerant encl
+quote: src sys/arch/amd64/conf/GENERIC 229 | xhci*	at pci?			# eXtensible Host Controller
+quote: src sys/arch/amd64/conf/GENERIC 292 | umass*	at uhub?		# USB Mass Storage devices
+quote: src sys/arch/amd64/conf/GENERIC 402 | inteldrm*	at pci? 	# Intel i915, i945 DRM driver
+quote: src sys/arch/amd64/conf/GENERIC 440 | efifb0		at mainbus?		# EFI Framebuffer
+quote: src sys/arch/amd64/conf/GENERIC 658 | azalia*	at pci?				# High Definition Audio
+quote: src sys/arch/amd64/conf/GENERIC 723-727 | viornd*		at virtio?	# Virtio entropy device
+quote: src sys/arch/amd64/conf/GENERIC 731 | #viogpu*	at virtio?	# VirtIO GPU device
+reason: Every device that the claim names as enabled is enabled in the release, and viogpu is disabled by a comment. The line numbers of the claim are those of the development tree. In the release, xhci is on line 229, not 228, and the lines for umass, ums, and ukbd are 292 to 304, not 291 to 304, because the release has the line of the option NTFS above them. The other line numbers are the same in the release.
+
+== S-SRC-GENERIC-ARM64
+result: differs, claim holds
+difference: The release has revision 1.318, the development tree 1.320, which adds five drivers: qcgcc, qcgeniqup, islchg, sampdic, and hpec.
+quote: src sys/arch/arm64/conf/GENERIC 359 | qcdwusb*	at fdt?
+quote: src sys/arch/arm64/conf/GENERIC 172 | apldrm*		at fdt?
+quote: src sys/arch/arm64/conf/GENERIC 159 | aplaudio*	at fdt?
+quote: src sys/arch/arm64/conf/GENERIC 97 | bwfm*		at sdmmc?	# Broadcom FullMAC
+quote: src sys/arch/arm64/conf/GENERIC 433 | qwx*		at pci?			# Qualcomm 802.11ax
+search: src sys/arch/arm64/conf/GENERIC | (?i)vc4|v3d | 0
+reason: The added drivers are for clocks, serial engines, and charger and controller chips of other hardware. They are not drivers for Apple Silicon or Raspberry Pi hardware, not graphics or audio drivers, and not wireless drivers. The lines for the Apple and Broadcom drivers and for the wireless drivers are the same in the release, and the release has no line for a graphics driver of the Raspberry Pi.
+
+== S-SRC-GNU
+result: differs, claim holds
+difference: gnu/README is identical. In the directory gnu, 21 files differ and one file exists in the development tree only: parts of gcc for alpha and m88k, lld and the RISC-V driver of clang, generated lexers and two source files of binutils, generated documentation of CVS, and a test input of LLVM.
+quote: src gnu/README 6-7 | rules, i.e.  licences other than BSD.
+quote: src gnu/usr.bin/Makefile 28 | SUBDIR+=	perl texinfo
+quote: src gnu/usr.bin/Makefile 17 | SUBDIR+=	cvs
+quote: src gnu/lib/Makefile 5 | SUBDIR+=libclang_rt libcompiler_rt libexecinfo libiberty libreadline
+quote: src gnu/usr.sbin/Makefile 3 | SUBDIR+=	mkhybrid
+reason: The claim is about which components the directory contains. The release has the same directories for binutils, CVS, texinfo, readline, libiberty, mkhybrid, Perl, and LLVM, and the same README. The differing files are changes inside these components and do not add or remove a component.
+
+== S-SRC-HIBERNATE
+result: differs, claim holds
+difference: subr_hibernate.c and apm.8 are identical. softraid.c: the release has revision 1.440, the development tree 1.441, which initializes the list sr_hotplug_callbacks statically.
+quote: src sys/dev/softraid.c 175 | struct			sr_hotplug_list_head	sr_hotplug_callbacks;
+quote: src sys/dev/softraid.c 5079 | sr_hibernate_io(dev_t dev, daddr_t blkno, vaddr_t addr, size_t size, int op, void *page)
+quote: src usr.sbin/apm/apm.8 99 | System memory is saved to disk (swap space)
+reason: The one changed declaration is not part of the hibernation code. The routine sr_hibernate_io is in the release, and the claims on apm(8) and on the kernel code of hibernation rest on files that are identical.
+
+== S-SRC-IFCONFIG
+result: differs, claim holds
+difference: if_media.h is identical. ifconfig.c: the release has revision 1.482, the development tree 1.486. The later revisions collect the WPA commands and apply them together, accept the key management value sha256-802.1x, and print it separately in the scan output.
+quote: src sbin/ifconfig/ifconfig.c 2860 | fputs(",802.1x", stdout);
+quote: src sbin/ifconfig/ifconfig.c 2428 | fputs(",wpa3", stdout);
+quote: src sbin/ifconfig/ifconfig.c 2432 | fputs(",wpa2", stdout);
+quote: src sbin/ifconfig/ifconfig.c 2435 | fputs(",wpa1", stdout);
+quote: src sbin/ifconfig/ifconfig.c 2525 | printf(" chan %u", channel.i_channel);
+quote: src sbin/ifconfig/ifconfig.c 2532 | printf(" bssid %s", ether_ntoa(&ea));
+quote: src sys/net/if_media.h 989 | { "no network", "active" } },				\
+reason: The changed lines set WPA parameters and print the key management of a scan result. The status words, the words chan and bssid of the wireless line, and the flags wpa1, wpa2, and wpa3 of the scan output are the same in the release. In the release a scan result shows "802.1x" for both key management values of 802.1X; the claim does not name this flag.
+
+== S-SRC-IFCONFIG-WLAN
+result: differs, claim holds
+difference: Both files differ. ifconfig.c: release 1.482, development tree 1.486. ifconfig.8: release 1.414, development tree 1.417. The later revisions collect the WPA commands and apply them together, add the key management value sha256-802.1x, print it separately in the scan output, and describe that the WPA commands enable WPA.
+quote: src sbin/ifconfig/ifconfig.c 2122 | else if (strcasecmp(str, "802.1x") == 0)
+search: src sbin/ifconfig | sha256-802\.1x | 0
+quote: src sbin/ifconfig/ifconfig.c 2860 | fputs(",802.1x", stdout);
+quote: src sbin/ifconfig/ifconfig.c 2277 | if (pkcs5_pbkdf2(val, passlen, nwid.i_nwid, nwid.i_len,
+quote: src sbin/ifconfig/ifconfig.8 1342-1343 | The key can be given using either a passphrase or a full length hex key,
+quote: src sbin/ifconfig/ifconfig.8 1150-1151 | or a series of hexadecimal digits up to 64 digits preceded by
+quote: src sbin/ifconfig/ifconfig.c 2428 | fputs(",wpa3", stdout);
+reason: The forms of the network name and of the key, the derivation of the key from the passphrase and the network name, and the classes wep, wpa1, wpa2, wpa3, and 802.1x of the scan output are the same in the release. The release differs in one point that the claim does not name: ifconfig(8) of the release does not know the key management value sha256-802.1x, neither as input nor as a class of the scan output. A statement that names this value as accepted does not hold for the release.
+
+== S-SRC-IMG-AMD64
+result: differs, claim holds
+difference: Of the seven files of the directory, two differ. iso/Makefile: release 1.51 with FSSIZE 1638400, development tree 1.52 with FSSIZE 1740800. ramdisk_cd/list: release 1.6, development tree 1.7, which adds seven firmware files of rge(4) to the installation kernel.
+quote: src distrib/amd64/iso/Makefile 4 | FSSIZE=		1638400
+quote: src distrib/amd64/ramdisk_cd/list 82 | COPY	${DESTDIR}/etc/firmware/bnx-xi90-rv2p	etc/firmware/bnx-xi90-rv2p
+quote: src distrib/amd64/iso/Makefile 31 | fdisk -yi -l ${FSSIZE} -b ${MSDOSSIZE} -f ${DESTDIR}/usr/mdec/mbr `cat vnd`
+quote: src distrib/amd64/iso/Makefile 35-36 | cp ${EFIBOOT} ${MOUNT_POINT}/efi/boot
+quote: src distrib/amd64/iso/Makefile 41-42 | ${DESTDIR}/usr/mdec/biosboot ${MOUNT_POINT}/boot
+quote: src distrib/amd64/iso/Makefile 54 | # XXX no SHA256.sig
+reason: The steps that build the image are the same in the release: fdisk with the mbr program and an EFI system partition, the boot loader copied to that partition, installboot with biosboot, the sets copied with the file SHA256 and without SHA256.sig. The differences are the size of the image and firmware files in the installation kernel. With the value of the release, the image has 1638400 + 960 sectors of 512 bytes, which is 839352320 bytes.
+
+== S-SRC-INSTALL-SUB
+result: differs, claim holds
+difference: The release has revision 1.1292 of the script, the development tree 1.1294. Two lines differ apart from the revision line, and the line numbers are the same in both: line 234, where the later revision quotes the subject of the mail with the function quote, and line 3315, where the later revision requires a space before the mount point in the pattern that inserts wxallowed.
+quote: src distrib/miniroot/install.sub 2 | install.sub,v 1.1292 2026/09/19 19:52:10 dgl
+quote: src distrib/miniroot/install.sub 234 | ( /usr/bin/mail -s '$_subject' root <$_ufn && rm $_ufn ) >/dev/null 2>&1 &
+quote: src distrib/miniroot/install.sub 3315 | sed -i "s#\(${_mp:-/} ffs rw\)#\1,wxallowed#" /tmp/i/fstab
+quote: src distrib/miniroot/install.sub 230 | chmod 600 $_ufn
+quote: src distrib/miniroot/install.sub 3051 | prep_root_mail /tmp/i/$MODE.resp "$(hostname) $MODE response file"
+quote: src distrib/miniroot/install.sub 3053-3057 | err_exit "$MODE.site failed"
+quote: src distrib/miniroot/install.sub 3079 | $AI && >/tmp/ai/ai.done
+quote: src distrib/miniroot/install.sub 2827 | umount -f /mnt2 >/dev/null 2>&1
+quote: src distrib/miniroot/install.sub 3029 | DESTDIR=/mnt /mnt/usr/sbin/fw_update
+quote: src distrib/miniroot/install.sub 2941 | /mnt/sbin/swapctl -a /dev/$SWAPDEV >/dev/null 2>&1
+quote: src distrib/miniroot/install.sub 902 | echo '<provided>'
+quote: src distrib/miniroot/install.sub 3406 | uline="${ADMIN}:${_encr}:1000:1000:staff:0:0:${ADMIN_NAME}:$_home:/bin/ksh"
+quote: src distrib/miniroot/install.sub 3409 | echo $ADMIN >/mnt/root/.forward
+quote: src distrib/miniroot/install.sub 455-457 | err_exit "Autopartitioning failed."
+quote: src distrib/miniroot/install.sub 3720 | cp $AI_RESPFILE /tmp/ai/ai.conf || exit
+quote: src distrib/miniroot/install.sub 3602 | dmesgtail >$DMESGBOOT
+quote: src distrib/miniroot/install.sub 2975 | mkdir -p /mnt/usr/{src,{,x}obj} && (
+quote: src distrib/miniroot/install.sub 3486 | rm -f /mnt/bsd.upgrade /mnt/auto_upgrade.conf
+quote: src distrib/miniroot/install.sub 3514 | [[ -f /mnt/bsd.upgrade && -f /mnt/auto_upgrade.conf ]]
+quote: src distrib/miniroot/install.sub 3159 | bioctl -Cforce -cC -l${_chunk}a $_args softraid0 >/dev/null
+quote: src distrib/miniroot/install.sub 3684 | DEFAULTSETS="${MDSETS:-bsd bsd.rd} $SETS"
+quote: src distrib/miniroot/install.sub 2989 | chmod og-rwx /mnt/bsd{,.mp,.rd} 2>/dev/null
+quote: src distrib/miniroot/install.sub 3003 | echo "/usr/sbin/sysmerge -b" >>/mnt/etc/rc.sysmerge
+quote: src distrib/miniroot/install.sub 2668 | "$HTTP_PROTO://ftplist1.openbsd.org/cgi-bin/ftplist.cgi?dbversion=1" \
+quote: src distrib/miniroot/install.sub 3347 | "$HTTP_PROTO://ftplist1.openbsd.org/cgi-bin/ftpinstall.cgi?dbversion=1&$_i" \
+quote: src distrib/miniroot/install.sub 3665 | HTTP_PROTO=https
+search: src distrib/miniroot/install.sub | bioctl | 5
+reason: The two changed lines do not change what a claim states. In the release, the list of answers is also copied with mode 600 and mailed to root at the first start; only the quoting of the subject differs. In the release, wxallowed is also inserted after rw for the filesystem of /usr/local; the pattern of the release has no space before the mount point, so it can also match a mount point that ends with the same text. Every line range that the claim cites was read in the release and has the same numbers and the same text as in the development tree, and the word bioctl occurs on lines 309, 310, 315, 3126, and 3159 only. Limit: the claims on what happens during an installation were judged on the text of the script, not on a run.
+
+== S-SRC-INSTALL-SUB-HN
+result: differs, claim holds
+difference: The release has revision 1.1292 of the script, the development tree 1.1294. The two changed lines are the quoting of a mail subject (line 234) and the pattern that inserts wxallowed (line 3315).
+quote: src distrib/miniroot/install.sub 2 | install.sub,v 1.1292 2026/09/19 19:52:10 dgl
+quote: src distrib/miniroot/install.sub 1427 | chmod 640 $_hn
+quote: src distrib/miniroot/install.sub 1076 | chmod 640 $_hn_vd $_hn
+reason: The lines that write the hostname.if(5) files and set their mode to 640 are the same in the release. The changed lines are in other functions.
+
+== S-SRC-KERN-EXEC
+result: differs, claim holds
+difference: Both files differ. kern_exec.c: release 1.275, development tree 1.276, which records the set-ID bits and the readability of the program in ep_execmode. kern_fork.c: release 1.280, development tree 1.281, which holds a reference to the new process until fork1 returns.
+quote: src sys/kern/kern_exec.c 205-209 | /* SUID programs may not be started with execpromises */
+quote: src sys/kern/kern_exec.c 652-654 | if (pr->ps_flags & PS_EXECPLEDGE) {
+quote: src sys/kern/kern_exec.c 660-661 | unveil_destroy(pr);
+quote: src sys/kern/kern_fork.c 251 | unveil_copy(parent, pr);
+quote: src sys/kern/kern_fork.c 480 | nanouptime(&pr->ps_start);
+reason: The lines of the claims are the same in the release: the check that refuses set-ID programs under execution promises, the clearing of the pledge and unveil state on execve without execution promises, and the copy of the unveil state on fork. In the release they are on lines 205 to 209 and 652 to 662 of kern_exec.c and on line 251 of kern_fork.c. The added lines are next to the first check and in the later part of fork1 and do not change these three points.
+
+== S-SRC-KERN-INFO
+result: differs, claim holds
+difference: Both files differ. kern_sysctl.c: release 1.497, development tree 1.506; the later revisions move the cases for the host name, the domain name, the security level, and three statistics out of the locked part, add a check of the length to sysctl_proc_args, and reorder the checks of the process map. subr_autoconf.c: release 1.98, development tree 1.99, which initializes three queues statically.
+quote: src sys/kern/kern_sysctl.c 541-545 | case KERN_CONSBUF:
+quote: src sys/kern/kern_sysctl.c 542 | if ((error = suser(p)))
+quote: src sys/kern/kern_sysctl.c 545 | case KERN_MSGBUF: {
+quote: src sys/kern/subr_autoconf.c 313 | const char *msgs[3] = { "", " not configured\n", " unsupported\n" };
+reason: The cases KERN_CONSBUF and KERN_MSGBUF are the same in the release: the console buffer needs the superuser, and the message buffer is read without this check. The difference shows these lines only as unchanged context of an added block. The text " not configured" is the same in the release.
+errata: 032_sysvmin.patch | The patch changes two lines of the function sysctl_sysvipc of kern_sysctl.c. No claim rests on that function.
+
+== S-SRC-KERN-SYSCTL
+result: differs, claim holds
+difference: The release has revision 1.497, the development tree 1.506. The later revisions move the cases for the host name, the domain name, the security level, and three statistics out of the locked part, add a check for a length of zero to sysctl_proc_args, and reorder the checks of the process map.
+quote: src sys/kern/kern_sysctl.c 2201-2204 | (vpr->ps_ucred->cr_uid != cp->p_ucred->cr_uid &&
+quote: src sys/kern/kern_sysctl.c 2201 | /* Only owner or root can get env */
+quote: src sys/kern/kern_sysctl.c 2255 | /* -1 to have space for a terminating NUL */
+quote: src sys/kern/kern_sysctl.c 665-666 | if (!cpu_is_online(ci))
+quote: src sys/kern/kern_sysctl.c 674-675 | cp_time[i] /= n;
+quote: src sys/sys/sched.h 81-86 | #define CP_SPIN		3
+quote: src sys/kern/kern_sysctl.c 915-918 | case HW_SERIALNO: if (hw_serial) return (sysctl_rdstring(oldp, oldlenp, newp, hw_serial));
+reason: In the release, the check of the user ID in sysctl_proc_args applies to the two environment requests only, as in the development tree, and kern.cp_time is the sum over the online processors divided by their count. The one change inside sysctl_proc_args is the added test for a length of zero, which is after the check and is no check of the caller. The function is on lines 2149 to 2280 of the release, not on the lines that the entry names for the development tree. The order of the states and the increment by the statistics clock are in sys/sys/sched.h and sys/kern/kern_clock.c, which the entry does not name; the order of the states was read in the release. The second cited range, on the serial number and the UUID of the machine, has the same text in the release in lines 915 to 924.
+errata: 032_sysvmin.patch | The patch changes two lines of the function sysctl_sysvipc of kern_sysctl.c. No claim rests on that function.
+
+== S-SRC-KERNCONF
+result: differs, claim does not hold
+difference: sys/conf/GENERIC is identical. Of the fourteen files sys/arch/*/conf/GENERIC, nine differ. In the release, the files of amd64 and i386 have the line "option NTFS", which the development tree removed. The other differences are the removed device safte, added drivers (uncm, mwx, five drivers on arm64, frame buffer drivers on hppa), and revision lines.
+quote: src sys/arch/amd64/conf/GENERIC 21 | option		NTFS		# NTFS support
+quote: src sys/arch/i386/conf/GENERIC 21 | option		NTFS		# NTFS support
+quote: src sys/conf/files 837 | file ntfs/ntfs_vfsops.c			ntfs
+quote: src sys/conf/GENERIC 35 | option		MFS		# memory file system
+search: src sys/conf/GENERIC | (?i)union|overlay|exfat|COMPAT_ | 0
+search: src sys/arch/amd64/conf/GENERIC | (?i)union|overlay|exfat|COMPAT_(LINUX|FREEBSD) | 0
+reason: The claim "no NTFS support" does not hold for the release: the standard kernels of amd64 and i386 of OpenBSD 8.0 are built with the option NTFS. The development tree removed this option after the release (amd64 GENERIC 1.545, i386 GENERIC 1.869). The other claims hold: the release has the memory filesystem, and no union or overlay filesystem, no exFAT, and no binary compatibility option for other operating systems in sys/conf/GENERIC and in the file of amd64. The entry S-MAN-MOUNT-NTFS, whose page is identical, states that no GENERIC kernel enables the NTFS code; this rests on the same search and does not hold for the release either.
+fails: no NTFS or exFAT support (the part on NTFS: the amd64 and i386 kernels of the release have the option NTFS) | ADR-0012, ADR-0023, KOS-ARC-02, KOS-ARC-05, KOS-REQ-02, KOS-REQ-03, KOS-SEC-01
+
+== S-SRC-LOCAL-SOCKETS
+result: differs, claim holds
+difference: Two of the eight locations differ. The release has revision 1.113 of usr.sbin/apmd/apmd.c; the development tree adds a check of the battery state before the automatic action. The release has revision 1.697 of usr.sbin/smtpd/smtpd.h; the development tree changes the size constant of host name buffers and the type of one function argument.
+quote: src usr.sbin/apmd/apmd.c 621-622 | autolimit > (int)pinfo.battery_life) {
+quote: src usr.sbin/apmd/apmd.c 205 | sock = socket(AF_UNIX, SOCK_STREAM | SOCK_CLOEXEC, 0);
+quote: src usr.sbin/smtpd/smtpd.h 128 | char hostname[HOST_NAME_MAX+1];
+quote: src usr.sbin/smtpd/smtpd.h 56 | #define SMTPD_SOCKET "/var/run/smtpd.sock"
+reason: The claim rests on the lines that create and name the local sockets. The differences are in the handling of the battery state of apmd and in buffer sizes of smtpd. The socket of apmd and the socket path of smtpd are the same in both versions, and the other six locations are identical.
+
+== S-SRC-LOGIN-CAP
+result: differs, claim does not hold
+difference: The three src files differ. The release has revision 1.21 of include/login_cap.h, revision 1.51 of lib/libc/gen/login_cap.c, and an etc/group without the group wscons. The development tree adds the flag LOGIN_SETWSCONSGROUP (login_cap.h 1.22), the code that appends the group 32765 to the groups of a session (login_cap.c 1.52), and the groups _ypbind and wscons. The Xenocara file was not compared.
+quote: src include/login_cap.h 58-60 | #define LOGIN_SETXDGENV 0x0200 /* Set XDG environment variables */
+search: src include/login_cap.h | LOGIN_SETWSCONSGROUP | 0
+quote: src lib/libc/gen/login_cap.c 711 | if (initgroups(pwd->pw_name, pwd->pw_gid) == -1) {
+search: src lib/libc/gen/login_cap.c | (?i)wscons | 0
+search: src etc/group | ^wscons: | 0
+quote: src etc/group 89-90 | nobody:*:32767:
+quote: xenocara app/xenodm/xenodm/session.c 337-338 | LOGIN_SETALL|LOGIN_SETXDGENV) == -1) {
+search: xenocara app/xenodm/xenodm/session.c | (?i)wscons | 0
+reason: The claim is a statement about the development tree, and it says itself that the flag is later than the 8.0 release. The release confirms this: it has no flag LOGIN_SETWSCONSGROUP, setusercontext(3) sets the groups with initgroups(3) only, etc/group has no group wscons, and xenodm of the release calls setusercontext(3) with LOGIN_SETALL and LOGIN_SETXDGENV only. All three parts of the claim (the flag, the group, the use in xenodm) rest on text that only the development state has. None of them is a fact of OpenBSD 8.0, and the claim does not present them as such. In the release a console session receives no additional group. The result is "does not hold" because the claim is no fact of OpenBSD 8.0. The register marks it as later than the release, and no document presents it as a fact of the release.
+fails: The development tree has a setusercontext(3) flag that appends the group wscons to the groups of a session; xenodm on master sets it for a session on a wscons console. (a statement on the development state, marked as such in the register) | KOS-SEC-03
+
+== S-SRC-LOGIN-WSCONS
+result: differs, claim does not hold
+difference: lib/libutil/login_wscons.c exists in the development tree only. The release has revision 1.51 of lib/libc/gen/login_cap.c; revision 1.52 of the development tree adds the group wscons to the groups of a session when the flag LOGIN_SETWSCONSGROUP is set.
+search: src lib/libutil | (?i)login_wscons | 0
+quote: src lib/libc/gen/login_cap.c 711-712 | syslog(LOG_ERR, "initgroups(%s,%u): %m",
+search: src lib/libc/gen/login_cap.c | (?i)wscons | 0
+search: src include/login_cap.h | LOGIN_SETWSCONSGROUP | 0
+reason: The claim says that the interface entered the base system after the 8.0 release. The release confirms this: the directory lib/libutil of the release has no file login_wscons.c and no line that names it, and login_cap.c of the release has no code for the group wscons. The interface and its use at login are not facts of OpenBSD 8.0, and the claim does not present them as such. A statement that treats this interface as part of the 8.0 release would not be covered by this entry. The result is "does not hold" because the claim is no fact of OpenBSD 8.0. The register marks it as later than the release, and no document presents it as a fact of the release.
+fails: The device access interface for console sessions that entered the base system after the 8.0 release, and its use at login. (a statement on the development state, marked as such in the register) | ADR-0009, ADR-0010, ADR-0011, ADR-0016, KOS-ARC-04
+
+== S-SRC-MAKEDEV
+result: differs, claim holds
+difference: The release has revision 1.124 of etc/MAKEDEV.common. Revision 1.127 of the development tree changes the nodes of wskbd, wsmouse, wsmux, dri, ujoy, and video from mode 600 (ujoy: 444) to mode 660 (ujoy: 440) with the group wscons.
+quote: src etc/MAKEDEV.common 437 | _mkdev(bio, bio, {-M bio c major_bio_c 0 600-})dnl
+quote: src etc/MAKEDEV.common 448 | _mkdev(pf, {-pf-}, {-M pf c major_pf_c 0 600-})dnl
+quote: src etc/MAKEDEV.common 252 | M r${nam}a c $chr $n 640 operator
+quote: src etc/MAKEDEV.common 423-424 | M apmctl c major_apm_c 8 644-})dnl
+quote: src etc/MAKEDEV.common 432 | _mkdev(vi, video*, {-M video$U c major_vi_c $U 600
+reason: The lines of bio, pf, apm, and of the raw devices with mode 640 and group operator are the same in the release, at the same line numbers. The changed lines are those of the input, graphics, joystick, and video nodes, on which no claim of this entry rests.
+
+== S-SRC-MAKEDEV-NODES
+result: differs, claim holds
+difference: The release has revision 1.124 of etc/MAKEDEV.common, not revision 1.127 that the entry names. The development tree changes the nodes of wskbd, wsmouse, wsmux, dri, ujoy, and video to mode 660 (ujoy: 440) with the group wscons and the owner root.
+quote: src etc/MAKEDEV.common 448 | _mkdev(pf, {-pf-}, {-M pf c major_pf_c 0 600-})dnl
+quote: src etc/MAKEDEV.common 437 | _mkdev(bio, bio, {-M bio c major_bio_c 0 600-})dnl
+quote: src etc/MAKEDEV.common 517 | _mkdev(pci, pci*, {-M pci$U c major_pci_c $U 600
+quote: src etc/MAKEDEV.common 521 | _mkdev(hotplug, hotplug, {-M hotplug c major_hotplug_c $U 400-})dnl
+quote: src etc/MAKEDEV.common 432 | _mkdev(vi, video*, {-M video$U c major_vi_c $U 600
+quote: src etc/MAKEDEV.common 340-342 | M dri/renderD$r c major_dri_c $r 600
+search: src etc/MAKEDEV.common | wscons root | 0
+reason: The documents cite this entry for the nodes of pf, bio, pci, and hotplug. Their lines are the same in the release: mode 600 for pf, bio, and pci, and mode 400 for hotplug. The changed lines are not among them. For the named fact of VT-039: in the release the video nodes have mode 600 and no group or owner argument, so the defaults of the macro apply (MAKEDEV.mi, line 197: group wheel); the dri nodes, wskbd, and wsmouse have mode 600 as well. Mode 660 with the group wscons exists in the development tree only.
+
+== S-SRC-MTREE
+result: differs, claim holds
+difference: The release has revision 1.326 of etc/mtree/4.4BSD.dist. Revision 1.329 of the development tree adds the directories run and dbupdate below /var/db and a directory snmpd. libexec/login_passwd/Makefile is identical.
+quote: src etc/mtree/4.4BSD.dist 169 | auth type=dir uname=root gname=auth mode=0750
+quote: src etc/mtree/4.4BSD.dist 541 | backups mode=0700
+quote: src libexec/login_passwd/Makefile 9-11 | BINMODE=4555
+search: src etc/mtree/4.4BSD.dist | dbupdate | 0
+reason: Line 169 is the same in the release, at the same line number: the directory of the authentication programs belongs to root and the group auth with mode 0750. The Makefile of login_passwd installs the program for the owner root with mode 4555. The added directories are not part of the claims.
+
+== S-SRC-NET80211
+result: differs, claim holds
+difference: Three of 31 files of sys/net80211 differ: ieee80211_input.c (release 1.263; the development tree frees the packet on five error paths), ieee80211_node.c (a constant is renamed), and ieee80211_regdomain.c (a variable type). Three of six files of sbin/ifconfig differ: ifconfig.c (release 1.482; revision 1.486 collects the WPA commands and adds the key management value sha256-802.1x), ifconfig.8 (release 1.414), and sff.c.
+quote: src sys/net80211/ieee80211_input.c 168-169 | if (k == NULL)
+quote: src sys/net80211/ieee80211_node.c 345-346 | (IEEE80211_AKM_8021X|IEEE80211_WPA_AKM_SHA256_8021X))
+quote: src sys/net80211/ieee80211_ioctl.c 526-527 | if ((error = suser(curproc)) != 0)
+quote: src sys/net80211/ieee80211_input.c 1475-1476 | return IEEE80211_AKM_SAE;
+quote: src sys/net80211/ieee80211_crypto.h 48 | IEEE80211_AKM_SAE = 0x00000010
+quote: src sbin/ifconfig/ifconfig.c 2122 | else if (strcasecmp(str, "802.1x") == 0)
+search: src sbin/ifconfig/ifconfig.c | sha256-802\.1x | 0
+quote: src sys/net80211/ieee80211_ioctl.c 951-952 | if (suser(curproc) == 0) ieee80211_begin_bgscan(ifp);
+reason: The claims rest on ieee80211_ioctl.c, ieee80211_crypto.h, ieee80211_proto.c, and ieee80211_pae_input.c, which are identical, and on parts of ieee80211_input.c that the difference does not touch. In the release SAE occurs as a key management value that is parsed, stored for a network, and reported for a node; no code performs the exchange. The join request needs root. The changes in sys/net80211 are a memory correction, a renamed constant, and a variable type. One difference touches the security modes as ifconfig(8) presents them: ifconfig of the release accepts the key management values psk, sha256-psk, and 802.1x; the value sha256-802.1x is accepted and printed by the development tree only. The claim of this entry is about the kernel and holds. Limit: that a scan requires root at run time was judged on the ioctl code only.
+
+== S-SRC-NETPATH
+result: differs, claim holds
+difference: Seven of the eight files differ. if.c (release 1.766): changes of routing domain functions and the place of bpfdetach. bpf.c (release 1.238, not 1.241): the descriptor structures move into the file and the end of promiscuous mode is restructured. ip_input.c (release 1.433): fragment counters and renamed pf flags. ip6_input.c (release 1.301), ip_output.c, ip6_output.c: renamed pf flags and checksum helpers. ieee80211_input.c (release 1.263, not 1.264): packets are freed on error paths.
+quote: src sys/net/bpf.c 1373-1375 | if (d->bd_fildrop != BPF_FILDROP_PASS)
+quote: src sys/net/bpf.c 63 | #include <net/bpfdesc.h>
+quote: src sys/net/if.c 1119-1120 | if ((*ifp->if_bpf_mtap)(if_bpf, m, BPF_DIRECTION_IN)) {
+quote: src sys/netinet/ip_input.c 476 | if (pf_test(AF_INET, PF_IN, ifp, mp) != PF_PASS)
+quote: src sys/netinet6/ip6_input.c 403 | if (pf_test(AF_INET6, PF_IN, ifp, mp) != PF_PASS)
+quote: src sys/netinet/ip_output.c 593 | pf_test(AF_INET, fwd ? PF_FWD : PF_OUT, encif, &m) != PF_PASS) {
+quote: src sys/netinet6/ip6_output.c 582 | if (pf_test(AF_INET6, PF_OUT, ifp, &m) != PF_PASS) {
+quote: src sys/netinet6/ip6_input.c 443 | if (!(m->m_pkthdr.pf.flags & PF_TAG_PROCESSED) &&
+reason: The lines on which the claims rest are the same in the release: the capture function sets the drop result for a descriptor that is not in pass mode, the input function of the interface frees the packet when the capture function returns that result, and pf_test is called from IP input and IP output of both address families. The differences do not touch these lines. The flag names differ (PF_TAG_ in the release, PF_FLAG_ in the development tree); no claim names them.
+
+== S-SRC-NTPD
+result: differs, claim holds
+difference: Two of 20 files of usr.sbin/ntpd differ, control.c (release 1.30) and ntpd.h (release 1.156): the development tree creates the control socket in non-blocking mode and removes the function session_socket_nonblockmode. client.c, server.c, constraint.c, and ntp_dns.c are identical.
+quote: src usr.sbin/ntpd/control.c 106 | session_socket_nonblockmode(fd);
+quote: src usr.sbin/ntpd/server.c 44 | TAILQ_FOREACH(lap, &lconf->listen_addrs, entry) {
+quote: src usr.sbin/ntpd/client.c 169 | if (connect(p->query.fd, sa, SA_LEN(sa)) == -1) {
+quote: src usr.sbin/ntpd/constraint.c 127 | sa_in->sin_port = htons(443);
+reason: The claims rest on server.c, client.c, and constraint.c, which are identical. The difference is in how the local control socket is made non-blocking, on which no claim rests.
+
+== S-SRC-PF
+result: differs, claim holds
+difference: The release has revision 1.1242 of sys/net/pf.c, not revision 1.1256 that the entry names. The development tree changes source tracking, state import checks, the counters of states, the names of the packet flags, and it adds a length check to the walk over IPv4 options and IPv6 extension headers.
+quote: src sys/net/pf.c 2927 | pf_icmp_mapping(struct pf_pdesc *pd, u_int8_t type, int *icmp_dir,
+quote: src sys/net/pf.c 7994-7996 | icmp6.icmp6_type == MLD_LISTENER_QUERY) ||
+quote: src sys/net/pf.c 8216 | if (pd->ttl != 255) {
+quote: src sys/net/pf.c 7959 | pd->off += (ext.ip6e_len + 2) * 4;
+quote: errata 035_pfafto.patch 4-5 | pf(4) did not check that IPv6 extension and AH header lengths are within the packet.
+reason: The function pf_icmp_mapping, the check of MLD messages, and the hop limit check for neighbor discovery are not touched by the difference and are the same in the release. The nearest change is in the walk over extension headers: the development tree drops a packet whose extension header is longer than the packet. The release has no such check. That does not change how MLD messages with a router alert option are treated.
+errata: 031_pfkeyunref.patch | The patch changes the release of state keys in pf_state_insert. No claim rests on it.
+errata: 034_pfscrub.patch | The patch moves the release of the scrub data from pf_free_state to pf_state_unref. No claim rests on it.
+errata: 035_pfafto.patch | The patch adds length checks to pf_walk_header and pf_walk_header6. With it, OpenBSD 8.0 also drops a packet whose extension header is longer than the packet. The claims on ICMP mapping, MLD messages, and the hop limit are not affected.
+
+== S-SRC-PKG-CREATE
+result: differs, claim holds
+difference: Of the three files, infrastructure/mk/bsd.port.mk differs: the release has revision 1.1652, not 1.1656 that the entry names. The development tree adds a check that REVISION consists of digits, changes the order of two WRKDIST cases, and adds two internal fetch targets. PkgCreate.pm and pkgpath.mk are identical.
+quote: ports infrastructure/mk/bsd.port.mk 567 | _PKG_ARGS = -u ${PORTSDIR}/infrastructure/db/user.list
+quote: ports infrastructure/mk/bsd.port.mk 1143-1144 | PKG_ARGS${_S} += ${_PKG_ARGS}
+quote: ports infrastructure/mk/bsd.port.mk 236-238 | .  if exists(${.CURDIR}/../Makefile.inc)
+quote: ports infrastructure/mk/bsd.port.mk 842 | # MODULES for compilers (gcc4.port.mk, clang.port.mk) also append to this,
+quote: ports infrastructure/mk/pkgpath.mk 8 | PORTSDIR_PATH ?= ${PORTSDIR}:${PORTSDIR}/mystuff
+quote: src usr.sbin/pkg_add/OpenBSD/PkgCreate.pm 745 | $state->error("#1 #2: not registered in #3",
+reason: The lines that pass the user list to pkg_create(1), that put the arguments of the port before those of the framework, and that include ../Makefile.inc are the same in the release. The three error messages and the default of PORTSDIR_PATH are in identical files. The differences concern REVISION, WRKDIST, and fetch targets.
+
+== S-SRC-RAMDISK-AMD64
+result: differs, claim holds
+difference: The release has revision 1.216 of sys/arch/amd64/conf/RAMDISK_CD, not revision 1.219 that the entry names; the development tree adds the drivers urndis, uncm, and mwx. The release has revision 1.6 of distrib/amd64/ramdisk_cd/list; the development tree adds seven firmware files of rge. sys/dev/rd.c is identical.
+quote: src sys/arch/amd64/conf/RAMDISK_CD 6 | option SMALL_KERNEL
+quote: src sys/arch/amd64/conf/RAMDISK_CD 29 | option MINIROOTSIZE=7360
+quote: src sys/arch/amd64/conf/RAMDISK_CD 31 | config bsd root on rd0a swap on rd0b and wd0b and sd0b
+quote: src sys/arch/amd64/conf/RAMDISK_CD 157-158 | wsdisplay0 at efifb? console 1
+quote: src sys/arch/amd64/conf/RAMDISK_CD 294-295 | iwx* at pci? # Intel WiFi Link 22xxx
+quote: src sys/arch/amd64/conf/RAMDISK_CD 191 | softraid0 at root
+search: src sys/arch/amd64/conf/RAMDISK_CD | drm | 0
+quote: src sys/dev/rd.c 40 | #define ROOTBYTES (MINIROOTSIZE << DEV_BSHIFT)
+quote: src distrib/amd64/ramdisk_cd/list 6 | COPY ${OBJDIR}/instbin instbin
+search: src distrib/amd64/ramdisk_cd/list | \.so|Xorg|X11 | 0
+quote: src distrib/amd64/ramdisk_cd/list 82 | COPY ${DESTDIR}/etc/firmware/bnx-xi90-rv2p etc/firmware/bnx-xi90-rv2p
+reason: Every value that the claims state is in the release: the three configuration lines, vga and efifb at wsdisplay, softraid0, iwm and iwx, and no line with a kernel mode setting driver. The file list of the release has the combined program instbin and no X server and no shared library. The added drivers and firmware files are not part of the claims.
+
+== S-SRC-RC-SUBR
+result: differs, claim holds
+difference: The release has revision 1.168 of etc/rc.d/rc.subr, not revision 1.181 that the entry names. The development tree rewrites the pattern of the name check, checks the keys of the configuration parser with it, and changes the waiting and signal handling at start and stop. etc/rc.d/spamlogd is identical.
+quote: src etc/rc.d/rc.subr 22-24 | [[ $1 == +([_[:alpha:]])+(|[_[:alnum:]]) ]]
+quote: src etc/rc.d/rc.subr 146 | _rc_alarm()
+quote: src etc/rc.d/spamlogd 5 | daemon="/usr/libexec/spamlogd"
+quote: src etc/rc.d/rc.subr 67-70 | if [ X"${spamd_flags}" = X"NO" -o X"${spamd_black}" != X"NO" ]; then spamlogd_flags=NO
+reason: The name check of the release has another pattern than that of the development tree, and it accepts the same names: a first character that is a letter or an underscore, then letters, digits, and underscores. The claim on spamlogd rests on lines 67 to 70 of rc.subr, which the difference does not touch: the flags of spamlogd are set to NO unless spamd is enabled without the blacklist mode. The script of spamlogd is identical. Limit: whether spamlogd starts was judged on the text of the script, not on a running system.
+
+== S-SRC-SCHED
+result: differs, claim holds
+difference: The release has revision 1.116 of sys/kern/kern_sched.c. Revision 1.117 of the development tree puts the scheduler counters under a condition that excludes them from small kernels.
+quote: src sys/kern/kern_sched.c 359 | sched_noidle++;
+quote: src sys/kern/kern_sched.c 834-836 | return cpuset_cardinality(&sched_all_cpus);
+quote: src sys/kern/kern_sched.c 157-158 | if ((ci->ci_cputype & sched_blockcpu) == 0)
+quote: src sys/kern/kern_sched.c 684 | cpuset_del(&sched_all_cpus, ci);
+reason: The function behind hw.ncpuonline returns the count of the scheduler's set, and processors whose type is in sched_blockcpu are not added to it or are removed from it. These lines are the same in the release. The difference concerns statistics counters only.
+
+== S-SRC-SLAACD
+result: differs, claim holds
+difference: One of 16 files of sbin/slaacd differs, engine.c (release 1.105): the development tree simplifies four calls that delete a timer. The four files that the entry names are identical.
+quote: src sbin/slaacd/engine.c 1032-1033 | if (evtimer_pending(&iface->timer, NULL))
+quote: src sbin/slaacd/slaacd.c 961 | if ((icmp6sock = socket(AF_INET6, SOCK_RAW | SOCK_CLOEXEC,
+quote: src sbin/slaacd/control.c 68 | if ((fd = socket(AF_UNIX, SOCK_STREAM | SOCK_CLOEXEC | SOCK_NONBLOCK,
+reason: The sockets are created in slaacd.c, frontend.c, and control.c, which are identical. The difference is in the timer handling of the engine process.
+
+== S-SRC-SOFTRAID
+result: differs, claim holds
+difference: Of the three files, sys/dev/softraid.c differs: the release has revision 1.440, and revision 1.441 of the development tree initializes one list head statically. softraid_crypto.c and softraidvar.h are identical.
+quote: src sys/dev/softraid.c 175 | struct sr_hotplug_list_head sr_hotplug_callbacks;
+quote: src sys/dev/softraid.c 5129-5131 | if (strncmp(my->srd->sd_name, "CRYPTO",
+quote: src sys/dev/softraidvar.h 34-35 | #define SR_CRYPTO_KEYBITS 512 /* AES-XTS with 2 * 256 bit keys */
+quote: src sys/dev/softraid_crypto.c 522 | mdd_crypto->scr_meta->scm_alg = SR_CRYPTOA_AES_XTS_256;
+reason: The hibernate writer of softraid.c is the same in the release, one line earlier than in the development tree (line 5129 instead of 5130): it returns an error for a discipline other than CRYPTO. The algorithm and key size are in identical files. The difference is one declaration.
+
+== S-SRC-SYSLOGD
+result: differs, claim holds
+difference: Of the two files, usr.sbin/syslogd/syslogd.c differs: the release has revision 1.288, not 1.289 that the entry names. The development tree selects the TLS callback when a deferred accept on a TLS listener is retried. etc/syslog.conf is identical.
+quote: src usr.sbin/syslogd/syslogd.c 1147 | if ((fd = reserve_accept4(lfd, event, ev, tcp_acceptcb,
+quote: src usr.sbin/syslogd/syslogd.c 230 | int SecureMode = 1; /* when true, speak only unix domain socks */
+quote: src usr.sbin/syslogd/syslogd.c 2603-2611 | fd_udp = -1;
+reason: The difference is in the accept function of TCP and TLS listeners, which exist only when the options -T or -S are given. The lines on which the claim rests are the same in the release: the secure mode is the default, and in that mode the UDP sockets are closed when no rule sends to a remote host. Limit: the claim describes the state of a running daemon; the text of the source was judged.
+
+== S-SRC-SYSMERGE
+result: differs, claim holds
+difference: The release has revision 1.236 of usr.sbin/sysmerge/sysmerge.sh, not revision 1.237 that the entry names. The development tree adds /etc/ssl/cert.pem to the list of files that sysmerge never compares.
+quote: src usr.sbin/sysmerge/sysmerge.sh 245-247 | /var/mail/root"
+search: src usr.sbin/sysmerge/sysmerge.sh | cert\.pem | 0
+quote: src usr.sbin/sysmerge/sysmerge.sh 629 | [[ $(id -u) -ne 0 ]] && echo "${0##*/}: need root privileges" && exit 1
+quote: src usr.sbin/sysmerge/sysmerge.sh 634 | _TMPROOT=$(mktemp -d -p ${TMPDIR:-/tmp} sysmerge.XXXXXXXXXX) || exit 1
+quote: src usr.sbin/sysmerge/sysmerge.sh 603 | unhandled, re-run ${0##*/} to merge the new version
+reason: The check for root, the creation of the working directory, and the report of unhandled files are the same in the release. The one added line is in the list of files that are never compared, on which no claim of this entry rests.
+
+== S-SRC-SYSMERGE-RUN
+result: differs, claim holds
+difference: Both files differ. The release has revision 1.236 of sysmerge.sh, not revision 1.237, and revision 1.80 of sysmerge.8, not revision 1.82. The development tree adds /etc/ssl/cert.pem to the list of files that sysmerge never compares, in the script and in the manual, and the manual adds a reference to dbupdate(8).
+quote: src usr.sbin/sysmerge/sysmerge.sh 245-247 | /etc/spwd.db
+search: src usr.sbin/sysmerge/sysmerge.sh | cert\.pem | 0
+search: src usr.sbin/sysmerge/sysmerge.8 | cert\.pem|dbupdate | 0
+quote: src usr.sbin/sysmerge/sysmerge.sh 179 | sm_run() {
+quote: src usr.sbin/sysmerge/sysmerge.sh 479 | sm_diff_loop() {
+quote: src usr.sbin/sysmerge/sysmerge.sh 593 | sm_post() {
+reason: The three functions that the entry names are the same in the release, apart from one line of the list of files that are never compared: in OpenBSD 8.0 that list does not contain /etc/ssl/cert.pem, so the release compares this file like any other file of the reference sets. The statements that cite the entry are about the comparison rules, the account databases, and the exclusion file, which are unchanged. No document statement that rests on cert.pem being left out was found.
+
+== S-SRC-SYSPATCH
+result: differs, claim holds
+difference: The release has revision 1.173 of usr.sbin/syspatch/syspatch.sh, not revision 1.174 that the entry names. The development tree adds the options -4 and -6 and passes them to ftp(1).
+quote: src usr.sbin/syspatch/syspatch.sh 31 | echo "usage: ${0##*/} [-c | -l | -R | -r]" 1>&2
+quote: src usr.sbin/syspatch/syspatch.sh 311 | while getopts clRr arg; do
+quote: src usr.sbin/syspatch/syspatch.sh 287 | (($(id -u) != 0)) && err "need root privileges"
+quote: src usr.sbin/syspatch/syspatch.sh 281-284 | ((${#_KERNV[*]} > 1)) && err "Unsupported release: ${_KERNV[0]}${_KERNV[1]}"
+quote: src usr.sbin/syspatch/syspatch.sh 179 | /etc/signify/openbsd-${_OSrev}-syspatch.pub >/dev/null
+quote: src usr.sbin/syspatch/syspatch.sh 128 | tar -C / -czf ${_PDIR}/${_patch}/rollback.tgz ${_rbfiles} || _rc=$?
+quote: src usr.sbin/syspatch/syspatch.sh 250 | if /usr/libexec/reorder_kernel; then
+reason: The check for root, the refusal on a kernel that is not a release, the mirror from /etc/installurl, the verification with the syspatch key, the rollback archive, and the relinking of the kernel are the same in the release. The difference is the choice of the address family for the retrieval, on which no claim rests. syspatch of the release has no options -4 and -6.
+
+== S-SRC-SYSUPGRADE
+result: differs, claim holds
+difference: The release has revision 1.63 of usr.sbin/sysupgrade/sysupgrade.sh, not revision 1.65 that the entry names. The development tree adds the options -4 and -6, passes them to ftp(1) and fw_update(8), and removes the rule that -f is accepted only together with -s.
+quote: src usr.sbin/sysupgrade/sysupgrade.sh 120-121 | err "incompatible options: -f without -s"
+quote: src usr.sbin/sysupgrade/sysupgrade.sh 124 | if (( ${USED_USR} >= 90 )) && ! $FORCE; then
+quote: src usr.sbin/sysupgrade/sysupgrade.sh 102 | (($(id -u) != 0)) && err "need root privileges"
+quote: src usr.sbin/sysupgrade/sysupgrade.sh 28 | SETSDIR=/home/_sysupgrade
+quote: src usr.sbin/sysupgrade/sysupgrade.sh 172-173 | signify -Vzq -m - -x $BUNDLE | (cd /etc/signify && tar xfz - $KEY $FWKEY)
+quote: src usr.sbin/sysupgrade/sysupgrade.sh 177 | unpriv -f SHA256 signify -Ve -x SHA256.sig -m SHA256
+quote: src usr.sbin/sysupgrade/sysupgrade.sh 220 | unpriv cksum -qC SHA256 ${DL}
+quote: src usr.sbin/sysupgrade/sysupgrade.sh 247 | install -F -m 700 bsd.rd /bsd.upgrade
+reason: Every step that the claims name is the same in the release: root, the key name pattern, the key bundle, the verification of the checksum list and of each set, the directory of the sets, and the installation of /bsd.upgrade with mode 700 after the checks. The check of /usr at 90 % with the exception for -f is the same line. One difference is near this claim: in the release the option -f is rejected unless -s is also given, so on OpenBSD 8.0 the 90 % check cannot be overridden for an upgrade to a release. The claim "unless forced" holds as worded; a statement that -f overrides the check for a release upgrade would hold for the development tree only.
+
+== S-SRC-TOP
+result: differs, claim holds
+difference: Both files differ. The release has revision 1.83 of top.1 and revision 1.113 of machine.c. The development tree adds the option -Q, which shows pledge(2) promises and a column PRIV.
+quote: src usr.bin/top/top.1 35 | .Op Fl 1bCHIinqStu
+quote: src usr.bin/top/top.1 83 | .It Fl b
+quote: src usr.bin/top/top.1 97 | .It Fl d Ar count
+quote: src usr.bin/top/machine.c 115-117 | "Real: ", "K/", "K act/tot ", "Free: ", "K ",
+quote: src usr.bin/top/machine.c 292-297 | memory_stats[2] = pagetok(uvmexp.npages - uvmexp.free);
+quote: src usr.bin/top/machine.c 539 | return kp->p_comm;
+reason: The options -b and -d count and the memory line are the same in the release: Real is the active pages and the managed pages less the free pages, Cache is the pages of the buffer cache. The difference is the new option -Q and the formatting of the command column, on which no claim rests.
+
+== S-SRC-TREE
+result: not compared, claim holds
+search: src sys | (?i)mandatory access control|mac_policy|TrustedBSD|security/mac | 0
+search: src share/man | (?i)mandatory access control|mac_policy|TrustedBSD | 0
+search: src sys | (?i)capsicum|cap_enter|cap_rights_limit | 0
+search: src sys/kern | (?i)\bjail\b|jail_attach|\bprison\b | 0
+search: src sys | COMPAT_LINUX|COMPAT_FREEBSD|compat_linux | 0
+search: src sys | (?i)unionfs|union_mount | 0
+search: src lib | pam_start|pam_appl\.h|pam_authenticate | 0
+search: src libexec | pam_start|pam_appl\.h|pam_authenticate | 0
+reason: The claim of the cell is that the kernel sources and the manual sections searched have no mandatory access control framework. The entry does not record the search terms. A search of the kernel sources and of the manual pages of the release for the terms of the first two lines finds nothing, and the release has no directory sys/security. The claim holds. The documents cite this entry for further absences that the cell does not list. Five of them were searched here and are also absent from the release: Capsicum, jails, a binary compatibility layer (no directory sys/compat), a union filesystem (sys/miscfs has deadfs, fifofs, and fuse), and PAM in the libraries and in libexec. Not searched here, because each needs search terms of its own that the entry does not record: no driver for NVIDIA graphics devices, no Bluetooth stack, no support for UEFI Secure Boot, no driver for fingerprint readers, no screen reader, speech, or braille software, and no driver for the internal camera of Apple Silicon computers (KOS-REQ-03, ADR-0003, KOS-REQ-04, KOS-ARC-05). Limit: a search shows that the stated terms do not occur; it does not show that no code of another name has the function.
+
+== S-SRC-VGA-APERTURE
+result: differs, claim holds
+difference: Two of the five files differ. The release has revision 1.216 of sys/arch/amd64/conf/RAMDISK_CD; the development tree adds three drivers. The release has revision 1.1292 of distrib/miniroot/install.sub, not revision 1.1294 that the entry names; the development tree changes the quoting of a mail subject and one pattern for the mount option wxallowed. vga_pci.c, vga_pci_common.c, and install.md are identical.
+quote: src sys/dev/pci/vga_pci.c 233-235 | printf("%s: aperture needed\n", sc->sc_dev.dv_xname);
+quote: src sys/dev/pci/vga_pci_common.c 18 | #ifdef RAMDISK_HOOKS
+quote: src sys/arch/amd64/conf/RAMDISK_CD 28 | option RAMDISK_HOOKS
+search: src sys/arch/amd64/conf/GENERIC | RAMDISK_HOOKS | 0
+search: src sys/conf/GENERIC | RAMDISK_HOOKS | 0
+quote: src distrib/miniroot/install.sub 2252-2254 | ask_yn "Do you expect to run the X Window System?" yes &&
+quote: src distrib/miniroot/install.sub 2878 | echo "machdep.allowaperture=$APERTURE # See xf86(4)" \
+quote: src distrib/amd64/common/install.md 35 | MDXAPERTURE=2
+quote: src distrib/miniroot/install.sub 234 | ( /usr/bin/mail -s '$_subject' root <$_ufn && rm $_ufn ) >/dev/null 2>&1 &
+quote: src distrib/miniroot/install.sub 3315 | sed -i "s#\(${_mp:-/} ffs rw\)#\1,wxallowed#" /tmp/i/fstab
+reason: The lines of the installation script on which the claims rest are the same in the release, at lines 2252 to 2254 and 2878: the question is asked only when the kernel messages contain "aperture needed", and the answer yes writes machdep.allowaperture with the value of MDXAPERTURE, which is 2 on amd64. The option RAMDISK_HOOKS is at line 28 of the configuration of the installation kernel and in neither GENERIC file. The two changed lines of install.sub concern the mail of the installation log and the mount option of /usr/local.
+
+== S-SRC-VMSTAT
+result: differs, claim holds
+difference: The release has revision 1.160 of usr.bin/vmstat/vmstat.c. Revision 1.161 of the development tree removes the leading underscore from eight kernel symbol names.
+quote: src usr.bin/vmstat/vmstat.c 64 | { "_uvmexp" },
+quote: src usr.bin/vmstat/vmstat.c 502 | (void)printf("%11u bytes per page\n", uvmexp.pagesize);
+quote: src usr.bin/vmstat/vmstat.c 505-507 | (void)printf("%11u pages active\n", uvmexp.active);
+quote: src usr.bin/vmstat/vmstat.c 523-524 | (void)printf("%11u swap pages in use\n", uvmexp.swpginuse);
+reason: The six output lines of the option -s are the same in the release. The difference is in the table of symbol names for reading a kernel image, on which no claim rests.
+
+== S-SRC-WSFONT
+result: differs, claim holds
+difference: One of 11 files of sys/dev/wsfont differs, wsfont.c (release 1.65; a list head is initialized statically). Five files of sys/dev/wscons differ (wsdisplay.c, wsemul_vt100.c, wsemul_vt100_subr.c, wskbd.c, wscons_callbacks.h): screen deletion, the copy buffer, double-width handling of the terminal emulation, and the reset function. The font files are identical.
+quote: src sys/dev/wsfont/wsfont.c 135 | TAILQ_HEAD(, font) fontlist;
+quote: src sys/dev/wsfont/spleen8x16.h 34-36 | .numchars = 256 - ' ',
+quote: src sys/dev/wsfont/gallant12x22.h 44-46 | .numchars = 256 - ' ',
+quote: src sys/dev/wsfont/spleen32x64.h 34-36 | .encoding = WSDISPLAY_FONTENC_ISO,
+quote: src sys/dev/wscons/wscons_callbacks.h 51 | void wsdisplay_reset(struct device *, enum wsdisplay_resetops);
+reason: The eight font files of the release are identical to those of the development tree. Each font has at most 256 glyphs with the ISO or the IBM encoding, so none has glyphs for Chinese, Japanese, or Korean text. The differences are in the font list head and in the display, keyboard, and terminal emulation code, and they add no font.
+errata: 019_wscons.patch | The patch adds bounds checks to the terminal emulation in wsemul_vt100.c and wsemul_vt100_subr.c. It changes no font.
+errata: 026_wsdelete.patch | The patch prevents the repeated deletion of a screen in wsdisplay.c. It changes no font.
+
+== S-XENOCARA-XENODM
+result: not compared, claim does not hold
+quote: xenocara app/xenodm/greeter/verify.c 46 | #include <bsd_auth.h>
+quote: xenocara app/xenodm/greeter/verify.c 113 | if ((style = login_getstyle(lc, style, "xdm")) == NULL) {
+quote: xenocara app/xenodm/greeter/verify.c 150 | if (!auth_approval(as, lc, greet->name, "auth-xdm")) {
+quote: xenocara app/xenodm/greeter/verify.c 158 | /* Check empty passwords against allowNullPasswd */
+quote: xenocara app/xenodm/greeter/verify.c 163 | /* Only accept root logins if allowRootLogin resource is set */
+quote: xenocara app/xenodm/greeter/verify.c 170 | * Shell must be in /etc/shells
+quote: xenocara app/xenodm/xenodm/session.c 337-338 | if (setusercontext(NULL, pwd, pwd->pw_uid, LOGIN_SETALL|LOGIN_SETXDGENV) == -1) {
+search: xenocara app/xenodm | WSCONSGROUP|wscons | 0
+quote: xenocara app/xenodm/xenodm/session.c 376 | failsafeArgv[0] = d->failsafeClient;
+quote: xenocara app/xenodm/config/Xresources.in 11-12 | xlogin*login.translations: #override \ <Key>F1: set-session-argument(failsafe) finish-field()\n\
+quote: xenocara app/xenodm/config/Xresources.in 17 | Ctrl<Key>KP_Enter: set-session-argument(failsafe) finish-field()\n\
+quote: xenocara app/xenodm/config/Xresources.in 19 | Ctrl<Key>Return: set-session-argument(failsafe) finish-field()\n\
+quote: xenocara app/xenodm/config/Xresources.in 22 | xlogin*greeting: CLIENTHOST
+quote: xenocara app/xenodm/config/Xresources.in 27 | xlogin*greetFace: DejaVu Sans Condensed-22:bold:italic:dpi=75
+quote: xenocara app/xenodm/config/Xresources.in 112 | xlogin*logoFileName: @XENODM_PIXMAPDIR@/OpenBSD_15bpp.xpm
+quote: xenocara app/xenodm/config/Xsession.in 3 | # $OpenBSD: Xsession.in,v 1.2 2022/07/01 20:42:06 naddy Exp $
+quote: xenocara app/xenodm/config/Xsession.in 9 | errfile="$HOME/.xsession-errors"
+quote: xenocara app/xenodm/config/Xsession.in 49-50 | failsafe) @bindir@/xterm -geometry 80x24-0-0
+quote: xenocara app/xenodm/config/Xsession.in 58 | startup=$HOME/.xsession
+quote: xenocara app/xenodm/config/Xsession.in 71-72 | @bindir@/xterm & @bindir@/fvwm
+quote: xenocara app/xenodm/config/xenodm-config.in 1 | ! $OpenBSD: xenodm-config.in,v 1.6 2025/11/16 18:33:14 matthieu Exp $
+quote: xenocara app/xenodm/config/xenodm-config.in 5-6 | DisplayManager.servers: @XENODMCONFIGDIR@/Xservers DisplayManager*resources: @XENODMCONFIGDIR@/Xresources
+quote: xenocara app/xenodm/config/xenodm-config.in 12-14 | DisplayManager*startup: @XENODMSCRIPTDIR@/Xstartup DisplayManager*session: @XENODMSCRIPTDIR@/Xsession DisplayManager*reset: @XENODMSCRIPTDIR@/Xreset
+quote: xenocara app/xenodm/config/xenodm-config.in 17-19 | DisplayManager._0.setup: @XENODMSCRIPTDIR@/Xsetup_0 DisplayManager._0.startup: @XENODMSCRIPTDIR@/GiveConsole DisplayManager._0.reset: @XENODMSCRIPTDIR@/TakeConsole
+quote: xenocara app/xenodm/config/xenodm-config.in 24 | DisplayManager.exportList: XDG_RUNTIME_DIR
+quote: xenocara app/xenodm/greeter/Login.c 232 | XftDrawString8 (w->login.draw, &w->login.f##color, w->login.f##Face, \
+quote: xenocara app/xenodm/greeter/Login.c 1543 | XftTextExtents8 (dpy, font, string, len, &extents);
+quote: xenocara app/xenodm/greeter/Login.c 1625 | rv = XpmReadFileToPixmap(XtDisplay(w), /* display */
+quote: xenocara app/xenodm/greeter/Login.c 1851-1853 | "Ctrl<Key>C: restart-session() \n" "Ctrl<Key>\\\\: abort-session() \n" ":Ctrl<Key>plus: allow-all-access() \n"
+search: xenocara app/xenodm/greeter/Login.c | (?i)atk|AtSpi|accessib | 0
+search: xenocara app/xenodm/greeter/Login.c | <Btn|<Button | 0
+quote: xenocara app/xenodm/config/Xsetup_0.in 7 | @bindir@/xsetroot -fg \#6f6f6f -bg \#bfbfbf -bitmap @includedir@/X11/bitmaps/root_weave
+quote: xenocara app/xenodm/config/Xsetup_0.in 9 | @bindir@/xconsole -geometry 480x130-0-0 -daemon -notify -verbose -fn fixed -exitOnFail
+search: xenocara distrib/sets/lists/xetc/mi | ^\./etc/X11/xenodm/ | 9
+quote: xenocara distrib/sets/lists/xetc/mi 2-3 | ./etc/X11/xenodm/GiveConsole ./etc/X11/xenodm/TakeConsole
+quote: src usr.sbin/sysmerge/sysmerge.8 150 | .It Pa /var/sysmerge/xetc.tgz
+quote: xenocara app/xenodm/config/GiveConsole.in 3 | # $OpenBSD: GiveConsole.in,v 1.3 2023/11/10 18:49:21 matthieu Exp $
+quote: xenocara app/xenodm/config/TakeConsole.in 4 | # $OpenBSD: TakeConsole.in,v 1.3 2023/11/10 18:49:21 matthieu Exp $
+quote: xenocara app/xenodm/config/Xresources.in 1 | ! $OpenBSD: Xresources.in,v 1.4 2022/11/07 17:12:06 matthieu Exp $
+quote: xenocara app/xenodm/config/Xsetup_0.in 2 | # $OpenBSD: Xsetup_0.in,v 1.1 2021/08/30 15:38:27 matthieu Exp $
+quote: xenocara app/xenodm/config/Xstartup.in 3 | # $OpenBSD: Xstartup.in,v 1.4 2018/07/15 09:53:23 matthieu Exp $
+quote: xenocara app/xenodm/config/Xreset.in 3 | # $OpenBSD: Xreset.in,v 1.5 2018/07/15 09:58:03 matthieu Exp $
+quote: xenocara app/xenodm/config/Xreset.in 8 | @bindir@/sessreg -d -l $DISPLAY -u none $USER
+search: xenocara app/xenodm/config/Xservers.in | \$OpenBSD | 0
+quote: xenocara app/xenodm/config/GiveConsole.in 13-15 | GROUP=`id -g $USER` chown $USER:$GROUP /dev/console
+quote: xenocara app/xenodm/config/GiveConsole.in 17 | chown $USER:$GROUP /dev/dri/card0
+quote: xenocara app/xenodm/config/GiveConsole.in 20 | chown $USER:$GROUP /dev/dri/renderD128
+quote: xenocara app/xenodm/config/GiveConsole.in 22 | @bindir@/sessreg -a -l $DISPLAY -u none $USER
+quote: xenocara app/xenodm/config/TakeConsole.in 9-10 | chown root:wheel /dev/console chmod 622 /dev/console
+quote: xenocara app/xenodm/config/TakeConsole.in 12 | chown root:wheel /dev/dri/card0
+quote: xenocara app/xenodm/config/TakeConsole.in 15 | chown root:wheel /dev/dri/renderD128
+quote: xenocara app/xenodm/config/TakeConsole.in 17 | @bindir@/sessreg -d -l $DISPLAY -u none $USER
+search: xenocara app/xenodm/config/GiveConsole.in | (?i)video | 0
+search: xenocara app/xenodm/config/TakeConsole.in | (?i)video | 0
+reason: The entry was read from the branch master of 2026-12-08. Claims (1), (2), (4) to (10), and (12) hold for the release. Claims (3) and (11) hold in part. Claim (3): the release calls setusercontext with LOGIN_SETALL and LOGIN_SETXDGENV and then executes the session program and the failsafe client, as claimed; LOGIN_SETWSCONSGROUP, which the claim attributes to master, does not occur in the xenodm sources of the release. Claim (11): six of the nine revision lines are those of the release (Xresources.in 1.4, xenodm-config.in 1.6, Xsetup_0.in 1.1, Xstartup.in 1.4, Xreset.in 1.5, and Xservers.in without a revision line). The release has GiveConsole.in 1.3 and TakeConsole.in 1.3 of 2023-11-10 and Xsession.in 1.2 of 2022-07-01, not the revisions 1.4, 1.4, and 1.3 of master. The entry itself states that these three revisions are later than the release, and claim (12) names revision 1.3 as the one in effect at the release; the release archive confirms this, with the stated sizes of 668 and 501 bytes. Claim (5) was judged on Xsession.in 1.2 of the release and holds for it. Claim (7): Login.c of the release has 59394 bytes, the stated lines 232, 1543, and 1851 to 1853, and the built-in translation table in lines 1841 to 1859, which contains key translations only. Named facts of VT-039 for the release: GiveConsole assigns /dev/console, /dev/dri/card0, and /dev/dri/renderD128 to the user and the primary group of the account that signs in; TakeConsole returns the three nodes to root:wheel and sets /dev/console to mode 622; neither script names a video device, and neither sets a mode on the two graphics nodes; a session on the console receives the groups of the account through setusercontext and no additional group. Limit: the four commits of claim (12) are a statement about the repository history, which the release archive does not contain; only the resulting revision was checked.
+fails: (3) `session.c` applies `setusercontext` with `LOGIN_SETALL`, `LOGIN_SETXDGENV` and, on `master`, `LOGIN_SETWSCONSGROUP` | ADR-0011, ADR-0016, ADR-0028, KOS-ARC-02, KOS-ARC-04, KOS-ARC-08, KOS-SEC-03
+fails: (11) Revision lines of the default files on `master`: `GiveConsole.in` 1.4 (2026-11-07), `TakeConsole.in` 1.4 (2026-11-07), `Xsession.in` 1.3 (2026-12-06) | ADR-0011, ADR-0016, ADR-0028, KOS-ARC-02, KOS-ARC-04, KOS-ARC-08, KOS-SEC-03
+
+== S-XENOCARA-XENODM-BUILD
+result: not compared, claim holds
+quote: xenocara app/xenodm/xenodm/Makefile.am 31-43 | xenodm_SOURCES = \ auth.c \ dm.c \ dpylist.c \ error.c \ file.c \ mitauth.c \ netaddr.c \ reset.c \ resource.c \ server.c \ session.c \ util.c
+search: xenocara app/xenodm/xenodm/Makefile.am | (?i)xdmcp|socket|choose|policy | 0
+search: xenocara app/xenodm/xenodm | Xdmcp[A-Za-z]*\s*\( | 0
+search: xenocara app/xenodm/greeter | Xdmcp[A-Za-z]*\s*\( | 0
+search: xenocara app/xenodm/xenodm | \b(socket|bind|listen|accept|recvfrom|sendto)\s*\( | 0
+search: xenocara app/xenodm/greeter | \b(socket|bind|listen|accept|recvfrom|sendto)\s*\( | 0
+search: xenocara app/xenodm/configure.ac | (?i)xdmcp | 0
+reason: The claim was judged on the files of the release, which differ in size from those of master that the entry read (dm.c 16722 bytes, configure.ac 11180 bytes, Makefile.am 1730 bytes). The program of the release is built from twelve source files, none of which implements XDMCP. No source file of the program or of the greeter calls a function of the XDMCP library, and none calls socket, bind, listen, accept, recvfrom, or sendto. The type XdmcpNetaddr occurs in netaddr.c and auth.c, where addresses of interfaces are converted for the authorization file. The claim holds. Limit: the search covers calls by these names in the xenodm sources; sockets that the X libraries open for the connection to the X server are not sockets of the display manager and were not examined.
+
+== S-XENOCARA-XSERVER-WSCONS
+result: not compared, claim holds
+quote: xenocara xserver/config/wscons.c 41 | #define WSCONS_KBD_DEVICE "/dev/wskbd"
+quote: xenocara xserver/config/wscons.c 96 | fd = priv_open_device(WSCONS_KBD_DEVICE);
+quote: xenocara xserver/config/wscons.c 102 | if (ioctl(fd, WSKBDIO_GETENCODING, &wsenc) == -1) {
+quote: xenocara xserver/config/wscons.c 44-50 | #define KB_OVRENC \ { KB_UK, "gb" }, \ { KB_SV, "se" }, \ { KB_SG, "ch" }, \ { KB_SF, "ch" }, \ { KB_LA, "latam" }, \ { KB_CF, "ca" }
+quote: xenocara xserver/config/wscons.c 55-58 | } kbdenc[] = { KB_OVRENC, KB_ENCTAB, {0}
+quote: xenocara xserver/config/wscons.c 129-131 | if (KB_ENCODING(wsenc) == KB_USER) { /* Ignore wscons "user" layout */ LogMessageVerb(X_INFO, 3, "wskbd: ignoring \"user\" layout\n");
+quote: xenocara xserver/config/wscons.c 138-139 | input_options = input_option_new(input_options, "xkb_layout", kbdenc[i].name);
+quote: xenocara xserver/config/wscons.c 67-70 | {KB_DVORAK, "dvorak"}, {KB_COLEMAK, "colemak"}, {KB_CF, "fr-legacy"}, {KB_NODEAD, "nodeadkeys"},
+quote: xenocara xserver/config/wscons.c 75 | {KB_SWAPCTRLCAPS, "ctrl:swapcaps"},
+quote: src sys/dev/wscons/wsksymdef.h 756-758 | #define KB_ENCTAB \ { KB_USER, "user" }, \ { KB_US, "us" }, \
+quote: src sys/dev/wscons/wsksymdef.h 764 | { KB_JP, "jp" }, \
+quote: src sys/dev/wscons/wsksymdef.h 785 | { KB_EE, "ee" }
+quote: src sbin/kbd/kbd.8 57 | .Pa /etc/kbdtype .
+reason: The file of the release has 8494 bytes, the size that the entry states for master. It opens /dev/wskbd, reads the encoding with WSKBDIO_GETENCODING, ignores the encoding "user", and sets the XKB layout, variant, and options from the tables kbdenc, kbdvar, and kbdopt. The table kbdenc consists of the six overrides and of KB_ENCTAB. KB_ENCTAB of the kernel header of the release is in lines 756 to 785: the entry "user" and 28 named encodings, among them "us" and "jp". The variants nodead, dvorak, and colemak and the option that swaps Control and Caps Lock are mapped as claimed. Limit: that the layout of a running X server equals the console encoding is the consequence that the entry draws from this code; it was not observed.
+
+== S-PORTS-A11Y
+result: differs, claim does not hold
+difference: Two of the seven ports differ. The release has Orca 50.2 and at-spi2-core 2.60.6; the development tree has Orca 51.2 and at-spi2-core 2.62.2. Orca 51.2 adds the module devel/cargo and a file crates.inc for one component. The other five ports are identical.
+quote: ports x11/gnome/orca/Makefile 4 | GNOME_VERSION=		50.2
+quote: ports x11/gnome/orca/Makefile 9-12 | MODULES=		devel/dconf \ devel/meson \ lang/python \ x11/gnome
+search: ports x11/gnome/orca | cargo | 0
+quote: ports x11/gnome/orca/Makefile 22-26 | RUN_DEPENDS=		devel/py-gobject3
+quote: ports x11/gnome/at-spi2-core/Makefile 4 | GNOME_VERSION=		2.60.6
+quote: ports audio/speech-dispatcher/Makefile 3 | V=		0.12.1
+reason: The ports of the AT-SPI service, of Orca with its Python dependencies, of the speech service, of the synthesizer, of the audio library, of the braille service, and of the on-screen keyboard exist in the release, and five of them are identical. The versions that the entry took from the development tree for Orca and for the AT-SPI service are not those of the release: the release has Orca 50.2 and at-spi2-core 2.60.6. The Orca port of the release names no Rust module: the component that Orca 51.2 builds with devel/cargo is not part of Orca 50.2. KOS-ARC-04 (desktop.md, the list item that says the Orca port builds one component with the Rust toolchain) rests on the development tree. ADR-0024 states Orca 50.2 from the package index, which agrees with the release.
+fails: the Orca screen reader and its Python dependencies ... with their versions (the versions and the structure of the Orca port and the version of the AT-SPI service are those of the development tree) | ADR-0006, ADR-0007, ADR-0016, ADR-0024, KOS-ARC-03, KOS-ARC-04, KOS-REQ-04
+
+== S-PORTS-APPS
+result: not compared, claim holds
+quote: ports x11/mate/atril/Makefile 10-11 | MATE_PROJECT= atril MATE_VERSION= 1.28.6
+quote: ports x11/mate/engrampa/Makefile 8-9 | MATE_PROJECT= engrampa MATE_VERSION= 1.28.3
+quote: ports x11/mate/calc/Makefile 3 | MATE_PROJECT= mate-calc
+quote: ports x11/mate/Makefile.inc 3 | MATE_VERSION ?= 1.28.0
+quote: ports math/galculator/Makefile 5-6 | GH_TAGNAME= v2.1.4 REVISION= 9
+quote: ports x11/xarchiver/Makefile 3-4 | DIST_TUPLE = github ib xarchiver 0.5.4.23 . REVISION = 0
+quote: ports x11/xarchiver/Makefile 8 | # GPLv2
+quote: ports multimedia/mpv/Makefile 7 | GH_TAGNAME = v0.41.0
+quote: ports multimedia/mpv/Makefile 16 | # GPLv2+
+quote: ports multimedia/mpv/Makefile 22 | WANTLIB += drm dvdnav iconv jpeg lcms2 m placebo pthread sndio
+quote: ports x11/vlc/Makefile 4 | V= 3.0.24
+quote: ports x11/vlc/Makefile 22 | # LGPLv2.1+ and GPLv2+
+quote: ports x11/vlc/Makefile 71 | WANTLIB-main += pixman-1 png protobuf-lite rsvg-2 sharpyuv smb2 sndio
+quote: ports multimedia/gstreamer1/plugins-base/Makefile 25 | WANTLIB += pangocairo-1.0 png sndio theoradec theoraenc vorbis
+quote: ports devel/sdl2/Makefile 23 | WANTLIB+= samplerate sndio usbhid xcb
+quote: ports audio/openal/Makefile 23 | WANTLIB += c m mysofa pthread sndio ${COMPILER_LIBCXX}
+quote: ports audio/portaudio-svn/Makefile 18 | WANTLIB= ${COMPILER_LIBCXX} m pthread sndio
+quote: ports audio/libcanberra/Makefile 30 | WANTLIB-main += ${WANTLIB} sndio
+quote: ports audio/libao/Makefile 16 | WANTLIB= sndio
+quote: ports textproc/mupdf/Makefile 5 | V = 1.28.5
+quote: ports textproc/zathura/core/Makefile 1 | V = 0.5.14
+quote: ports textproc/xpdf/Makefile 2 | DISTNAME = xpdf-4.06
+quote: ports graphics/geeqie/Makefile 4 | V= 2.9
+quote: ports graphics/geeqie/Makefile 14 | # GPLv2+
+quote: ports math/gnumeric/Makefile 1-12 | GNOME_VERSION= 1.12.62
+quote: ports editors/abiword/Makefile 1-12 | DISTNAME= abiword-3.0.9pre20260702
+quote: ports x11/kde/kde.port.mk 1 | MODKDE_GEAR_VERSION ?= 26.08.1
+reason: The entry names no port. The documents take four kinds of statement from it, and each was checked on the release ports tree. First, KOS-ARC-04, section 3 (row MATE): a document viewer, an archive manager, and a calculator are packaged; the ports atril, engrampa, and mate-calc are in the release. Second, ADR-0030, table of candidates: the versions of the application ports that no other entry covers agree with the release ports tree (galculator 2.1.4 revision 9, xarchiver 0.5.4.23 revision 0, mpv 0.41.0 revision 1, vlc 3.0.24, mupdf 1.28.5, zathura 0.5.14, xpdf 4.06, geeqie 2.9, gpicview 0.3.1, gthumb 3.12.11, flameshot 13.1.0, scrot 2.0.0, maim 5.8.2, geany 2.0 revision 0, featherpad 1.5.1 revision 0, abiword 3.0.9pre20260702, gnumeric 1.12.62, calligra and kcalc 26.08.1, mate-calc 1.28.0, atril 1.28.6, engrampa 1.28.3 revision 0, pluma 1.28.1, parole 4.20.0). Third, ADR-0016, fact 8, and ADR-0030, fact 11: mpv, VLC, the base plugins of GStreamer, SDL2, OpenAL, PortAudio, libcanberra, and libao list the sndio library. Fourth, ADR-0022, fact 5: several application ports carry a license marker of the GNU General Public License (galculator, xarchiver, mpv, geeqie, xpdf, and VLC in part). Limit: the versions were compared with the variables of the port Makefiles, not with the package index of the mirror, which is the source that ADR-0030 names; a version suffix of a package that an included file sets (for example "v0" for xpdf and geeqie) was read only as the variable EPOCH. The ports of the GNOME, Xfce, MATE, and mail entries were not judged here.
+
+== S-PORTS-ARCH-DEFINES
+result: differs, claim holds
+difference: The release has revision 1.120 of the file. The development tree has revision 1.121, which renames the list GCC49_ARCHS to PORTSGCC_ARCHS and the property GCC49 to PORTSGCC.
+quote: ports infrastructure/mk/arch-defines.mk 43 | GCC49_ARCHS = aarch64 alpha amd64 arm hppa i386 mips64 mips64el powerpc powerpc64 riscv64 sparc64
+quote: ports infrastructure/mk/arch-defines.mk 29 | RUST_ARCHS = aarch64 amd64 riscv64 sparc64
+quote: ports infrastructure/mk/arch-defines.mk 27 | GO_ARCHS = aarch64 amd64 arm i386 riscv64
+reason: The lists for Rust and for Go are the same in both versions: Rust is defined for aarch64, amd64, riscv64, and sparc64, and not for i386. The content of the other compiler lists is the same. Only the name of the list for the GCC of the ports tree differs: it is GCC49_ARCHS in the release. No claim states that name.
+
+== S-PORTS-BACKUP
+result: differs, claim does not hold
+difference: The release has restic v0.19.1 and BorgBackup 2.0.0b24; the development tree has restic v0.20.0 and BorgBackup 2.0.0b25. Of the other ports that the claims name and the location does not list, net/rsync is 3.5.1 in the release and 3.5.2 in the development tree, sysutils/rustic is v0.11.4 and v0.12.0, sysutils/duplicity and sysutils/rdiff-backup differ in their revision, and sysutils/tarsnap, sysutils/kopia, and sysutils/vorta are identical. sysutils/deja-dup differs in the name of the distribution file only.
+quote: ports sysutils/restic/Makefile 4 | MODGO_VERSION=	v0.19.1
+quote: ports sysutils/restic/Makefile 14-15 | # BSD PERMIT_PACKAGE=	Yes
+quote: ports sysutils/borgbackup/2.0/Makefile 7 | MODPY_DISTV =		2.0.0b24
+quote: ports sysutils/borgbackup/2.0/Makefile 15 | BUILD_DEPENDS =		security/openssl/3.5
+quote: ports sysutils/borgbackup/1.4/Makefile 2 | MODPY_DISTV =	1.4.5
+quote: ports net/rsync/Makefile 3 | DISTNAME=	rsync-3.5.1
+quote: ports sysutils/tarsnap/Makefile 9-11 | PERMIT_PACKAGE=		restrictive licence
+quote: ports sysutils/deja-dup/Makefile 28-30 | RUN_DEPENDS=		devel/py-gobject3 \ sysutils/restic \ x11/gnome/gvfs
+quote: ports sysutils/vorta/Makefile 3 | MODPY_DISTV=	0.8.12
+reason: Three stated values are those of the development tree. The release has restic v0.19.1, not v0.20.0. The release has BorgBackup 2.0.0b24, whose package name is borgbackup-2.0.0beta24, not 2.0.0b25. The release has rsync 3.5.1, not 3.5.2. All other claims hold: the license comments and distribution markers of restic, BorgBackup, tarsnap, rustic, kopia, duplicity, rdiff-backup, vorta, and deja-dup, their modules, BorgBackup 1.4.5, the static link of OpenSSL 3.5 in the 2.0 port, deja-dup 50.2 with its libraries, its run-time dependencies and the four command paths, and vorta 0.8.12 with its dependencies on BorgBackup 1.4 and x11/py-qt5.
+fails: `sysutils/restic`: `MODGO_VERSION = v0.20.0` | ADR-0022, ADR-0029, KOS-ARC-05
+fails: `sysutils/borgbackup`: versions 1.4.5 and 2.0.0b25 (package name `borgbackup-2.0.0beta25`) | ADR-0022, ADR-0029, KOS-ARC-05
+fails: `net/rsync` 3.5.2 (GPLv3) | ADR-0022, ADR-0029, KOS-ARC-05
+
+== S-PORTS-BROWSERS
+result: differs, claim does not hold
+difference: The release has Firefox 157.0 and Firefox ESR 153.4.0esr; the development tree has 161.0.1 and 153.8.0esr. The Firefox port of the release installs pledge and unveil files for six process types, among them "socket"; the development tree has no files for "socket" in www/mozilla-firefox. In www/chromium and www/ungoogled-chromium, 1366 files differ and 306 exist in one tree only; these are the patch files of a version update.
+quote: ports www/mozilla-firefox/Makefile 7 | MOZILLA_VERSION =	157.0
+quote: ports www/firefox-esr/Makefile 4 | MOZILLA_VERSION =	153.4.0esr
+quote: ports www/firefox-esr-i18n/Makefile.inc 9 | FV =		153.4.0
+quote: ports www/firefox-esr-i18n/Makefile.inc 33 | RUN_DEPENDS =	firefox-esr->=${FV:S/b/beta/}:www/firefox-esr
+quote: ports www/firefox-esr/Makefile 2 | ONLY_FOR_ARCHS =	amd64 aarch64 riscv64
+quote: ports www/mozilla-firefox/Makefile 2 | ONLY_FOR_ARCHS =	amd64 aarch64 riscv64
+quote: ports www/firefox-esr/files/unveil.main 20 | /usr/local/lib/firefox-esr rx
+quote: ports www/firefox-esr/files/unveil.main 34 | /usr/bin/lpr rx
+search: ports www/firefox-esr/files/unveil.main | x$ | 2
+quote: ports www/firefox-esr/files/unveil.main 63 | $XDG_CACHE_HOME/at-spi rw
+quote: ports www/firefox-esr/files/unveil.main 70 | $XDG_CONFIG_HOME/fcitx r
+search: ports www/firefox-esr/files/unveil.main | ibus | 0
+quote: ports www/mozilla-firefox/files/unveil.main 20 | /usr/local/lib/firefox rx
+quote: ports www/mozilla-firefox/files/unveil.main 63 | $XDG_CACHE_HOME/at-spi rw
+quote: ports www/chromium/files/unveil.main 73-84 | ~/.cache/at-spi rw
+quote: ports www/chromium/files/unveil.main 84 | ~/.config/ibus r
+quote: ports www/firefox-esr/pkg/README 20-21 | By default, only ~/Downloads and /tmp can be written to when downloading files, or when viewing local files as file:// URLs.
+quote: ports www/firefox-esr/pkg/README 41-42 | And the corresponding binary must be unveiled for it to appear as an option in the "Open With" drop-down
+quote: ports www/firefox-esr/pkg/README 85-88 | To disable pledge and/or unveil support when troubleshooting, set the corresponding pledge or unveil file in
+quote: ports www/firefox-esr/files/all-openbsd.js 11 | pref("network.trr.mode", 5);
+quote: ports www/chromium/Makefile 1-2 | BROKEN-powerpc64 =	Check failed: false. OS architecture not handled. (powerpc64)
+quote: ports www/mozilla/mozilla.port.mk 159 | MODMOZ_LIB_DEPENDS +=	x11/gtk+3
+quote: ports www/mozilla-firefox/pkg/PLIST 36-37 | lib/${MOZILLA_PROJECT}/browser/defaults/preferences/pledge.socket
+reason: One stated value is that of the development tree: the language pack port of the release has FV = 153.4.0, not 153.8.0. The versions of the two browser ports are also those of the development tree: the release has Firefox 157.0 and Firefox ESR 153.4.0esr. All other claims hold for the release with the same text: the architectures of both Firefox ports, the entries of the three unveil.main files, the three statements of the README, the preference network.trr.mode, the dependency line of the language pack port, the two BROKEN lines of www/chromium, and the GTK 3 dependency and sndio in the Mozilla module. The files unveil.main and the README of both Firefox ports are identical in the two trees. The set of pledge and unveil files that the Firefox package installs differs: the release also installs pledge.socket and unveil.socket. The entry does not list the files, so a document that lists them has to agree with the release. KOS-SEC-02, section on the browsers, names the files for the main, content, GPU, RDD, socket, and utility processes, which agrees with the release.
+fails: Language pack port: `FV = 153.8.0` | ADR-0003, ADR-0016, ADR-0022, ADR-0025, ADR-0027, ADR-0030, KOS-ARC-04, KOS-ARC-07, KOS-SEC-01, KOS-SEC-02
+fails: The Firefox and Firefox ESR ports: ... versions (the versions read are 161.0.1 and 153.8.0esr of the development tree) | ADR-0003, ADR-0016, ADR-0022, ADR-0025, ADR-0027, ADR-0030, KOS-ARC-04, KOS-ARC-07, KOS-SEC-01, KOS-SEC-02
+
+== S-PORTS-CI
+result: differs, claim does not hold
+difference: Three of the five ports differ by version updates. The release has Jenkins stable 2.568.1 and devel 2.575, gitea 1.27.3, and got 0.129; the development tree has Jenkins 2.580.3 and 2.593, gitea 28.4.0, and got 0.132. devel/py-buildbot and sysutils/gitlab-runner are identical.
+quote: ports devel/jenkins/stable/Makefile 1 | VERSION =	2.568.1
+quote: ports devel/jenkins/devel/Makefile 1 | VERSION =	2.575
+quote: ports devel/jenkins/Makefile.inc 22-23 | MODULES =		java MODJAVA_VER =		21
+quote: ports www/gitea/Makefile 4 | COMMENT =		compact self-hosted Git service
+quote: ports devel/got/Makefile 9-10 | PKGNAME-server =	gotd-${V} PKGNAME-webd =		gotwebd-${V}
+quote: ports sysutils/gitlab-runner/Makefile 6 | V =			v14.2.0
+search: ports devel/py-buildbot/Makefile | ^SUBDIR \+= | 6
+search: ports devel/py-buildbot/Makefile | worker | 0
+quote: ports devel/py-buildslave/Makefile 3-4 | MODPY_DISTV=	4.3.0 DISTNAME=	buildbot_worker-${MODPY_DISTV}
+reason: The stated versions of Jenkins are those of the development tree: the release has stable 2.568.1 and devel 2.575, not 2.580.3 and 2.593. The other claims hold: the description, the module and the Java version of Jenkins, py-buildbot 4.3.0 with the parts buildbot, three views, pkg, and www (the worker is not a part of this port: it is the port devel/py-buildslave, buildbot_worker 4.3.0, which the entry does not cite and which is identical in both trees), gitlab-runner v14.2.0 with its description, license comment and the two BROKEN lines, the description of gitea, and the packages gotd and gotwebd of devel/got. The claims state no version for gitea and got.
+fails: `devel/jenkins`: ... stable 2.580.3 and devel 2.593 in the tree | KOS-OPS-02
+
+== S-PORTS-DISPLAY-MANAGERS
+result: differs, claim does not hold
+difference: x11/opensddm exists in the development tree only. x11/gnome/gdm has the same version 48.0 and the same pinned commit in both trees; the development tree has a later revision that adds fingerprint support and moves the reset of device ownership from the service script into patches. wayland/greetd is 0.10.3 in both; its patch calls login_fbtab in the release and setusercontext with a wscons group flag in the development tree. wayland/gtkgreet, wayland/regreet, and security/openpam are identical.
+search: ports x11/Makefile | opensddm | 0
+quote: ports x11/gnome/gdm/Makefile 8 | GNOME_VERSION=		48.0
+quote: ports x11/gnome/gdm/Makefile 13 | GH_COMMIT=		0d3321f6c4aba584097d2bd02ffbd700f1e04422
+quote: ports x11/gnome/gdm/Makefile 32-34 | WANTLIB += X11 Xau Xdmcp accountsservice c consolekit gdk-3 gdk_pixbuf-2.0
+quote: ports x11/gnome/gdm/Makefile 59-60 | security/openpam
+quote: ports wayland/greetd/Makefile 3 | DIST_TUPLE =	srht kennylevinsen greetd 0.10.3 .
+quote: ports wayland/greetd/Makefile 18 | LIB_DEPENDS =		security/openpam
+quote: ports wayland/greetd/patches/patch-greetd_src_session_worker_rs 3 | - call login_fbtab with the logged in user so that devices have the right mode/ownership
+quote: ports wayland/greetd/patches/patch-greetd_src_session_worker_rs 56 | "XDG_SEAT=seat0".to_string(),
+reason: The claims on the GNOME display manager and on the Wayland login manager and its greeters hold for the release: version 48.0, the pinned commit, OpenPAM, the accounts service and ConsoleKit, and greetd 0.10.3 with OpenPAM. For the words "seat management" of the claim, the ports of the login manager and of its two greeters have one line, in both trees: the patch of greetd sets XDG_SEAT=seat0. None of the three depends on a seat management daemon. The claim on a third display manager does not hold: the port that the entry cites for it, x11/opensddm, is not in the release. Defect of the entry: the claim names LightDM, and neither tree has a port of LightDM; the location names x11/opensddm. ADR-0011 already states that OpenSDDM has a port in the development tree only, and that the greetd port of the development tree calls an interface that entered the base system after the release; both agree with the release tree.
+fails: and LightDM, with the statements of their port documentation (the cited port x11/opensddm is not in the release, and no tree has a LightDM port) | ADR-0009, ADR-0010, ADR-0011, KOS-ARC-04, KOS-SEC-02
+
+== S-PORTS-FIRMWARE
+result: differs, claim holds
+difference: All 34 firmware ports differ: the development tree adds a comment line at the head of each Makefile. Four ports also have version or revision updates (intel 20260925 to 20261110, qwz, apple-boot, arm64-qcom-dtb). The common settings in Makefile.inc and the list of ports are identical.
+search: ports sysutils/firmware/Makefile | ^ *SUBDIR *\+= | 34
+quote: ports sysutils/firmware/Makefile.inc 9-10 | PERMIT_PACKAGE ?=   proprietary PERMIT_DISTFILES ?= proprietary
+search: ports sysutils/firmware | ^PERMIT_PACKAGE *=\s+firmware | 8
+search: ports sysutils/firmware | ^PERMIT_PACKAGE *=\s+stupid license | 1
+quote: ports sysutils/firmware/amd/Makefile 1 | COMMENT=	microcode update binaries for AMD CPUs
+quote: ports sysutils/firmware/intel/Makefile 1-4 | FW_VER=		20260925
+reason: The release has 34 firmware ports. The common settings mark packages and distribution files as proprietary. Eight ports set the marker "firmware", one sets a marker that forbids distribution, and the other 25 keep the default. The microcode ports for AMD and Intel processors exist. No distribution marker differs between the trees. The claims state no version.
+
+== S-PORTS-FONTS
+result: differs, claim holds
+difference: Of 899 files below fonts, 14 differ. They are version updates of six ports: marelle, noto/emoji, noto/fonts, sil-fonts/annapurna, spleen, and unifont. No license comment and no PERMIT_PACKAGE line differs.
+quote: ports fonts/noto/fonts/Makefile 1-12 | MODFONT_VERSION =	2026.09.01
+quote: ports fonts/noto/Makefile.inc 3-4 | # SIL OFL 1.1 PERMIT_PACKAGE ?=	Yes
+quote: ports fonts/migu/Makefile 13-14 | # IPA Font License Agreement v1.0 PERMIT_PACKAGE =	Yes
+quote: ports fonts/msttcorefonts/Makefile 10 | PERMIT_PACKAGE=		Restrictive license, can't distribute modified files
+quote: ports fonts/msctfonts/Makefile 10 | PERMIT_PACKAGE =	No redistribution
+quote: ports fonts/msaptosfonts/Makefile 18 | PERMIT_PACKAGE =	No redistribution
+quote: ports fonts/msfluentfonts/Makefile 18 | PERMIT_PACKAGE =	No redistribution
+reason: The license comments and the distribution markers of the font ports are the same in the release. The four ports of Microsoft fonts forbid the distribution of a package in the release as well. Limit: that these ports are absent from the release package index is a statement about the index, which the ports tree does not decide.
+
+== S-PORTS-FUSE
+result: differs, claim holds
+difference: sysutils/exfat-fuse is identical. sysutils/ntfs-3g is 2026.2.25 in the release and 2026.11.23 in the development tree; the release also builds the mount helper and installs mkfs.ntfs.
+quote: ports sysutils/ntfs-3g/Makefile 3 | V =		2026.2.25
+quote: ports sysutils/ntfs-3g/Makefile 1 | COMMENT =	FUSE NTFS driver with read/write support
+quote: ports sysutils/ntfs-3g/Makefile 18 | WANTLIB += c execinfo uuid fuse>=4 pthread
+quote: ports sysutils/exfat-fuse/Makefile 1 | COMMENT =		exFAT file system through FUSE
+reason: Both ports exist in the release as FUSE drivers. The claim states no version. Limit: that packages are built from the two ports is a statement about the package index.
+
+== S-PORTS-GNOME
+result: differs, claim holds
+difference: Of the 112 cited locations, 57 differ: 160 files differ, 32 exist in the development tree only, and 16 in the release only. Most are version updates of applications and libraries. x11/gnome/ministream and x11/gnome/sound-recorder are in the development tree only, and x11/gnome/libgda is in the release only. The shell, the session manager, the display manager, and the window manager have the same versions in both trees; shell, session, and gdm differ in their revision. meta/gnome differs in its revision, in two dependencies (shell-extensions, sushi), and in its README.
+quote: ports x11/gnome/shell/Makefile 8-9 | GNOME_VERSION=		49.10 REVISION=		2
+quote: ports x11/gnome/session/Makefile 10 | GNOME_VERSION=		49.alpha.1
+quote: ports x11/gnome/session/Makefile 1-3 | # XXX cannot update, see:
+quote: ports x11/gnome/session/Makefile 50 | -Dx11=true
+quote: ports x11/gnome/gdm/Makefile 8 | GNOME_VERSION=		48.0
+quote: ports x11/gnome/gdm/Makefile 59-60 | security/openpam
+quote: ports x11/gnome/shell/Makefile 89 | x11/gnome/gdm
+quote: ports meta/gnome/Makefile 70 | x11/gnome/gdm \
+reason: The release has the shell 49.10, the session manager 49.alpha.1, and the display manager 48.0, the same versions as the development tree. The comments that the session manager and the display manager cannot be updated, the X11 build option, the dependency of the display manager on OpenPAM, and the dependencies of the shell and of the meta-package on the display manager are the same. The differing files of the other ports do not touch these claims.
+
+== S-PORTS-GTK
+result: differs, claim does not hold
+difference: x11/gtk+3 is identical. x11/gtk+4 is 4.22.5 in the release and 4.24.2 in the development tree; the patches differ in line numbers and context, and the library list of the demos package is shorter in the development tree. devel/glib2, which the claims name, differs in other lines; its license lines are the same.
+quote: ports x11/gtk+4/Makefile 8 | GNOME_VERSION=		4.22.5
+quote: ports x11/gtk+4/Makefile 29-30 | # LGPLv2 PERMIT_PACKAGE=	Yes
+quote: ports x11/gtk+4/Makefile 127 | CONFIGURE_ARGS +=	-Dbuild-testsuite=false
+search: ports x11/gtk+4/Makefile | at-spi | 0
+quote: ports x11/gtk+4/Makefile 78-84 | pangoft2-1.0 png tiff vulkan wayland-client
+quote: ports x11/gtk+4/patches/patch-gtk_gtkfilechooserwidget_c 1 | unveil(2): check if the XDG directories exist before showing them on the sidebar
+quote: ports x11/gtk+4/patches/patch-gtk_gtkplacessidebar_c 1 | unveil(2): check if the XDG directories exist before showing them on the sidebar
+quote: ports x11/gtk+3/Makefile 9 | GNOME_VERSION=		3.24.52
+quote: ports x11/gtk+3/Makefile 49 | x11/gnome/at-spi2-core \
+quote: ports x11/gtk+3/Makefile 61 | WANTLIB-main += Xrandr atk-1.0 atk-bridge-2.0 c cairo cairo-gobject
+quote: ports devel/glib2/Makefile 25-26 | # LGPLv2 PERMIT_PACKAGE=	Yes
+reason: The stated version of the GTK 4 port is that of the development tree: the release has 4.22.5, not 4.24.2. All other claims hold for the release: the libraries that both ports link, the license comments and distribution markers of the three ports, the AT-SPI dependency and atk-bridge-2.0 of the GTK 3 port, no AT-SPI dependency in the GTK 4 port, the build option without the test suite, the two patches with the stated description, and GTK 3 at 3.24.52.
+fails: `x11/gtk+4` (4.24.2) | ADR-0007, ADR-0022, ADR-0024, KOS-ARC-04, KOS-OPS-06
+
+== S-PORTS-GTK-RS-APPS
+result: differs, claim holds
+difference: Two of the ten ports differ. x11/gnome/papers has a version update with a changed crate list; the release lists gtk4 0.10.3. net/gp-openconnect differs in its distinfo only. The other eight ports are identical.
+quote: ports x11/gnome/papers/crates.inc 102 | gtk4	0.10.3	# MIT
+quote: ports wayland/regreet/crates.inc 73 | gtk4	0.9.5	# MIT
+quote: ports x11/gnome/snapshot/crates.inc 84 | gtk4	0.11.4	# MIT
+search: ports x11/gnome/papers/crates.inc | ^MODCARGO_CRATES \+=\s+gtk4\s | 1
+quote: ports sysutils/czkawka/crates.inc 296 | gtk4	0.9.6	# MIT
+quote: ports sysutils/czkawka/crates.inc 639 | slint	1.10.0	# GPL-3.0-only OR LicenseRef-Slint-Royalty-free-2.0 OR LicenseRef-Slint-Software-3.0
+quote: ports sysutils/czkawka/Makefile 1-2 | # slint segfaults in custom build command NOT_FOR_ARCHS =		${BE_ARCHS}
+quote: ports www/castor/crates.inc 39 | gtk	0.8.1	# MIT
+quote: ports net/gp-openconnect/crates.inc 166 | gtk	0.18.2	# MIT
+quote: ports net/gp-openconnect/crates.inc 429 | tauri	2.11.1	# Apache-2.0 OR MIT
+reason: In the release, the same eight ports list the crate gtk4, with versions from 0.9.5 (regreet) to 0.11.4 (snapshot, euphonica), all with the license comment MIT. The crate gtk is listed by czkawka and gp-openconnect at 0.18.2 and by castor at 0.8.1. The crates tauri and wry are listed by gp-openconnect only. The czkawka port is identical in both trees. A search of all crate lists of the release ports tree found no other port that lists gtk4, gtk, tauri, or wry. Limit: that the 8.0 package indexes contain a package of each port is a statement about the indexes.
+
+== S-PORTS-INFRA
+result: differs, claim holds
+difference: Of the four files, bsd.port.mk differs: the release has revision 1.1652, the development tree 1.1656. The later revisions add a check that REVISION has digits only, change the order in which WRKDIST is chosen, and add two internal fetch targets. dpb, proot, and DPB/Config.pm are identical.
+quote: ports infrastructure/mk/bsd.port.mk 3 | $OpenBSD: bsd.port.mk,v 1.1652 2026/09/19 23:17:29 bentley Exp $
+quote: ports infrastructure/mk/bsd.port.mk 993 | _PKG_REPO = ${PACKAGE_REPOSITORY}/${MACHINE_ARCH}/all/
+quote: ports infrastructure/mk/bsd.port.mk 2180 | .if ${PORTS_PRIVSEP:L} == "yes"
+quote: ports infrastructure/mk/bsd.port.mk 2185-2197 | @b=`id -gn ${BUILD_USER}`; \
+search: ports infrastructure/mk/bsd.port.mk | pkg_sign|signify | 0
+quote: ports infrastructure/db/network.conf 13 | SITE_BACKUP= ${SITE_OPENBSD}
+reason: The differing lines concern the check of REVISION, the choice of WRKDIST, and the fetch targets. No claim rests on them. The package directory, the separation of the fetch and build accounts under PORTS_PRIVSEP, and the absence of a signing step are the same in the release. The settings SITE_OPENBSD and SITE_BACKUP are in infrastructure/db/network.conf, which is identical in both trees.
+
+== S-PORTS-INPUTMETHODS
+result: differs, claim holds
+difference: Of the 39 cited locations, two differ: inputmethods/ibus is 1.5.34 in the release and 1.5.35 in the development tree, with two patches that only the development tree has, and inputmethods/ibus-typing-booster has a version update. The other 37 locations, among them inputmethods/fcitx-gtk, are identical.
+quote: ports inputmethods/ibus/Makefile 8 | GH_TAGNAME =		1.5.34
+quote: ports inputmethods/ibus/Makefile 4 | COMMENT-gtk4 =		IBus IM module for GTK4
+quote: ports inputmethods/ibus/Makefile 26 | MULTI_PACKAGES =	-main -gtk2 -gtk3 -gtk4
+quote: ports inputmethods/fcitx-gtk/Makefile 41 | x11/gtk+4,-main \
+quote: ports inputmethods/fcitx-gtk/pkg/PLIST 2 | @bin bin/fcitx5-gtk4-immodule-probing
+reason: The IBus port of the release builds the package of the module for GTK 4, and the fcitx5 port for GTK builds against GTK 4. The version update of IBus does not touch the claim, which states no version.
+
+== S-PORTS-KDE
+result: differs, claim holds
+difference: Plasma is 6.7.5 in the release and 6.7.6 in the development tree, so the distinfo files differ. In all, 57 files differ, 49 of them distinfo files, and 4 exist in the development tree only: patches for kscreenlocker, plasma-workspace, print-manager, and xdg-desktop-portal-kde, and revision lines. The port documentation of the release has seven more lines, on XDG_RUNTIME_DIR; the meta-package differs in a revision and two dependencies.
+quote: ports x11/kde/kde.port.mk 2 | MODKDE_PLASMA_VERSION ?=	6.7.5
+quote: ports meta/kde/pkg/README-plasma 10-16 | export XDG_RUNTIME_DIR=/tmp/run/$(id -u)
+quote: ports meta/kde/pkg/README-plasma 97-98 | The KDE Plasma Wayland support is currently experimental and **does not work out-of-box yet**.
+quote: ports meta/kde/pkg/README-plasma 150 | Not yet ported Plasma applications/plugins
+quote: ports meta/kde/pkg/README-plasma 165 | - plasma-nm
+quote: ports x11/kde-plasma/kscreenlocker/Makefile 44 | security/openpam \
+reason: The port documentation of the release states that the Wayland session does not work out of the box and lists the network applet among the parts that are not ported; these lines are the same in both trees. The screen locker port depends on OpenPAM in both. The claim states no version: the release tree has Plasma 6.7.5, which is the version that KOS-ARC-04 states from the package index, and the development tree has 6.7.6.
+
+== S-PORTS-LXQT
+result: differs, claim does not hold
+difference: The release has LXQt 2.4.0 and the development tree 2.5.0. 76 files of meta/lxqt and x11/lxqt differ and one patch exists in the development tree only: version, checksums, packing lists, and adjusted patches of the version update.
+quote: ports x11/lxqt/Makefile.inc 3 | VERSION ?=	2.4.0
+quote: ports meta/lxqt/Makefile 4-5 | V =		2.4.0 REVISION =	0
+quote: ports x11/lxqt/session/Makefile 26 | CONFIGURE_ARGS +=	-DWITH_LIBUDEV=No
+quote: ports x11/lxqt/powermanagement/pkg/README 7-8 | it needs a system-wide D-Bus daemon ("messagebus") to be running in order to work properly.
+quote: ports x11/lxqt/wayland-session/Makefile 1 | COMMENT =	wayland session manager for LXQt
+reason: The claim names two versions, that of the 8.0 packages and that of the development tree. The release ports tree has 2.4.0 with revision 0, which is the version that the documents state for the 8.0 package. The value 2.5.0 is a fact of the development tree only. The claim says so, and this part is therefore no fact of OpenBSD 8.0: the result is "does not hold" for it. KOS-ARC-04 states 2.5.0 as the version of the ports tree of 2026-12-05, not of the release. The line that builds the session component without udev and the text of the power management documentation are the same in both trees. The Wayland session port exists in the release. Limit: the content of the 8.0 package index is not part of the ports tree and was not checked here.
+fails: packaged version ... in the development tree (2.5.0; a statement on the development state, marked as such in the register) | KOS-ARC-04
+
+== S-PORTS-MAIL
+result: differs, claim holds
+difference: Of mail/mozilla-thunderbird, the Makefile and distinfo differ: the release has version 153.4.0esr and the development tree 153.8.0esr, and one build dependency was replaced.
+quote: ports mail/mozilla-thunderbird/Makefile 6 | MOZILLA_VERSION =	153.4.0esr
+quote: ports mail/mozilla-thunderbird/Makefile 1 | ONLY_FOR_ARCHS =	amd64 aarch64 riscv64
+quote: ports mail/mozilla-thunderbird/Makefile 27-28 | # MPL PERMIT_PACKAGE=	Yes
+quote: ports mail/mozilla-thunderbird/Makefile 60 | # pledge strings to be defined, and no multiprocess anyway..
+quote: ports mail/mozilla-thunderbird/Makefile 61 | CONFIGURE_ARGS +=	--disable-sandbox
+reason: The claim states no version value. The release has 153.4.0esr, which is the version that the documents give for the 8.0 package. The architectures, the license marker, and the two lines on the sandbox are the same in both trees, and the two lines are lines 60 and 61 in the release as the claim says. A search of the release for files named unveil* or pledge* in a files directory below mail found none. This search is over file names and is not expressed as a basis above.
+
+== S-PORTS-MATE
+result: differs, claim holds
+difference: Two Makefiles of x11/mate differ, and two patches exist in the development tree only: in the development tree the panel has a revision line and no longer the configure argument --enable-debug, and the settings daemon has revision 4 instead of 3. meta/mate is identical.
+quote: ports x11/mate/settings-daemon/Makefile 3 | REVISION=		3
+quote: ports x11/mate/panel/Makefile 6 | MATE_VERSION=		1.28.6
+quote: ports meta/mate/Makefile 6 | V =			1.28
+quote: ports meta/mate/Makefile 23 | sysutils/consolekit \
+quote: ports meta/mate/pkg/README-main 10 | exec ${LOCALBASE}/bin/ck-launch-session ${LOCALBASE}/bin/mate-session
+quote: ports meta/mate/pkg/README-main 14-15 | MATE environment needs a system-wide D-Bus daemon ("messagebus") to be running in order to work properly.
+reason: The differences are package revisions and two patches for the time zone code of the panel and of the settings daemon. No claim rests on them. The version of the meta-package, its dependency on ConsoleKit, and its documentation on the session start and the message bus are in files that are identical in both trees.
+
+== S-PORTS-MEDIA
+result: differs, claim holds
+difference: Ten of the fourteen ports differ. The release has older versions of ffmpeg (9.0.2), openh264 (2.6.0), lame (3.101), faad (2.11.2), libdvdcss (1.4.3), libdvdread, and libdvdnav (6.1.1); mpv and vlc differ in revision, patches, and the Qt version of vlc; x264 differs in one patch. x265, opus, dav1d, and libvpx are identical.
+quote: ports graphics/ffmpeg/Makefile 4 | V=		9.0.2
+quote: ports graphics/ffmpeg/Makefile 38-39 | # LGPLv2.1 and GPLv2 PERMIT_PACKAGE=	Yes
+quote: ports graphics/ffmpeg/Makefile 61 | audio/lame \
+quote: ports graphics/ffmpeg/Makefile 80-81 | multimedia/x264 \ multimedia/x265 \
+quote: ports multimedia/x264/Makefile 15-16 | # GPLv2+ PERMIT_PACKAGE=	Yes
+quote: ports audio/faad/Makefile 13-14 | # GPLv2+ PERMIT_PACKAGE=	Yes
+quote: ports multimedia/openh264/Makefile 11-12 | # BSD 2-clause PERMIT_PACKAGE =	Yes
+quote: ports audio/lame/Makefile 14-15 | # LGPLv2 - patent restriction PERMIT_PACKAGE=	Yes
+quote: ports converters/libdvdcss/Makefile 1 | COMMENT=	descramble scrambled DVDs
+quote: ports converters/libdvdcss/Makefile 13-14 | # GPLv2+ PERMIT_PACKAGE=	Yes
+quote: ports devel/libdvdread/Makefile 21 | LIB_DEPENDS =	converters/libdvdcss>=1.4.3
+quote: ports multimedia/libdvdnav/Makefile 19 | LIB_DEPENDS=	devel/libdvdread>=6.1.2
+quote: ports multimedia/mpv/Makefile 49-50 | multimedia/libbluray \ multimedia/libdvdnav \
+quote: ports x11/vlc/Makefile 120 | devel/libdvdread \
+quote: ports x11/vlc/Makefile 132-133 | multimedia/libbluray \ multimedia/libdvdnav \
+quote: ports x11/vlc/Makefile 136-137 | multimedia/x264 \ multimedia/x265 \
+reason: The claims state license markers, the value of PERMIT_PACKAGE, and dependencies, and no version. Each license marker and each PERMIT_PACKAGE line of the ten differing ports was read in the release and is as the claim words it. The markers of x265, opus, dav1d, and libvpx are in identical files. The dependency lines that the claim names are in the release: ffmpeg on lame, x264, and x265; libdvdread on libdvdcss; libdvdnav on libdvdread; mpv on libdvdnav and libbluray; vlc on libdvdread, libdvdnav, libbluray, x264, and x265. The differences change versions and lower bounds of dependencies, not the dependencies themselves.
+
+== S-PORTS-MOZILLA-MODULE
+result: differs, claim holds
+difference: The development tree adds 24 lines on the build with mach after line 109 of the release file and removes a build dependency on devel/m4 with its comment line. The cited lines are 22 lines earlier in the release.
+quote: ports www/mozilla/mozilla.port.mk 107-110 | CONFIGURE_ARGS +=	--enable-dbus .endif # bug #736961
+quote: ports www/mozilla/mozilla.port.mk 153-155 | --disable-updater
+quote: ports www/mozilla/mozilla.port.mk 178 | MAKE_ENV +=	MOZILLA_OFFICIAL=1 \
+reason: The whole difference was read. It does not touch the configure arguments or the build environment that the claim names. The release has the argument --disable-updater in line 155, which is line 177 of the development tree, and MOZILLA_OFFICIAL=1 in line 178, which is line 200 of the development tree.
+
+== S-PORTS-OFFICE
+result: differs, claim holds
+difference: One file of editors/libreoffice differs, the Makefile, in three lines: the release names the variable MODGCC4_CPPLIBDEP where the development tree names MODGCC_CPPLIBDEP.
+quote: ports editors/libreoffice/Makefile 202 | ${MODGCC4_CPPLIBDEP} \
+quote: ports editors/libreoffice/Makefile 4 | ONLY_FOR_ARCHS= amd64 aarch64
+quote: ports editors/libreoffice/Makefile 25-26 | BV=		26.8 VERSION=	${BV}.0.3
+reason: The difference is the name of one variable of the ports framework in three dependency lists. The architecture line is the same in both trees and reads as the claim quotes it. The claim states no version value. The version line is the same in both trees, 26.8.0.3, which is the version that the documents give.
+
+== S-PORTS-PIPEWIRE
+result: differs, claim does not hold
+difference: In the release, audio/pulseaudio is the complete sound server at revision 4: the Makefile, the description, and the packing list differ, and eleven files exist in the release only, among them a module for sndio. The development tree builds the port with the daemon switched off. multimedia/pipewire has version 1.6.9 in the release and 1.6.12 in the development tree, where the port also starts the PulseAudio compatibility service of PipeWire.
+quote: ports audio/pulseaudio/Makefile 3 | COMMENT=		cross-platform networked sound server
+quote: ports audio/pulseaudio/pkg/DESCR 1 | PulseAudio is a sound system for POSIX OSes, meaning that it is a proxy
+quote: ports audio/pulseaudio/pkg/PLIST 15 | @bin bin/pulseaudio
+quote: ports audio/pulseaudio/pkg/PLIST 117 | @so lib/pulseaudio/modules/module-sndio.so
+search: ports audio/pulseaudio/Makefile | -Ddaemon=false | 0
+search: ports audio/pulseaudio/pkg/DESCR | [Pp]ipe[Ww]ire | 0
+quote: ports multimedia/pipewire/pipewire/Makefile 116-118 | # (audio/pulseaudio) but it seems to depend on systemd activation for now CONFIGURE_ARGS +=	-Dlibpulse=disabled
+quote: ports multimedia/pipewire/pipewire/Makefile 6 | PW_VERSION=		1.6.9
+quote: ports multimedia/pipewire/pipewire/Makefile 109-110 | # sndio SPA plugin; XXX to be sent upstream CONFIGURE_ARGS +=	-Dsndio=enabled
+quote: ports multimedia/pipewire/pipewire/Makefile 70 | -Dalsa=disabled \
+quote: ports multimedia/pipewire/pipewire/Makefile 77 | -Dbluez5=disabled \
+quote: ports multimedia/pipewire/pipewire/Makefile 98 | CONFIGURE_ARGS +=	-Dv4l2=disabled
+reason: The claim on the PulseAudio port does not hold for the release. In OpenBSD 8.0 the port installs the daemon bin/pulseaudio and its modules, among them one for sndio, its Makefile has no argument that switches the daemon off, and its description does not name PipeWire. The PipeWire port of the release has the PulseAudio support disabled, with the comment that it could replace the PulseAudio daemon later. The change to a client-only PulseAudio port was made in the development tree after the release. The claim on the PipeWire port holds: the release adds the sndio plugin with the comment that it is to be sent upstream and disables the ALSA, Bluetooth, and video capture back ends. The release has PipeWire 1.6.9, the version that ADR-0016 states.
+fails: The PulseAudio port builds the client libraries and utilities without the daemon, and its description names the PulseAudio compatibility service of PipeWire as the server side. | ADR-0016
+
+== S-PORTS-PRINTING
+result: differs, claim holds
+difference: Four files of print/cups differ: the release has CUPS 2.4.19 with revision 0 and the development tree 2.4.20, with the checksums and two patches adjusted to the new line numbers.
+quote: ports print/cups/Makefile 14 | GH_TAGNAME=		v2.4.19
+quote: ports print/cups/Makefile 26-27 | # Apache v2.0 PERMIT_PACKAGE=	Yes
+reason: The difference is a version update. The claim states no version. The license marker and the permission to distribute the package are the same in both trees. The ports of the filters and drivers exist in the release, among them print/cups-filters, print/gutenprint, print/hplip, and print/foomatic-db. The entry names them only as "related", so they were not compared file by file.
+
+== S-PORTS-QEMU
+result: differs, claim holds
+difference: 18 files of emulators/qemu differ or exist in one tree only: the release has QEMU 11.1.1 with revision 1 and the development tree 11.1.4, with changed and added patches.
+quote: ports emulators/qemu/Makefile 9 | VERSION=	11.1.1
+quote: ports emulators/qemu/Makefile 1 | ONLY_FOR_ARCHS=	aarch64 amd64 powerpc64 riscv64 sparc64
+reason: The architecture line is the same in both trees and names the five architectures of the claim. The version 11.1.4 in the cell VERSION of the entry is that of the development tree. The release port has 11.1.1. No claim of the entry states the version. Limit: that a package was built for each architecture is a fact of the package index, not of the ports tree.
+
+== S-PORTS-QT
+result: differs, claim holds
+difference: 129 files of x11/qt6 differ, six exist in the development tree only and two in the release only. The release has Qt 6.11.2 and the development tree 6.12.1. The differences are the version file, checksums, packing lists, Makefiles, and patches of the version update.
+quote: ports x11/qt6/Makefile.version 2 | QT6_VERSION =		6.11.2
+quote: ports x11/qt6/Makefile.inc 23 | # Mostly LGPLv2.1 or LGPLv3 for code; FDLv1.3 for documentation.
+reason: Qt 6 is in the ports tree of the release, in version 6.11.2. The version 6.12.1 in the cell VERSION of the entry is that of the development tree, and no claim states it. The license comment is in a file that is identical in both trees and reads as the claim quotes it.
+
+== S-PORTS-RUST
+result: differs, claim holds
+difference: 14 files of lang/rust differ and three exist in the development tree only. The release has Rust 1.98.1. The development tree has 1.99.1, newer bootstrap versions, and an additional subpackage for the compiler libraries.
+quote: ports lang/rust/Makefile 15 | V =			1.98.1
+quote: ports lang/rust/Makefile 251 | echo 'channel = "stable"' >>${WRKBUILD}/config.toml
+quote: ports lang/rust/Makefile 40 | MULTI_PACKAGES =	-main -gdb -clippy -rustfmt -bootstrap -src
+quote: ports lang/rust/Makefile 1 | ONLY_FOR_ARCHS =	${RUST_ARCHS}
+quote: ports infrastructure/mk/arch-defines.mk 29 | RUST_ARCHS = aarch64 amd64 riscv64 sparc64
+quote: ports lang/rust/Makefile 25-26 | BV-aarch64 =		1.97.1 BV-amd64 =		1.98.0
+reason: The version that the claim states, 1.98.1, is the version of the release. The development tree that the entry names has 1.99.1. The stable channel, the subpackages for Clippy and rustfmt, the architecture list, and the bootstrap from a binary of an earlier version are in the release. The bootstrap versions differ between the trees, and the claim states none.
+
+== S-PORTS-SESSION
+result: differs, claim holds
+difference: sysutils/consolekit is identical. The release has polkit 127 with revision 0, UPower 1.91.3, and D-Bus 1.16.2 with revision 1; the development tree has polkit 128, UPower 1.91.5, and D-Bus 1.16.4. The patch sets of polkit and D-Bus differ.
+quote: ports sysutils/polkit/Makefile 5 | GH_TAGNAME=		127
+quote: ports sysutils/polkit/Makefile 39-41 | CONFIGURE_ARGS=		-Dsession_tracking=ConsoleKit \ -Dpolkitd_user=_polkitd \ -Dauthfw=bsdauth
+quote: ports sysutils/polkit/pkg/PLIST 6-8 | @mode 4755 @owner root @bin bin/pkexec
+quote: ports sysutils/polkit/pkg/PLIST 50-52 | @mode 4755 @owner root @bin lib/polkit-1/polkit-agent-helper-1
+search: ports sysutils/polkit/pkg/PLIST | ^@mode 4755 | 2
+quote: ports sysutils/upower/Makefile 5 | V =	v1.91.3
+quote: ports sysutils/upower/pkg/README 5-6 | To get all upower(1) functionalities, apmd(8) and the system-wide D-Bus daemon needs to be running.
+quote: ports x11/dbus/Makefile 7 | V=			1.16.2
+quote: ports x11/dbus/pkg/PLIST-suid 2-4 | @mode 4750 @group _dbus @bin libexec/dbus-daemon-launch-helper
+quote: ports x11/dbus/pkg/PLIST-main 97 | @exec ${PREFIX}/bin/dbus-uuidgen --ensure=${SYSCONFDIR}/machine-id
+quote: ports sysutils/consolekit/Makefile 5 | GH_TAGNAME=		1.2.7
+reason: The claims of the entry hold for the release: polkit is built for BSD Authentication with session tracking through ConsoleKit, its packing list has two programs with mode 4755 and owner root, and the port has patches; ConsoleKit2, the message bus, and UPower are in the release with the documentation that the claim refers to. The versions of the release are those that KOS-ARC-04 gives for the 8.0 packages (polkit 127 revision 0, UPower 1.91.3, D-Bus 1.16.2 revision 1, ConsoleKit2 1.2.7 revision 0). One statement of a document is narrower than the claim and rests on the development tree: ADR-0008, section 1, item 8, says that the package carries local patches for its authentication helper, its session monitor, and pkexec. The release has two patches, patch-src_polkitagent_polkitagenthelperprivate_c and patch-src_polkitbackend_polkitbackendsessionmonitor_c. The patch for pkexec and the patch for the BSD Authentication helper exist in the development tree only. The claim of the register says "local patches" without naming them, so the result is "holds". The statement of ADR-0008 is listed in the record, section 9.
+
+== S-PORTS-TREE
+result: not compared, claim does not hold
+quote: ports lang/python/python.port.mk 2 | MODPY_DEFAULT_VERSION_3 = 3.14
+quote: ports lang/python/3/Makefile 6 | FULL_VERSION = 3.14.7
+quote: ports devel/Makefile 1539 | SUBDIR += py-gobject3
+quote: ports x11/gnome/orca/Makefile 9-11 | MODULES= devel/dconf \ devel/meson \ lang/python \
+quote: ports x11/gnome/orca/Makefile 22 | RUN_DEPENDS= devel/py-gobject3 \
+quote: ports lang/go/Makefile 10 | VERSION = 1.27.1
+search: ports lang/go/Makefile | 1\.27\.3 | 0
+search: ports . | ^MODULES\s*\+?=.*devel/cargo(\s|$)|^\s+devel/cargo(\s|$) | 126
+quote: ports lang/python/3/python.port.mk 177 | MODULES += devel/cargo
+search: ports net/Makefile | (?i)SUBDIR.*(networkmanager|network-manager|connman|iwd|wicd) | 0
+search: ports sysutils/Makefile | (?i)SUBDIR.*udisks | 0
+search: ports x11/Makefile | (?i)SUBDIR.*(cinnamon|cosmic) | 0
+search: ports inputmethods/Makefile | (?i)SUBDIR.*mozc | 0
+reason: Three claims. The first holds: the release ports tree has Python 3.14 (3.14.7) and the port devel/py-gobject3, and the screen reader port x11/gnome/orca selects the Python module and depends on py-gobject3. The second does not hold: the release ports tree has Go 1.27.1; version 1.27.3 is that of the development tree. The third does not hold: in the release ports tree, 126 lines in 126 files select the module devel/cargo, which are 125 port Makefiles and the Python module file lang/python/3/python.port.mk; 126 files named Makefile contain the string devel/cargo. The development tree has 133 and 134. The statement "more than 130" of ADR-0006, fact 4, and the figure 134 of ADR-0021, fact 4, are therefore figures of the development tree; for the release the figure is 125 port Makefiles. ADR-0006, alternatives, states "Go 1.27.3 for five architectures"; the five architectures agree with the release (S-PORTS-ARCH-DEFINES is judged in another part), the version does not. The documents cite this entry for many absences that the cell does not list. Four were checked in the category lists of the release and are absent: NetworkManager, ConnMan, iwd, and wicd in net; udisks in sysutils; Cinnamon and COSMIC in x11; Mozc in inputmethods. Not searched here: a graphical installer framework, an on-screen keyboard for Wayland, a second synthesizer with Japanese support, a Wayland compositor of the Xfce project, crates of iced, egui, or Rust bindings for Qt, and the ten components of Cinnamon (ADR-0012, ADR-0024, ADR-0010, ADR-0009, ADR-0007, KOS-ARC-04).
+fails: Go 1.27.3 is in the ports tree. | ADR-0006, ADR-0007, ADR-0009, ADR-0010, ADR-0011, ADR-0012, ADR-0014, ADR-0016, ADR-0021, ADR-0024, ADR-0025, ADR-0031, KOS-ARC-04
+fails: 134 Makefiles name `devel/cargo`; R4 counted 133 ports that use the cargo module. The documents state "more than 130". 134 port Makefiles select the module `devel/cargo`. | ADR-0006, ADR-0007, ADR-0009, ADR-0010, ADR-0011, ADR-0012, ADR-0014, ADR-0016, ADR-0021, ADR-0024, ADR-0025, ADR-0031, KOS-ARC-04
+
+== S-PORTS-USER-LIST
+result: differs, claim does not hold
+difference: The release has revision 1.492 of the file and the development tree revision 1.501. Between them seven active entries were commented out and four commented entries were given to new ports.
+quote: ports infrastructure/db/user.list 1 | $OpenBSD: user.list,v 1.492 2026/09/23 21:24:56 danj Exp $
+search: ports infrastructure/db/user.list | ^[0-9]+\s | 370
+search: ports infrastructure/db/user.list | ^#[0-9]+\s | 36
+quote: ports infrastructure/db/user.list 15 | 504 _mailman		_mailman	mail/mailman
+search: ports infrastructure/db/user.list | ^500\s | 1
+search: ports infrastructure/db/user.list | ^905\s | 1
+search: ports infrastructure/db/user.list | ^#?(4[0-9][0-9]|90[6-9]|9[1-9][0-9]|[0-9]{4,})\s | 0
+quote: ports infrastructure/db/user.list 4-5 | ports' users/groups have to start with an underscore and have to use a fixed uid/gid. If a user/group pair is created, they share the same
+reason: The counts do not hold for the release. The file of the release has 370 active entries and 36 entries that are commented out. The counts of the claim, 367 and 39, are those of the development tree; the same count on the development tree gives 367 and 39. The other claims hold: the identifiers of the release run from 500 to 905, and the header states the rules on the underscore, the fixed identifier, and the shared identifier of a user and group pair in the same words.
+fails: 367 active entries and 39 entries that are commented out | ADR-0021
+
+== S-PORTS-VERIFICATION
+result: differs, claim holds
+difference: devel/cbmc, devel/afl, devel/afl++, math/rocq, and devel/cargo-audit are identical. math/z3, math/lean, and the four ports below devel/jdk differ: version updates of z3 and of the Java ports, and a change of math/lean from version 3.48.0 in the release to 4.36.0 in the development tree with 25 files that exist there only.
+quote: ports devel/cbmc/Makefile 5 | GH_TAGNAME =	cbmc-6.7.1
+quote: ports devel/frama-c/Makefile 10-11 | GH_TAGNAME =		19.0 REVISION =		8
+quote: ports devel/afl/Makefile 1 | ONLY_FOR_ARCHS= i386 amd64
+quote: ports devel/afl/Makefile 3 | V=		2.57b
+quote: ports devel/afl++/Makefile 1 | ONLY_FOR_ARCHS= i386 amd64
+quote: ports devel/afl++/Makefile 6 | GH_TAGNAME =	v4.40c
+search: ports devel/cbmc/Makefile | ONLY_FOR_ARCHS|NOT_FOR_ARCHS | 0
+reason: The four versions of the claim are those of the release ports tree: cbmc 6.7.1, frama-c 19.0 with revision 8, afl 2.57b, and afl++ 4.40c. The ports of cbmc, afl, and afl++ are identical in both trees. devel/frama-c is named in the claim and not in the location of the entry; a comparison of the two trees shows it identical. Both fuzzers are restricted to i386 and amd64, so no package for aarch64 can exist. The cbmc port has no restriction of architectures. The differing ports (z3, lean, the Java ports) are not named in a claim; they exist in the release. Limit: that packages of cbmc and frama-c exist for amd64 and aarch64 is a fact of the package indexes and was not checked here.
+
+== S-PORTS-WAYLAND
+result: differs, claim does not hold
+difference: sysutils/seatd is identical. Of the 54 ports below wayland in the release, 19 differ by version or revision updates and adjusted patches (among them the patch of wayland/greetd, which calls login_fbtab in the release and sets a flag for the group wscons in the development tree), the list of subdirectories differs in one line, and the port wayland/labwc-menu-generator exists in the development tree only.
+search: ports wayland/Makefile | labwc-menu-generator | 0
+quote: ports sysutils/seatd/pkg/README 13-15 | The OpenBSD rc script tells it to allow access to members of the _seatd group.  Users of wayland compositors making use of seatd should be added to this _seatd group.
+quote: ports sysutils/seatd/pkg/PLIST 1 | @newgroup _seatd:564
+quote: ports wayland/swaylock/Makefile 16 | CONFIGURE_ARGS =-Dpam=disabled
+quote: ports wayland/swayidle/Makefile 15 | CONFIGURE_ARGS =-Dlogind=disabled
+quote: ports wayland/sway/pkg/README 18 | launch sway from an text VT (xenodm must be stopped).
+quote: ports wayland/niri/pkg/README 6 | launch niri from an text VT (xenodm must be stopped).
+search: ports wayland | wayland-sessions.*xsessions|xsessions.*wayland-sessions | 2
+quote: ports wayland/regreet/patches/patch-src_constants_rs 24 | "/usr/local/share/xsessions:/usr/local/share/wayland-sessions"
+quote: ports wayland/regreet/pkg/DESCR 3 | * Shows a dropdown list of existing users and X11/Wayland sessions
+reason: The compositors that the entry refers to are in the release, among them sway, niri, labwc, wayfire, river, and cage. The seat management daemon and the statement of its documentation on the group _seatd are in identical files. The differences are version updates and do not touch the build settings of the screen locker and the idle manager that the documents cite. The claim on missing documentation does not hold. Defect of the entry: the description of the greeter wayland/regreet, which is identical in both trees, says that the greeter shows a list of X11 and Wayland sessions, and one of its patches names the directories of both kinds of session in a path constant. The README and DESCR files of the other ports below wayland say nothing on such a sign-in screen; two README files say that xenodm must be stopped. The port that exists in the development tree only is not part of a claim. Limit: the absence of documentation was searched below wayland and in sysutils/seatd, the locations of this entry; the display manager ports belong to S-PORTS-DISPLAY-MANAGERS.
+fails: the absence of documentation for a sign-in screen that offers X11 and Wayland sessions together | ADR-0010, ADR-0011, KOS-ARC-04
+
+== S-PORTS-XFCE
+result: differs, claim holds
+difference: Six files below x11/xfce4 differ: the screen saver has revision 0 in the release and 1 in the development tree, with three added lines in its password helper; the screenshot tool has version 1.11.3 in the release and 1.11.4 in the development tree; and the module xfce4.port.mk differs in how sources from a git commit are retrieved. meta/xfce is identical.
+quote: ports x11/xfce4/xfce4-screensaver/Makefile 4-5 | XFCE_VERSION =	4.20.2 REVISION =	0
+quote: ports x11/xfce4/xfce4-screenshooter/Makefile 3 | XFCE_VERSION=	1.11.3
+quote: ports meta/xfce/Makefile 4 | V =		4.20.0
+quote: ports meta/xfce/pkg/README-main 47 | function, it requires messagebus and upowerd running. If using consolekit2 and
+quote: ports meta/xfce/pkg/README-main 83 | Xfce 4.20 has initial wayland support, even if the xfwm4 window manager
+quote: ports x11/xfce4/xfce4-session/Makefile 16 | --disable-systemd \
+quote: ports x11/xfce4/xfce4-session/Makefile 27 | sysutils/polkit \
+quote: ports x11/xfce4/xfce4-mixer/Makefile 17 | WANTLIB += gtk-3 m sndio xfce4panel-2.0 xfce4ui-2 xfce4util xfconf-0
+search: ports meta/xfce/Makefile | power-manager | 0
+quote: ports x11/xfce4/xfce4-screensaver/pkg/PLIST 5-7 | @mode g+s @group auth @bin libexec/xfce4-screensaver-ask-pass
+reason: The claims rest on the meta-package, its documentation, and the Makefiles of the session manager, the power manager, and the mixer, which are identical in both trees: version 4.20, the power manager outside the meta-package, the session manager without systemd and with polkit, the mixer with sndio, and the documentation on Wayland and on suspend through ConsoleKit2 and polkit. The differences do not touch them. The versions that the documents give for the screen saver (4.20.2 with revision 0) and for the screenshot tool (1.11.3) are those of the release. The helper of the screen saver uses BSD Authentication and is installed set-group-ID auth in the release as well; the three lines that the development tree adds to it are not part of a claim.

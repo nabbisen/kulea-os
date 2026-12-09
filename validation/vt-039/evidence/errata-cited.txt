@@ -1,0 +1,12 @@
+entry	tree	cited location	file that a patch changes	patch
+S-MAN-AUDIO-VIDEO	src	sys/dev/video.c	sys/dev/video.c	004_video.patch
+S-MAN-DBUPDATE	src	usr.sbin/dbupdate/dbupdate.8	usr.sbin/dbupdate/dbupdate.8	005_dbupdate.patch
+S-SRC-DBUPDATE	src	usr.sbin/dbupdate/dbupdate.sh	usr.sbin/dbupdate/dbupdate.sh	005_dbupdate.patch
+S-SRC-KERN-INFO	src	sys/kern/kern_sysctl.c	sys/kern/kern_sysctl.c	032_sysvmin.patch
+S-SRC-KERN-SYSCTL	src	sys/kern/kern_sysctl.c	sys/kern/kern_sysctl.c	032_sysvmin.patch
+S-SRC-PF	src	sys/net/pf.c	sys/net/pf.c	031_pfkeyunref.patch
+S-SRC-PF	src	sys/net/pf.c	sys/net/pf.c	034_pfscrub.patch
+S-SRC-PF	src	sys/net/pf.c	sys/net/pf.c	035_pfafto.patch
+S-SRC-WSFONT	src	sys/dev/wscons	sys/dev/wscons/wsdisplay.c	026_wsdelete.patch
+S-SRC-WSFONT	src	sys/dev/wscons	sys/dev/wscons/wsemul_vt100.c	019_wscons.patch
+S-SRC-WSFONT	src	sys/dev/wscons	sys/dev/wscons/wsemul_vt100_subr.c	019_wscons.patch

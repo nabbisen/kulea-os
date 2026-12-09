@@ -1,0 +1,1019 @@
+entry	section	tree	path	kind	how derived	cited lines
+S-MAN-ACPIBTN	5	src	share/man/man4/acpibtn.4	file	exact	
+S-MAN-ACPIBTN	5	src	sys/arch/amd64/amd64/machdep.c	file	exact	
+S-MAN-ACPIBTN	5	src	sys/arch/arm64/arm64/machdep.c	file	exact	
+S-MAN-ACPIBTN	5	src	sys/arch/arm64/arm64/acpi_machdep.c	file	relative to sys/arch/arm64/arm64	
+S-MAN-ACPIBTN	5	src	etc/etc.amd64/sysctl.conf	file	exact	
+S-MAN-ACPIBTN	5	src	sys/dev/acpi/acpibtn.c	file	exact	
+S-MAN-ACPIBTN	5	src	sys/dev/acpi/acpi.c	file	exact	
+S-MAN-ACPIBTN	5	src	sys/dev/acpi/acpivar.h	file	claims	
+S-MAN-ACPIBTN	5	src	sys/dev/acpi/acpi_apm.c	file	claims	
+S-MAN-ACPIBTN	5	src	usr.sbin/apmd/apmd.c	file	claims	
+S-MAN-APLDRM	5	src	share/man/man4/man4.arm64/apldrm.4	file	exact	
+S-MAN-APLDRM	5	src	share/man/man4/man4.arm64/apldcp.4	file	exact	
+S-MAN-APMD	5	src	usr.sbin/apmd/apmd.8	file	exact	
+S-MAN-APMD	5	src	usr.sbin/apm/apm.8	file	exact	
+S-MAN-AUCAT	5	src	usr.bin/aucat/aucat.1	file	exact	
+S-MAN-AUDIO-VIDEO	5	src	share/man/man4/audio.4	file	exact	
+S-MAN-AUDIO-VIDEO	5	src	share/man/man4/video.4	file	exact	
+S-MAN-AUDIO-VIDEO	5	src	sys/dev/audio.c	file	exact	
+S-MAN-AUDIO-VIDEO	5	src	sys/dev/video.c	file	exact	
+S-MAN-AUDIO-VIDEO	5	src	etc/MAKEDEV.common	file	exact	
+S-MAN-AUTOINSTALL	5	src	share/man/man8/autoinstall.8	file	exact	
+S-MAN-BIOCTL	5	src	sbin/bioctl/bioctl.8	file	exact	
+S-MAN-BOOT8	5	src	sys/arch/amd64/stand/boot/boot.8	file	exact	
+S-MAN-BOOT8	5	src	sys/lib/libsa/softraid.c	file	by hand	
+S-MAN-BPF	5	src	share/man/man4/bpf.4	file	exact	
+S-MAN-BSDAUTH	5	src	lib/libc/gen/authenticate.3	file	exact	
+S-MAN-BSDAUTH	5	src	lib/libc/gen/auth_subr.3	file	exact	
+S-MAN-BSDAUTH	5	src	share/man/man5/login.conf.5	file	exact	
+S-MAN-BWFM	5	src	share/man/man4/bwfm.4	file	exact	
+S-MAN-CARGO-MODULE	5	src	share/man/man5/cargo-module.5	file	exact	
+S-MAN-CONNECT2	5	src	lib/libc/sys/connect.2	file	exact	
+S-MAN-DBUPDATE	5	src	usr.sbin/dbupdate/dbupdate.8	file	exact	
+S-MAN-DD	5	src	bin/dd/dd.1	file	exact	
+S-MAN-DD	5	src	bin/dd/misc.c	file	relative to bin/dd	
+S-MAN-DHCP6LEASED	5	src	sbin/dhcp6leased/dhcp6leased.8	file	exact	
+S-MAN-DHCPLEASED	5	src	sbin/dhcpleased/dhcpleased.8	file	exact	
+S-MAN-DHCPLEASED-CONF	5	src	sbin/dhcpleased/dhcpleased.conf.5	file	exact	
+S-MAN-DISKLABEL	5	src	sbin/disklabel/disklabel.8	file	exact	
+S-MAN-DOAS	5	src	usr.bin/doas/doas.1	file	exact	
+S-MAN-DOAS	5	src	usr.bin/doas/doas.conf.5	file	exact	
+S-MAN-DPB	5	src	share/man/man1/dpb.1	file	exact	
+S-MAN-DUMP	5	src	sbin/dump/dump.8	file	exact	
+S-MAN-DUMP	5	src	sbin/restore/restore.8	file	exact	
+S-MAN-EFIFB	5	src	share/man/man4/man4.amd64/efifb.4	file	exact	
+S-MAN-FDISK	5	src	sbin/fdisk/fdisk.8	file	exact	
+S-MAN-FSCK	5	src	sbin/fsck/fsck.8	file	exact	
+S-MAN-FSCK	5	src	share/man/man5/fstab.5	file	exact	
+S-MAN-FW-UPDATE	5	src	usr.sbin/fw_update/fw_update.8	file	exact	
+S-MAN-GETPEEREID	5	src	lib/libc/net/getpeereid.3	file	exact	
+S-MAN-GETPEEREID	5	src	lib/libc/sys/getsockopt.2	file	exact	181-182,476-479
+S-MAN-GETPEEREID	5	src	sys/sys/socket.h	file	exact	306-310
+S-MAN-GLXINFO	5	xenocara	app/glxinfo/glxinfo.1	file	by hand	
+S-MAN-HOSTNAME-IF	5	src	share/man/man5/hostname.if.5	file	exact	
+S-MAN-HOTPLUGD	5	src	usr.sbin/hotplugd/hotplugd.8	file	exact	
+S-MAN-HTTPD	5	src	usr.sbin/httpd/httpd.8	file	exact	
+S-MAN-ICMP6	5	src	share/man/man4/icmp6.4	file	exact	
+S-MAN-IFCONFIG	5	src	sbin/ifconfig/ifconfig.8	file	exact	
+S-MAN-INIT	5	src	sbin/init/init.8	file	exact	
+S-MAN-INIT	5	src	etc/etc.amd64/ttys	file	exact	
+S-MAN-INIT	5	src	etc/etc.arm64/ttys	file	exact	
+S-MAN-INSTALL-SITE	5	src	share/man/man5/install.site.5	file	exact	
+S-MAN-INSTALLBOOT	5	src	usr.sbin/installboot/installboot.8	file	exact	
+S-MAN-INSTALLBOOT	5	src	usr.sbin/installboot/i386_installboot.c	file	exact	
+S-MAN-INSTALLBOOT	5	src	usr.sbin/installboot/efi_installboot.c	file	relative to usr.sbin/installboot	
+S-MAN-INSTALLBOOT	5	src	usr.sbin/installboot/efi_bootmgr.c	file	relative to usr.sbin/installboot	
+S-MAN-INSTALLURL	5	src	share/man/man5/installurl.5	file	exact	
+S-MAN-IWX	5	src	share/man/man4/iwx.4	file	exact	
+S-MAN-IWX	5	src	share/man/man4/iwm.4	file	exact	
+S-MAN-IWX	5	src	share/man/man4/qwx.4	file	exact	
+S-MAN-KBD	5	src	sbin/kbd/kbd.8	file	exact	
+S-MAN-KBD	5	src	sbin/wsconsctl/wsconsctl.8	file	exact	
+S-MAN-KSH	5	src	bin/ksh/ksh.1	file	exact	
+S-MAN-KSH	5	src	bin/ksh/Makefile	file	exact	
+S-MAN-KTRACE	5	src	usr.bin/ktrace/ktrace.1	file	exact	
+S-MAN-KTRACE	5	src	usr.bin/kdump/kdump.1	file	exact	
+S-MAN-LOGIN-CONF	5	src	share/man/man5/login.conf.5	file	exact	
+S-MAN-MAN	5	src	usr.bin/mandoc/man.1	file	exact	
+S-MAN-MOUNT	5	src	sbin/mount/mount.8	file	exact	
+S-MAN-MOUNT-MSDOS	5	src	sbin/mount_msdos/mount_msdos.8	file	exact	
+S-MAN-MOUNT-NTFS	5	src	sbin/mount_ntfs/mount_ntfs.8	file	exact	
+S-MAN-MOUNT-NTFS	5	src	sys/conf/GENERIC	file	by hand	
+S-MAN-MOUNT-NTFS	5	src	sys/arch/alpha/conf/GENERIC	file	by hand, pattern sys/arch/*/conf/GENERIC	
+S-MAN-MOUNT-NTFS	5	src	sys/arch/amd64/conf/GENERIC	file	by hand, pattern sys/arch/*/conf/GENERIC	
+S-MAN-MOUNT-NTFS	5	src	sys/arch/arm64/conf/GENERIC	file	by hand, pattern sys/arch/*/conf/GENERIC	
+S-MAN-MOUNT-NTFS	5	src	sys/arch/armv7/conf/GENERIC	file	by hand, pattern sys/arch/*/conf/GENERIC	
+S-MAN-MOUNT-NTFS	5	src	sys/arch/hppa/conf/GENERIC	file	by hand, pattern sys/arch/*/conf/GENERIC	
+S-MAN-MOUNT-NTFS	5	src	sys/arch/i386/conf/GENERIC	file	by hand, pattern sys/arch/*/conf/GENERIC	
+S-MAN-MOUNT-NTFS	5	src	sys/arch/landisk/conf/GENERIC	file	by hand, pattern sys/arch/*/conf/GENERIC	
+S-MAN-MOUNT-NTFS	5	src	sys/arch/loongson/conf/GENERIC	file	by hand, pattern sys/arch/*/conf/GENERIC	
+S-MAN-MOUNT-NTFS	5	src	sys/arch/luna88k/conf/GENERIC	file	by hand, pattern sys/arch/*/conf/GENERIC	
+S-MAN-MOUNT-NTFS	5	src	sys/arch/macppc/conf/GENERIC	file	by hand, pattern sys/arch/*/conf/GENERIC	
+S-MAN-MOUNT-NTFS	5	src	sys/arch/octeon/conf/GENERIC	file	by hand, pattern sys/arch/*/conf/GENERIC	
+S-MAN-MOUNT-NTFS	5	src	sys/arch/powerpc64/conf/GENERIC	file	by hand, pattern sys/arch/*/conf/GENERIC	
+S-MAN-MOUNT-NTFS	5	src	sys/arch/riscv64/conf/GENERIC	file	by hand, pattern sys/arch/*/conf/GENERIC	
+S-MAN-MOUNT-NTFS	5	src	sys/arch/sparc64/conf/GENERIC	file	by hand, pattern sys/arch/*/conf/GENERIC	
+S-MAN-MYGATE	5	src	share/man/man5/mygate.5	file	exact	
+S-MAN-NC	5	src	usr.bin/nc/nc.1	file	exact	
+S-MAN-NETSTAT	5	src	usr.bin/netstat/netstat.1	file	exact	
+S-MAN-NETSTAT	5	src	usr.bin/netstat/if.c	file	relative to usr.bin/netstat	
+S-MAN-NETSTAT	5	src	usr.bin/netstat/main.c	file	relative to usr.bin/netstat	
+S-MAN-NHI	5	src	share/man/man4/nhi.4	file	exact	
+S-MAN-NTPCTL	5	src	usr.sbin/ntpd/ntpctl.8	file	exact	
+S-MAN-NTPD	5	src	usr.sbin/ntpd/ntpd.8	file	exact	
+S-MAN-NTPD	5	src	usr.sbin/ntpd/ntpd.conf.5	file	exact	
+S-MAN-OPENRSYNC	5	src	usr.bin/rsync/rsync.1	file	exact	
+S-MAN-PACKAGES-SPECS	5	src	share/man/man7/packages-specs.7	file	exact	
+S-MAN-PACKAGES7	5	src	share/man/man7/packages.7	file	exact	
+S-MAN-PCIDUMP	5	src	usr.sbin/pcidump/pcidump.8	file	exact	
+S-MAN-PCIDUMP	5	src	usr.sbin/pcidump/pcidump.c	file	relative to usr.sbin/pcidump	
+S-MAN-PF-CONF	5	src	share/man/man5/pf.conf.5	file	exact	
+S-MAN-PFCTL	5	src	sbin/pfctl/pfctl.8	file	exact	
+S-MAN-PFCTL	5	src	sbin/pfctl/pfctl_parser.c	file	exact	
+S-MAN-PFCTL-OPTS	5	src	sbin/pfctl/pfctl.8	file	exact	
+S-MAN-PING	5	src	sbin/ping/ping.8	file	exact	
+S-MAN-PKG-ADD	5	src	usr.sbin/pkg_add/pkg_add.1	file	exact	
+S-MAN-PKG-CHECK	5	src	usr.sbin/pkg_add/pkg_check.8	file	exact	
+S-MAN-PKG-CREATE	5	src	usr.sbin/pkg_add/pkg_create.1	file	exact	
+S-MAN-PKG-CREATE	5	src	usr.sbin/pkg_add/package.5	file	exact	
+S-MAN-PKG-DELETE	5	src	usr.sbin/pkg_add/pkg_delete.1	file	exact	
+S-MAN-PKG-INFO	5	src	usr.sbin/pkg_add/pkg_info.1	file	exact	
+S-MAN-PKG-SIGN	5	src	usr.sbin/pkg_add/pkg_sign.1	file	exact	
+S-MAN-PLEDGE	5	src	lib/libc/sys/pledge.2	file	exact	
+S-MAN-PORTCHECK	5	src	share/man/man1/portcheck.1	file	exact	
+S-MAN-PORTCHECK	5	ports	infrastructure/bin/portcheck	file	exact	
+S-MAN-PORTS7	5	src	share/man/man7/ports.7	file	exact	
+S-MAN-PORTS7	5	src	share/man/man5/bsd.port.mk.5	file	exact	
+S-MAN-PW-LOCK	5	src	lib/libutil/pw_init.3	file	exact	
+S-MAN-PW-LOCK	5	src	lib/libutil/pw_lock.3	file	exact	
+S-MAN-RC	5	src	share/man/man8/rc.8	file	exact	
+S-MAN-RC-CONF	5	src	share/man/man8/rc.conf.8	file	exact	
+S-MAN-RCCTL	5	src	usr.sbin/rcctl/rcctl.8	file	exact	
+S-MAN-RCSUBR	5	src	share/man/man8/rc.subr.8	file	exact	
+S-MAN-RCSUBR	5	src	share/man/man8/rc.d.8	file	exact	
+S-MAN-RCSUBR	5	src	etc/rc.d/rc.subr	file	exact	
+S-MAN-RCSUBR	5	src	etc/rc.d/sshd	file	exact	
+S-MAN-RDSETROOT	5	src	usr.sbin/rdsetroot/rdsetroot.8	file	exact	
+S-MAN-READPASSPHRASE	5	src	lib/libc/gen/readpassphrase.3	file	exact	33-43,57-65
+S-MAN-REGRESS	5	src	share/man/man5/bsd.regress.mk.5	file	exact	
+S-MAN-REGRESS	5	src	regress	directory	exact	
+S-MAN-RELEASE8	5	src	share/man/man8/release.8	file	exact	
+S-MAN-RENAME	5	src	lib/libc/sys/rename.2	file	exact	
+S-MAN-RENAME	5	src	lib/libc/sys/fsync.2	file	exact	
+S-MAN-RESOLVD	5	src	sbin/resolvd/resolvd.8	file	exact	
+S-MAN-ROUTE4	5	src	share/man/man4/route.4	file	exact	
+S-MAN-SECURELEVEL	5	src	share/man/man7/securelevel.7	file	exact	
+S-MAN-SETLOCALE	5	src	lib/libc/locale/setlocale.3	file	exact	
+S-MAN-SETLOCALE	5	src	usr.bin/locale/locale.1	file	exact	
+S-MAN-SHA256	5	src	bin/md5/md5.1	file	exact	
+S-MAN-SHUTDOWN	5	src	sbin/shutdown/shutdown.8	file	exact	
+S-MAN-SHUTDOWN	5	src	sbin/shutdown/Makefile	file	exact	
+S-MAN-SHUTDOWN	5	src	etc/group	file	exact	
+S-MAN-SIGNIFY	5	src	usr.bin/signify/signify.1	file	exact	
+S-MAN-SIMPLEFB	5	src	share/man/man4/simplefb.4	file	exact	
+S-MAN-SLAACD	5	src	sbin/slaacd/slaacd.8	file	exact	
+S-MAN-SMTPD-CONF	5	src	usr.sbin/smtpd/smtpd.conf.5	file	exact	
+S-MAN-SNDIO	5	src	lib/libsndio/sndio.7	file	exact	
+S-MAN-SNDIO	5	src	usr.bin/sndiod/sndiod.8	file	exact	
+S-MAN-SNDIO	5	src	usr.bin/sndioctl/sndioctl.1	file	exact	
+S-MAN-SOFTRAID	5	src	share/man/man4/softraid.4	file	exact	
+S-MAN-STYLE9	5	src	share/man/man9/style.9	file	exact	
+S-MAN-SU	5	src	usr.bin/su/su.1	file	exact	181-198
+S-MAN-SYSCTL-CONF	5	src	share/man/man5/sysctl.conf.5	file	exact	
+S-MAN-SYSCTL-CONF	5	src	sbin/sysctl/sysctl.8	file	exact	
+S-MAN-SYSCTL2	5	src	lib/libc/sys/sysctl.2	file	exact	
+S-MAN-SYSMERGE	5	src	usr.sbin/sysmerge/sysmerge.8	file	exact	
+S-MAN-SYSPATCH	5	src	usr.sbin/syspatch/syspatch.8	file	exact	
+S-MAN-SYSUPGRADE	5	src	usr.sbin/sysupgrade/sysupgrade.8	file	exact	
+S-MAN-TCPBENCH	5	src	usr.bin/tcpbench/tcpbench.1	file	exact	
+S-MAN-TCPDUMP	5	src	usr.sbin/tcpdump/tcpdump.8	file	exact	
+S-MAN-TPM	5	src	share/man/man4/tpm.4	file	exact	
+S-MAN-UGEN	5	src	share/man/man4/ugen.4	file	exact	
+S-MAN-UMOUNT	5	src	sbin/umount/umount.8	file	exact	
+S-MAN-UNVEIL	5	src	lib/libc/sys/unveil.2	file	exact	
+S-MAN-UNWIND	5	src	sbin/unwind/unwind.8	file	exact	
+S-MAN-USBDEVS	5	src	usr.sbin/usbdevs/usbdevs.8	file	exact	
+S-MAN-USBDEVS	5	src	usr.sbin/usbdevs/usbdevs.c	file	relative to usr.sbin/usbdevs	
+S-MAN-USERADD	5	src	usr.sbin/user/useradd.8	file	exact	
+S-MAN-USERADD	5	src	usr.sbin/user/usermod.8	file	exact	
+S-MAN-USERADD	5	src	usr.sbin/user/userdel.8	file	exact	
+S-MAN-USERADD	5	src	usr.sbin/adduser/adduser.8	file	exact	
+S-MAN-VIDEO1	5	xenocara	app/video/video.1	file	by hand	
+S-MAN-VMD	5	src	usr.sbin/vmd/vmd.8	file	exact	
+S-MAN-VMD	5	src	share/man/man4/man4.amd64/vmm.4	file	exact	
+S-MAN-WSFB	5	xenocara	driver/xf86-video-wsfb/man/wsfb.man	file	by hand	
+S-MAN-XBACKLIGHT	5	xenocara	app/xbacklight/man/xbacklight.man	file	by hand	
+S-MAN-XENODM	5	xenocara	app/xenodm/man/xenodm.man	file	by hand	
+S-MAN-XF86	5	src	share/man/man4/xf86.4	file	exact	
+S-MAN-XFT	5	xenocara	lib/libXft/man/Xft.man	file	by hand	
+S-MAN-XIDLE	5	xenocara	app/xidle/xidle.1	file	by hand	
+S-MAN-XORG	5	xenocara	xserver/hw/xfree86/man/Xorg.man	file	by hand	
+S-MAN-XQUERYKEYMAP	5	xenocara	lib/libX11/man/XChangeKeyboardControl.man	file	by hand	
+S-MAN-XRANDR	5	xenocara	app/xrandr/man/xrandr.man	file	by hand	
+S-SRC-ACPITZ	6	src	sys/dev/acpi/acpitz.c	file	exact	
+S-SRC-AMD64-MACHDEP	6	src	sys/arch/amd64/amd64/identcpu.c	file	exact	
+S-SRC-AMD64-MACHDEP	6	src	sys/arch/amd64/amd64/bios.c	file	relative to sys/arch/amd64/amd64	
+S-SRC-AMD64-MACHDEP	6	src	sys/arch/amd64/amd64/machdep.c	file	relative to sys/arch/amd64/amd64	
+S-SRC-AMD64-MACHDEP	6	src	sys/arch/amd64/stand/libsa/exec_i386.c	file	exact	
+S-SRC-AMD64-MACHDEP	6	src	sys/arch/amd64/stand/efiboot/exec_i386.c	file	exact	
+S-SRC-APMD	6	src	usr.sbin/apmd	directory	exact	
+S-SRC-AUTOCONF	6	src	sys/kern/subr_autoconf.c	file	exact	
+S-SRC-BIOCTL	6	src	sbin/bioctl/bioctl.c	file	exact	
+S-SRC-COMPILER-RT	6	src	gnu/lib/libclang_rt/Makefile	file	exact	
+S-SRC-COMPILER-RT	6	src	gnu/llvm/compiler-rt/cmake/config-ix.cmake	file	exact	
+S-SRC-COMPILER-RT	6	src	gnu/llvm/compiler-rt/lib/fuzzer/FuzzerPlatform.h	file	exact	
+S-SRC-COMPILER-RT	6	ports	devel/llvm	directory	exact	
+S-SRC-CRON-JOBS	6	src	etc/crontab	file	exact	
+S-SRC-CRON-JOBS	6	src	etc/daily	file	exact	
+S-SRC-CRONTAB	6	src	etc/crontab	file	exact	
+S-SRC-DBUPDATE	6	src	usr.sbin/dbupdate/dbupdate.sh	file	exact	
+S-SRC-DHCPLEASED	6	src	sbin/dhcpleased	directory	exact	
+S-SRC-DHCPLEASED	6	src	sbin/dhcpleased/dhcpleased.c	file	relative to sbin/dhcpleased	
+S-SRC-DHCPLEASED	6	src	sbin/dhcpleased/frontend.c	file	relative to sbin/dhcpleased	
+S-SRC-DHCPLEASED	6	src	sbin/dhcpleased/bpf.c	file	relative to sbin/dhcpleased	
+S-SRC-DHCPLEASED	6	src	sbin/dhcpleased/control.c	file	relative to sbin/dhcpleased	
+S-SRC-DHCPLEASED	6	src	sbin/dhcpleased/dhcpleased.h	file	relative to sbin/dhcpleased	
+S-SRC-DISKLABEL	6	src	sbin/disklabel/editor.c	file	exact	
+S-SRC-DISKLABEL	6	src	sbin/disklabel/disklabel.8	file	relative to sbin/disklabel	
+S-SRC-DOAS	6	src	usr.bin/doas/doas.c	file	exact	
+S-SRC-DOT-PROFILE	6	src	distrib/miniroot/dot.profile	file	exact	
+S-SRC-ETC	6	src	etc/group	file	relative to etc, plain word in parentheses	
+S-SRC-ETC	6	src	etc/master.passwd	file	relative to etc	
+S-SRC-ETC	6	src	etc/examples/doas.conf	file	relative to etc	
+S-SRC-ETC	6	src	etc/etc.amd64/sysctl.conf	file	by hand	
+S-SRC-ETC	6	src	etc/etc.arm64/sysctl.conf	file	by hand	
+S-SRC-ETC	6	src	etc/etc.amd64/ttys	file	by hand	
+S-SRC-ETC	6	src	etc/etc.arm64/ttys	file	by hand	
+S-SRC-ETC-DIST	6	src	etc/Makefile	file	exact	
+S-SRC-ETC-DIST	6	src	etc/mtree/4.4BSD.dist	file	exact	
+S-SRC-ETC-MAKEFILE	6	src	etc/Makefile	file	exact	
+S-SRC-ETC-MAKEFILE	6	src	distrib/amd64/iso/Makefile	file	exact	
+S-SRC-EXT2FS	6	src	sys/ufs/ext2fs/ext2fs.h	file	exact	
+S-SRC-EXT2FS	6	src	sys/ufs/ext2fs/ext2fs_vfsops.c	file	exact	
+S-SRC-FTP	6	src	usr.bin/ftp/ftp_var.h	file	exact	
+S-SRC-FTP	6	src	usr.bin/ftp/ftp.1	file	exact	
+S-SRC-FW-UPDATE	6	src	usr.sbin/fw_update/fw_update.sh	file	exact	
+S-SRC-FW-UPDATE	6	src	usr.sbin/fw_update/patterns.c	file	relative to usr.sbin/fw_update	
+S-SRC-GENERIC-AMD64	6	src	sys/arch/amd64/conf/GENERIC	file	exact	
+S-SRC-GENERIC-ARM64	6	src	sys/arch/arm64/conf/GENERIC	file	exact	
+S-SRC-GNU	6	src	gnu/README	file	exact	
+S-SRC-GNU	6	src	gnu	directory	exact	
+S-SRC-HIBERNATE	6	src	sys/kern/subr_hibernate.c	file	exact	
+S-SRC-HIBERNATE	6	src	usr.sbin/apm/apm.8	file	exact	
+S-SRC-HIBERNATE	6	src	sys/dev/softraid.c	file	exact	
+S-SRC-HOTPLUG	6	src	sys/dev/hotplug.c	file	exact	
+S-SRC-HOTPLUG	6	src	share/man/man4/hotplug.4	file	exact	
+S-SRC-HOTPLUGD	6	src	usr.sbin/hotplugd/hotplugd.c	file	exact	
+S-SRC-IFCONFIG	6	src	sbin/ifconfig/ifconfig.c	file	exact	
+S-SRC-IFCONFIG	6	src	sys/net/if_media.h	file	exact	
+S-SRC-IFCONFIG-WLAN	6	src	sbin/ifconfig/ifconfig.c	file	exact	
+S-SRC-IFCONFIG-WLAN	6	src	sbin/ifconfig/ifconfig.8	file	exact	
+S-SRC-IMG-AMD64	6	src	distrib/amd64	directory	exact	
+S-SRC-IMG-AMD64	6	src	distrib/amd64/iso/Makefile	file	claims	
+S-SRC-IMG-ARM64	6	src	distrib/arm64/iso/Makefile	file	exact	
+S-SRC-INSTALL-MD-AMD64	6	src	distrib/amd64/common/install.md	file	exact	
+S-SRC-INSTALL-MD-ARM64	6	src	distrib/arm64/ramdisk/install.md	file	exact	
+S-SRC-INSTALL-SUB	6	src	distrib/miniroot/install.sub	file	exact	
+S-SRC-INSTALL-SUB-HN	6	src	distrib/miniroot/install.sub	file	exact	
+S-SRC-KERN-EXEC	6	src	sys/kern/kern_exec.c	file	exact	657-668,205-207
+S-SRC-KERN-EXEC	6	src	sys/kern/kern_fork.c	file	exact	250-251
+S-SRC-KERN-INFO	6	src	sys/kern/kern_sysctl.c	file	exact	
+S-SRC-KERN-INFO	6	src	sys/kern/subr_autoconf.c	file	exact	
+S-SRC-KERN-SYSCTL	6	src	sys/kern/kern_sysctl.c	file	exact	2236-2265,970-979
+S-SRC-KERNCONF	6	src	sys/conf/GENERIC	file	exact	
+S-SRC-KERNCONF	6	src	sys/arch/alpha/conf/GENERIC	file	pattern sys/arch/*/conf/GENERIC	
+S-SRC-KERNCONF	6	src	sys/arch/amd64/conf/GENERIC	file	pattern sys/arch/*/conf/GENERIC	
+S-SRC-KERNCONF	6	src	sys/arch/arm64/conf/GENERIC	file	pattern sys/arch/*/conf/GENERIC	
+S-SRC-KERNCONF	6	src	sys/arch/armv7/conf/GENERIC	file	pattern sys/arch/*/conf/GENERIC	
+S-SRC-KERNCONF	6	src	sys/arch/hppa/conf/GENERIC	file	pattern sys/arch/*/conf/GENERIC	
+S-SRC-KERNCONF	6	src	sys/arch/i386/conf/GENERIC	file	pattern sys/arch/*/conf/GENERIC	
+S-SRC-KERNCONF	6	src	sys/arch/landisk/conf/GENERIC	file	pattern sys/arch/*/conf/GENERIC	
+S-SRC-KERNCONF	6	src	sys/arch/loongson/conf/GENERIC	file	pattern sys/arch/*/conf/GENERIC	
+S-SRC-KERNCONF	6	src	sys/arch/luna88k/conf/GENERIC	file	pattern sys/arch/*/conf/GENERIC	
+S-SRC-KERNCONF	6	src	sys/arch/macppc/conf/GENERIC	file	pattern sys/arch/*/conf/GENERIC	
+S-SRC-KERNCONF	6	src	sys/arch/octeon/conf/GENERIC	file	pattern sys/arch/*/conf/GENERIC	
+S-SRC-KERNCONF	6	src	sys/arch/powerpc64/conf/GENERIC	file	pattern sys/arch/*/conf/GENERIC	
+S-SRC-KERNCONF	6	src	sys/arch/riscv64/conf/GENERIC	file	pattern sys/arch/*/conf/GENERIC	
+S-SRC-KERNCONF	6	src	sys/arch/sparc64/conf/GENERIC	file	pattern sys/arch/*/conf/GENERIC	
+S-SRC-LIBEXEC-LOGIN	6	src	libexec/login_chpass	directory	pattern libexec/login_*	
+S-SRC-LIBEXEC-LOGIN	6	src	libexec/login_lchpass	directory	pattern libexec/login_*	
+S-SRC-LIBEXEC-LOGIN	6	src	libexec/login_ldap	directory	pattern libexec/login_*	
+S-SRC-LIBEXEC-LOGIN	6	src	libexec/login_passwd	directory	pattern libexec/login_*	
+S-SRC-LIBEXEC-LOGIN	6	src	libexec/login_radius	directory	pattern libexec/login_*	
+S-SRC-LIBEXEC-LOGIN	6	src	libexec/login_reject	directory	pattern libexec/login_*	
+S-SRC-LIBEXEC-LOGIN	6	src	libexec/login_skey	directory	pattern libexec/login_*	
+S-SRC-LIBEXEC-LOGIN	6	src	libexec/login_token	directory	pattern libexec/login_*	
+S-SRC-LIBEXEC-LOGIN	6	src	libexec/login_yubikey	directory	pattern libexec/login_*	
+S-SRC-LICENSE-TEMPLATE	6	src	share/misc/license.template	file	exact	
+S-SRC-LOCAL-SOCKETS	6	src	usr.sbin/cron/pathnames.h	file	exact	
+S-SRC-LOCAL-SOCKETS	6	src	usr.sbin/cron/cron.c	file	exact	
+S-SRC-LOCAL-SOCKETS	6	src	usr.sbin/apmd/apmd.c	file	exact	
+S-SRC-LOCAL-SOCKETS	6	src	sbin/resolvd/resolvd.c	file	exact	
+S-SRC-LOCAL-SOCKETS	6	src	lib/libsndio/amsg.h	file	exact	
+S-SRC-LOCAL-SOCKETS	6	src	usr.sbin/smtpd/smtpd.h	file	exact	
+S-SRC-LOCAL-SOCKETS	6	src	sbin/pflogd	directory	exact	
+S-SRC-LOCAL-SOCKETS	6	ports	x11/dbus/pkg/messagebus.rc	file	exact	
+S-SRC-LOGIN-CAP	6	src	include/login_cap.h	file	exact	61
+S-SRC-LOGIN-CAP	6	src	lib/libc/gen/login_cap.c	file	exact	720-728
+S-SRC-LOGIN-CAP	6	src	etc/group	file	exact	90
+S-SRC-LOGIN-CAP	6	xenocara	app/xenodm/xenodm/session.c	file	by hand	
+S-SRC-LOGIN-CONF	6	src	etc/etc.amd64/login.conf	file	exact	
+S-SRC-LOGIN-CONF	6	src	etc/etc.arm64/login.conf	file	exact	
+S-SRC-LOGIN-WSCONS	6	src	lib/libutil/login_wscons.c	file	exact	
+S-SRC-LOGIN-WSCONS	6	src	lib/libc/gen/login_cap.c	file	exact	
+S-SRC-MAKEDEV	6	src	etc/MAKEDEV.common	file	exact	437,448,248-255,423-424
+S-SRC-MAKEDEV-NODES	6	src	etc/MAKEDEV.common	file	exact	
+S-SRC-MTREE	6	src	etc/mtree/4.4BSD.dist	file	exact	169
+S-SRC-MTREE	6	src	libexec/login_passwd/Makefile	file	exact	9-12
+S-SRC-NET80211	6	src	sys/net80211	directory	exact	
+S-SRC-NET80211	6	src	sbin/ifconfig	directory	exact	
+S-SRC-NET80211-IOCTL	6	src	sys/net80211/ieee80211_ioctl.c	file	exact	
+S-SRC-NET80211-IOCTL	6	src	sys/net80211/ieee80211.c	file	exact	
+S-SRC-NET80211-IOCTL	6	src	sys/net80211/ieee80211_proto.c	file	exact	
+S-SRC-NETPATH	6	src	sys/net/ifq.c	file	exact	
+S-SRC-NETPATH	6	src	sys/net/if.c	file	exact	
+S-SRC-NETPATH	6	src	sys/net/bpf.c	file	exact	
+S-SRC-NETPATH	6	src	sys/netinet/ip_input.c	file	exact	
+S-SRC-NETPATH	6	src	sys/netinet6/ip6_input.c	file	exact	
+S-SRC-NETPATH	6	src	sys/netinet/ip_output.c	file	exact	
+S-SRC-NETPATH	6	src	sys/netinet6/ip6_output.c	file	exact	
+S-SRC-NETPATH	6	src	sys/net80211/ieee80211_input.c	file	exact	
+S-SRC-NETSTART	6	src	etc/netstart	file	exact	38-91,167-173,179-196
+S-SRC-NETSTART-FILES	6	src	etc/netstart	file	exact	
+S-SRC-NTPD	6	src	usr.sbin/ntpd	directory	exact	
+S-SRC-NTPD	6	src	usr.sbin/ntpd/client.c	file	relative to usr.sbin/ntpd	
+S-SRC-NTPD	6	src	usr.sbin/ntpd/server.c	file	relative to usr.sbin/ntpd	
+S-SRC-NTPD	6	src	usr.sbin/ntpd/constraint.c	file	relative to usr.sbin/ntpd	
+S-SRC-NTPD	6	src	usr.sbin/ntpd/control.c	file	relative to usr.sbin/ntpd	
+S-SRC-NTPD	6	src	usr.sbin/ntpd/ntp_dns.c	file	relative to usr.sbin/ntpd	
+S-SRC-NTPD	6	src	usr.sbin/ntpd/ntpd.h	file	relative to usr.sbin/ntpd	
+S-SRC-NTPD-CONF	6	src	etc/ntpd.conf	file	exact	
+S-SRC-PASSWD	6	src	usr.bin/passwd/local_passwd.c	file	exact	91,104,142-162,184-224
+S-SRC-PASSWD	6	src	usr.bin/passwd/pwd_check.c	file	exact	
+S-SRC-PF	6	src	sys/net/pf.c	file	exact	
+S-SRC-PF-CONF	6	src	etc/pf.conf	file	exact	
+S-SRC-PKG-ADD	6	src	usr.sbin/pkg_add	directory	exact	
+S-SRC-PKG-ADD	6	src	usr.sbin/pkg_add/pkg_add.1	file	relative to usr.sbin/pkg_add	
+S-SRC-PKG-ADD	6	src	usr.sbin/pkg_add/OpenBSD/PackageRepository.pm	file	relative to usr.sbin/pkg_add	
+S-SRC-PKG-ADD	6	src	usr.sbin/pkg_add/OpenBSD/Signer.pm	file	relative to usr.sbin/pkg_add/OpenBSD	
+S-SRC-PKG-ADD	6	src	usr.sbin/pkg_add/OpenBSD/AddDelete.pm	file	relative to usr.sbin/pkg_add/OpenBSD	
+S-SRC-PKG-ADD	6	src	usr.sbin/pkg_add/OpenBSD/Paths.pm	file	relative to usr.sbin/pkg_add/OpenBSD	
+S-SRC-PKG-ADD	6	src	usr.sbin/pkg_add/OpenBSD/PackingElement.pm	file	relative to usr.sbin/pkg_add/OpenBSD	
+S-SRC-PKG-ADD	6	src	usr.sbin/pkg_add/OpenBSD/Add.pm	file	relative to usr.sbin/pkg_add/OpenBSD	
+S-SRC-PKG-ADD	6	src	usr.sbin/pkg_add/OpenBSD/Delete.pm	file	relative to usr.sbin/pkg_add/OpenBSD	
+S-SRC-PKG-CREATE	6	src	usr.sbin/pkg_add/OpenBSD/PkgCreate.pm	file	exact	
+S-SRC-PKG-CREATE	6	ports	infrastructure/mk/bsd.port.mk	file	exact	
+S-SRC-PKG-CREATE	6	ports	infrastructure/mk/pkgpath.mk	file	exact	
+S-SRC-PKG-PATH	6	src	usr.sbin/pkg_add/OpenBSD/PackageLocator.pm	file	exact	
+S-SRC-PKG-PATH	6	src	usr.sbin/pkg_add/OpenBSD/PackageRepositoryList.pm	file	relative to usr.sbin/pkg_add/OpenBSD	
+S-SRC-PKG-PATH	6	src	usr.sbin/pkg_add/OpenBSD/PackageRepository.pm	file	relative to usr.sbin/pkg_add/OpenBSD	
+S-SRC-PKG-PATH	6	src	usr.sbin/pkg_add/OpenBSD/PackageRepository/Installed.pm	file	relative to usr.sbin/pkg_add/OpenBSD	
+S-SRC-PKG-RCSCRIPT	6	src	usr.sbin/pkg_add/OpenBSD/PackingElement.pm	file	exact	
+S-SRC-PKG-RCSCRIPT	6	src	usr.sbin/pkg_add/OpenBSD/Add.pm	file	relative to usr.sbin/pkg_add/OpenBSD	
+S-SRC-PKG-RCSCRIPT	6	src	usr.sbin/pkg_add/OpenBSD/Delete.pm	file	relative to usr.sbin/pkg_add/OpenBSD	
+S-SRC-PKG-SAMPLE	6	src	usr.sbin/pkg_add/OpenBSD/Add.pm	file	exact	
+S-SRC-PKG-SAMPLE	6	src	usr.sbin/pkg_add/OpenBSD/Delete.pm	file	relative to usr.sbin/pkg_add/OpenBSD	
+S-SRC-PKG-VSTAT	6	src	usr.sbin/pkg_add/OpenBSD/Add.pm	file	exact	
+S-SRC-PKG-VSTAT	6	src	usr.sbin/pkg_add/OpenBSD/Vstat.pm	file	relative to usr.sbin/pkg_add	
+S-SRC-PS	6	src	bin/ps/ps.1	file	exact	
+S-SRC-PS	6	src	bin/ps/keyword.c	file	exact	
+S-SRC-RAMDISK-AMD64	6	src	sys/arch/amd64/conf/RAMDISK_CD	file	exact	
+S-SRC-RAMDISK-AMD64	6	src	distrib/amd64/ramdisk_cd/list	file	exact	
+S-SRC-RAMDISK-AMD64	6	src	sys/dev/rd.c	file	exact	
+S-SRC-RC	6	src	etc/rc	file	exact	
+S-SRC-RC-CONF	6	src	etc/rc.conf	file	exact	
+S-SRC-RC-SUBR	6	src	etc/rc.d/rc.subr	file	exact	
+S-SRC-RC-SUBR	6	src	etc/rc.d/spamlogd	file	exact	
+S-SRC-RCCTL	6	src	usr.sbin/rcctl/rcctl.sh	file	exact	
+S-SRC-REORDER-KERNEL	6	src	libexec/reorder_kernel/reorder_kernel.sh	file	exact	
+S-SRC-RTSOCK	6	src	sys/net/rtsock.c	file	exact	
+S-SRC-SCHED	6	src	sys/kern/kern_sched.c	file	exact	
+S-SRC-SIGNIFY	6	src	usr.bin/signify/signify.c	file	exact	
+S-SRC-SIGNIFY-KEYS	6	src	etc/signify	directory	exact	
+S-SRC-SLAACD	6	src	sbin/slaacd	directory	exact	
+S-SRC-SLAACD	6	src	sbin/slaacd/slaacd.c	file	relative to sbin/slaacd	
+S-SRC-SLAACD	6	src	sbin/slaacd/frontend.c	file	relative to sbin/slaacd	
+S-SRC-SLAACD	6	src	sbin/slaacd/slaacd.h	file	relative to sbin/slaacd	
+S-SRC-SLAACD	6	src	sbin/slaacd/control.c	file	relative to sbin/slaacd	
+S-SRC-SMTPD-CONF	6	src	etc/mail/smtpd.conf	file	exact	
+S-SRC-SOFTRAID	6	src	sys/dev/softraid_crypto.c	file	exact	522,554-630
+S-SRC-SOFTRAID	6	src	sys/dev/softraidvar.h	file	exact	34-35
+S-SRC-SOFTRAID	6	src	sys/dev/softraid.c	file	exact	5065-5078,5128-5131
+S-SRC-SOFTRAID-CRYPTO	6	src	sys/dev/softraid_crypto.c	file	exact	
+S-SRC-SSHD-CONFIG	6	src	usr.bin/ssh/sshd_config	file	exact	
+S-SRC-STAND-BOOT	6	src	sys/stand/boot/boot.c	file	exact	
+S-SRC-STAND-BOOT	6	src	sys/stand/boot/cmd.c	file	exact	
+S-SRC-SYSCTL	6	src	sbin/sysctl/sysctl.c	file	exact	
+S-SRC-SYSLOG-CONF	6	src	etc/syslog.conf	file	exact	
+S-SRC-SYSLOG-CONF	6	src	etc/newsyslog.conf	file	exact	7-12
+S-SRC-SYSLOGD	6	src	usr.sbin/syslogd/syslogd.c	file	exact	
+S-SRC-SYSLOGD	6	src	etc/syslog.conf	file	exact	
+S-SRC-SYSMERGE	6	src	usr.sbin/sysmerge/sysmerge.sh	file	exact	
+S-SRC-SYSMERGE-RUN	6	src	usr.sbin/sysmerge/sysmerge.sh	file	exact	
+S-SRC-SYSMERGE-RUN	6	src	usr.sbin/sysmerge/sysmerge.8	file	relative to usr.sbin/sysmerge	
+S-SRC-SYSPATCH	6	src	usr.sbin/syspatch/syspatch.sh	file	exact	
+S-SRC-SYSUPGRADE	6	src	usr.sbin/sysupgrade/sysupgrade.sh	file	exact	
+S-SRC-TOP	6	src	usr.bin/top/top.1	file	exact	
+S-SRC-TOP	6	src	usr.bin/top/machine.c	file	exact	
+S-SRC-TREE	6	none	-	-	by hand	
+S-SRC-USER	6	src	usr.sbin/user/user.c	file	exact	
+S-SRC-VGA-APERTURE	6	src	sys/dev/pci/vga_pci.c	file	exact	
+S-SRC-VGA-APERTURE	6	src	sys/dev/pci/vga_pci_common.c	file	exact	
+S-SRC-VGA-APERTURE	6	src	sys/arch/amd64/conf/RAMDISK_CD	file	exact	
+S-SRC-VGA-APERTURE	6	src	distrib/miniroot/install.sub	file	exact	
+S-SRC-VGA-APERTURE	6	src	distrib/amd64/common/install.md	file	exact	
+S-SRC-VMSTAT	6	src	usr.bin/vmstat/vmstat.c	file	exact	
+S-SRC-WSFONT	6	src	sys/dev/wsfont	directory	exact	
+S-SRC-WSFONT	6	src	sys/dev/wscons	directory	exact	
+S-XENOCARA-XENODM	6	xenocara	app/xenodm	directory	exact	
+S-XENOCARA-XENODM	6	xenocara	app/xenodm/greeter/verify.c	file	relative to app/xenodm	
+S-XENOCARA-XENODM	6	xenocara	app/xenodm/xenodm/session.c	file	relative to app/xenodm	
+S-XENOCARA-XENODM	6	xenocara	app/xenodm/config/Xresources.in	file	relative to app/xenodm	
+S-XENOCARA-XENODM	6	xenocara	app/xenodm/config/Xsession.in	file	relative to app/xenodm	
+S-XENOCARA-XENODM	6	xenocara	app/xenodm/config/xenodm-config.in	file	relative to app/xenodm	
+S-XENOCARA-XENODM	6	xenocara	app/xenodm/config/GiveConsole.in	file	relative to app/xenodm	
+S-XENOCARA-XENODM	6	xenocara	app/xenodm/config/TakeConsole.in	file	relative to app/xenodm	
+S-XENOCARA-XENODM	6	xenocara	app/xenodm/config/Xsetup_0.in	file	relative to app/xenodm	
+S-XENOCARA-XENODM	6	xenocara	app/xenodm/config/Xstartup.in	file	relative to app/xenodm	
+S-XENOCARA-XENODM	6	xenocara	distrib/sets/lists/xetc/mi	file	claims	
+S-XENOCARA-XENODM-BUILD	6	xenocara	app/xenodm/xenodm/Makefile.am	file	exact	
+S-XENOCARA-XENODM-BUILD	6	xenocara	app/xenodm/xenodm/dm.c	file	exact	
+S-XENOCARA-XENODM-BUILD	6	xenocara	app/xenodm/configure.ac	file	exact	
+S-XENOCARA-XSERVER-WSCONS	6	xenocara	xserver/config/wscons.c	file	exact	
+S-XENOCARA-XSERVER-WSCONS	6	src	sys/dev/wscons/wsksymdef.h	file	claims	
+S-PORTS-A11Y	7	ports	x11/gnome/orca	directory	exact	
+S-PORTS-A11Y	7	ports	x11/gnome/at-spi2-core	directory	exact	
+S-PORTS-A11Y	7	ports	audio/speech-dispatcher	directory	exact	
+S-PORTS-A11Y	7	ports	audio/espeak	directory	exact	
+S-PORTS-A11Y	7	ports	audio/libao	directory	exact	
+S-PORTS-A11Y	7	ports	misc/brltty	directory	exact	
+S-PORTS-A11Y	7	ports	x11/xvkbd	directory	exact	
+S-PORTS-APPS	7	none	-	-	by hand	
+S-PORTS-ARCH-DEFINES	7	ports	infrastructure/mk/arch-defines.mk	file	exact	
+S-PORTS-BACKUP	7	ports	sysutils/restic	directory	exact	
+S-PORTS-BACKUP	7	ports	sysutils/borgbackup	directory	exact	
+S-PORTS-BACKUP	7	ports	sysutils/tarsnap	directory	claims	
+S-PORTS-BACKUP	7	ports	sysutils/rustic	directory	claims	
+S-PORTS-BACKUP	7	ports	sysutils/kopia	directory	claims	
+S-PORTS-BACKUP	7	ports	sysutils/duplicity	directory	claims	
+S-PORTS-BACKUP	7	ports	sysutils/rdiff-backup	directory	claims	
+S-PORTS-BACKUP	7	ports	sysutils/vorta	directory	claims	
+S-PORTS-BACKUP	7	ports	net/rsync	directory	claims	
+S-PORTS-BACKUP	7	ports	sysutils/deja-dup	directory	claims	
+S-PORTS-BACKUP	7	ports	devel/py-gobject3	directory	claims	
+S-PORTS-BACKUP	7	ports	x11/gnome/gvfs	directory	claims	
+S-PORTS-BACKUP	7	ports	x11/py-qt5	directory	claims	
+S-PORTS-BROWSERS	7	ports	www/mozilla-firefox	directory	exact	
+S-PORTS-BROWSERS	7	ports	www/firefox-esr	directory	exact	
+S-PORTS-BROWSERS	7	ports	www/chromium	directory	exact	
+S-PORTS-BROWSERS	7	ports	www/ungoogled-chromium	directory	exact	
+S-PORTS-CARGO-MODULE	7	ports	devel/cargo/cargo.port.mk	file	exact	
+S-PORTS-CI	7	ports	devel/jenkins	directory	exact	
+S-PORTS-CI	7	ports	devel/py-buildbot	directory	exact	
+S-PORTS-CI	7	ports	sysutils/gitlab-runner	directory	exact	
+S-PORTS-CI	7	ports	www/gitea	directory	exact	
+S-PORTS-CI	7	ports	devel/got	directory	exact	
+S-PORTS-DISPLAY-MANAGERS	7	ports	x11/gnome/gdm	directory	exact	
+S-PORTS-DISPLAY-MANAGERS	7	ports	wayland/greetd	directory	exact	
+S-PORTS-DISPLAY-MANAGERS	7	ports	wayland/gtkgreet	directory	exact	
+S-PORTS-DISPLAY-MANAGERS	7	ports	wayland/regreet	directory	exact	
+S-PORTS-DISPLAY-MANAGERS	7	ports	x11/opensddm	directory	exact	
+S-PORTS-DISPLAY-MANAGERS	7	ports	security/openpam	directory	exact	
+S-PORTS-FIRMWARE	7	ports	sysutils/firmware/Makefile	file	pattern sysutils/firmware/*	
+S-PORTS-FIRMWARE	7	ports	sysutils/firmware/Makefile.inc	file	pattern sysutils/firmware/*	
+S-PORTS-FIRMWARE	7	ports	sysutils/firmware/acx	directory	pattern sysutils/firmware/*	
+S-PORTS-FIRMWARE	7	ports	sysutils/firmware/amd	directory	pattern sysutils/firmware/*	
+S-PORTS-FIRMWARE	7	ports	sysutils/firmware/amdgpu	directory	pattern sysutils/firmware/*	
+S-PORTS-FIRMWARE	7	ports	sysutils/firmware/amdsev	directory	pattern sysutils/firmware/*	
+S-PORTS-FIRMWARE	7	ports	sysutils/firmware/apple-boot	directory	pattern sysutils/firmware/*	
+S-PORTS-FIRMWARE	7	ports	sysutils/firmware/arm64-qcom-dtb	directory	pattern sysutils/firmware/*	
+S-PORTS-FIRMWARE	7	ports	sysutils/firmware/athn	directory	pattern sysutils/firmware/*	
+S-PORTS-FIRMWARE	7	ports	sysutils/firmware/bwfm	directory	pattern sysutils/firmware/*	
+S-PORTS-FIRMWARE	7	ports	sysutils/firmware/bwi	directory	pattern sysutils/firmware/*	
+S-PORTS-FIRMWARE	7	ports	sysutils/firmware/ice	directory	pattern sysutils/firmware/*	
+S-PORTS-FIRMWARE	7	ports	sysutils/firmware/intel	directory	pattern sysutils/firmware/*	
+S-PORTS-FIRMWARE	7	ports	sysutils/firmware/inteldrm	directory	pattern sysutils/firmware/*	
+S-PORTS-FIRMWARE	7	ports	sysutils/firmware/ipw	directory	pattern sysutils/firmware/*	
+S-PORTS-FIRMWARE	7	ports	sysutils/firmware/iwi	directory	pattern sysutils/firmware/*	
+S-PORTS-FIRMWARE	7	ports	sysutils/firmware/iwm	directory	pattern sysutils/firmware/*	
+S-PORTS-FIRMWARE	7	ports	sysutils/firmware/iwn	directory	pattern sysutils/firmware/*	
+S-PORTS-FIRMWARE	7	ports	sysutils/firmware/iwx	directory	pattern sysutils/firmware/*	
+S-PORTS-FIRMWARE	7	ports	sysutils/firmware/malo	directory	pattern sysutils/firmware/*	
+S-PORTS-FIRMWARE	7	ports	sysutils/firmware/mtw	directory	pattern sysutils/firmware/*	
+S-PORTS-FIRMWARE	7	ports	sysutils/firmware/mwx	directory	pattern sysutils/firmware/*	
+S-PORTS-FIRMWARE	7	ports	sysutils/firmware/ogx	directory	pattern sysutils/firmware/*	
+S-PORTS-FIRMWARE	7	ports	sysutils/firmware/otus	directory	pattern sysutils/firmware/*	
+S-PORTS-FIRMWARE	7	ports	sysutils/firmware/pgt	directory	pattern sysutils/firmware/*	
+S-PORTS-FIRMWARE	7	ports	sysutils/firmware/qcpas	directory	pattern sysutils/firmware/*	
+S-PORTS-FIRMWARE	7	ports	sysutils/firmware/qwx	directory	pattern sysutils/firmware/*	
+S-PORTS-FIRMWARE	7	ports	sysutils/firmware/qwz	directory	pattern sysutils/firmware/*	
+S-PORTS-FIRMWARE	7	ports	sysutils/firmware/radeondrm	directory	pattern sysutils/firmware/*	
+S-PORTS-FIRMWARE	7	ports	sysutils/firmware/riscv64-spacemit-dtb	directory	pattern sysutils/firmware/*	
+S-PORTS-FIRMWARE	7	ports	sysutils/firmware/uath	directory	pattern sysutils/firmware/*	
+S-PORTS-FIRMWARE	7	ports	sysutils/firmware/ulpt	directory	pattern sysutils/firmware/*	
+S-PORTS-FIRMWARE	7	ports	sysutils/firmware/upgt	directory	pattern sysutils/firmware/*	
+S-PORTS-FIRMWARE	7	ports	sysutils/firmware/uvideo	directory	pattern sysutils/firmware/*	
+S-PORTS-FIRMWARE	7	ports	sysutils/firmware/vmm	directory	pattern sysutils/firmware/*	
+S-PORTS-FIRMWARE	7	ports	sysutils/firmware/wpi	directory	pattern sysutils/firmware/*	
+S-PORTS-FONTS	7	ports	fonts	directory	exact	
+S-PORTS-FONTS	7	ports	fonts/noto	directory	relative to fonts, plain word in parentheses	
+S-PORTS-FONTS	7	ports	fonts/adobe-fonts	directory	relative to fonts, plain word in parentheses	
+S-PORTS-FONTS	7	ports	fonts/liberation-fonts	directory	relative to fonts, plain word in parentheses	
+S-PORTS-FONTS	7	ports	fonts/vlgothic	directory	relative to fonts, plain word in parentheses	
+S-PORTS-FONTS	7	ports	fonts/migu	directory	relative to fonts, plain word in parentheses	
+S-PORTS-FONTS	7	ports	fonts/msttcorefonts	directory	relative to fonts, plain word in parentheses	
+S-PORTS-FONTS	7	ports	fonts/msctfonts	directory	relative to fonts, plain word in parentheses	
+S-PORTS-FONTS	7	ports	fonts/msaptosfonts	directory	relative to fonts, plain word in parentheses	
+S-PORTS-FONTS	7	ports	fonts/msfluentfonts	directory	relative to fonts, plain word in parentheses	
+S-PORTS-FUSE	7	ports	sysutils/exfat-fuse	directory	exact	
+S-PORTS-FUSE	7	ports	sysutils/ntfs-3g	directory	exact	
+S-PORTS-GLIB2	7	ports	devel/glib2/patches/patch-gio_gunixmount_c	file	exact	
+S-PORTS-GNOME	7	ports	meta/gnome	directory	exact	
+S-PORTS-GNOME	7	ports	x11/gnome/Makefile	file	pattern x11/gnome/*	
+S-PORTS-GNOME	7	ports	x11/gnome/Makefile.inc	file	pattern x11/gnome/*	
+S-PORTS-GNOME	7	ports	x11/gnome/accerciser	directory	pattern x11/gnome/*	
+S-PORTS-GNOME	7	ports	x11/gnome/adwaita-icon-theme	directory	pattern x11/gnome/*	
+S-PORTS-GNOME	7	ports	x11/gnome/adwaita-icon-theme-legacy	directory	pattern x11/gnome/*	
+S-PORTS-GNOME	7	ports	x11/gnome/aisleriot	directory	pattern x11/gnome/*	
+S-PORTS-GNOME	7	ports	x11/gnome/at-spi2-core	directory	pattern x11/gnome/*	
+S-PORTS-GNOME	7	ports	x11/gnome/autoar	directory	pattern x11/gnome/*	
+S-PORTS-GNOME	7	ports	x11/gnome/backgrounds	directory	pattern x11/gnome/*	
+S-PORTS-GNOME	7	ports	x11/gnome/baobab	directory	pattern x11/gnome/*	
+S-PORTS-GNOME	7	ports	x11/gnome/browser-connector	directory	pattern x11/gnome/*	
+S-PORTS-GNOME	7	ports	x11/gnome/builder	directory	pattern x11/gnome/*	
+S-PORTS-GNOME	7	ports	x11/gnome/calculator	directory	pattern x11/gnome/*	
+S-PORTS-GNOME	7	ports	x11/gnome/calendar	directory	pattern x11/gnome/*	
+S-PORTS-GNOME	7	ports	x11/gnome/characters	directory	pattern x11/gnome/*	
+S-PORTS-GNOME	7	ports	x11/gnome/clocks	directory	pattern x11/gnome/*	
+S-PORTS-GNOME	7	ports	x11/gnome/color-manager	directory	pattern x11/gnome/*	
+S-PORTS-GNOME	7	ports	x11/gnome/connections	directory	pattern x11/gnome/*	
+S-PORTS-GNOME	7	ports	x11/gnome/console	directory	pattern x11/gnome/*	
+S-PORTS-GNOME	7	ports	x11/gnome/contacts	directory	pattern x11/gnome/*	
+S-PORTS-GNOME	7	ports	x11/gnome/control-center	directory	pattern x11/gnome/*	
+S-PORTS-GNOME	7	ports	x11/gnome/dconf-editor	directory	pattern x11/gnome/*	
+S-PORTS-GNOME	7	ports	x11/gnome/decibels	directory	pattern x11/gnome/*	
+S-PORTS-GNOME	7	ports	x11/gnome/desktop	directory	pattern x11/gnome/*	
+S-PORTS-GNOME	7	ports	x11/gnome/devel-docs	directory	pattern x11/gnome/*	
+S-PORTS-GNOME	7	ports	x11/gnome/endeavour	directory	pattern x11/gnome/*	
+S-PORTS-GNOME	7	ports	x11/gnome/eog	directory	pattern x11/gnome/*	
+S-PORTS-GNOME	7	ports	x11/gnome/eog-plugins	directory	pattern x11/gnome/*	
+S-PORTS-GNOME	7	ports	x11/gnome/epub-thumbnailer	directory	pattern x11/gnome/*	
+S-PORTS-GNOME	7	ports	x11/gnome/file-roller	directory	pattern x11/gnome/*	
+S-PORTS-GNOME	7	ports	x11/gnome/font-viewer	directory	pattern x11/gnome/*	
+S-PORTS-GNOME	7	ports	x11/gnome/foundry	directory	pattern x11/gnome/*	
+S-PORTS-GNOME	7	ports	x11/gnome/gcr	directory	pattern x11/gnome/*	
+S-PORTS-GNOME	7	ports	x11/gnome/gcr4	directory	pattern x11/gnome/*	
+S-PORTS-GNOME	7	ports	x11/gnome/gdl	directory	pattern x11/gnome/*	
+S-PORTS-GNOME	7	ports	x11/gnome/gdm	directory	pattern x11/gnome/*	
+S-PORTS-GNOME	7	ports	x11/gnome/ghex	directory	pattern x11/gnome/*	
+S-PORTS-GNOME	7	ports	x11/gnome/gitg	directory	pattern x11/gnome/*	
+S-PORTS-GNOME	7	ports	x11/gnome/gjs	directory	pattern x11/gnome/*	
+S-PORTS-GNOME	7	ports	x11/gnome/glycin	directory	pattern x11/gnome/*	
+S-PORTS-GNOME	7	ports	x11/gnome/gnome.port.mk	file	pattern x11/gnome/*	
+S-PORTS-GNOME	7	ports	x11/gnome/gom	directory	pattern x11/gnome/*	
+S-PORTS-GNOME	7	ports	x11/gnome/grilo	directory	pattern x11/gnome/*	
+S-PORTS-GNOME	7	ports	x11/gnome/grilo-plugins	directory	pattern x11/gnome/*	
+S-PORTS-GNOME	7	ports	x11/gnome/gst-thumbnailers	directory	pattern x11/gnome/*	
+S-PORTS-GNOME	7	ports	x11/gnome/gucharmap	directory	pattern x11/gnome/*	
+S-PORTS-GNOME	7	ports	x11/gnome/gvfs	directory	pattern x11/gnome/*	
+S-PORTS-GNOME	7	ports	x11/gnome/gweather-locations	directory	pattern x11/gnome/*	
+S-PORTS-GNOME	7	ports	x11/gnome/iagno	directory	pattern x11/gnome/*	
+S-PORTS-GNOME	7	ports	x11/gnome/icon-theme	directory	pattern x11/gnome/*	
+S-PORTS-GNOME	7	ports	x11/gnome/icon-theme-symbolic	directory	pattern x11/gnome/*	
+S-PORTS-GNOME	7	ports	x11/gnome/keyring	directory	pattern x11/gnome/*	
+S-PORTS-GNOME	7	ports	x11/gnome/libadwaita	directory	pattern x11/gnome/*	
+S-PORTS-GNOME	7	ports	x11/gnome/libcloudproviders	directory	pattern x11/gnome/*	
+S-PORTS-GNOME	7	ports	x11/gnome/libdex	directory	pattern x11/gnome/*	
+S-PORTS-GNOME	7	ports	x11/gnome/libdmapsharing4	directory	pattern x11/gnome/*	
+S-PORTS-GNOME	7	ports	x11/gnome/libgda	directory	pattern x11/gnome/*	
+S-PORTS-GNOME	7	ports	x11/gnome/libgepub	directory	pattern x11/gnome/*	
+S-PORTS-GNOME	7	ports	x11/gnome/libgnomecanvas	directory	pattern x11/gnome/*	
+S-PORTS-GNOME	7	ports	x11/gnome/libgweather4	directory	pattern x11/gnome/*	
+S-PORTS-GNOME	7	ports	x11/gnome/libmediaart	directory	pattern x11/gnome/*	
+S-PORTS-GNOME	7	ports	x11/gnome/libpanel	directory	pattern x11/gnome/*	
+S-PORTS-GNOME	7	ports	x11/gnome/librest1	directory	pattern x11/gnome/*	
+S-PORTS-GNOME	7	ports	x11/gnome/librsvg	directory	pattern x11/gnome/*	
+S-PORTS-GNOME	7	ports	x11/gnome/libsecret	directory	pattern x11/gnome/*	
+S-PORTS-GNOME	7	ports	x11/gnome/libshumate	directory	pattern x11/gnome/*	
+S-PORTS-GNOME	7	ports	x11/gnome/libxklavier	directory	pattern x11/gnome/*	
+S-PORTS-GNOME	7	ports	x11/gnome/localsearch	directory	pattern x11/gnome/*	
+S-PORTS-GNOME	7	ports	x11/gnome/mahjongg	directory	pattern x11/gnome/*	
+S-PORTS-GNOME	7	ports	x11/gnome/manuals	directory	pattern x11/gnome/*	
+S-PORTS-GNOME	7	ports	x11/gnome/maps	directory	pattern x11/gnome/*	
+S-PORTS-GNOME	7	ports	x11/gnome/menus	directory	pattern x11/gnome/*	
+S-PORTS-GNOME	7	ports	x11/gnome/ministream	directory	pattern x11/gnome/*	
+S-PORTS-GNOME	7	ports	x11/gnome/msgraph	directory	pattern x11/gnome/*	
+S-PORTS-GNOME	7	ports	x11/gnome/music	directory	pattern x11/gnome/*	
+S-PORTS-GNOME	7	ports	x11/gnome/mutter	directory	pattern x11/gnome/*	
+S-PORTS-GNOME	7	ports	x11/gnome/nautilus	directory	pattern x11/gnome/*	
+S-PORTS-GNOME	7	ports	x11/gnome/notes	directory	pattern x11/gnome/*	
+S-PORTS-GNOME	7	ports	x11/gnome/online-accounts	directory	pattern x11/gnome/*	
+S-PORTS-GNOME	7	ports	x11/gnome/orca	directory	pattern x11/gnome/*	
+S-PORTS-GNOME	7	ports	x11/gnome/papers	directory	pattern x11/gnome/*	
+S-PORTS-GNOME	7	ports	x11/gnome/polari	directory	pattern x11/gnome/*	
+S-PORTS-GNOME	7	ports	x11/gnome/power-manager	directory	pattern x11/gnome/*	
+S-PORTS-GNOME	7	ports	x11/gnome/py-atspi	directory	pattern x11/gnome/*	
+S-PORTS-GNOME	7	ports	x11/gnome/quadrapassel	directory	pattern x11/gnome/*	
+S-PORTS-GNOME	7	ports	x11/gnome/seahorse	directory	pattern x11/gnome/*	
+S-PORTS-GNOME	7	ports	x11/gnome/session	directory	pattern x11/gnome/*	
+S-PORTS-GNOME	7	ports	x11/gnome/settings-daemon	directory	pattern x11/gnome/*	
+S-PORTS-GNOME	7	ports	x11/gnome/shell	directory	pattern x11/gnome/*	
+S-PORTS-GNOME	7	ports	x11/gnome/shell-extensions	directory	pattern x11/gnome/*	
+S-PORTS-GNOME	7	ports	x11/gnome/showtime	directory	pattern x11/gnome/*	
+S-PORTS-GNOME	7	ports	x11/gnome/snapshot	directory	pattern x11/gnome/*	
+S-PORTS-GNOME	7	ports	x11/gnome/sound-recorder	directory	pattern x11/gnome/*	
+S-PORTS-GNOME	7	ports	x11/gnome/sushi	directory	pattern x11/gnome/*	
+S-PORTS-GNOME	7	ports	x11/gnome/system-monitor	directory	pattern x11/gnome/*	
+S-PORTS-GNOME	7	ports	x11/gnome/tecla	directory	pattern x11/gnome/*	
+S-PORTS-GNOME	7	ports	x11/gnome/terminal	directory	pattern x11/gnome/*	
+S-PORTS-GNOME	7	ports	x11/gnome/tetravex	directory	pattern x11/gnome/*	
+S-PORTS-GNOME	7	ports	x11/gnome/text-editor	directory	pattern x11/gnome/*	
+S-PORTS-GNOME	7	ports	x11/gnome/themes-extra	directory	pattern x11/gnome/*	
+S-PORTS-GNOME	7	ports	x11/gnome/tinysparql	directory	pattern x11/gnome/*	
+S-PORTS-GNOME	7	ports	x11/gnome/totem-pl-parser	directory	pattern x11/gnome/*	
+S-PORTS-GNOME	7	ports	x11/gnome/tour	directory	pattern x11/gnome/*	
+S-PORTS-GNOME	7	ports	x11/gnome/tweaks	directory	pattern x11/gnome/*	
+S-PORTS-GNOME	7	ports	x11/gnome/usage	directory	pattern x11/gnome/*	
+S-PORTS-GNOME	7	ports	x11/gnome/user-docs	directory	pattern x11/gnome/*	
+S-PORTS-GNOME	7	ports	x11/gnome/weather	directory	pattern x11/gnome/*	
+S-PORTS-GNOME	7	ports	x11/gnome/yelp	directory	pattern x11/gnome/*	
+S-PORTS-GNOME	7	ports	x11/gnome/yelp-tools	directory	pattern x11/gnome/*	
+S-PORTS-GNOME	7	ports	x11/gnome/yelp-xsl	directory	pattern x11/gnome/*	
+S-PORTS-GNOME	7	ports	x11/gnome/zenity	directory	pattern x11/gnome/*	
+S-PORTS-GTK	7	ports	x11/gtk+3	directory	exact	
+S-PORTS-GTK	7	ports	x11/gtk+4	directory	exact	
+S-PORTS-GTK	7	ports	devel/glib2	directory	claims	
+S-PORTS-GTK-RS-APPS	7	ports	www/castor	directory	claims	
+S-PORTS-GTK-RS-APPS	7	ports	x11/gnome/papers	directory	by hand	
+S-PORTS-GTK-RS-APPS	7	ports	x11/gnome/snapshot	directory	by hand	
+S-PORTS-GTK-RS-APPS	7	ports	multimedia/pipewire/helvum	directory	by hand	
+S-PORTS-GTK-RS-APPS	7	ports	net/flare-messenger	directory	by hand	
+S-PORTS-GTK-RS-APPS	7	ports	audio/euphonica	directory	by hand	
+S-PORTS-GTK-RS-APPS	7	ports	sysutils/czkawka	directory	by hand	
+S-PORTS-GTK-RS-APPS	7	ports	wayland/regreet	directory	by hand	
+S-PORTS-GTK-RS-APPS	7	ports	wayland/niri	directory	by hand	
+S-PORTS-GTK-RS-APPS	7	ports	net/gp-openconnect	directory	by hand	
+S-PORTS-INFRA	7	ports	infrastructure/mk/bsd.port.mk	file	exact	
+S-PORTS-INFRA	7	ports	infrastructure/bin/dpb	file	exact	
+S-PORTS-INFRA	7	ports	infrastructure/bin/proot	file	exact	
+S-PORTS-INFRA	7	ports	infrastructure/lib/DPB/Config.pm	file	exact	
+S-PORTS-INPUTMETHODS	7	ports	inputmethods/Makefile	file	pattern inputmethods/*	
+S-PORTS-INPUTMETHODS	7	ports	inputmethods/anthy	directory	pattern inputmethods/*	
+S-PORTS-INPUTMETHODS	7	ports	inputmethods/cellwriter	directory	pattern inputmethods/*	
+S-PORTS-INPUTMETHODS	7	ports	inputmethods/fcitx	directory	pattern inputmethods/*	
+S-PORTS-INPUTMETHODS	7	ports	inputmethods/fcitx-anthy	directory	pattern inputmethods/*	
+S-PORTS-INPUTMETHODS	7	ports	inputmethods/fcitx-chewing	directory	pattern inputmethods/*	
+S-PORTS-INPUTMETHODS	7	ports	inputmethods/fcitx-chinese-addons	directory	pattern inputmethods/*	
+S-PORTS-INPUTMETHODS	7	ports	inputmethods/fcitx-config-qt	directory	pattern inputmethods/*	
+S-PORTS-INPUTMETHODS	7	ports	inputmethods/fcitx-gtk	directory	pattern inputmethods/*	
+S-PORTS-INPUTMETHODS	7	ports	inputmethods/fcitx-hangul	directory	pattern inputmethods/*	
+S-PORTS-INPUTMETHODS	7	ports	inputmethods/fcitx-kkc	directory	pattern inputmethods/*	
+S-PORTS-INPUTMETHODS	7	ports	inputmethods/fcitx-lua	directory	pattern inputmethods/*	
+S-PORTS-INPUTMETHODS	7	ports	inputmethods/fcitx-m17n	directory	pattern inputmethods/*	
+S-PORTS-INPUTMETHODS	7	ports	inputmethods/fcitx-qt	directory	pattern inputmethods/*	
+S-PORTS-INPUTMETHODS	7	ports	inputmethods/fcitx-table-extra	directory	pattern inputmethods/*	
+S-PORTS-INPUTMETHODS	7	ports	inputmethods/fcitx-unikey	directory	pattern inputmethods/*	
+S-PORTS-INPUTMETHODS	7	ports	inputmethods/ibus	directory	pattern inputmethods/*	
+S-PORTS-INPUTMETHODS	7	ports	inputmethods/ibus-anthy	directory	pattern inputmethods/*	
+S-PORTS-INPUTMETHODS	7	ports	inputmethods/ibus-kkc	directory	pattern inputmethods/*	
+S-PORTS-INPUTMETHODS	7	ports	inputmethods/ibus-skk	directory	pattern inputmethods/*	
+S-PORTS-INPUTMETHODS	7	ports	inputmethods/ibus-typing-booster	directory	pattern inputmethods/*	
+S-PORTS-INPUTMETHODS	7	ports	inputmethods/libime	directory	pattern inputmethods/*	
+S-PORTS-INPUTMETHODS	7	ports	inputmethods/libkkc	directory	pattern inputmethods/*	
+S-PORTS-INPUTMETHODS	7	ports	inputmethods/libkkc-data	directory	pattern inputmethods/*	
+S-PORTS-INPUTMETHODS	7	ports	inputmethods/libskk	directory	pattern inputmethods/*	
+S-PORTS-INPUTMETHODS	7	ports	inputmethods/libtomoe-gtk	directory	pattern inputmethods/*	
+S-PORTS-INPUTMETHODS	7	ports	inputmethods/scim	directory	pattern inputmethods/*	
+S-PORTS-INPUTMETHODS	7	ports	inputmethods/scim-anthy	directory	pattern inputmethods/*	
+S-PORTS-INPUTMETHODS	7	ports	inputmethods/scim-chewing	directory	pattern inputmethods/*	
+S-PORTS-INPUTMETHODS	7	ports	inputmethods/scim-fcitx	directory	pattern inputmethods/*	
+S-PORTS-INPUTMETHODS	7	ports	inputmethods/scim-hangul	directory	pattern inputmethods/*	
+S-PORTS-INPUTMETHODS	7	ports	inputmethods/scim-pinyin	directory	pattern inputmethods/*	
+S-PORTS-INPUTMETHODS	7	ports	inputmethods/scim-tables	directory	pattern inputmethods/*	
+S-PORTS-INPUTMETHODS	7	ports	inputmethods/tomoe	directory	pattern inputmethods/*	
+S-PORTS-INPUTMETHODS	7	ports	inputmethods/uim	directory	pattern inputmethods/*	
+S-PORTS-INPUTMETHODS	7	ports	inputmethods/uim-chewing	directory	pattern inputmethods/*	
+S-PORTS-INPUTMETHODS	7	ports	inputmethods/uim-tomoe-gtk	directory	pattern inputmethods/*	
+S-PORTS-INPUTMETHODS	7	ports	inputmethods/xcb-imdkit	directory	pattern inputmethods/*	
+S-PORTS-INPUTMETHODS	7	ports	fonts/noto/cjk	directory	exact	
+S-PORTS-KDE	7	ports	meta/kde	directory	exact	
+S-PORTS-KDE	7	ports	x11/kde-plasma/Makefile	file	pattern x11/kde-plasma/*	
+S-PORTS-KDE	7	ports	x11/kde-plasma/Makefile.inc	file	pattern x11/kde-plasma/*	
+S-PORTS-KDE	7	ports	x11/kde-plasma/aurorae	directory	pattern x11/kde-plasma/*	
+S-PORTS-KDE	7	ports	x11/kde-plasma/breeze	directory	pattern x11/kde-plasma/*	
+S-PORTS-KDE	7	ports	x11/kde-plasma/breeze-gtk	directory	pattern x11/kde-plasma/*	
+S-PORTS-KDE	7	ports	x11/kde-plasma/kactivitymanagerd	directory	pattern x11/kde-plasma/*	
+S-PORTS-KDE	7	ports	x11/kde-plasma/kde-cli-tools	directory	pattern x11/kde-plasma/*	
+S-PORTS-KDE	7	ports	x11/kde-plasma/kde-gtk-config	directory	pattern x11/kde-plasma/*	
+S-PORTS-KDE	7	ports	x11/kde-plasma/kdecoration	directory	pattern x11/kde-plasma/*	
+S-PORTS-KDE	7	ports	x11/kde-plasma/kdeplasma-addons	directory	pattern x11/kde-plasma/*	
+S-PORTS-KDE	7	ports	x11/kde-plasma/kgamma5	directory	pattern x11/kde-plasma/*	
+S-PORTS-KDE	7	ports	x11/kde-plasma/kglobalacceld	directory	pattern x11/kde-plasma/*	
+S-PORTS-KDE	7	ports	x11/kde-plasma/kinfocenter	directory	pattern x11/kde-plasma/*	
+S-PORTS-KDE	7	ports	x11/kde-plasma/kmenuedit	directory	pattern x11/kde-plasma/*	
+S-PORTS-KDE	7	ports	x11/kde-plasma/knighttime	directory	pattern x11/kde-plasma/*	
+S-PORTS-KDE	7	ports	x11/kde-plasma/kpipewire	directory	pattern x11/kde-plasma/*	
+S-PORTS-KDE	7	ports	x11/kde-plasma/kscreen	directory	pattern x11/kde-plasma/*	
+S-PORTS-KDE	7	ports	x11/kde-plasma/kscreenlocker	directory	pattern x11/kde-plasma/*	
+S-PORTS-KDE	7	ports	x11/kde-plasma/ksshaskpass	directory	pattern x11/kde-plasma/*	
+S-PORTS-KDE	7	ports	x11/kde-plasma/ksystemstats	directory	pattern x11/kde-plasma/*	
+S-PORTS-KDE	7	ports	x11/kde-plasma/kwayland	directory	pattern x11/kde-plasma/*	
+S-PORTS-KDE	7	ports	x11/kde-plasma/kwin	directory	pattern x11/kde-plasma/*	
+S-PORTS-KDE	7	ports	x11/kde-plasma/kwin-x11	directory	pattern x11/kde-plasma/*	
+S-PORTS-KDE	7	ports	x11/kde-plasma/kwrited	directory	pattern x11/kde-plasma/*	
+S-PORTS-KDE	7	ports	x11/kde-plasma/layer-shell-qt	directory	pattern x11/kde-plasma/*	
+S-PORTS-KDE	7	ports	x11/kde-plasma/libkscreen	directory	pattern x11/kde-plasma/*	
+S-PORTS-KDE	7	ports	x11/kde-plasma/libksysguard	directory	pattern x11/kde-plasma/*	
+S-PORTS-KDE	7	ports	x11/kde-plasma/libplasma	directory	pattern x11/kde-plasma/*	
+S-PORTS-KDE	7	ports	x11/kde-plasma/milou	directory	pattern x11/kde-plasma/*	
+S-PORTS-KDE	7	ports	x11/kde-plasma/ocean-sound-theme	directory	pattern x11/kde-plasma/*	
+S-PORTS-KDE	7	ports	x11/kde-plasma/oxygen	directory	pattern x11/kde-plasma/*	
+S-PORTS-KDE	7	ports	x11/kde-plasma/oxygen-sounds	directory	pattern x11/kde-plasma/*	
+S-PORTS-KDE	7	ports	x11/kde-plasma/plasma-activities	directory	pattern x11/kde-plasma/*	
+S-PORTS-KDE	7	ports	x11/kde-plasma/plasma-activities-stats	directory	pattern x11/kde-plasma/*	
+S-PORTS-KDE	7	ports	x11/kde-plasma/plasma-browser-integration	directory	pattern x11/kde-plasma/*	
+S-PORTS-KDE	7	ports	x11/kde-plasma/plasma-desktop	directory	pattern x11/kde-plasma/*	
+S-PORTS-KDE	7	ports	x11/kde-plasma/plasma-integration	directory	pattern x11/kde-plasma/*	
+S-PORTS-KDE	7	ports	x11/kde-plasma/plasma-nano	directory	pattern x11/kde-plasma/*	
+S-PORTS-KDE	7	ports	x11/kde-plasma/plasma-pa	directory	pattern x11/kde-plasma/*	
+S-PORTS-KDE	7	ports	x11/kde-plasma/plasma-sdk	directory	pattern x11/kde-plasma/*	
+S-PORTS-KDE	7	ports	x11/kde-plasma/plasma-workspace	directory	pattern x11/kde-plasma/*	
+S-PORTS-KDE	7	ports	x11/kde-plasma/plasma-workspace-wallpapers	directory	pattern x11/kde-plasma/*	
+S-PORTS-KDE	7	ports	x11/kde-plasma/plasma5support	directory	pattern x11/kde-plasma/*	
+S-PORTS-KDE	7	ports	x11/kde-plasma/polkit-kde-agent-1	directory	pattern x11/kde-plasma/*	
+S-PORTS-KDE	7	ports	x11/kde-plasma/powerdevil	directory	pattern x11/kde-plasma/*	
+S-PORTS-KDE	7	ports	x11/kde-plasma/print-manager	directory	pattern x11/kde-plasma/*	
+S-PORTS-KDE	7	ports	x11/kde-plasma/qqc2-breeze-style	directory	pattern x11/kde-plasma/*	
+S-PORTS-KDE	7	ports	x11/kde-plasma/spectacle	directory	pattern x11/kde-plasma/*	
+S-PORTS-KDE	7	ports	x11/kde-plasma/systemsettings	directory	pattern x11/kde-plasma/*	
+S-PORTS-KDE	7	ports	x11/kde-plasma/union	directory	pattern x11/kde-plasma/*	
+S-PORTS-KDE	7	ports	x11/kde-plasma/xdg-desktop-portal-kde	directory	pattern x11/kde-plasma/*	
+S-PORTS-LINT-TOOLS	7	ports	devel/shellcheck	directory	exact	
+S-PORTS-LINT-TOOLS	7	ports	devel/cppcheck	directory	exact	
+S-PORTS-LINT-TOOLS	7	ports	devel/clang-tools-extra	directory	exact	
+S-PORTS-LINT-TOOLS	7	ports	devel/splint	directory	exact	
+S-PORTS-LXQT	7	ports	meta/lxqt	directory	exact	
+S-PORTS-LXQT	7	ports	x11/lxqt/Makefile	file	pattern x11/lxqt/*	
+S-PORTS-LXQT	7	ports	x11/lxqt/Makefile.inc	file	pattern x11/lxqt/*	
+S-PORTS-LXQT	7	ports	x11/lxqt/about	directory	pattern x11/lxqt/*	
+S-PORTS-LXQT	7	ports	x11/lxqt/archiver	directory	pattern x11/lxqt/*	
+S-PORTS-LXQT	7	ports	x11/lxqt/build-tools2	directory	pattern x11/lxqt/*	
+S-PORTS-LXQT	7	ports	x11/lxqt/config	directory	pattern x11/lxqt/*	
+S-PORTS-LXQT	7	ports	x11/lxqt/globalkeys	directory	pattern x11/lxqt/*	
+S-PORTS-LXQT	7	ports	x11/lxqt/libdbusmenu	directory	pattern x11/lxqt/*	
+S-PORTS-LXQT	7	ports	x11/lxqt/libfm-qt	directory	pattern x11/lxqt/*	
+S-PORTS-LXQT	7	ports	x11/lxqt/liblxqt	directory	pattern x11/lxqt/*	
+S-PORTS-LXQT	7	ports	x11/lxqt/libqtxdg	directory	pattern x11/lxqt/*	
+S-PORTS-LXQT	7	ports	x11/lxqt/libsysstat	directory	pattern x11/lxqt/*	
+S-PORTS-LXQT	7	ports	x11/lxqt/lximage-qt	directory	pattern x11/lxqt/*	
+S-PORTS-LXQT	7	ports	x11/lxqt/menu-data	directory	pattern x11/lxqt/*	
+S-PORTS-LXQT	7	ports	x11/lxqt/notificationd	directory	pattern x11/lxqt/*	
+S-PORTS-LXQT	7	ports	x11/lxqt/obconf-qt	directory	pattern x11/lxqt/*	
+S-PORTS-LXQT	7	ports	x11/lxqt/openssh-askpass	directory	pattern x11/lxqt/*	
+S-PORTS-LXQT	7	ports	x11/lxqt/panel	directory	pattern x11/lxqt/*	
+S-PORTS-LXQT	7	ports	x11/lxqt/pavucontrol-qt	directory	pattern x11/lxqt/*	
+S-PORTS-LXQT	7	ports	x11/lxqt/pcmanfm-qt	directory	pattern x11/lxqt/*	
+S-PORTS-LXQT	7	ports	x11/lxqt/policykit	directory	pattern x11/lxqt/*	
+S-PORTS-LXQT	7	ports	x11/lxqt/powermanagement	directory	pattern x11/lxqt/*	
+S-PORTS-LXQT	7	ports	x11/lxqt/qterminal	directory	pattern x11/lxqt/*	
+S-PORTS-LXQT	7	ports	x11/lxqt/qtermwidget	directory	pattern x11/lxqt/*	
+S-PORTS-LXQT	7	ports	x11/lxqt/qtplugin	directory	pattern x11/lxqt/*	
+S-PORTS-LXQT	7	ports	x11/lxqt/qtxdg-tools	directory	pattern x11/lxqt/*	
+S-PORTS-LXQT	7	ports	x11/lxqt/runner	directory	pattern x11/lxqt/*	
+S-PORTS-LXQT	7	ports	x11/lxqt/screengrab	directory	pattern x11/lxqt/*	
+S-PORTS-LXQT	7	ports	x11/lxqt/session	directory	pattern x11/lxqt/*	
+S-PORTS-LXQT	7	ports	x11/lxqt/sudo	directory	pattern x11/lxqt/*	
+S-PORTS-LXQT	7	ports	x11/lxqt/themes	directory	pattern x11/lxqt/*	
+S-PORTS-LXQT	7	ports	x11/lxqt/wayland-session	directory	pattern x11/lxqt/*	
+S-PORTS-MAIL	7	ports	mail/mozilla-thunderbird	directory	exact	
+S-PORTS-MATE	7	ports	meta/mate	directory	exact	
+S-PORTS-MATE	7	ports	x11/mate/Makefile	file	pattern x11/mate/*	
+S-PORTS-MATE	7	ports	x11/mate/Makefile.inc	file	pattern x11/mate/*	
+S-PORTS-MATE	7	ports	x11/mate/atril	directory	pattern x11/mate/*	
+S-PORTS-MATE	7	ports	x11/mate/caja	directory	pattern x11/mate/*	
+S-PORTS-MATE	7	ports	x11/mate/caja-extensions	directory	pattern x11/mate/*	
+S-PORTS-MATE	7	ports	x11/mate/calc	directory	pattern x11/mate/*	
+S-PORTS-MATE	7	ports	x11/mate/common	directory	pattern x11/mate/*	
+S-PORTS-MATE	7	ports	x11/mate/control-center	directory	pattern x11/mate/*	
+S-PORTS-MATE	7	ports	x11/mate/desktop	directory	pattern x11/mate/*	
+S-PORTS-MATE	7	ports	x11/mate/engrampa	directory	pattern x11/mate/*	
+S-PORTS-MATE	7	ports	x11/mate/eom	directory	pattern x11/mate/*	
+S-PORTS-MATE	7	ports	x11/mate/icon-theme	directory	pattern x11/mate/*	
+S-PORTS-MATE	7	ports	x11/mate/libmatekbd	directory	pattern x11/mate/*	
+S-PORTS-MATE	7	ports	x11/mate/libmatemixer	directory	pattern x11/mate/*	
+S-PORTS-MATE	7	ports	x11/mate/libmateweather	directory	pattern x11/mate/*	
+S-PORTS-MATE	7	ports	x11/mate/marco	directory	pattern x11/mate/*	
+S-PORTS-MATE	7	ports	x11/mate/media	directory	pattern x11/mate/*	
+S-PORTS-MATE	7	ports	x11/mate/menu-advanced	directory	pattern x11/mate/*	
+S-PORTS-MATE	7	ports	x11/mate/menus	directory	pattern x11/mate/*	
+S-PORTS-MATE	7	ports	x11/mate/notification-daemon	directory	pattern x11/mate/*	
+S-PORTS-MATE	7	ports	x11/mate/panel	directory	pattern x11/mate/*	
+S-PORTS-MATE	7	ports	x11/mate/pluma	directory	pattern x11/mate/*	
+S-PORTS-MATE	7	ports	x11/mate/polkit	directory	pattern x11/mate/*	
+S-PORTS-MATE	7	ports	x11/mate/power-manager	directory	pattern x11/mate/*	
+S-PORTS-MATE	7	ports	x11/mate/screensaver	directory	pattern x11/mate/*	
+S-PORTS-MATE	7	ports	x11/mate/session-manager	directory	pattern x11/mate/*	
+S-PORTS-MATE	7	ports	x11/mate/settings-daemon	directory	pattern x11/mate/*	
+S-PORTS-MATE	7	ports	x11/mate/system-monitor	directory	pattern x11/mate/*	
+S-PORTS-MATE	7	ports	x11/mate/terminal	directory	pattern x11/mate/*	
+S-PORTS-MATE	7	ports	x11/mate/themes	directory	pattern x11/mate/*	
+S-PORTS-MATE	7	ports	x11/mate/utils	directory	pattern x11/mate/*	
+S-PORTS-MEDIA	7	ports	graphics/ffmpeg	directory	exact	
+S-PORTS-MEDIA	7	ports	multimedia/x264	directory	exact	
+S-PORTS-MEDIA	7	ports	multimedia/x265	directory	exact	
+S-PORTS-MEDIA	7	ports	multimedia/openh264	directory	exact	
+S-PORTS-MEDIA	7	ports	audio/lame	directory	exact	
+S-PORTS-MEDIA	7	ports	audio/faad	directory	exact	
+S-PORTS-MEDIA	7	ports	audio/opus	directory	exact	
+S-PORTS-MEDIA	7	ports	multimedia/dav1d	directory	exact	
+S-PORTS-MEDIA	7	ports	multimedia/libvpx	directory	exact	
+S-PORTS-MEDIA	7	ports	converters/libdvdcss	directory	exact	
+S-PORTS-MEDIA	7	ports	devel/libdvdread	directory	exact	
+S-PORTS-MEDIA	7	ports	multimedia/libdvdnav	directory	exact	
+S-PORTS-MEDIA	7	ports	multimedia/mpv	directory	exact	
+S-PORTS-MEDIA	7	ports	x11/vlc	directory	exact	
+S-PORTS-MEDIA	7	ports	x11/vlc/Makefile	file	relative to x11/vlc, plain word in parentheses	
+S-PORTS-MOZILLA-MODULE	7	ports	www/mozilla/mozilla.port.mk	file	exact	176-178,200
+S-PORTS-NIRI	7	ports	wayland/niri	directory	exact	
+S-PORTS-NIRI	7	ports	wayland/niri/Makefile	file	relative to wayland/niri, plain word in parentheses	
+S-PORTS-NIRI	7	ports	wayland/niri/patches	directory	relative to wayland/niri, plain word in parentheses	
+S-PORTS-OFFICE	7	ports	editors/libreoffice	directory	exact	
+S-PORTS-PIPEWIRE	7	ports	multimedia/pipewire	directory	exact	
+S-PORTS-PIPEWIRE	7	ports	audio/pulseaudio	directory	exact	
+S-PORTS-PRINTING	7	ports	print/cups	directory	exact	
+S-PORTS-QEMU	7	ports	emulators/qemu	directory	exact	
+S-PORTS-QT	7	ports	x11/qt6/Makefile	file	pattern x11/qt6/*	
+S-PORTS-QT	7	ports	x11/qt6/Makefile.inc	file	pattern x11/qt6/*	
+S-PORTS-QT	7	ports	x11/qt6/Makefile.version	file	pattern x11/qt6/*	
+S-PORTS-QT	7	ports	x11/qt6/pyside6	directory	pattern x11/qt6/*	
+S-PORTS-QT	7	ports	x11/qt6/qt3d	directory	pattern x11/qt6/*	
+S-PORTS-QT	7	ports	x11/qt6/qt5compat	directory	pattern x11/qt6/*	
+S-PORTS-QT	7	ports	x11/qt6/qt6.port.mk	file	pattern x11/qt6/*	
+S-PORTS-QT	7	ports	x11/qt6/qtbase	directory	pattern x11/qt6/*	
+S-PORTS-QT	7	ports	x11/qt6/qtcharts	directory	pattern x11/qt6/*	
+S-PORTS-QT	7	ports	x11/qt6/qtconnectivity	directory	pattern x11/qt6/*	
+S-PORTS-QT	7	ports	x11/qt6/qtdatavis3d	directory	pattern x11/qt6/*	
+S-PORTS-QT	7	ports	x11/qt6/qtdeclarative	directory	pattern x11/qt6/*	
+S-PORTS-QT	7	ports	x11/qt6/qtgraphs	directory	pattern x11/qt6/*	
+S-PORTS-QT	7	ports	x11/qt6/qtgrpc	directory	pattern x11/qt6/*	
+S-PORTS-QT	7	ports	x11/qt6/qthttpserver	directory	pattern x11/qt6/*	
+S-PORTS-QT	7	ports	x11/qt6/qtimageformats	directory	pattern x11/qt6/*	
+S-PORTS-QT	7	ports	x11/qt6/qtlanguageserver	directory	pattern x11/qt6/*	
+S-PORTS-QT	7	ports	x11/qt6/qtlocation	directory	pattern x11/qt6/*	
+S-PORTS-QT	7	ports	x11/qt6/qtlottie	directory	pattern x11/qt6/*	
+S-PORTS-QT	7	ports	x11/qt6/qtmultimedia	directory	pattern x11/qt6/*	
+S-PORTS-QT	7	ports	x11/qt6/qtnetworkauth	directory	pattern x11/qt6/*	
+S-PORTS-QT	7	ports	x11/qt6/qtpositioning	directory	pattern x11/qt6/*	
+S-PORTS-QT	7	ports	x11/qt6/qtquick3d	directory	pattern x11/qt6/*	
+S-PORTS-QT	7	ports	x11/qt6/qtquick3dphysics	directory	pattern x11/qt6/*	
+S-PORTS-QT	7	ports	x11/qt6/qtquickeffectmaker	directory	pattern x11/qt6/*	
+S-PORTS-QT	7	ports	x11/qt6/qtquicktimeline	directory	pattern x11/qt6/*	
+S-PORTS-QT	7	ports	x11/qt6/qtremoteobjects	directory	pattern x11/qt6/*	
+S-PORTS-QT	7	ports	x11/qt6/qtscxml	directory	pattern x11/qt6/*	
+S-PORTS-QT	7	ports	x11/qt6/qtsensors	directory	pattern x11/qt6/*	
+S-PORTS-QT	7	ports	x11/qt6/qtserialbus	directory	pattern x11/qt6/*	
+S-PORTS-QT	7	ports	x11/qt6/qtserialport	directory	pattern x11/qt6/*	
+S-PORTS-QT	7	ports	x11/qt6/qtshadertools	directory	pattern x11/qt6/*	
+S-PORTS-QT	7	ports	x11/qt6/qtspeech	directory	pattern x11/qt6/*	
+S-PORTS-QT	7	ports	x11/qt6/qtsvg	directory	pattern x11/qt6/*	
+S-PORTS-QT	7	ports	x11/qt6/qttools	directory	pattern x11/qt6/*	
+S-PORTS-QT	7	ports	x11/qt6/qttranslations	directory	pattern x11/qt6/*	
+S-PORTS-QT	7	ports	x11/qt6/qtvirtualkeyboard	directory	pattern x11/qt6/*	
+S-PORTS-QT	7	ports	x11/qt6/qtwayland	directory	pattern x11/qt6/*	
+S-PORTS-QT	7	ports	x11/qt6/qtwebchannel	directory	pattern x11/qt6/*	
+S-PORTS-QT	7	ports	x11/qt6/qtwebengine	directory	pattern x11/qt6/*	
+S-PORTS-QT	7	ports	x11/qt6/qtwebsockets	directory	pattern x11/qt6/*	
+S-PORTS-QT	7	ports	x11/qt6/qtwebview	directory	pattern x11/qt6/*	
+S-PORTS-RUST	7	ports	lang/rust	directory	exact	
+S-PORTS-SESSION	7	ports	sysutils/consolekit	directory	exact	
+S-PORTS-SESSION	7	ports	sysutils/polkit	directory	exact	
+S-PORTS-SESSION	7	ports	sysutils/upower	directory	exact	
+S-PORTS-SESSION	7	ports	x11/dbus	directory	exact	
+S-PORTS-SQLPORTS	7	ports	databases/sqlports	directory	exact	
+S-PORTS-SQLPORTS	7	ports	databases/sqlports/Makefile	file	relative to databases/sqlports, plain word in parentheses	
+S-PORTS-SQLPORTS	7	ports	databases/sqlports/pkg/DESCR-main	file	relative to databases/sqlports	
+S-PORTS-SQLPORTS	7	ports	databases/sqlports/pkg/PLIST-main	file	relative to databases/sqlports	
+S-PORTS-SQLPORTS	7	ports	databases/sqlports/pkg/PLIST-list	file	relative to databases/sqlports	
+S-PORTS-SQLPORTS	7	ports	databases/sqlports/pkg/DESCR-list	file	relative to databases/sqlports	
+S-PORTS-SQLPORTS	7	ports	databases/sqlports/files/scripts/print-ports-index	file	relative to databases/sqlports	
+S-PORTS-TOAD	7	ports	sysutils/toad	directory	exact	
+S-PORTS-TOAD	7	ports	sysutils/hotplug-diskmount	directory	exact	
+S-PORTS-TREE	7	none	-	-	by hand	
+S-PORTS-USER-LIST	7	ports	infrastructure/db/user.list	file	exact	
+S-PORTS-VERIFICATION	7	ports	devel/cbmc	directory	exact	
+S-PORTS-VERIFICATION	7	ports	math/z3	directory	exact	
+S-PORTS-VERIFICATION	7	ports	devel/afl	directory	exact	
+S-PORTS-VERIFICATION	7	ports	devel/afl++	directory	exact	
+S-PORTS-VERIFICATION	7	ports	devel/jdk/11	directory	pattern devel/jdk/*	
+S-PORTS-VERIFICATION	7	ports	devel/jdk/17	directory	pattern devel/jdk/*	
+S-PORTS-VERIFICATION	7	ports	devel/jdk/21	directory	pattern devel/jdk/*	
+S-PORTS-VERIFICATION	7	ports	devel/jdk/25	directory	pattern devel/jdk/*	
+S-PORTS-VERIFICATION	7	ports	devel/jdk/Makefile	file	pattern devel/jdk/*	
+S-PORTS-VERIFICATION	7	ports	devel/jdk/java.port.mk	file	pattern devel/jdk/*	
+S-PORTS-VERIFICATION	7	ports	math/lean	directory	exact	
+S-PORTS-VERIFICATION	7	ports	math/rocq	directory	exact	
+S-PORTS-VERIFICATION	7	ports	devel/cargo-audit	directory	exact	
+S-PORTS-WAYLAND	7	ports	wayland/Makefile	file	pattern wayland/*	
+S-PORTS-WAYLAND	7	ports	wayland/awww	directory	pattern wayland/*	
+S-PORTS-WAYLAND	7	ports	wayland/cage	directory	pattern wayland/*	
+S-PORTS-WAYLAND	7	ports	wayland/cagebreak	directory	pattern wayland/*	
+S-PORTS-WAYLAND	7	ports	wayland/cliphist	directory	pattern wayland/*	
+S-PORTS-WAYLAND	7	ports	wayland/cow	directory	pattern wayland/*	
+S-PORTS-WAYLAND	7	ports	wayland/dmenu-wayland	directory	pattern wayland/*	
+S-PORTS-WAYLAND	7	ports	wayland/fnott	directory	pattern wayland/*	
+S-PORTS-WAYLAND	7	ports	wayland/foot	directory	pattern wayland/*	
+S-PORTS-WAYLAND	7	ports	wayland/fuzzel	directory	pattern wayland/*	
+S-PORTS-WAYLAND	7	ports	wayland/greetd	directory	pattern wayland/*	
+S-PORTS-WAYLAND	7	ports	wayland/grim	directory	pattern wayland/*	
+S-PORTS-WAYLAND	7	ports	wayland/gtk-layer-shell	directory	pattern wayland/*	
+S-PORTS-WAYLAND	7	ports	wayland/gtk4-layer-shell	directory	pattern wayland/*	
+S-PORTS-WAYLAND	7	ports	wayland/gtkgreet	directory	pattern wayland/*	
+S-PORTS-WAYLAND	7	ports	wayland/havoc	directory	pattern wayland/*	
+S-PORTS-WAYLAND	7	ports	wayland/kanshi	directory	pattern wayland/*	
+S-PORTS-WAYLAND	7	ports	wayland/labwc	directory	pattern wayland/*	
+S-PORTS-WAYLAND	7	ports	wayland/labwc-menu-generator	directory	pattern wayland/*	
+S-PORTS-WAYLAND	7	ports	wayland/libei	directory	pattern wayland/*	
+S-PORTS-WAYLAND	7	ports	wayland/libevdev-openbsd	directory	pattern wayland/*	
+S-PORTS-WAYLAND	7	ports	wayland/libinput-openbsd	directory	pattern wayland/*	
+S-PORTS-WAYLAND	7	ports	wayland/mango	directory	pattern wayland/*	
+S-PORTS-WAYLAND	7	ports	wayland/niri	directory	pattern wayland/*	
+S-PORTS-WAYLAND	7	ports	wayland/plasma-wayland-protocols	directory	pattern wayland/*	
+S-PORTS-WAYLAND	7	ports	wayland/regreet	directory	pattern wayland/*	
+S-PORTS-WAYLAND	7	ports	wayland/river	directory	pattern wayland/*	
+S-PORTS-WAYLAND	7	ports	wayland/scenefx	directory	pattern wayland/*	
+S-PORTS-WAYLAND	7	ports	wayland/slurp	directory	pattern wayland/*	
+S-PORTS-WAYLAND	7	ports	wayland/sway	directory	pattern wayland/*	
+S-PORTS-WAYLAND	7	ports	wayland/swaybg	directory	pattern wayland/*	
+S-PORTS-WAYLAND	7	ports	wayland/swayidle	directory	pattern wayland/*	
+S-PORTS-WAYLAND	7	ports	wayland/swayimg	directory	pattern wayland/*	
+S-PORTS-WAYLAND	7	ports	wayland/swaylock	directory	pattern wayland/*	
+S-PORTS-WAYLAND	7	ports	wayland/wayback	directory	pattern wayland/*	
+S-PORTS-WAYLAND	7	ports	wayland/waybar	directory	pattern wayland/*	
+S-PORTS-WAYLAND	7	ports	wayland/wayfire	directory	pattern wayland/*	
+S-PORTS-WAYLAND	7	ports	wayland/wayland	directory	pattern wayland/*	
+S-PORTS-WAYLAND	7	ports	wayland/wayland-protocols	directory	pattern wayland/*	
+S-PORTS-WAYLAND	7	ports	wayland/wayland-utils	directory	pattern wayland/*	
+S-PORTS-WAYLAND	7	ports	wayland/wayvnc	directory	pattern wayland/*	
+S-PORTS-WAYLAND	7	ports	wayland/wcm	directory	pattern wayland/*	
+S-PORTS-WAYLAND	7	ports	wayland/wdisplays	directory	pattern wayland/*	
+S-PORTS-WAYLAND	7	ports	wayland/weston	directory	pattern wayland/*	
+S-PORTS-WAYLAND	7	ports	wayland/wev	directory	pattern wayland/*	
+S-PORTS-WAYLAND	7	ports	wayland/wf-config	directory	pattern wayland/*	
+S-PORTS-WAYLAND	7	ports	wayland/wf-recorder	directory	pattern wayland/*	
+S-PORTS-WAYLAND	7	ports	wayland/wf-shell	directory	pattern wayland/*	
+S-PORTS-WAYLAND	7	ports	wayland/wl-clipboard	directory	pattern wayland/*	
+S-PORTS-WAYLAND	7	ports	wayland/wlopm	directory	pattern wayland/*	
+S-PORTS-WAYLAND	7	ports	wayland/wlr-randr	directory	pattern wayland/*	
+S-PORTS-WAYLAND	7	ports	wayland/wlroots	directory	pattern wayland/*	
+S-PORTS-WAYLAND	7	ports	wayland/wmenu	directory	pattern wayland/*	
+S-PORTS-WAYLAND	7	ports	wayland/wofi	directory	pattern wayland/*	
+S-PORTS-WAYLAND	7	ports	wayland/xwayland	directory	pattern wayland/*	
+S-PORTS-WAYLAND	7	ports	wayland/xwayland-satellite	directory	pattern wayland/*	
+S-PORTS-WAYLAND	7	ports	sysutils/seatd	directory	exact	
+S-PORTS-WIFIND	7	ports	net/wifind	directory	exact	
+S-PORTS-WIFIND	7	ports	net/wifind/Makefile	file	relative to net/wifind	
+S-PORTS-WIFIND	7	ports	net/wifind/pkg/DESCR	file	relative to net/wifind	
+S-PORTS-WPA-SUPPLICANT	7	ports	security/wpa_supplicant	directory	exact	
+S-PORTS-XFCE	7	ports	meta/xfce	directory	exact	
+S-PORTS-XFCE	7	ports	x11/xfce4/Makefile	file	pattern x11/xfce4/*	
+S-PORTS-XFCE	7	ports	x11/xfce4/Makefile.inc	file	pattern x11/xfce4/*	
+S-PORTS-XFCE	7	ports	x11/xfce4/exo	directory	pattern x11/xfce4/*	
+S-PORTS-XFCE	7	ports	x11/xfce4/garcon	directory	pattern x11/xfce4/*	
+S-PORTS-XFCE	7	ports	x11/xfce4/libxfce4ui	directory	pattern x11/xfce4/*	
+S-PORTS-XFCE	7	ports	x11/xfce4/libxfce4util	directory	pattern x11/xfce4/*	
+S-PORTS-XFCE	7	ports	x11/xfce4/libxfce4windowing	directory	pattern x11/xfce4/*	
+S-PORTS-XFCE	7	ports	x11/xfce4/mousepad	directory	pattern x11/xfce4/*	
+S-PORTS-XFCE	7	ports	x11/xfce4/orage	directory	pattern x11/xfce4/*	
+S-PORTS-XFCE	7	ports	x11/xfce4/parole	directory	pattern x11/xfce4/*	
+S-PORTS-XFCE	7	ports	x11/xfce4/ristretto	directory	pattern x11/xfce4/*	
+S-PORTS-XFCE	7	ports	x11/xfce4/terminal	directory	pattern x11/xfce4/*	
+S-PORTS-XFCE	7	ports	x11/xfce4/thunar	directory	pattern x11/xfce4/*	
+S-PORTS-XFCE	7	ports	x11/xfce4/thunar-archive	directory	pattern x11/xfce4/*	
+S-PORTS-XFCE	7	ports	x11/xfce4/thunar-media-tags	directory	pattern x11/xfce4/*	
+S-PORTS-XFCE	7	ports	x11/xfce4/thunar-vcs	directory	pattern x11/xfce4/*	
+S-PORTS-XFCE	7	ports	x11/xfce4/tumbler	directory	pattern x11/xfce4/*	
+S-PORTS-XFCE	7	ports	x11/xfce4/xfce4-appfinder	directory	pattern x11/xfce4/*	
+S-PORTS-XFCE	7	ports	x11/xfce4/xfce4-battery	directory	pattern x11/xfce4/*	
+S-PORTS-XFCE	7	ports	x11/xfce4/xfce4-clipman	directory	pattern x11/xfce4/*	
+S-PORTS-XFCE	7	ports	x11/xfce4/xfce4-cpugraph	directory	pattern x11/xfce4/*	
+S-PORTS-XFCE	7	ports	x11/xfce4/xfce4-dev-tools	directory	pattern x11/xfce4/*	
+S-PORTS-XFCE	7	ports	x11/xfce4/xfce4-dict	directory	pattern x11/xfce4/*	
+S-PORTS-XFCE	7	ports	x11/xfce4/xfce4-diskperf	directory	pattern x11/xfce4/*	
+S-PORTS-XFCE	7	ports	x11/xfce4/xfce4-docklike	directory	pattern x11/xfce4/*	
+S-PORTS-XFCE	7	ports	x11/xfce4/xfce4-fsguard	directory	pattern x11/xfce4/*	
+S-PORTS-XFCE	7	ports	x11/xfce4/xfce4-genmon	directory	pattern x11/xfce4/*	
+S-PORTS-XFCE	7	ports	x11/xfce4/xfce4-icon-theme	directory	pattern x11/xfce4/*	
+S-PORTS-XFCE	7	ports	x11/xfce4/xfce4-mailwatch	directory	pattern x11/xfce4/*	
+S-PORTS-XFCE	7	ports	x11/xfce4/xfce4-mixer	directory	pattern x11/xfce4/*	
+S-PORTS-XFCE	7	ports	x11/xfce4/xfce4-mount	directory	pattern x11/xfce4/*	
+S-PORTS-XFCE	7	ports	x11/xfce4/xfce4-mpc	directory	pattern x11/xfce4/*	
+S-PORTS-XFCE	7	ports	x11/xfce4/xfce4-netload	directory	pattern x11/xfce4/*	
+S-PORTS-XFCE	7	ports	x11/xfce4/xfce4-notes	directory	pattern x11/xfce4/*	
+S-PORTS-XFCE	7	ports	x11/xfce4/xfce4-notifyd	directory	pattern x11/xfce4/*	
+S-PORTS-XFCE	7	ports	x11/xfce4/xfce4-panel	directory	pattern x11/xfce4/*	
+S-PORTS-XFCE	7	ports	x11/xfce4/xfce4-places	directory	pattern x11/xfce4/*	
+S-PORTS-XFCE	7	ports	x11/xfce4/xfce4-power-manager	directory	pattern x11/xfce4/*	
+S-PORTS-XFCE	7	ports	x11/xfce4/xfce4-pulseaudio	directory	pattern x11/xfce4/*	
+S-PORTS-XFCE	7	ports	x11/xfce4/xfce4-screensaver	directory	pattern x11/xfce4/*	
+S-PORTS-XFCE	7	ports	x11/xfce4/xfce4-screenshooter	directory	pattern x11/xfce4/*	
+S-PORTS-XFCE	7	ports	x11/xfce4/xfce4-session	directory	pattern x11/xfce4/*	
+S-PORTS-XFCE	7	ports	x11/xfce4/xfce4-settings	directory	pattern x11/xfce4/*	
+S-PORTS-XFCE	7	ports	x11/xfce4/xfce4-smartbookmark	directory	pattern x11/xfce4/*	
+S-PORTS-XFCE	7	ports	x11/xfce4/xfce4-systemload	directory	pattern x11/xfce4/*	
+S-PORTS-XFCE	7	ports	x11/xfce4/xfce4-taskmanager	directory	pattern x11/xfce4/*	
+S-PORTS-XFCE	7	ports	x11/xfce4/xfce4-time-out	directory	pattern x11/xfce4/*	
+S-PORTS-XFCE	7	ports	x11/xfce4/xfce4-timer	directory	pattern x11/xfce4/*	
+S-PORTS-XFCE	7	ports	x11/xfce4/xfce4-verve	directory	pattern x11/xfce4/*	
+S-PORTS-XFCE	7	ports	x11/xfce4/xfce4-wavelan	directory	pattern x11/xfce4/*	
+S-PORTS-XFCE	7	ports	x11/xfce4/xfce4-weather	directory	pattern x11/xfce4/*	
+S-PORTS-XFCE	7	ports	x11/xfce4/xfce4-whiskermenu	directory	pattern x11/xfce4/*	
+S-PORTS-XFCE	7	ports	x11/xfce4/xfce4-xkb	directory	pattern x11/xfce4/*	
+S-PORTS-XFCE	7	ports	x11/xfce4/xfce4.port.mk	file	pattern x11/xfce4/*	
+S-PORTS-XFCE	7	ports	x11/xfce4/xfconf	directory	pattern x11/xfce4/*	
+S-PORTS-XFCE	7	ports	x11/xfce4/xfdashboard	directory	pattern x11/xfce4/*	
+S-PORTS-XFCE	7	ports	x11/xfce4/xfdesktop	directory	pattern x11/xfce4/*	
+S-PORTS-XFCE	7	ports	x11/xfce4/xfmpc	directory	pattern x11/xfce4/*	
+S-PORTS-XFCE	7	ports	x11/xfce4/xfwm4	directory	pattern x11/xfce4/*	
+S-PORTS-XFCE	7	ports	x11/xfce4/xfwm4-themes	directory	pattern x11/xfce4/*	
+S-PORTS-XFCE	7	ports	meta/xfce/pkg/README-main	file	relative to meta/xfce	

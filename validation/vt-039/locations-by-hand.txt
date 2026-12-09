@@ -1,0 +1,40 @@
+# VT-039: locations assigned by hand.
+#
+# entry<TAB>tree<TAB>path<TAB>note
+#
+# tree is src, ports, or xenocara for a location that the entry cites in
+# words; "none" for an entry that names no file or directory that can be
+# compared; "not" to remove a derived location that the entry does not cite.
+S-MAN-GLXINFO	xenocara	app/glxinfo/glxinfo.1	source of the page that the entry read on man.openbsd.org
+S-MAN-VIDEO1	xenocara	app/video/video.1	source of the page that the entry read on man.openbsd.org
+S-MAN-WSFB	xenocara	driver/xf86-video-wsfb/man/wsfb.man	source of the page that the entry read on man.openbsd.org
+S-MAN-XBACKLIGHT	xenocara	app/xbacklight/man/xbacklight.man	source of the page that the entry read on man.openbsd.org
+S-MAN-XENODM	xenocara	app/xenodm/man/xenodm.man	source of the page that the entry read on man.openbsd.org
+S-MAN-XFT	xenocara	lib/libXft/man/Xft.man	source of the page that the entry read on man.openbsd.org
+S-MAN-XIDLE	xenocara	app/xidle/xidle.1	source of the page that the entry read on man.openbsd.org
+S-MAN-XORG	xenocara	xserver/hw/xfree86/man/Xorg.man	source of the page that the entry read on man.openbsd.org
+S-MAN-XQUERYKEYMAP	xenocara	lib/libX11/man/XChangeKeyboardControl.man	source of the page that the entry read on man.openbsd.org
+S-MAN-XRANDR	xenocara	app/xrandr/man/xrandr.man	source of the page that the entry read on man.openbsd.org
+S-SRC-ETC	src	etc/etc.amd64/sysctl.conf	"sysctl defaults"
+S-SRC-ETC	src	etc/etc.arm64/sysctl.conf	"sysctl defaults"
+S-SRC-ETC	src	etc/etc.amd64/ttys	"ttys"
+S-SRC-ETC	src	etc/etc.arm64/ttys	"ttys"
+S-SRC-ETC	not	etc	the entry cites the files in the parentheses, not the directory
+S-SRC-TREE	none	-	searches over the whole tree; the searches are repeated on the release
+S-PORTS-TREE	none	-	searches over the whole tree; the searches are repeated on the release
+S-PORTS-APPS	none	-	the entry names no port; the ports are those that the citing documents name
+S-PORTS-GTK-RS-APPS	ports	x11/gnome/papers	port named in the claims
+S-PORTS-GTK-RS-APPS	ports	x11/gnome/snapshot	port named in the claims
+S-PORTS-GTK-RS-APPS	ports	multimedia/pipewire/helvum	port named in the claims
+S-PORTS-GTK-RS-APPS	ports	net/flare-messenger	port named in the claims
+S-PORTS-GTK-RS-APPS	ports	audio/euphonica	port named in the claims
+S-PORTS-GTK-RS-APPS	ports	sysutils/czkawka	port named in the claims
+S-PORTS-GTK-RS-APPS	ports	wayland/regreet	port named in the claims
+S-PORTS-GTK-RS-APPS	ports	wayland/niri	port named in the claims
+S-PORTS-GTK-RS-APPS	ports	www/castor	port named in the claims
+S-PORTS-GTK-RS-APPS	ports	net/gp-openconnect	port named in the claims
+S-SRC-LOGIN-CAP	xenocara	app/xenodm/xenodm/session.c	"xenodm/session.c" of Xenocara
+S-MAN-MOUNT-NTFS	src	sys/conf/GENERIC	"kernel configuration search": the claim on the GENERIC kernels rests on the kernel configuration files
+S-MAN-MOUNT-NTFS	src	sys/arch/*/conf/GENERIC	"kernel configuration search": the claim on the GENERIC kernels rests on the kernel configuration files
+S-PORTS-TREE	not	devel/cargo	the claims name the module devel/cargo, not the directory as a location
+S-MAN-BOOT8	src	sys/lib/libsa/softraid.c	"softraid.c:152" in the claims: the file of the boot loader that prints the prompt

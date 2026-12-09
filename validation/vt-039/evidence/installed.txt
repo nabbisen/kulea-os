@@ -1,0 +1,194 @@
+Three facts on an installed OpenBSD 8.0 (VT-039, WP-6)
+Guest: disk image of the installation run run9 of VT-032, started
+with writes that do not reach the image. Run: vt039-installed-2.
+
+--- session of root on the console
+$ id; tty
+uid=0(root) gid=0(wheel) groups=0(wheel), 2(kmem), 3(sys), 4(tty), 5(operator), 20(staff), 31(guest)
+/dev/ttyC0
+
+--- device nodes while root is signed in on the console
+$ ls -l /dev/console /dev/ttyC0 /dev/video* /dev/audio* /dev/audioctl* /dev/dri/* /dev/wskbd* /dev/wsmouse* /dev/wsmux*
+ls: /dev/wsmux*: No such file or directory
+crw-rw----  1 root  _sndiop  42,   0 Dec  9 01:13 /dev/audio0
+crw-rw----  1 root  _sndiop  42,   1 Dec  9 01:13 /dev/audio1
+crw-rw----  1 root  _sndiop  42,   2 Dec  9 01:13 /dev/audio2
+crw-rw----  1 root  _sndiop  42,   3 Dec  9 01:13 /dev/audio3
+crw-rw----  1 root  _sndiop  42, 192 Dec  9 01:13 /dev/audioctl0
+crw-rw----  1 root  _sndiop  42, 192 Dec  9 01:13 /dev/audioctl0
+crw-rw----  1 root  _sndiop  42, 193 Dec  9 01:13 /dev/audioctl1
+crw-rw----  1 root  _sndiop  42, 193 Dec  9 01:13 /dev/audioctl1
+crw-rw----  1 root  _sndiop  42, 194 Dec  9 01:13 /dev/audioctl2
+crw-rw----  1 root  _sndiop  42, 194 Dec  9 01:13 /dev/audioctl2
+crw-rw----  1 root  _sndiop  42, 195 Dec  9 01:13 /dev/audioctl3
+crw-rw----  1 root  _sndiop  42, 195 Dec  9 01:13 /dev/audioctl3
+crw-------  1 root  wheel     0,   0 Dec  9 09:59 /dev/console
+crw-------  1 root  wheel    87,   0 Dec  9 01:13 /dev/dri/card0
+crw-------  1 root  wheel    87,   1 Dec  9 01:13 /dev/dri/card1
+crw-------  1 root  wheel    87,   2 Dec  9 01:13 /dev/dri/card2
+crw-------  1 root  wheel    87,   3 Dec  9 01:13 /dev/dri/card3
+crw-------  1 root  wheel    87, 128 Dec  9 01:13 /dev/dri/renderD128
+crw-------  1 root  wheel    87, 129 Dec  9 01:13 /dev/dri/renderD129
+crw-------  1 root  wheel    87, 130 Dec  9 01:13 /dev/dri/renderD130
+crw-------  1 root  wheel    87, 131 Dec  9 01:13 /dev/dri/renderD131
+crw-------  1 root  tty      12,   0 Dec  9 10:00 /dev/ttyC0
+lrwxr-xr-x  1 root  wheel          6 Dec  9 01:13 /dev/video -> video0
+crw-------  1 root  wheel    44,   0 Dec  9 01:13 /dev/video0
+crw-------  1 root  wheel    44,   1 Dec  9 01:13 /dev/video1
+crw-------  1 root  wheel    44,   2 Dec  9 01:13 /dev/video2
+crw-------  1 root  wheel    44,   3 Dec  9 01:13 /dev/video3
+crw-------  1 root  wheel    69,   1 Dec  9 01:13 /dev/wskbd
+crw-------  1 root  wheel    67,   0 Dec  9 01:13 /dev/wskbd0
+crw-------  1 root  wheel    67,   1 Dec  9 01:13 /dev/wskbd1
+crw-------  1 root  wheel    67,   2 Dec  9 01:13 /dev/wskbd2
+crw-------  1 root  wheel    67,   3 Dec  9 01:13 /dev/wskbd3
+crw-------  1 root  wheel    67,   4 Dec  9 01:13 /dev/wskbd4
+crw-------  1 root  wheel    67,   5 Dec  9 01:13 /dev/wskbd5
+crw-------  1 root  wheel    67,   6 Dec  9 01:13 /dev/wskbd6
+crw-------  1 root  wheel    67,   7 Dec  9 01:13 /dev/wskbd7
+crw-------  1 root  wheel    67,   8 Dec  9 01:13 /dev/wskbd8
+crw-------  1 root  wheel    67,   9 Dec  9 01:13 /dev/wskbd9
+crw-------  1 root  wheel    69,   0 Dec  9 01:13 /dev/wsmouse
+crw-------  1 root  wheel    68,   0 Dec  9 01:13 /dev/wsmouse0
+crw-------  1 root  wheel    68,   1 Dec  9 01:13 /dev/wsmouse1
+crw-------  1 root  wheel    68,   2 Dec  9 01:13 /dev/wsmouse2
+crw-------  1 root  wheel    68,   3 Dec  9 01:13 /dev/wsmouse3
+crw-------  1 root  wheel    68,   4 Dec  9 01:13 /dev/wsmouse4
+crw-------  1 root  wheel    68,   5 Dec  9 01:13 /dev/wsmouse5
+crw-------  1 root  wheel    68,   6 Dec  9 01:13 /dev/wsmouse6
+crw-------  1 root  wheel    68,   7 Dec  9 01:13 /dev/wsmouse7
+crw-------  1 root  wheel    68,   8 Dec  9 01:13 /dev/wsmouse8
+crw-------  1 root  wheel    68,   9 Dec  9 01:13 /dev/wsmouse9
+
+--- rules for the device nodes of a session, /etc/fbtab
+$ grep -v '^#' /etc/fbtab
+/dev/ttyC0	0600	/dev/console:/dev/wskbd:/dev/wskbd0:/dev/wsmouse:/dev/wsmouse0:/dev/ttyCcfg:/dev/ttyC4:/dev/dri/card0:/dev/dri/renderD128
+
+--- groups of the installed system: count of lines, count of lines of a group wscons, and the groups of the two accounts
+$ grep -c . /etc/group; grep -c '^wscons:' /etc/group; grep -E '^(wheel|tester):' /etc/group
+91
+0
+wheel:*:0:root,tester
+tester:*:1000:
+
+--- default ntpd.conf: file and revision line
+$ ls -l /etc/ntpd.conf; head -1 /etc/ntpd.conf
+-rw-r--r--  1 root  wheel  362 Oct  7 04:39 /etc/ntpd.conf
+# $OpenBSD: ntpd.conf,v 1.16 2019/11/06 19:04:12 deraadt Exp $
+
+--- checksum of ntpd.conf
+$ sha256 -q /etc/ntpd.conf
+f65bb54f3d6a7b2372f4cab25e9d68a608b16e4e58bf8e7da47cb8870aa39330
+
+--- session of tester on the console, and the device nodes during it
+$ id; tty; ls -l /dev/console /dev/ttyC0 /dev/video* /dev/audio* /dev/audioctl* /dev/dri/* /dev/wskbd* /dev/wsmouse* /dev/wsmux*
+uid=1000(tester) gid=1000(tester) groups=1000(tester), 0(wheel)
+/dev/ttyC0
+ls: /dev/wsmux*: No such file or directory
+crw-rw----  1 root    _sndiop  42,   0 Dec  9 01:13 /dev/audio0
+crw-rw----  1 root    _sndiop  42,   1 Dec  9 01:13 /dev/audio1
+crw-rw----  1 root    _sndiop  42,   2 Dec  9 01:13 /dev/audio2
+crw-rw----  1 root    _sndiop  42,   3 Dec  9 01:13 /dev/audio3
+crw-rw----  1 root    _sndiop  42, 192 Dec  9 01:13 /dev/audioctl0
+crw-rw----  1 root    _sndiop  42, 192 Dec  9 01:13 /dev/audioctl0
+crw-rw----  1 root    _sndiop  42, 193 Dec  9 01:13 /dev/audioctl1
+crw-rw----  1 root    _sndiop  42, 193 Dec  9 01:13 /dev/audioctl1
+crw-rw----  1 root    _sndiop  42, 194 Dec  9 01:13 /dev/audioctl2
+crw-rw----  1 root    _sndiop  42, 194 Dec  9 01:13 /dev/audioctl2
+crw-rw----  1 root    _sndiop  42, 195 Dec  9 01:13 /dev/audioctl3
+crw-rw----  1 root    _sndiop  42, 195 Dec  9 01:13 /dev/audioctl3
+crw-------  1 tester  tester    0,   0 Dec  9 09:59 /dev/console
+crw-------  1 tester  tester   87,   0 Dec  9 01:13 /dev/dri/card0
+crw-------  1 root    wheel    87,   1 Dec  9 01:13 /dev/dri/card1
+crw-------  1 root    wheel    87,   2 Dec  9 01:13 /dev/dri/card2
+crw-------  1 root    wheel    87,   3 Dec  9 01:13 /dev/dri/card3
+crw-------  1 tester  tester   87, 128 Dec  9 01:13 /dev/dri/renderD128
+crw-------  1 root    wheel    87, 129 Dec  9 01:13 /dev/dri/renderD129
+crw-------  1 root    wheel    87, 130 Dec  9 01:13 /dev/dri/renderD130
+crw-------  1 root    wheel    87, 131 Dec  9 01:13 /dev/dri/renderD131
+crw-------  1 tester  tty      12,   0 Dec  9 10:01 /dev/ttyC0
+lrwxr-xr-x  1 root    wheel          6 Dec  9 01:13 /dev/video -> video0
+crw-------  1 root    wheel    44,   0 Dec  9 01:13 /dev/video0
+crw-------  1 root    wheel    44,   1 Dec  9 01:13 /dev/video1
+crw-------  1 root    wheel    44,   2 Dec  9 01:13 /dev/video2
+crw-------  1 root    wheel    44,   3 Dec  9 01:13 /dev/video3
+crw-------  1 tester  tester   69,   1 Dec  9 01:13 /dev/wskbd
+crw-------  1 tester  tester   67,   0 Dec  9 01:13 /dev/wskbd0
+crw-------  1 root    wheel    67,   1 Dec  9 01:13 /dev/wskbd1
+crw-------  1 root    wheel    67,   2 Dec  9 01:13 /dev/wskbd2
+crw-------  1 root    wheel    67,   3 Dec  9 01:13 /dev/wskbd3
+crw-------  1 root    wheel    67,   4 Dec  9 01:13 /dev/wskbd4
+crw-------  1 root    wheel    67,   5 Dec  9 01:13 /dev/wskbd5
+crw-------  1 root    wheel    67,   6 Dec  9 01:13 /dev/wskbd6
+crw-------  1 root    wheel    67,   7 Dec  9 01:13 /dev/wskbd7
+crw-------  1 root    wheel    67,   8 Dec  9 01:13 /dev/wskbd8
+crw-------  1 root    wheel    67,   9 Dec  9 01:13 /dev/wskbd9
+crw-------  1 tester  tester   69,   0 Dec  9 01:13 /dev/wsmouse
+crw-------  1 tester  tester   68,   0 Dec  9 01:13 /dev/wsmouse0
+crw-------  1 root    wheel    68,   1 Dec  9 01:13 /dev/wsmouse1
+crw-------  1 root    wheel    68,   2 Dec  9 01:13 /dev/wsmouse2
+crw-------  1 root    wheel    68,   3 Dec  9 01:13 /dev/wsmouse3
+crw-------  1 root    wheel    68,   4 Dec  9 01:13 /dev/wsmouse4
+crw-------  1 root    wheel    68,   5 Dec  9 01:13 /dev/wsmouse5
+crw-------  1 root    wheel    68,   6 Dec  9 01:13 /dev/wsmouse6
+crw-------  1 root    wheel    68,   7 Dec  9 01:13 /dev/wsmouse7
+crw-------  1 root    wheel    68,   8 Dec  9 01:13 /dev/wsmouse8
+crw-------  1 root    wheel    68,   9 Dec  9 01:13 /dev/wsmouse9
+
+--- device nodes after the session of tester
+$ ls -l /dev/console /dev/ttyC0 /dev/video* /dev/audio* /dev/audioctl* /dev/dri/* /dev/wskbd* /dev/wsmouse* /dev/wsmux*
+ls: /dev/wsmux*: No such file or directory
+crw-rw----  1 root  _sndiop  42,   0 Dec  9 01:13 /dev/audio0
+crw-rw----  1 root  _sndiop  42,   1 Dec  9 01:13 /dev/audio1
+crw-rw----  1 root  _sndiop  42,   2 Dec  9 01:13 /dev/audio2
+crw-rw----  1 root  _sndiop  42,   3 Dec  9 01:13 /dev/audio3
+crw-rw----  1 root  _sndiop  42, 192 Dec  9 01:13 /dev/audioctl0
+crw-rw----  1 root  _sndiop  42, 192 Dec  9 01:13 /dev/audioctl0
+crw-rw----  1 root  _sndiop  42, 193 Dec  9 01:13 /dev/audioctl1
+crw-rw----  1 root  _sndiop  42, 193 Dec  9 01:13 /dev/audioctl1
+crw-rw----  1 root  _sndiop  42, 194 Dec  9 01:13 /dev/audioctl2
+crw-rw----  1 root  _sndiop  42, 194 Dec  9 01:13 /dev/audioctl2
+crw-rw----  1 root  _sndiop  42, 195 Dec  9 01:13 /dev/audioctl3
+crw-rw----  1 root  _sndiop  42, 195 Dec  9 01:13 /dev/audioctl3
+crw-------  1 root  wheel     0,   0 Dec  9 09:59 /dev/console
+crw-------  1 root  wheel    87,   0 Dec  9 01:13 /dev/dri/card0
+crw-------  1 root  wheel    87,   1 Dec  9 01:13 /dev/dri/card1
+crw-------  1 root  wheel    87,   2 Dec  9 01:13 /dev/dri/card2
+crw-------  1 root  wheel    87,   3 Dec  9 01:13 /dev/dri/card3
+crw-------  1 root  wheel    87, 128 Dec  9 01:13 /dev/dri/renderD128
+crw-------  1 root  wheel    87, 129 Dec  9 01:13 /dev/dri/renderD129
+crw-------  1 root  wheel    87, 130 Dec  9 01:13 /dev/dri/renderD130
+crw-------  1 root  wheel    87, 131 Dec  9 01:13 /dev/dri/renderD131
+crw-------  1 root  tty      12,   0 Dec  9 10:02 /dev/ttyC0
+lrwxr-xr-x  1 root  wheel          6 Dec  9 01:13 /dev/video -> video0
+crw-------  1 root  wheel    44,   0 Dec  9 01:13 /dev/video0
+crw-------  1 root  wheel    44,   1 Dec  9 01:13 /dev/video1
+crw-------  1 root  wheel    44,   2 Dec  9 01:13 /dev/video2
+crw-------  1 root  wheel    44,   3 Dec  9 01:13 /dev/video3
+crw-------  1 root  wheel    69,   1 Dec  9 01:13 /dev/wskbd
+crw-------  1 root  wheel    67,   0 Dec  9 01:13 /dev/wskbd0
+crw-------  1 root  wheel    67,   1 Dec  9 01:13 /dev/wskbd1
+crw-------  1 root  wheel    67,   2 Dec  9 01:13 /dev/wskbd2
+crw-------  1 root  wheel    67,   3 Dec  9 01:13 /dev/wskbd3
+crw-------  1 root  wheel    67,   4 Dec  9 01:13 /dev/wskbd4
+crw-------  1 root  wheel    67,   5 Dec  9 01:13 /dev/wskbd5
+crw-------  1 root  wheel    67,   6 Dec  9 01:13 /dev/wskbd6
+crw-------  1 root  wheel    67,   7 Dec  9 01:13 /dev/wskbd7
+crw-------  1 root  wheel    67,   8 Dec  9 01:13 /dev/wskbd8
+crw-------  1 root  wheel    67,   9 Dec  9 01:13 /dev/wskbd9
+crw-------  1 root  wheel    69,   0 Dec  9 01:13 /dev/wsmouse
+crw-------  1 root  wheel    68,   0 Dec  9 01:13 /dev/wsmouse0
+crw-------  1 root  wheel    68,   1 Dec  9 01:13 /dev/wsmouse1
+crw-------  1 root  wheel    68,   2 Dec  9 01:13 /dev/wsmouse2
+crw-------  1 root  wheel    68,   3 Dec  9 01:13 /dev/wsmouse3
+crw-------  1 root  wheel    68,   4 Dec  9 01:13 /dev/wsmouse4
+crw-------  1 root  wheel    68,   5 Dec  9 01:13 /dev/wsmouse5
+crw-------  1 root  wheel    68,   6 Dec  9 01:13 /dev/wsmouse6
+crw-------  1 root  wheel    68,   7 Dec  9 01:13 /dev/wsmouse7
+crw-------  1 root  wheel    68,   8 Dec  9 01:13 /dev/wsmouse8
+crw-------  1 root  wheel    68,   9 Dec  9 01:13 /dev/wsmouse9
+
+--- comparison of ntpd.conf with the release sources
+SHA-256 of /etc/ntpd.conf in the guest:        f65bb54f3d6a7b2372f4cab25e9d68a608b16e4e58bf8e7da47cb8870aa39330
+SHA-256 of etc/ntpd.conf in the release sources: f65bb54f3d6a7b2372f4cab25e9d68a608b16e4e58bf8e7da47cb8870aa39330
+result: equal

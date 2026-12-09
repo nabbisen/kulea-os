@@ -1,0 +1,46 @@
+entry	word of the cell that looks like a location and was not resolved
+S-MAN-ACPIBTN	acpi_record_event
+S-MAN-BSDAUTH	login.conf
+S-MAN-DHCPLEASED-CONF	dhcpleased.conf
+S-MAN-DOAS	doas.conf
+S-MAN-HOSTNAME-IF	hostname.if
+S-MAN-INSTALL-SITE	install.site
+S-MAN-LOGIN-CONF	login.conf
+S-MAN-NTPD	ntpd.conf
+S-MAN-PF-CONF	pf.conf
+S-MAN-PORTS7	bsd.port.mk
+S-MAN-RC-CONF	rc.conf
+S-MAN-RCSUBR	rc.subr
+S-MAN-RCSUBR	rc.d
+S-MAN-REGRESS	bsd.regress.mk
+S-MAN-SHUTDOWN	BINOWN=root
+S-MAN-SHUTDOWN	BINGRP=_shutdown
+S-MAN-SHUTDOWN	BINMODE=4550
+S-MAN-SHUTDOWN	_shutdown:*:118
+S-MAN-SMTPD-CONF	smtpd.conf
+S-MAN-SYSCTL-CONF	sysctl.conf
+S-SRC-DHCPLEASED	sbin
+S-SRC-DHCPLEASED	usr.sbin
+S-SRC-ETC-MAKEFILE	do-release
+S-SRC-ETC-MAKEFILE	sha
+S-SRC-HIBERNATE	I/O
+S-SRC-INSTALL-SUB	1.1294
+S-SRC-LOGIN-CAP	xenodm/session.c
+S-SRC-LOGIN-CAP	master
+S-SRC-LOGIN-CAP	xenocara-xenodm-20261208
+S-SRC-LOGIN-WSCONS	post-8.0
+S-SRC-SOFTRAID	sr_crypto_change_maskkey
+S-SRC-SOFTRAID-CRYPTO	sr_crypto_change_maskkey
+S-SRC-SOFTRAID-CRYPTO	SR_IOCTL_CHANGE_PASSPHRASE
+S-SRC-SYSMERGE-RUN	sm_run
+S-SRC-SYSMERGE-RUN	sm_diff_loop
+S-SRC-SYSMERGE-RUN	sm_post
+S-SRC-SYSMERGE-RUN	1.82
+S-SRC-SYSMERGE-RUN	2026/11/14
+S-XENOCARA-XENODM	master
+S-XENOCARA-XENODM	login_cap.h (in the claims)
+S-XENOCARA-XENODM	bsd_auth.h (in the claims)
+S-XENOCARA-XENODM	Xreset.in (in the claims)
+S-XENOCARA-XENODM	Xservers.in (in the claims)
+S-XENOCARA-XSERVER-WSCONS	master
+S-PORTS-MEDIA	PERMIT_PACKAGE

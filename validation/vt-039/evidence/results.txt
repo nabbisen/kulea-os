@@ -1,0 +1,255 @@
+entry	section	comparison	result	quotes checked	searches checked	errata that change a cited file
+S-MAN-ACPIBTN	5	differs: to judge	differs, claim holds	6	0	
+S-MAN-APLDRM	5	identical	identical	0	0	
+S-MAN-APMD	5	identical	identical	0	0	
+S-MAN-AUCAT	5	identical	identical	0	0	
+S-MAN-AUDIO-VIDEO	5	differs: to judge	differs, claim does not hold	6	1	004_video.patch
+S-MAN-AUTOINSTALL	5	identical	identical	0	0	
+S-MAN-BIOCTL	5	differs: to judge	differs, claim holds	3	0	
+S-MAN-BOOT8	5	differs: to judge	differs, claim holds	3	0	
+S-MAN-BPF	5	identical	identical	0	0	
+S-MAN-BSDAUTH	5	identical	identical	0	0	
+S-MAN-BWFM	5	identical	identical	0	0	
+S-MAN-CARGO-MODULE	5	identical	identical	0	0	
+S-MAN-CONNECT2	5	identical	identical	0	0	
+S-MAN-DBUPDATE	5	differs: to judge	absent from the release	6	3	005_dbupdate.patch
+S-MAN-DD	5	identical	identical	0	0	
+S-MAN-DHCP6LEASED	5	identical	identical	0	0	
+S-MAN-DHCPLEASED	5	identical	identical	0	0	
+S-MAN-DHCPLEASED-CONF	5	identical	identical	0	0	
+S-MAN-DISKLABEL	5	identical	identical	0	0	
+S-MAN-DOAS	5	identical	identical	0	0	
+S-MAN-DPB	5	identical	identical	0	0	
+S-MAN-DUMP	5	identical	identical	0	0	
+S-MAN-EFIFB	5	identical	identical	0	0	
+S-MAN-FDISK	5	identical	identical	0	0	
+S-MAN-FSCK	5	identical	identical	0	0	
+S-MAN-FW-UPDATE	5	differs: to judge	differs, claim holds	5	0	
+S-MAN-GETPEEREID	5	identical	identical	0	0	
+S-MAN-GLXINFO	5	not compared: to judge	not compared, claim holds	7	1	
+S-MAN-HOSTNAME-IF	5	identical	identical	0	0	
+S-MAN-HOTPLUGD	5	identical	identical	0	0	
+S-MAN-HTTPD	5	identical	identical	0	0	
+S-MAN-ICMP6	5	identical	identical	0	0	
+S-MAN-IFCONFIG	5	differs: to judge	differs, claim does not hold	3	2	
+S-MAN-INIT	5	differs: to judge	differs, claim holds	4	0	
+S-MAN-INSTALL-SITE	5	identical	identical	0	0	
+S-MAN-INSTALLBOOT	5	differs: to judge	differs, claim holds	4	0	
+S-MAN-INSTALLURL	5	identical	identical	0	0	
+S-MAN-IWX	5	identical	identical	0	0	
+S-MAN-KBD	5	identical	identical	0	0	
+S-MAN-KSH	5	identical	identical	0	0	
+S-MAN-KTRACE	5	identical	identical	0	0	
+S-MAN-LOGIN-CONF	5	identical	identical	0	0	
+S-MAN-MAN	5	identical	identical	0	0	
+S-MAN-MOUNT	5	identical	identical	0	0	
+S-MAN-MOUNT-MSDOS	5	identical	identical	0	0	
+S-MAN-MOUNT-NTFS	5	differs: to judge	differs, claim does not hold	3	1	
+S-MAN-MYGATE	5	identical	identical	0	0	
+S-MAN-NC	5	identical	identical	0	0	
+S-MAN-NETSTAT	5	differs: to judge	differs, claim holds	3	0	
+S-MAN-NHI	5	identical	identical	0	0	
+S-MAN-NTPCTL	5	identical	identical	0	0	
+S-MAN-NTPD	5	identical	identical	0	0	
+S-MAN-OPENRSYNC	5	identical	identical	0	0	
+S-MAN-PACKAGES-SPECS	5	identical	identical	0	0	
+S-MAN-PACKAGES7	5	identical	identical	0	0	
+S-MAN-PCIDUMP	5	differs: to judge	differs, claim holds	3	0	
+S-MAN-PF-CONF	5	identical	identical	0	0	
+S-MAN-PFCTL	5	identical	identical	0	0	
+S-MAN-PFCTL-OPTS	5	identical	identical	0	0	
+S-MAN-PING	5	identical	identical	0	0	
+S-MAN-PKG-ADD	5	identical	identical	0	0	
+S-MAN-PKG-CHECK	5	identical	identical	0	0	
+S-MAN-PKG-CREATE	5	identical	identical	0	0	
+S-MAN-PKG-DELETE	5	identical	identical	0	0	
+S-MAN-PKG-INFO	5	identical	identical	0	0	
+S-MAN-PKG-SIGN	5	identical	identical	0	0	
+S-MAN-PLEDGE	5	identical	identical	0	0	
+S-MAN-PORTCHECK	5	differs: to judge	differs, claim holds	3	0	
+S-MAN-PORTS7	5	differs: to judge	differs, claim holds	6	0	
+S-MAN-PW-LOCK	5	identical	identical	0	0	
+S-MAN-RC	5	identical	identical	0	0	
+S-MAN-RC-CONF	5	identical	identical	0	0	
+S-MAN-RCCTL	5	identical	identical	0	0	
+S-MAN-RCSUBR	5	differs: to judge	differs, claim holds	4	1	
+S-MAN-RDSETROOT	5	identical	identical	0	0	
+S-MAN-READPASSPHRASE	5	identical	identical	0	0	
+S-MAN-REGRESS	5	differs: to judge	differs, claim holds	4	5	
+S-MAN-RELEASE8	5	identical	identical	0	0	
+S-MAN-RENAME	5	identical	identical	0	0	
+S-MAN-RESOLVD	5	identical	identical	0	0	
+S-MAN-ROUTE4	5	identical	identical	0	0	
+S-MAN-SECURELEVEL	5	differs: to judge	differs, claim holds	3	0	
+S-MAN-SETLOCALE	5	identical	identical	0	0	
+S-MAN-SHA256	5	identical	identical	0	0	
+S-MAN-SHUTDOWN	5	differs: to judge	differs, claim holds	1	1	
+S-MAN-SIGNIFY	5	identical	identical	0	0	
+S-MAN-SIMPLEFB	5	identical	identical	0	0	
+S-MAN-SLAACD	5	identical	identical	0	0	
+S-MAN-SMTPD-CONF	5	identical	identical	0	0	
+S-MAN-SNDIO	5	identical	identical	0	0	
+S-MAN-SOFTRAID	5	identical	identical	0	0	
+S-MAN-STYLE9	5	identical	identical	0	0	
+S-MAN-SU	5	identical	identical	0	0	
+S-MAN-SYSCTL-CONF	5	identical	identical	0	0	
+S-MAN-SYSCTL2	5	differs: to judge	differs, claim holds	5	0	
+S-MAN-SYSMERGE	5	differs: to judge	differs, claim holds	4	1	
+S-MAN-SYSPATCH	5	differs: to judge	differs, claim holds	5	0	
+S-MAN-SYSUPGRADE	5	differs: to judge	differs, claim holds	5	0	
+S-MAN-TCPBENCH	5	identical	identical	0	0	
+S-MAN-TCPDUMP	5	identical	identical	0	0	
+S-MAN-TPM	5	identical	identical	0	0	
+S-MAN-UGEN	5	identical	identical	0	0	
+S-MAN-UMOUNT	5	identical	identical	0	0	
+S-MAN-UNVEIL	5	identical	identical	0	0	
+S-MAN-UNWIND	5	identical	identical	0	0	
+S-MAN-USBDEVS	5	identical	identical	0	0	
+S-MAN-USERADD	5	identical	identical	0	0	
+S-MAN-VIDEO1	5	not compared: to judge	not compared, claim holds	1	0	
+S-MAN-VMD	5	identical	identical	0	0	
+S-MAN-WSFB	5	not compared: to judge	not compared, claim holds	3	0	
+S-MAN-XBACKLIGHT	5	not compared: to judge	not compared, claim holds	1	0	
+S-MAN-XENODM	5	not compared: to judge	not compared, claim holds	12	0	
+S-MAN-XF86	5	identical	identical	0	0	
+S-MAN-XFT	5	not compared: to judge	not compared, claim holds	7	0	
+S-MAN-XIDLE	5	not compared: to judge	not compared, claim holds	7	0	
+S-MAN-XORG	5	not compared: to judge	not compared, claim holds	4	0	
+S-MAN-XQUERYKEYMAP	5	not compared: to judge	not compared, claim holds	3	0	
+S-MAN-XRANDR	5	not compared: to judge	not compared, claim holds	2	0	
+S-SRC-ACPITZ	6	identical	identical	0	0	
+S-SRC-AMD64-MACHDEP	6	differs: to judge	differs, claim holds	5	0	
+S-SRC-APMD	6	differs: to judge	differs, claim holds	5	0	
+S-SRC-AUTOCONF	6	differs: to judge	differs, claim holds	2	0	
+S-SRC-BIOCTL	6	identical	identical	0	0	
+S-SRC-COMPILER-RT	6	differs: to judge	differs, claim holds	5	2	
+S-SRC-CRON-JOBS	6	identical	identical	0	0	
+S-SRC-CRONTAB	6	identical	identical	0	0	
+S-SRC-DBUPDATE	6	differs: to judge	absent from the release	5	3	005_dbupdate.patch
+S-SRC-DHCPLEASED	6	differs: to judge	differs, claim holds	3	0	
+S-SRC-DISKLABEL	6	identical	identical	0	0	
+S-SRC-DOAS	6	identical	identical	0	0	
+S-SRC-DOT-PROFILE	6	identical	identical	0	0	
+S-SRC-ETC	6	differs: to judge	differs, claim does not hold	6	3	
+S-SRC-ETC-DIST	6	differs: to judge	differs, claim holds	5	1	
+S-SRC-ETC-MAKEFILE	6	differs: to judge	differs, claim holds	5	1	
+S-SRC-EXT2FS	6	differs: to judge	differs, claim holds	3	0	
+S-SRC-FTP	6	identical	identical	0	0	
+S-SRC-FW-UPDATE	6	differs: to judge	differs, claim holds	5	0	
+S-SRC-GENERIC-AMD64	6	differs: to judge	differs, claim holds	9	0	
+S-SRC-GENERIC-ARM64	6	differs: to judge	differs, claim holds	5	1	
+S-SRC-GNU	6	differs: to judge	differs, claim holds	5	0	
+S-SRC-HIBERNATE	6	differs: to judge	differs, claim holds	3	0	
+S-SRC-HOTPLUG	6	identical	identical	0	0	
+S-SRC-HOTPLUGD	6	identical	identical	0	0	
+S-SRC-IFCONFIG	6	differs: to judge	differs, claim holds	7	0	
+S-SRC-IFCONFIG-WLAN	6	differs: to judge	differs, claim holds	6	1	
+S-SRC-IMG-AMD64	6	differs: to judge	differs, claim holds	6	0	
+S-SRC-IMG-ARM64	6	identical	identical	0	0	
+S-SRC-INSTALL-MD-AMD64	6	identical	identical	0	0	
+S-SRC-INSTALL-MD-ARM64	6	identical	identical	0	0	
+S-SRC-INSTALL-SUB	6	differs: to judge	differs, claim holds	26	1	
+S-SRC-INSTALL-SUB-HN	6	differs: to judge	differs, claim holds	3	0	
+S-SRC-KERN-EXEC	6	differs: to judge	differs, claim holds	5	0	
+S-SRC-KERN-INFO	6	differs: to judge	differs, claim holds	4	0	032_sysvmin.patch
+S-SRC-KERN-SYSCTL	6	differs: to judge	differs, claim holds	7	0	032_sysvmin.patch
+S-SRC-KERNCONF	6	differs: to judge	differs, claim does not hold	4	2	
+S-SRC-LIBEXEC-LOGIN	6	identical	identical	0	0	
+S-SRC-LICENSE-TEMPLATE	6	identical	identical	0	0	
+S-SRC-LOCAL-SOCKETS	6	differs: to judge	differs, claim holds	4	0	
+S-SRC-LOGIN-CAP	6	differs: to judge	differs, claim does not hold	4	4	
+S-SRC-LOGIN-CONF	6	identical	identical	0	0	
+S-SRC-LOGIN-WSCONS	6	differs: to judge	differs, claim does not hold	1	3	
+S-SRC-MAKEDEV	6	differs: to judge	differs, claim holds	5	0	
+S-SRC-MAKEDEV-NODES	6	differs: to judge	differs, claim holds	6	1	
+S-SRC-MTREE	6	differs: to judge	differs, claim holds	3	1	
+S-SRC-NET80211	6	differs: to judge	differs, claim holds	7	1	
+S-SRC-NET80211-IOCTL	6	identical	identical	0	0	
+S-SRC-NETPATH	6	differs: to judge	differs, claim holds	8	0	
+S-SRC-NETSTART	6	identical	identical	0	0	
+S-SRC-NETSTART-FILES	6	identical	identical	0	0	
+S-SRC-NTPD	6	differs: to judge	differs, claim holds	4	0	
+S-SRC-NTPD-CONF	6	identical	identical	0	0	
+S-SRC-PASSWD	6	identical	identical	0	0	
+S-SRC-PF	6	differs: to judge	differs, claim holds	5	0	031_pfkeyunref.patch 034_pfscrub.patch 035_pfafto.patch
+S-SRC-PF-CONF	6	identical	identical	0	0	
+S-SRC-PKG-ADD	6	identical	identical	0	0	
+S-SRC-PKG-CREATE	6	differs: to judge	differs, claim holds	6	0	
+S-SRC-PKG-PATH	6	identical	identical	0	0	
+S-SRC-PKG-RCSCRIPT	6	identical	identical	0	0	
+S-SRC-PKG-SAMPLE	6	identical	identical	0	0	
+S-SRC-PKG-VSTAT	6	identical	identical	0	0	
+S-SRC-PS	6	identical	identical	0	0	
+S-SRC-RAMDISK-AMD64	6	differs: to judge	differs, claim holds	9	2	
+S-SRC-RC	6	identical	identical	0	0	
+S-SRC-RC-CONF	6	identical	identical	0	0	
+S-SRC-RC-SUBR	6	differs: to judge	differs, claim holds	4	0	
+S-SRC-RCCTL	6	identical	identical	0	0	
+S-SRC-REORDER-KERNEL	6	identical	identical	0	0	
+S-SRC-RTSOCK	6	identical	identical	0	0	
+S-SRC-SCHED	6	differs: to judge	differs, claim holds	4	0	
+S-SRC-SIGNIFY	6	identical	identical	0	0	
+S-SRC-SIGNIFY-KEYS	6	identical	identical	0	0	
+S-SRC-SLAACD	6	differs: to judge	differs, claim holds	3	0	
+S-SRC-SMTPD-CONF	6	identical	identical	0	0	
+S-SRC-SOFTRAID	6	differs: to judge	differs, claim holds	4	0	
+S-SRC-SOFTRAID-CRYPTO	6	identical	identical	0	0	
+S-SRC-SSHD-CONFIG	6	identical	identical	0	0	
+S-SRC-STAND-BOOT	6	identical	identical	0	0	
+S-SRC-SYSCTL	6	identical	identical	0	0	
+S-SRC-SYSLOG-CONF	6	identical	identical	0	0	
+S-SRC-SYSLOGD	6	differs: to judge	differs, claim holds	3	0	
+S-SRC-SYSMERGE	6	differs: to judge	differs, claim holds	4	1	
+S-SRC-SYSMERGE-RUN	6	differs: to judge	differs, claim holds	4	2	
+S-SRC-SYSPATCH	6	differs: to judge	differs, claim holds	7	0	
+S-SRC-SYSUPGRADE	6	differs: to judge	differs, claim holds	8	0	
+S-SRC-TOP	6	differs: to judge	differs, claim holds	6	0	
+S-SRC-TREE	6	no location: to judge	not compared, claim holds	0	8	
+S-SRC-USER	6	identical	identical	0	0	
+S-SRC-VGA-APERTURE	6	differs: to judge	differs, claim holds	8	2	
+S-SRC-VMSTAT	6	differs: to judge	differs, claim holds	4	0	
+S-SRC-WSFONT	6	differs: to judge	differs, claim holds	5	0	019_wscons.patch 026_wsdelete.patch
+S-XENOCARA-XENODM	6	not compared: to judge	not compared, claim does not hold	47	7	
+S-XENOCARA-XENODM-BUILD	6	not compared: to judge	not compared, claim holds	1	6	
+S-XENOCARA-XSERVER-WSCONS	6	not compared: to judge	not compared, claim holds	13	0	
+S-PORTS-A11Y	7	differs: to judge	differs, claim does not hold	5	1	
+S-PORTS-APPS	7	no location: to judge	not compared, claim holds	27	0	
+S-PORTS-ARCH-DEFINES	7	differs: to judge	differs, claim holds	3	0	
+S-PORTS-BACKUP	7	differs: to judge	differs, claim does not hold	9	0	
+S-PORTS-BROWSERS	7	differs: to judge	differs, claim does not hold	21	2	
+S-PORTS-CARGO-MODULE	7	identical	identical	0	0	
+S-PORTS-CI	7	differs: to judge	differs, claim does not hold	7	2	
+S-PORTS-DISPLAY-MANAGERS	7	differs: to judge	differs, claim does not hold	8	1	
+S-PORTS-FIRMWARE	7	differs: to judge	differs, claim holds	3	3	
+S-PORTS-FONTS	7	differs: to judge	differs, claim holds	7	0	
+S-PORTS-FUSE	7	differs: to judge	differs, claim holds	4	0	
+S-PORTS-GLIB2	7	identical	identical	0	0	
+S-PORTS-GNOME	7	differs: to judge	differs, claim holds	8	0	
+S-PORTS-GTK	7	differs: to judge	differs, claim does not hold	10	1	
+S-PORTS-GTK-RS-APPS	7	differs: to judge	differs, claim holds	9	1	
+S-PORTS-INFRA	7	differs: to judge	differs, claim holds	5	1	
+S-PORTS-INPUTMETHODS	7	differs: to judge	differs, claim holds	5	0	
+S-PORTS-KDE	7	differs: to judge	differs, claim holds	6	0	
+S-PORTS-LINT-TOOLS	7	identical	identical	0	0	
+S-PORTS-LXQT	7	differs: to judge	differs, claim does not hold	5	0	
+S-PORTS-MAIL	7	differs: to judge	differs, claim holds	5	0	
+S-PORTS-MATE	7	differs: to judge	differs, claim holds	6	0	
+S-PORTS-MEDIA	7	differs: to judge	differs, claim holds	16	0	
+S-PORTS-MOZILLA-MODULE	7	differs: to judge	differs, claim holds	3	0	
+S-PORTS-NIRI	7	identical	identical	0	0	
+S-PORTS-OFFICE	7	differs: to judge	differs, claim holds	3	0	
+S-PORTS-PIPEWIRE	7	differs: to judge	differs, claim does not hold	10	2	
+S-PORTS-PRINTING	7	differs: to judge	differs, claim holds	2	0	
+S-PORTS-QEMU	7	differs: to judge	differs, claim holds	2	0	
+S-PORTS-QT	7	differs: to judge	differs, claim holds	2	0	
+S-PORTS-RUST	7	differs: to judge	differs, claim holds	6	0	
+S-PORTS-SESSION	7	differs: to judge	differs, claim holds	10	1	
+S-PORTS-SQLPORTS	7	identical	identical	0	0	
+S-PORTS-TOAD	7	identical	identical	0	0	
+S-PORTS-TREE	7	no location: to judge	not compared, claim does not hold	7	6	
+S-PORTS-USER-LIST	7	differs: to judge	differs, claim does not hold	3	5	
+S-PORTS-VERIFICATION	7	differs: to judge	differs, claim holds	6	1	
+S-PORTS-WAYLAND	7	differs: to judge	differs, claim does not hold	8	2	
+S-PORTS-WIFIND	7	identical	identical	0	0	
+S-PORTS-WPA-SUPPLICANT	7	identical	identical	0	0	
+S-PORTS-XFCE	7	differs: to judge	differs, claim holds	9	1	

@@ -1,0 +1,9 @@
+Source archives of OpenBSD 8.0 used by VT-039
+Verification: signify -C against SHA256.sig, with the base key of
+validation/vt-032/evidence/key.txt, immediately before the extraction
+
+archive	size in bytes	SHA-256	extracted to	files	directories	other members, not extracted
+src.tar.gz	216453075	9984c74ff875b5ff041e4676a7f3e4e1ead2cc47a284d705eb9f37cbec4fe795	release/src	102599	13045	0
+sys.tar.gz	68577703	964b1aed7839b86f4e010a0fdd03dcd409e6f569e69fe85f95e5fceb740c2aaf	release/src	13622	1554	0
+xenocara.tar.gz	183531469	755a5df31871b07681599307c48582a04b8ff12d0f33bd6713227d995d0252c4	release/xenocara	38454	4622	0
+ports.tar.gz	58966256	7ce3cbd97a19505491a09805be75add594d750cf4abd29b5988c25f1eabc8b28	release	175403	51750	0

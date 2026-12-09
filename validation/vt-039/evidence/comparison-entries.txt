@@ -1,0 +1,255 @@
+entry	locations	result of the comparison
+S-MAN-ACPIBTN	10	differs: to judge
+S-MAN-APLDRM	2	identical
+S-MAN-APMD	2	identical
+S-MAN-AUCAT	1	identical
+S-MAN-AUDIO-VIDEO	5	differs: to judge
+S-MAN-AUTOINSTALL	1	identical
+S-MAN-BIOCTL	1	differs: to judge
+S-MAN-BOOT8	2	differs: to judge
+S-MAN-BPF	1	identical
+S-MAN-BSDAUTH	3	identical
+S-MAN-BWFM	1	identical
+S-MAN-CARGO-MODULE	1	identical
+S-MAN-CONNECT2	1	identical
+S-MAN-DBUPDATE	1	differs: to judge
+S-MAN-DD	2	identical
+S-MAN-DHCP6LEASED	1	identical
+S-MAN-DHCPLEASED	1	identical
+S-MAN-DHCPLEASED-CONF	1	identical
+S-MAN-DISKLABEL	1	identical
+S-MAN-DOAS	2	identical
+S-MAN-DPB	1	identical
+S-MAN-DUMP	2	identical
+S-MAN-EFIFB	1	identical
+S-MAN-FDISK	1	identical
+S-MAN-FSCK	2	identical
+S-MAN-FW-UPDATE	1	differs: to judge
+S-MAN-GETPEEREID	3	identical
+S-MAN-GLXINFO	1	not compared: to judge
+S-MAN-HOSTNAME-IF	1	identical
+S-MAN-HOTPLUGD	1	identical
+S-MAN-HTTPD	1	identical
+S-MAN-ICMP6	1	identical
+S-MAN-IFCONFIG	1	differs: to judge
+S-MAN-INIT	3	differs: to judge
+S-MAN-INSTALL-SITE	1	identical
+S-MAN-INSTALLBOOT	4	differs: to judge
+S-MAN-INSTALLURL	1	identical
+S-MAN-IWX	3	identical
+S-MAN-KBD	2	identical
+S-MAN-KSH	2	identical
+S-MAN-KTRACE	2	identical
+S-MAN-LOGIN-CONF	1	identical
+S-MAN-MAN	1	identical
+S-MAN-MOUNT	1	identical
+S-MAN-MOUNT-MSDOS	1	identical
+S-MAN-MOUNT-NTFS	16	differs: to judge
+S-MAN-MYGATE	1	identical
+S-MAN-NC	1	identical
+S-MAN-NETSTAT	3	differs: to judge
+S-MAN-NHI	1	identical
+S-MAN-NTPCTL	1	identical
+S-MAN-NTPD	2	identical
+S-MAN-OPENRSYNC	1	identical
+S-MAN-PACKAGES-SPECS	1	identical
+S-MAN-PACKAGES7	1	identical
+S-MAN-PCIDUMP	2	differs: to judge
+S-MAN-PF-CONF	1	identical
+S-MAN-PFCTL	2	identical
+S-MAN-PFCTL-OPTS	1	identical
+S-MAN-PING	1	identical
+S-MAN-PKG-ADD	1	identical
+S-MAN-PKG-CHECK	1	identical
+S-MAN-PKG-CREATE	2	identical
+S-MAN-PKG-DELETE	1	identical
+S-MAN-PKG-INFO	1	identical
+S-MAN-PKG-SIGN	1	identical
+S-MAN-PLEDGE	1	identical
+S-MAN-PORTCHECK	2	differs: to judge
+S-MAN-PORTS7	2	differs: to judge
+S-MAN-PW-LOCK	2	identical
+S-MAN-RC	1	identical
+S-MAN-RC-CONF	1	identical
+S-MAN-RCCTL	1	identical
+S-MAN-RCSUBR	4	differs: to judge
+S-MAN-RDSETROOT	1	identical
+S-MAN-READPASSPHRASE	1	identical
+S-MAN-REGRESS	2	differs: to judge
+S-MAN-RELEASE8	1	identical
+S-MAN-RENAME	2	identical
+S-MAN-RESOLVD	1	identical
+S-MAN-ROUTE4	1	identical
+S-MAN-SECURELEVEL	1	differs: to judge
+S-MAN-SETLOCALE	2	identical
+S-MAN-SHA256	1	identical
+S-MAN-SHUTDOWN	3	differs: to judge
+S-MAN-SIGNIFY	1	identical
+S-MAN-SIMPLEFB	1	identical
+S-MAN-SLAACD	1	identical
+S-MAN-SMTPD-CONF	1	identical
+S-MAN-SNDIO	3	identical
+S-MAN-SOFTRAID	1	identical
+S-MAN-STYLE9	1	identical
+S-MAN-SU	1	identical
+S-MAN-SYSCTL-CONF	2	identical
+S-MAN-SYSCTL2	1	differs: to judge
+S-MAN-SYSMERGE	1	differs: to judge
+S-MAN-SYSPATCH	1	differs: to judge
+S-MAN-SYSUPGRADE	1	differs: to judge
+S-MAN-TCPBENCH	1	identical
+S-MAN-TCPDUMP	1	identical
+S-MAN-TPM	1	identical
+S-MAN-UGEN	1	identical
+S-MAN-UMOUNT	1	identical
+S-MAN-UNVEIL	1	identical
+S-MAN-UNWIND	1	identical
+S-MAN-USBDEVS	2	identical
+S-MAN-USERADD	4	identical
+S-MAN-VIDEO1	1	not compared: to judge
+S-MAN-VMD	2	identical
+S-MAN-WSFB	1	not compared: to judge
+S-MAN-XBACKLIGHT	1	not compared: to judge
+S-MAN-XENODM	1	not compared: to judge
+S-MAN-XF86	1	identical
+S-MAN-XFT	1	not compared: to judge
+S-MAN-XIDLE	1	not compared: to judge
+S-MAN-XORG	1	not compared: to judge
+S-MAN-XQUERYKEYMAP	1	not compared: to judge
+S-MAN-XRANDR	1	not compared: to judge
+S-SRC-ACPITZ	1	identical
+S-SRC-AMD64-MACHDEP	5	differs: to judge
+S-SRC-APMD	1	differs: to judge
+S-SRC-AUTOCONF	1	differs: to judge
+S-SRC-BIOCTL	1	identical
+S-SRC-COMPILER-RT	4	differs: to judge
+S-SRC-CRON-JOBS	2	identical
+S-SRC-CRONTAB	1	identical
+S-SRC-DBUPDATE	1	differs: to judge
+S-SRC-DHCPLEASED	6	differs: to judge
+S-SRC-DISKLABEL	2	identical
+S-SRC-DOAS	1	identical
+S-SRC-DOT-PROFILE	1	identical
+S-SRC-ETC	7	differs: to judge
+S-SRC-ETC-DIST	2	differs: to judge
+S-SRC-ETC-MAKEFILE	2	differs: to judge
+S-SRC-EXT2FS	2	differs: to judge
+S-SRC-FTP	2	identical
+S-SRC-FW-UPDATE	2	differs: to judge
+S-SRC-GENERIC-AMD64	1	differs: to judge
+S-SRC-GENERIC-ARM64	1	differs: to judge
+S-SRC-GNU	2	differs: to judge
+S-SRC-HIBERNATE	3	differs: to judge
+S-SRC-HOTPLUG	2	identical
+S-SRC-HOTPLUGD	1	identical
+S-SRC-IFCONFIG	2	differs: to judge
+S-SRC-IFCONFIG-WLAN	2	differs: to judge
+S-SRC-IMG-AMD64	2	differs: to judge
+S-SRC-IMG-ARM64	1	identical
+S-SRC-INSTALL-MD-AMD64	1	identical
+S-SRC-INSTALL-MD-ARM64	1	identical
+S-SRC-INSTALL-SUB	1	differs: to judge
+S-SRC-INSTALL-SUB-HN	1	differs: to judge
+S-SRC-KERN-EXEC	2	differs: to judge
+S-SRC-KERN-INFO	2	differs: to judge
+S-SRC-KERN-SYSCTL	1	differs: to judge
+S-SRC-KERNCONF	15	differs: to judge
+S-SRC-LIBEXEC-LOGIN	9	identical
+S-SRC-LICENSE-TEMPLATE	1	identical
+S-SRC-LOCAL-SOCKETS	8	differs: to judge
+S-SRC-LOGIN-CAP	4	differs: to judge
+S-SRC-LOGIN-CONF	2	identical
+S-SRC-LOGIN-WSCONS	2	differs: to judge
+S-SRC-MAKEDEV	1	differs: to judge
+S-SRC-MAKEDEV-NODES	1	differs: to judge
+S-SRC-MTREE	2	differs: to judge
+S-SRC-NET80211	2	differs: to judge
+S-SRC-NET80211-IOCTL	3	identical
+S-SRC-NETPATH	8	differs: to judge
+S-SRC-NETSTART	1	identical
+S-SRC-NETSTART-FILES	1	identical
+S-SRC-NTPD	7	differs: to judge
+S-SRC-NTPD-CONF	1	identical
+S-SRC-PASSWD	2	identical
+S-SRC-PF	1	differs: to judge
+S-SRC-PF-CONF	1	identical
+S-SRC-PKG-ADD	9	identical
+S-SRC-PKG-CREATE	3	differs: to judge
+S-SRC-PKG-PATH	4	identical
+S-SRC-PKG-RCSCRIPT	3	identical
+S-SRC-PKG-SAMPLE	2	identical
+S-SRC-PKG-VSTAT	2	identical
+S-SRC-PS	2	identical
+S-SRC-RAMDISK-AMD64	3	differs: to judge
+S-SRC-RC	1	identical
+S-SRC-RC-CONF	1	identical
+S-SRC-RC-SUBR	2	differs: to judge
+S-SRC-RCCTL	1	identical
+S-SRC-REORDER-KERNEL	1	identical
+S-SRC-RTSOCK	1	identical
+S-SRC-SCHED	1	differs: to judge
+S-SRC-SIGNIFY	1	identical
+S-SRC-SIGNIFY-KEYS	1	identical
+S-SRC-SLAACD	5	differs: to judge
+S-SRC-SMTPD-CONF	1	identical
+S-SRC-SOFTRAID	3	differs: to judge
+S-SRC-SOFTRAID-CRYPTO	1	identical
+S-SRC-SSHD-CONFIG	1	identical
+S-SRC-STAND-BOOT	2	identical
+S-SRC-SYSCTL	1	identical
+S-SRC-SYSLOG-CONF	2	identical
+S-SRC-SYSLOGD	2	differs: to judge
+S-SRC-SYSMERGE	1	differs: to judge
+S-SRC-SYSMERGE-RUN	2	differs: to judge
+S-SRC-SYSPATCH	1	differs: to judge
+S-SRC-SYSUPGRADE	1	differs: to judge
+S-SRC-TOP	2	differs: to judge
+S-SRC-TREE	1	no location: to judge
+S-SRC-USER	1	identical
+S-SRC-VGA-APERTURE	5	differs: to judge
+S-SRC-VMSTAT	1	differs: to judge
+S-SRC-WSFONT	2	differs: to judge
+S-XENOCARA-XENODM	11	not compared: to judge
+S-XENOCARA-XENODM-BUILD	3	not compared: to judge
+S-XENOCARA-XSERVER-WSCONS	2	not compared: to judge
+S-PORTS-A11Y	7	differs: to judge
+S-PORTS-APPS	1	no location: to judge
+S-PORTS-ARCH-DEFINES	1	differs: to judge
+S-PORTS-BACKUP	13	differs: to judge
+S-PORTS-BROWSERS	4	differs: to judge
+S-PORTS-CARGO-MODULE	1	identical
+S-PORTS-CI	5	differs: to judge
+S-PORTS-DISPLAY-MANAGERS	6	differs: to judge
+S-PORTS-FIRMWARE	36	differs: to judge
+S-PORTS-FONTS	10	differs: to judge
+S-PORTS-FUSE	2	differs: to judge
+S-PORTS-GLIB2	1	identical
+S-PORTS-GNOME	112	differs: to judge
+S-PORTS-GTK	3	differs: to judge
+S-PORTS-GTK-RS-APPS	10	differs: to judge
+S-PORTS-INFRA	4	differs: to judge
+S-PORTS-INPUTMETHODS	39	differs: to judge
+S-PORTS-KDE	52	differs: to judge
+S-PORTS-LINT-TOOLS	4	identical
+S-PORTS-LXQT	33	differs: to judge
+S-PORTS-MAIL	1	differs: to judge
+S-PORTS-MATE	32	differs: to judge
+S-PORTS-MEDIA	15	differs: to judge
+S-PORTS-MOZILLA-MODULE	1	differs: to judge
+S-PORTS-NIRI	3	identical
+S-PORTS-OFFICE	1	differs: to judge
+S-PORTS-PIPEWIRE	2	differs: to judge
+S-PORTS-PRINTING	1	differs: to judge
+S-PORTS-QEMU	1	differs: to judge
+S-PORTS-QT	42	differs: to judge
+S-PORTS-RUST	1	differs: to judge
+S-PORTS-SESSION	4	differs: to judge
+S-PORTS-SQLPORTS	7	identical
+S-PORTS-TOAD	2	identical
+S-PORTS-TREE	1	no location: to judge
+S-PORTS-USER-LIST	1	differs: to judge
+S-PORTS-VERIFICATION	13	differs: to judge
+S-PORTS-WAYLAND	57	differs: to judge
+S-PORTS-WIFIND	3	identical
+S-PORTS-WPA-SUPPLICANT	1	identical
+S-PORTS-XFCE	62	differs: to judge

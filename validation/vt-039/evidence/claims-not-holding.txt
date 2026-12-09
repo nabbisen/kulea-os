@@ -1,0 +1,25 @@
+entry	claim that does not hold for the release	cited in
+S-MAN-AUDIO-VIDEO	video device nodes are mode 660 with group `wscons` in this tree	ADR-0016, KOS-ARC-02, KOS-REQ-05
+S-MAN-IFCONFIG	key management protocols and the default protocol version	ADR-0014, ADR-0027, KOS-ARC-02, KOS-ARC-07, KOS-OPS-03, KOS-REQ-03, KOS-SEC-01, KOS-SEC-03
+S-MAN-MOUNT-NTFS	no GENERIC kernel enables it	ADR-0031
+S-SRC-ETC	default contents of configuration files that the documents name (the range of the identifiers of the base system: 0 to 121 in the release, not 0 to 122)	ADR-0008, ADR-0017, ADR-0021, ADR-0027, ADR-0028, ADR-0032, KOS-ARC-02, KOS-ARC-05, KOS-ARC-06, KOS-SEC-01, KOS-SEC-03, KOS-SEC-04
+S-SRC-KERNCONF	no NTFS or exFAT support (the part on NTFS: the amd64 and i386 kernels of the release have the option NTFS)	ADR-0012, ADR-0023, KOS-ARC-02, KOS-ARC-05, KOS-REQ-02, KOS-REQ-03, KOS-SEC-01
+S-SRC-LOGIN-CAP	The development tree has a setusercontext(3) flag that appends the group wscons to the groups of a session; xenodm on master sets it for a session on a wscons console. (a statement on the development state, marked as such in the register)	KOS-SEC-03
+S-SRC-LOGIN-WSCONS	The device access interface for console sessions that entered the base system after the 8.0 release, and its use at login. (a statement on the development state, marked as such in the register)	ADR-0009, ADR-0010, ADR-0011, ADR-0016, KOS-ARC-04
+S-XENOCARA-XENODM	(3) `session.c` applies `setusercontext` with `LOGIN_SETALL`, `LOGIN_SETXDGENV` and, on `master`, `LOGIN_SETWSCONSGROUP`	ADR-0011, ADR-0016, ADR-0028, KOS-ARC-02, KOS-ARC-04, KOS-ARC-08, KOS-SEC-03
+S-XENOCARA-XENODM	(11) Revision lines of the default files on `master`: `GiveConsole.in` 1.4 (2026-11-07), `TakeConsole.in` 1.4 (2026-11-07), `Xsession.in` 1.3 (2026-12-06)	ADR-0011, ADR-0016, ADR-0028, KOS-ARC-02, KOS-ARC-04, KOS-ARC-08, KOS-SEC-03
+S-PORTS-A11Y	the Orca screen reader and its Python dependencies ... with their versions (the versions and the structure of the Orca port and the version of the AT-SPI service are those of the development tree)	ADR-0006, ADR-0007, ADR-0016, ADR-0024, KOS-ARC-03, KOS-ARC-04, KOS-REQ-04
+S-PORTS-BACKUP	`sysutils/restic`: `MODGO_VERSION = v0.20.0`	ADR-0022, ADR-0029, KOS-ARC-05
+S-PORTS-BACKUP	`sysutils/borgbackup`: versions 1.4.5 and 2.0.0b25 (package name `borgbackup-2.0.0beta25`)	ADR-0022, ADR-0029, KOS-ARC-05
+S-PORTS-BACKUP	`net/rsync` 3.5.2 (GPLv3)	ADR-0022, ADR-0029, KOS-ARC-05
+S-PORTS-BROWSERS	Language pack port: `FV = 153.8.0`	ADR-0003, ADR-0016, ADR-0022, ADR-0025, ADR-0027, ADR-0030, KOS-ARC-04, KOS-ARC-07, KOS-SEC-01, KOS-SEC-02
+S-PORTS-BROWSERS	The Firefox and Firefox ESR ports: ... versions (the versions read are 161.0.1 and 153.8.0esr of the development tree)	ADR-0003, ADR-0016, ADR-0022, ADR-0025, ADR-0027, ADR-0030, KOS-ARC-04, KOS-ARC-07, KOS-SEC-01, KOS-SEC-02
+S-PORTS-CI	`devel/jenkins`: ... stable 2.580.3 and devel 2.593 in the tree	KOS-OPS-02
+S-PORTS-DISPLAY-MANAGERS	and LightDM, with the statements of their port documentation (the cited port x11/opensddm is not in the release, and no tree has a LightDM port)	ADR-0009, ADR-0010, ADR-0011, KOS-ARC-04, KOS-SEC-02
+S-PORTS-GTK	`x11/gtk+4` (4.24.2)	ADR-0007, ADR-0022, ADR-0024, KOS-ARC-04, KOS-OPS-06
+S-PORTS-LXQT	packaged version ... in the development tree (2.5.0; a statement on the development state, marked as such in the register)	KOS-ARC-04
+S-PORTS-PIPEWIRE	The PulseAudio port builds the client libraries and utilities without the daemon, and its description names the PulseAudio compatibility service of PipeWire as the server side.	ADR-0016
+S-PORTS-TREE	Go 1.27.3 is in the ports tree.	ADR-0006, ADR-0007, ADR-0009, ADR-0010, ADR-0011, ADR-0012, ADR-0014, ADR-0016, ADR-0021, ADR-0024, ADR-0025, ADR-0031, KOS-ARC-04
+S-PORTS-TREE	134 Makefiles name `devel/cargo`; R4 counted 133 ports that use the cargo module. The documents state "more than 130". 134 port Makefiles select the module `devel/cargo`.	ADR-0006, ADR-0007, ADR-0009, ADR-0010, ADR-0011, ADR-0012, ADR-0014, ADR-0016, ADR-0021, ADR-0024, ADR-0025, ADR-0031, KOS-ARC-04
+S-PORTS-USER-LIST	367 active entries and 39 entries that are commented out	ADR-0021
+S-PORTS-WAYLAND	the absence of documentation for a sign-in screen that offers X11 and Wayland sessions together	ADR-0010, ADR-0011, KOS-ARC-04

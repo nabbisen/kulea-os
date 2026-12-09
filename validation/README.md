@@ -11,3 +11,4 @@ Nothing in this directory is a component of kulea OS. The files beside a record 
 | Task | Subject | State | Result | Record |
 |---|---|---|---|---|
 | VT-032 | Build and test environment | In progress, 2026-12-09 | Partly confirmed. Step 1 of 3: OpenBSD 8.0 installs in a QEMU guest without manual input, and key events, display capture, and the start from a recorded disk state work. The High Definition Audio device of QEMU gives no audio device. | [record](./vt-032/record.md) |
+| VT-039 | Re-verification of source-derived facts | Complete, 2026-12-09 | Partly confirmed. Of the 254 entries of the source register that were read from development trees, 233 hold for OpenBSD 8.0. 19 have a claim that does not hold, and 2 rest on a program that an erratum added. | [record](./vt-039/record.md) |
