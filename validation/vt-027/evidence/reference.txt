@@ -1,0 +1,43 @@
+Reference list (VT-027, WP-2)
+
+Installation run: vt027-a (the installer log is runs/vt027-a/serial.log in the work area)
+Files that the installer installed, in this order: bsd bsd.mp bsd.rd base80.tgz comp80.tgz man80.tgz game80.tgz xbase80.tgz xshare80.tgz xfont80.tgz xserv80.tgz BUILDINFO
+Kernel that became /bsd: bsd.mp (bsd.mp is installed as /bsd, bsd as /bsd.sp)
+Verification: signify -C against SHA256.sig of the local copy, with the base key,
+immediately before the files were read.
+Order of extraction, as in distrib/miniroot/install.sub, lines 1819 to 1831:
+each set; after base80.tgz its var/sysmerge/etc.tgz; after xbase80.tgz its
+var/sysmerge/xetc.tgz. The final state of a path is that of the last member.
+
+Reference list: 24062 paths, SHA-256 a4b71f0682b475c7b549d2a56f97469c5431e239541e31dd4dc2511bf74099ab
+(the list stays in the work area; its format is that of records.py)
+Content kept for the checks of rules: 91 members of the two archives of /etc (work area, reference/vt027-a-etc)
+Members read from the sets: 23950; from their archives of /etc: 118
+
+Paths by origin and type (the final state of each path):
+  base80.tgz: 7397 (d 708, f 6675, l 14)
+  xbase80.tgz: 901 (d 58, f 841, l 2)
+  xshare80.tgz: 3403 (d 134, f 3267, l 2)
+  xserv80.tgz: 172 (d 9, f 161, l 2)
+  base80.tgz:var/sysmerge/etc.tgz: 79 (f 78, l 1)
+  comp80.tgz: 7753 (d 297, f 7446, l 10)
+  man80.tgz: 2923 (d 1, f 2922)
+  game80.tgz: 178 (d 7, f 171)
+  xbase80.tgz:var/sysmerge/xetc.tgz: 39 (f 13, l 26)
+  xfont80.tgz: 1214 (d 11, f 1203)
+  bsd.rd (installed as /bsd.rd): 1 (f 1)
+  bsd.mp (installed as /bsd): 1 (f 1)
+  bsd (installed as /bsd.sp): 1 (f 1)
+
+Paths that occur more than once: 9; with different attributes: 0.
+The final state of a path is that of its last occurrence, because the installer
+extracts with tar -p, which replaces a file and sets the attributes of a directory.
+  same attributes in all occurrences: /etc (base80.tgz, xbase80.tgz)
+  same attributes in all occurrences: /usr (base80.tgz, xbase80.tgz)
+  same attributes in all occurrences: /usr/local (base80.tgz, xshare80.tgz)
+  same attributes in all occurrences: /usr/local/lib (base80.tgz, xshare80.tgz)
+  same attributes in all occurrences: /var (base80.tgz, xbase80.tgz)
+  same attributes in all occurrences: /var/cache (base80.tgz, xbase80.tgz)
+  same attributes in all occurrences: /var/db (base80.tgz, xserv80.tgz)
+  same attributes in all occurrences: /var/log (base80.tgz, xserv80.tgz)
+  same attributes in all occurrences: /var/sysmerge (base80.tgz, xbase80.tgz)
