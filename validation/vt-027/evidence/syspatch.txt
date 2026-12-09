@@ -1,0 +1,148 @@
+syspatch in state B (VT-027, WP-5)
+
+Run: vt027-patch, on 2026-12-09
+Source of the patches: the local copy that the rig offers (E-1), http://10.0.2.100/pub/OpenBSD
+The text of the guest is copied as it is, except for characters outside printable ASCII.
+
+--- /etc/installurl before the change, and the patches that syspatch -l lists ---
+ls: /etc/installurll: No such file or directory
+https://cdn.openbsd.org/pub/OpenBSD
+/var/syspatch
+syspatch -l status 0
+
+--- /etc/installurl after the change ---
+-rw-r--r--  1 root  wheel  30 Dec  9 11:42 /etc/installurl
+http://10.0.2.100/pub/OpenBSD
+
+--- complete output of syspatch (it runs until syspatch -c lists nothing) ---
+Installing patch 001_ppp
+Installing patch 002_nsd
+Installing patch 003_aesgmac
+Installing patch 004_video
+Installing patch 005_dbupdate
+Installing patch 006_isakmpd
+Installing patch 007_xlibs
+Installing patch 008_pffq
+Installing patch 009_unveil
+Installing patch 010_xserver
+Installing patch 011_zlib
+Installing patch 012_syszlib
+Installing patch 013_libressl
+Installing patch 014_kbind
+Installing patch 015_libcasr
+Installing patch 016_tcpsack
+Installing patch 017_tcpsyn
+Installing patch 018_nd6dad
+Installing patch 019_wscons
+Installing patch 020_xfontlibs
+Installing patch 021_pty
+Installing patch 022_kqueue
+Installing patch 023_vnode
+Installing patch 024_swpgonly
+Installing patch 025_mxcsr
+Installing patch 026_wsdelete
+Installing patch 027_sppp
+Installing patch 028_tcpqlen
+Installing patch 029_tcpfinwait
+Installing patch 030_uvmiomin
+Installing patch 031_pfkeyunref
+Installing patch 032_sysvmin
+Installing patch 033_tcpfinkeep
+Installing patch 034_pfscrub
+Installing patch 035_pfafto
+Relinking to create unique kernel... done; reboot to load the new kernel
+Errata can be reviewed under /var/syspatch
+=== syspatch exit 0
+SYSPATCH-FINISHED
+
+--- /etc/installurl, syspatch -l and df -k after syspatch ---
+-rw-r--r--  1 root  wheel  30 Dec  9 11:42 /etc/installurl
+http://10.0.2.100/pub/OpenBSD
+001_ppp
+002_nsd
+003_aesgmac
+004_video
+005_dbupdate
+006_isakmpd
+007_xlibs
+008_pffq
+009_unveil
+010_xserver
+011_zlib
+012_syszlib
+013_libressl
+014_kbind
+015_libcasr
+016_tcpsack
+017_tcpsyn
+018_nd6dad
+019_wscons
+020_xfontlibs
+021_pty
+022_kqueue
+023_vnode
+024_swpgonly
+025_mxcsr
+026_wsdelete
+027_sppp
+028_tcpqlen
+029_tcpfinwait
+030_uvmiomin
+031_pfkeyunref
+032_sysvmin
+033_tcpfinkeep
+034_pfscrub
+035_pfafto
+Filesystem  1K-blocks      Used     Avail Capacity  Mounted on
+/dev/sd0a     1009422    135174    823778    15%    /
+/dev/sd0l     9347374        18   8879988     1%    /home
+/dev/sd0d     2189102        16   2079632     1%    /tmp
+/dev/sd0f     4071582   1681940   2186064    44%    /usr
+/dev/sd0g     1009422    276730    682222    29%    /usr/X11R6
+/dev/sd0h     4894334       146   4649472     1%    /usr/local
+/dev/sd0k     9157934         2   8700036     1%    /usr/obj
+/dev/sd0j     2546894         2   2419548     1%    /usr/src
+/dev/sd0e     3438766     36246   3230582     2%    /var
+
+--- state B after the restart ---
+001_ppp
+002_nsd
+003_aesgmac
+004_video
+005_dbupdate
+006_isakmpd
+007_xlibs
+008_pffq
+009_unveil
+010_xserver
+011_zlib
+012_syszlib
+013_libressl
+014_kbind
+015_libcasr
+016_tcpsack
+017_tcpsyn
+018_nd6dad
+019_wscons
+020_xfontlibs
+021_pty
+022_kqueue
+023_vnode
+024_swpgonly
+025_mxcsr
+026_wsdelete
+027_sppp
+028_tcpqlen
+029_tcpfinwait
+030_uvmiomin
+031_pfkeyunref
+032_sysvmin
+033_tcpfinkeep
+034_pfscrub
+035_pfafto
+syspatch -c lists:
+SHA256 (/bsd) = 92accccf15ad881528a823dcd947eda00f112063e1f5d0b6674e053a04b752f4
+SHA256 (/bsd) = 92accccf15ad881528a823dcd947eda00f112063e1f5d0b6674e053a04b752f4
+kern.version=OpenBSD 8.0 (GENERIC.MP) #25: Mon Dec  7 14:23:53 CST 2026
+    root@syspatch-80-amd64.openbsd.org:/usr/src/sys/arch/amd64/compile/GENERIC.MP
+
