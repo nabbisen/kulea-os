@@ -1,0 +1,53 @@
+Repeatability of state A: two starts of the same state (VT-027, WP-5)
+
+First measurement: 27896 objects, SHA-256 of its lines a651bbf1828ed22b41309681db96e0d2968ae697d32644b7be96a9fcaabb0ce2, run vt027-a1
+Second measurement: 27896 objects, SHA-256 of its lines 6d48e607c6dad46ab49e20facc63542c1f88d9e663d31240e49d73f041dc5b74, run vt027-a2
+Rules: 24; mechanisms that may change a file between these measurements: kernel relinking, library relinking, running program, start script
+
+Paths of the reference (judged):
+  only in the first: 0; only in the second: 0
+  with different attributes: 24
+    explained by a rule: 24; 2 by kernel relinking; 15 by library relinking; 7 by running program
+    not explained: 0
+Objects that the reference does not hold and that differ or are in one measurement only (listed below, not judged): 10
+
+class	path	attributes that differ	rule	note
+mechanism	/bsd	size, sha256	K-1	
+mechanism	/usr/bin/ssh-agent	sha256	L-3	
+mechanism	/usr/lib/libc.so.104.0	sha256	L-2	
+mechanism	/usr/lib/libcrypto.so.57.2	size, sha256	L-2	
+mechanism	/usr/libexec/ld.so	sha256	L-1	
+mechanism	/usr/libexec/smtpd-ca	size, sha256	L-3	
+mechanism	/usr/libexec/smtpd-control	size, sha256	L-3	
+mechanism	/usr/libexec/smtpd-dispatcher	size, sha256	L-3	
+mechanism	/usr/libexec/smtpd-lka	size, sha256	L-3	
+mechanism	/usr/libexec/smtpd-queue	sha256	L-3	
+mechanism	/usr/libexec/smtpd-scheduler	size, sha256	L-3	
+mechanism	/usr/libexec/sshd-auth	size, sha256	L-3	
+mechanism	/usr/libexec/sshd-session	size, sha256	L-3	
+mechanism	/usr/sbin/httpd	size, sha256	L-3	
+mechanism	/usr/sbin/smtpd	sha256	L-3	
+mechanism	/usr/sbin/sshd	size, sha256	L-3	
+mechanism	/usr/share/relink/kernel/GENERIC.MP/gap.o	size, sha256	K-2	
+mechanism	/var/cron/log	sha256	P-2	
+mechanism	/var/log/authlog	sha256	P-1	
+mechanism	/var/log/daemon	sha256	P-3	
+mechanism	/var/log/lastlog	sha256	P-6	
+mechanism	/var/log/maillog	sha256	P-5	
+mechanism	/var/log/messages	sha256	P-4	
+mechanism	/var/log/wtmp	sha256	P-7	
+
+Objects that the reference does not hold (not judged):
+path	attributes that differ
+/etc/random.seed	sha256
+/usr/share/relink/kernel/GENERIC.MP/bsd	size, sha256
+/usr/share/relink/kernel/GENERIC.MP/gap.link	size, sha256
+/usr/share/relink/kernel/GENERIC.MP/lorder	sha256
+/usr/share/relink/kernel/GENERIC.MP/relink.log	sha256
+/var/db/host.random	sha256
+/var/db/kernel.SHA256	sha256
+/var/run/dmesg.boot	sha256
+/var/run/syslog.pid	sha256
+/var/run/utmp	sha256
+
+Result: the measurements agree, except for objects that a rule explains

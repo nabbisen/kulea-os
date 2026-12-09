@@ -1,0 +1,8 @@
+# VT-027, WP-4: a deviation entry that matches no difference
+# Comparison of A1-1 (state A) with a deviation list of one entry:
+#   /etc/shells	size=276,sha256=33a952ea5af0e3d76fa2503739d458de189815587a3e7a55d88b59d445a276c8	entry that matches no difference	negative test of WP-4
+# exit status: 1
+Entries of the deviation list that match no difference (the procedure fails):
+  line 1: /etc/shells
+
+Result: FAILED

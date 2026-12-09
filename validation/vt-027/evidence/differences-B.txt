@@ -1,0 +1,231 @@
+Comparison of state B (VT-027, WP-4)
+
+Reference: 26549 paths, SHA-256 37beb2e22e0fe46fdb1472e4b86cf0c6d6ef2abfe78a67645e11a67b1069a9b0
+Measurement: 28003 objects, 8 notes; the guest reported SHA-256 a5e4723cde242efc440112d17c45ae10c510a80d14f5a2ff5d8954886d681b15
+Other start for the check of relinked files: given
+Rules: 24 (validation/vt-027/rules.txt); deviation list: 0 entries
+Patch measurements: 35: P-001_ppp, P-002_nsd, P-003_aesgmac, P-004_video, P-005_dbupdate, P-006_isakmpd, P-007_xlibs, P-008_pffq, P-009_unveil, P-010_xserver, P-011_zlib, P-012_syszlib, P-013_libressl, P-014_kbind, P-015_libcasr, P-016_tcpsack, P-017_tcpsyn, P-018_nd6dad, P-019_wscons, P-020_xfontlibs, P-021_pty, P-022_kqueue, P-023_vnode, P-024_swpgonly, P-025_mxcsr, P-026_wsdelete, P-027_sppp, P-028_tcpqlen, P-029_tcpfinwait, P-030_uvmiomin, P-031_pfkeyunref, P-032_sysvmin, P-033_tcpfinkeep, P-034_pfscrub, P-035_pfafto
+
+Differences: 140 (of them 0 with the attributes of the sets where a patch brings other ones)
+  mechanism: 140
+  deviation: 0
+  not explained: 0
+Objects that no set contains: 1455 in 70 directories (not classified)
+
+class	path	difference	rule	note
+mechanism	/bin/eject	sha256 a2d8a32a3281d43a812922fb234cca5f318e01d7eedb65c705b6e4b38989a5cd -> b058eec5e6b4cae89fd5089d8505ff85f94732a48230a4d396cd6238e5ce5462	S-1	
+mechanism	/bin/mt	sha256 a2d8a32a3281d43a812922fb234cca5f318e01d7eedb65c705b6e4b38989a5cd -> b058eec5e6b4cae89fd5089d8505ff85f94732a48230a4d396cd6238e5ce5462	S-1	
+mechanism	/bsd	mode unstated -> 0700; uid unstated -> 0; gid unstated -> 0; size 33437596 -> 33467532; sha256 ee4eded280fb8e64e0b7ce0b601182f84610f8c220447afb9edef3efe8636033 -> 8704ef3b22a31c2aa226478f48a90fcc486e8fa291cafa3f52c9bc852680800e	K-1	
+mechanism	/bsd.rd	mode unstated -> 0600; uid unstated -> 0; gid unstated -> 0	I-1	
+mechanism	/bsd.sp	mode unstated -> 0600; uid unstated -> 0; gid unstated -> 0	I-2	
+mechanism	/etc/group	size 1252 -> 1274; sha256 e8364606d2be5525b62a47ff272ec009d3627b025a88c4a094199a8c2acf7bac -> 8297440655219e9c321174ba5a4b1f4e9eae8b3b02f70a49c0a8f2d9fd3e7995	I-6	
+mechanism	/etc/localtime	mode 0770 -> 0755; target /usr/share/zoneinfo/Canada/Mountain -> /usr/share/zoneinfo/UTC	I-5	
+mechanism	/etc/master.passwd	size 4192 -> 4375; sha256 ccfa390ac4dc16a787c4e00cada4114b390c22b7e5d94042ce71ef39b40efc68 -> 240aea3ae6ba99744e8a3403cd42312f0de3997ef72e9ee06d94225ff0be76ae	I-7	
+mechanism	/etc/motd	size 406 -> 443; sha256 26e34628d5670614db50b408dee91b9855a9bd93a73f4380eddbd96208cee095 -> 45b0484dc330cb19f811c57bb6a5de7ea1f2d615b8ea1b65f2df2b58e5c999e7	F-1	
+mechanism	/etc/passwd	size 3824 -> 3878; sha256 972e7b66ec48505cee4b9228672f5c6518350c7ed0ecc92352984547a963ab65 -> 678e23893ec380b5dc12425560ecad04b4fd54c61908fe0a48859798d5323071	I-8	
+mechanism	/etc/pwd.db	sha256 db5fdb3e5d6791d5a3384cb43418d7539c99a2d2535dec19dd44032db2a68073 -> e43834e661d40ac50a8dece4b21ec59b64358f22d215e1452ddb9c55c28cb928	I-9	
+mechanism	/etc/spwd.db	sha256 ee19ec5ffcf911cf73dcd70b1b4898005a6489e690299d01cb6abd9d609c93ce -> a2d6c5b5ae406c9c54b19061687103a79bd4f5b4d3121a761b0e4b9b3ccacf84	I-10	
+mechanism	/etc/ssl/cert.pem	size 301214 -> 321373; sha256 73a5241c2127e15cc6c4465e0c48a22417defaf4e342ce31ab89390750955c50 -> 77531a00700ef65014bda7d1e34cd73100add1ac483725e71499120896819426	S-1	
+mechanism	/sbin/dump	sha256 134ae5467ba69dbff9163c9a63d9eb6c747e7cab7a3381d5639233b2903a4910 -> fe7087b9933e2ef301ef820936f17c846a3c120b1367fa91fb03323e02d4a15d	S-1	
+mechanism	/sbin/ifconfig	sha256 3738eee7b760209281878fd58d6e1ae0c3daa4c8f7884ab48537a0220a2a1446 -> f963e1a071e2f5e4036e292576978c5577dfe6cf83667cf5de3a811c7c0c073f	S-1	
+mechanism	/sbin/ipsecctl	sha256 896040ae51a9ee80fba6df7c8748327cc2dd97578b6e7db122291a1b7950fec2 -> 04c914e63a0af66a6421dac6fe7f40f46b3aeb70d97ae2d0792a2b9bbb3de68e	S-1	
+mechanism	/sbin/isakmpd	size 434760 -> 435592; sha256 f49fc8d07121b3daf6152b81d50df0d468b52f14172064db7f053250503488f8 -> aae6cc5d0b3df305730200834804ed986dc4382ee4868c6051f60c0dd87c8126	S-1	
+mechanism	/sbin/mount_nfs	sha256 e3b92851e2f1fe75e810721b94cf5a114720bc41524d0808d35147eeeaa84f97 -> 75276ab12c2cdc40da37155a6157475f474377f133a968d0d61bea799466a633	S-1	
+mechanism	/sbin/pfctl	sha256 b9876e18ac72ee30e38c323bd03d9cf339fc17959ca7d085d270b6fb00e79965 -> dfb25c1261f195d001e0bae9d867d57698f8c4db5304057084b4c1632d05fa1d	S-1	
+mechanism	/sbin/ping	sha256 6b004a36da4ea536a34293ebfe0cff19eafc77eedbdcec5c78bc05060eefcbf3 -> 6c43a631b6cc682be54de887686928283280397df13deadbaa7eb0a8c2480a81	S-1	
+mechanism	/sbin/ping6	sha256 6b004a36da4ea536a34293ebfe0cff19eafc77eedbdcec5c78bc05060eefcbf3 -> 6c43a631b6cc682be54de887686928283280397df13deadbaa7eb0a8c2480a81	S-1	
+mechanism	/sbin/rdump	sha256 134ae5467ba69dbff9163c9a63d9eb6c747e7cab7a3381d5639233b2903a4910 -> fe7087b9933e2ef301ef820936f17c846a3c120b1367fa91fb03323e02d4a15d	S-1	
+mechanism	/sbin/restore	sha256 0b3580ded7e36c819658cf9e666a6f3967bd13ea2b669a2cfc6ebe254f01c1ff -> 0bb2cb3e5ecd0298384db1a194865441bfdfb58c11efe0f390b4c152eff66f8d	S-1	
+mechanism	/sbin/route	sha256 56b1997da183d0a55bd47984f6ccd1bb7a501ac43c9c653abe435f2833ede11a -> b55a0a0e7f8a2df28c80bb322e9833c1c825e5bce69e29861807f436e83c93ae	S-1	
+mechanism	/sbin/rrestore	sha256 0b3580ded7e36c819658cf9e666a6f3967bd13ea2b669a2cfc6ebe254f01c1ff -> 0bb2cb3e5ecd0298384db1a194865441bfdfb58c11efe0f390b4c152eff66f8d	S-1	
+mechanism	/sbin/umount	sha256 aa04dd7c42fc0e56a416534dcc8f6f2a6d4d08146cc892d6358cf262fef9e5f7 -> 5e017fc167edba33ccc8f4e3ac38346f15430c11c0144bb5ab90eee278831ee9	S-1	
+mechanism	/usr/X11R6/bin/Xephyr	size 3015184 -> 3015512; sha256 2ddefe1aa323343d45a04aa25d3a17b798c7e0c9e4831cfa1fe4dccc03155c37 -> 11827a570ff05dc62ac3086562ac1479c9eecd3349914eb596a520e1896008a8	S-1	
+mechanism	/usr/X11R6/bin/Xnest	size 2001424 -> 2001688; sha256 898c6355af9a23c67203d9c571040b931445d3512c5783ac851802eec0f56c08 -> f905ffdb8a7039a3c61913d4eecf7114382980ac753cc2fe3a5f52bd665e9f6f	S-1	
+mechanism	/usr/X11R6/bin/Xorg	size 3049880 -> 3050104; sha256 dc8edd6c700bd0a4bf1edd3c68bd6060513654494ad56ff16070e0a45033c0bf -> 26866ef0c6990b0ae8937388272604a1a30bdeee483edf22422fd40cdd021bd8	S-1	
+mechanism	/usr/X11R6/bin/Xvfb	size 2570160 -> 2570440; sha256 679c712d6469250c93442aa0af218acebad8fc26d09cf3cb71f7c34aba46f643 -> 9fb594842320519f93e756a46cf04030262238354c5a5aa4bd383abe83841c5a	S-1	
+mechanism	/usr/X11R6/bin/cxpm	size 33352 -> 33128; sha256 3e0080832bb7e7b60b1e65c2c43e72247d896279314049f5a71f83d7565af78a -> a459dbc7f23730d0dfaa973847ca101a0dd66b783c35b69214ad233a0edd91d6	S-1	
+mechanism	/usr/X11R6/lib/libX11.a	size 2694246 -> 2695048; sha256 366feb5b63971886da3bde9737f475a77bae077e90fba81444800289d9b1a75e -> e888fa8b5dc65606403a44d0c5231336a1815793eecfa695ecb5d01a3b46e895	S-1	
+mechanism	/usr/X11R6/lib/libX11.so.19.0	size 1562376 -> 1562896; sha256 97a716400e2bf438d4ac8dff9df905bf3265a02706f4f6d733666434df3092a4 -> 7c36aea15c3055796ffa5b5876c1e981331b037d9b9fe48f6f74e71b6f32eecf	S-1	
+mechanism	/usr/X11R6/lib/libXfont2.a	size 406158 -> 406422; sha256 f75a72f25fc156f1ed162fc88fc8cc202fa29869aa24ce561f276cdfa95c0185 -> 355563ccdfb6c8ab6ba7e2a3aadbc7138d57d504744f81d563a5b233f249b9f8	S-1	
+mechanism	/usr/X11R6/lib/libXfont2.so.3.0	size 224296 -> 224568; sha256 8037ed1ae70b013f0af950d763cac227d4167e4ecdf4f7ba78b69f7c9853fd24 -> c819ec34cb589f46614ebf8844616b3a7c51b4ea10d1c02657a50d155e9ba46b	S-1	
+mechanism	/usr/X11R6/lib/libXi.a	size 178156 -> 179180; sha256 32248ff2475abaea035708f22c6ae30b332526f416e7c011df791cebcd4be628 -> ee265d8623ff443437c3a8c46ab7b97554738af36de6ba7e249880365e9ce841	S-1	
+mechanism	/usr/X11R6/lib/libXi.so.12.2	size 80432 -> 81328; sha256 3397f2b7df75b4cbbd294a219ae3c8214188dd92aa9653e1420b79312f729c6c -> fcd33240a52a8954bf4f0e77341bb354b5b8d3ce4e3973c5d2e7b4414a858b13	S-1	
+mechanism	/usr/X11R6/lib/libXpm.a	size 155096 -> 155088; sha256 1115e9d625d73109e15cb0a8616c5d7885605cb5f69d82c1951e93b2b6f9e023 -> c12904a36b7410e6155cf296106c3b59b9c3d1c2b370b5cc3e462ebe39f62244	S-1	
+mechanism	/usr/X11R6/lib/libXpm.so.10.0	size 88032 -> 88000; sha256 3a7904185606cdb32a74240afcc6c6c5234523f83419c25b98c268c183c2d416 -> 5f74302e535b04302b65dcaff1e7cea46818cd46b1ddc0d21bb662d6de302aeb	S-1	
+mechanism	/usr/X11R6/lib/libXrender.a	sha256 1cc8cc466a506f8c49ba17d22d299d79f91640fe82a3c65bd9bd6debbe653fe3 -> da40484148dfea7be776bcb636a89889b5d343400988cb6dc6398850f54c5a3e	S-1	
+mechanism	/usr/X11R6/lib/libXrender.so.6.0	sha256 3ed76dfeccf85ad29110cae67e98c43076c199678232b3ebf7fb59108764c126 -> a4ce806790a8b204ab1bae350c92979d31c8fbc30a0d065b018652b1446c9803	S-1	
+mechanism	/usr/X11R6/lib/libXtst.a	size 39544 -> 39480; sha256 d81fbfebf395b7519f95e22f6682b136cc6766d5610ed2efcba29ab37620f0e1 -> f0927f082ad198d4c4771588be9abf4233839d8942ab9af1112537ba1ceccbf0	S-1	
+mechanism	/usr/X11R6/lib/libXtst.so.11.0	size 29312 -> 29248; sha256 f887694c41e9e7ad2610dccf55842e3822c39abd286570e7a0516cc30fe0fbcc -> d6a2ee75bc613c04459d511f3116d56cb45f689e2cb48f571bdbc751b8709174	S-1	
+mechanism	/usr/X11R6/lib/libfontenc.a	size 46060 -> 46180; sha256 015707ba2f750a26e88fd66725d9c68b79e28fd47d4a432e8e10c68253fb4306 -> 0c7b3949b7a94c842bae8edd11dc3cf850a01eeca069fed690b13a61e6b081ce	S-1	
+mechanism	/usr/X11R6/lib/libfontenc.so.4.0	size 35912 -> 36056; sha256 8bb6f32c032ca74cfbef95c5fb0d2019164baed5b112121923e3296482157cbb -> 5a98354e6677af78b57a56cae4b776a51ad8a7016058a3b0cb0fcce6e3c940f5	S-1	
+mechanism	/usr/X11R6/lib/modules/libexa.la	size 960 -> 941; sha256 0f8ffe273a6f65e3dfde12d9a7cff4b0088e162206e4fcc6b74e78c8af38784b -> aaac348c70de861da5bd57ccb700a31009b185aff783171e0c4126f9b89b6d3e	S-1	
+mechanism	/usr/X11R6/lib/modules/libglamoregl.so	size 262872 -> 262936; sha256 d2ebb921330357ec2ea7186ed59993c84ff565d048747971d725df1ab3c7c4e0 -> 8ca05857aad0cca76308771e015c96322deba2ce5a22793d05ca3eaf85eeb834	S-1	
+mechanism	/usr/X11R6/lib/modules/libint10.la	size 970 -> 951; sha256 8bf6240448ac8622d6306d1fc06ab6219230cef638c1c6e421a6d70f3fdcd46f -> 5156d92cbe112f959d8a32397ea34cbe573b06f9b758f7daf8ad7c55ccc56935	S-1	
+mechanism	/usr/X11R6/lib/modules/libshadowfb.la	size 985 -> 966; sha256 fcc69558bcd9ad05da7f69d023c670d53046b8bef27f13c5a9e992061c7ef93f -> ba49d94668f27368e3653718c8ad9cecc853d2112a43b8842e4b44e5da0174fc	S-1	
+mechanism	/usr/X11R6/lib/modules/libvgahw.la	size 970 -> 951; sha256 fb7590a05c00f0663e16ba3b9b6b25bf2bb1ff16edcf8d9f5825f08ff8dc5b4e -> 89d42cc424a7357aa6d32d8630a25c77fb70de21dadaa6eb7567c01ea1441501	S-1	
+mechanism	/usr/X11R6/lib/modules/libwfb.la	size 960 -> 941; sha256 da4e806042979145e17ee0458bc7543e42d26b54f62693c12ef6d3ddc2807d03 -> ebfb881cc1c3eafdfb5916eb35a6098733199e0b12a24b1e20ee00998bc6eae0	S-1	
+mechanism	/usr/bin/ssh-agent	sha256 5c114ff9c15334ea7799d5b0181c1876d124d670b97631c869a0ee559bda0a59 -> 3a4aff96a146b6fa6c507dff586284a20328281ab244e6a605156444ecb488f4	L-3	
+mechanism	/usr/lib/libc.a	sha256 78555d20ead5a84141165c3d5d92e8b844d34233e21a3be7506f05a141fdcfd2 -> f30109e879aa4ce0802a9cc3bcf27d67af2a655b760b233fb41fdb1788b4038f	S-1	
+mechanism	/usr/lib/libc.so.104.0	sha256 71b42e896a5b8c7edb7513d26e3a1e28db152a4deb772fd2a287f91c622bb39c -> 02517126ad406f0265c83ef8bf642d0d7cb6b311a0c5f369dfe915ec9c7789e6	L-2	
+mechanism	/usr/lib/libc_p.a	sha256 c840339b8dc022a9b36da693d0ecc0619533f4b7a8bfae8210624515580c4232 -> 12652db8484af7801d3b83be012f656386ed8b0510b53f936c4336391f95a976	S-1	
+mechanism	/usr/lib/libcrypto.so.57.2	size 7532584 -> 7532520; sha256 cef7f9ab0695972a4b8637ae833db99df366353fd17124a2b6aa723b653ef754 -> 797b177707a5c15f40a27d37ce925c41ffbe2d1b9c33b2d3e0895d209c36e657	L-2	
+mechanism	/usr/lib/libssl.a	size 3658530 -> 3658698; sha256 f9f7da95c0ee1f5febfc5481871d2ae57aac98742bd4c1fd0ebd0d2e500255aa -> 17581819986d7624f3da80e768fa9b8e1dd1df11414731133f11fb025e5dcdc5	S-1	
+mechanism	/usr/lib/libssl.so.60.2	size 1748088 -> 1748160; sha256 232c2e4a93537b81ec2ed3eec5ee3993dc6a3d150503061bcf09e5a25a9284fb -> 18518d14faa951629d91d9e8aa7ab770ad95f5086826c005ed93fd69a76b9f7f	S-1	
+mechanism	/usr/lib/libssl_p.a	size 3416862 -> 3417182; sha256 8b795734368a53ab6383693c3ba982acbdd85183bfd7d3a9841ef0dc1152a0ca -> ae39400ed8b71c80b74c719181f163bf8e9f5c1179d2a64708e181b8ec5f1e35	S-1	
+mechanism	/usr/lib/libz.a	size 471952 -> 473600; sha256 5e90802fba26e7b77613760ef65308753efc01a192da260d5a54351674e77c47 -> f728fbaaa593c3b7f3313647664d970379586dca44a2aeb1e1776c14e8ca1560	S-1	
+mechanism	/usr/lib/libz.so.7.2	size 301832 -> 303184; sha256 2e31a93681362b560f789a605bbc0e64a512ccccdfff0b28f7a8cf881d5b8b67 -> 4ec3a37d702ad9907467659d27bce472c53ec41c6b43d5d129877d3d1e48faed	S-1	
+mechanism	/usr/lib/libz_p.a	size 441026 -> 443498; sha256 ea5e010b00cec1710796e7daa1e153a4567246e40f66e296310cc521699173da -> 827081639ee8567896d2c894c366ec6f66f080666085e793be3a7a60a58ac4ba	S-1	
+mechanism	/usr/libexec/ld.so	size 347256 -> 343616; sha256 19720c7f2b655ed663d0dab4c8072980950b47ab3e39ed0531c07f5b9ef774e7 -> 29d2bbe189c9b1dc68c9a3f7d3e2066f11ec472119f841aa6754de5239cdd918	L-1	
+mechanism	/usr/libexec/smtpd-ca	size 508832 -> 508840; sha256 6018976328caf87673c81c6b641aa11e80a3b611b5e236fd6231381db1ff5320 -> 7db1e9f3cc1505613b7451ec3bbb57bf75dbfa585c4219ab040fff301f4d69cc	L-3	
+mechanism	/usr/libexec/smtpd-control	size 508816 -> 508824; sha256 40f9d8a7024b96c1041756ba78e789af9f29763527865170cc0d7a80b0fad57c -> 643a58b2020d8d52fb24754bf9c696a52d74ebd8f02bd37cec07572105ff26f8	L-3	
+mechanism	/usr/libexec/smtpd-dispatcher	size 508816 -> 508808; sha256 e8e97b2b552820623d26a940939dc9f9fed92e011acb4fa22497e2eb989138a8 -> 34a3271c3fdc2241004bd783f9ab2f889d92b3a3db0681801a69729591704b2a	L-3	
+mechanism	/usr/libexec/smtpd-lka	size 508832 -> 508840; sha256 022721cc4269bbd05b804623ba0c83d456c3c0f184e4be11bd943bbce39a675a -> 97ac1fa147d3d236488e4bf392cf0ccc84d3fff6691c63158a9d501030b8a546	L-3	
+mechanism	/usr/libexec/smtpd-queue	size 508848 -> 508856; sha256 4d974451a3d20b8c4e025a17f25295b9485a7339dc10540208632cd2498ccd31 -> 2132e2b35955cc85fbd8788588d0e58e35dc5ee63341662196ae88dc9644d57b	L-3	
+mechanism	/usr/libexec/smtpd-scheduler	size 508720 -> 508704; sha256 eb2f7d944528e105a0b9102af7cef3961490af290ca84b8a5cab8b1fdbdd7edb -> 78f9f6157cba9f0a770c81d3256a7f612f1bc5fb39403ddfc15a3123db46d54f	L-3	
+mechanism	/usr/libexec/sshd-auth	size 1158736 -> 1158752; sha256 096f56ca8e81d9b1712f6e31168407a0da6626357a4fabce4bf3bbf6d1c08d20 -> 9d8ccc06975bc159d68240b3dfb22ba604da2658090dae679d2e23534bdf2f76	L-3	
+mechanism	/usr/libexec/sshd-session	size 1210384 -> 1210392; sha256 8f42634fdc4ca1e43cdba71f99c3d12c875e8a2afdf851ccabaf7c627b1cc43f -> bb650b529d15c14b79918e53465d74e3cb2b353b7fce8eee669bba75c74a66a8	L-3	
+mechanism	/usr/sbin/httpd	sha256 bc956651185b24474ab55fd31616c88bc06b1af563e0a3c8abb7cb8ff7ff15d5 -> 7da8b578cdbe1de37690f95660b382d652e150c9179e74d0d22d1b6d75dee74e	L-3	
+mechanism	/usr/sbin/nsd	size 1737696 -> 1741072; sha256 0339193b3cf11b510401bdfb2b425ed520bb785bdacbc94647e876581e1da1e5 -> aa66532a0ab201ca55fdd189fdead5647ecd2b6fbf4dc1e8fad809e70df2121f	S-1	
+mechanism	/usr/sbin/nsd-checkconf	size 1504752 -> 1508144; sha256 279c8f55b23e6e7a9fc585053cacfac17803ff0e1a51e0f4672abaf99a498cc2 -> 46ea3fed7bafe64503bf68d5ae54bad88935607c52c7f6ec82089b62f8ba3389	S-1	
+mechanism	/usr/sbin/nsd-checkzone	size 1720976 -> 1724352; sha256 d3108f5236cbd8aadd3d258ab8e6ee6d65309aef43753f9b9837dfe8d349d9a1 -> 585d6ac08c9dead522c97734bd0ea78c70c816e9087e7733a5ac97bc1ce055da	S-1	
+mechanism	/usr/sbin/nsd-control	size 1494848 -> 1498224; sha256 6f0476b1f30b6c31c5f2e07e09042f2f1714e8c7e799ca859cb7015ff7bcac18 -> 16c0db023732ffb72e85268b0dc7e0f8bc43e2da3cebfbf216be0ab9de7ac894	S-1	
+mechanism	/usr/sbin/smtpd	size 508736 -> 508728; sha256 6c4a90e8e2dc58ceb9fe29db6f39da91daa75218c5b418eeed33c4000c5fc9a8 -> 624783ba82cdac5c2ffab5ab4670e37ea5917ea2ded1f71b9d50b1675d899c35	L-3	
+mechanism	/usr/sbin/sshd	sha256 455c8a89f5a7b206082e181edc68b42849919ad7d9aa2aee3eb2f199d9b402ef -> 1c1077a03342d91e540aa2877182785cd5f83c61cc092f77955fc561d8c49265	L-3	
+mechanism	/usr/share/man/man8/isakmpd.8	size 19453 -> 19451; sha256 e0800f09c35d6b7ef62772e221122417c60c4beb158dcf68358e811548fb813a -> b7de3f30a20519b03fdcb1838ca6db8f25f274851ab6d1056f25b42250a4e685	S-1	
+mechanism	/usr/share/relink/kernel.tgz	absent in the measurement	I-4	
+mechanism	/usr/share/relink/kernel/GENERIC.MP/aesni.o	mode 0640 -> 0644; gid 0 -> 21; size 70624 -> 70808; sha256 384dadf3473a5eb67fe65fe3021708b7357ab3f383929bb4b388b3ea5c6f2291 -> 2a3b99ece18996350ed0883a85ef249cd73224cb779987a4f1f423793abe357a	S-1	
+mechanism	/usr/share/relink/kernel/GENERIC.MP/bsd-comp.o	mode 0640 -> 0644; gid 0 -> 21; size 49552 -> 49656; sha256 ec7a0477af2e2db7433b43833bb23d416428f63bda3e779351aa2096e98d2e9d -> 27bf7a83a50bbc7e2171f6b18ff88e63b37c0ee7c79f058d3cbd3159ca8d9fd1	S-1	
+mechanism	/usr/share/relink/kernel/GENERIC.MP/deflate.o	mode 0640 -> 0644; gid 0 -> 21; size 89136 -> 90088; sha256 0d13a37b141d5e8562d5c517770474add0f2261403936299834120c32583b61d -> 35e33c676504cd085ab2b0f2d4bc9f3713d65b2df9d48e04df0c0d206190bacd	S-1	
+mechanism	/usr/share/relink/kernel/GENERIC.MP/fq_codel.o	mode 0640 -> 0644; gid 0 -> 21; size 88368 -> 88504; sha256 671e7d295a5583f644ca9a978bc38968cc876a3f2b74b03acaeea0d6bad8aa83 -> ea5420d80393b5e02f6d3f55080592e431c0f4ec9816f2f8b73fc35170f26b6d	S-1	
+mechanism	/usr/share/relink/kernel/GENERIC.MP/gap.o	mode 0640 -> 0660; gid 0 -> 21; size 19208 -> 14584; sha256 321e8d798a36e2ca9266bfc9a13dedf07a8df3e920b8bb5fd2da16eb0625bf96 -> 2b473965067f676d4ef75643888fd7b12d2e698392b92e3178324f86744bf307	K-2	
+mechanism	/usr/share/relink/kernel/GENERIC.MP/if.o	mode 0640 -> 0644; gid 0 -> 21; sha256 c8834da0b1aff0995f8356763b2bb91cb86f4b0a1bd46fa650e8f6e81a0b5260 -> 5c26bc1aa35f5b165fb539e2077b9d882c9b06e75fd476b0aa32a740674ad6a5	S-1	
+mechanism	/usr/share/relink/kernel/GENERIC.MP/if_bnxt.o	mode 0640 -> 0644; gid 0 -> 21; sha256 96a2c967c1e0ac2566a4a55ab905a3e5ec99a21f6a3c5da53469014aad63a9f5 -> 614fb52574409a6bb7df6defa420d34d21795e85dddaa1e1ce811e3c2a6c91d4	S-1	
+mechanism	/usr/share/relink/kernel/GENERIC.MP/if_em.o	mode 0640 -> 0644; gid 0 -> 21; sha256 361de258473f8978e2ad63e0dbd6a3e3048c5b934115b4911a00d3b09b8d5e8e -> 0ff9f88b9b22e36eacaf1073fc89a5d7f96bc6adef52423ce701641949136d89	S-1	
+mechanism	/usr/share/relink/kernel/GENERIC.MP/if_iavf.o	mode 0640 -> 0644; gid 0 -> 21; sha256 35e347f99dbcb76aefe9f30214871c22c010ef9cf57a85a7f8c120ed4c57ac78 -> d94985d82adb3aec8135f0cc37171f4ba4feb77466ddc44aca290966b8958912	S-1	
+mechanism	/usr/share/relink/kernel/GENERIC.MP/if_ice.o	mode 0640 -> 0644; gid 0 -> 21; sha256 0cfcfac56292b9b83ae644f86b9bcd888b3d66ae43abc2753ec8dc62fd8691ef -> 5a81509f142236d37dc6c02058564ee753cbf2e43d68fed90857c52e0ac666e5	S-1	
+mechanism	/usr/share/relink/kernel/GENERIC.MP/if_igc.o	mode 0640 -> 0644; gid 0 -> 21; sha256 c7b8689a1aa08c3c34ed69edde6e2147d081081c3e6f8c672f76dec85561010b -> 343dbfef7e044aa0938432966c28036b0c660e9bd51cb398ca370c5b6046ce71	S-1	
+mechanism	/usr/share/relink/kernel/GENERIC.MP/if_ix.o	mode 0640 -> 0644; gid 0 -> 21; sha256 28e18f75b0a89b8af61484ca14145d005f75f786ae43ffc53eb9c928beefe7cf -> 6ef472f6a36f54dbc6e1fdb082b8a38638c87772d5e4a025b2bc23057219fb08	S-1	
+mechanism	/usr/share/relink/kernel/GENERIC.MP/if_ixl.o	mode 0640 -> 0644; gid 0 -> 21; sha256 b95e99ff5d636cebd03b0e5c9c44a6deaa69b9a51ce8e94cacd538a0a1818251 -> 0a3478edac847c954ea274bd8a7f5fb5e6d5a74c1f498fed466c8dba5c3cb5b8	S-1	
+mechanism	/usr/share/relink/kernel/GENERIC.MP/if_rport.o	mode 0640 -> 0644; gid 0 -> 21; sha256 c66bdc1937c951c9043de27ecf61b7d06773b2ff9c1d9747b971c2b2ae47cc94 -> f07e38f67b56d45e03df928d03d40244e9b1d53a95731d151c21155e461e5e98	S-1	
+mechanism	/usr/share/relink/kernel/GENERIC.MP/if_spppsubr.o	mode 0640 -> 0644; gid 0 -> 21; size 305824 -> 300952; sha256 d25bbf893ca5a8cfc1e9abd58972fb0e3dde5aea629e260a1c0595c98a26db25 -> 85d8c6059272a7fb34c907df24617abe7b9376f2446ac7b23f30b2bad53edd83	S-1	
+mechanism	/usr/share/relink/kernel/GENERIC.MP/if_vio.o	mode 0640 -> 0644; gid 0 -> 21; sha256 7789495de57b611c38a0838bf82e555fffc2210c47554f672e51ccb157b6684f -> 8bcbbfa830e7b0acc3d902d875ecdc219068808a52819d11bf60a6b16809ba0b	S-1	
+mechanism	/usr/share/relink/kernel/GENERIC.MP/if_vmx.o	mode 0640 -> 0644; gid 0 -> 21; sha256 8b85d861917e4c2bc754b23aef65709a5661ff4fdc59c93320fcf0717fc68a11 -> d8e14151ac10e0923eeee73bdfaf1ee1608cc26fcf2c63b98768cdeb505f8919	S-1	
+mechanism	/usr/share/relink/kernel/GENERIC.MP/infback.o	mode 0640 -> 0644; gid 0 -> 21; size 28416 -> 27600; sha256 84e100735248612e17589d46d5ed1f76daddca54c9e390e1b92da27be0f9c1c9 -> d759334a1bd9fbd18ca9cad7f4a3d70ad20c5b8105fd5ff2fbdfad11056832ac	S-1	
+mechanism	/usr/share/relink/kernel/GENERIC.MP/inflate.o	mode 0640 -> 0644; gid 0 -> 21; size 72792 -> 72928; sha256 127f03432c26639436f88fee9f61e649fe96c8a628e03bb0e37108df3b955aa9 -> d404de43e3e28a59369837ee6545fcf6285f0590745f5639ee80405a461f70b8	S-1	
+mechanism	/usr/share/relink/kernel/GENERIC.MP/ip6_output.o	mode 0640 -> 0644; gid 0 -> 21; sha256 e11bc096966df1cc3544954a7bf262909063ffb062015b54fc249f464ecf5cb8 -> 025d426d80e74bb752d3dd3007440e6827a60e1111f76603ee1545720d6c847e	S-1	
+mechanism	/usr/share/relink/kernel/GENERIC.MP/ip_output.o	mode 0640 -> 0644; gid 0 -> 21; sha256 97a3bbd29330cbf9c1fd2c14ce30d426923821d454f31882ee199e99b7bc1bfd -> e4c4bca02348395d7ef190e4ce7d1ab8a4be7596e8f80e23afc6e0a17ad0e32e	S-1	
+mechanism	/usr/share/relink/kernel/GENERIC.MP/kern_event.o	mode 0640 -> 0644; gid 0 -> 21; size 259528 -> 259656; sha256 93371b3235b4b82691e0c6eaf0f6f560003fc3fd389a30fa04859b642b9bb5bf -> f7da6a6fc27d884dc24d6cf2542ec7af6a7d53b2229b831dce834c7ce63c5a7b	S-1	
+mechanism	/usr/share/relink/kernel/GENERIC.MP/kern_sysctl.o	mode 0640 -> 0644; gid 0 -> 21; size 355856 -> 355888; sha256 6d5c795c373033f0c7774452e822fd7bb5251b52822b250f9c1c0ec7d80080e4 -> 1e8f3d88371709094fb12645d22996587088e4415d91601769df1afa00639f37	S-1	
+mechanism	/usr/share/relink/kernel/GENERIC.MP/kern_unveil.o	mode 0640 -> 0644; gid 0 -> 21; size 117112 -> 117280; sha256 2f9e49f62cd5e62f259560c45932b8f2eaf7572a367dbeab173718035460e34b -> 636de12b5e33b0b3a21b5c0dc5594254fe178f0bd5c4def844626db914dee614	S-1	
+mechanism	/usr/share/relink/kernel/GENERIC.MP/nd6_nbr.o	mode 0640 -> 0644; gid 0 -> 21; size 105464 -> 105176; sha256 7ee1a0c2e41f234b9340e62a85e5cc1a37bd666c3585690beb12795d425b83ef -> 99479b9b4c76ca0677f14eaa95a18d176b12a64f413e67a36eb59d743076e173	S-1	
+mechanism	/usr/share/relink/kernel/GENERIC.MP/pf.o	mode 0640 -> 0644; gid 0 -> 21; size 688248 -> 689248; sha256 bda023b5fe6c9d183b3b4b2a6c500aeb817b5d6e0652df6bd05b05a9eedf49e7 -> cdd5c6d98ef65d2cae4aa179f65b2cc314f6ca0c2a65357a81ce4b782065961e	S-1	
+mechanism	/usr/share/relink/kernel/GENERIC.MP/process_machdep.o	mode 0640 -> 0644; gid 0 -> 21; size 62760 -> 62808; sha256 dee29ec7e7f9742a67e815ad3d3372806f3d7f37966b1bb1b77e7724fe60e006 -> 8bc518e7399018825098ac8309ad2908f284c87bfbb5e1c04904eeb3ca343be3	S-1	
+mechanism	/usr/share/relink/kernel/GENERIC.MP/spec_vnops.o	mode 0640 -> 0644; gid 0 -> 21; size 108256 -> 108176; sha256 070e26b1e14d6ba03e71d5ea45d34b2e9856ed5908d0ea16a00cdf9134c37257 -> 4f35cc59ad0eb16721738e37b615999639dcf03c3644a4b822824722c787341c	S-1	
+mechanism	/usr/share/relink/kernel/GENERIC.MP/tcp_debug.o	mode 0640 -> 0644; gid 0 -> 21; size 23200 -> 23256; sha256 b9a81476cd51966f7ccb14c0afe773abf4b1057005fa07b04a54741258494e21 -> a17b0edb2dfc61855de43c87b79078e659fdf748030ab32e2db760470f84390b	S-1	
+mechanism	/usr/share/relink/kernel/GENERIC.MP/tcp_input.o	mode 0640 -> 0644; gid 0 -> 21; size 279776 -> 281512; sha256 4e00f2255e232eff2bd6ac1bc51fefb42d8e9394d3e7404f95953cbf6474dc46 -> 9868808c9b5f320df19aa6fecc6515a6b4a155ad7e73c43ff0d5a27c7d7e2d94	S-1	
+mechanism	/usr/share/relink/kernel/GENERIC.MP/tcp_output.o	mode 0640 -> 0644; gid 0 -> 21; size 138336 -> 138632; sha256 34662b056a0834fcbe2c0b603760ab138dca32b6908f22f22ac0cce7d09335b0 -> 567269734cb2fb136042666d868cab062fb6c9e24f8e191d2158c40c00426bbe	S-1	
+mechanism	/usr/share/relink/kernel/GENERIC.MP/tcp_subr.o	mode 0640 -> 0644; gid 0 -> 21; size 134088 -> 134120; sha256 ce58e5ffff684a41bf5a0907bf9f9522ef3412e350307e606d24bdcc6f67b822 -> acada41612f267d3427154669355bb887439314a54f24140c887fa051f6929ae	S-1	
+mechanism	/usr/share/relink/kernel/GENERIC.MP/tcp_timer.o	mode 0640 -> 0644; gid 0 -> 21; size 95480 -> 95696; sha256 d4661152ba53731ad6fa402ec1ae6e3e8fe2d4e0504bb4e7cf6043a8461f9981 -> d0f63401abfecc0fafe58e428c89f867a431efde191f11dd579c92fa09a09dec	S-1	
+mechanism	/usr/share/relink/kernel/GENERIC.MP/tcp_usrreq.o	mode 0640 -> 0644; gid 0 -> 21; size 165432 -> 165480; sha256 f41f95fbbaab16f8c321000f1e3e53af8eb3b8078a3ec27fe7574d296ebce75c -> ccf79946d8de90753894a3ed0b1eff2e4f99a103dc29ef48847cf045a3377303	S-1	
+mechanism	/usr/share/relink/kernel/GENERIC.MP/tty_pty.o	mode 0640 -> 0644; gid 0 -> 21; size 141208 -> 141392; sha256 6c419e925c36ee2c382f7c7ccc792b35d938ca9d86a7ccf013656a3472abbbf9 -> 5445455b7af96d0f961b760173767e2c322954ff01899ef16b57eb25b85551d7	S-1	
+mechanism	/usr/share/relink/kernel/GENERIC.MP/utvfu.o	mode 0640 -> 0644; gid 0 -> 21; size 171176 -> 171720; sha256 5e0cdcf117b3b4e16b2f7f56f7bb453deab8a36ca955b15ba654b78dd7377522 -> 419c1a5270ee635e4b3a22b44f6d6f2537237226e3dd36bb5cb89c0bdd3045fa	S-1	
+mechanism	/usr/share/relink/kernel/GENERIC.MP/uvideo.o	mode 0640 -> 0644; gid 0 -> 21; size 233056 -> 233976; sha256 b0dbfbae64ab6a5587e043b4bd8d022155f191bc8aa127ebc949cd2ce49439e4 -> 3518bf71d1c542d88f9df91b57b176e33a4f5bf2a1e985b391cf48c753021396	S-1	
+mechanism	/usr/share/relink/kernel/GENERIC.MP/uvm_io.o	mode 0640 -> 0644; gid 0 -> 21; size 19704 -> 19656; sha256 c3a46ea0d26cb638af4117d23cecc71238a47a58c2031c33154733749f6e7007 -> 603231534a2b37c9bab920e0ca7959a9f7e6e87999db8abb445edecd22b4606f	S-1	
+mechanism	/usr/share/relink/kernel/GENERIC.MP/uvm_pager.o	mode 0640 -> 0644; gid 0 -> 21; size 74888 -> 74920; sha256 7fb47c344f60fef612716b2043b06708c6fcacbde5def4db2509f2919fb54b79 -> c0520401513b32c8b9d06ac31971242ae9aa455b33f9c36c55e8ebf63df1d852	S-1	
+mechanism	/usr/share/relink/kernel/GENERIC.MP/uvm_vnode.o	mode 0640 -> 0644; gid 0 -> 21; size 112416 -> 113624; sha256 e1bb090fe322df39e70dff02377c683d819687336c73c3372efc9d0642ad7541 -> 81bf868dc746f2601d4684b45ff774463ad369381649fe2c12eb7227db23daf3	S-1	
+mechanism	/usr/share/relink/kernel/GENERIC.MP/vers.o	mode 0640 -> 0644; gid 0 -> 21; sha256 b2970dffab49aafea7f7c7d0e90c3a1f866fbee9b7a4afcd7ed54cba40eddaab -> 8e5cde5233c774a7e2d71491e3f118dde37bc0121a18dd39819727860b45ad76	S-1	
+mechanism	/usr/share/relink/kernel/GENERIC.MP/vfs_lockf.o	mode 0640 -> 0644; gid 0 -> 21; size 82016 -> 86488; sha256 cb107980d19fe57a438bbe86517ec2e15fad32d8604bd23f7472c4de0463c9ae -> 5518613f6dbe4d477ee3b76127538a9b074d1a4b6075ca884ac9ed7242ca3b30	S-1	
+mechanism	/usr/share/relink/kernel/GENERIC.MP/vfs_subr.o	mode 0640 -> 0644; gid 0 -> 21; size 211440 -> 215152; sha256 74abc91e1902607782a1658a9cd77aa3526c90e203ebcb545937a676eb0dcabb -> 91908ee5c667bce64be941ad6dabf51025bf70460f7e8929c125762c4e1c5682	S-1	
+mechanism	/usr/share/relink/kernel/GENERIC.MP/video.o	mode 0640 -> 0644; gid 0 -> 21; size 107424 -> 109624; sha256 40829c231e3d910786ab67a0f2ccb8e8940c2e8f441dbcd36338b4219b43fbe5 -> 7dde686e8c9af4ec8403578f5ec6982c0a0ad3d960bfc343a9afd52a9e56bed7	S-1	
+mechanism	/usr/share/relink/kernel/GENERIC.MP/wsdisplay.o	mode 0640 -> 0644; gid 0 -> 21; size 236944 -> 237168; sha256 9bcf4479a707da6fba414385cf6b25a49c0cda3ecd0d8063df9df0b83fd14e28 -> dafafbd66de44071ac221aae013574099264f72563321729bf3fd93cb208c5ff	S-1	
+mechanism	/usr/share/relink/kernel/GENERIC.MP/wsemul_vt100.o	mode 0640 -> 0644; gid 0 -> 21; size 61352 -> 61488; sha256 ee7fd030bbc8cbe506434a80c464fd6b21b5fd75bba988d8357844cba0eb5135 -> 36f2f61dc7c7160cb4157d6eb9f99d7f4175ffb1ffcce226b8f47daabbb54d02	S-1	
+mechanism	/usr/share/relink/kernel/GENERIC.MP/wsemul_vt100_subr.o	mode 0640 -> 0644; gid 0 -> 21; size 42328 -> 42360; sha256 18081249660239c38b66c26a105312a19d3b613aaf1d9b56cc8d59453561b600 -> 2e0bdc4d0a0a531bf076066df81a041c96284873e8b14b86ce1b0d4a5890d567	S-1	
+mechanism	/usr/share/relink/usr/lib/libc.so.104.0.a	sha256 c089e082ede96b8da047cdaced8d16d7d65e2a48a750867fa105170b1213020f -> caec1f9e279632d6a1a630fd8331448181ee45144bce7c9767ecbb3883d1873a	S-1	
+mechanism	/var/cron/log	size 0 -> 220; sha256 e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855 -> 365d6187b5780b6f4b2a3ebe5cd181e0d029d6eb3ced903daa38f41717f36f3e	P-2	
+mechanism	/var/log/authlog	size 0 -> 261; sha256 e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855 -> 1de36edc4714079005d55af8bebb98176f84c8b348b4718bca6068ca5536f8fe	P-1	
+mechanism	/var/log/daemon	size 0 -> 1677; sha256 e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855 -> 97acc360bb905976065df5607e0abaf5f19fa395ce0a364fc7f62eeff0120e32	P-3	
+mechanism	/var/log/lastlog	size 0 -> 272; sha256 e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855 -> 24361b63947a8746505eb7b65949a75477a6a305abaf712426b1f61635bfb459	P-6	
+mechanism	/var/log/maillog	size 0 -> 2299; sha256 e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855 -> 1087ebb368b25d14499ccc5149e868004f30c28e3c8a4431e83670d46db0a9af	P-5	
+mechanism	/var/log/messages	size 0 -> 33928; sha256 e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855 -> a29972f12143e7d776b831159bccff82c52fefcec6f1ae34c5a55b30d4f55adb	P-4	
+mechanism	/var/log/wtmp	size 0 -> 4256; sha256 e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855 -> 001cd5152fb33af7c01afe16bc64a9dc941ebe1700d1ff7685f3bc9f03e7cedc	P-7	
+mechanism	/var/www/bin/bgpctl	sha256 4f8fb8b4841a4640c6fe10d2f0f69faa390edaefa33e6552137b82b9d595570c -> ee66a67149156b02d769767678072539cc584baaa4b36c301770623385519c5a	S-1	
+mechanism	/var/www/bin/ping	sha256 1e8a2596af1cd8a84d19c79837bef02b4814c444600906a722ca322dd51e55a4 -> cacd9c886ae7177cad9ff05b32edc4f7f81835664049822b8c8ef651e238c84b	S-1	
+mechanism	/var/www/bin/ping6	sha256 1e8a2596af1cd8a84d19c79837bef02b4814c444600906a722ca322dd51e55a4 -> cacd9c886ae7177cad9ff05b32edc4f7f81835664049822b8c8ef651e238c84b	S-1	
+mechanism	/var/www/bin/traceroute	sha256 c2bac041b0e2354b3cacab11958805c2caa9321718a89672641ce0a0a2464153 -> c90fbf4c07cb0a160d438c81be35cbc832d158368983702bacf018b27ef56199	S-1	
+mechanism	/var/www/bin/traceroute6	sha256 c2bac041b0e2354b3cacab11958805c2caa9321718a89672641ce0a0a2464153 -> c90fbf4c07cb0a160d438c81be35cbc832d158368983702bacf018b27ef56199	S-1	
+
+Rules that accepted no difference in this state: I-3
+
+Result: all differences explained
+
+Objects that no set contains, by directory (the list of the objects is in the work area): 70 directories
+  2	/
+  1182	/dev
+  8	/dev/dri
+  64	/dev/fd
+  4	/dev/fido
+  4	/dev/ujoy
+  9	/etc
+  1	/etc/iked
+  1	/etc/iked/private
+  1	/etc/isakmpd
+  1	/etc/isakmpd/private
+  8	/etc/ssh
+  1	/home
+  7	/home/tester
+  1	/home/tester/.ssh
+  1	/root
+  5	/tmp
+  1	/tmp/run
+  1	/tmp/run/user
+  1	/tmp/sndio
+  3	/usr
+  1	/usr/libexec
+  1	/usr/sbin
+  1	/usr/share/man/man8
+  1	/usr/share/relink/kernel
+  4	/usr/share/relink/kernel/GENERIC.MP
+  6	/var/db
+  9	/var/db/acpi
+  1	/var/db/dhcpleased
+  1	/var/log
+  1	/var/mail
+  9	/var/run
+  6	/var/run/rc.d
+  3	/var/spool/smtpd/queue
+  35	/var/syspatch
+  2	/var/syspatch/80-001_ppp
+  2	/var/syspatch/80-002_nsd
+  2	/var/syspatch/80-003_aesgmac
+  2	/var/syspatch/80-004_video
+  2	/var/syspatch/80-005_dbupdate
+  2	/var/syspatch/80-006_isakmpd
+  2	/var/syspatch/80-007_xlibs
+  2	/var/syspatch/80-008_pffq
+  2	/var/syspatch/80-009_unveil
+  2	/var/syspatch/80-010_xserver
+  2	/var/syspatch/80-011_zlib
+  2	/var/syspatch/80-012_syszlib
+  2	/var/syspatch/80-013_libressl
+  2	/var/syspatch/80-014_kbind
+  2	/var/syspatch/80-015_libcasr
+  2	/var/syspatch/80-016_tcpsack
+  2	/var/syspatch/80-017_tcpsyn
+  2	/var/syspatch/80-018_nd6dad
+  2	/var/syspatch/80-019_wscons
+  2	/var/syspatch/80-020_xfontlibs
+  2	/var/syspatch/80-021_pty
+  2	/var/syspatch/80-022_kqueue
+  2	/var/syspatch/80-023_vnode
+  2	/var/syspatch/80-024_swpgonly
+  2	/var/syspatch/80-025_mxcsr
+  2	/var/syspatch/80-026_wsdelete
+  2	/var/syspatch/80-027_sppp
+  2	/var/syspatch/80-028_tcpqlen
+  2	/var/syspatch/80-029_tcpfinwait
+  2	/var/syspatch/80-030_uvmiomin
+  2	/var/syspatch/80-031_pfkeyunref
+  2	/var/syspatch/80-032_sysvmin
+  2	/var/syspatch/80-033_tcpfinkeep
+  2	/var/syspatch/80-034_pfscrub
+  2	/var/syspatch/80-035_pfafto

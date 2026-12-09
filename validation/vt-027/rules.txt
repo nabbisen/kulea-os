@@ -1,12 +1,15 @@
-# VT-027 rules, version 1
+# VT-027 rules, version 2
 #
 # One rule per line, seven fields separated by one tab:
 #   id  mechanism  path  attributes  checks  source  note
 #
-# mechanism   kernel relinking, library relinking, installer, first start,
+# mechanism   kernel relinking, library relinking, installer, start script,
 #             running program, syspatch, sysmerge
-# path        one path, or "pattern:NAME" when the mechanism itself works on a
-#             pattern. The note of such a rule says what the pattern is.
+# path        one path of the reference list, or "pattern:NAME" when the
+#             mechanism itself works on a pattern. The note of such a rule says
+#             what the pattern is. A rule explains a difference from the file
+#             sets: the procedure refuses a rule for a path that the reference
+#             does not hold.
 # attributes  the attributes that the mechanism changes and that the rule
 #             allows to differ: absent, type, mode, uid, gid, size, sha256,
 #             target. A difference in any other attribute is not explained.
@@ -26,12 +29,7 @@
 # the difference had been seen, and not before (RFC 001, section 5.1).
 #
 K-1	kernel relinking	/bsd	mode, uid, gid, size, sha256	mode=0700; uid=0; gid=0; kernel-sha256	sys/arch/amd64/conf/Makefile.amd64:370-371, libexec/reorder_kernel/reorder_kernel.sh:55-70, distrib/miniroot/install.sub:3036-3046	make newinstall installs the relinked kernel with install -F -m 700 as root and writes its SHA-256 to /var/db/kernel.SHA256. The installer does it once, rc(8) starts reorder_kernel(8) at every start.
-K-2	kernel relinking	/var/db/kernel.SHA256	sha256	kernel-sha256	sys/arch/amd64/conf/Makefile.amd64:370-371	make newinstall writes the SHA-256 of the kernel that it installs. The file changes with the kernel, at every start. No set holds it: the rule is used when two starts are compared (90-repeat.py).
-K-3	kernel relinking	/usr/share/relink/kernel/GENERIC.MP/bsd	size, sha256	same-content-as:/bsd	sys/arch/amd64/conf/Makefile.amd64:143-144, sys/arch/amd64/conf/Makefile.amd64:370-371	The kernel that make newbsd links in the working directory is the one that make newinstall installs as /bsd. The directory name is the name of the running kernel (kern.osversion). No set holds the file.
-K-4	kernel relinking	/usr/share/relink/kernel/GENERIC.MP/gap.link	size, sha256	varies-by-design	sys/conf/makegap.sh:21-27	makegap.sh writes the linker script of the gap with random numbers at every link. No set holds the file.
-K-5	kernel relinking	/usr/share/relink/kernel/GENERIC.MP/gap.o	size, sha256	varies-by-design	sys/arch/amd64/conf/Makefile.amd64:209-212, sys/conf/makegap.sh:21-27	The object of the gap is made from the linker script of random numbers. No set holds the file.
-K-6	kernel relinking	/usr/share/relink/kernel/GENERIC.MP/lorder	sha256	varies-by-design	sys/arch/amd64/conf/Makefile.amd64:143	The list of the objects is written in random order (sort -R). No set holds the file.
-K-7	kernel relinking	/usr/share/relink/kernel/GENERIC.MP/relink.log	sha256	varies-by-design	libexec/reorder_kernel/reorder_kernel.sh:26, libexec/reorder_kernel/reorder_kernel.sh:40-41	The output of make newbsd and the following steps of one relinking is written to the file. No set holds the file.
+K-2	kernel relinking	/usr/share/relink/kernel/GENERIC.MP/gap.o	mode, gid, size, sha256	mode=0660; group-of-directory; differs-between-starts	sys/arch/amd64/conf/Makefile.amd64:209-212, sys/conf/makegap.sh:15-27, sys/conf/makegap.sh:71, gnu/llvm/llvm/lib/Support/FileOutputBuffer.cpp:128-130, gnu/llvm/llvm/lib/Support/FileOutputBuffer.cpp:53, sys/ufs/ufs/ufs_vnops.c:1766, usr.sbin/syspatch/syspatch.sh:158-159, usr.bin/xinstall/xinstall.c:176-185, usr.bin/xinstall/xinstall.c:616-617	Every relinking of the kernel makes the object of the gap again from a linker script of random numbers (makegap.sh), under umask 007. The installer relinks the kernel once, rc(8) starts reorder_kernel(8) at every start. The linker writes a new file and renames it, so the file takes the group of its directory. The directory has group 0 after the installation; syspatch(8) installs each file of a patch with install -D, which gives the directory of the file the owner and group of the file, so after a kernel patch the directory has the group of the kernel objects. The kernel archive holds the file; the directory GENERIC.MP is the one that the installation unpacked.
 I-1	installer	/bsd.rd	mode, uid, gid	mode=0600; uid=0; gid=0	distrib/miniroot/install.sub:2989	chmod og-rwx on a file that the installer wrote as root. The set does not state mode and owner.
 I-2	installer	/bsd.sp	mode, uid, gid	mode=0600; uid=0; gid=0	distrib/miniroot/install.sub:2989-2993	The single-processor kernel bsd gets chmod og-rwx and then the name bsd.sp (the multiprocessor kernel takes the name bsd).
 I-3	installer	/usr/share/relink/kernel	mode	mode=0700	distrib/miniroot/install.sub:3038-3039	rm -rf and mkdir -m 700 of the directory before the kernel archive is unpacked into it.
@@ -40,9 +38,9 @@ I-5	installer	/etc/localtime	mode, target	mode=0755; localtime-from-response	dis
 I-6	installer	/etc/group	size, sha256	group-installer	distrib/miniroot/install.sub:3408, distrib/miniroot/install.sub:3417-3418	The installer adds the line of the group of the user and puts the user into the group wheel.
 I-7	installer	/etc/master.passwd	size, sha256	master-installer	distrib/miniroot/install.sub:3406-3407, distrib/miniroot/install.sub:3428-3429	The installer adds the line of the user and stores the hash of the password of root.
 I-8	installer	/etc/passwd	size, sha256	pwd-mkdb-output:passwd	distrib/miniroot/install.sub:3431	pwd_mkdb -p writes /etc/passwd from /etc/master.passwd.
-I-9	installer	/etc/pwd.db	sha256	size=same-as-reference; pwd-mkdb-output:pwd.db	distrib/miniroot/install.sub:3431	pwd_mkdb writes the database from /etc/master.passwd.
-I-10	installer	/etc/spwd.db	sha256	size=same-as-reference; pwd-mkdb-output:spwd.db	distrib/miniroot/install.sub:3431	pwd_mkdb writes the database from /etc/master.passwd.
-F-1	first start	/etc/motd	size, sha256	motd-from-rc	etc/rc:642-649	rc(8) replaces the first line of /etc/motd with the first line of kern.version at the start.
+I-9	installer	/etc/pwd.db	sha256	pwd-mkdb-output:pwd.db	distrib/miniroot/install.sub:3431	pwd_mkdb writes the database from /etc/master.passwd.
+I-10	installer	/etc/spwd.db	sha256	pwd-mkdb-output:spwd.db	distrib/miniroot/install.sub:3431	pwd_mkdb writes the database from /etc/master.passwd.
+F-1	start script	/etc/motd	size, sha256	motd-from-rc	etc/rc:642-649	rc(8) replaces the first line of /etc/motd with the first line of kern.version at the start.
 P-1	running program	/var/log/authlog	size, sha256	syslog-destination	etc/syslog.conf:6	syslogd(8) writes the messages of the facility auth to the file that the line names.
 P-2	running program	/var/cron/log	size, sha256	syslog-destination	etc/syslog.conf:8	syslogd(8) writes the messages of the facility cron to the file that the line names.
 P-3	running program	/var/log/daemon	size, sha256	syslog-destination	etc/syslog.conf:9	syslogd(8) writes the messages of the facility daemon to the file that the line names.
@@ -52,10 +50,5 @@ P-6	running program	/var/log/lastlog	size, sha256	record-size:272	usr.bin/login/
 P-7	running program	/var/log/wtmp	size, sha256	record-size:304	lib/libutil/logwtmp.c:42-61, lib/libutil/login.c:68, include/utmp.h:62-67	logwtmp(3) and login(3) append records of struct utmp (8 + 32 + 256 + 8 bytes) when a session starts or ends and at the start and the end of the system (sbin/init).
 L-1	library relinking	/usr/libexec/ld.so	size, sha256	differs-between-starts	etc/rc:177-274	reorder_libs relinks ld.so from usr/share/relink/usr/libexec/ld.so.a with the objects in random order (sort -R) at every start, and keeps the old file as ld.so.save.
 L-2	library relinking	pattern:relink-libs	size, sha256	differs-between-starts	etc/rc:177-274	reorder_libs relinks the latest version (sort -rV) of each of libc and libcrypto from the archive usr/share/relink/usr/lib/lib{c,crypto}.so.VERSION.a of the reference. The pattern of the mechanism is lib{c,crypto}.so.+([0-9.]).a.
-L-3	library relinking	pattern:relink-binaries	size, sha256	differs-between-starts	etc/rc:177-274	reorder_libs relinks the binary of every directory that holds a file NAME.tar below /usr/share/relink (find /usr/share/relink/ -name "*.tar"), and the binary is /DIRECTORY-OF-THE-ARCHIVE/NAME. The pattern of the mechanism is the file name *.tar below /usr/share/relink.
+L-3	library relinking	pattern:relink-binaries	size, sha256	differs-between-starts	etc/rc:177-274	reorder_libs relinks the binary of every directory that holds a file NAME.tar below /usr/share/relink (find /usr/share/relink/ -name "*.tar") and runs the install.sh of the archive. That the binary is installed as /DIRECTORY-OF-THE-ARCHIVE/NAME is decided by that install.sh, not by rc(8): it is the layout of the release, confirmed for the 12 archives of the sets by reading their install.sh as data. The pattern of the mechanism is the file name *.tar below /usr/share/relink.
 S-1	syspatch	pattern:patch-members	mode, uid, gid, size, sha256, target	patch-member	usr.sbin/syspatch/syspatch.sh:58-62, usr.sbin/syspatch/syspatch.sh:148-160	syspatch(8) installs each file of a patch with install(1) (mode, owner and group from the file of the archive) and each symbolic link with ln -sf. The pattern of the mechanism is every regular file or symbolic link that an installed patch holds. The check compares the file with the member of the newest installed patch that holds the path, as the guest measured it (WP-6).
-V-1	first start	/etc/random.seed	sha256	size=512; varies-by-design	etc/rc:77-84, etc/rc:394, etc/rc:549	store_random writes 512 random bytes at the start and before the end. No set holds the file.
-V-2	first start	/var/db/host.random	sha256	size=65536; varies-by-design	etc/rc:77-84, etc/rc:394, etc/rc:549	store_random writes 65536 random bytes at the start and before the end. No set holds the file.
-V-3	first start	/var/run/dmesg.boot	sha256	varies-by-design	etc/rc:569	rc(8) writes the message buffer of the start to the file. No set holds the file.
-V-4	running program	/var/run/syslog.pid	sha256	varies-by-design	usr.sbin/syslogd/syslogd.c:744-754	syslogd(8) writes its process number to the file. No set holds the file.
-V-5	running program	/var/run/utmp	sha256	record-size:304	lib/libutil/login.c:43-70, include/utmp.h:62-67	login(3) writes one record of struct utmp (8 + 32 + 256 + 8 bytes) for the terminal of a login. No set holds the file.

@@ -1,0 +1,16 @@
+Repeatability of state A: two measurements in one session (VT-027, WP-5)
+
+First measurement: 27896 objects, SHA-256 of its lines a651bbf1828ed22b41309681db96e0d2968ae697d32644b7be96a9fcaabb0ce2, run vt027-a1
+Second measurement: 27896 objects, SHA-256 of its lines a651bbf1828ed22b41309681db96e0d2968ae697d32644b7be96a9fcaabb0ce2, run vt027-a1
+Rules: 24; mechanisms that may change a file between these measurements: running program
+
+Paths of the reference (judged):
+  only in the first: 0; only in the second: 0
+  with different attributes: 0
+    explained by a rule: 0
+    not explained: 0
+Objects that the reference does not hold and that differ or are in one measurement only (listed below, not judged): 0
+
+class	path	attributes that differ	rule	note
+
+Result: the measurements agree, except for objects that a rule explains

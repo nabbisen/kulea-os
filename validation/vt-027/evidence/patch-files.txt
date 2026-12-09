@@ -1,0 +1,83 @@
+Verification and measurement of the installed patches in the guest (VT-027, WP-6)
+
+Run: vt027-b1. The guest retrieved each archive from the place that /etc/installurl names,
+verified the signed checksum list with signify and the key in /etc/signify, checked
+the archive against the list with sha256 -C, unpacked it below /tmp, and measured its
+members with measure.pl (--tree). The files were removed afterwards.
+
+Lines that the guest reported:
+  === signed list verified with /etc/signify/openbsd-80-syspatch.pub
+  === verified syspatch80-001_ppp.tgz
+  === verified syspatch80-002_nsd.tgz
+  === verified syspatch80-003_aesgmac.tgz
+  === verified syspatch80-004_video.tgz
+  === verified syspatch80-005_dbupdate.tgz
+  === verified syspatch80-006_isakmpd.tgz
+  === verified syspatch80-007_xlibs.tgz
+  === verified syspatch80-008_pffq.tgz
+  === verified syspatch80-009_unveil.tgz
+  === verified syspatch80-010_xserver.tgz
+  === verified syspatch80-011_zlib.tgz
+  === verified syspatch80-012_syszlib.tgz
+  === verified syspatch80-013_libressl.tgz
+  === verified syspatch80-014_kbind.tgz
+  === verified syspatch80-015_libcasr.tgz
+  === verified syspatch80-016_tcpsack.tgz
+  === verified syspatch80-017_tcpsyn.tgz
+  === verified syspatch80-018_nd6dad.tgz
+  === verified syspatch80-019_wscons.tgz
+  === verified syspatch80-020_xfontlibs.tgz
+  === verified syspatch80-021_pty.tgz
+  === verified syspatch80-022_kqueue.tgz
+  === verified syspatch80-023_vnode.tgz
+  === verified syspatch80-024_swpgonly.tgz
+  === verified syspatch80-025_mxcsr.tgz
+  === verified syspatch80-026_wsdelete.tgz
+  === verified syspatch80-027_sppp.tgz
+  === verified syspatch80-028_tcpqlen.tgz
+  === verified syspatch80-029_tcpfinwait.tgz
+  === verified syspatch80-030_uvmiomin.tgz
+  === verified syspatch80-031_pfkeyunref.tgz
+  === verified syspatch80-032_sysvmin.tgz
+  === verified syspatch80-033_tcpfinkeep.tgz
+  === verified syspatch80-034_pfscrub.tgz
+  === verified syspatch80-035_pfafto.tgz
+
+Patch	members measured	by type
+001_ppp	7	f 7
+002_nsd	5	f 5
+003_aesgmac	7	f 7
+004_video	11	f 11
+005_dbupdate	4	f 4
+006_isakmpd	3	f 3
+007_xlibs	12	f 12
+008_pffq	7	f 7
+009_unveil	7	f 7
+010_xserver	11	f 11
+011_zlib	4	f 4
+012_syszlib	11	f 11
+013_libressl	4	f 4
+014_kbind	7	f 7
+015_libcasr	24	f 24
+016_tcpsack	7	f 7
+017_tcpsyn	7	f 7
+018_nd6dad	7	f 7
+019_wscons	9	f 9
+020_xfontlibs	5	f 5
+021_pty	7	f 7
+022_kqueue	7	f 7
+023_vnode	11	f 11
+024_swpgonly	7	f 7
+025_mxcsr	7	f 7
+026_wsdelete	7	f 7
+027_sppp	7	f 7
+028_tcpqlen	47	f 47
+029_tcpfinwait	9	f 9
+030_uvmiomin	7	f 7
+031_pfkeyunref	7	f 7
+032_sysvmin	7	f 7
+033_tcpfinkeep	7	f 7
+034_pfscrub	7	f 7
+035_pfafto	7	f 7
+
+Patches measured: 35; archives that the guest verified: 35; members in all: 310 (f 310)

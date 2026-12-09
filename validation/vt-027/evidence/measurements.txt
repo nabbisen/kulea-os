@@ -1,0 +1,28 @@
+Measurements (VT-027, WP-3 and WP-5)
+
+guard.py started each run below. When the guard started it, the load average of one
+minute was not above half the number of processors and the temperature was below the
+stop limit. Each run ended with status 0. Source: guards.log of the work area, whose
+figures are not copied.
+
+Run	What	Load and heat rule kept at the start, status 0
+install-vt027-a	installation of state A (40-install.py)	yes
+patch-vt027-b	syspatch in a copy of state A (60-patch.py)	yes
+vt027-a1	A-1: state A, two measurements in one session	yes
+vt027-a2	A-2: state A, a second start	yes
+vt027-b1	B-1: state B, two measurements in one session, and the patch members	yes
+vt027-b2	B-2: state B, a second start	yes
+vt027-d	D: state A with three deliberate changes	yes
+
+Measurements of the guest (every one was accepted by 55-extract.py: the SHA-256 of the
+program agrees with the file that the host offered, the line count and the SHA-256 of the
+lines agree with what the guest reported, and every line can be parsed):
+
+Run	Label	Program SHA-256	Lines	SHA-256 of the lines	Time
+vt027-a1	A1-1	621f535f604abb50b912b78a397e5740f9932354b243749a699e2ce1e7184d73	27913	a651bbf1828ed22b41309681db96e0d2968ae697d32644b7be96a9fcaabb0ce2	51 s
+vt027-a1	A1-2	621f535f604abb50b912b78a397e5740f9932354b243749a699e2ce1e7184d73	27913	a651bbf1828ed22b41309681db96e0d2968ae697d32644b7be96a9fcaabb0ce2	51 s
+vt027-a2	A2-1	621f535f604abb50b912b78a397e5740f9932354b243749a699e2ce1e7184d73	27913	6d48e607c6dad46ab49e20facc63542c1f88d9e663d31240e49d73f041dc5b74	51 s
+vt027-b1	B1-1	621f535f604abb50b912b78a397e5740f9932354b243749a699e2ce1e7184d73	28020	a5e4723cde242efc440112d17c45ae10c510a80d14f5a2ff5d8954886d681b15	51 s
+vt027-b1	B1-2	621f535f604abb50b912b78a397e5740f9932354b243749a699e2ce1e7184d73	28020	a5e4723cde242efc440112d17c45ae10c510a80d14f5a2ff5d8954886d681b15	51 s
+vt027-b2	B2-1	621f535f604abb50b912b78a397e5740f9932354b243749a699e2ce1e7184d73	28020	c8cbba9900a9e121334e7177e7d63b880b095fa788bff339d36539c77a2f0c50	51 s
+vt027-d	D-1	621f535f604abb50b912b78a397e5740f9932354b243749a699e2ce1e7184d73	27912	cca21c0c1aba4f47d12d02ced34c76391f3340d2b27eb55c0c3939eda980322f	51 s

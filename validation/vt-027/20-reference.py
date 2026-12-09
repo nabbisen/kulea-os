@@ -18,6 +18,22 @@ extracts from the base sets (var/sysmerge/etc.tgz and xetc.tgz) are read the
 same way, in the order in which the installer extracts them
 (distrib/miniroot/install.sub, lines 1819 to 1831 of the release).
 
+The third archive of base80.tgz, usr/share/relink/kernel.tgz, is read the same
+way. At the end of the installation the installer unpacks from it only the
+directory of the kernel that became /bsd (GENERIC.MP for bsd.mp, GENERIC for
+bsd), into /usr/share/relink/kernel, and deletes the archive (install.sub,
+lines 2935 to 2936, 2990 to 2991, and 3036 to 3041). It extracts with tar -x
+and without -p, as root, under the umask 022 of the installer
+(distrib/miniroot/dot.profile, line 44). tar then does not apply owner and
+group of the archive (bin/pax/file_subs.c, lines 139 to 149): the file gets the
+owner of the process, root, and the group of its directory
+(sys/ufs/ufs/ufs_vnops.c, lines 1766 to 1767). The directory is made by mkdir
+-p below /usr/share/relink and takes its group in the same way (lines 1117 to
+1118). The mode is the mode of the archive without set-user-ID and
+set-group-ID (file_subs.c, lines 148 to 149) and without the bits of the umask
+(file_subs.c, lines 87 to 89). The reference states these values: owner 0,
+the group of /usr/share/relink in base80.tgz, and that mode.
+
 Writes, in the work area, reference/NAME.txt with one record per path (the
 format of records.py, with the origin of the member as tenth field), and
 evidence/reference.txt (E-2).
@@ -39,6 +55,11 @@ import records  # noqa: E402
 KEY = records.WORK + "/keys/openbsd-80-base.pub"
 ARCH_DIR = records.LOCAL + "/amd64"
 NESTED = {"base80.tgz": "var/sysmerge/etc.tgz", "xbase80.tgz": "var/sysmerge/xetc.tgz"}
+KERNEL_SET = "base80.tgz"
+KERNEL_ARCHIVE = "usr/share/relink/kernel.tgz"
+KERNEL_DIR = b"/usr/share/relink/kernel"
+INSTALLER_UMASK = 0o022
+SET_ID_BITS = 0o6000
 
 
 def installed_from(run):
@@ -136,15 +157,75 @@ def one_member(tar, member, origin, out, problems, seen, keep=None):
     out.append(fields + [origin])
 
 
-def read_set(name, kept):
+class HashingReader:
+    """A file object that hashes what is read through it."""
+
+    def __init__(self, source):
+        self.source = source
+        self.sha = hashlib.sha256()
+        self.size = 0
+
+    def read(self, size=-1):
+        block = self.source.read(size)
+        self.sha.update(block)
+        self.size += len(block)
+        return block
+
+    def drain(self):
+        while self.read(1 << 20):
+            pass
+
+
+def read_kernel_archive(tar, member, kernel_name, problems):
+    """Read the kernel archive of base80.tgz as a stream. Return the SHA-256
+    of the archive and the members of the directory kernel_name, as tuples
+    (path, mode of the archive, size, SHA-256)."""
+    reader = HashingReader(tar.extractfile(member))
+    found = []
+    origin = f"{KERNEL_SET}:{KERNEL_ARCHIVE}"
+    with tarfile.open(fileobj=reader, mode="r|gz") as inner:
+        for item in inner:
+            if not (item.name == kernel_name or item.name.startswith(kernel_name + "/")):
+                continue
+            if not item.isreg():
+                problems.append(f"{origin}: member {item.name!r} is not a regular file; "
+                                "this procedure states only regular files")
+                continue
+            sha = hashlib.sha256()
+            source = inner.extractfile(item)
+            while True:
+                block = source.read(1 << 20)
+                if not block:
+                    break
+                sha.update(block)
+            found.append((KERNEL_DIR + b"/" + os.fsencode(item.name), item.mode & 0o7777,
+                          item.size, sha.hexdigest()))
+    reader.drain()
+    if reader.size != member.size:
+        problems.append(f"{origin}: read {reader.size} bytes, the set states {member.size}")
+    if not found:
+        problems.append(f"{origin}: no member of the directory {kernel_name}")
+    return reader.sha.hexdigest(), found
+
+
+def read_set(name, kept, kernel_name):
     """Return the records of the members of a set, those of its archive of
-    /etc, and the problems found. The content of the small members of the
-    archive of /etc is stored in the dict kept."""
-    out, inner, problems, nested = [], [], [], None
+    /etc, the members of the kernel archive (base80.tgz only), and the problems
+    found. The content of the small members of the archive of /etc is stored in
+    the dict kept."""
+    out, inner, problems, nested, kernel_members = [], [], [], None, []
     seen = {}
     nested_path = b"/" + NESTED[name].encode() if name in NESTED else None
+    kernel_path = b"/" + KERNEL_ARCHIVE.encode() if name == KERNEL_SET else None
     with tarfile.open(os.path.join(ARCH_DIR, name), "r|gz") as tar:
         for member in tar:
+            if normal(member.name) == kernel_path and member.isreg():
+                member_sha, kernel_members = read_kernel_archive(tar, member, kernel_name, problems)
+                fields = records.record("f", normal(member.name), member.mode & 0o7777,
+                                        member.uid, member.gid, member.size, member_sha)
+                seen[normal(member.name)] = (fields[5], fields[6])
+                out.append(fields + [name])
+                continue
             if normal(member.name) == nested_path and member.isreg():
                 nested = tar.extractfile(member).read()
                 # the archive is also a member of the set: hash its bytes
@@ -162,7 +243,10 @@ def read_set(name, kept):
                 one_member(tar, member, f"{name}:{NESTED[name]}", inner, problems, seen, kept)
     elif name in NESTED:
         problems.append(f"{name} does not contain {NESTED[name]}")
-    return out, inner, problems
+    if name == KERNEL_SET and kernel_path is not None and not any(
+            o[1] == records.encode(kernel_path) for o in out):
+        problems.append(f"{name} does not contain {KERNEL_ARCHIVE}")
+    return out, inner, kernel_members, problems
 
 
 def main():
@@ -176,14 +260,19 @@ def main():
     verify(sets + kernels)
     print("verified against the signed checksum list:", " ".join(sets + kernels))
 
-    ordered, problems, kept = [], [], {}
+    # The directory of the kernel archive that the installer unpacks
+    # (install.sub, lines 2936 and 2991).
+    kernel_name = "GENERIC.MP" if kernel == "bsd.mp" else "GENERIC"
+    ordered, problems, kept, kernel_members = [], [], {}, []
     members_by_set = collections.OrderedDict()
     for name in sets:
-        outer, inner, issues = read_set(name, kept)
+        outer, inner, from_kernel, issues = read_set(name, kept, kernel_name)
         problems += issues
         members_by_set[name] = (len(outer), len(inner))
         ordered += outer + inner
-        print(f"read {name}: {len(outer)} members, {len(inner)} in its archive of /etc")
+        kernel_members += from_kernel
+        print(f"read {name}: {len(outer)} members, {len(inner)} in its archive of /etc"
+              + (f", {len(from_kernel)} of {kernel_name} in its kernel archive" if from_kernel else ""))
 
     # Kernels: the installer writes bsd.mp to /bsd, bsd to /bsd.sp, and
     # bsd.rd to /bsd.rd (install.sub, lines 2990 to 2994). The attributes are
@@ -199,6 +288,21 @@ def main():
         fields = ["f", path, "-", "-", "-", str(os.path.getsize(full)),
                   records.sha256_file(full), "-", "-"]
         ordered.append(fields + [f"{file_name} (installed as {path})"])
+
+    # The kernel archive is unpacked at the end of the installation, after the
+    # kernels are in place (install.sub, lines 3036 to 3041). See the
+    # description at the top for the attributes.
+    relink_dir = [o for o in ordered if o[1] == "/usr/share/relink" and o[0] == "d"]
+    if len(relink_dir) != 1 and kernel_members:
+        problems.append("no single directory /usr/share/relink in the sets: "
+                        "the group of the kernel members is not known")
+    else:
+        group = relink_dir[-1][4]
+        origin = f"{KERNEL_SET}:{KERNEL_ARCHIVE} ({kernel_name})"
+        for path, archive_mode, size, sha in kernel_members:
+            mode = archive_mode & ~SET_ID_BITS & ~INSTALLER_UMASK
+            fields = records.record("f", path, mode, 0, int(group), size, sha)
+            ordered.append(fields + [origin])
 
     # Final state of a path: the last member that the installer extracted.
     occurrences = collections.OrderedDict()
@@ -245,6 +349,10 @@ def main():
         "Order of extraction, as in distrib/miniroot/install.sub, lines 1819 to 1831:",
         "each set; after base80.tgz its var/sysmerge/etc.tgz; after xbase80.tgz its",
         "var/sysmerge/xetc.tgz. The final state of a path is that of the last member.",
+        f"At the end, the directory {kernel_name} of usr/share/relink/kernel.tgz of base80.tgz into",
+        "/usr/share/relink/kernel (install.sub, lines 3036 to 3041), with tar -x without -p as",
+        "root under umask 022: owner 0, the group of /usr/share/relink, the mode of the archive",
+        "without set-ID bits and without the bits of the umask (see 20-reference.py).",
         "",
         f"Reference list: {len(final)} paths, SHA-256 {checksum}",
         "(the list stays in the work area; its format is that of records.py)",
@@ -253,7 +361,8 @@ def main():
         "Members read from the sets: "
         + str(sum(o for o, _ in members_by_set.values()))
         + "; from their archives of /etc: "
-        + str(sum(i for _, i in members_by_set.values())),
+        + str(sum(i for _, i in members_by_set.values()))
+        + f"; from the kernel archive ({kernel_name}): {len(kernel_members)}",
         "",
         "Paths by origin and type (the final state of each path):",
     ]

@@ -1,0 +1,91 @@
+Comparison of state D (VT-027, WP-4)
+
+Reference: 26549 paths, SHA-256 37beb2e22e0fe46fdb1472e4b86cf0c6d6ef2abfe78a67645e11a67b1069a9b0
+Measurement: 27895 objects, 8 notes; the guest reported SHA-256 cca21c0c1aba4f47d12d02ced34c76391f3340d2b27eb55c0c3939eda980322f
+Other start for the check of relinked files: given
+Rules: 24 (validation/vt-027/rules.txt); deviation list: 0 entries
+Patch measurements: 0
+
+Differences: 38
+  mechanism: 35
+  deviation: 0
+  not explained: 3
+Objects that no set contains: 1348 in 32 directories (not classified)
+
+class	path	difference	rule	note
+mechanism	/bsd	mode unstated -> 0700; uid unstated -> 0; gid unstated -> 0; size 33437596 -> 33473972; sha256 ee4eded280fb8e64e0b7ce0b601182f84610f8c220447afb9edef3efe8636033 -> 7f71873e6eafb0bde1a0063edc73c4f6aa0128baa65e0c86366f2a19d503a5a4	K-1	
+mechanism	/bsd.rd	mode unstated -> 0600; uid unstated -> 0; gid unstated -> 0	I-1	
+mechanism	/bsd.sp	mode unstated -> 0600; uid unstated -> 0; gid unstated -> 0	I-2	
+not explained	/etc/fbtab	mode 0644 -> 0666	-	no rule names the path
+mechanism	/etc/group	size 1252 -> 1274; sha256 e8364606d2be5525b62a47ff272ec009d3627b025a88c4a094199a8c2acf7bac -> 8297440655219e9c321174ba5a4b1f4e9eae8b3b02f70a49c0a8f2d9fd3e7995	I-6	
+mechanism	/etc/localtime	mode 0770 -> 0755; target /usr/share/zoneinfo/Canada/Mountain -> /usr/share/zoneinfo/UTC	I-5	
+mechanism	/etc/master.passwd	size 4192 -> 4375; sha256 ccfa390ac4dc16a787c4e00cada4114b390c22b7e5d94042ce71ef39b40efc68 -> 240aea3ae6ba99744e8a3403cd42312f0de3997ef72e9ee06d94225ff0be76ae	I-7	
+mechanism	/etc/motd	size 406 -> 443; sha256 26e34628d5670614db50b408dee91b9855a9bd93a73f4380eddbd96208cee095 -> 82637025eafca66ec7513f9c56105a0a9b62241a97630e090d47f33dcd06d519	F-1	
+mechanism	/etc/passwd	size 3824 -> 3878; sha256 972e7b66ec48505cee4b9228672f5c6518350c7ed0ecc92352984547a963ab65 -> 678e23893ec380b5dc12425560ecad04b4fd54c61908fe0a48859798d5323071	I-8	
+mechanism	/etc/pwd.db	sha256 db5fdb3e5d6791d5a3384cb43418d7539c99a2d2535dec19dd44032db2a68073 -> e43834e661d40ac50a8dece4b21ec59b64358f22d215e1452ddb9c55c28cb928	I-9	
+not explained	/etc/shells	size 258 -> 276; sha256 37ab283b87806bec9270fbbdda344b691c3940f1f9318addfa8a7f56952f0192 -> 33a952ea5af0e3d76fa2503739d458de189815587a3e7a55d88b59d445a276c8	-	no rule names the path
+mechanism	/etc/spwd.db	sha256 ee19ec5ffcf911cf73dcd70b1b4898005a6489e690299d01cb6abd9d609c93ce -> a2d6c5b5ae406c9c54b19061687103a79bd4f5b4d3121a761b0e4b9b3ccacf84	I-10	
+mechanism	/usr/bin/ssh-agent	size 544968 -> 544952; sha256 5c114ff9c15334ea7799d5b0181c1876d124d670b97631c869a0ee559bda0a59 -> a589a702e5ce0a3b55251bb5b8daa5c3327905c00dd2382a869b1a2e43f9cb8e	L-3	
+mechanism	/usr/lib/libc.so.104.0	sha256 71b42e896a5b8c7edb7513d26e3a1e28db152a4deb772fd2a287f91c622bb39c -> f61830d75612e0582c62b857f1d6ed818e83a7bb4433a12b4451ba1fb99f00e7	L-2	
+mechanism	/usr/lib/libcrypto.so.57.2	size 7532584 -> 7532536; sha256 cef7f9ab0695972a4b8637ae833db99df366353fd17124a2b6aa723b653ef754 -> aca6b4c5dd431c0c663395c035b6062429125eba8a34022026dfaf5454488335	L-2	
+mechanism	/usr/libexec/ld.so	size 347256 -> 343616; sha256 19720c7f2b655ed663d0dab4c8072980950b47ab3e39ed0531c07f5b9ef774e7 -> c2aaa124638095820ca0b115132c345a330e72ae5c766dd605d9259076f31811	L-1	
+mechanism	/usr/libexec/smtpd-ca	sha256 6018976328caf87673c81c6b641aa11e80a3b611b5e236fd6231381db1ff5320 -> b69df42fbe8be797bea972d69479f07449e427c704f4ab97cc98a0e5974d1e2e	L-3	
+mechanism	/usr/libexec/smtpd-control	size 508816 -> 508800; sha256 40f9d8a7024b96c1041756ba78e789af9f29763527865170cc0d7a80b0fad57c -> 986f88248f39bc9bc213994e2b61bca06e174e0b5f1426054c8e59d8d1f9d042	L-3	
+mechanism	/usr/libexec/smtpd-dispatcher	size 508816 -> 508824; sha256 e8e97b2b552820623d26a940939dc9f9fed92e011acb4fa22497e2eb989138a8 -> 8ad8cd3bea5f5f2dda7eb90926010ed819f4e221885b05b11d170004677ed1fa	L-3	
+mechanism	/usr/libexec/smtpd-lka	size 508832 -> 508816; sha256 022721cc4269bbd05b804623ba0c83d456c3c0f184e4be11bd943bbce39a675a -> 5ab1c00b8ecffac8d0391cdecf0400cac57d970eddbfe8cc9555817f49c5a685	L-3	
+mechanism	/usr/libexec/smtpd-queue	size 508848 -> 508856; sha256 4d974451a3d20b8c4e025a17f25295b9485a7339dc10540208632cd2498ccd31 -> e22e4116ca928d756f3ab1e24d5eb3b20d2c3611597c15cba8e708fb248a97c2	L-3	
+mechanism	/usr/libexec/smtpd-scheduler	sha256 eb2f7d944528e105a0b9102af7cef3961490af290ca84b8a5cab8b1fdbdd7edb -> 2ad5fd514068a83aa11181cd3ffb340199e143b294cf45c92dd73bc2efd7f706	L-3	
+mechanism	/usr/libexec/sshd-auth	size 1158736 -> 1158768; sha256 096f56ca8e81d9b1712f6e31168407a0da6626357a4fabce4bf3bbf6d1c08d20 -> ad2338a8e9be084b02972b4d61a0839ed8d34d85c12cf1af3bcf796f7b3cda69	L-3	
+mechanism	/usr/libexec/sshd-session	size 1210384 -> 1210400; sha256 8f42634fdc4ca1e43cdba71f99c3d12c875e8a2afdf851ccabaf7c627b1cc43f -> 556c211da60dc0693d15b0167b8cd76fc2a9c532b4dc59853016d2dea5f135a6	L-3	
+mechanism	/usr/sbin/httpd	sha256 bc956651185b24474ab55fd31616c88bc06b1af563e0a3c8abb7cb8ff7ff15d5 -> b7ef6db0bd114aed53f062a7c51a197133ccd173c5dfef03f463aedc2925d3a5	L-3	
+mechanism	/usr/sbin/smtpd	size 508736 -> 508728; sha256 6c4a90e8e2dc58ceb9fe29db6f39da91daa75218c5b418eeed33c4000c5fc9a8 -> d4a101def00a100471cfc2b90ba2da8b58a8f39deb32fcbebd3daca9931555e4	L-3	
+mechanism	/usr/sbin/sshd	size 673904 -> 673896; sha256 455c8a89f5a7b206082e181edc68b42849919ad7d9aa2aee3eb2f199d9b402ef -> 980783f64140c28309102da18337320c71f15beb4452831d53613b2cd1493266	L-3	
+not explained	/usr/share/misc/birthtoken	absent in the measurement	-	no rule names the path
+mechanism	/usr/share/relink/kernel	mode 0755 -> 0700	I-3	
+mechanism	/usr/share/relink/kernel.tgz	absent in the measurement	I-4	
+mechanism	/usr/share/relink/kernel/GENERIC.MP/gap.o	mode 0640 -> 0660; size 19208 -> 14728; sha256 321e8d798a36e2ca9266bfc9a13dedf07a8df3e920b8bb5fd2da16eb0625bf96 -> 431fbbb103041bb501503a3a5c7ab8852f6eca8d72cd61837ef6ca860f5e67e3	K-2	
+mechanism	/var/cron/log	size 0 -> 109; sha256 e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855 -> 5e6bfd1c4320ae0957b422764289bcc5d05904eb4f7f154aa057f1ab43ed3f78	P-2	
+mechanism	/var/log/authlog	size 0 -> 108; sha256 e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855 -> 4a00bc69a1f76923a888cdb07d2a304c677240befdf08f6c20490eca6e646465	P-1	
+mechanism	/var/log/daemon	size 0 -> 841; sha256 e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855 -> b35fc2fc12fa5182b9c5d8a294d29fbad937f3d66de05266929149cf7f4f16b7	P-3	
+mechanism	/var/log/lastlog	size 0 -> 272; sha256 e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855 -> 56a3067fdd5b77bc8b6dfbfe74e6012fd33ef97f77d167ffd48d3e13c14309a9	P-6	
+mechanism	/var/log/maillog	size 0 -> 2103; sha256 e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855 -> c2b56fc2e61b3ed8954a26c78129011a4b17c1fca57163b63b99524c074e0793	P-5	
+mechanism	/var/log/messages	size 0 -> 19944; sha256 e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855 -> f875bc254891aa3ae0479781862e6009406f6bdd0e8ec7d725390fe432cb7d48	P-4	
+mechanism	/var/log/wtmp	size 0 -> 1824; sha256 e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855 -> 93614898cb7db3c8b8cb47f4b08f974d29acf4c5804fb3cf3454aac05ffb7fb5	P-7	
+
+Rules that accepted no difference in this state: S-1
+
+Result: FAILED
+
+Objects that no set contains, by directory (the list of the objects is in the work area): 32 directories
+  2	/
+  1182	/dev
+  8	/dev/dri
+  64	/dev/fd
+  4	/dev/fido
+  4	/dev/ujoy
+  9	/etc
+  1	/etc/iked
+  1	/etc/iked/private
+  1	/etc/isakmpd
+  1	/etc/isakmpd/private
+  8	/etc/ssh
+  1	/home
+  7	/home/tester
+  1	/home/tester/.ssh
+  1	/root
+  5	/tmp
+  1	/tmp/run
+  1	/tmp/run/user
+  1	/tmp/sndio
+  3	/usr
+  1	/usr/libexec
+  1	/usr/share/relink/kernel
+  4	/usr/share/relink/kernel/GENERIC.MP
+  6	/var/db
+  9	/var/db/acpi
+  1	/var/db/dhcpleased
+  1	/var/log
+  1	/var/mail
+  9	/var/run
+  6	/var/run/rc.d
+  3	/var/spool/smtpd/queue

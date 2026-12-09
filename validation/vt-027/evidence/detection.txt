@@ -1,0 +1,28 @@
+Detection of three deliberate changes (VT-027, WP-7)
+
+Run D: state A, started with writes that do not reach the disk image, and in it
+  content of /etc/shells: one line appended
+  mode of /etc/fbtab: 0666
+  /usr/share/misc/birthtoken removed
+No rule names these files. One measurement was made after the changes.
+Reference list: 37beb2e22e0fe46fdb1472e4b86cf0c6d6ef2abfe78a67645e11a67b1069a9b0
+Measurement: cca21c0c1aba4f47d12d02ced34c76391f3340d2b27eb55c0c3939eda980322f (SHA-256 of its lines)
+
+Comparison 1: with the deviation list of the project (empty)
+  exit status 1
+  /etc/shells: not explained (size 258 -> 276; sha256 37ab283b87806bec9270fbbdda344b691c3940f1f9318addfa8a7f56952f0192 -> 33a952ea5af0e3d76fa2503739d458de189815587a3e7a55d88b59d445a276c8)
+  /etc/fbtab: not explained (mode 0644 -> 0666)
+  /usr/share/misc/birthtoken: not explained (absent in the measurement)
+  other differences that are not explained: 0
+
+Comparison 2: with a deviation list that registers the change of /etc/shells
+  deviation list used:
+    # deviation list of the detection test, VT-027, WP-7
+    /etc/shells	size=276,sha256=33a952ea5af0e3d76fa2503739d458de189815587a3e7a55d88b59d445a276c8	line appended by run D to test the detection	WP-7 of H-001-03
+  exit status 1
+  /etc/shells: deviation
+  /etc/fbtab: not explained
+  /usr/share/misc/birthtoken: not explained
+  other differences that are not explained: 0
+
+Result: the procedure reports all three changes and fails; a registered change is reported as a deviation and the other two still fail

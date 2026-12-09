@@ -1,0 +1,9 @@
+# VT-027, WP-4: a file that an installed patch holds, with the content of the sets
+# Comparison of a copy of B1-1 (state B) in which the record of /usr/lib/libssl.so.60.2
+# is replaced by the record of the reference. exit status: 1
+Differences: 140 (of them 1 with the attributes of the sets where a patch brings other ones)
+  mechanism: 139
+  deviation: 0
+  not explained: 1
+not explained	/usr/lib/libssl.so.60.2	has the attributes of the file sets; the newest installed patch that holds it (P-013_libressl) has other ones	-	no rule of kernel or library relinking names the path
+Result: FAILED

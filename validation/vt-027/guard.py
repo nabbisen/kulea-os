@@ -4,10 +4,10 @@
 usage: python3 -I validation/vt-027/guard.py LABEL -- COMMAND [ARGUMENT...]
 
 Before the start, the guard waits until the load average of one minute is not
-above the number of processors (the host is not saturated), and until the
-temperature of the host is below the stop limit. The run itself has the lowest
-priority, so that it takes only what others leave. It starts the command at the lowest scheduling priority
-(nice -n 19, ionice -c 3). While the command runs, it reads the temperature
+above half the number of processors (a rule of the project owner), and until
+the temperature of the host is below the stop limit. It starts the command at
+the lowest scheduling priority (nice -n 19, ionice -c 3), so that it takes only
+what others leave. While the command runs, it reads the temperature
 every few seconds. At 85 degrees Celsius it stops the whole process group of
 the command, and it continues the group when the temperature is below 70.
 A stopped group also stops the clocks of the command: the command must not
@@ -75,7 +75,7 @@ def main():
         print("guard: the host reports no temperature: cannot guard", file=sys.stderr)
         return 125
 
-    limit = float(os.cpu_count() or 1)
+    limit = (os.cpu_count() or 1) / 2
     waited = 0
     while os.getloadavg()[0] > limit:
         if waited >= LOAD_WAIT:

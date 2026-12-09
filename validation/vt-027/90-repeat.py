@@ -12,18 +12,21 @@ usage: python3 -I validation/vt-027/90-repeat.py [options] KIND STATE REFERENCE 
   --patches FILE...  patch measurements (not needed by the rules used here)
   --evidence NAME    write validation/vt-027/evidence/NAME.txt
 
-Both measurements are read as they are. The paths of the objects must be the
-same. Every object whose attributes differ must be named by a rule of
-rules.txt that is made for the case:
+Both measurements are read as they are. The procedure judges the paths of
+the reference list, as the comparison with the file sets does. Each of them
+must be in both measurements or in neither, and each one whose attributes
+differ must be named by a rule of rules.txt that is made for the case:
 
   session: only the rules of a "running program": a program that writes while
            the system runs
   start:   also the rules of "kernel relinking", "library relinking" and
-           "first start", because rc(8) relinks the kernel and the libraries
+           "start script", because rc(8) relinks the kernel and the libraries
            at every start and writes the files of the start
 
 and the rule must allow the attributes that differ and pass its checks that do
-not need the reference. Exit status 1 if a difference is not explained.
+not need the reference. Objects that the reference does not hold are listed
+when they differ or are in one measurement only, and not judged (review of
+H-001-03, R-4). Exit status 1 if a difference is not explained.
 """
 
 import argparse
@@ -43,7 +46,7 @@ spec.loader.exec_module(compare70)
 
 PERMITTED = {
     "session": {"running program"},
-    "start": {"running program", "kernel relinking", "library relinking", "first start"},
+    "start": {"running program", "kernel relinking", "library relinking", "start script"},
 }
 NAMES = compare70.NAMES
 
@@ -71,19 +74,28 @@ def main():
                             compare70.read_response(args.response),
                             args.reference[:-4] + "-etc")
     rules = compare70.load_rules(args.rules)
+    compare70.check_rule_paths(rules, reference)
     by_path = collections.defaultdict(list)
     for rule in rules:
         for path in compare70.rule_paths(rule, reference, patches):
             by_path[path].append(rule)
 
-    only_first = sorted(set(first.objects) - set(second.objects))
-    only_second = sorted(set(second.objects) - set(first.objects))
+    only_first = sorted(set(first.objects) - set(second.objects), key=records.decode)
+    only_second = sorted(set(second.objects) - set(first.objects), key=records.decode)
+    outside = []            # objects that the reference does not hold: listed, not judged
+    for label_, paths in (("only in the first", only_first), ("only in the second", only_second)):
+        outside += [(records.decode(p).decode("latin-1"), label_) for p in paths if p not in reference]
+    only_first = [p for p in only_first if p in reference]
+    only_second = [p for p in only_second if p in reference]
     rows, counts = [], collections.Counter()
     for path in sorted(set(first.objects) & set(second.objects), key=records.decode):
         a, b = first.objects[path], second.objects[path]
         if a == b:
             continue
         attributes = [name for name in compare70.COMPARED if a[compare70.INDEX[name]] != b[compare70.INDEX[name]]]
+        if path not in reference:
+            outside.append((records.decode(path).decode("latin-1"), ", ".join(attributes)))
+            continue
         rule_id, reason = compare70.classify_pair(by_path.get(path, []), ctx, path, attributes,
                                                   PERMITTED[args.kind])
         klass = "mechanism" if rule_id else "not explained"
@@ -109,11 +121,14 @@ def main():
         f"Rules: {len(rules)}; mechanisms that may change a file between these measurements: "
         + ", ".join(sorted(PERMITTED[args.kind])),
         "",
-        f"Paths only in the first: {len(only_first)}; only in the second: {len(only_second)}",
-        f"Objects with different attributes: {len(rows)}",
-        f"  explained by a rule: {counts['mechanism']}"
+        "Paths of the reference (judged):",
+        f"  only in the first: {len(only_first)}; only in the second: {len(only_second)}",
+        f"  with different attributes: {len(rows)}",
+        f"    explained by a rule: {counts['mechanism']}"
         + ("".join(f"; {n} by {m}" for m, n in sorted(by_mechanism.items()))),
-        f"  not explained: {counts['not explained']}",
+        f"    not explained: {counts['not explained']}",
+        f"Objects that the reference does not hold and that differ or are in one measurement only "
+        f"(listed below, not judged): {len(outside)}",
         "",
         "class\tpath\tattributes that differ\trule\tnote",
     ]
@@ -121,6 +136,9 @@ def main():
     for label_, paths in (("only in the first", only_first), ("only in the second", only_second)):
         for path in paths:
             lines.append(f"not explained\t{records.decode(path).decode('latin-1')}\t{label_}\t-\t")
+    if outside:
+        lines += ["", "Objects that the reference does not hold (not judged):", "path\tattributes that differ"]
+        lines += [f"{path}\t{what}" for path, what in outside]
     lines += ["", "Result: " + ("FAILED" if failed else "the measurements agree, except for objects that a rule explains")]
     print("\n".join(lines))
     if args.evidence:

@@ -8,11 +8,15 @@ immediately before the files were read.
 Order of extraction, as in distrib/miniroot/install.sub, lines 1819 to 1831:
 each set; after base80.tgz its var/sysmerge/etc.tgz; after xbase80.tgz its
 var/sysmerge/xetc.tgz. The final state of a path is that of the last member.
+At the end, the directory GENERIC.MP of usr/share/relink/kernel.tgz of base80.tgz into
+/usr/share/relink/kernel (install.sub, lines 3036 to 3041), with tar -x without -p as
+root under umask 022: owner 0, the group of /usr/share/relink, the mode of the archive
+without set-ID bits and without the bits of the umask (see 20-reference.py).
 
-Reference list: 24062 paths, SHA-256 a4b71f0682b475c7b549d2a56f97469c5431e239541e31dd4dc2511bf74099ab
+Reference list: 26549 paths, SHA-256 37beb2e22e0fe46fdb1472e4b86cf0c6d6ef2abfe78a67645e11a67b1069a9b0
 (the list stays in the work area; its format is that of records.py)
 Content kept for the checks of rules: 91 members of the two archives of /etc (work area, reference/vt027-a-etc)
-Members read from the sets: 23950; from their archives of /etc: 118
+Members read from the sets: 23950; from their archives of /etc: 118; from the kernel archive (GENERIC.MP): 2487
 
 Paths by origin and type (the final state of each path):
   base80.tgz: 7397 (d 708, f 6675, l 14)
@@ -28,6 +32,7 @@ Paths by origin and type (the final state of each path):
   bsd.rd (installed as /bsd.rd): 1 (f 1)
   bsd.mp (installed as /bsd): 1 (f 1)
   bsd (installed as /bsd.sp): 1 (f 1)
+  base80.tgz:usr/share/relink/kernel.tgz (GENERIC.MP): 2487 (f 2487)
 
 Paths that occur more than once: 9; with different attributes: 0.
 The final state of a path is that of its last occurrence, because the installer
