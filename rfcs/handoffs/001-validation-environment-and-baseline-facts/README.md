@@ -7,7 +7,7 @@ The Handoffs are carried out in the order of the RFC, section 13. A Handoff is a
 | Handoff | Content |
 |---|---|
 | [H-001-01](./H-001-01-work-area-and-installation-rig.md) | Work area, verified copy of OpenBSD 8.0, and unattended installation in the test rig |
-| H-001-02 | Re-verification of release facts (VT-039). Not issued yet. |
+| [H-001-02](./H-001-02-release-facts.md) | Re-verification of release facts (VT-039) |
 | H-001-03 | Base conformance procedure (VT-027). Not issued yet. |
 | H-001-04 | Graphical session and fault injection in the test rig. Not issued yet. |
 | H-001-05 | Build host. Not issued yet. |
