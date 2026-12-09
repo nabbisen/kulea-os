@@ -6,6 +6,20 @@ No kulea OS software has been released.
 
 ## Documentation baseline
 
+### 1.0.1 (2026-12-09)
+
+Corrections of facts after validation task VT-039, which checked the facts taken from OpenBSD development trees against the OpenBSD 8.0 release (`validation/vt-039/record.md`, section 9). They are made under RFC 001, section 14. No requirement and no decision is changed.
+
+- KOS-REF-02 (1.0.1): each of the 254 entries that were read from development trees states the result of the check against OpenBSD 8.0. The claims of 20 entries are corrected or completed. Section 3 states that the verification was made.
+- KOS-REQ-03 (1.0.1), ADR-0031: the amd64 and i386 kernels of OpenBSD 8.0 contain read-only NTFS code. Whether the default configuration then mounts NTFS storage is left to VT-021.
+- KOS-ARC-07 (1.0.1): `ifconfig(8)` of OpenBSD 8.0 accepts three key management values.
+- KOS-ARC-04 (1.0.1), ADR-0024: the Orca port of OpenBSD 8.0 builds no component with the Rust toolchain.
+- KOS-ARC-05 (1.0.1), KOS-ARC-02 (1.0.1), ADR-0012: the installation script of the release is revision 1.1292, with the same question texts.
+- ADR-0006, ADR-0007, ADR-0021: versions and counts of the ports tree of the release (Go 1.27.1, GTK 4.22.5, 125 ports that use the cargo module, 370 registry entries, base identifiers 0 to 121).
+- ADR-0008: the patches of the polkit port and the file modes of the authentication programs.
+- ADR-0010, ADR-0011: one packaged greeter is described as listing X11 and Wayland sessions; no port documents the configuration.
+- ADR-0016, KOS-SEC-03 (1.0.1): the sound servers in the ports tree of OpenBSD 8.0, and the result of VT-039 for the video device nodes: only root can open them.
+
 ### 1.0.0 (2026-12-08)
 
 - The project owner approved the documentation baseline: 37 documents and 32 Architecture Decision Records.

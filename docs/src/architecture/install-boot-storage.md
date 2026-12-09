@@ -3,9 +3,9 @@
 | Field | Value |
 |---|---|
 | Document ID | KOS-ARC-05 |
-| Version | 1.0.0 |
+| Version | 1.0.1 |
 | Status | Approved by the project owner on 2026-12-08 |
-| Date | 2026-12-08 |
+| Date | 2026-12-09 |
 
 ## 1. Purpose
 
@@ -131,7 +131,7 @@ The back end runs the script in a way that leaves the script and its programs un
 
 1. **File tree.** The installer file tree is taken from the `bsd.rd` of the set directory after its checksum has been compared with the signed checksum list. Its RAM disk image is extracted with `rdsetroot(8)` and copied, with its device nodes, into a memory filesystem ([S-MAN-RDSETROOT]). The back end adds the two working directories that the profile of the RAM disk creates before it starts the script, the response file, and the layout template ([S-SRC-DOT-PROFILE]). It changes no file of the tree.
 2. **Invocation.** The script is started in a changed root with its unattended option and the response file. In this form it copies the response file to its working directory, performs the installation, creates its completion marker, and returns to the caller. The restart that follows an unattended installation belongs to another form of invocation and does not occur ([S-SRC-INSTALL-SUB]).
-3. **Response file.** The response file answers every question explicitly. The table lists the answers by source. The question texts are those of revision 1.1294 of the script and of its amd64 part ([S-SRC-INSTALL-SUB], [S-SRC-INSTALL-MD-AMD64]). The authoritative list is an output of VT-001 and is maintained with entry UI-01 of the upstream interface inventory ([KOS-ARC-02](openbsd-integration.md), section 7).
+3. **Response file.** The response file answers every question explicitly. The table lists the answers by source. The question texts are those of revision 1.1294 of the script, which revision 1.1292 of the release has unchanged, and of its amd64 part ([S-SRC-INSTALL-SUB], [S-SRC-INSTALL-MD-AMD64]). The authoritative list is an output of VT-001 and is maintained with entry UI-01 of the upstream interface inventory ([KOS-ARC-02](openbsd-integration.md), section 7).
 
 | Subject of the question | Answer | Source |
 |---|---|---|

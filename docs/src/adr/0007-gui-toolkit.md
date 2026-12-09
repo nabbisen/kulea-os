@@ -17,7 +17,7 @@ The component inventory contains six graphical programs: the Installer, the Setu
 The following facts bear on the decision. None of them was observed on OpenBSD: no toolkit was built or run in preparing this record.
 
 1. The default desktop profile is Xfce on X11 (ADR-0009). The Xfce libraries are built on GTK 3, and the roadmap for Xfce 4.22 names GTK 3 as the toolkit of that release ([S-PORTS-XFCE], [S-XFCE-RELEASES]).
-2. GTK 3 (3.24.52) and GTK 4 (4.24.2) are official packages. Both are built with the X11 and the Wayland libraries. The GTK 3 package depends on the AT-SPI service and links its bridge. The GTK 4 port names no dependency on the AT-SPI package, and it builds GTK without the test suite of GTK ([S-PORTS-GTK]).
+2. GTK 3 (3.24.52) and GTK 4 (4.22.5 in the ports tree of the release) are official packages. Both are built with the X11 and the Wayland libraries. The GTK 3 package depends on the AT-SPI service and links its bridge. The GTK 4 port names no dependency on the AT-SPI package, and it builds GTK without the test suite of GTK ([S-PORTS-GTK]).
 3. GTK documents that its accessibility layer uses "AT-SPI on Linux/BSD", and that input methods are attached through an input method interface with loadable modules ([S-GTK-A11Y], [S-GTK-IM]).
 4. The AT-SPI service, the Orca screen reader, a speech service, and a synthesizer are packaged. The input method frameworks fcitx5 and IBus are packaged, each with a module for GTK 4 ([S-PORTS-A11Y], [S-PORTS-INPUTMETHODS]).
 5. Eight ports build programs with the Rust bindings for GTK 4 through the cargo module, and the package index of OpenBSD 8.0 contains a package from each for amd64 and aarch64 ([S-PORTS-GTK-RS-APPS]).

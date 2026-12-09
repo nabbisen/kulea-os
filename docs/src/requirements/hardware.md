@@ -3,9 +3,9 @@
 | Field | Value |
 |---|---|
 | Document ID | KOS-REQ-03 |
-| Version | 1.0.0 |
+| Version | 1.0.1 |
 | Status | Approved by the project owner on 2026-12-08 |
-| Date | 2026-12-08 |
+| Date | 2026-12-09 |
 
 ## 1. Purpose
 
@@ -98,7 +98,7 @@ The following functions are not provided by the baseline release on any platform
 | 802.11ax operation | Basic 802.11ax support was added to the wireless stack in OpenBSD 7.9. The driver for current Intel adapters states that it supports none of the 802.11ax capabilities of the adapters, which therefore operate in 802.11ac mode or lower. | [S-OB-79], [S-MAN-IWX] |
 | USB4 and Thunderbolt device tunnelling | The host interface driver does not implement a connection manager. | [S-MAN-NHI] |
 | Fingerprint readers | The source tree contains no driver. | [S-SRC-TREE] |
-| NTFS and exFAT in the kernel | Not part of the kernel of the baseline release. NTFS is accessed with a packaged FUSE driver. exFAT is not supported in the default configuration (FR-FIL-004, ADR-0031). | [S-SRC-KERNCONF], [S-PORTS-FUSE] |
+| NTFS with write access and exFAT in the kernel | Not part of the kernel of the baseline release. Its amd64 kernel contains read-only NTFS code, and its arm64 kernel contains none. NTFS is accessed with a packaged FUSE driver. exFAT is not supported in the default configuration (FR-FIL-004, ADR-0031). | [S-SRC-KERNCONF], [S-PORTS-FUSE] |
 
 ## 6. Reference machines
 

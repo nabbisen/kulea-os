@@ -3,9 +3,9 @@
 | Field | Value |
 |---|---|
 | Document ID | KOS-ARC-02 |
-| Version | 1.0.0 |
+| Version | 1.0.1 |
 | Status | Approved by the project owner on 2026-12-08 |
-| Date | 2026-12-08 |
+| Date | 2026-12-09 |
 
 ## 1. Purpose
 
@@ -187,7 +187,7 @@ Each entry names the interface, the component that depends on it, the source in 
 
 | ID | Interface | Depends on it | Verified in | Conformance test |
 |---|---|---|---|---|
-| UI-01 | Text of the questions of the installation script and the form of their answers, including the questions of the machine-dependent part. The response file is matched against the question text. | KC-02, documented answers of the standard installer path | [S-SRC-INSTALL-SUB] revision 1.1294, [S-SRC-INSTALL-MD-AMD64], [S-SRC-INSTALL-MD-ARM64], [S-MAN-AUTOINSTALL] | The question strings are extracted from the script of the new baseline and compared with the recorded list. An unattended installation with each reference response file completes in a virtual machine, and the answer log of the script shows the expected sequence with no question answered by default unintentionally. |
+| UI-01 | Text of the questions of the installation script and the form of their answers, including the questions of the machine-dependent part. The response file is matched against the question text. | KC-02, documented answers of the standard installer path | [S-SRC-INSTALL-SUB] revision 1.1292 of the release, [S-SRC-INSTALL-MD-AMD64], [S-SRC-INSTALL-MD-ARM64], [S-MAN-AUTOINSTALL] | The question strings are extracted from the script of the new baseline and compared with the recorded list. An unattended installation with each reference response file completes in a virtual machine, and the answer log of the script shows the expected sequence with no question answered by default unintentionally. |
 | UI-02 | Invocation of the script in unattended mode with a response file, its working paths (`/tmp/ai`, `/tmp/i`, `/mnt`, `/mnt2`), its completion marker, its exit behavior, its effects on the running system (host name, console keyboard encoding, loopback interface, swap partition of the target), and the hardware information that it takes from the messages of the running kernel. | KC-02 | [S-SRC-INSTALL-SUB], [S-SRC-DOT-PROFILE], [S-SRC-VGA-APERTURE] | A run with a valid response file ends with the marker present and control returned to the caller. A run with an injected failure ends without the marker. The list of effects on the running system recorded by VT-001 is compared with the script of the new baseline. |
 | UI-03 | Content of the installer RAM disk: the file tree obtained from `bsd.rd` with `rdsetroot(8)` and the programs that the script calls from it. | KC-02 | [S-MAN-RDSETROOT], [S-SRC-RAMDISK-AMD64] | The tree is extracted from the `bsd.rd` of the new baseline, and the list of its files is compared with the recorded list. |
 | UI-04 | Site set handling: the set name `siteNN.tgz`, its extraction after all other sets, the execution of `/install.site` in the installed system, the failure of the installation when that script ends with a non-zero status, and the questions asked for a set that the signed checksum list does not contain. | KC-02, KC-12, KC-17 | [S-SRC-INSTALL-SUB], [S-MAN-INSTALL-SITE] | An installation with the site set runs `install.site` exactly once after the sets, and the two answers that admit the site set match no question about an official set. An installation whose site script ends with a non-zero status ends without the completion marker. |

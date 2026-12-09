@@ -3,9 +3,9 @@
 | Field | Value |
 |---|---|
 | Document ID | KOS-ARC-07 |
-| Version | 1.0.0 |
+| Version | 1.0.1 |
 | Status | Approved by the project owner on 2026-12-08 |
-| Date | 2026-12-08 |
+| Date | 2026-12-09 |
 
 ## 1. Purpose
 
@@ -391,7 +391,7 @@ VT-024 loads the ruleset on a test system and establishes:
 
 ### 6.1 Security modes
 
-The wireless stack of the baseline release supports networks without encryption and networks with a pre-shared key. The key management values that `ifconfig(8)` accepts are `psk`, `sha256-psk`, `802.1x`, and `sha256-802.1x`, and the default protocol version is `wpa2` ([S-MAN-IFCONFIG]). The key exchange of WPA3-Personal (SAE) is not implemented. The scan output only reports it ([S-SRC-NET80211], [S-SRC-IFCONFIG-WLAN]). The driver manuals state that enterprise networks require the packaged `wpa_supplicant` ([S-MAN-IWX], [S-PORTS-WPA-SUPPLICANT]).
+The wireless stack of the baseline release supports networks without encryption and networks with a pre-shared key. The key management values that `ifconfig(8)` accepts are `psk`, `sha256-psk`, and `802.1x`, and the default protocol version is `wpa2` ([S-MAN-IFCONFIG]). The key exchange of WPA3-Personal (SAE) is not implemented. The scan output only reports it ([S-SRC-NET80211], [S-SRC-IFCONFIG-WLAN]). The driver manuals state that enterprise networks require the packaged `wpa_supplicant` ([S-MAN-IWX], [S-PORTS-WPA-SUPPLICANT]).
 
 The network panel derives the security type of each network from the fields of the scan result and treats it as follows (FR-NET-002, FR-NET-003, FR-NET-007).
 

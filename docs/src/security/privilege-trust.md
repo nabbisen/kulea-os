@@ -3,9 +3,9 @@
 | Field | Value |
 |---|---|
 | Document ID | KOS-SEC-03 |
-| Version | 1.0.0 |
+| Version | 1.0.1 |
 | Status | Approved by the project owner on 2026-12-08 |
-| Date | 2026-12-08 |
+| Date | 2026-12-09 |
 
 ## 1. Purpose
 
@@ -363,7 +363,7 @@ The mechanism requires that the display manager configuration of the profile (KO
 
 A desktop profile with another display manager provides the same session record through programs that its display manager runs as root. This is a condition for offering such a profile ([KOS-ARC-01](../architecture/system.md), section 8).
 
-**Video devices.** ADR-0016, section 6, rule 6, gives the local session user access to the video devices while video recording is turned on, and gives it to no other account. Whether the device nodes of OpenBSD 8.0 allow this without a change is recorded by VT-039. If only root can open them, the startup program gives the device nodes to the account of the session when `kern.video.record` has the value 1, the reset program and the setup program return them to root, and OP-35 and OP-21 with the device class `video` change the ownership for the running session, in the way the scripts of the base system treat the console and the graphics devices ([S-XENOCARA-XENODM]). This extension of the two programs and of the two operations is specified in this section after VT-039 and before gate G1. Until then FR-SEC-004 is not shown to be met for cameras.
+**Video devices.** ADR-0016, section 6, rule 6, gives the local session user access to the video devices while video recording is turned on, and gives it to no other account. VT-039 found that on OpenBSD 8.0 only root can open the device nodes (record of VT-039, section 6.4). The startup program therefore gives the device nodes to the account of the session when `kern.video.record` has the value 1, the reset program and the setup program return them to root, and OP-35 and OP-21 with the device class `video` change the ownership for the running session, in the way the scripts of the base system treat the console and the graphics devices ([S-XENOCARA-XENODM]). This extension of the two programs and of the two operations is specified in this section after VT-039 and before gate G1. Until then FR-SEC-004 is not shown to be met for cameras.
 
 ### 6.3 Limits
 

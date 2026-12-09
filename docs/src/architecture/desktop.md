@@ -3,9 +3,9 @@
 | Field | Value |
 |---|---|
 | Document ID | KOS-ARC-04 |
-| Version | 1.0.0 |
+| Version | 1.0.1 |
 | Status | Approved by the project owner on 2026-12-08 |
-| Date | 2026-12-08 |
+| Date | 2026-12-09 |
 
 ## 1. Purpose
 
@@ -121,7 +121,7 @@ The following constraints of the desktop upstreams and of their OpenBSD packages
 4. Xfce session actions for shutdown and restart work either through membership in the `_shutdown` group or through ConsoleKit2, polkit, and the system message bus. The port documentation ties suspend from the session dialog to ConsoleKit2 and polkit ([S-PORTS-XFCE]). The upstream documentation states: "The Xfce Desktop requires an active ConsoleKit session to function properly." ([S-XFCE-SESSION-DOCS]).
 5. Every packaged graphical login manager other than `xenodm(1)` authenticates through OpenPAM ([S-PORTS-DISPLAY-MANAGERS]).
 6. A Wayland session requires kernel mode setting with hardware acceleration for niri, and the device access model for such sessions changed in the base system after the 8.0 release ([S-NIRI-WIKI], [S-SRC-LOGIN-WSCONS]).
-7. The Orca screen reader is not a dependency of Xfce. The speech service is a separate package that Orca does not depend on. The Orca port builds one component with the Rust toolchain, which limits it to the architectures of that toolchain ([S-PORTS-A11Y], [S-PORTS-ARCH-DEFINES]).
+7. The Orca screen reader is not a dependency of Xfce. The speech service is a separate package that Orca does not depend on. The Orca port of the baseline release, version 50.2, builds no component with the Rust toolchain. The port of the development tree, version 51.2, builds one, which limits that version to the architectures of the toolchain ([S-PORTS-A11Y], [S-PORTS-ARCH-DEFINES]).
 8. The packaged fcitx5 is version 5.1.11 and is built without Wayland support. The packaged IBus is 1.5.34 in the 8.0 release. The Mozc engine has no port ([S-PORTS-INPUTMETHODS], [S-MIR-80-PKG-AMD64]).
 9. Official packages install their system-wide default files as samples under `/etc/xdg`. A kulea package cannot install a file at the same path (NFR-CMP-004), so the defaults of a profile are delivered in a directory of their own (section 3.3).
 
