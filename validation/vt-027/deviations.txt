@@ -1,0 +1,16 @@
+# VT-027 deviation list, version 1
+#
+# A deviation is a difference between the installed system and the file sets
+# that the project has looked at and registered. This list is empty: no
+# difference is registered.
+#
+# One entry per line, four fields separated by one tab:
+#   path  values  reason  decision
+# values    the attributes that differ and the measured value of each, as
+#           attribute=value separated by commas (absent=yes for a missing
+#           path). The entry matches a difference only when exactly these
+#           attributes differ and have these values.
+# reason    why the difference exists
+# decision  where the project decided to accept it
+#
+# An entry that matches no difference fails the procedure.

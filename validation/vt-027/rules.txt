@@ -1,0 +1,49 @@
+# VT-027 rules, version 1
+#
+# One rule per line, seven fields separated by one tab:
+#   id  mechanism  path  attributes  checks  source  note
+#
+# mechanism   kernel relinking, library relinking, installer, first start,
+#             running program, syspatch, sysmerge
+# path        one path, or "pattern:NAME" when the mechanism itself works on a
+#             pattern. The note of such a rule says what the pattern is.
+# attributes  the attributes that the mechanism changes and that the rule
+#             allows to differ: absent, type, mode, uid, gid, size, sha256,
+#             target. A difference in any other attribute is not explained.
+# checks      what the procedure checks before it accepts a difference, in
+#             this order, separated by "; ". "attribute=value" requires the
+#             measured value. A name is a check of 70-compare.py.
+#             Every attribute that the rule allows must be covered by a check.
+# source      file and lines in the release sources (work area, release/src)
+#             that make the change: FILE:FIRST-LAST, separated by ", ".
+# note        short statement of what happens.
+#
+# A rule does not make a difference disappear. It accepts a difference only
+# when its checks pass. A path that no rule names, or a difference in an
+# attribute that the rule does not allow, is "not explained".
+#
+# Rules were written from the release sources that change the file, after
+# the difference had been seen, and not before (RFC 001, section 5.1).
+#
+K-1	kernel relinking	/bsd	mode, uid, gid, size, sha256	mode=0700; uid=0; gid=0; kernel-sha256	sys/arch/amd64/conf/Makefile.amd64:370-371, libexec/reorder_kernel/reorder_kernel.sh:55-70, distrib/miniroot/install.sub:3036-3046	make newinstall installs the relinked kernel with install -F -m 700 as root and writes its SHA-256 to /var/db/kernel.SHA256. The installer does it once, rc(8) starts reorder_kernel(8) at every start.
+I-1	installer	/bsd.rd	mode, uid, gid	mode=0600; uid=0; gid=0	distrib/miniroot/install.sub:2989	chmod og-rwx on a file that the installer wrote as root. The set does not state mode and owner.
+I-2	installer	/bsd.sp	mode, uid, gid	mode=0600; uid=0; gid=0	distrib/miniroot/install.sub:2989-2993	The single-processor kernel bsd gets chmod og-rwx and then the name bsd.sp (the multiprocessor kernel takes the name bsd).
+I-3	installer	/usr/share/relink/kernel	mode	mode=0700	distrib/miniroot/install.sub:3038-3039	rm -rf and mkdir -m 700 of the directory before the kernel archive is unpacked into it.
+I-4	installer	/usr/share/relink/kernel.tgz	absent	kernel-archive-removed	distrib/miniroot/install.sub:3040-3041, libexec/reorder_kernel/reorder_kernel.sh:45-53	The installer unpacks the archive of the kernel sources and objects and deletes it. The unpacked directory must be there.
+I-5	installer	/etc/localtime	mode, target	mode=0755; localtime-from-response	distrib/miniroot/install.sub:2896	ln -sf /usr/share/zoneinfo/$TZ with the time zone of the response file. A symbolic link gets the mode 0777 without the bits of the umask 022 of the installer.
+I-6	installer	/etc/group	size, sha256	group-installer	distrib/miniroot/install.sub:3408, distrib/miniroot/install.sub:3417-3418	The installer adds the line of the group of the user and puts the user into the group wheel.
+I-7	installer	/etc/master.passwd	size, sha256	master-installer	distrib/miniroot/install.sub:3406-3407, distrib/miniroot/install.sub:3428-3429	The installer adds the line of the user and stores the hash of the password of root.
+I-8	installer	/etc/passwd	size, sha256	pwd-mkdb-output:passwd	distrib/miniroot/install.sub:3431	pwd_mkdb -p writes /etc/passwd from /etc/master.passwd.
+I-9	installer	/etc/pwd.db	sha256	size=same-as-reference; pwd-mkdb-output:pwd.db	distrib/miniroot/install.sub:3431	pwd_mkdb writes the database from /etc/master.passwd.
+I-10	installer	/etc/spwd.db	sha256	size=same-as-reference; pwd-mkdb-output:spwd.db	distrib/miniroot/install.sub:3431	pwd_mkdb writes the database from /etc/master.passwd.
+F-1	first start	/etc/motd	size, sha256	motd-from-rc	etc/rc:642-649	rc(8) replaces the first line of /etc/motd with the first line of kern.version at the start.
+P-1	running program	/var/log/authlog	size, sha256	syslog-destination	etc/syslog.conf:6	syslogd(8) writes the messages of the facility auth to the file that the line names.
+P-2	running program	/var/cron/log	size, sha256	syslog-destination	etc/syslog.conf:8	syslogd(8) writes the messages of the facility cron to the file that the line names.
+P-3	running program	/var/log/daemon	size, sha256	syslog-destination	etc/syslog.conf:9	syslogd(8) writes the messages of the facility daemon to the file that the line names.
+P-4	running program	/var/log/messages	size, sha256	syslog-destination	etc/syslog.conf:4-5	syslogd(8) writes the messages of the lines that name the file.
+P-5	running program	/var/log/maillog	size, sha256	syslog-destination	etc/syslog.conf:12	syslogd(8) writes the messages of the facility mail to the file that the line names.
+P-6	running program	/var/log/lastlog	size, sha256	record-size:272	usr.bin/login/login.c:838-869, include/utmp.h:56-60	login(1) writes one record of struct lastlog (8 + 8 + 256 bytes) at the position uid times the record size, at every login.
+P-7	running program	/var/log/wtmp	size, sha256	record-size:304	lib/libutil/logwtmp.c:42-61, lib/libutil/login.c:68, include/utmp.h:62-67	logwtmp(3) and login(3) append records of struct utmp (8 + 32 + 256 + 8 bytes) when a session starts or ends and at the start and the end of the system (sbin/init).
+L-1	library relinking	/usr/libexec/ld.so	size, sha256	differs-between-starts	etc/rc:177-274	reorder_libs relinks ld.so from usr/share/relink/usr/libexec/ld.so.a with the objects in random order (sort -R) at every start, and keeps the old file as ld.so.save.
+L-2	library relinking	pattern:relink-libs	size, sha256	differs-between-starts	etc/rc:177-274	reorder_libs relinks the latest version (sort -rV) of each of libc and libcrypto from the archive usr/share/relink/usr/lib/lib{c,crypto}.so.VERSION.a of the reference. The pattern of the mechanism is lib{c,crypto}.so.+([0-9.]).a.
+L-3	library relinking	pattern:relink-binaries	size, sha256	differs-between-starts	etc/rc:177-274	reorder_libs relinks the binary of every directory that holds a file NAME.tar below /usr/share/relink (find /usr/share/relink/ -name "*.tar"), and the binary is /DIRECTORY-OF-THE-ARCHIVE/NAME. The pattern of the mechanism is the file name *.tar below /usr/share/relink.
