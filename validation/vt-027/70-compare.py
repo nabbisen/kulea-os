@@ -100,9 +100,21 @@ class Context:
         self.reference = reference
         self.measurement = measurement
         self.other = other
-        self.patches = patches
+        self.patches = patches          # list of (name, Measurement), oldest first
         self.response = response
         self.etc_dir = etc_dir
+
+    def newest_patch_member(self, path):
+        """The record of a path in the newest installed patch that holds it,
+        as the guest measured it, and the name of the patch. Directories are
+        not installed by syspatch and are not members in this sense."""
+        key = records.encode(path.encode())
+        found = None
+        for name, patch in self.patches:
+            fields = patch.objects.get(key)
+            if fields is not None and fields[0] in ("f", "l"):
+                found = (name, fields)
+        return found
 
     def reference_content(self, path):
         name = records.encode(path.encode()).replace("/", "\\057")
@@ -251,6 +263,32 @@ def check_syslog(ctx, path, arg):
         raise CheckFailed("the path is not a destination of /etc/syslog.conf")
 
 
+def check_patch_member(ctx, path, arg):
+    found = ctx.newest_patch_member(path)
+    if found is None:
+        raise CheckFailed("no installed patch holds the path")
+    name, member = found
+    mine = ctx.measured_fields(path)
+    for attribute in ("type", "mode", "uid", "gid", "size", "sha256", "target"):
+        i = INDEX[attribute]
+        if mine[i] != member[i]:
+            raise CheckFailed(f"{attribute} is {mine[i]}, in the newest patch that holds the "
+                              f"path ({name}) it is {member[i]}")
+
+
+def check_varies(ctx, path, arg):
+    """The mechanism writes data that differs at every start or every run. Nothing
+    of the content can be checked. The rule names the writer and the source."""
+    return
+
+
+def check_same_content_as(ctx, path, arg):
+    mine = ctx.measured_fields(path)
+    other = ctx.measured_fields(arg)
+    if other is None or mine[6] != other[6]:
+        raise CheckFailed(f"the content is not that of {arg}")
+
+
 def check_record_size(ctx, path, arg):
     size = int(ctx.measured_fields(path)[5])
     unit = int(arg)
@@ -280,6 +318,9 @@ CHECKS = {
     "motd-from-rc": (("size", "sha256"), check_motd),
     "syslog-destination": (("size", "sha256"), check_syslog),
     "record-size": (("size", "sha256"), check_record_size),
+    "varies-by-design": (("size", "sha256"), check_varies),
+    "same-content-as": (("size", "sha256"), check_same_content_as),
+    "patch-member": (("mode", "uid", "gid", "size", "sha256", "target"), check_patch_member),
     "differs-between-starts": (("size", "sha256"), check_differs),
 }
 # "size=same-as-reference" is a clause of its own, see apply_clause.
@@ -317,9 +358,21 @@ def pattern_relink_binaries(reference):
     return paths
 
 
+def pattern_patch_members(reference, patches):
+    """Paths of the regular files and symbolic links that an installed patch
+    holds and that the reference holds too."""
+    paths = set()
+    for _, patch in patches:
+        for path, fields in patch.objects.items():
+            if fields[0] in ("f", "l") and path in reference:
+                paths.add(path)
+    return {records.decode(p).decode("latin-1") for p in paths}
+
+
 PATTERNS = {
     "relink-libs": pattern_relink_libs,
     "relink-binaries": pattern_relink_binaries,
+    "patch-members": None,          # needs the patches, see rule_paths
 }
 
 
@@ -396,7 +449,9 @@ def load_rules(path):
     return rules
 
 
-def rule_paths(rule, reference):
+def rule_paths(rule, reference, patches):
+    if rule.path == "pattern:patch-members":
+        return {records.encode(p.encode()) for p in pattern_patch_members(reference, patches)}
     if rule.path.startswith("pattern:"):
         return {records.encode(p.encode()) for p in PATTERNS[rule.path[8:]](reference)}
     return {records.encode(rule.path.encode())}
@@ -514,6 +569,50 @@ def info_value(measurement_path, key):
     return "unknown"
 
 
+# Checks that do not need the reference. Two measurements are compared with
+# these (90-repeat.py); a rule with another check is not used for that.
+PAIR_CHECKS = {"kernel-sha256", "record-size", "varies-by-design", "same-content-as",
+               "differs-between-starts", "syslog-destination"}
+
+
+def pair_usable(rule):
+    for clause in rule.clauses:
+        if "=" in clause:
+            if clause.split("=", 1)[1] == "same-as-reference":
+                return False
+        elif clause.split(":", 1)[0] not in PAIR_CHECKS:
+            return False
+    return True
+
+
+def classify_pair(rules_for_path, ctx, path, attributes, permitted):
+    """Accept a difference between two measurements of the same system.
+    permitted: the mechanisms that may change a file between these two
+    measurements. Returns (rule id, reason)."""
+    reasons = []
+    mine = ctx.measured_fields(records.decode(path).decode("latin-1"))
+    difference = {"measured": mine, "reference": None, "attributes": attributes}
+    for rule in rules_for_path:
+        if rule.mechanism not in permitted:
+            reasons.append(f"rule {rule.id} ({rule.mechanism}) does not apply between these measurements")
+            continue
+        if not pair_usable(rule):
+            reasons.append(f"rule {rule.id} needs the reference")
+            continue
+        outside = [a for a in attributes if a not in rule.attributes]
+        if outside:
+            reasons.append(f"rule {rule.id} does not allow: {', '.join(outside)}")
+            continue
+        try:
+            for clause in rule.clauses:
+                apply_clause(ctx, rule, clause, records.decode(path).decode("latin-1"), difference)
+        except CheckFailed as failure:
+            reasons.append(f"rule {rule.id}: {failure}")
+            continue
+        return rule.id, ""
+    return None, "; ".join(reasons) or "no rule names the path"
+
+
 def show(value):
     return value if value != "-" else "unstated"
 
@@ -548,14 +647,18 @@ def main():
     measurement = Measurement(args.measurement)
     other = Measurement(args.other) if args.other else None
     etc_dir = args.reference_etc or args.reference[:-4] + "-etc"
-    ctx = Context(reference, measurement, other, args.patches,
+    patches = []
+    for patch_file in args.patches:
+        stem = os.path.basename(patch_file)[:-4]
+        patches.append((stem.split("-", 2)[-1], Measurement(patch_file)))
+    ctx = Context(reference, measurement, other, patches,
                   read_response(args.response), etc_dir)
     rules = load_rules(args.rules)
     deviations = load_deviations(args.deviations)
 
     by_path = collections.defaultdict(list)
     for rule in rules:
-        for path in rule_paths(rule, reference):
+        for path in rule_paths(rule, reference, ctx.patches):
             by_path[path].append(rule)
 
     diffs = differences(reference, measurement)
@@ -591,6 +694,7 @@ def main():
         f"{len(measurement.notes)} notes; the guest reported SHA-256 {info_value(args.measurement, 'sha256')}",
         "Other start for the check of relinked files: " + ("given" if other else "none"),
         f"Rules: {len(rules)} ({args.rules}); deviation list: {len(deviations)} entries",
+        f"Patch measurements: {len(patches)}" + (": " + ", ".join(n for n, _ in patches) if patches else ""),
         "",
         f"Differences: {total}",
         f"  mechanism: {counts['mechanism']}",
@@ -604,9 +708,12 @@ def main():
     for difference, klass, ident, reason in rows:
         lines.append("\t".join([klass, records.decode(difference["path"]).decode("latin-1"),
                                 describe(difference), ident, reason]))
-    unused_rules = [r.id for r in rules if r.used == 0]
-    lines += ["", "Rules that accepted no difference in this state: "
-              + (", ".join(unused_rules) if unused_rules else "none")]
+    unused_rules = [r.id for r in rules if r.used == 0 and rule_paths(r, reference, ctx.patches) & set(reference)]
+    outside_sets = [r.id for r in rules if not rule_paths(r, reference, ctx.patches) & set(reference)]
+    lines += ["", "Rules of paths that the reference holds and that accepted no difference in this state: "
+              + (", ".join(unused_rules) if unused_rules else "none"),
+              "Rules of paths that no set holds (used when two measurements are compared, 90-repeat.py): "
+              + (", ".join(outside_sets) if outside_sets else "none")]
     if unused:
         lines += ["", "Entries of the deviation list that match no difference (the procedure fails):"]
         lines += [f"  line {e['line']}: {records.decode(e['path']).decode('latin-1')}" for e in unused]
