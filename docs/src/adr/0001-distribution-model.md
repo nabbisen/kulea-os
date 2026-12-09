@@ -11,6 +11,7 @@
 | Decision gate | G0 |
 | Decision date | 2026-12-08 |
 | Conditions | None. VT-027 verifies the decided approach after the decision (section 8). |
+| Result of VT-027 | 2026-12-10: the procedure and the initial classification exist. On a standard installation of OpenBSD 8.0, every difference from the file sets has a rule, after the first start and after all base patches. The procedure does not yet judge objects that no file set contains (VT-044). It has not been run on a kulea OS system. |
 
 ## 1. Context
 

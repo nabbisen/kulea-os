@@ -6,6 +6,14 @@ No kulea OS software has been released.
 
 ## Documentation baseline
 
+### 1.0.2 (2026-12-10)
+
+Changes after validation task VT-027, which established the base conformance test on OpenBSD 8.0 (`validation/vt-027/record.md`, section 9). They are made under RFC 001, section 14, with the approval of the project owner. The text of no requirement and no decision is changed. The table that NFR-CMP-001 refers to for its exception has two more rows.
+
+- KOS-ARC-02 (1.0.2), section 3.2: the table of the mechanisms of the baseline release that change installed files is completed. The start script relinks 12 programs besides the libraries. Two mechanisms are added: the start script, and programs that write at run time. The rows of kernel relinking, installer output, and base patches state what VT-027 observed. The section states three properties of the test, among them that it does not yet judge objects that no file set contains.
+- KOS-PMG-04 (1.0.1): validation task VT-044 is added, the classification of the installed objects that no file set contains. It joins the first group of Phase 1.
+- ADR-0001: the header records the result of VT-027.
+
 ### 1.0.1 (2026-12-09)
 
 Corrections of facts after validation task VT-039, which checked the facts taken from OpenBSD development trees against the OpenBSD 8.0 release (`validation/vt-039/record.md`, section 9). They are made under RFC 001, section 14. No requirement and no decision is changed.
