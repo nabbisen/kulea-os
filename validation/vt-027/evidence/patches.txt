@@ -1,0 +1,48 @@
+Binary base patches of OpenBSD 8.0 for amd64 (VT-027, WP-1)
+Source: https://cdn.openbsd.org/pub/OpenBSD/syspatch/8.0/amd64, retrieved on 2026-12-09
+Check on the host: signify -V -e on SHA256.sig, then signify -C on the patch
+files, with openbsd-80-syspatch.pub from the release sources. The guest
+verifies them again (WP-6).
+
+patch	size in bytes	SHA-256	result
+syspatch80-001_ppp.tgz	37934	9b54df1c0d10ce83f2c5dcccd329d416fd65e814b44f9b1f2eb70d2e06e03ca9	checksum agrees with the signed list
+syspatch80-002_nsd.tgz	2225995	d794cee61653338f0ea84892acf5cf58d7f7dc5e16647f99758bf75ac9ff6711	checksum agrees with the signed list
+syspatch80-003_aesgmac.tgz	50253	19fbdf98d8971ae3d6505ca00dd2567f6e946188e8f82cdfc17a75418a856ed9	checksum agrees with the signed list
+syspatch80-004_video.tgz	303480	c88ca6f6273c542146267b34be160ac724bd8ff795e868097ece3a2472df0706	checksum agrees with the signed list
+syspatch80-005_dbupdate.tgz	156526	7b0a375e43eadae84049478d6422e60fd60120a209bb9539024b0dd451c4a4be	checksum agrees with the signed list
+syspatch80-006_isakmpd.tgz	190748	f97e3bfb6f39de34f237f82e964ea954e8aac82e794df9ad45f5876889e14b37	checksum agrees with the signed list
+syspatch80-007_xlibs.tgz	2046673	a8e84b812bac1572d66b10b390e49e3e67e20c24fcd2917ecd228a557d9c1813	checksum agrees with the signed list
+syspatch80-008_pffq.tgz	60005	7084c36ef6fd18218427158099b08e6b6bf656430214394523797d09edcafc13	checksum agrees with the signed list
+syspatch80-009_unveil.tgz	76558	a7c94dd815d984a0baf93d9ff560d25ac2df73b142fcc9d6dbcc237534823130	checksum agrees with the signed list
+syspatch80-010_xserver.tgz	4568047	aa5358904fa3b684e602ed92ca699d484d8d35649e84e62164268a77112392b6	checksum agrees with the signed list
+syspatch80-011_zlib.tgz	447463	699b55727f4256d1bd13494df90c1e3903b13f8c1955d7c8671996a2b6350dba	checksum agrees with the signed list
+syspatch80-012_syszlib.tgz	138711	465a4c2bdb6269a73553dd402b1842e8fd5b5d9ab5e108ddfe8b781bd57b26a7	checksum agrees with the signed list
+syspatch80-013_libressl.tgz	2741039	e2e556f9dda99f5748e4f7b1517a4f681ab710ef5611d2ec14961f470401b93a	checksum agrees with the signed list
+syspatch80-014_kbind.tgz	77069	d6120aa461b2b5f72d7fd47f7aeb8b3b12123faa670d2de160a2824c5f726796	checksum agrees with the signed list
+syspatch80-015_libcasr.tgz	10909795	d93b56c94a03c07f9a29e718f51db15062ea341aed73cceadff611d5b8f703d1	checksum agrees with the signed list
+syspatch80-016_tcpsack.tgz	85603	7f258bda1282e32f4b01a7b53ec809a4b7f4a30b19e760c089066f3a16127811	checksum agrees with the signed list
+syspatch80-017_tcpsyn.tgz	173440	fee59c699bc1f29eda4297b67d512d231adbf9d9b53a652ab3e6924319d8b5a8	checksum agrees with the signed list
+syspatch80-018_nd6dad.tgz	65061	fd8af7f68b575c101d0c009ac571e50f1dd932b1bd3b322aa2e64b1d7ddcc63f	checksum agrees with the signed list
+syspatch80-019_wscons.tgz	73372	50cc5aa186481ad05f66b6a2b458bcb7eff6a45fde1fb0f26acd497aca84f349	checksum agrees with the signed list
+syspatch80-020_xfontlibs.tgz	275002	ead079fb11f0f53264b97653d21bad27a06559c0ce95a096631b68bf8e662f91	checksum agrees with the signed list
+syspatch80-021_pty.tgz	91732	96363315fa4827f2157b804906afa2f486a2ea63c6f5a13058eb817717078656	checksum agrees with the signed list
+syspatch80-022_kqueue.tgz	144677	35b7e91b256f43e293a00549a862afb6c8f353f89b84d6b7910429d052cb293b	checksum agrees with the signed list
+syspatch80-023_vnode.tgz	257703	3cb46fc90869a38caf7488cb486bd6afc6fcb47f42ee2987ba2948374ce323b8	checksum agrees with the signed list
+syspatch80-024_swpgonly.tgz	51218	c8f214b90e58b99cadebbfa39403890ccd0d71c03f2e6716f10daf9dd89931f9	checksum agrees with the signed list
+syspatch80-025_mxcsr.tgz	43757	0a37a95563d50e95ad2c87cdc748098c863990fd06f19d1bfb8e64324753a9e7	checksum agrees with the signed list
+syspatch80-026_wsdelete.tgz	134791	e89bdc565b957567ba9e9648d857e88723da80b8a293d13a6f8ad955b677b939	checksum agrees with the signed list
+syspatch80-027_sppp.tgz	171444	446e9850ee498d26e248b84cb5e2c4facecfe64ceaa638adb8b101ae917539b2	checksum agrees with the signed list
+syspatch80-028_tcpqlen.tgz	3709069	183bd6630b4479063d7ed37bd7dded21e1fe877f64fd3a7bbbd0dd5c39f372ad	checksum agrees with the signed list
+syspatch80-029_tcpfinwait.tgz	272561	4896dffcf3b2fecf9e8b6b13d2b688067a76145c0eb15642259c624de2dbd94c	checksum agrees with the signed list
+syspatch80-030_uvmiomin.tgz	17071	9276902705b22b3026abc2b51de81dd12b791c99a5830a9e327320a8454e891b	checksum agrees with the signed list
+syspatch80-031_pfkeyunref.tgz	402998	33db56faf02cf1353500dca204fb7f4c9ed300acec9f3d54603e3120e058ae2d	checksum agrees with the signed list
+syspatch80-032_sysvmin.tgz	204509	e881d8181d314122d6492494b939085b37993155595adaf8e4571ebc15539f53	checksum agrees with the signed list
+syspatch80-033_tcpfinkeep.tgz	55415	a9afea1d04dcf2db039a091626a61089fe550257224f2c4ef55978c786149674	checksum agrees with the signed list
+syspatch80-034_pfscrub.tgz	402995	8a1c6a981806fa7fa33f129b8e755c88c5c9b0418e37ccbee276841f58dad1a9	checksum agrees with the signed list
+syspatch80-035_pfafto.tgz	403826	58d6fa8d9692d7ea4febe75efc12d61b075c1f0566ed61f845145c5356fd68db	checksum agrees with the signed list
+
+Comparison with the source patches of VT-039 (validation/vt-039/evidence/errata.txt):
+source patches: 35
+binary patches: 35
+source patch without a binary patch:
+binary patch without a source patch:
