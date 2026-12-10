@@ -72,7 +72,7 @@ The comparison of VT-027 reads a reference list, a measurement, rules, and a dev
 
 A rule for an added object names: the mechanism, the path, the type, the access rights, the owner and group, the check of the content where one exists, and the place in the release sources that creates the object. The rules of VT-027 on patterns apply: a rule names one path, and a pattern is allowed only where the mechanism itself works on one.
 
-A directory in which only files of the sets and of installed patches may exist is **closed**: no rule of this task covers it, so every added object there fails. The directories of programs and libraries are closed.
+A directory of programs, libraries, or shared data is **closed**. An object there that no file set holds passes only when it equals a member of an installed patch, or when a rule names exactly its path. No pattern reaches into a closed directory, so every other added object there fails. Rules of this kind are needed for the files that relinking leaves beside its products (section 5.2).
 
 ### 5.2 What a new installation holds
 
@@ -195,3 +195,4 @@ One Handoff, H-002-01, in `handoffs/002-objects-outside-the-file-sets/`. It depe
 |---|---|
 | 2026-12-10 | Proposed. |
 | 2026-12-10 | Accepted by the project owner. Moved to `accepted/`. |
+| 2026-12-10 | Section 5.1: the definition of a closed directory corrected by the architecture role. The accepted text allowed no rule in such a directory. That contradicted section 5.2: relinking leaves files there (`/usr/libexec/ld.so.save`, and the working files of the kernel relinking). |
