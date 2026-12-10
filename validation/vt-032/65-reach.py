@@ -16,7 +16,13 @@ usage: python3 validation/vt-032/65-reach.py NAME
 
   NAME   name of the installation run whose disk image is used
 
-The guest starts with writes that do not reach the disk image. The result is
+The guest starts with writes that do not reach the disk image. The probes
+reach the guest as one program, reach-probes.sh, which this procedure writes
+into the directory of the run (it holds the port of the listeners). The guest
+retrieves it from the service of the rig and prints its SHA-256, and the rig
+runs it only when the checksum agrees (design rule 1 of H-001-04). Until
+step 2 the rig typed each probe as a command line; the probes, their titles,
+and the judgment of their output are the same. The result is
 evidence/reach.txt. The procedure fails when a destination other than the
 service of the rig answers, when a connection arrives at a listener, or when
 the output of a probe is neither an answer nor a known refusal.
@@ -32,7 +38,7 @@ sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import rig  # noqa: E402  (procedure file beside this one)
 
 ROOT_PASSWORD = "rig-root-password"      # test account, stated in the record
-DONE = "RIG-REACH-RECORDED"
+PROGRAM = "reach-probes.sh"
 
 # Addresses of the user-mode network of QEMU, and two public addresses of a
 # name service on the internet.
@@ -89,10 +95,12 @@ def main():
     if len(sys.argv) != 2:
         rig.fail("usage: 65-reach.py NAME")
     name = sys.argv[1]
-    run = os.path.join(rig.WORK, "runs", name + "-reach")
+    # The first run is NAME-reach, a repetition NAME-reach-2, and so on.
     disk = os.path.join(rig.WORK, "guests", name + ".qcow2")
-    if os.path.exists(run):
-        rig.fail(f"run {name}-reach exists already")
+    for number in range(1, 100):
+        run = os.path.join(rig.WORK, "runs", name + "-reach" + (f"-{number}" if number > 1 else ""))
+        if not os.path.exists(run):
+            break
 
     # One port, on the IPv4 and on the IPv6 loopback address of the host.
     listeners = []
@@ -131,14 +139,20 @@ def main():
 
     plan = probes(port)
     results = []
+    stem = PROGRAM.rsplit(".", 1)[0]
+    os.makedirs(run, mode=0o700)
+    program = os.path.join(run, PROGRAM)
+    with open(program, "w", encoding="ascii") as f:
+        f.write("#!/bin/sh\n# Probes of 65-reach.py; written by it for this run.\n"
+                f"exec >{rig.SERIAL} 2>&1\necho '=== {stem} begin'\n")
+        for title, command, _ in plan:
+            f.write(f"{{ echo '=== {title}'; {command}; echo '=== end'; }}\n")
+        f.write(f"echo '=== {stem} end 0'\n")
 
     def steps(guest):
         guest.wait_still(20, 600, "login prompt")
         rig.sign_in(guest, "root", ROOT_PASSWORD)
-        for title, command, _ in plan:
-            rig.to_serial(guest, title, command)
-        guest.type(f"echo {DONE} >{rig.SERIAL}\n")
-        rig.wait_for_serial(guest, DONE, 300)
+        rig.run_file(guest, program, 300)
         for title, _, _ in plan:
             results.append(rig.serial_section(guest, title))
         guest.power_down()
@@ -151,7 +165,7 @@ def main():
     for listener in listeners:
         listener.close()
     if not completed:
-        rig.fail(f"the run failed: see runs/{name}-reach/rig.log")
+        rig.fail(f"the run failed: see runs/{os.path.basename(run)}/rig.log")
 
     report = ["What an installed guest reaches on its network",
               "",

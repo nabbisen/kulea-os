@@ -1,0 +1,17 @@
+Stops of the process group while the guest starts (VT-032, step 2;
+review of H-001-04, section 10.2, item 1)
+
+Guest vt032-g-installed, started with snapshot. A helper outside the process group of the
+run (this program and QEMU) stopped the group with SIGSTOP at the stated time
+after the start of QEMU and continued it after 30 s. The pauses of the heat
+guard can come in addition; the rig detects both (rig.CLOCK). The rig waited
+for an unchanged display of 20 s (time of the rig), signed in as root, and
+delivered pause-check.sh; a run passes when its checksum agrees and it ends with 0.
+Times in seconds since the start of QEMU, real time.
+
+run	when	stop at	pauses detected by the rig	prompt seen at	last change before it	root typed at	result
+vt032-g-installed-start-pause-1	early	8.0	at 38.0 s, SIGCONT, 30.8 s	76.2	56.1	76.2	passed
+vt032-g-installed-start-pause-2	late	20.0	at 50.0 s, SIGCONT, 30.7 s	74.2	54.0	74.2	passed
+vt032-g-installed-start-pause-3	random	15.0	at 45.1 s, SIGCONT, 30.8 s	77.2	57.1	77.2	passed
+
+Runs passed: 3 of 3. Every run of this procedure on vt032-g-installed is listed.

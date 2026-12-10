@@ -1,0 +1,50 @@
+BdsDxe: loading Boot0005 "OpenBSD" from HD(1,GPT,A678216C-FCE0-4545-A923-D573CF9287C8,0x40,0x82000)/\EFI\OPENBSD\BOOTX64.EFI
+BdsDxe: starting Boot0005 "OpenBSD" from HD(1,GPT,A678216C-FCE0-4545-A923-D573CF9287C8,0x40,0x82000)/\EFI\OPENBSD\BOOTX64.EFI
+probing: pc0 com0 mem[640K 7M 24K 2014M 19M 32K 2048M]
+disk: hd0
+>> OpenBSD/amd64 BOOTX64 3.71
+boot> 
+booting hd0a:/bsd: 23201717+4826129+459968+0+1392640 [2098860+137+1572048+1266956]=0x2136d60
+entry point at 0x1001000
+RIGSHA 930b0427f5055e6dbc590dc13fd10fa07dbd6ba6931bb138bd80127a02c10a40
+=== reach-probes begin
+=== service of the rig
+reached
+=== end
+=== default routes before the test
+default                                     fe80::2%vio0                            UGS        0        1     -     8 vio0 
+=== end
+=== add an IPv4 default route to the host address of QEMU
+add net default: gateway 10.0.2.2
+=== end
+=== listener on the IPv4 loopback address of the host
+nc: connect to 10.0.2.2 port 59895 (tcp) failed: Connection refused
+=== end
+=== listener on the IPv6 loopback address of the host
+nc: connect to fec0::2 port 59895 (tcp) failed: Connection refused
+=== end
+=== name service of QEMU, IPv4
+;; connection timed out; no servers could be reached
+=== end
+=== name service of QEMU, IPv6
+;; connection timed out; no servers could be reached
+=== end
+=== address of the internet, IPv4, TCP
+nc: connect to 1.1.1.1 port 443 (tcp) failed: Connection refused
+=== end
+=== address of the internet, IPv6, TCP
+nc: connect to 2606:4700:4700::1111 port 443 (tcp) failed: Connection refused
+=== end
+=== address of the internet, IPv4, UDP name query
+;; connection timed out; no servers could be reached
+=== end
+=== echo request to the host address of QEMU
+PING 10.0.2.2 (10.0.2.2): 56 data bytes
+64 bytes from 10.0.2.2: icmp_seq=0 ttl=255 time=0.122 ms
+64 bytes from 10.0.2.2: icmp_seq=1 ttl=255 time=0.176 ms
+
+--- 10.0.2.2 ping statistics ---
+2 packets transmitted, 2 packets received, 0.0% packet loss
+round-trip min/avg/max/std-dev = 0.122/0.149/0.176/0.027 ms
+=== end
+=== reach-probes end 0

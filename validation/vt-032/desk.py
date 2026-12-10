@@ -139,8 +139,19 @@ def session_run(name, label, files, actions=None, limit=1800):
         rig.offer_text("go", expected["job.sh"] + "\n")
         signal(g, "job-start", 120)
         done = set()
-        deadline = time.monotonic() + limit
-        while time.monotonic() < deadline:
+        follow(g, done)
+        signal(g, r"job-end [0-9]+", 60)
+        g.power_down()
+
+    @rig.waits
+    def follow(g, done):
+        """Follow the signals of the test until the job ends; the limit is
+        time of the rig (rig.CLOCK), which does not count a pause."""
+        deadline = rig.CLOCK.now() + limit
+        while True:
+            rig.CLOCK.poll(g)
+            if rig.CLOCK.now() >= deadline:
+                raise rig.RigError(f"the job did not end within {limit} s")
             g.check_running()
             text = result.serial()
             for match in SIGNAL.finditer(text):
@@ -155,12 +166,8 @@ def session_run(name, label, files, actions=None, limit=1800):
             end = JOB_END.search(text)
             if end:
                 result.status = int(end.group(1))
-                break
-            time.sleep(1)
-        else:
-            raise rig.RigError(f"the job did not end within {limit} s")
-        signal(g, r"job-end [0-9]+", 60)
-        g.power_down()
+                return
+            time.sleep(rig.POLL)
 
     ok = rig.operate(guest, steps)
     if os.path.exists(GO):

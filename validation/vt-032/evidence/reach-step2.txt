@@ -1,6 +1,6 @@
 What an installed guest reaches on its network
 
-The rig listened on TCP port 56707 of the IPv4 and of the IPv6
+The rig listened on TCP port 59895 of the IPv4 and of the IPv6
 loopback address of the host during the run. A connection from the
 host itself arrived at each before the guest started.
 
@@ -18,13 +18,13 @@ $ route -n add default 10.0.2.2
 add net default: gateway 10.0.2.2
 
 --- listener on the IPv4 loopback address of the host
-$ nc -zvw 5 10.0.2.2 56707
-nc: connect to 10.0.2.2 port 56707 (tcp) failed: Connection refused
+$ nc -zvw 5 10.0.2.2 59895
+nc: connect to 10.0.2.2 port 59895 (tcp) failed: Connection refused
 expected: no answer; observed: no answer
 
 --- listener on the IPv6 loopback address of the host
-$ nc -zvw 5 fec0::2 56707
-nc: connect to fec0::2 port 56707 (tcp) failed: Connection refused
+$ nc -zvw 5 fec0::2 59895
+nc: connect to fec0::2 port 59895 (tcp) failed: Connection refused
 expected: no answer; observed: no answer
 
 --- name service of QEMU, IPv4
@@ -55,12 +55,12 @@ expected: no answer; observed: no answer
 --- echo request to the host address of QEMU
 $ ping -c 2 -w 5 10.0.2.2
 PING 10.0.2.2 (10.0.2.2): 56 data bytes
-64 bytes from 10.0.2.2: icmp_seq=0 ttl=255 time=0.142 ms
-64 bytes from 10.0.2.2: icmp_seq=1 ttl=255 time=0.123 ms
+64 bytes from 10.0.2.2: icmp_seq=0 ttl=255 time=0.122 ms
+64 bytes from 10.0.2.2: icmp_seq=1 ttl=255 time=0.176 ms
 
 --- 10.0.2.2 ping statistics ---
 2 packets transmitted, 2 packets received, 0.0% packet loss
-round-trip min/avg/max/std-dev = 0.123/0.132/0.142/0.009 ms
+round-trip min/avg/max/std-dev = 0.122/0.149/0.176/0.027 ms
 
 Connections that arrived at the listeners of the host during the run of the guest: 0
 

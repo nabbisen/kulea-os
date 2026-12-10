@@ -52,15 +52,12 @@ SECONDS_PER_CHARACTER = 0.08             # rig.Guest.type
 
 def pause_later(delay):
     """Start a helper in its own session that stops the process group of
-    this program after the delay and continues it PAUSE seconds later."""
-    code = ("import os, signal, sys, time\n"
-            "group, delay, pause = int(sys.argv[1]), float(sys.argv[2]), float(sys.argv[3])\n"
-            "time.sleep(delay)\n"
-            "os.killpg(group, signal.SIGSTOP)\n"
-            "time.sleep(pause)\n"
-            "os.killpg(group, signal.SIGCONT)\n")
-    return subprocess.Popen([sys.executable, "-I", "-c", code, str(os.getpgid(0)),
-                             f"{delay:.2f}", str(PAUSE)], start_new_session=True)
+    this program after the delay and continues it PAUSE seconds later, or
+    later when the host is above the resume limit of the heat guard
+    (pause-helper.py)."""
+    return subprocess.Popen([sys.executable, "-I", os.path.join(rig.HERE, "pause-helper.py"),
+                             str(os.getpgid(0)), f"{delay:.2f}", str(PAUSE)],
+                            start_new_session=True)
 
 
 def difference(sent, got):

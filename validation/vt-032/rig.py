@@ -8,10 +8,12 @@ It is a procedure file of a validation task. It is not a component of
 kulea OS and not the start of one (RFC 001, section 5.1, rule 6).
 """
 
+import functools
 import hashlib
 import json
 import os
 import re
+import signal
 import socket
 import subprocess
 import sys
@@ -35,6 +37,80 @@ _SHIFTED = {
     "{": "bracket_left", "}": "bracket_right", "!": "1", "@": "2", "#": "3",
     "$": "4", "%": "5", "^": "6", "&": "7", "*": "8", "(": "9", ")": "0",
 }
+
+
+# -- time of the rig (review of H-001-04, section 10.1) ----------------------
+#
+# The heat guard (validation/vt-027/guard.py) stops the process group of a run
+# with SIGSTOP and continues it with SIGCONT. The group holds the rig and
+# QEMU, so a guest that was stopped did not run either: the time of the
+# pause is not time of the guest. Every deadline and every interval of the
+# rig is measured with this clock, which does not count a pause. The times
+# in rig.log stay the real time since the start of QEMU.
+#
+# A pause has two signs, and either is enough: the rig receives SIGCONT
+# (exact, also for a short pause), or two polls of a wait are more than
+# PAUSE_GAP seconds apart (also a stop without a signal, for example a
+# suspended host). A wait polls at least once a second. The length of a
+# pause is taken as the whole time since the poll before it. Waits nest (a
+# wait for the display sends commands, which wait for an answer): the time
+# of the last poll is set again only when the outermost wait begins, so that
+# work of a procedure between two waits is not taken for a pause.
+
+PAUSE_GAP = 5.0
+POLL = 1.0
+
+
+class Clock:
+    """Time of the rig: the monotonic time of the host without the pauses."""
+
+    def __init__(self):
+        self.paused = 0.0          # seconds not counted
+        self.pauses = 0            # pauses detected
+        self.continued = False     # SIGCONT received since the last poll
+        self.last = time.monotonic()
+        self.depth = 0             # waits in progress
+
+    def now(self):
+        return time.monotonic() - self.paused
+
+    def poll(self, guest):
+        """Call once for each poll of a wait. Return True when a pause was
+        detected since the poll before."""
+        now = time.monotonic()
+        gap, self.last = now - self.last, now
+        signalled, self.continued = self.continued, False
+        if not signalled and gap <= PAUSE_GAP:
+            return False
+        self.paused += gap
+        self.pauses += 1
+        guest.log(f"pause detected ({'SIGCONT' if signalled else 'gap between polls'}): "
+                  f"{gap:.1f} s since the poll before, not counted")
+        return True
+
+
+CLOCK = Clock()
+
+
+def waits(function):
+    """Mark a function that waits and polls with CLOCK.poll."""
+    @functools.wraps(function)
+    def wrapper(*arguments, **keywords):
+        if CLOCK.depth == 0:
+            CLOCK.last = time.monotonic()
+        CLOCK.depth += 1
+        try:
+            return function(*arguments, **keywords)
+        finally:
+            CLOCK.depth -= 1
+    return wrapper
+
+
+def _continued(signum, frame):
+    CLOCK.continued = True
+
+
+signal.signal(signal.SIGCONT, _continued)
 
 
 def keys_for(char):
@@ -83,6 +159,7 @@ class Guest:
 
     # -- start and stop --------------------------------------------------
 
+    @waits
     def start(self):
         command = ["sh", f"{HERE}/30-guest.sh", self.run, self.disk, *self.options]
         out = open(os.path.join(self.run, "qemu.log"), "ab")
@@ -92,8 +169,9 @@ class Guest:
         self.log("QEMU started: " + " ".join(["30-guest.sh", "RUNDIR", "DISK",
                                               *self.options]))
         path = os.path.join(self.run, "qmp.sock")
-        deadline = time.monotonic() + 30
+        deadline = CLOCK.now() + 30
         while True:
+            CLOCK.poll(self)
             self.check_running()
             try:
                 self.sock = socket.socket(socket.AF_UNIX, socket.SOCK_STREAM)
@@ -101,7 +179,7 @@ class Guest:
                 break
             except OSError:
                 self.sock.close()
-                if time.monotonic() > deadline:
+                if CLOCK.now() > deadline:
                     raise RigError("no control socket after 30 s") from None
                 time.sleep(0.2)
         self._read_message(10)                       # greeting of QEMU
@@ -139,14 +217,17 @@ class Guest:
 
     # -- protocol --------------------------------------------------------
 
+    @waits
     def _read_message(self, timeout):
-        """Return the next message of QEMU, or None after the timeout."""
-        deadline = time.monotonic() + timeout
+        """Return the next message of QEMU, or None after the timeout (time
+        of the rig)."""
+        deadline = CLOCK.now() + timeout
         while b"\n" not in self.buffer:
-            remaining = deadline - time.monotonic()
+            CLOCK.poll(self)
+            remaining = deadline - CLOCK.now()
             if remaining <= 0:
                 return None
-            self.sock.settimeout(remaining)
+            self.sock.settimeout(min(remaining, POLL))
             try:
                 data = self.sock.recv(65536)
             except socket.timeout:
@@ -180,20 +261,22 @@ class Guest:
         self.events.append(message)
         self.log(f"event {message['event']} {json.dumps(message.get('data', {}))}")
 
+    @waits
     def next_event(self, name, timeout):
         """Return an event that has not been consumed yet, or None after the
         timeout."""
-        deadline = time.monotonic() + timeout
+        deadline = CLOCK.now() + timeout
         while True:
+            CLOCK.poll(self)
             for index, event in enumerate(self.events):
                 if event["event"] == name:
                     del self.events[:index + 1]
                     return event
-            remaining = deadline - time.monotonic()
+            remaining = deadline - CLOCK.now()
             if remaining <= 0:
                 return None
             self.check_running()
-            message = self._read_message(min(remaining, 5))
+            message = self._read_message(min(remaining, POLL))
             if message is not None and "event" in message:
                 self._note_event(message)
 
@@ -232,24 +315,35 @@ class Guest:
         with open(path, "rb") as f:
             return hashlib.sha256(f.read()).hexdigest()
 
+    @waits
     def wait_still(self, still, timeout, what):
         """Wait until the display has not changed for `still` seconds.
 
         The guest reports nothing to the rig, so a display that stays the
         same is the sign that the guest waits for input. Returns the time of
         the last change, in seconds since the start of QEMU.
+
+        Both intervals are time of the rig. After a pause the interval
+        starts again, whatever the length of the pause: the display after
+        the pause is the new reference.
         """
-        deadline = time.monotonic() + timeout
+        deadline = CLOCK.now() + timeout
+        seen = CLOCK.pauses
         last = self.display_hash()
-        changed = self.elapsed()
-        while self.elapsed() - changed < still:
-            if time.monotonic() > deadline:
+        changed, since = self.elapsed(), CLOCK.now()
+        while CLOCK.now() - since < still:
+            if CLOCK.now() > deadline:
                 raise RigError(f"display still changing after {timeout} s: {what}")
             self.check_running()
-            time.sleep(1.0)
+            time.sleep(POLL)
             now = self.display_hash()
-            if now != last:
-                last, changed = now, self.elapsed()
+            CLOCK.poll(self)
+            if CLOCK.pauses != seen:
+                seen = CLOCK.pauses
+                last, changed, since = now, self.elapsed(), CLOCK.now()
+                self.log(f"the interval of an unchanged display starts again: {what}")
+            elif now != last:
+                last, changed, since = now, self.elapsed(), CLOCK.now()
         self.log(f"display unchanged since {changed:.1f}s: {what}")
         return changed
 
@@ -278,16 +372,20 @@ def to_serial(guest, title, command):
     time.sleep(1)
 
 
+@waits
 def wait_for_serial(guest, text, timeout):
     """Wait until the guest has written the text to its serial port."""
     path = os.path.join(guest.run, "serial.log")
-    deadline = time.monotonic() + timeout
-    while time.monotonic() < deadline:
+    deadline = CLOCK.now() + timeout
+    while True:
+        CLOCK.poll(guest)
+        if CLOCK.now() >= deadline:
+            break
         guest.check_running()
         with open(path, "rb") as f:
             if text.encode() in f.read():
                 return
-        time.sleep(1.0)
+        time.sleep(POLL)
     raise RigError(f"guest did not write {text!r} to the serial port "
                    f"within {timeout} s")
 
@@ -297,21 +395,25 @@ def serial_offset(guest):
     return os.path.getsize(os.path.join(guest.run, "serial.log"))
 
 
+@waits
 def wait_serial_match(guest, offset, pattern, timeout):
     """Wait until a line after the offset matches the regular expression.
     Return the match. Every byte that the guest writes is untrusted: the
     pattern must say exactly what is accepted."""
     path = os.path.join(guest.run, "serial.log")
     regex = re.compile(pattern.encode(), re.M)
-    deadline = time.monotonic() + timeout
-    while time.monotonic() < deadline:
+    deadline = CLOCK.now() + timeout
+    while True:
+        CLOCK.poll(guest)
+        if CLOCK.now() >= deadline:
+            break
         guest.check_running()
         with open(path, "rb") as f:
             f.seek(offset)
             found = regex.search(f.read().replace(b"\r", b""))
         if found:
             return found
-        time.sleep(1.0)
+        time.sleep(POLL)
     raise RigError(f"no line {pattern!r} on the serial port within {timeout} s")
 
 

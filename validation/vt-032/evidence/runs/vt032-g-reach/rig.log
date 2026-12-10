@@ -1,0 +1,22 @@
+     0.0s  QEMU started: 30-guest.sh RUNDIR DISK snapshot
+     1.2s  event RTC_CHANGE {"offset": 0, "qom-path": "/machine/unattached/device[4]/rtc"}
+    14.3s  event NIC_RX_FILTER_CHANGED {"path": "/machine/peripheral-anon/device[3]/virtio-backend"}
+    50.5s  display unchanged since 30.4s: login prompt
+    50.5s  keys: 'root\n'
+    52.9s  keys: '(password of root)'
+    59.3s  keys: "{ echo '=== service of the rig'; ftp -V -o /dev/null http://10.0.2.100/install.conf && echo reached; echo '=== end'; } >/dev/cua00 2>&1\n"
+    71.3s  keys: "{ echo '=== default routes before the test'; route -n show | grep '^default' || echo none; echo '=== end'; } >/dev/cua00 2>&1\n"
+   137.5s  keys: "{ echo '=== add an IPv4 default route to the host address of QEMU'; route -n add default 10.0.2.2; echo '=== end'; } >/dev/cua00 2>&1\n"
+   149.3s  keys: "{ echo '=== listener on the IPv4 loopback address of the host'; nc -zvw 5 10.0.2.2 55189; echo '=== end'; } >/dev/cua00 2>&1\n"
+   160.3s  keys: "{ echo '=== listener on the IPv6 loopback address of the host'; nc -zvw 5 fec0::2 55189; echo '=== end'; } >/dev/cua00 2>&1\n"
+   171.3s  keys: "{ echo '=== name service of QEMU, IPv4'; host -W 5 openbsd.org 10.0.2.3; echo '=== end'; } >/dev/cua00 2>&1\n"
+   181.0s  keys: "{ echo '=== name service of QEMU, IPv6'; host -W 5 openbsd.org fec0::3; echo '=== end'; } >/dev/cua00 2>&1\n"
+   190.6s  keys: "{ echo '=== address of the internet, IPv4, TCP'; nc -zvw 5 1.1.1.1 443; echo '=== end'; } >/dev/cua00 2>&1\n"
+   200.2s  keys: "{ echo '=== address of the internet, IPv6, TCP'; nc -zvw 5 2606:4700:4700::1111 443; echo '=== end'; } >/dev/cua00 2>&1\n"
+   210.9s  keys: "{ echo '=== address of the internet, IPv4, UDP name query'; host -W 5 openbsd.org 1.1.1.1; echo '=== end'; } >/dev/cua00 2>&1\n"
+   222.0s  keys: "{ echo '=== echo request to the host address of QEMU'; ping -c 2 -w 5 10.0.2.2; echo '=== end'; } >/dev/cua00 2>&1\n"
+   232.3s  keys: 'echo RIG-REACH-RECORDED >/dev/cua00\n'
+   237.2s  FAILED: no output of the guest for 'default routes before the test'
+   237.2s  display captured: failed.png
+   237.2s  event SHUTDOWN {"guest": false, "reason": "host-qmp-quit"}
+   237.2s  QEMU ended

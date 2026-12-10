@@ -1,0 +1,15 @@
+     0.0s  QEMU started: 30-guest.sh RUNDIR DISK snapshot
+     1.2s  event RTC_CHANGE {"offset": 0, "qom-path": "/machine/unattached/device[4]/rtc"}
+    14.3s  event NIC_RX_FILTER_CHANGED {"path": "/machine/peripheral-anon/device[3]/virtio-backend"}
+    46.5s  display unchanged since 26.3s: login prompt
+    46.5s  keys: 'root\n'
+    48.9s  keys: '(password of root)'
+    55.3s  program reach-probes.sh offered, SHA-256 930b0427f5055e6dbc590dc13fd10fa07dbd6ba6931bb138bd80127a02c10a40
+    55.3s  keys: 'ftp -Vo /tmp/rig.sh http://10.0.2.100/rig/reach-probes.sh&&echo RIGSHA $(sha256 -q /tmp/rig.sh)>/dev/cua00\n'
+    65.9s  checksum of reach-probes.sh in the guest agrees
+    65.9s  keys: 'sh /tmp/rig.sh\n'
+    99.1s  program reach-probes ended with status 0
+    99.1s  event POWERDOWN {}
+   111.6s  event RTC_CHANGE {"offset": -1, "qom-path": "/machine/unattached/device[4]/rtc"}
+   112.1s  event SHUTDOWN {"guest": true, "reason": "guest-shutdown"}
+   112.2s  QEMU ended

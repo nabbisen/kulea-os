@@ -1,0 +1,12 @@
+     0.0s  QEMU started: 30-guest.sh RUNDIR DISK snapshot
+     1.2s  event RTC_CHANGE {"offset": 0, "qom-path": "/machine/unattached/device[4]/rtc"}
+    14.3s  event NIC_RX_FILTER_CHANGED {"path": "/machine/peripheral-anon/device[3]/virtio-backend"}
+    43.5s  display unchanged since 23.3s: login prompt
+    43.5s  keys: 'root\n'
+    45.9s  keys: '(password of root)'
+    52.3s  program reach-probes.sh offered, SHA-256 5239eb25a4d116a94becfcc9badc69170f4580ca66ef0ba5f75c8add062b9f32
+    52.3s  keys: 'ftp -Vo /tmp/rig.sh http://10.0.2.100/rig/reach-probes.sh&&echo RIGSHA $(sha256 -q /tmp/rig.sh)>/dev/cua00\n'
+   181.9s  FAILED: no line '^RIGSHA ([0-9a-f]{64})$' on the serial port within 120 s
+   181.9s  display captured: failed.png
+   181.9s  event SHUTDOWN {"guest": false, "reason": "host-qmp-quit"}
+   182.0s  QEMU ended
