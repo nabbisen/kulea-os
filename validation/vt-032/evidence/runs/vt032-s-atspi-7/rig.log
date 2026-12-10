@@ -1,0 +1,20 @@
+     0.0s  QEMU started: 30-guest.sh RUNDIR DISK snapshot transfer
+    25.2s  signal of the guest: start-complete
+    25.2s  signal of the guest: job-received
+    25.2s  the checksums of all files of the job agree
+    25.2s  event RTC_CHANGE {"offset": -1, "qom-path": "/machine/unattached/device[4]/rtc"}
+    25.2s  event NIC_RX_FILTER_CHANGED {"path": "/machine/peripheral-anon/device[3]/virtio-backend"}
+    35.3s  display unchanged since 25.2s: login window of xenodm
+    35.3s  display captured: login-window.png
+    35.3s  keys: 'tester\n'
+    37.9s  keys: '(password of tester)'
+    44.3s  signal of the guest: signed-in tester
+    44.3s  signal of the guest: session-ready
+    46.3s  signal of the guest: job-start
+    54.3s  signal of the test: capture
+    54.3s  display captured: atspi.png
+   123.4s  signal of the guest: job-end [0-9]+
+   123.4s  event POWERDOWN {}
+   135.8s  event RTC_CHANGE {"offset": -2, "qom-path": "/machine/unattached/device[4]/rtc"}
+   136.3s  event SHUTDOWN {"guest": true, "reason": "guest-shutdown"}
+   136.3s  QEMU ended

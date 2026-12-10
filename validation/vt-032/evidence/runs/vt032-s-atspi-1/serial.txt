@@ -1,0 +1,39 @@
+BdsDxe: loading Boot0005 "OpenBSD" from HD(1,GPT,8D4362F0-6C74-4A0D-997D-417676F70CD4,0x40,0x82000)/\EFI\OPENBSD\BOOTX64.EFI
+BdsDxe: starting Boot0005 "OpenBSD" from HD(1,GPT,8D4362F0-6C74-4A0D-997D-417676F70CD4,0x40,0x82000)/\EFI\OPENBSD\BOOTX64.EFI
+probing: pc0 com0 mem[640K 7M 24K 2014M 19M 32K 2048M]
+disk: hd0
+>> OpenBSD/amd64 BOOTX64 3.71
+Current Mode = 16
+boot> 
+booting hd0a:/bsd: 23197621+4826136+459968+0+1392640 [2112683+137+1572048+1266956]=0x2139360
+entry point at 0x1001000
+RIGSIGNAL start-complete
+RIGFILE in 630cc75cfb527e823bcb75a3619a1325c7576d76c2aab786e8f5b1778063e020 atspi-test.py
+RIGFILE in fd4f2760d45c03bf743605de48ddabee8827b4edc410d34459e67ad516d6d0d6 job.sh
+RIGFILE in c87e29098e5ba31433c057efbb90d7f17941778fb366ccdd52b742bc01bf6d83 test.sh
+RIGSIGNAL job-received
+RIGSIGNAL signed-in tester
+RIGSIGNAL session-ready
+RIGSIGNAL job-start
+=== job begin
+--- display devices in the message buffer of the start
+efifb0 at mainbus0: 1366x768, 32bpp
+wsdisplay0 at efifb0 mux 1: console (std, vt100 emulation)
+wsdisplay0: screen 1-5 added (std, vt100 emulation)
+total 16
+-rw-------  1 tester  tester  5610 Dec 10 01:39 atspi-test.py
+-rw-------  1 tester  tester  1158 Dec 10 01:39 test.sh
+test started through the launcher of the session
+RIGSIGNAL test capture
+status of the test: 1
+--- log of the test
+RIGFILE out 7c48116f612d0acbead549092a707b537faf290a3bf86796c11809635c78a3ea atspi.log
+RIGFILE out e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855 edited.txt
+RIGFILE out 8be7c51ac6ea4cf24c118a97d062e7664ab90e70a5d39ac591a76b092190420c python.txt
+RIGFILE out e21c0f612a3ebd00c6ffed60df5059bfb88f4a993cfc3236de7e126b2443ff8d results.txt
+RIGFILE out 23153132cde3a21f26d41331d13bd876314a0914a8772bc5c29a4b9930ac13ee session-environment
+RIGFILE out 4355a46b19d348dc2f57c046f8ef63d4538ebb936000f3c9ee954a27460dd865 status
+RIGFILE out e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855 test.log
+archive of the results written to /dev/rsd1c
+=== job end 1
+RIGSIGNAL job-end 0

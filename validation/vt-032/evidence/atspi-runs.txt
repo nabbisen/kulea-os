@@ -1,0 +1,99 @@
+Tests through AT-SPI in the graphical session (VT-032, step 2, WP-5)
+
+Date: 2026-12-10. Runs of this invocation: 5. Each run starts the guest from the
+recorded disk state ("snapshot"), signs in through xenodm, and runs the test
+inside the session. The saved file is read by root and compared by the host.
+
+run	directory	result	edit	missing element	transfer
+1	vt032-s-atspi-4	passed	edit: status 0 in 7 s; the saved file holds the text	missing element: status 1 in 61 s	result files agree with the guest
+2	vt032-s-atspi-5	passed	edit: status 0 in 6 s; the saved file holds the text	missing element: status 1 in 61 s	result files agree with the guest
+3	vt032-s-atspi-6	passed	edit: status 0 in 7 s; the saved file holds the text	missing element: status 1 in 60 s	result files agree with the guest
+4	vt032-s-atspi-7	passed	edit: status 0 in 7 s; the saved file holds the text	missing element: status 1 in 61 s	result files agree with the guest
+5	vt032-s-atspi-8	passed	edit: status 0 in 7 s; the saved file holds the text	missing element: status 1 in 61 s	result files agree with the guest
+
+Passed: 5 of 5. A small number of runs shows no failure rate.
+
+--- run 1, vt032-s-atspi-4: atspi.log of the guest
+  | 01:52:35 test edit begins; DISPLAY=':0.0', session bus set
+  | 01:52:35 started mousepad /home/tester/.rig/out/edited.txt, process 76128
+  | 01:52:36 found application mousepad: application 'org.xfce.mousepad'
+  | 01:52:36 found window of mousepad: frame '~/.rig/out/edited.txt - Mousepad'
+  | 01:52:36 found editable text area: text ''
+  | 01:52:36 inserted 46 characters through EditableText
+  | 01:52:36 found menu item Save: menu item 'Save      '
+  | 01:52:36 actions of the menu item: ['click']
+  | 01:52:36 performed action 'click' of the menu item Save
+  | 01:52:41 test edit ends with status 0
+  | 01:52:49 test missing begins; DISPLAY=':0.0', session bus set
+  | 01:53:50 not found within 60 s: element named 'kulea-element-that-does-not-exist'
+  | 01:53:50 test missing ends with status 1
+  python of the guest: python: /usr/local/bin/python3
+Python 3.14.7
+
+--- run 2, vt032-s-atspi-5: atspi.log of the guest
+  | 01:54:51 test edit begins; DISPLAY=':0.0', session bus set
+  | 01:54:51 started mousepad /home/tester/.rig/out/edited.txt, process 39834
+  | 01:54:52 found application mousepad: application 'org.xfce.mousepad'
+  | 01:54:52 found window of mousepad: frame '~/.rig/out/edited.txt - Mousepad'
+  | 01:54:52 found editable text area: text ''
+  | 01:54:52 inserted 46 characters through EditableText
+  | 01:54:52 found menu item Save: menu item 'Save      '
+  | 01:54:52 actions of the menu item: ['click']
+  | 01:54:52 performed action 'click' of the menu item Save
+  | 01:54:57 test edit ends with status 0
+  | 01:55:05 test missing begins; DISPLAY=':0.0', session bus set
+  | 01:56:06 not found within 60 s: element named 'kulea-element-that-does-not-exist'
+  | 01:56:06 test missing ends with status 1
+  python of the guest: python: /usr/local/bin/python3
+Python 3.14.7
+
+--- run 3, vt032-s-atspi-6: atspi.log of the guest
+  | 01:57:07 test edit begins; DISPLAY=':0.0', session bus set
+  | 01:57:07 started mousepad /home/tester/.rig/out/edited.txt, process 99224
+  | 01:57:08 found application mousepad: application 'org.xfce.mousepad'
+  | 01:57:08 found window of mousepad: frame '~/.rig/out/edited.txt - Mousepad'
+  | 01:57:08 found editable text area: text ''
+  | 01:57:08 inserted 46 characters through EditableText
+  | 01:57:08 found menu item Save: menu item 'Save      '
+  | 01:57:08 actions of the menu item: ['click']
+  | 01:57:08 performed action 'click' of the menu item Save
+  | 01:57:13 test edit ends with status 0
+  | 01:57:21 test missing begins; DISPLAY=':0.0', session bus set
+  | 01:58:21 not found within 60 s: element named 'kulea-element-that-does-not-exist'
+  | 01:58:21 test missing ends with status 1
+  python of the guest: python: /usr/local/bin/python3
+Python 3.14.7
+
+--- run 4, vt032-s-atspi-7: atspi.log of the guest
+  | 01:59:23 test edit begins; DISPLAY=':0.0', session bus set
+  | 01:59:23 started mousepad /home/tester/.rig/out/edited.txt, process 73136
+  | 01:59:24 found application mousepad: application 'org.xfce.mousepad'
+  | 01:59:24 found window of mousepad: frame '~/.rig/out/edited.txt - Mousepad'
+  | 01:59:24 found editable text area: text ''
+  | 01:59:24 inserted 46 characters through EditableText
+  | 01:59:24 found menu item Save: menu item 'Save      '
+  | 01:59:24 actions of the menu item: ['click']
+  | 01:59:24 performed action 'click' of the menu item Save
+  | 01:59:29 test edit ends with status 0
+  | 01:59:37 test missing begins; DISPLAY=':0.0', session bus set
+  | 02:00:38 not found within 60 s: element named 'kulea-element-that-does-not-exist'
+  | 02:00:38 test missing ends with status 1
+  python of the guest: python: /usr/local/bin/python3
+Python 3.14.7
+
+--- run 5, vt032-s-atspi-8: atspi.log of the guest
+  | 02:01:40 test edit begins; DISPLAY=':0.0', session bus set
+  | 02:01:40 started mousepad /home/tester/.rig/out/edited.txt, process 78008
+  | 02:01:41 found application mousepad: application 'org.xfce.mousepad'
+  | 02:01:41 found window of mousepad: frame '~/.rig/out/edited.txt - Mousepad'
+  | 02:01:41 found editable text area: text ''
+  | 02:01:41 inserted 46 characters through EditableText
+  | 02:01:41 found menu item Save: menu item 'Save      '
+  | 02:01:41 actions of the menu item: ['click']
+  | 02:01:41 performed action 'click' of the menu item Save
+  | 02:01:46 test edit ends with status 0
+  | 02:01:54 test missing begins; DISPLAY=':0.0', session bus set
+  | 02:02:55 not found within 60 s: element named 'kulea-element-that-does-not-exist'
+  | 02:02:55 test missing ends with status 1
+  python of the guest: python: /usr/local/bin/python3
+Python 3.14.7
