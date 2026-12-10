@@ -11,6 +11,7 @@ kulea OS and not the start of one (RFC 001, section 5.1, rule 6).
 import hashlib
 import json
 import os
+import re
 import socket
 import subprocess
 import sys
@@ -291,6 +292,114 @@ def wait_for_serial(guest, text, timeout):
                    f"within {timeout} s")
 
 
+def serial_offset(guest):
+    """The size of serial.log now. Text after it is new."""
+    return os.path.getsize(os.path.join(guest.run, "serial.log"))
+
+
+def wait_serial_match(guest, offset, pattern, timeout):
+    """Wait until a line after the offset matches the regular expression.
+    Return the match. Every byte that the guest writes is untrusted: the
+    pattern must say exactly what is accepted."""
+    path = os.path.join(guest.run, "serial.log")
+    regex = re.compile(pattern.encode(), re.M)
+    deadline = time.monotonic() + timeout
+    while time.monotonic() < deadline:
+        guest.check_running()
+        with open(path, "rb") as f:
+            f.seek(offset)
+            found = regex.search(f.read().replace(b"\r", b""))
+        if found:
+            return found
+        time.sleep(1.0)
+    raise RigError(f"no line {pattern!r} on the serial port within {timeout} s")
+
+
+# -- programs that the guest runs (H-001-04, design rule 1) ------------------
+#
+# Nothing with an effect is typed in full. A program reaches the guest as a
+# file of the service of the rig. The rig types one short line that
+# retrieves the file and prints its SHA-256 on the serial port, compares the
+# checksum with the file that it offered, and only then types the short line
+# that runs it. Each program writes its own output to the serial port,
+# between "=== NAME begin" and "=== NAME end STATUS". A line that the guest
+# did not receive as typed has no effect but a missing signal: the checksum
+# does not arrive, or the program does not begin, and the rig stops.
+
+OFFER_DIR = os.path.join(WORK, "served", "rig")
+OFFER_URL = "http://10.0.2.100/rig/"
+GUEST_FILE = "/tmp/rig.sh"
+
+
+def offer(source, name=None):
+    """Copy a procedure file to the files that the service of the rig offers.
+    Return its name there and its SHA-256."""
+    import shutil
+    name = name or os.path.basename(source)
+    os.makedirs(OFFER_DIR, mode=0o700, exist_ok=True)
+    target = os.path.join(OFFER_DIR, name)
+    shutil.copyfile(source, target + ".new")
+    os.replace(target + ".new", target)
+    with open(target, "rb") as f:
+        return name, hashlib.sha256(f.read()).hexdigest()
+
+
+def offer_text(name, text):
+    """Offer a short text file, for example a signal of the host."""
+    os.makedirs(OFFER_DIR, mode=0o700, exist_ok=True)
+    target = os.path.join(OFFER_DIR, name)
+    with open(target + ".new", "w", encoding="ascii") as f:
+        f.write(text)
+    os.replace(target + ".new", target)
+
+
+def deliver(guest, source, name=None, target=GUEST_FILE):
+    """Let the guest retrieve a program and compare the SHA-256 that it
+    prints with the file that the rig offered. Return the stem of its name.
+    The guest stores the file as target; a file that a later program
+    installs goes to another target than the program that runs.
+
+    The arrival of the checksum line also confirms that the sign-in typed
+    before it reached a shell."""
+    name, expected = offer(source, name)
+    guest.log(f"program {name} offered, SHA-256 {expected}")
+    offset = serial_offset(guest)
+    if not re.fullmatch(r"/tmp/rig[a-z.-]*", target):
+        raise RigError(f"target {target!r} is not a file /tmp/rig...")
+    guest.type(f"ftp -Vo {target} {OFFER_URL}{name}&&"
+               f"echo RIGSHA $(sha256 -q {target})>{SERIAL}\n")
+    got = wait_serial_match(guest, offset, r"^RIGSHA ([0-9a-f]{64})$", 120).group(1).decode()
+    if got != expected:
+        raise RigError(f"the guest retrieved {name} with SHA-256 {got}; it is not run")
+    guest.log(f"checksum of {name} in the guest agrees")
+    return name.rsplit(".", 1)[0]
+
+
+def start_delivered(guest, stem):
+    """Type the line that runs the delivered program, and wait until it has
+    begun. Return the offset of the serial log before the line."""
+    offset = serial_offset(guest)
+    guest.type(f"sh {GUEST_FILE}\n")
+    wait_serial_match(guest, offset, rf"^=== {stem} begin$", 60)
+    return offset
+
+
+def wait_end(guest, stem, offset, timeout):
+    """Wait for the end line of a delivered program. Return its status."""
+    end = wait_serial_match(guest, offset, rf"^=== {stem} end ([0-9]+)$", timeout)
+    status = int(end.group(1))
+    guest.log(f"program {stem} ended with status {status}")
+    return status
+
+
+def run_file(guest, source, timeout, name=None):
+    """Deliver a program, run it as the signed-in account, and wait for its
+    end. Return its exit status."""
+    stem = deliver(guest, source, name)
+    offset = start_delivered(guest, stem)
+    return wait_end(guest, stem, offset, timeout)
+
+
 def operate(guest, steps):
     """Start the guest and carry out steps(guest). Return True on success.
 
@@ -327,7 +436,17 @@ def serial_section(guest, title):
 
 def write_evidence(name, lines):
     """Write an evidence file of the record. An earlier file is replaced only
-    by a complete one."""
+    by a complete one.
+
+    With KULEA_EVIDENCE_STEP set (for example to "step2"), the name gets that
+    word before its extension, so that a procedure of step 1 that runs again
+    in a later step does not replace the evidence of step 1."""
+    step = os.environ.get("KULEA_EVIDENCE_STEP", "")
+    if step:
+        if not step.isalnum():
+            fail("KULEA_EVIDENCE_STEP must consist of letters and digits")
+        stem, dot, extension = name.rpartition(".")
+        name = f"{stem}-{step}.{extension}" if dot else f"{name}-{step}"
     path = os.path.join(HERE, "evidence", name)
     with open(path + ".new", "w", encoding="utf-8") as f:
         f.write("\n".join(lines) + "\n")

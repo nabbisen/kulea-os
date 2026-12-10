@@ -5,7 +5,7 @@
 # line of the guest is written. It prints the complete command line before
 # it starts QEMU.
 #
-# usage: sh validation/vt-032/30-guest.sh RUNDIR DISK [install] [snapshot]
+# usage: sh validation/vt-032/30-guest.sh RUNDIR DISK [install] [snapshot] [transfer]
 #
 #   RUNDIR    directory for the control socket and the logs of this run
 #   DISK      image of the target disk (qcow2)
@@ -13,20 +13,27 @@
 #             medium is verified against the signed checksum list first.
 #   snapshot  write to temporary files instead of the disk image and the
 #             variable store of the firmware
+#   transfer  attach RUNDIR/transfer.img as a second disk, for the transfer
+#             of files (step 2, WP-4). The guest writes to it also with
+#             "snapshot", so that its results reach the host.
 #
 # environment:
 #   KULEA_FW_CODE     firmware image, when it is not at the path below
 #   KULEA_RIG_AUDIO   QEMU options of another audio device, for the
 #                     comparison of 55-audio.py only
+#   KULEA_RIG_DISPLAY QEMU options of another display device, for the
+#                     comparison of 75-display.py only
 #
 # The files of RUNDIR:
 #   qmp.sock     QEMU Machine Protocol socket (access for the owner only)
 #   serial.log   everything the guest writes to its first serial port
 #   http.log     requests of the guest to the service of the rig
+#   transfer.img raw image of the second disk, written by the host before the
+#                run and read by it after the run ("transfer")
 
 . validation/vt-032/lib.sh
 
-[ $# -ge 2 ] || die "usage: 30-guest.sh RUNDIR DISK [install] [snapshot]"
+[ $# -ge 2 ] || die "usage: 30-guest.sh RUNDIR DISK [install] [snapshot] [transfer]"
 run=$1
 disk=$2
 shift 2
@@ -36,6 +43,7 @@ FW_VARS=$(dirname "$disk")/$(basename "$disk" .qcow2).vars.fd
 MEDIUM=$LOCAL/$ARCH/install$REL.img
 SERVED=$WORK/served                      # files that the rig offers to the guest
 AUDIO=${KULEA_RIG_AUDIO:-"-device intel-hda -device hda-duplex,audiodev=audio"}
+DISPLAY_DEV=${KULEA_RIG_DISPLAY:-"-device VGA"}
 
 [ -d "$run" ] || die "missing directory $run"
 [ -f "$disk" ] || die "missing disk image $disk"
@@ -50,10 +58,12 @@ esac
 
 install=no
 snapshot=no
+transfer=no
 for opt in "$@"; do
 	case $opt in
 	install) install=yes ;;
 	snapshot) snapshot=yes ;;
+	transfer) transfer=yes ;;
 	*) die "unknown option $opt" ;;
 	esac
 done
@@ -80,8 +90,14 @@ set -- \
     -device usb-tablet,bus=usb.0 \
     -netdev "user,id=net,restrict=on,guestfwd=tcp:10.0.2.100:80-cmd:python3 -I $HERE/serve.py $SERVED $run/http.log" \
     -device virtio-net-pci,netdev=net,mac=52:54:00:12:34:56 \
-    -device virtio-rng-pci \
-    -device VGA \
+    -device virtio-rng-pci
+
+# The display device is a list of options, split at spaces on purpose. It
+# keeps its place in the command line, so that the devices keep their
+# addresses on the PCI bus.
+# shellcheck disable=SC2086
+set -- "$@" $DISPLAY_DEV
+set -- "$@" \
     -audiodev none,id=audio \
     -display none \
     -serial "file:$run/serial.log" \
@@ -102,6 +118,15 @@ if [ "$install" = yes ]; then
 	set -- "$@" \
 	    -drive "if=none,id=medium,format=raw,readonly=on,file=$MEDIUM" \
 	    -device usb-storage,bus=usb.0,drive=medium,bootindex=2
+fi
+
+# The second disk comes last, so that the other devices keep their
+# addresses on the PCI bus.
+if [ "$transfer" = yes ]; then
+	[ -f "$run/transfer.img" ] || die "missing $run/transfer.img"
+	set -- "$@" \
+	    -drive "if=none,id=transfer,format=raw,snapshot=off,file=$run/transfer.img" \
+	    -device virtio-blk-pci,drive=transfer
 fi
 
 if [ "$snapshot" = yes ]; then

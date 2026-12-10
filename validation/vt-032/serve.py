@@ -7,8 +7,11 @@ The program listens on no socket of the host.
 
 usage: serve.py ROOT LOG
 
-Only GET and HEAD are answered, only for regular files below ROOT. Every
-request is written to LOG with the status of the answer. A connection that
+Only GET and HEAD are answered, only for regular files below ROOT. A request
+for a directory that ends with "/" is answered with the file index.html of
+that directory, when it has one (the listing of the package directory that
+22-packages.sh writes for pkg_add). Every request is written to LOG with the
+status of the answer. A connection that
 sends no complete request within 30 seconds is ended.
 """
 
@@ -31,6 +34,8 @@ def locate(root, request):
         return None, 400
     target = os.path.realpath(os.path.join(root, path.lstrip("/")))
     inside = target.startswith(root + os.sep)
+    if inside and path.endswith("/") and os.path.isdir(target):
+        target = os.path.join(target, "index.html")
     if inside and os.path.isfile(target):
         return parts[0], target
     return None, 404
