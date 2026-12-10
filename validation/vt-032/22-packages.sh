@@ -88,8 +88,10 @@ cmd_list() {
 
 cmd_add() {
 	[ -f "$PKGS/SHA256" ] || die "no verified list: run '22-packages.sh list' first"
+	# The names are split at spaces below. No file name expansion.
+	set -f
+	rm -rf "$STAGE"
 	mkdir -p "$STAGE"
-	rm -f "$STAGE"/* 2>/dev/null || true
 	cp "$PKGS/SHA256.sig" "$STAGE/SHA256.sig"
 	names=
 	for name in "$@"; do
@@ -114,6 +116,9 @@ cmd_add() {
 cmd_missing() {
 	log=$1/http.log
 	[ -f "$log" ] || die "no request log: $log"
+	# The names come from requests of the guest and are split at spaces
+	# below. No file name expansion.
+	set -f
 	# Lines of serve.py: TIME STATUS METHOD PATH VERSION
 	names=$(awk -v p="$PREFIX" '$2 == 404 && index($4, p) == 1 {
 		n = substr($4, length(p) + 1); if (n ~ /\.tgz$/) print n }' "$log" | sort -u)

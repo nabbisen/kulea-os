@@ -89,7 +89,7 @@ def packages(name):
 def setup(run):
     lines = section(serial(run), "=== guest-setup begin", "=== documentation of the session")
     out = ["Changes of the guest for the graphical session (VT-032, step 2, WP-3)", "",
-           f"Run: {run}. Output of guest-setup.sh on the serial port. Each change S-1 to S-5",
+           f"Run: {run}. Output of guest-setup.sh on the serial port. Each change S-2 to S-5 (S-1 was dropped)",
            "is preceded by the lines of the documentation in the guest that it follows.",
            "Removed here: the example autostart entry of at-spi2-core except the keys that",
            "the entry of the launcher uses, and the manual page of xfce4-session, which the",

@@ -5,7 +5,7 @@
 # line of the guest is written. It prints the complete command line before
 # it starts QEMU.
 #
-# usage: sh validation/vt-032/30-guest.sh RUNDIR DISK [install] [snapshot] [transfer]
+# usage: sh validation/vt-032/30-guest.sh RUNDIR DISK [install] [snapshot] [transfer] [audio-out] [second-disk]
 #
 #   RUNDIR    directory for the control socket and the logs of this run
 #   DISK      image of the target disk (qcow2)
@@ -16,9 +16,18 @@
 #   transfer  attach RUNDIR/transfer.img as a second disk, for the transfer
 #             of files (step 2, WP-4). The guest writes to it also with
 #             "snapshot", so that its results reach the host.
+#   audio-out write what the guest plays to RUNDIR/audio.wav (QEMU audio
+#             back end "wav"; step 2, WP-9). Without it, the back end
+#             produces and records no sound.
+#   second-disk attach DISK without .qcow2, followed by -second.qcow2, as a
+#             second virtio block device: the variant "two disks" (WP-10)
 #
 # environment:
 #   KULEA_FW_CODE     firmware image, when it is not at the path below
+#   KULEA_RIG_MEMORY  memory of the guest in MB, 4096 by default: the
+#                     variant "minimum resources" (WP-10)
+#   KULEA_RIG_EXTRA   QEMU options of further devices, appended at the end:
+#                     the variant "unknown devices" (89-devices.py only)
 #   KULEA_RIG_AUDIO   QEMU options of another audio device, for the
 #                     comparison of 55-audio.py only
 #   KULEA_RIG_DISPLAY QEMU options of another display device, for the
@@ -30,10 +39,11 @@
 #   http.log     requests of the guest to the service of the rig
 #   transfer.img raw image of the second disk, written by the host before the
 #                run and read by it after the run ("transfer")
+#   audio.wav    the output of the audio device ("audio-out")
 
 . validation/vt-032/lib.sh
 
-[ $# -ge 2 ] || die "usage: 30-guest.sh RUNDIR DISK [install] [snapshot] [transfer]"
+[ $# -ge 2 ] || die "usage: 30-guest.sh RUNDIR DISK [install] [snapshot] [transfer] [audio-out] [second-disk]"
 run=$1
 disk=$2
 shift 2
@@ -43,7 +53,16 @@ FW_VARS=$(dirname "$disk")/$(basename "$disk" .qcow2).vars.fd
 MEDIUM=$LOCAL/$ARCH/install$REL.img
 SERVED=$WORK/served                      # files that the rig offers to the guest
 AUDIO=${KULEA_RIG_AUDIO:-"-device intel-hda -device hda-duplex,audiodev=audio"}
-DISPLAY_DEV=${KULEA_RIG_DISPLAY:-"-device VGA"}
+# The display: 4 MB of video memory make the firmware offer 1360 by 768
+# pixels as its largest mode, which the boot loader of OpenBSD takes. The
+# width of the display of QEMU is a multiple of 8, so 1366 by 768 cannot be
+# shown (record, O-28 to O-31; decision of the architecture role on
+# question 01 of H-001-04).
+DISPLAY_DEV=${KULEA_RIG_DISPLAY:-"-device VGA,vgamem_mb=4"}
+MEMORY=${KULEA_RIG_MEMORY:-4096}
+case $MEMORY in
+'' | *[!0-9]*) die "KULEA_RIG_MEMORY must be a number of MB" ;;
+esac
 
 [ -d "$run" ] || die "missing directory $run"
 [ -f "$disk" ] || die "missing disk image $disk"
@@ -59,11 +78,15 @@ esac
 install=no
 snapshot=no
 transfer=no
+second=no
+audiodev=none,id=audio
 for opt in "$@"; do
 	case $opt in
 	install) install=yes ;;
 	snapshot) snapshot=yes ;;
 	transfer) transfer=yes ;;
+	audio-out) audiodev=wav,id=audio,path=$run/audio.wav ;;
+	second-disk) second=yes ;;
 	*) die "unknown option $opt" ;;
 	esac
 done
@@ -79,7 +102,7 @@ set -- \
     -name kulea-vt032 \
     -nodefaults -no-user-config \
     -machine q35,accel=kvm,i8042=off \
-    -cpu qemu64,svm=off -smp 2 -m 4096 \
+    -cpu qemu64,svm=off -smp 2 -m "$MEMORY" \
     -rtc base=utc \
     -drive "if=pflash,unit=0,format=raw,readonly=on,file=$FW_CODE" \
     -drive "if=pflash,unit=1,format=raw,file=$FW_VARS" \
@@ -98,7 +121,7 @@ set -- \
 # shellcheck disable=SC2086
 set -- "$@" $DISPLAY_DEV
 set -- "$@" \
-    -audiodev none,id=audio \
+    -audiodev "$audiodev" \
     -display none \
     -serial "file:$run/serial.log" \
     -qmp "unix:$run/qmp.sock,server=on,wait=off"
@@ -120,14 +143,25 @@ if [ "$install" = yes ]; then
 	    -device usb-storage,bus=usb.0,drive=medium,bootindex=2
 fi
 
-# The second disk comes last, so that the other devices keep their
-# addresses on the PCI bus.
+# The second target disk and the disk of the transfer come last, so that the
+# other devices keep their addresses on the PCI bus.
+if [ "$second" = yes ]; then
+	second_disk=${disk%.qcow2}-second.qcow2
+	[ -f "$second_disk" ] || die "missing $second_disk"
+	set -- "$@" \
+	    -drive "if=none,id=second,format=qcow2,file=$second_disk" \
+	    -device virtio-blk-pci,drive=second
+fi
 if [ "$transfer" = yes ]; then
 	[ -f "$run/transfer.img" ] || die "missing $run/transfer.img"
 	set -- "$@" \
 	    -drive "if=none,id=transfer,format=raw,snapshot=off,file=$run/transfer.img" \
 	    -device virtio-blk-pci,drive=transfer
 fi
+
+# Further devices: a list of options, split at spaces on purpose.
+# shellcheck disable=SC2086
+set -- "$@" ${KULEA_RIG_EXTRA:-}
 
 if [ "$snapshot" = yes ]; then
 	set -- "$@" -snapshot

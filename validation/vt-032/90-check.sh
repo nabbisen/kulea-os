@@ -3,10 +3,12 @@
 # (RFC 001, section 5.1, rules 4 and 5).
 #
 # Fails when a file names the host, its processor, or the account that
-# carried out the work, or when a file is large or is an artifact that stays
-# in the work area. The values that are searched for are read from the host
-# at run time and are not printed. Upper and lower case are not
-# distinguished.
+# carried out the work, when a file holds a clock rate (a number followed by
+# MHz or GHz: a guest measures the rate of the processor of the host), or
+# when a file is large or is an artifact that stays in the work area. A file
+# that has to name a rate that is not the host's says it in other words.
+# The values that are searched for are read from the host at run time and
+# are not printed. Upper and lower case are not distinguished.
 #
 # What the check cannot do: it does not read captures of the display, which
 # are examined by eye, and it knows no serial number that only an
@@ -57,6 +59,19 @@ while IFS= read -r value; do
 		found=1
 	fi
 done < "$values"
+
+# Clock rates.
+status=0
+hits=$(grep -rIilE -- '[0-9]+([.,][0-9]+)?[[:space:]]*[MG]Hz' validation) || status=$?
+if [ "$status" -gt 1 ]; then
+	echo "error: a file under validation/ could not be read"
+	exit 2
+fi
+if [ -n "$hits" ]; then
+	echo "a clock rate occurs in:"
+	printf '%s\n' "$hits" | sed 's/^/  /'
+	found=1
+fi
 
 # Large files and artifacts.
 large=$(find validation -type f -size +1024k)

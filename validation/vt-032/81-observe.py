@@ -26,6 +26,7 @@ until a person has looked at it.
 """
 
 import os
+import re
 import struct
 import sys
 
@@ -84,6 +85,27 @@ def main():
         sys.exit(1)
 
 
+FREQUENCY = re.compile(r"[0-9]+(\.[0-9]+)? ?MHz")
+
+
+def processor_lines(text):
+    """The lines that the kernel prints about cpu0 hold the clock rate of the
+    processor of the host, measured by the guest, and a description that
+    follows the host in part. Only the first line is kept, without the rate:
+    it names the processor model of the guest. Nothing of the host is
+    committed (H-001-04, section 10)."""
+    out, first = [], True
+    for line in text.split("\n"):
+        if "cpu0: " in line:
+            if first:
+                out.append(FREQUENCY.sub("[frequency removed] MHz", line))
+                out.append("(the other lines of cpu0 are left out)")
+                first = False
+            continue
+        out.append(line)
+    return "\n".join(out)
+
+
 def write(result, name, sent, label):
     serial = result.serial().decode("utf-8", "replace")
     efifb = [line for line in serial.split("\n") if line.startswith("efifb")]
@@ -104,7 +126,8 @@ def write(result, name, sent, label):
         if data is None:
             lines.append("  (missing)")
             continue
-        lines += ["  | " + line for line in data.decode("utf-8", "replace").rstrip("\n").split("\n")]
+        text = processor_lines(data.decode("utf-8", "replace").rstrip("\n"))
+        lines += ["  | " + line for line in text.split("\n")]
     sent_log = [line.split("pointer events sent: ", 1)[1]
                 for line in open(os.path.join(result.run, "rig.log"), encoding="utf-8")
                 if "pointer events sent: " in line]

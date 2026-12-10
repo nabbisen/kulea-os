@@ -8,12 +8,9 @@
 # documentation that the guest holds; the part of it that the change follows
 # is printed before the change.
 #
-#   S-1 /etc/boot.conf: "machine gop 18", the graphics mode of 1440 by 900
-#       pixels (boot(8) of amd64, commands "machine" and "gop"). Mode 16,
-#       1366 by 768, works in the guest, but the display of QEMU shows 1360
-#       pixels of each line, so that captures are sheared. 1440 by 900 is the
-#       nearest larger mode of the firmware (H-001-04, WP-2, item 4;
-#       question 01).
+#   S-1 is dropped: the display size is set by the guest definition
+#       (decision of the architecture role on question 01). The numbers of
+#       the other changes stay, as the review names them.
 #   S-2 rcctl enable xenodm (/etc/rc.conf, rc.conf.local(8), rcctl(8))
 #   S-3 ~tester/.xsession, owner tester, mode 0755: the lines of the readme
 #       files of dbus and xfce (xenodm(1), section SESSION PROGRAM)
@@ -30,7 +27,6 @@ exec >/dev/cua00 2>&1
 echo "=== guest-setup begin"
 set -u
 home=/home/tester
-GOP_MODE=18      # 1440 x 900 in the mode list of the firmware (75-display.py)
 
 end() {
 	echo "=== guest-setup end $1"
@@ -47,20 +43,15 @@ doc() {
 echo "--- files delivered with this program"
 sha256 /tmp/rig-agent.sh /tmp/rig-launcher.sh || end 1
 
-echo "=== S-1 boot.conf"
-doc boot "^[[:space:]]*gop \\[" 8
-doc boot "/etc/boot.conf" 2
-echo "--- /etc/boot.conf before"
+echo "--- /etc/boot.conf, not changed"
 cat /etc/boot.conf 2>&1
-echo "machine gop $GOP_MODE" >>/etc/boot.conf
-echo "--- /etc/boot.conf after"
-cat /etc/boot.conf
 
 echo "=== S-2 xenodm"
 echo "--- quoted: /etc/rc.conf, the default of xenodm"
 grep -n 'xenodm' /etc/rc.conf
 doc rc.conf.local "rc.conf.local" 4
-doc rcctl "enable" 3
+doc rcctl "^[[:space:]]*enable service" 1
+doc rcctl "It is used to enable or disable service" 1
 rcctl enable xenodm || end 1
 echo "--- /etc/rc.conf.local after"
 cat /etc/rc.conf.local

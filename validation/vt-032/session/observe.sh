@@ -31,6 +31,11 @@ cd "$out" || exit 1
 	echo "--- accessibility bus"
 	dbus-send --session --print-reply --dest=org.a11y.Bus /org/a11y/bus \
 	    org.freedesktop.DBus.Properties.Get string:org.a11y.Status string:IsEnabled 2>&1
+	echo "--- processor of the guest, as the kernel reports it (WP-10, item 1)"
+	grep -E '^cpu0: ' /var/run/dmesg.boot
+	echo "--- illegal instructions in the logs that the session user can read"
+	grep -il -E 'illegal instruction|SIGILL' "$HOME/.xsession-errors" /var/log/Xorg.0.log \
+	    /var/log/messages 2>&1 || echo "none found"
 	echo "--- processes of the session user"
 	ps -U tester -o pid,command 2>&1 | cut -c1-160
 } >observations.txt 2>&1

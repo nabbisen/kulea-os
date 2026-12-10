@@ -98,15 +98,16 @@ def new_run(name, label):
 
 def session_run(name, label, files, actions=None, limit=1800):
     """Carry out one run. files: list of (name, bytes), job.sh among them.
-    actions: WHAT -> function(guest) for the signals of the test. Return a
-    Run, or None when the rig failed."""
+    A job that lets the session user run a test needs test.sh too; a job of
+    root alone does not. actions: WHAT -> function(guest) for the signals of
+    the test. Return a Run, or None when the rig failed."""
     actions = actions or {}
     disk = os.path.join(rig.WORK, "guests", name + ".qcow2")
     if not os.path.isfile(disk):
         rig.fail(f"no guest {disk}")
     names = [n for n, _ in files]
-    if "job.sh" not in names or "test.sh" not in names:
-        rig.fail("a job needs job.sh and test.sh")
+    if "job.sh" not in names:
+        rig.fail("a job needs job.sh")
     result = Run(new_run(name, label))
     guest = rig.Guest(result.run, disk, ["snapshot", "transfer"])
     image = os.path.join(result.run, "transfer.img")

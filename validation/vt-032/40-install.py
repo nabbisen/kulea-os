@@ -14,6 +14,16 @@ usage: python3 validation/vt-032/40-install.py NAME
 
   NAME   name of the run; the disk image is guests/NAME.qcow2 and the files
          of the run are in runs/NAME, both in the work area
+
+environment (step 2, WP-10, the variants of the virtual reference machine):
+  KULEA_RIG_DISK_SIZE    size of the target disk, 40G by default
+  KULEA_RIG_MEMORY       memory in MB (30-guest.sh)
+  KULEA_RIG_SECOND_DISK  size of a second target disk,
+                         guests/NAME-second.qcow2 (option second-disk of
+                         30-guest.sh). The second disk attaches before the
+                         installation medium, so the response file then names
+                         sd2 as the disk of the installation medium. That is
+                         the only answer that differs.
 """
 
 import os
@@ -26,7 +36,8 @@ sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import rig  # noqa: E402  (procedure file beside this one)
 
 FW_VARS = os.environ.get("KULEA_FW_VARS", "/usr/share/edk2/x64/OVMF_VARS.4m.fd")
-DISK_SIZE = "40G"
+DISK_SIZE = os.environ.get("KULEA_RIG_DISK_SIZE", "40G")
+SECOND_DISK = os.environ.get("KULEA_RIG_SECOND_DISK", "")
 RESPONSE_URL = "http://10.0.2.100/install.conf"
 
 # Longest time in which the display may stay the same during the installation
@@ -50,13 +61,24 @@ def main():
 
     os.makedirs(served, mode=0o700, exist_ok=True)
     os.makedirs(os.path.dirname(disk), mode=0o700, exist_ok=True)
-    shutil.copyfile(os.path.join(rig.HERE, "install.conf"),
-                    os.path.join(served, "install.conf"))
+    with open(os.path.join(rig.HERE, "install.conf"), encoding="ascii") as f:
+        response = f.read()
+    options = ["install"]
+    if SECOND_DISK:
+        medium = "Which disk contains the install media = sd1\n"
+        if response.count(medium) != 1:
+            rig.fail("install.conf has no line for the disk of the medium")
+        response = response.replace(medium, medium.replace("sd1", "sd2"))
+        subprocess.run(["qemu-img", "create", "-q", "-f", "qcow2",
+                        disk[:-len(".qcow2")] + "-second.qcow2", SECOND_DISK], check=True)
+        options.append("second-disk")
+    with open(os.path.join(served, "install.conf"), "w", encoding="ascii") as f:
+        f.write(response)
     shutil.copyfile(FW_VARS, variables)
     subprocess.run(["qemu-img", "create", "-q", "-f", "qcow2", disk, DISK_SIZE],
                    check=True)
 
-    guest = rig.Guest(run, disk, ["install"])
+    guest = rig.Guest(run, disk, options)
     if not rig.operate(guest, install):
         sys.exit(1)
 

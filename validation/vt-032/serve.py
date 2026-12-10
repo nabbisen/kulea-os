@@ -33,10 +33,11 @@ def locate(root, request):
     if "\x00" in path:
         return None, 400
     target = os.path.realpath(os.path.join(root, path.lstrip("/")))
-    inside = target.startswith(root + os.sep)
-    if inside and path.endswith("/") and os.path.isdir(target):
-        target = os.path.join(target, "index.html")
-    if inside and os.path.isfile(target):
+    if path.endswith("/") and os.path.isdir(target):
+        # The file is resolved again, so that a link named index.html that
+        # leads out of ROOT is refused like every other such link.
+        target = os.path.realpath(os.path.join(target, "index.html"))
+    if target.startswith(root + os.sep) and os.path.isfile(target):
         return parts[0], target
     return None, 404
 

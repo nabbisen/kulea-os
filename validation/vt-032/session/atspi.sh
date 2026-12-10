@@ -10,9 +10,46 @@
 # results.txt holds the status and the duration of each test. The content of
 # edited.txt is the second observation; root sends it to the host, which
 # compares it.
+#
+# atspi-test.py ends itself after its HARD_LIMIT, but only when the
+# interpreter gets control back. A call that blocks in a library does not
+# give it back, so this script ends the test from outside after OUTER
+# seconds with SIGKILL, and writes the status "killed".
 
 out=$1
 in=$HOME/.rig/in
+OUTER=330
+
+# Run a command, end it with SIGKILL after OUTER seconds. Prints the status,
+# or "killed".
+# The output of the command goes to standard error, because standard output
+# is the status. The watchdog ends by itself within a second after the
+# command, and holds no output open.
+limited() {
+	"$@" >&2 &
+	pid=$!
+	(
+		deadline=$(($(date +%s) + OUTER))
+		while kill -0 "$pid" 2>/dev/null; do
+			if [ "$(date +%s)" -ge "$deadline" ]; then
+				kill -KILL "$pid" && touch "$out/.killed"
+				break
+			fi
+			sleep 1
+		done
+	) </dev/null >/dev/null 2>&1 &
+	watch=$!
+	wait "$pid"
+	status=$?
+	wait "$watch"
+	if [ -f "$out/.killed" ]; then
+		rm -f "$out/.killed"
+		echo "watchdog: ended after $OUTER s: $*" >>"$out/atspi.log"
+		echo killed
+	else
+		echo "$status"
+	fi
+}
 cd "$out" || exit 1
 py=$(command -v python3 || command -v python3.14)
 {
@@ -22,16 +59,14 @@ py=$(command -v python3 || command -v python3.14)
 
 : >edited.txt
 start=$(date +%s)
-"$py" "$in/atspi-test.py" edit "$out/edited.txt" "$out"
-edit=$?
+edit=$(limited "$py" "$in/atspi-test.py" edit "$out/edited.txt" "$out")
 echo "edit $edit $(($(date +%s) - start))" >results.txt
 
 touch signal-capture
 sleep 8
 
 start=$(date +%s)
-"$py" "$in/atspi-test.py" missing "$out"
-missing=$?
+missing=$(limited "$py" "$in/atspi-test.py" missing "$out")
 echo "missing $missing $(($(date +%s) - start))" >>results.txt
 
 ls -l edited.txt >>results.txt

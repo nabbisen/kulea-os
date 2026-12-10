@@ -6,6 +6,7 @@ architecture role in H-001-04). It is a file of the test account.
 
 usage: python3 atspi-test.py edit FILE OUTDIR
        python3 atspi-test.py missing OUTDIR
+       python3 atspi-test.py stopped FILE OUTDIR
 
 edit     Starts mousepad(1) with FILE, an existing empty file. Finds the
          window of mousepad in the accessibility tree, inserts TEXT into its
@@ -16,9 +17,17 @@ edit     Starts mousepad(1) with FILE, an existing empty file. Finds the
          after the test and compared by the host.
 missing  Looks for an element that does not exist and ends with status 1
          after LIMIT seconds.
+stopped  An application that does not answer (review W-2): starts
+         mousepad(1) with FILE, finds its text area, stops the process of
+         mousepad with SIGSTOP, and then calls the interface: the text of
+         the text area, the name of the window, and an insertion. Each call
+         is logged with its result or its exception and its duration. The
+         status is 0 when every call returned, 1 when a call raised an
+         exception. mousepad is continued and ended afterwards.
 
-Each test ends after HARD_LIMIT seconds at the latest, with status 1, also
-when a call of the interface does not return.
+Each test ends itself after HARD_LIMIT seconds with status 1, when the
+interpreter gets control back. A call that blocks in a library does not give
+it back; for that case atspi.sh ends the program from outside.
 
 Writes OUTDIR/atspi.log: what the test did and found, and on a failure the
 accessibility tree of the application. Status: 0 done, 1 the test failed
@@ -36,7 +45,7 @@ import pyatspi
 
 TEXT = "Written through AT-SPI by the test of VT-032.\n"
 LIMIT = 60            # seconds for each search
-HARD_LIMIT = 300      # seconds for the whole test, also when a call hangs
+HARD_LIMIT = 300      # seconds for the whole test (signal; see above)
 FAILED, ERROR = 1, 3  # exit status: the test failed; the program failed
 MISSING = "kulea-element-that-does-not-exist"
 
@@ -135,6 +144,44 @@ def edit(path):
     return 0
 
 
+def stopped(path):
+    process = subprocess.Popen(["mousepad", path])
+    log(f"started mousepad {path}, process {process.pid}")
+    app = wait_for("application mousepad",
+                   lambda: application(("mousepad", "org.xfce.mousepad")))
+    if app is None:
+        return FAILED
+    frame = wait_for("window of mousepad",
+                     lambda: first(app, lambda n: n.getRole() == pyatspi.ROLE_FRAME))
+    text = wait_for("editable text area", lambda: first(
+        app, lambda n: n.getRole() == pyatspi.ROLE_TEXT
+        and n.getState().contains(pyatspi.STATE_EDITABLE)))
+    if frame is None or text is None:
+        return FAILED
+    os.kill(process.pid, signal.SIGSTOP)
+    log(f"process {process.pid} of mousepad stopped with SIGSTOP")
+    calls = [
+        ("Text.getText of the text area", lambda: text.queryText().getText(0, -1)),
+        ("name of the window", lambda: frame.name),
+        ("EditableText.insertText", lambda: text.queryEditableText().insertText(
+            0, TEXT, len(TEXT))),
+    ]
+    status = 0
+    for what, call in calls:
+        start = time.monotonic()
+        try:
+            value = call()
+            log(f"call {what}: returned {value!r} after {time.monotonic() - start:.1f} s")
+        except Exception as error:
+            log(f"call {what}: {type(error).__name__}: {error} "
+                f"after {time.monotonic() - start:.1f} s")
+            status = FAILED
+    os.kill(process.pid, signal.SIGCONT)
+    process.terminate()
+    log(f"process {process.pid} of mousepad continued and ended")
+    return status
+
+
 def missing():
     desktop = pyatspi.Registry.getDesktop(0)
     found = wait_for(f"element named {MISSING!r}", lambda: first(
@@ -144,7 +191,7 @@ def missing():
 
 def main():
     global log_file
-    if len(sys.argv) == 4 and sys.argv[1] == "edit":
+    if len(sys.argv) == 4 and sys.argv[1] in ("edit", "stopped"):
         outdir = sys.argv[3]
     elif len(sys.argv) == 3 and sys.argv[1] == "missing":
         outdir = sys.argv[2]
@@ -160,7 +207,8 @@ def main():
     log(f"test {sys.argv[1]} begins; DISPLAY={os.environ.get('DISPLAY')!r}, "
         f"session bus {'set' if os.environ.get('DBUS_SESSION_BUS_ADDRESS') else 'not set'}")
     try:
-        status = edit(sys.argv[2]) if sys.argv[1] == "edit" else missing()
+        status = {"edit": lambda: edit(sys.argv[2]), "missing": missing,
+                  "stopped": lambda: stopped(sys.argv[2])}[sys.argv[1]]()
     except Exception as error:
         log(f"error: {type(error).__name__}: {error}")
         status = ERROR
