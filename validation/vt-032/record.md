@@ -3,12 +3,12 @@
 | Item | Value |
 |---|---|
 | Task | VT-032 ([KOS-PMG-04](../../docs/src/project/backlog.md), section 3) |
-| RFC and Handoff | [RFC 001](../../rfcs/accepted/001-validation-environment-and-baseline-facts.md); [H-001-01](../../rfcs/handoffs/001-validation-environment-and-baseline-facts/H-001-01-work-area-and-installation-rig.md) (step 1 of 3) |
-| Date | 2026-12-09. The times in the evidence are UTC, from 2026-12-08 23:09 to 2026-12-09 02:00. |
+| RFC and Handoff | [RFC 001](../../rfcs/accepted/001-validation-environment-and-baseline-facts.md); [H-001-01](../../rfcs/handoffs/001-validation-environment-and-baseline-facts/H-001-01-work-area-and-installation-rig.md) (step 1 of 3); [H-001-04](../../rfcs/handoffs/001-validation-environment-and-baseline-facts/H-001-04-graphical-session.md) (step 2, part 1) |
+| Date | Step 1: 2026-12-09. The times in the evidence are UTC, from 2026-12-08 23:09 to 2026-12-09 02:00. Step 2, part 1: 2026-12-10, runs from 00:38 to 02:14 UTC. |
 | Baseline release | OpenBSD 8.0, amd64, as released. No patch is applied. |
-| Carried out by | The architecture role, in place of the developer role, on the instruction of the project owner of 2026-12-09 |
+| Carried out by | Step 1: the architecture role, in place of the developer role, on the instruction of the project owner of 2026-12-09. Step 2: the implementation and testing role. |
 | State | In progress |
-| Result | Partly confirmed. Step 1 is complete. Steps 2 and 3 (H-001-04, H-001-05) are not started. |
+| Result | Partly confirmed. Step 1 is complete. Of step 2 (H-001-04), part 1 is complete and waits for its review; part 2 is not started. Step 3 (H-001-05) is not started. |
 
 ## 1. Question
 
@@ -18,9 +18,13 @@ KOS-PMG-04 states the exit evidence of the task as follows.
 
 Step 1 (H-001-01) answers this part: Can the unmodified OpenBSD 8.0 be installed in a QEMU guest without manual input, from verified artifacts only, in a guest without a route to another network? Do the three mechanisms of KOS-OPS-02, section 2.4, that the installation needs work on this guest: input as key events, capture of the display, and start from a recorded disk state? Which drivers attach to the device classes of KOS-OPS-03, section 3.1?
 
+Step 2, part 1 (H-001-04) answers this part: Can the rig test a graphical desktop? That is a guest with an Xfce session from the official packages of OpenBSD 8.0, on a display of 1366 by 768 pixels, in which a test program of the session user operates another program through the accessibility interface (AT-SPI). Can files go into a guest and out of it on a second disk? Can the rig know the state of a guest from signals of the guest instead of an unchanged display, and does a pause of the heat guard change what the guest receives from typed input?
+
 ## 2. Result
 
 Yes, with one device class that does not work. The unmodified installation image of OpenBSD 8.0 was installed ten times in ten attempts with a complete response file, without manual input. In the three runs with the final guest definition, the time from the start of QEMU to the login prompt of the installed system was 112 to 138 seconds. The only input before the installer read its response file was sent as key events: the choice of the automatic installation and the location of the response file. The three mechanisms worked. Every kernel driver that KOS-OPS-03, section 3.1, names attached, but `azalia(4)` found no codec on the High Definition Audio device of QEMU, so the guest has no audio device. Two attempts before the ten stopped at a question of the installer: the response file had no answer for one, and the answer `no` for the other. Both are recorded. Of the destinations that an installed guest tried, the service of the rig answered a connection and no other did. The gateway address of QEMU answered echo requests.
+
+**Step 2, part 1.** Yes, except for the display size. A test program in the session of the test user operated the editor `mousepad` through AT-SPI alone, in five of five runs from the recorded disk state: it inserted a text through the interface `EditableText` and saved the file through the action of the menu item `Save`. In each run the host found the text in the saved file, which root sent out on the second disk, and the test that looks for an element that does not exist ended with status 1 after 60 to 61 seconds. Five runs show no failure rate. The session was set up only from the documentation in the guest, with five stated changes. `pkg_add` installed its 190 packages (477,662,136 bytes) from the local copy with its signature check, and every package file of the local copy agrees with the signed list. The firmware offers a mode of 1366 by 768 pixels, and the kernel and the X server used it. However, the display of QEMU shows 1360 pixels of each line, so that the capture is sheared. The guest of the session therefore uses the nearest larger mode, 1440 by 900, in which the three observations agree. The architecture role decides the size (question 01). Text and binary files went into the guest and out of it on a second disk with agreeing checksums, and the reader of the host rejected seven archives that break its rules. In the graphical runs, signals of the guest replace the unchanged display for the end of the start, the sign-in, and the ready session. The login window of `xenodm` is still recognized by an unchanged display. The hypothesis of the VT-027 record was confirmed. A stop and continuation of the process group of a run while the rig typed a line, as the heat guard does, added one character in seven of ten lines: a repeat of the key typed just before. Design rule 1 is therefore needed: a typed line is confirmed by the checksum or the signal that it causes, and a damaged line causes none.
 
 ## 3. Environment
 
@@ -52,6 +56,20 @@ The guest is defined by one command line, in [`30-guest.sh`](./30-guest.sh). The
 
 The processor count, the memory size, the disk size, and the processor model are provisional (H-001-01, WP-4, and section 9, C-3).
 
+**Step 2.** The guests of step 2 use the guest definition of step 1, with two additions to `30-guest.sh` that change nothing when they are not used:
+
+- The variable `KULEA_RIG_DISPLAY` names another display device. Only `75-display.py` sets it. The device keeps its place in the command line, so the other devices keep their addresses on the PCI bus.
+- The option `transfer` attaches `RUNDIR/transfer.img` as a second virtio block device after all other devices. It is written also with `snapshot` (`snapshot=off` for this drive), so that results reach the host.
+
+The display device is still `VGA`. The display size is set in the guest, by one line of `/etc/boot.conf` (O-31, O-33).
+
+| Guest | What it is |
+|---|---|
+| `vt032-s` | Installed with `40-install.py` and the committed response file, then changed by the stages `packages` and `setup` of `80-session.py`. Its disk image after the setup is the recorded disk state of the graphical runs. |
+| `vt032-c` | The installed state of `vt032-s`, before the packages: a copy of its disk image and variable store, taken after the installation run. In a repetition, a second installation with `40-install.py` can take its place. It has no `xenodm` and is used for the runs on the text console (WP-4, WP-6). |
+
+**Language in the guest.** The AT-SPI test program is written in Python 3 and uses the package `py3-atspi` of the release (decision of the architecture role in H-001-04). RFC 001, section 5.1, rule 7, allows only `sh(1)`, `ksh(1)`, and the tools of the base system in a guest. This is a difference from the RFC, for this test program only. It sets no precedent.
+
 ## 4. Artifacts
 
 **Key.** The base key of OpenBSD 8.0, `openbsd-80-base.pub`, was taken in three copies: from the OpenBSD source tree (commit `9720849d`), from the release page in the OpenBSD web tree (commit `e5820f5b`), and from the mirror. The three are equal ([`evidence/key.txt`](./evidence/key.txt)). The key value is:
@@ -71,6 +89,8 @@ The guest of this step uses one of the files:
 The other sixteen (the kernels and file sets of `amd64/`, `BUILDINFO`, and the source archives `src.tar.gz`, `sys.tar.gz`, `xenocara.tar.gz`, `ports.tar.gz`) are in the local copy for the later Handoffs. No package was retrieved.
 
 **Check of the verification.** The verification accepts an unchanged file, rejects a file with one byte added, and rejects a checksum list with one digit changed ([`evidence/verify-check.txt`](./evidence/verify-check.txt)).
+
+**Packages (step 2).** The signed list `SHA256.sig` of `pub/OpenBSD/8.0/packages/amd64/` was retrieved, and its signature verified with `openbsd-80-pkg.pub` of the extracted release sources (`signify -V -e`). It names 13060 package files, each line in the expected form. A package file entered the local copy only when the guest had asked for it and its checksum agreed with the list (`signify -C`). The local copy holds 190 package files, 477,662,136 bytes in all, far below the limit of 4 GB. [`evidence/packages.txt`](./evidence/packages.txt) lists each with its size, SHA-256, date of retrieval, and the result of the check, which is repeated when the list is written. The host does not unpack a package. The unsigned `index.txt` is not used.
 
 **Test accounts of the guests.** `root` with the password `rig-root-password`, and `tester` with the password `rig-user-password`. They are not secrets.
 
@@ -111,6 +131,59 @@ python3 validation/vt-032/70-evidence.py try1 try1/failed.png try2 try2/failed.p
     run7/4-first-start.png run8 run9 \
     run7-state-1 run8-observe run9-observe run8-state-1 run8-state-2 run9-reach
 ```
+
+### 5.1 Step 2
+
+Each command runs under the resource guard of VT-027: `python3 -I validation/vt-027/guard.py LABEL -- COMMAND`. The guard waits while the load of the host is above its limit, runs the command with the lowest priority, and pauses it when the host is too warm. The resource rules of the project owner were kept in every run of step 2. Their figures stay in the work area.
+
+| Step | Command | What it does |
+|---|---|---|
+| 11 | `sh validation/vt-032/22-packages.sh list` | Retrieves and verifies the signed list of the package directory, and writes the directory listing that the service of the rig answers for that directory: every package file of the list. |
+| 12 | `python3 validation/vt-032/75-display.py NAME [VARIANT...]` | Starts the installation medium with an empty scratch disk for each display variant, captures the prompt of the installer, and writes the size of the capture. With `--modes NAME VARIANT` it lists the graphics modes of the firmware at the prompt `boot>`. A variant `vars=FILE ...` uses a variable store of `python3 -I validation/vt-032/74-varstore.py [WIDTH HEIGHT]`. |
+| 13 | `python3 validation/vt-032/40-install.py vt032-s`, then `KULEA_EVIDENCE_STEP=step2 python3 validation/vt-032/65-reach.py vt032-s` | Step 4 and step 7 of step 1 for the guest of the session. The variable makes `65-reach.py` write `reach-step2.txt`, so that the evidence of step 1 stays. |
+| 14 | `python3 validation/vt-032/80-session.py packages vt032-s` | Runs `guest-packages.sh` in the guest until `pkg_add` completes. After each failed round it adds the package files that the guest asked for and the local copy lacked (`22-packages.sh missing RUN`). |
+| 15 | `sh validation/vt-032/22-packages.sh evidence` | Checks each package file of the local copy against the signed list again and writes `evidence/packages.txt`. |
+| 16 | `python3 validation/vt-032/80-session.py docs vt032-s` | Prints the documentation that the guest holds for the session. It changes nothing. |
+| 17 | `python3 validation/vt-032/80-session.py setup vt032-s` | Delivers the agent and the launcher and runs `guest-setup.sh`: the five changes S-1 to S-5 (O-33). |
+| 18 | `python3 validation/vt-032/79-session-evidence.py vt032-s RUN` | Writes `packages-guest.txt` and `session-setup.txt`, extracts of the runs of steps 14, 16, and 17. |
+| 19 | `python3 validation/vt-032/81-observe.py vt032-s [LABEL]` | One graphical run with the observations of WP-3, a capture of the desktop, and pointer events. With `--run RUN LABEL` it writes the evidence of a stored run again. |
+| 20 | `python3 validation/vt-032/82-atspi.py vt032-s 5` | Five graphical runs of the AT-SPI test, each from the recorded disk state. |
+| 21 | `python3 validation/vt-032/77-transfer.py vt032-c` | On the guest `vt032-c` (section 3): transfer in both directions on the second disk, and the archives that the host rejects. |
+| 22 | `python3 validation/vt-032/78-typing.py vt032-c 10` | Ten typed lines, each with a stop and continuation of the process group of the run while it is typed. |
+
+New files: [`desk.py`](./desk.py) carries out one graphical run, [`transfer.py`](./transfer.py) writes and reads the second disk. The files `guest-*.sh` run as root on the text console, and the files of [`session/`](./session/) run in the guest of the session: `agent.sh` as root, and `launcher.sh`, `observe.sh`, `atspi.sh`, and `atspi-test.py` as `tester`.
+
+How the rig knows what the guest does, in step 2:
+
+1. **Programs instead of typed commands (design rule 1).** A program reaches the guest as a file of the service of the rig. The rig types one line, `ftp -Vo /tmp/rig.sh http://10.0.2.100/rig/NAME&&echo RIGSHA $(sha256 -q /tmp/rig.sh)>/dev/cua00`, and compares the checksum that arrives on the serial port with the file that it offered. Only then it types `sh /tmp/rig.sh`. The program writes its output to the serial port, between `=== NAME begin` and `=== NAME end STATUS`. A file that another program installs is delivered in the same way to another name below `/tmp` (`rig.deliver`). The arrival of the first checksum confirms that the sign-in typed before it reached a shell.
+2. **Signals of the guest.** In the guest of the session, the agent of root (`session/agent.sh`, started by `/etc/rc.local`) writes `RIGSIGNAL start-complete` when `init` has started `getty` after `/etc/rc`, `RIGSIGNAL signed-in tester` when a process `xfce4-session` of `tester` exists, and `RIGSIGNAL session-ready` when the launcher, which the session starts, has written its file. The rig reads the time of a signal when it finds the line, which can be later than the guest wrote it.
+3. **Jobs on the second disk.** In a graphical run the host writes an archive with `job.sh` and the files of the test to the second disk. The agent reads it, prints the SHA-256 of each file, and runs `job.sh` only after the service offers `rig/go` with the checksum of `job.sh`. The host writes that file after it has compared all checksums. The job places the test files in `~tester/.rig/in`, and the launcher runs `test.sh` inside the session. A test asks the host for an action, such as a capture, with a file `signal-WHAT`, which the job reports as `RIGSIGNAL test WHAT`. The job writes the result files to the second disk and prints their SHA-256.
+4. **Where the unchanged display remains.** The installation (`40-install.py`), whose installer gives no signal. The login prompt of the guests without the agent: the runs on the text console of step 2, and the procedures of step 1. The login window of `xenodm` in the graphical runs, for which no signal shows that it accepts input (10 seconds).
+
+Typed lines that remain in step 2 (E-7):
+
+| Where | Typed |
+|---|---|
+| `40-install.py` | `a` and the location of the response file at the installer, then the sign-in as root and the commands of step 1 that read the state of the first start |
+| `65-reach.py` (step 1, run again) | The sign-in as root and its probes, typed in full. It was not changed (section 7, item 18). |
+| `80-session.py`, `77-transfer.py`, `78-typing.py` | The sign-in as root (name and password), the retrieval line, and `sh /tmp/rig.sh`. `78-typing.py` also types its test lines, which have no effect, and `end`. |
+| Graphical runs (`desk.py`) | The sign-in of `tester` in the login window of `xenodm` (name and password). No other key event. |
+
+The stored evidence of step 2 was written with:
+
+```
+python3 validation/vt-032/70-evidence.py vt032-s vt032-modes vt032-modes/modes.png \
+    vt032-s-observe-1 vt032-s-observe-1/desktop.png \
+    vt032-s-observe-2 vt032-s-observe-2/desktop.png \
+    vt032-s-atspi-1 vt032-s-atspi-2 vt032-s-atspi-3 vt032-s-atspi-4 vt032-s-atspi-4/atspi.png \
+    vt032-s-atspi-5 vt032-s-atspi-6 vt032-s-atspi-7 vt032-s-atspi-8 \
+    vt032-c-transfer-1 vt032-c-typing-1
+python3 validation/vt-032/79-session-evidence.py vt032-s vt032-s-setup-5
+python3 validation/vt-032/81-observe.py --run vt032-s-observe-1 gop16
+python3 validation/vt-032/78-typing.py --run vt032-c-typing-1
+```
+
+The runs of the package rounds, of the documentation, and of the setup are not copied whole: their serial output holds readme files and manual pages of the packages and of the release. `79-session-evidence.py` stores extracts.
 
 ## 6. Observations
 
@@ -255,6 +328,174 @@ The last line is the graphics adapter of the guest definition.
 
 For the three devices with an `audio(4)` device, `audioctl` reports two play and two record channels, also for `usb-audio`, whose driver reports no recording channel. No sound was played or recorded.
 
+### 6.5 Runs of step 2
+
+Every run of step 2 is listed. Runs that are not stored are in the work area.
+
+| Runs | Content | Stored |
+|---|---|---|
+| `vt032-display-*`, `vt032-display2-*`, `vt032-display3-1`, `vt032-display4-1` | Trials of `75-display.py` with the variants of O-28, before the program had its final list | No. The final series repeated them, except `bochs-display` with 4.5 MB and `xres=1366,yres=768`, which gave 1920 x 1080 as well. |
+| `vt032-modes` | Mode list of the firmware at the prompt `boot>` (O-29) | Yes, with `modes.png` |
+| `vt032-dispfinal-1` to `-9` | Final series of the display variants (O-28) | Result only, `display-variants.txt` |
+| `vt032-s` | Installation of the guest of the session | Yes |
+| `vt032-s-reach` | `65-reach.py` on that guest | Result only, `reach-step2.txt` |
+| `vt032-s-packages-1` to `-10` | Package rounds (O-26) | Extract, `packages-guest.txt` |
+| `vt032-s-diag-1` | A diagnostic run after round 10, which had printed nothing and ended with status 0 after 4 seconds of `pkg_add`. It ran a program of the scratch area of the work, not a procedure file: `df -h`, the number of entries of `/var/db/pkg`, and `pkg_add -vv -n -I xfce`. It showed that 190 packages were installed: each round had installed what it could resolve. | No |
+| `vt032-s-docs-1` | Documentation in the guest (step 16) | Extract, `packages-guest.txt` |
+| `vt032-s-setup-1` to `-4` | Setup attempts on the disk image after the package rounds. Runs 2 to 4 started from a copy of that image, which was restored before each. Runs 1 to 3 did not quote the entry `gop` of `boot(8)`: run 1 searched `boot(8)` for `machine gop`, run 2 the page `boot_amd64`, which does not exist, and the pattern of run 3 did not match the entry, which is indented with a tab. Run 1 also searched `rc.conf(8)` for `xenodm` and found nothing. Run 4 was complete, with mode 16. | No |
+| `vt032-s-setup-5` | The setup of the recorded disk state, with mode 18, from the same copy | Extract, `session-setup.txt` |
+| `vt032-s-observe-1` | Graphical run with mode 16 (O-31) | Yes, with the sheared `desktop.png`, and `session-observations-gop16.txt` |
+| `vt032-s-observe-2` | Graphical run with mode 18 (O-32, O-34 to O-36) | Yes, with `desktop.png`, and `session-observations.txt` |
+| `vt032-s-atspi-1` to `-3` | Trials of the AT-SPI test (O-37), with mode 16 | Yes, text only |
+| `vt032-s-atspi-4` to `-8` | The five runs of the AT-SPI test (O-38) | Yes, with `atspi.png` of the first, and `atspi-runs.txt` |
+| `vt032-s-transfer-1` | `77-transfer.py` on the guest of the session. It failed: the guest shows the login window of `xenodm`, so the sign-in as root that the rig typed went there, and no checksum arrived. | No |
+| `vt032-c-transfer-1` | Transfer with the second disk (O-39) | Yes, and `transfer.txt` |
+| `vt032-c-typing-1` | Pause test (O-41) | Yes, and `typing-pause.txt` |
+
+### 6.6 Packages
+
+**O-25. Signed list of the packages.** The signature of `SHA256.sig` verified with `openbsd-80-pkg.pub`. All 13060 lines have the form `SHA256 (NAME.tgz) = ` with a checksum in base64. (`packages.txt`, header)
+
+**O-26. Rounds of `pkg_add`.** `pkg_add -v -I xfce mousepad py3-atspi` needed ten rounds. In each round `pkg_add` asked for the listing of `packages-stable/amd64/`, which the service does not offer (404), and for the listing of `packages/amd64/`. After that it asked for the package files that it needed. A file that the local copy lacked was answered with 404, and `pkg_add` reported `Can't install NAME: can't resolve ...` for each package that depended on it. (`packages-guest.txt`)
+
+| Round | Requests for package files | Answered | Not found |
+|---|---|---|---|
+| 1 | 4 | 0 | 4 |
+| 2 | 31 | 5 | 26 |
+| 3 | 104 | 46 | 58 |
+| 4 | 168 | 109 | 59 |
+| 5 | 184 | 152 | 32 |
+| 6 | 149 | 134 | 15 |
+| 7 | 58 | 54 | 4 |
+| 8 | 19 | 16 | 3 |
+| 9 | 17 | 16 | 1 |
+| 10 | 21 | 21 | 0 |
+
+In round 5 one connection was refused: `http://10.0.2.100/pub/OpenBSD/8.0/packages/amd64/gdk-pixbuf-2.44.8.tgz: ftp: connect: Connection refused`, followed by `signify: gzheader truncated`. `pkg_add` did not install that package in this round, and installed it in a later one. Why the connection was refused was not examined.
+
+**O-27. What `pkg_add` printed about signatures.** In the rounds, with `-v` and its output not on a terminal, `pkg_add` printed no line about the verification of a signature, and no line about an installed package. Its only messages were those of O-26. Evidence of the verification:
+
+- The truncated file of round 5 was rejected by `signify` (O-26).
+- After round 10, the packing lists of all 190 installed packages hold a line `@digital-signature`. For the four packages installed on request it reads `signify2:DATE:external`, with dates of 2026-10-06. (`packages-guest.txt`, last part)
+- In the diagnostic run, `pkg_add -vv -n -I xfce` printed `quirks-7.227 signed on 2026-10-06T16:25:39Z`.
+
+No option of `pkg_add` that weakens the check was used, and no trust setting of the guest was changed. `pkg_info -m` printed nothing, while `pkg_info -mq` named the four packages installed on request. This was not examined. No package reported a missing processor feature.
+
+### 6.7 Display
+
+**O-28. Display variants.** The capture at the prompt of the installer, for each variant (`display-variants.txt`):
+
+| Display device | Size of the capture |
+|---|---|
+| `VGA` (the guest definition), and `VGA` with `xres=1366,yres=768`, also with `edid=off` | 2048 x 2048 |
+| `bochs-display` with `xres=1366,yres=768` | 2048 x 2048 |
+| `VGA` with 4 MB of video memory (`vgamem_mb=4`) | 1360 x 768 |
+| `VGA` with 8 MB of video memory, and `bochs-display` with 4.5 MB (`vgamem=4718592`) | 1920 x 1080 |
+| `VGA` with a variable store that names 1366 x 768 or 1280 x 800 as the preferred resolution | 2048 x 2048 |
+
+The variable store of the last row was written by `74-varstore.py`: the variable `PlatformConfig` of the vendor GUID `7235c51c-0c80-4cab-87ac-3b084a6304b1`, which the setup menu of the firmware writes for "Change Preferred Resolution for Next Boot". It had no effect that the capture shows.
+
+**O-29. The boot loader chooses the mode.** At the prompt `boot>` of the installation medium, the command `machine gop` lists the modes of the firmware (`runs/vt032-modes/modes.png`). Among them are mode 15, 1360 x 768; mode 16, 1366 x 768; mode 18, 1440 x 900; and mode 27, 2048 x 2048. The boot loader sets the mode with the most pixels that the firmware offers, unless `gop MODE` names one (`sys/arch/amd64/stand/efiboot/efiboot.c`, lines 923 to 940). The size of each variant of O-28 is the largest mode that fits into the video memory of the device: 1366 x 768 x 4 bytes exceed 4 MB by 2,048 bytes. `boot(8)` documents the command: `gop [mode]` "On efifb(4) systems, sets the video resolution in pixels to mode." (`session-setup.txt`, S-1)
+
+**O-30. The width of the display of QEMU.** In every variant, the width of the capture is a multiple of 8. A frame buffer of 1366 x 768 was not reached with a device option of QEMU.
+
+**O-31. Mode 16 in the guest of the session.** With `machine gop 16` in `/etc/boot.conf`, the kernel reported `efifb0 at mainbus0: 1366x768, 32bpp`, and `xdpyinfo` in the session reported `dimensions: 1366x768 pixels`. The capture of QEMU was 1360 x 768 pixels, and its content is sheared: each line is shifted against the one above, as when lines of 1366 pixels are shown as lines of 1360. The pointer events of O-36 arrived at the root window at 683/384, the middle of 1366 x 768. (`session-observations-gop16.txt`, `runs/vt032-s-observe-1/desktop.png`)
+
+**O-32. Mode 18 in the guest of the session.** With `machine gop 18`, the kernel reported `efifb0 at mainbus0: 1440x900, 32bpp`, `xdpyinfo` reported `dimensions: 1440x900 pixels`, and the capture is 1440 x 900 pixels and shows the desktop without distortion. (`session-observations.txt`, `runs/vt032-s-observe-2/desktop.png`)
+
+### 6.8 Graphical session
+
+**O-33. Changes of the guest.** `guest-setup.sh` made five changes. Before each, it printed the lines of the documentation in the guest that the change follows (`session-setup.txt`):
+
+| No. | Change | Documentation followed |
+|---|---|---|
+| S-1 | `/etc/boot.conf`, which did not exist, with the line `machine gop 18` | `boot(8)`: `gop [mode]`, and the file `/etc/boot.conf` that the boot loader reads |
+| S-2 | `rcctl enable xenodm`; `/etc/rc.conf.local` then holds `xenodm_flags=` | `/etc/rc.conf` (`xenodm_flags=NO`), `rc.conf.local(8)`, `rcctl(8)` |
+| S-3 | `~tester/.xsession`, owner `tester`, mode 0755, with the lines of the readme of `dbus` for a graphical display manager (`dbus-launch --sh-syntax --exit-with-x11`) and the line `/usr/local/bin/startxfce4` of the readme of `xfce` | `/usr/local/share/doc/pkg-readmes/dbus` and `.../xfce`; `xenodm(1)`, section SESSION PROGRAM |
+| S-4 | `/root/rig/agent.sh`, owner root, mode 0600, and `/etc/rc.local`, which did not exist, with the line `sh /root/rig/agent.sh &`. Exists for the test only. | `rc(8)`: `rc.local` "contains commands and daemons that are not part of the stock installation" |
+| S-5 | `~tester/.rig/launcher.sh` and `~tester/.config/autostart/rig-launcher.desktop`, owner `tester`, mode 0600, directories 0700. Exist for the test only. | The form of an autostart entry, from the example of `at-spi2-core` in `/usr/local/share/examples/` |
+
+The test user got no group and no right. The session and the accessibility interface needed no other change: no setting of the accessibility interface was made. No instruction from outside the guest was used. The readme files of the other packages (`ffmpeg`, `glib2`, `gnupg`, `gtk+3`, `gtk+4`, `libgtop2`, `sdl2`, `vte3-common`) describe nothing that the session needs. The package `xfce4-session` installs the manual pages `xfce4-session(1)` and `xfce4-session-logout(1)`. There is no page `startxfce4`.
+
+**O-34. Observations in the session** (WP-3, item 4; `session-observations.txt`, run `vt032-s-observe-2`):
+
+| Observation | Value |
+|---|---|
+| X server driver | `wsfb`: `Matched wsfb as autoconfigured driver 0`, `wsfb(0): Vidmem: 5062k`, `Using "Shadow Framebuffer"`. The log also holds `(EE) wsfb(0): error in WSDISPLAY_SVIDEO Operation not supported`. |
+| Display size | 1440 x 900 (O-32) |
+| `glxinfo -B` | `direct rendering: Yes`, `Device: llvmpipe (LLVM 22.1.6, 128 bits)`, `Accelerated: no`, `OpenGL renderer string: llvmpipe (LLVM 22.1.6, 128 bits)`, version 4.5 Mesa 25.0.7 |
+| Nodes that `GiveConsole` names | All three exist. `/dev/console`, `/dev/dri/card0`, and `/dev/dri/renderD128`: `crw-------`, owner `tester`, group `tester`, during the session |
+| Groups of the session user | `uid=1000(tester) gid=1000(tester) groups=1000(tester), 0(wheel)`. The installer made `tester` a member of `wheel` (O-13). |
+| Accessibility bus | `org.a11y.Status`, property `IsEnabled`: `false`. The processes `at-spi-bus-launcher`, its `dbus-daemon`, and `at-spi2-registryd` of `tester` run. |
+| Environment of the programs of the session | `DISPLAY=:0.0`, `DBUS_SESSION_BUS_ADDRESS` set, `XDG_CURRENT_DESKTOP=XFCE`. `GTK_MODULES`, `NO_AT_BRIDGE`, and `GNOME_ACCESSIBILITY` are not set. |
+
+**O-35. Capture of the desktop.** One capture: the Xfce desktop with its panel, three desktop icons, and a window list entry `xconsole`, at 1440 x 900 pixels (`runs/vt032-s-observe-2/desktop.png`). It was looked at by the implementation and testing role before it was committed, as were the other captures of step 2. They show the guest only: the clock of the panel shows the time of the guest, and the panel shows the full name of the test account.
+
+**O-36. Pointer events.** On a signal of the test, the rig sent once, with `input-send-event`, an absolute move of the USB tablet to 16384/16384 (the middle of its range 0 to 32767), then a press and a release of the left button. `xinput test-xi2 --root` in the session recorded `RawMotion` with the values 16384 and 16384, `Motion` at the root position 720/450, the middle of 1440 x 900, `RawButtonPress` and `ButtonPress` with button 1, and `ButtonRelease` and `RawButtonRelease`. The X server lists the device as `/dev/wsmouse0`. (`session-observations.txt`, `pointer.txt`)
+
+### 6.9 AT-SPI
+
+**O-37. Trials.** The test program was corrected twice before the five runs:
+
+| Run | What happened |
+|---|---|
+| `vt032-s-atspi-1` | The program looked for an application named `mousepad`. The tree named the applications of the session and `org.xfce.mousepad`, and the program ended with status 1 after 61 seconds. The test of the missing element ended with status 1 by an error of the program (a wrong keyword argument of `findDescendant`). |
+| `vt032-s-atspi-2` | With the name `org.xfce.mousepad`, the program found the window `~/.rig/out/edited.txt - Mousepad` and the text area, and inserted the text: the title of the window then began with `*`. It did not find the menu item `Save`, whose name in the tree is `Save` followed by spaces. The test of the missing element ended with status 1 after 61 seconds, now as a failed search. |
+| `vt032-s-atspi-3` | Passed, with the sheared capture of mode 16. |
+
+Since run 2 the program ends with status 1 when an element is not found or its time runs out, and with status 3 when it fails by an exception. Only status 1 counts as the expected failure.
+
+**O-38. Five runs from the recorded disk state** (`atspi-runs.txt`):
+
+| Run | Edit | Saved file | Missing element |
+|---|---|---|---|
+| `vt032-s-atspi-4` | status 0 after 7 s | holds the text | status 1 after 61 s |
+| `vt032-s-atspi-5` | status 0 after 6 s | holds the text | status 1 after 61 s |
+| `vt032-s-atspi-6` | status 0 after 7 s | holds the text | status 1 after 60 s |
+| `vt032-s-atspi-7` | status 0 after 7 s | holds the text | status 1 after 61 s |
+| `vt032-s-atspi-8` | status 0 after 7 s | holds the text | status 1 after 61 s |
+
+How it works:
+
+- **How the test is started.** The session starts the launcher of the test account from its autostart entry. The launcher runs `test.sh` (`session/atspi.sh`) as `tester` when root has written the go file. The test program therefore has the environment of the session.
+- **What the test does.** It starts `mousepad` with an empty file. It finds the application `org.xfce.mousepad` and its window, and the text area by its role `text` and its state `editable`. It inserts the text with `EditableText.insertText`, finds the menu item `Save` and performs its only action, `click`, with `Action.doAction`. No key event and no pointer event was sent after the sign-in.
+- **The second observation.** Root copied the saved file to the second disk, and the host compared it with the text. In each run it held exactly the text.
+- **The capture.** The capture after the edit shows the window of `mousepad` with the text and without the `*` of a changed file (`runs/vt032-s-atspi-4/atspi.png`).
+- **The failing test.** It searched the whole tree for the element `kulea-element-that-does-not-exist` and ended with status 1 after its limit of 60 seconds. A second limit of 300 seconds ends the program also when a call of the interface does not return.
+- **The results.** They left the guest on the second disk, and their checksums agreed in each run.
+
+Five runs show no failure rate.
+
+### 6.10 Transfer, signals, and typed input
+
+**O-39. Transfer with the second disk** (`transfer.txt`, run `vt032-c-transfer-1`):
+
+- **The device.** The second disk is `sd1`, with the raw device `/dev/rsd1c`, `crw-r-----`, owner `root`, group `operator`. Root reads and writes it. The group `operator` may read it, and `tester` is not a member. The test user cannot use it. A file reaches the test user when root copies it into the home directory of `tester` with the owner `tester`, as the job of the graphical runs does (`session/job.sh`).
+- **Into the guest.** A text file of 125 bytes and a binary file of 65,536 bytes. The SHA-256 that the guest printed agreed with those of the host.
+- **Out of the guest.** A text file of 237 bytes and a binary file of 131,072 bytes. The binary file is the binary file of the host twice, as the host predicted. The checksums of both agreed, and the host stored them as `result-1` and `result-2`.
+- **Rejected archives.** The reader of the host rejected seven archives that it had built itself, each with a member that breaks design rule 2:
+  - a name with `../`
+  - a name with a directory
+  - a symbolic link
+  - a directory
+  - a name with an upper-case letter
+  - a name that occurs twice
+  - a member larger than the limit of 16 MiB
+
+  It reads an archive with `tarfile` of the standard library in stream mode, from the raw image, without extracting a member to a file.
+- **In the graphical runs.** The same disk carried the job in and the results out in each graphical run, ten runs in all (`vt032-s-observe-*`, `vt032-s-atspi-*`), with agreeing checksums.
+
+**O-40. Signals of the guest.** In the five AT-SPI runs, the rig found `start-complete` 24 to 25 seconds after the start of QEMU. `job-received` followed in the same second or the next. After 10 more seconds of an unchanged login window, the rig signed in, and found `signed-in tester` and `session-ready` together, 44 seconds after the start. The sign-in itself takes about 9 seconds of typing and waiting. In step 1 the rig waited 20 seconds of an unchanged display for the login prompt of the text console. (`runs/vt032-s-atspi-*/rig.log`)
+
+**O-41. Pauses while the rig types** (`typing-pause.txt`, run `vt032-c-typing-1`). In ten trials, the rig signed in as root on the text console of `vt032-c` and started `guest-typing.sh` (design rule 1). The program prints each line that it reads from the console on the serial port. The rig then typed lines of 200 random letters and digits. During each line, a helper outside the process group of the run stopped the group (this program and QEMU) with `SIGSTOP` at a random time, and continued it with `SIGCONT` after 15 seconds.
+
+| Result | Trials |
+|---|---|
+| The guest received the line as typed | 2, 3, 8 |
+| The guest received one extra character | 1, 4, 5, 6, 7, 9, 10 |
+
+In each of the seven lines with an extra character, that character equals the character typed just before it, and the line without it equals the typed line. The position of the extra character agrees with the time of the stop: the stop came 4.8 to 14.1 seconds after the start of the line, and the extra character stood at position 62 to 177, at about 0.08 seconds for each character. This agrees with the hypothesis of a held key: the rig sends each key with a hold time of 40 milliseconds, after which QEMU sends the release, and a stop between the press and the release would let the key repeat in the guest. The moment of the stop relative to a key was not measured. No character was lost. Every line took 31 seconds, of which 15 were the stop. The heat guard did not pause this run.
+
 ## 7. Differences
 
 Differences from Handoff H-001-01, with the reason.
@@ -270,6 +511,18 @@ Differences from Handoff H-001-01, with the reason.
 9. **Command line.** The Handoff asks for the complete command line in the record. The record refers to `30-guest.sh` and to the command line that the file printed for a run (section 3).
 10. **State of the first start read in the installation run.** `40-install.py` signs in after the first start and reads the kernel message buffer, the system log, and the mailboxes, because the buffer of the first start exists only then.
 11. **Directory `served/`** in the work area, besides the four directories that the Handoff names.
+
+Differences from Handoff H-001-04, part 1, with the reason.
+
+12. **Display size.** The size of 1366 by 768 pixels is reached in the guest, but not on the display of QEMU (O-31). The guest of the session uses 1440 by 900 pixels, the nearest larger mode of the firmware (WP-2, item 4). The size is set by one line of `/etc/boot.conf` in the guest, not in `30-guest.sh`, because no option of the display device sets it (O-28, O-29). The architecture role decides (question 01).
+13. **Installation with the size.** WP-2, item 3, asks for an installation after the size is in `30-guest.sh`. The guest definition was not changed in its size, so the installation of `vt032-s` with the extended `30-guest.sh` shows that the unattended installation still completes, and `65-reach.py` gave the result of step 1 (`reach-step2.txt`).
+14. **Second guest for the text console.** The runs of WP-4 and WP-6 that sign in as root on the text console use `vt032-c`, the installed state of `vt032-s` before its packages. The session guest shows the login window of `xenodm` instead of the text console. The transfer of files is also shown in the graphical runs (O-39).
+15. **Pointer events twice.** WP-6, item 4, asks to send pointer events once. They were sent once in each of the two runs of `81-observe.py`, with mode 16 and with mode 18 (O-31, O-36).
+16. **Language in the guest.** Python 3 with `py3-atspi` for the test program, as the architecture role decided (section 3).
+17. **Extracts instead of runs.** The package rounds, the documentation run, and the setup run are stored as extracts, because their serial output holds files of packages and of the release (section 5).
+18. **Typed lines of step 1.** `65-reach.py` and `40-install.py` were run as they are. They still type their commands in full (section 5.1).
+19. **Changes to procedure files of step 1.** In `rig.py`: the delivery of programs, the waiting for a line of the serial port by a pattern, the offer of a short file, and the variable `KULEA_EVIDENCE_STEP` for the name of an evidence file. In `serve.py`: a request for a directory is answered with its file `index.html`. In `30-guest.sh`: the display variable and the option `transfer` (section 3). The programs of step 1 work as before. Their evidence was not written again.
+20. **Order of the work packages.** WP-6, item 1 and item 2, were built with WP-3 to WP-5, because the graphical runs need the signals and the delivery of programs.
 
 ## 8. Limits
 
@@ -287,6 +540,21 @@ Differences from Handoff H-001-01, with the reason.
 12. **Secure Boot.** The firmware image without Secure Boot support was used. The state of Secure Boot was not read from the firmware.
 13. **Key.** The three copies of the key were obtained on three paths, all of them from OpenBSD over the network. No copy from a medium outside the network was compared.
 14. **Final procedure files.** Steps 1 to 9 were run with the procedure files as committed. Steps 6 and 7 were corrected after earlier runs (section 6.1), and the stored results are those of the committed files. In step 2, the committed file retrieved the two signed lists and one file through its staging directory. It verified the other sixteen files in place, because an earlier form of the file had retrieved them.
+
+Limits of step 2, part 1. Limits 2, 3, and 5 of step 1, and the transfer with a second disk of limit 4, are taken up by O-28 to O-41. The removal of power and the hard reset of limit 4 belong to part 2. What remains is stated here.
+
+15. **Display.** 1366 by 768 pixels is not reached on the display of QEMU with the device `VGA` (O-31). Other display devices of QEMU, for example `virtio-vga`, for which OpenBSD has a driver of its own, were not tried. The mode number depends on the mode list of this firmware build.
+16. **One application, one action.** AT-SPI was shown with one program of the desktop, `mousepad`, two interfaces (`EditableText`, `Action`), and one menu item. Other toolkits, dialogs, and the events of the interface were not examined. `org.a11y.Status` reports `IsEnabled` as `false`, and the tree was complete nevertheless. Why, and whether other programs need the property, was not examined.
+17. **Number of runs.** Five runs of the AT-SPI test show no failure rate. The time of the failing test is bounded by its limits of 60 and 300 seconds. A hanging call was not provoked.
+18. **Signals.** The signals report processes and files of the guest. A process `xfce4-session` shows a sign-in, not that the desktop is drawn. The login window of `xenodm` is still found by an unchanged display (10 seconds). The rig notes the time when it finds a signal. During the sign-in it does not look for about 9 seconds, so a signal can be noted later than the guest wrote it.
+19. **The agent runs as root** and starts what root's job file says, after the host has compared its checksum. A test user who controls the session could write the files of `~tester/.rig` that the job reads. The test account is not treated as hostile.
+20. **Packages.** `pkg_add -v` printed no line about signatures when its output was not on a terminal (O-27). Why a connection was refused in round 5 was not examined. The package set is that of `xfce`, `mousepad`, and `py3-atspi`. `xfce-extras` was not installed.
+21. **Transfer.** The second disk holds one archive from its first byte, 64 MiB in all. A result larger than 16 MiB, more than 32 files, or a name outside lower-case letters, digits, `.`, `_`, and `-` is rejected.
+22. **Typing.** Ten trials with a stop of 15 seconds each, on the text console. Only the extra character of a held key was seen. A stop during a sign-in was not tried. A repeated key in a password makes the sign-in fail, which a missing signal shows. A repeated key in the retrieval line gives no checksum or a wrong one, and the rig stops.
+23. **Final procedure files.** The runs of section 6.5 used the procedure files as committed, with these changes after the runs:
+    - `desk.py` records the signal line that the guest sent instead of the pattern that the rig looked for. The stored logs of the graphical runs show `job-end [0-9]+`.
+    - `81-observe.py` and `78-typing.py` can write their evidence from a stored run. The evidence of `vt032-s-observe-1` and of `vt032-c-typing-1` was written that way. `78-typing.py` now names an extra character that repeats the key before it.
+    - Comments in `rig.py` and `80-session.py`.
 
 ## 9. Proposed consequences
 
@@ -307,5 +575,20 @@ The architecture role decides on each proposal.
 | C-11 | RFC 001, section 7: "A guest has no route to the internet or to the local network. It reaches only the local copy of section 5.2." | O-18. In this step the service of the rig offers the response file only, not the local copy. | Keep `65-reach.py` as a step of every later guest definition that changes the network. |
 
 No statement of a document was contradicted, except the audio row (C-1).
+
+**Step 2, part 1.** H-001-04 takes up C-1, C-3 to C-6, C-10, and C-11. C-4 continues in C-13 and C-14, C-5 in C-15, C-6 in C-16, and C-10 in C-12. For C-11, `65-reach.py` ran on the new guest with the result of step 1 (`reach-step2.txt`), so no new proposal is needed. C-1 (audio) and C-3 (processor model) belong to part 2.
+
+| No. | Statement | Observation | Proposal |
+|---|---|---|---|
+| C-12 | KOS-PMG-04, task VT-032, and C-10: a display of 1366 by 768 pixels | O-28 to O-32 | Decide the size (question 01): 1440 by 900 as the nearest larger mode, 1360 by 768, or another display device. State that the size of the virtual reference machine is set by `/etc/boot.conf` in the guest, and that the width of the display of QEMU's `VGA` is a multiple of 8. |
+| C-13 | KOS-OPS-02, section 2.4: pointer events | O-36 | Record pointer events with `input-send-event` on the USB tablet as confirmed: they reach the X server as absolute motion and button events. |
+| C-14 | KOS-OPS-02, section 2.4: transfer of files with a second disk | O-39 | Record the transfer as confirmed, with a raw image that holds one tar archive, read by the host as data (design rule 2). Name the account rule: only root can use the device in the guest. |
+| C-15 | C-5: the serial port for text results | O-26, O-39, section 5.1 | Keep the serial port for checksums, signals, and short output. Use the second disk for files. |
+| C-16 | C-6, KOS-OPS-02, section 2.4: how the rig recognizes that a guest waits | O-40, section 5.1 | State in BL-012 the signals of an agent of the rig in the guest, and that the agent and its line in `/etc/rc.local` are stated settings of a test guest (KOS-OPS-02, section 2.4, rule 1). The unchanged display remains for the installer and for login windows. |
+| C-17 | ADR-0019, sections 6 and 8: graphical acceptance tests run in the rig | O-38 | Record that a test through AT-SPI ran in the rig on an unaccelerated display (`wsfb`, `llvmpipe`) in five of five runs. For this kind of test, the condition under which ADR-0019, section 8, moves graphical tests to physical machines did not occur. Limits 16 and 17 apply. |
+| C-18 | VT-039, C-19: owners of the nodes that `GiveConsole` sets, and the renderer | O-34 | Record the observation: the three nodes exist, owner and group are the session user, mode 0600. The renderer is `llvmpipe`. |
+| C-19 | RFC 001, section 5.1, rule 7: languages in a guest | Section 3 | Keep the exception for AT-SPI tests in a later RFC or ADR, if graphical tests stay in Python. No tool of the base system speaks AT-SPI. |
+| C-20 | RFC 001, section 5.2: packages from the local copy | O-25 to O-27 | Record the method: the host verifies the signed list and each package file. It offers a listing of the signed names, and the guest decides what it needs. The guest verifies with `pkg_add`. The listing is needed because `pkg_add` reads the directory over HTTP. |
+| C-21 | VT-027 record, section 8, item 10, and section 9.2, item 3: a pause of the heat guard while the rig types may repeat a key | O-41 | Record the hypothesis as confirmed. Keep design rule 1 for all later work with the rig: typed text only for a sign-in and one short line, each confirmed by a signal or a checksum of the guest. |
 
 **Host operating system of the rig.** RFC 001, section 5.3, asks for a statement on the selection that ADR-0019 leaves to this task. Step 1 was established on a Linux host with KVM. The statement is made when steps 2 and 3 are complete. No OpenBSD host was examined in this step.
