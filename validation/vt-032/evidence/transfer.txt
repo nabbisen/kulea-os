@@ -1,0 +1,43 @@
+Transfer of files with the second disk (VT-032, step 2, WP-4)
+
+Run: vt032-c-transfer-1, guest vt032-c with "snapshot" and "transfer".
+Exit status of guest-transfer.sh: 0
+
+Into the guest: file, size, SHA-256 on the host, SHA-256 in the guest, result
+  in-text.txt	125	3c35f2aad704d0df1e83958030ca01b847ac88ee26ef1899159c7716d44abf7f	3c35f2aad704d0df1e83958030ca01b847ac88ee26ef1899159c7716d44abf7f	agrees
+  in-binary.bin	65536	21cdca6c7d22c935fe03d050090fdc7719b0ed829fd5651582ef2650b919c9e9	21cdca6c7d22c935fe03d050090fdc7719b0ed829fd5651582ef2650b919c9e9	agrees
+
+Out of the guest: member, size, SHA-256 printed by the guest, SHA-256 on the host,
+name on the host, result
+  out-text.txt	237	cd0eb4edfb85651de0938b0711e4dd8d99afb16873464c1d6ed665c5794b8e4d	cd0eb4edfb85651de0938b0711e4dd8d99afb16873464c1d6ed665c5794b8e4d	result-1	agrees
+  out-binary.bin	131072	fb96445f9d6495d11654a9d2dbfe01a5d7c4c78f2daae8de7688c77925f4ce25	fb96445f9d6495d11654a9d2dbfe01a5d7c4c78f2daae8de7688c77925f4ce25	result-2	agrees
+
+The binary result is the binary file of the host twice: confirmed on the host
+
+Text result of the guest (result-1 if it is out-text.txt):
+  | result text of the guest
+  | OpenBSD 8.0 amd64
+  | files received:
+  | SHA256 (in-binary.bin) = 21cdca6c7d22c935fe03d050090fdc7719b0ed829fd5651582ef2650b919c9e9
+  | SHA256 (in-text.txt) = 3c35f2aad704d0df1e83958030ca01b847ac88ee26ef1899159c7716d44abf7f
+
+Device and accounts in the guest (serial port):
+  | --- disks
+  | sd0:dd074daaf9ee8446,sd1:
+  | second disk: sd1, raw device /dev/rsd1c
+  | crw-r-----  1 root  operator  13, 66 Dec 10 00:52 /dev/rsd1c
+  | --- groups of the owner and of the group of the device
+  | uid=0(root) gid=0(wheel) groups=0(wheel), 2(kmem), 3(sys), 4(tty), 5(operator), 20(staff), 31(guest)
+  | uid=1000(tester) gid=1000(tester) groups=1000(tester), 0(wheel)
+  | operator:*:5:root
+
+Archives that break design rule 2, built on the host, read by the same reader:
+  a member whose name leaves the directory: rejected (member name '../outside.txt' is not allowed)
+  a member with a directory in its name: rejected (member name 'sub/out.txt' is not allowed)
+  a symbolic link: rejected (member 'link' is not a regular file)
+  a directory: rejected (member 'dir' is not a regular file)
+  a name with a character outside the set: rejected (member name 'Out.txt' is not allowed)
+  the same name twice: rejected (member name 'a.txt' occurs twice)
+  a member larger than the limit: rejected (member 'big.bin' is larger than 16777216 bytes)
+
+Result: both directions agree, and each bad archive was rejected

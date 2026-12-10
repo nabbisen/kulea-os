@@ -1,0 +1,28 @@
+BdsDxe: loading Boot0005 "OpenBSD" from HD(1,GPT,8D4362F0-6C74-4A0D-997D-417676F70CD4,0x40,0x82000)/\EFI\OPENBSD\BOOTX64.EFI
+BdsDxe: starting Boot0005 "OpenBSD" from HD(1,GPT,8D4362F0-6C74-4A0D-997D-417676F70CD4,0x40,0x82000)/\EFI\OPENBSD\BOOTX64.EFI
+probing: pc0 com0 mem[640K 7M 24K 2014M 19M 32K 2048M]
+disk: hd0
+>> OpenBSD/amd64 BOOTX64 3.71
+boot> 
+booting hd0a:/bsd: 23201717+4826121+455872+0+1392640 [2112021+137+1572048+1266956]=0x21390c8
+entry point at 0x1001000
+RIGSHA 0c7b4b917d3de728b4a96f4abccac15b3ff0f465669573863eb5af0f9b202a0c
+=== guest-transfer begin
+--- disks
+sd0:dd074daaf9ee8446,sd1:
+second disk: sd1, raw device /dev/rsd1c
+crw-r-----  1 root  operator  13, 66 Dec 10 00:52 /dev/rsd1c
+--- groups of the owner and of the group of the device
+uid=0(root) gid=0(wheel) groups=0(wheel), 2(kmem), 3(sys), 4(tty), 5(operator), 20(staff), 31(guest)
+uid=1000(tester) gid=1000(tester) groups=1000(tester), 0(wheel)
+operator:*:5:root
+--- into the guest
+-rw-r--r--  1 root     wheel          125 Jan  1  1970 in-text.txt
+-rw-r--r--  1 root     wheel        65536 Jan  1  1970 in-binary.bin
+RIGFILE in 21cdca6c7d22c935fe03d050090fdc7719b0ed829fd5651582ef2650b919c9e9 in-binary.bin
+RIGFILE in 3c35f2aad704d0df1e83958030ca01b847ac88ee26ef1899159c7716d44abf7f in-text.txt
+--- out of the guest
+RIGFILE out fb96445f9d6495d11654a9d2dbfe01a5d7c4c78f2daae8de7688c77925f4ce25 out-binary.bin
+RIGFILE out cd0eb4edfb85651de0938b0711e4dd8d99afb16873464c1d6ed665c5794b8e4d out-text.txt
+archive written to /dev/rsd1c
+=== guest-transfer end 0
