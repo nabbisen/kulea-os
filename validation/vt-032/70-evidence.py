@@ -9,7 +9,8 @@ display is copied when it is named.
 usage: python3 validation/vt-032/70-evidence.py ITEM...
 
   ITEM   RUN            copy the text files of the run
-         RUN/FILE.png   copy this capture of the run as well
+         RUN/FILE.png   copy this capture of the run as well (FILE may lie
+                        in a directory of the run: frames/013.png)
 
 Changes to the serial output, so that it is text and names no property of
 the host that the repository does not publish:
@@ -72,6 +73,10 @@ def main():
         if capture:
             if not capture.endswith(".png"):
                 rig.fail(f"not a capture: {item}")
+            # a capture in a directory of the run, such as frames/013.png
+            if any(part in ("", ".", "..") for part in capture.split("/")):
+                rig.fail(f"not a path inside the run: {item}")
+            os.makedirs(os.path.dirname(os.path.join(target, capture)), exist_ok=True)
             shutil.copyfile(os.path.join(source, capture),
                             os.path.join(target, capture))
             continue

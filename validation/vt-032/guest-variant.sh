@@ -21,6 +21,24 @@ for d in $(sysctl -n hw.disknames | tr ',' '\n' | sed 's/:.*//'); do
 	echo "--- disklabel $d (the partition lines)"
 	disklabel "$d" 2>&1 | grep -E '^(  [a-p]:|disklabel:|# /dev|total sectors|label:|duid:)'
 done
+echo "--- the directory of the relinking (review of H-001-04, 12.4, item 3)"
+ls -l /usr/share/relink 2>&1
+ls -l /usr/share/relink/kernel 2>&1
+for dir in /usr/share/relink/kernel/*/; do
+	echo "$dir: $(ls "$dir" 2>/dev/null | wc -l | tr -d ' ') files, $(du -sk "$dir" 2>/dev/null | cut -f1) KB"
+	echo "  object files (*.o): $(ls "$dir" | grep -c '\.o$')," \
+	    "of them empty: $(find "$dir" -name '*.o' -size 0 | wc -l | tr -d ' ')"
+	echo "  the other files, with size in bytes:"
+	ls -l "$dir" | awk 'NR > 1 && $NF !~ /\.o$/ {print "    " $5 "\t" $NF}'
+done
+if [ -f /usr/share/relink/kernel.tgz ]; then
+	echo "kernel.tgz: $(stat -f %z /usr/share/relink/kernel.tgz) bytes," \
+	    "$(tar -tzvf /usr/share/relink/kernel.tgz 2>/dev/null | wc -l | tr -d ' ') members," \
+	    "$(tar -tzvf /usr/share/relink/kernel.tgz 2>/dev/null | awk '{s += $5} END {printf "%d", s / 1024}') KB in its members"
+else
+	echo "kernel.tgz: none"
+fi
+echo "free space of /usr in KB: $(df -k /usr | awk 'NR == 2 {print $4}')"
 echo "--- relinking of the kernel"
 for log in /usr/share/relink/kernel/*/relink.log; do
 	echo "$log:"

@@ -21,6 +21,11 @@ usage: python3 validation/vt-032/86-power.py NAME WAY [REPETITIONS]
                kill-writethrough
                        as kill, with the target disk in the mode
                        "writethrough" of 30-guest.sh in both starts
+               kill-raw
+                       as kill, on a raw copy of the recorded disk image
+                       instead of an overlay (qemu-img convert, sparse;
+                       option "raw" of 30-guest.sh). The copy is deleted
+                       after the repetition. Review of H-001-04, 12.3.
   REPETITIONS  3 by default
 
 The chosen step is a line of the serial port: guest-power.sh prints
@@ -58,7 +63,7 @@ import rig  # noqa: E402  (procedure file beside this one)
 
 ROOT_PASSWORD = "rig-root-password"      # test account, as in install.conf
 STEP = 8
-WAYS = ("start", "kill", "reset", "kill-writethrough")
+WAYS = ("start", "kill", "reset", "kill-writethrough", "kill-raw")
 FIRST_KILL = 12     # kill 1 to 9 and reset 1 to 6 ran with earlier forms of
 FIRST_RESET = 7     # guest-power.sh and guest-power-check.sh; kill 10 and 11 failed
                     # by a fault of rig.py (record, O-46)
@@ -90,6 +95,20 @@ def new_run(name, way):
         if not os.path.exists(run) and not os.path.exists(run + "-restart"):
             return run
     rig.fail("too many runs")
+
+
+def raw_copy(name, run):
+    """A sparse raw copy of the disk image of NAME, and a copy of its
+    variable store, in the directory of the run."""
+    base = os.path.join(rig.WORK, "guests", name + ".qcow2")
+    os.makedirs(run, mode=0o700)
+    disk = os.path.join(run, "disk.raw")
+    subprocess.run(["qemu-img", "convert", "-q", "-f", "qcow2", "-O", "raw", base, disk],
+                   check=True)
+    # 30-guest.sh takes the variable store from the name of the image
+    shutil.copyfile(os.path.join(rig.WORK, "guests", name + ".vars.fd"),
+                    os.path.join(run, "disk.raw.vars.fd"))
+    return disk
 
 
 def overlay(name, run):
@@ -151,9 +170,19 @@ def check(g, offset=None):
 
 def one(name, way):
     run = new_run(name, way)
+    if way == "kill-raw":
+        disk = raw_copy(name, run)
+        try:
+            return run_ways(name, way, run, disk, ["raw"])
+        finally:
+            os.unlink(disk)
     disk = overlay(name, run)
-    result = {"run": os.path.basename(run)}
     options = ["writethrough"] if way == "kill-writethrough" else []
+    return run_ways(name, way, run, disk, options)
+
+
+def run_ways(name, way, run, disk, options):
+    result = {"run": os.path.basename(run)}
 
     def first(g):
         if way == "start":
@@ -268,9 +297,11 @@ def main():
              "start: control, no removal of power; frames from the start of QEMU.",
              "kill: QEMU ended with SIGKILL, then started again (run RUN-restart).",
              "reset: system_reset over QMP; the same QEMU process started the guest again.",
-             "kill-writethrough: as kill, with the target disk in the mode writethrough.", ""]
+             "kill-writethrough: as kill, with the target disk in the mode writethrough.",
+             "kill-raw: as kill, on a raw copy of the recorded disk image (deleted after the run).", ""]
     runs = sorted(os.listdir(os.path.join(rig.WORK, "runs")))
-    first_run = {"start": 1, "kill": FIRST_KILL, "reset": FIRST_RESET, "kill-writethrough": 1}
+    first_run = {"start": 1, "kill": FIRST_KILL, "reset": FIRST_RESET, "kill-writethrough": 1,
+                 "kill-raw": 1}
     for w in WAYS:
         lines.append(f"Way: {w}")
         for run in runs:

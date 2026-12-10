@@ -27,7 +27,8 @@ LIMIT=900
 
 echo "=== job begin"
 echo "--- display devices in the message buffer of the start"
-grep -E '^(efifb|vga|wsdisplay|inteldrm|amdgpu|radeondrm)[0-9]' /var/run/dmesg.boot
+grep -E '^(efifb|vga|wsdisplay|inteldrm|amdgpu|radeondrm|viogpu)[0-9]|GPU|^virtio[0-9]+: no matching child' \
+    /var/run/dmesg.boot
 rm -rf "$rig/in" "$rig/out" "$rig/go"
 install -d -o tester -g tester -m 700 "$rig/in" "$rig/out"
 for f in "$dir"/*; do

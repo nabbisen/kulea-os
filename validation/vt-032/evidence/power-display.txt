@@ -7,7 +7,8 @@ the start of QEMU) to the login prompt in the work area. This file is a
 transcription of those frames by the implementation and testing role, who
 looked at the frames named below. Only the frames named were looked at; a
 line that scrolled away before them is not transcribed. One capture is
-committed: runs/vt032-t-power-kill-12-restart/stopped.png.
+committed: runs/vt032-t-power-kill-12-restart/stopped.png, and one
+frame of the way reset: runs/vt032-t-power-reset-7/frames/013.png.
 
 Disk names: sd0a /, sd0d /tmp, sd0e /var, sd0f /usr, sd0g /usr/X11R6,
 sd0h /usr/local, sd0j /usr/src, sd0k /usr/obj, sd0l /home (mount(8) in the
@@ -69,3 +70,24 @@ Way kill-writethrough (as kill, the target disk with cache=writethrough)
   stopped.png (the last display; the rig typed nothing): the same lines as
   in the way kill, in all three, from sd0l to the prompt
   "Enter pathname of shell or RETURN for sh:".
+
+Way kill-raw (as kill, on a raw copy of the disk image; review of H-001-04,
+section 12.3)
+  vt032-t-power-kill-raw-1-restart, frames 012 and 014:
+    sd0d: a line of counts and MARKING FILE SYSTEM CLEAN, no repair
+    sd0f: the same lines as in the way reset (the files I=51958 and
+          I=414801 of Dec 10 03:45 cleared, the three kinds of SALVAGED),
+          MARKING FILE SYSTEM CLEAN
+    sd0g, sd0h, sd0k, sd0j: a line of counts and MARKING FILE SYSTEM CLEAN, no repair
+    sd0e: UNREF FILE I=233290 OWNER=root MODE=100444
+          SIZE=11256 MTIME=Dec 10 03:45 2026 (CLEARED)
+          FREE BLK COUNT(S) WRONG IN SUPERBLK (SALVAGED)
+          SUMMARY INFORMATION BAD (SALVAGED)
+          BLK(S) MISSING IN BIT MAPS (SALVAGED)
+          171 files, MARKING FILE SYSTEM CLEAN
+    then /etc/rc to "starting local daemons: cron." and the date (frame 014).
+  vt032-t-power-kill-raw-2-restart, frame 014: the same lines from sd0g to
+    sd0e (sd0e: 171 files); /etc/rc to the date.
+  vt032-t-power-kill-raw-3-restart, frame 013: the same lines from sd0g to
+    sd0e (sd0e: 173 files); /etc/rc to the date.
+  No UNALLOCATED line and no stop in any of the three.

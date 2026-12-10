@@ -10,6 +10,7 @@ start: control, no removal of power; frames from the start of QEMU.
 kill: QEMU ended with SIGKILL, then started again (run RUN-restart).
 reset: system_reset over QMP; the same QEMU process started the guest again.
 kill-writethrough: as kill, with the target disk in the mode writethrough.
+kill-raw: as kill, on a raw copy of the recorded disk image (deleted after the run).
 
 Way: start
 vt032-t-power-start-1: no removal of power
@@ -101,3 +102,41 @@ vt032-t-power-kill-writethrough-3: last step printed before the removal: 8
   file after the restart: size not reported
   signal of /etc/rc.local after the removal: no; the start stopped (stopped.png, work area)
   check: not run
+
+Way: kill-raw
+vt032-t-power-kill-raw-1: last step printed before the removal: 8
+  frames of the display from the removal to the login prompt: 15 (runs/vt032-t-power-kill-raw-1-restart/frames, work area; the check of the filesystems is transcribed in power-display.txt)
+  file after the restart: size 4194304
+  chunks: 1-4 same, 5-16 missing
+  bytes other than zero after the last complete chunk: 0
+  signal of /etc/rc.local after the removal: yes
+  check: ended with status 0
+  messages of the kernel about the filesystems after the restart:
+    | sd0 at scsibus1 targ 0 lun 0: <VirtIO, Block Device, >
+    | sd0: 40960MB, 512 bytes/sector, 83886080 sectors
+    | root on sd0a (c2a570b48af14701.a) swap on sd0b dump on sd0b
+    | WARNING: / was not properly unmounted
+vt032-t-power-kill-raw-2: last step printed before the removal: 8
+  frames of the display from the removal to the login prompt: 15 (runs/vt032-t-power-kill-raw-2-restart/frames, work area; the check of the filesystems is transcribed in power-display.txt)
+  file after the restart: size 4194304
+  chunks: 1-4 same, 5-16 missing
+  bytes other than zero after the last complete chunk: 0
+  signal of /etc/rc.local after the removal: yes
+  check: ended with status 0
+  messages of the kernel about the filesystems after the restart:
+    | sd0 at scsibus1 targ 0 lun 0: <VirtIO, Block Device, >
+    | sd0: 40960MB, 512 bytes/sector, 83886080 sectors
+    | root on sd0a (c2a570b48af14701.a) swap on sd0b dump on sd0b
+    | WARNING: / was not properly unmounted
+vt032-t-power-kill-raw-3: last step printed before the removal: 8
+  frames of the display from the removal to the login prompt: 14 (runs/vt032-t-power-kill-raw-3-restart/frames, work area; the check of the filesystems is transcribed in power-display.txt)
+  file after the restart: size 4194304
+  chunks: 1-4 same, 5-16 missing
+  bytes other than zero after the last complete chunk: 0
+  signal of /etc/rc.local after the removal: yes
+  check: ended with status 0
+  messages of the kernel about the filesystems after the restart:
+    | sd0 at scsibus1 targ 0 lun 0: <VirtIO, Block Device, >
+    | sd0: 40960MB, 512 bytes/sector, 83886080 sectors
+    | root on sd0a (c2a570b48af14701.a) swap on sd0b dump on sd0b
+    | WARNING: / was not properly unmounted

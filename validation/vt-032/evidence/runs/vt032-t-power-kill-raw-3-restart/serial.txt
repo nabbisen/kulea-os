@@ -1,0 +1,49 @@
+BdsDxe: loading Boot0005 "OpenBSD" from HD(1,GPT,A678216C-FCE0-4545-A923-D573CF9287C8,0x40,0x82000)/\EFI\OPENBSD\BOOTX64.EFI
+BdsDxe: starting Boot0005 "OpenBSD" from HD(1,GPT,A678216C-FCE0-4545-A923-D573CF9287C8,0x40,0x82000)/\EFI\OPENBSD\BOOTX64.EFI
+probing: pc0 com0 mem[640K 7M 24K 2014M 19M 32K 2048M]
+disk: hd0
+>> OpenBSD/amd64 BOOTX64 3.71
+boot> 
+booting hd0a:/bsd: 23201717+4826128+459968+0+1392640 [2099106+137+1572048+1266956]=0x2136e58
+entry point at 0x1001000
+RIGRC rc.local
+RIGSHA 50a5c7883c8a4ba6fd58692e95fc98b29bf0da3408ff3ccbe5a698e484d4fba3
+=== guest-power-check begin
+--- /var/tmp (an earlier form wrote the file there; record, O-46)
+lrwxrwx---  1 root  wheel  6 Oct  7 04:39 /var/tmp -> ../tmp
+--- the file
+RIGSIZE 4194304
+RIGCHUNK 1 same
+RIGCHUNK 2 same
+RIGCHUNK 3 same
+RIGCHUNK 4 same
+RIGCHUNK 5 missing
+RIGCHUNK 6 missing
+RIGCHUNK 7 missing
+RIGCHUNK 8 missing
+RIGCHUNK 9 missing
+RIGCHUNK 10 missing
+RIGCHUNK 11 missing
+RIGCHUNK 12 missing
+RIGCHUNK 13 missing
+RIGCHUNK 14 missing
+RIGCHUNK 15 missing
+RIGCHUNK 16 missing
+--- bytes that are not zero in the part after the last complete chunk
+       0
+--- messages of the kernel about the filesystems
+sd0 at scsibus1 targ 0 lun 0: <VirtIO, Block Device, >
+sd0: 40960MB, 512 bytes/sector, 83886080 sectors
+root on sd0a (c2a570b48af14701.a) swap on sd0b dump on sd0b
+WARNING: / was not properly unmounted
+--- mounted filesystems
+/dev/sd0a on / type ffs (local)
+/dev/sd0l on /home type ffs (local, nodev, nosuid)
+/dev/sd0d on /tmp type ffs (local, nodev, nosuid)
+/dev/sd0f on /usr type ffs (local, nodev)
+/dev/sd0g on /usr/X11R6 type ffs (local, nodev)
+/dev/sd0h on /usr/local type ffs (local, nodev, wxallowed)
+/dev/sd0k on /usr/obj type ffs (local, nodev, nosuid)
+/dev/sd0j on /usr/src type ffs (local, nodev, nosuid)
+/dev/sd0e on /var type ffs (local, nodev, nosuid)
+=== guest-power-check end 0

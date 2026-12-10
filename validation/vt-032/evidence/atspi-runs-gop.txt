@@ -1,0 +1,29 @@
+Tests through AT-SPI in the graphical session (VT-032, step 2, WP-5)
+
+Date: 2026-12-10. Runs of this invocation: 1. Each run starts the guest from the
+recorded disk state ("snapshot"), signs in through xenodm, and runs the test
+inside the session. The saved file is read by root and compared by the host.
+
+Display device: -device virtio-vga; "machine gop 16" typed at the prompt of the boot loader.
+
+run	directory	result	edit	missing element	transfer
+1	vt032-g-atspi-6	passed	edit: status 0 in 7 s; the saved file holds the text	missing element: status 1 in 61 s	result files agree with the guest
+
+Passed: 1 of 1. A small number of runs shows no failure rate.
+
+--- run 1, vt032-g-atspi-6: atspi.log of the guest
+  | 23:54:49 test edit begins; DISPLAY=':0.0', session bus set
+  | 23:54:49 started mousepad /home/tester/.rig/out/edited.txt, process 57610
+  | 23:54:50 found application mousepad: application 'org.xfce.mousepad'
+  | 23:54:50 found window of mousepad: frame '~/.rig/out/edited.txt - Mousepad'
+  | 23:54:50 found editable text area: text ''
+  | 23:54:50 inserted 46 characters through EditableText
+  | 23:54:50 found menu item Save: menu item 'Save      '
+  | 23:54:50 actions of the menu item: ['click']
+  | 23:54:50 performed action 'click' of the menu item Save
+  | 23:54:55 test edit ends with status 0
+  | 23:55:04 test missing begins; DISPLAY=':0.0', session bus set
+  | 23:56:04 not found within 60 s: element named 'kulea-element-that-does-not-exist'
+  | 23:56:04 test missing ends with status 1
+  python of the guest: python: /usr/local/bin/python3
+Python 3.14.7

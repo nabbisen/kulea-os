@@ -1,12 +1,16 @@
 #!/usr/bin/env python3
 """VT-032, step 2, WP-5: a test through the accessibility interface.
 
-usage: python3 validation/vt-032/82-atspi.py NAME [RUNS]
+usage: python3 validation/vt-032/82-atspi.py NAME [RUNS] [--gop MODE]
 
   NAME   the guest of the session (guests/NAME.qcow2), started with
          "snapshot" and "transfer" for each run (desk.py), so that each run
          begins from the recorded disk state
   RUNS   number of runs, 1 by default
+  MODE   a graphics mode of the firmware, typed at the prompt of the boot
+         loader (desk.gop_prompt); the evidence is written to
+         atspi-runs-gop.txt instead. For the trial of virtio-vga (review of
+         H-001-04, 12.3, item 2), with KULEA_RIG_DISPLAY set.
 
 The test program (session/atspi-test.py) runs as tester inside the session
 (session/atspi.sh, started by the launcher of the session). It starts
@@ -38,10 +42,12 @@ TEXT = b"Written through AT-SPI by the test of VT-032.\n"
 
 
 def main():
-    if len(sys.argv) not in (2, 3):
-        rig.fail("usage: 82-atspi.py NAME [RUNS]")
-    name = sys.argv[1]
-    runs = int(sys.argv[2]) if len(sys.argv) == 3 else 1
+    usage = "usage: 82-atspi.py NAME [RUNS] [--gop MODE]"
+    gop, arguments = desk.gop_option(sys.argv[1:], usage)
+    if len(arguments) not in (1, 2):
+        rig.fail(usage)
+    name = arguments[0]
+    runs = int(arguments[1]) if len(arguments) == 2 else 1
     files = []
     for member, source in (("job.sh", "job.sh"), ("test.sh", "atspi.sh"),
                            ("atspi-test.py", "atspi-test.py")):
@@ -55,7 +61,8 @@ def main():
     details = []
     for number in range(1, runs + 1):
         result = desk.session_run(name, "atspi", files,
-                                  {"capture": lambda g: g.capture("atspi.png")})
+                                  {"capture": lambda g: g.capture("atspi.png")},
+                                  before=desk.gop_prompt(gop) if gop else None)
         if result is None:
             rows.append((number, "-", "the rig failed; see rig.log", "", "", ""))
             continue
@@ -87,13 +94,16 @@ def main():
     lines = ["Tests through AT-SPI in the graphical session (VT-032, step 2, WP-5)", "",
              f"Date: {stamp}. Runs of this invocation: {runs}. Each run starts the guest from the",
              "recorded disk state (\"snapshot\"), signs in through xenodm, and runs the test",
-             "inside the session. The saved file is read by root and compared by the host.", "",
-             "run\tdirectory\tresult\tedit\tmissing element\ttransfer"]
+             "inside the session. The saved file is read by root and compared by the host.", ""]
+    if gop:
+        lines += [f"Display device: {os.environ.get('KULEA_RIG_DISPLAY', '(of 30-guest.sh)')};"
+                  f" \"machine gop {gop}\" typed at the prompt of the boot loader.", ""]
+    lines += ["run\tdirectory\tresult\tedit\tmissing element\ttransfer"]
     lines += ["\t".join(str(part) for part in row) for row in rows]
     passed = sum(1 for row in rows if row[2] == "passed")
     lines += ["", f"Passed: {passed} of {len(rows)}. A small number of runs shows no failure rate."]
     lines += details
-    rig.write_evidence("atspi-runs.txt", lines)
+    rig.write_evidence("atspi-runs-gop.txt" if gop else "atspi-runs.txt", lines)
     with open(os.path.join(rig.WORK, "atspi-runs.log"), "a", encoding="utf-8") as f:
         f.write("\n".join(lines) + "\n\n")
     if passed != len(rows):

@@ -96,11 +96,42 @@ def new_run(name, label):
     rig.fail("too many runs")
 
 
-def session_run(name, label, files, actions=None, limit=1800):
+def gop_prompt(mode):
+    """A function for session_run(before=...): hold the boot loader at its
+    prompt with spaces, type "machine gop MODE" and "boot", and capture the
+    prompt before and after (boot-prompt.png, gop.png). No file of the guest
+    changes. For the trial of virtio-vga (review of H-001-04, 12.3, item 2)."""
+    def before(g):
+        g.log(f"display device: {os.environ.get('KULEA_RIG_DISPLAY', '(of 30-guest.sh)')}")
+        for _ in range(24):
+            g.type(" ", show="(space)")
+            time.sleep(0.5)
+        g.capture("boot-prompt.png")
+        g.type(f"machine gop {mode}\n")
+        time.sleep(3)
+        g.capture("gop.png")
+        g.type("boot\n")
+    return before
+
+
+def gop_option(arguments, usage):
+    """Remove "--gop MODE" from the end of the arguments: (MODE or None, rest)."""
+    if len(arguments) >= 2 and arguments[-2] == "--gop":
+        if not arguments[-1].isdigit():
+            rig.fail("--gop takes the number of a mode")
+        return arguments[-1], arguments[:-2]
+    if "--gop" in arguments:
+        rig.fail(usage)
+    return None, arguments
+
+
+def session_run(name, label, files, actions=None, limit=1800, before=None):
     """Carry out one run. files: list of (name, bytes), job.sh among them.
     A job that lets the session user run a test needs test.sh too; a job of
     root alone does not. actions: WHAT -> function(guest) for the signals of
-    the test. Return a Run, or None when the rig failed."""
+    the test. before: function(guest) called right after the start of QEMU,
+    before the first signal is awaited (gop_prompt). Return a Run,
+    or None when the rig failed."""
     actions = actions or {}
     disk = os.path.join(rig.WORK, "guests", name + ".qcow2")
     if not os.path.isfile(disk):
@@ -123,6 +154,8 @@ def session_run(name, label, files, actions=None, limit=1800):
         g.log(f"signal of the guest: {what}")
 
     def steps(g):
+        if before:
+            before(g)
         signal(g, "start-complete", 900)
         signal(g, "job-received", 120)
         found = {m.group(3).decode(): m.group(2).decode()

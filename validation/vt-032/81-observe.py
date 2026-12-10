@@ -2,7 +2,7 @@
 """VT-032, step 2, WP-2, WP-3, and WP-6: observations in the graphical
 session, the capture of the desktop, and pointer events.
 
-usage: python3 validation/vt-032/81-observe.py NAME [LABEL]
+usage: python3 validation/vt-032/81-observe.py NAME [LABEL] [--gop MODE]
        python3 validation/vt-032/81-observe.py --run RUN LABEL
 
   NAME   the guest of the session (guests/NAME.qcow2), started with
@@ -10,6 +10,11 @@ usage: python3 validation/vt-032/81-observe.py NAME [LABEL]
   LABEL  the evidence is written to session-observations-LABEL.txt instead
   RUN    write the evidence of a stored run of the work area again, without
          a guest (runs/RUN)
+  MODE   a graphics mode of the firmware: the rig holds the boot loader at
+         its prompt with spaces, types "machine gop MODE" and "boot", and
+         captures the prompt before and after (boot-prompt.png, gop.png).
+         No file of the guest changes. For the trial of virtio-vga (review
+         of H-001-04, 12.3, item 2), with KULEA_RIG_DISPLAY set.
 
 The job (session/job.sh) prints the size that the kernel reported for
 efifb(4) and the X server log location; the test (session/observe.sh) runs as
@@ -53,10 +58,12 @@ def main():
         result = desk.Run.load(os.path.join(rig.WORK, "runs", sys.argv[2]))
         write(result, "(stored run)", [], sys.argv[3])
         return
-    if len(sys.argv) not in (2, 3):
-        rig.fail("usage: 81-observe.py NAME [LABEL]")
-    name = sys.argv[1]
-    label = sys.argv[2] if len(sys.argv) == 3 else ""
+    usage = "usage: 81-observe.py NAME [LABEL] [--gop MODE]"
+    gop, arguments = desk.gop_option(sys.argv[1:], usage)
+    if len(arguments) not in (1, 2):
+        rig.fail(usage)
+    name = arguments[0]
+    label = arguments[1] if len(arguments) == 2 else ""
     files = []
     for member, source in (("job.sh", "job.sh"), ("test.sh", "observe.sh")):
         with open(os.path.join(SESSION, source), "rb") as f:
@@ -77,7 +84,8 @@ def main():
         g.log("pointer events sent: " + "; ".join(sent))
 
     result = desk.session_run(name, "observe", files,
-                              {"capture": capture, "pointer-ready": pointer})
+                              {"capture": capture, "pointer-ready": pointer},
+                              before=desk.gop_prompt(gop) if gop else None)
     if result is None:
         sys.exit(1)
     write(result, name, sent, label)
@@ -108,13 +116,20 @@ def processor_lines(text):
 
 def write(result, name, sent, label):
     serial = result.serial().decode("utf-8", "replace")
-    efifb = [line for line in serial.split("\n") if line.startswith("efifb")]
+    efifb = [line for line in serial.split("\n")
+             if line.startswith(("efifb", "wsdisplay", "viogpu"))
+             or "GPU" in line or "no matching child" in line]
     lines = ["Observations in the graphical session (VT-032, step 2, WP-2, WP-3, WP-6)", "",
              f"Run: {os.path.basename(result.run)}, guest of the session with \"snapshot\" and \"transfer\".",
              f"Exit status of the job: {result.status}", "",
              "Signals of the guest, seconds after the start of QEMU:"]
     lines += [f"  {seconds}\t{what}" for seconds, what in result.signals]
-    lines += ["", "Kernel, efifb(4), from the message buffer of the start:"]
+    display = [line.split("display device: ", 1)[1]
+               for line in open(os.path.join(result.run, "rig.log"), encoding="utf-8")
+               if "display device: " in line]
+    if display:
+        lines += ["", f"Display device: {display[0]}"]
+    lines += ["", "Kernel, display devices, from the message buffer of the start:"]
     lines += ["  " + line for line in efifb] or ["  (no line)"]
     capture_path = os.path.join(result.run, "desktop.png")
     if os.path.exists(capture_path):

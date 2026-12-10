@@ -5,10 +5,10 @@
 # line of the guest is written. It prints the complete command line before
 # it starts QEMU.
 #
-# usage: sh validation/vt-032/30-guest.sh RUNDIR DISK [install] [snapshot] [transfer] [audio-out] [second-disk] [writethrough]
+# usage: sh validation/vt-032/30-guest.sh RUNDIR DISK [install] [snapshot] [transfer] [audio-out] [second-disk] [writethrough] [raw]
 #
 #   RUNDIR    directory for the control socket and the logs of this run
-#   DISK      image of the target disk (qcow2)
+#   DISK      image of the target disk (qcow2, or raw with the option raw)
 #   install   attach the installation medium as a USB storage device. The
 #             medium is verified against the signed checksum list first.
 #   snapshot  write to temporary files instead of the disk image and the
@@ -21,17 +21,24 @@
 #             produces and records no sound.
 #   second-disk attach DISK without .qcow2, followed by -second.qcow2, as a
 #             second virtio block device: the variant "two disks" (WP-10)
-#   writethrough  the target disk with cache=writethrough: QEMU completes a
-#             write of the guest only after the image file has it, so that
-#             the image holds every completed write when QEMU is ended
-#             (removal of power, WP-8, record O-46)
+#   writethrough  the target disk with cache=writethrough. It did not change
+#             the result of a removal of power (record, O-46); by an
+#             inference of the review, QEMU takes the write cache from the
+#             flush feature that vioblk(4) accepts, so the option has no
+#             effect with this guest
+#   raw       the target disk is a raw image (format=raw). A removal of
+#             power by the end of the QEMU process keeps every write that
+#             the guest completed only with a raw image (record, O-46)
 #
 # environment:
 #   KULEA_FW_CODE     firmware image, when it is not at the path below
 #   KULEA_RIG_MEMORY  memory of the guest in MB, 4096 by default: the
 #                     variant "minimum resources" (WP-10)
 #   KULEA_RIG_EXTRA   QEMU options of further devices, appended at the end:
-#                     the variant "unknown devices" (89-devices.py only)
+#                     the variant "unknown devices" (89-devices.py only).
+#                     Only pairs of -device and one word of the characters
+#                     A-Z a-z 0-9 _ . , = - are accepted, so that no other
+#                     option, for example of the network, can enter.
 #   KULEA_RIG_AUDIO   QEMU options of another audio device, for the
 #                     comparison of 55-audio.py and the tone of
 #                     87-audio.py only
@@ -48,7 +55,7 @@
 
 . validation/vt-032/lib.sh
 
-[ $# -ge 2 ] || die "usage: 30-guest.sh RUNDIR DISK [install] [snapshot] [transfer] [audio-out] [second-disk] [writethrough]"
+[ $# -ge 2 ] || die "usage: 30-guest.sh RUNDIR DISK [install] [snapshot] [transfer] [audio-out] [second-disk] [writethrough] [raw]"
 run=$1
 disk=$2
 shift 2
@@ -89,6 +96,7 @@ snapshot=no
 transfer=no
 second=no
 cache=
+format=qcow2
 audiodev=none,id=audio
 for opt in "$@"; do
 	case $opt in
@@ -98,6 +106,7 @@ for opt in "$@"; do
 	audio-out) audiodev=wav,id=audio,path=$run/audio.wav ;;
 	second-disk) second=yes ;;
 	writethrough) cache=,cache=writethrough ;;
+	raw) format=raw ;;
 	*) die "unknown option $opt" ;;
 	esac
 done
@@ -117,7 +126,7 @@ set -- \
     -rtc base=utc \
     -drive "if=pflash,unit=0,format=raw,readonly=on,file=$FW_CODE" \
     -drive "if=pflash,unit=1,format=raw,file=$FW_VARS" \
-    -drive "if=none,id=target,format=qcow2,file=$disk$cache" \
+    -drive "if=none,id=target,format=$format,file=$disk$cache" \
     -device virtio-blk-pci,drive=target,bootindex=1 \
     -device qemu-xhci,id=usb \
     -device usb-kbd,bus=usb.0 \
@@ -170,9 +179,29 @@ if [ "$transfer" = yes ]; then
 	    -device virtio-blk-pci,drive=transfer
 fi
 
-# Further devices: a list of options, split at spaces on purpose.
-# shellcheck disable=SC2086
-set -- "$@" ${KULEA_RIG_EXTRA:-}
+# Further devices: a list of options, split at spaces on purpose, without
+# the expansion of file names. Only pairs of -device and one plain word.
+if [ -n "${KULEA_RIG_EXTRA:-}" ]; then
+	set -f
+	expect=option
+	for word in $KULEA_RIG_EXTRA; do
+		if [ "$expect" = option ]; then
+			[ "$word" = -device ] ||
+			    die "KULEA_RIG_EXTRA: only -device is accepted, not $word"
+			expect=value
+		else
+			case $word in
+			'' | -* | *[!A-Za-z0-9_.,=-]*)
+				die "KULEA_RIG_EXTRA: not a plain device word: $word" ;;
+			esac
+			expect=option
+		fi
+	done
+	[ "$expect" = option ] || die "KULEA_RIG_EXTRA: -device without a word"
+	# shellcheck disable=SC2086
+	set -- "$@" $KULEA_RIG_EXTRA
+	set +f
+fi
 
 if [ "$snapshot" = yes ]; then
 	set -- "$@" -snapshot

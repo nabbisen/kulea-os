@@ -1,0 +1,35 @@
+Overlay images of the power runs after the end of QEMU (VT-032, step 2, WP-8)
+
+qemu-img check -U of each overlay image that a run kept, and the size of its file.
+Beyond the end: clusters in the file after the end of the last cluster to which
+the tables of the image refer. A kill run wrote its image in the first start
+and in the restart; a reset run and the control wrote it in one start.
+
+run	file size	image end offset	beyond the end (clusters)	leaks	corruptions
+vt032-t-power-kill-1	441974784	441974784	0	0	0
+vt032-t-power-kill-2	441909248	441909248	0	0	0
+vt032-t-power-kill-3	441450496	441450496	0	0	0
+vt032-t-power-kill-4	442171392	442171392	0	0	0
+vt032-t-power-kill-5	442040320	442040320	0	0	0
+vt032-t-power-kill-6	441909248	441909248	0	0	0
+vt032-t-power-kill-7	369557504	360710144	135	0	0
+vt032-t-power-kill-8	369557504	360710144	135	0	0
+vt032-t-power-kill-9	369164288	360316928	135	0	0
+vt032-t-power-kill-10	360513536	360513536	0	0	0
+vt032-t-power-kill-11	360448000	360448000	0	0	0
+vt032-t-power-kill-12	369426432	360448000	137	0	0
+vt032-t-power-kill-13	369426432	360448000	137	0	0
+vt032-t-power-kill-14	369491968	360513536	137	0	0
+vt032-t-power-kill-writethrough-1	369688576	360710144	137	0	0
+vt032-t-power-kill-writethrough-2	369229824	360251392	137	0	0
+vt032-t-power-kill-writethrough-3	369229824	360251392	137	0	0
+vt032-t-power-reset-1	448462848	448462848	0	0	0
+vt032-t-power-reset-2	448659456	448659456	0	0	0
+vt032-t-power-reset-3	448462848	448462848	0	0	0
+vt032-t-power-reset-4	450953216	450953216	0	0	0
+vt032-t-power-reset-5	450756608	450756608	0	0	0
+vt032-t-power-reset-6	450822144	450822144	0	0	0
+vt032-t-power-reset-7	450756608	450756608	0	0	0
+vt032-t-power-reset-8	450887680	450887680	0	0	0
+vt032-t-power-reset-9	450691072	450691072	0	0	0
+vt032-t-power-start-1	360906752	360906752	0	0	0

@@ -1,0 +1,41 @@
+BdsDxe: loading Boot0005 "OpenBSD" from HD(1,GPT,A678216C-FCE0-4545-A923-D573CF9287C8,0x40,0x82000)/\EFI\OPENBSD\BOOTX64.EFI
+BdsDxe: starting Boot0005 "OpenBSD" from HD(1,GPT,A678216C-FCE0-4545-A923-D573CF9287C8,0x40,0x82000)/\EFI\OPENBSD\BOOTX64.EFI
+probing: pc0 com0 mem[640K 7M 24K 2014M 19M 32K 2048M]
+disk: hd0
+>> OpenBSD/amd64 BOOTX64 3.71
+boot>                       machine gop 16
+Current Mode = 16
+boot> boot
+booting hd0a:/bsd: 23201717+4830232+459968+0+1392640 [2132597+137+1572048+1266956]=0x2140128
+entry point at 0x1001000
+RIGSIGNAL start-complete
+RIGFILE in 853d99ddb3ea659850d6de6614ca5c76d13e6288edbc90e38a675653b286472f job.sh
+RIGFILE in 366031dd5d241e26396a1c5f23b1605fc26bbaec564670860d8a7301f5001a5c test.sh
+RIGSIGNAL job-received
+RIGSIGNAL signed-in tester
+RIGSIGNAL session-ready
+RIGSIGNAL job-start
+=== job begin
+--- display devices in the message buffer of the start
+virtio3 at pci0 dev 5 function 0 "Qumranet Virtio 1.x GPU" rev 0x01
+virtio3: no matching child driver; not configured
+efifb0 at mainbus0: 1366x768, 32bpp
+wsdisplay0 at efifb0 mux 1: console (std, vt100 emulation)
+wsdisplay0: screen 1-5 added (std, vt100 emulation)
+total 8
+-rw-------  1 tester  tester  2322 Dec 10 23:52 test.sh
+test started through the launcher of the session
+RIGSIGNAL test capture
+RIGSIGNAL test pointer-ready
+status of the test: 0
+--- log of the test
+RIGFILE out 5b684b7ba344f27fd91868cb1700a9277a7448bb28fa93e3e8c7a6eeab3a6515 observations.txt
+RIGFILE out e1ec24d6602ba4b363fc26873fb79a6e4641657239d37fafc403493b7ac2b314 pointer-devices.txt
+RIGFILE out 6b6fcf7295464a84dc27103a3b65e807283311870927da2529fa4d8792fec275 pointer-recorder.txt
+RIGFILE out f7b28d360962c3f6d27edb7f4c2ea6a9d2ab2247e8bcf2cbe9cc43819c90a5a8 pointer.txt
+RIGFILE out 9bfa04fb847114f98a4fce07b2316b805160ce1226c7d8b6a94592587a959895 session-environment
+RIGFILE out 9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa status
+RIGFILE out e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855 test.log
+archive of the results written to /dev/rsd1c
+=== job end 0
+RIGSIGNAL job-end 0
