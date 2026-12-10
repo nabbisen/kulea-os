@@ -1,0 +1,36 @@
+BdsDxe: loading Boot0005 "OpenBSD" from HD(1,GPT,A678216C-FCE0-4545-A923-D573CF9287C8,0x40,0x82000)/\EFI\OPENBSD\BOOTX64.EFI
+BdsDxe: starting Boot0005 "OpenBSD" from HD(1,GPT,A678216C-FCE0-4545-A923-D573CF9287C8,0x40,0x82000)/\EFI\OPENBSD\BOOTX64.EFI
+probing: pc0 com0 mem[640K 7M 24K 2014M 19M 32K 2048M]
+disk: hd0
+>> OpenBSD/amd64 BOOTX64 3.71
+boot> 
+booting hd0a:/bsd: 23201717+4830232+459968+0+1392640 [2132597+137+1572048+1266956]=0x2140128
+entry point at 0x1001000
+RIGSIGNAL start-complete
+RIGFILE in 8c666dcec0e5cf3eac4823b03ebc0d7e3f54a0a67201079348f4eebad2bed143 atspi-test.py
+RIGFILE in fd4f2760d45c03bf743605de48ddabee8827b4edc410d34459e67ad516d6d0d6 job.sh
+RIGFILE in 11ca8b6be51426729c633826026583574f25d35652929034207aa88087da9a5b test.sh
+RIGSIGNAL job-received
+RIGSIGNAL signed-in tester
+RIGSIGNAL session-ready
+RIGSIGNAL job-start
+=== job begin
+--- display devices in the message buffer of the start
+efifb0 at mainbus0: 1360x768, 32bpp
+wsdisplay0 at efifb0 mux 1: console (std, vt100 emulation)
+wsdisplay0: screen 1-5 added (std, vt100 emulation)
+total 24
+-rw-------  1 tester  tester  8382 Dec 10 15:58 atspi-test.py
+-rw-------  1 tester  tester  1664 Dec 10 15:58 test.sh
+test started through the launcher of the session
+status of the test: 0
+--- log of the test
+RIGFILE out 0261fe3d1f1c0b6282510e8f90576b871da629172a98f5a967202d11140feb97 atspi.log
+RIGFILE out e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855 edited.txt
+RIGFILE out dbe81afbda4b1c865d4894d14552302ea1ac9c549a4c763aff3856fc98221d71 results.txt
+RIGFILE out d4ebc2758305db6fcca61670866c41a399ffa8b0e8dbb38740ccd999f06101f8 session-environment
+RIGFILE out 9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa status
+RIGFILE out e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855 test.log
+archive of the results written to /dev/rsd1c
+=== job end 0
+RIGSIGNAL job-end 0

@@ -1,0 +1,624 @@
+BdsDxe: failed to load Boot0002 "UEFI Misc Device" from PciRoot(0x0)/Pci(0x1,0x0): Not Found
+probing: pc0 com0 mem[640K 7M 24K 2014M 19M 32K 2048M]
+disk: hd0 hd1* hd2*
+>> OpenBSD/amd64 BOOTX64 3.71
+boot> 
+cannot open hd0a:/etc/random.seed: No such file or directory
+booting hd0a:/8.0/amd64/bsd.rd: 4387730+1852417+3896264+0+716800 [118+503808+355282]=0xb2e010
+entry point at 0x1001000
+BdsDxe: loading Boot0004 "OpenBSD" from HD(1,GPT,41546742-3CE5-48F1-9691-4D5F255DEB4A,0x40,0x82000)/\EFI\OPENBSD\BOOTX64.EFI
+BdsDxe: starting Boot0004 "OpenBSD" from HD(1,GPT,41546742-3CE5-48F1-9691-4D5F255DEB4A,0x40,0x82000)/\EFI\OPENBSD\BOOTX64.EFI
+probing: pc0 com0 mem[640K 7M 24K 2014M 19M 32K 2048M]
+disk: hd0 hd1
+>> OpenBSD/amd64 BOOTX64 3.71
+boot> 
+booting hd0a:/bsd: 23205813+4826136+459968+0+1392640 [2114215+137+1572048+1266956]=0x213b958
+entry point at 0x1001000
+=== kernel message buffer of the first start
+OpenBSD 8.0 (RAMDISK_CD) #79: Tue Oct  6 23:24:34 MDT 2026
+    deraadt@amd64.openbsd.org:/usr/src/sys/arch/amd64/compile/RAMDISK_CD
+real mem = 4252233728 (4055MB)
+avail mem = 4122968064 (3931MB)
+random: good seed from bootblocks
+mainbus0 at root
+bios0 at mainbus0: SMBIOS rev. 2.8 @ 0x7fc68000 (10 entries)
+bios0:
+bios0: QEMU Standard PC (Q35 + ICH9, 2009)
+efi0 at bios0: UEFI 2.7
+efi0: EDK II rev 0x10000
+acpi0 at bios0: ACPI 3.0
+acpi0: tables DSDT FACP APIC HPET MCFG WAET BGRT
+acpitimer0 at acpi0: 3579545 Hz, 24 bits
+acpimadt0 at acpi0 addr 0xfee00000: PC-AT compat
+cpu0 at mainbus0: apid 0 (boot processor)
+cpu0: QEMU Virtual CPU version 2.5+, [frequency removed] MHz, 0f-6b-01
+cpu0: cpuid 1 edx=178bfbfd<FPU,DE,PSE,TSC,MSR,PAE,MCE,CX8,APIC,SEP,MTRR,PGE,MCA,CMOV,PAT,PSE36,CFLUSH,MMX,FXSR,SSE,SSE2,HTT> ecx=80202001<SSE3,CX16,x2APIC,HV>
+cpu0: cpuid 80000001 edx=2193fbfd<NXE,LONG> ecx=3<LAHF,CMPLEG>
+cpu0: 64KB 64b/line 2-way D-cache, 64KB 64b/line 2-way I-cache
+cpu0: 512KB 64b/line 16-way L2 cache
+cpu0: apic clock running at [frequency removed] MHz
+cpu at mainbus0: not configured
+ioapic0 at mainbus0: apid 0 pa 0xfec00000, version 11, 24 pins
+acpihpet0 at acpi0: 100000000 Hz
+acpiprt0 at acpi0: bus 0 (PCI0)
+"ACPI0006" at acpi0 not configured
+acpipci0 at acpi0 PCI0: 0x00000010 0x00000011 0x00000000
+"PNP0A06" at acpi0 not configured
+"PNP0A06" at acpi0 not configured
+"PNP0A06" at acpi0 not configured
+"QEMU0002" at acpi0 not configured
+com0 at acpi0 COM1 addr 0x3f8/0x8 irq 4: ns16550a, 16 byte fifo
+acpicmos0 at acpi0
+"ACPI0010" at acpi0 not configured
+acpicpu at acpi0 not configured
+pvbus0 at mainbus0: KVM
+pci0 at mainbus0 bus 0
+pchb0 at pci0 dev 0 function 0 "Intel 82G33 Host" rev 0x00
+virtio0 at pci0 dev 1 function 0 "Qumranet Virtio Storage" rev 0x00
+vioblk0 at virtio0
+virtio0: msix per-VQ
+scsibus0 at vioblk0: 1 targets
+sd0 at scsibus0 targ 0 lun 0: <VirtIO, Block Device, >
+sd0: 40960MB, 512 bytes/sector, 83886080 sectors
+xhci0 at pci0 dev 2 function 0 "Red Hat xHCI" rev 0x01: msix, xHCI 1.0
+usb0 at xhci0: USB revision 3.0
+uhub0 at usb0 configuration 1 interface 0 "Red Hat xHCI root hub" rev 3.00/1.00 addr 1
+virtio1 at pci0 dev 3 function 0 "Qumranet Virtio Network" rev 0x00
+vio0 at virtio1: 1 queue, address 52:54:00:12:34:56
+virtio1: msix per-VQ
+virtio2 at pci0 dev 4 function 0 "Qumranet Virtio RNG" rev 0x00
+viornd0 at virtio2
+virtio2: msix per-VQ
+"Bochs VGA" rev 0x02 at pci0 dev 5 function 0 not configured
+virtio3 at pci0 dev 6 function 0 "Qumranet Virtio Storage" rev 0x00
+vioblk1 at virtio3
+virtio3: msix per-VQ
+scsibus1 at vioblk1: 1 targets
+sd1 at scsibus1 targ 0 lun 0: <VirtIO, Block Device, >
+sd1: 8192MB, 512 bytes/sector, 16777216 sectors
+"Intel 82801IB LPC" rev 0x02 at pci0 dev 31 function 0 not configured
+ahci0 at pci0 dev 31 function 2 "Intel 82801I AHCI" rev 0x02: msi, AHCI 1.0
+scsibus2 at ahci0: 32 targets
+"Intel 82801I SMBus" rev 0x02 at pci0 dev 31 function 3 not configured
+isa0 at mainbus0
+efifb0 at mainbus0: 1360x768, 32bpp
+wsdisplay0 at efifb0 mux 1: console (std, vt100 emulation)
+enable mbufs in high memory
+uhidev0 at uhub0 port 5 configuration 1 interface 0 "QEMU QEMU USB Keyboard" rev 2.00/0.00 addr 2
+uhidev0: iclass 3/1
+ukbd0 at uhidev0
+wskbd0 at ukbd0: console keyboard, using wsdisplay0
+uhidev1 at uhub0 port 6 configuration 1 interface 0 "QEMU QEMU USB Tablet" rev 2.00/0.00 addr 3
+uhidev1: iclass 3/0
+uhid at uhidev1 not configured
+"QEMU QEMU USB Audio" rev 1.00/0.00 addr 4 at uhub0 port 7 not configured
+uhub1 at uhub0 port 8 configuration 1 interface 0 "QEMU QEMU USB Hub" rev 1.10/1.01 addr 5
+umass0 at uhub1 port 1 configuration 1 interface 0 "QEMU QEMU USB HARDDRIVE" rev 2.00/0.00 addr 6
+umass0: using SCSI over Bulk-Only
+scsibus3 at umass0: 2 targets, initiator 0
+sd2 at scsibus3 targ 1 lun 0: <QEMU, QEMU HARDDISK, 2.5+> serial.46f40001:00:02.0-4.1
+sd2: 800MB, 512 bytes/sector, 1639360 sectors
+softraid0 at root
+scsibus4 at softraid0: 256 targets
+root on rd0a swap on rd0b dump on rd0b
+WARNING: CHECK AND RESET THE DATE!
+uhub1: illegal enable change, port 1
+syncing disks... done
+rebooting...
+OpenBSD 8.0 (GENERIC.MP) #84: Tue Oct  6 23:13:49 MDT 2026
+    deraadt@amd64.openbsd.org:/usr/src/sys/arch/amd64/compile/GENERIC.MP
+real mem = 4252233728 (4055MB)
+avail mem = 4101365760 (3911MB)
+random: good seed from bootblocks
+mpath0 at root
+scsibus0 at mpath0: 256 targets
+mainbus0 at root
+bios0 at mainbus0: SMBIOS rev. 2.8 @ 0x7fc68000 (10 entries)
+bios0:
+bios0: QEMU Standard PC (Q35 + ICH9, 2009)
+efi0 at bios0: UEFI 2.7
+efi0: EDK II rev 0x10000
+acpi0 at bios0: ACPI 3.0
+acpi0: sleep states S3 S4 S5
+acpi0: tables DSDT FACP APIC HPET MCFG WAET BGRT
+acpi0: wakeup devices
+acpitimer0 at acpi0: 3579545 Hz, 24 bits
+acpimadt0 at acpi0 addr 0xfee00000: PC-AT compat
+cpu0 at mainbus0: apid 0 (boot processor)
+cpu0: QEMU Virtual CPU version 2.5+, [frequency removed] MHz, 0f-6b-01
+cpu0: cpuid 1 edx=178bfbfd<FPU,DE,PSE,TSC,MSR,PAE,MCE,CX8,APIC,SEP,MTRR,PGE,MCA,CMOV,PAT,PSE36,CFLUSH,MMX,FXSR,SSE,SSE2,HTT> ecx=80202001<SSE3,CX16,x2APIC,HV>
+cpu0: cpuid 80000001 edx=2193fbfd<NXE,LONG> ecx=3<LAHF,CMPLEG>
+cpu0: 64KB 64b/line 2-way D-cache, 64KB 64b/line 2-way I-cache
+cpu0: 512KB 64b/line 16-way L2 cache
+cpu0: smt 0, core 0, package 0, type P
+mtrr: Pentium Pro MTRR support, 8 var ranges, 88 fixed ranges
+cpu0: apic clock running at [frequency removed] MHz
+cpu1 at mainbus0: apid 1 (application processor)
+cpu1: QEMU Virtual CPU version 2.5+, [frequency removed] MHz, 0f-6b-01
+cpu1: smt 0, core 1, package 0, type P
+ioapic0 at mainbus0: apid 0 pa 0xfec00000, version 11, 24 pins
+acpihpet0 at acpi0: 100000000 Hz
+acpimcfg0 at acpi0
+acpimcfg0: addr 0xe0000000, bus 0-255
+acpiprt0 at acpi0: bus 0 (PCI0)
+"ACPI0006" at acpi0 not configured
+acpipci0 at acpi0 PCI0: 0x00000010 0x00000011 0x00000000
+"PNP0A06" at acpi0 not configured
+"PNP0A06" at acpi0 not configured
+"PNP0A06" at acpi0 not configured
+"QEMU0002" at acpi0 not configured
+com0 at acpi0 COM1 addr 0x3f8/0x8 irq 4: ns16550a, 16 byte fifo
+acpicmos0 at acpi0
+"ACPI0010" at acpi0 not configured
+acpicpu0 at acpi0: C1(@1 halt!)
+acpicpu1 at acpi0: C1(@1 halt!)
+pvbus0 at mainbus0: KVM
+pvclock0 at pvbus0
+pci0 at mainbus0 bus 0
+pchb0 at pci0 dev 0 function 0 "Intel 82G33 Host" rev 0x00
+virtio0 at pci0 dev 1 function 0 "Qumranet Virtio Storage" rev 0x00
+vioblk0 at virtio0
+virtio0: msix per-VQ
+scsibus1 at vioblk0: 1 targets
+sd0 at scsibus1 targ 0 lun 0: <VirtIO, Block Device, >
+sd0: 40960MB, 512 bytes/sector, 83886080 sectors
+xhci0 at pci0 dev 2 function 0 "Red Hat xHCI" rev 0x01: msix, xHCI 1.0
+usb0 at xhci0: USB revision 3.0
+uhub0 at usb0 configuration 1 interface 0 "Red Hat xHCI root hub" rev 3.00/1.00 addr 1
+virtio1 at pci0 dev 3 function 0 "Qumranet Virtio Network" rev 0x00
+vio0 at virtio1: 1 queue, address 52:54:00:12:34:56
+virtio1: msix per-VQ
+virtio2 at pci0 dev 4 function 0 "Qumranet Virtio RNG" rev 0x00
+viornd0 at virtio2
+virtio2: msix per-VQ
+"Bochs VGA" rev 0x02 at pci0 dev 5 function 0 not configured
+virtio3 at pci0 dev 6 function 0 "Qumranet Virtio Storage" rev 0x00
+vioblk1 at virtio3
+virtio3: msix per-VQ
+scsibus2 at vioblk1: 1 targets
+sd1 at scsibus2 targ 0 lun 0: <VirtIO, Block Device, >
+sd1: 8192MB, 512 bytes/sector, 16777216 sectors
+pcib0 at pci0 dev 31 function 0 "Intel 82801IB LPC" rev 0x02
+ahci0 at pci0 dev 31 function 2 "Intel 82801I AHCI" rev 0x02: msi, AHCI 1.0
+scsibus3 at ahci0: 32 targets
+ichiic0 at pci0 dev 31 function 3 "Intel 82801I SMBus" rev 0x02: SMBus disabled
+isa0 at pcib0
+isadma0 at isa0
+pcppi0 at isa0 port 0x61
+spkr0 at pcppi0
+efifb0 at mainbus0: 1360x768, 32bpp
+wsdisplay0 at efifb0 mux 1: console (std, vt100 emulation)
+wsdisplay0: screen 1-5 added (std, vt100 emulation)
+enable mbufs in high memory
+uhidev0 at uhub0 port 5 configuration 1 interface 0 "QEMU QEMU USB Keyboard" rev 2.00/0.00 addr 2
+uhidev0: iclass 3/1
+ukbd0 at uhidev0: 8 variable keys, 6 key codes
+usbd_free_xfer: xfer=0xfffffb817ff288c0 not free
+usbd_free_xfer: xfer=0xfffffb817ff288c0 not free
+wskbd0 at ukbd0: console keyboard, using wsdisplay0
+uhidev1 at uhub0 port 6 configuration 1 interface 0 "QEMU QEMU USB Tablet" rev 2.00/0.00 addr 3
+uhidev1: iclass 3/0
+ums0 at uhidev1: 5 buttons, Z dir
+wsmouse0 at ums0 mux 0
+uaudio0 at uhub0 port 7 configuration 1 interface 1 "QEMU QEMU USB Audio" rev 1.00/0.00 addr 4
+uaudio0: class v1, full-speed, sync, channels: 2 play, 0 rec, 3 ctls
+audio0 at uaudio0
+uhub1 at uhub0 port 8 configuration 1 interface 0 "QEMU QEMU USB Hub" rev 1.10/1.01 addr 5
+umass0 at uhub1 port 1 configuration 1 interface 0 "QEMU QEMU USB HARDDRIVE" rev 2.00/0.00 addr 6
+umass0: using SCSI over Bulk-Only
+scsibus4 at umass0: 2 targets, initiator 0
+sd2 at scsibus4 targ 1 lun 0: <QEMU, QEMU HARDDISK, 2.5+> serial.46f40001:00:02.0-4.1
+sd2: 800MB, 512 bytes/sector, 1639360 sectors
+vscsi0 at root
+scsibus5 at vscsi0: 256 targets
+softraid0 at root
+scsibus6 at softraid0: 256 targets
+root on sd0a (a76631baaf82ee75.a) swap on sd0b dump on sd0b
+uhub1: illegal enable change, port 1
+=== end
+=== messages of the first start
+Dec 10 15:46:23 rig syslogd[31254]: start
+Dec 10 15:46:23 rig /bsd: OpenBSD 8.0 (RAMDISK_CD) #79: Tue Oct  6 23:24:34 MDT 2026
+Dec 10 15:46:23 rig /bsd:     deraadt@amd64.openbsd.org:/usr/src/sys/arch/amd64/compile/RAMDISK_CD
+Dec 10 15:46:23 rig /bsd: real mem = 4252233728 (4055MB)
+Dec 10 15:46:23 rig /bsd: avail mem = 4122968064 (3931MB)
+Dec 10 15:46:23 rig /bsd: random: good seed from bootblocks
+Dec 10 15:46:23 rig /bsd: mainbus0 at root
+Dec 10 15:46:23 rig /bsd: bios0 at mainbus0: SMBIOS rev. 2.8 @ 0x7fc68000 (10 entries)
+Dec 10 15:46:23 rig /bsd: bios0:
+Dec 10 15:46:23 rig /bsd: bios0: QEMU Standard PC (Q35 + ICH9, 2009)
+Dec 10 15:46:23 rig /bsd: efi0 at bios0: UEFI 2.7
+Dec 10 15:46:23 rig /bsd: efi0: EDK II rev 0x10000
+Dec 10 15:46:23 rig /bsd: acpi0 at bios0: ACPI 3.0
+Dec 10 15:46:23 rig /bsd: acpi0: tables DSDT FACP APIC HPET MCFG WAET BGRT
+Dec 10 15:46:23 rig /bsd: acpitimer0 at acpi0: 3579545 Hz, 24 bits
+Dec 10 15:46:23 rig /bsd: acpimadt0 at acpi0 addr 0xfee00000: PC-AT compat
+Dec 10 15:46:23 rig /bsd: cpu0 at mainbus0: apid 0 (boot processor)
+Dec 10 15:46:23 rig /bsd: cpu0: QEMU Virtual CPU version 2.5+, [frequency removed] MHz, 0f-6b-01
+Dec 10 15:46:23 rig /bsd: cpu0: cpuid 1 edx=178bfbfd<FPU,DE,PSE,TSC,MSR,PAE,MCE,CX8,APIC,SEP,MTRR,PGE,MCA,CMOV,PAT,PSE36,CFLUSH,MMX,FXSR,SSE,SSE2,HTT> ecx=80202001<SSE3,CX16,x2APIC,HV>
+Dec 10 15:46:23 rig /bsd: cpu0: cpuid 80000001 edx=2193fbfd<NXE,LONG> ecx=3<LAHF,CMPLEG>
+Dec 10 15:46:23 rig /bsd: cpu0: 64KB 64b/line 2-way D-cache, 64KB 64b/line 2-way I-cache
+Dec 10 15:46:23 rig /bsd: cpu0: 512KB 64b/line 16-way L2 cache
+Dec 10 15:46:23 rig /bsd: cpu0: apic clock running at [frequency removed] MHz
+Dec 10 15:46:23 rig /bsd: cpu at mainbus0: not configured
+Dec 10 15:46:23 rig /bsd: ioapic0 at mainbus0: apid 0 pa 0xfec00000, version 11, 24 pins
+Dec 10 15:46:23 rig /bsd: acpihpet0 at acpi0: 100000000 Hz
+Dec 10 15:46:23 rig /bsd: acpiprt0 at acpi0: bus 0 (PCI0)
+Dec 10 15:46:23 rig /bsd: "ACPI0006" at acpi0 not configured
+Dec 10 15:46:23 rig /bsd: acpipci0 at acpi0 PCI0: 0x00000010 0x00000011 0x00000000
+Dec 10 15:46:23 rig /bsd: "PNP0A06" at acpi0 not configured
+Dec 10 15:46:23 rig last message repeated 2 times
+Dec 10 15:46:23 rig /bsd: "QEMU0002" at acpi0 not configured
+Dec 10 15:46:23 rig /bsd: com0 at acpi0 COM1 addr 0x3f8/0x8 irq 4: ns16550a, 16 byte fifo
+Dec 10 15:46:23 rig /bsd: acpicmos0 at acpi0
+Dec 10 15:46:23 rig /bsd: "ACPI0010" at acpi0 not configured
+Dec 10 15:46:23 rig /bsd: acpicpu at acpi0 not configured
+Dec 10 15:46:23 rig /bsd: pvbus0 at mainbus0: KVM
+Dec 10 15:46:23 rig /bsd: pci0 at mainbus0 bus 0
+Dec 10 15:46:23 rig /bsd: pchb0 at pci0 dev 0 function 0 "Intel 82G33 Host" rev 0x00
+Dec 10 15:46:23 rig /bsd: virtio0 at pci0 dev 1 function 0 "Qumranet Virtio Storage" rev 0x00
+Dec 10 15:46:23 rig /bsd: vioblk0 at virtio0
+Dec 10 15:46:23 rig /bsd: virtio0: msix per-VQ
+Dec 10 15:46:23 rig /bsd: scsibus0 at vioblk0: 1 targets
+Dec 10 15:46:23 rig /bsd: sd0 at scsibus0 targ 0 lun 0: <VirtIO, Block Device, >
+Dec 10 15:46:23 rig /bsd: sd0: 40960MB, 512 bytes/sector, 83886080 sectors
+Dec 10 15:46:23 rig /bsd: xhci0 at pci0 dev 2 function 0 "Red Hat xHCI" rev 0x01: msix, xHCI 1.0
+Dec 10 15:46:23 rig /bsd: usb0 at xhci0: USB revision 3.0
+Dec 10 15:46:23 rig /bsd: uhub0 at usb0 configuration 1 interface 0 "Red Hat xHCI root hub" rev 3.00/1.00 addr 1
+Dec 10 15:46:23 rig /bsd: virtio1 at pci0 dev 3 function 0 "Qumranet Virtio Network" rev 0x00
+Dec 10 15:46:23 rig /bsd: vio0 at virtio1: 1 queue, address 52:54:00:12:34:56
+Dec 10 15:46:23 rig /bsd: virtio1: msix per-VQ
+Dec 10 15:46:23 rig /bsd: virtio2 at pci0 dev 4 function 0 "Qumranet Virtio RNG" rev 0x00
+Dec 10 15:46:23 rig /bsd: viornd0 at virtio2
+Dec 10 15:46:23 rig /bsd: virtio2: msix per-VQ
+Dec 10 15:46:23 rig /bsd: "Bochs VGA" rev 0x02 at pci0 dev 5 function 0 not configured
+Dec 10 15:46:23 rig /bsd: virtio3 at pci0 dev 6 function 0 "Qumranet Virtio Storage" rev 0x00
+Dec 10 15:46:23 rig /bsd: vioblk1 at virtio3
+Dec 10 15:46:23 rig /bsd: virtio3: msix per-VQ
+Dec 10 15:46:23 rig /bsd: scsibus1 at vioblk1: 1 targets
+Dec 10 15:46:23 rig /bsd: sd1 at scsibus1 targ 0 lun 0: <VirtIO, Block Device, >
+Dec 10 15:46:23 rig /bsd: sd1: 8192MB, 512 bytes/sector, 16777216 sectors
+Dec 10 15:46:23 rig /bsd: "Intel 82801IB LPC" rev 0x02 at pci0 dev 31 function 0 not configured
+Dec 10 15:46:23 rig /bsd: ahci0 at pci0 dev 31 function 2 "Intel 82801I AHCI" rev 0x02: msi, AHCI 1.0
+Dec 10 15:46:23 rig /bsd: scsibus2 at ahci0: 32 targets
+Dec 10 15:46:23 rig /bsd: "Intel 82801I SMBus" rev 0x02 at pci0 dev 31 function 3 not configured
+Dec 10 15:46:23 rig /bsd: isa0 at mainbus0
+Dec 10 15:46:23 rig /bsd: efifb0 at mainbus0: 1360x768, 32bpp
+Dec 10 15:46:23 rig /bsd: wsdisplay0 at efifb0 mux 1: console (std, vt100 emulation)
+Dec 10 15:46:23 rig /bsd: enable mbufs in high memory
+Dec 10 15:46:23 rig /bsd: uhidev0 at uhub0 port 5 configuration 1 interface 0 "QEMU QEMU USB Keyboard" rev 2.00/0.00 addr 2
+Dec 10 15:46:23 rig /bsd: uhidev0: iclass 3/1
+Dec 10 15:46:23 rig /bsd: ukbd0 at uhidev0
+Dec 10 15:46:23 rig /bsd: wskbd0 at ukbd0: console keyboard, using wsdisplay0
+Dec 10 15:46:23 rig /bsd: uhidev1 at uhub0 port 6 configuration 1 interface 0 "QEMU QEMU USB Tablet" rev 2.00/0.00 addr 3
+Dec 10 15:46:23 rig /bsd: uhidev1: iclass 3/0
+Dec 10 15:46:23 rig /bsd: uhid at uhidev1 not configured
+Dec 10 15:46:23 rig /bsd: "QEMU QEMU USB Audio" rev 1.00/0.00 addr 4 at uhub0 port 7 not configured
+Dec 10 15:46:23 rig /bsd: uhub1 at uhub0 port 8 configuration 1 interface 0 "QEMU QEMU USB Hub" rev 1.10/1.01 addr 5
+Dec 10 15:46:23 rig /bsd: umass0 at uhub1 port 1 configuration 1 interface 0 "QEMU QEMU USB HARDDRIVE" rev 2.00/0.00 addr 6
+Dec 10 15:46:23 rig /bsd: umass0: using SCSI over Bulk-Only
+Dec 10 15:46:23 rig /bsd: scsibus3 at umass0: 2 targets, initiator 0
+Dec 10 15:46:23 rig /bsd: sd2 at scsibus3 targ 1 lun 0: <QEMU, QEMU HARDDISK, 2.5+> serial.46f40001:00:02.0-4.1
+Dec 10 15:46:23 rig /bsd: sd2: 800MB, 512 bytes/sector, 1639360 sectors
+Dec 10 15:46:23 rig /bsd: softraid0 at root
+Dec 10 15:46:23 rig /bsd: scsibus4 at softraid0: 256 targets
+Dec 10 15:46:23 rig /bsd: root on rd0a swap on rd0b dump on rd0b
+Dec 10 15:46:23 rig /bsd: WARNING: CHECK AND RESET THE DATE!
+Dec 10 15:46:23 rig /bsd: uhub1: illegal enable change, port 1
+Dec 10 15:46:23 rig /bsd: syncing disks... done
+Dec 10 15:46:23 rig /bsd: rebooting...
+Dec 10 15:46:23 rig /bsd: OpenBSD 8.0 (GENERIC.MP) #84: Tue Oct  6 23:13:49 MDT 2026
+Dec 10 15:46:23 rig /bsd:     deraadt@amd64.openbsd.org:/usr/src/sys/arch/amd64/compile/GENERIC.MP
+Dec 10 15:46:23 rig /bsd: real mem = 4252233728 (4055MB)
+Dec 10 15:46:23 rig /bsd: avail mem = 4101365760 (3911MB)
+Dec 10 15:46:23 rig /bsd: random: good seed from bootblocks
+Dec 10 15:46:23 rig /bsd: mpath0 at root
+Dec 10 15:46:23 rig /bsd: scsibus0 at mpath0: 256 targets
+Dec 10 15:46:23 rig /bsd: mainbus0 at root
+Dec 10 15:46:23 rig /bsd: bios0 at mainbus0: SMBIOS rev. 2.8 @ 0x7fc68000 (10 entries)
+Dec 10 15:46:23 rig /bsd: bios0:
+Dec 10 15:46:23 rig /bsd: bios0: QEMU Standard PC (Q35 + ICH9, 2009)
+Dec 10 15:46:23 rig /bsd: efi0 at bios0: UEFI 2.7
+Dec 10 15:46:23 rig /bsd: efi0: EDK II rev 0x10000
+Dec 10 15:46:23 rig /bsd: acpi0 at bios0: ACPI 3.0
+Dec 10 15:46:23 rig /bsd: acpi0: sleep states S3 S4 S5
+Dec 10 15:46:23 rig /bsd: acpi0: tables DSDT FACP APIC HPET MCFG WAET BGRT
+Dec 10 15:46:23 rig /bsd: acpi0: wakeup devices
+Dec 10 15:46:23 rig /bsd: acpitimer0 at acpi0: 3579545 Hz, 24 bits
+Dec 10 15:46:23 rig /bsd: acpimadt0 at acpi0 addr 0xfee00000: PC-AT compat
+Dec 10 15:46:23 rig /bsd: cpu0 at mainbus0: apid 0 (boot processor)
+Dec 10 15:46:23 rig /bsd: cpu0: QEMU Virtual CPU version 2.5+, [frequency removed] MHz, 0f-6b-01
+Dec 10 15:46:23 rig /bsd: cpu0: cpuid 1 edx=178bfbfd<FPU,DE,PSE,TSC,MSR,PAE,MCE,CX8,APIC,SEP,MTRR,PGE,MCA,CMOV,PAT,PSE36,CFLUSH,MMX,FXSR,SSE,SSE2,HTT> ecx=80202001<SSE3,CX16,x2APIC,HV>
+Dec 10 15:46:23 rig /bsd: cpu0: cpuid 80000001 edx=2193fbfd<NXE,LONG> ecx=3<LAHF,CMPLEG>
+Dec 10 15:46:23 rig /bsd: cpu0: 64KB 64b/line 2-way D-cache, 64KB 64b/line 2-way I-cache
+Dec 10 15:46:23 rig /bsd: cpu0: 512KB 64b/line 16-way L2 cache
+Dec 10 15:46:23 rig /bsd: cpu0: smt 0, core 0, package 0, type P
+Dec 10 15:46:23 rig /bsd: mtrr: Pentium Pro MTRR support, 8 var ranges, 88 fixed ranges
+Dec 10 15:46:23 rig /bsd: cpu0: apic clock running at [frequency removed] MHz
+Dec 10 15:46:23 rig /bsd: cpu1 at mainbus0: apid 1 (application processor)
+Dec 10 15:46:23 rig /bsd: cpu1: QEMU Virtual CPU version 2.5+, [frequency removed] MHz, 0f-6b-01
+Dec 10 15:46:23 rig /bsd: cpu1: smt 0, core 1, package 0, type P
+Dec 10 15:46:23 rig /bsd: ioapic0 at mainbus0: apid 0 pa 0xfec00000, version 11, 24 pins
+Dec 10 15:46:23 rig /bsd: acpihpet0 at acpi0: 100000000 Hz
+Dec 10 15:46:23 rig /bsd: acpimcfg0 at acpi0
+Dec 10 15:46:23 rig /bsd: acpimcfg0: addr 0xe0000000, bus 0-255
+Dec 10 15:46:23 rig /bsd: acpiprt0 at acpi0: bus 0 (PCI0)
+Dec 10 15:46:23 rig /bsd: "ACPI0006" at acpi0 not configured
+Dec 10 15:46:23 rig /bsd: acpipci0 at acpi0 PCI0: 0x00000010 0x00000011 0x00000000
+Dec 10 15:46:23 rig /bsd: "PNP0A06" at acpi0 not configured
+Dec 10 15:46:23 rig last message repeated 2 times
+Dec 10 15:46:23 rig /bsd: "QEMU0002" at acpi0 not configured
+Dec 10 15:46:23 rig /bsd: com0 at acpi0 COM1 addr 0x3f8/0x8 irq 4: ns16550a, 16 byte fifo
+Dec 10 15:46:23 rig /bsd: acpicmos0 at acpi0
+Dec 10 15:46:23 rig /bsd: "ACPI0010" at acpi0 not configured
+Dec 10 15:46:23 rig /bsd: acpicpu0 at acpi0: C1(@1 halt!)
+Dec 10 15:46:23 rig /bsd: acpicpu1 at acpi0: C1(@1 halt!)
+Dec 10 15:46:23 rig /bsd: pvbus0 at mainbus0: KVM
+Dec 10 15:46:23 rig /bsd: pvclock0 at pvbus0
+Dec 10 15:46:23 rig /bsd: pci0 at mainbus0 bus 0
+Dec 10 15:46:23 rig /bsd: pchb0 at pci0 dev 0 function 0 "Intel 82G33 Host" rev 0x00
+Dec 10 15:46:23 rig /bsd: virtio0 at pci0 dev 1 function 0 "Qumranet Virtio Storage" rev 0x00
+Dec 10 15:46:23 rig /bsd: vioblk0 at virtio0
+Dec 10 15:46:23 rig /bsd: virtio0: msix per-VQ
+Dec 10 15:46:23 rig /bsd: scsibus1 at vioblk0: 1 targets
+Dec 10 15:46:23 rig /bsd: sd0 at scsibus1 targ 0 lun 0: <VirtIO, Block Device, >
+Dec 10 15:46:23 rig /bsd: sd0: 40960MB, 512 bytes/sector, 83886080 sectors
+Dec 10 15:46:23 rig /bsd: xhci0 at pci0 dev 2 function 0 "Red Hat xHCI" rev 0x01: msix, xHCI 1.0
+Dec 10 15:46:23 rig /bsd: usb0 at xhci0: USB revision 3.0
+Dec 10 15:46:23 rig /bsd: uhub0 at usb0 configuration 1 interface 0 "Red Hat xHCI root hub" rev 3.00/1.00 addr 1
+Dec 10 15:46:23 rig /bsd: virtio1 at pci0 dev 3 function 0 "Qumranet Virtio Network" rev 0x00
+Dec 10 15:46:23 rig /bsd: vio0 at virtio1: 1 queue, address 52:54:00:12:34:56
+Dec 10 15:46:23 rig /bsd: virtio1: msix per-VQ
+Dec 10 15:46:23 rig /bsd: virtio2 at pci0 dev 4 function 0 "Qumranet Virtio RNG" rev 0x00
+Dec 10 15:46:23 rig /bsd: viornd0 at virtio2
+Dec 10 15:46:23 rig /bsd: virtio2: msix per-VQ
+Dec 10 15:46:23 rig /bsd: "Bochs VGA" rev 0x02 at pci0 dev 5 function 0 not configured
+Dec 10 15:46:23 rig /bsd: virtio3 at pci0 dev 6 function 0 "Qumranet Virtio Storage" rev 0x00
+Dec 10 15:46:23 rig /bsd: vioblk1 at virtio3
+Dec 10 15:46:23 rig /bsd: virtio3: msix per-VQ
+Dec 10 15:46:23 rig /bsd: scsibus2 at vioblk1: 1 targets
+Dec 10 15:46:23 rig /bsd: sd1 at scsibus2 targ 0 lun 0: <VirtIO, Block Device, >
+Dec 10 15:46:23 rig /bsd: sd1: 8192MB, 512 bytes/sector, 16777216 sectors
+Dec 10 15:46:23 rig /bsd: pcib0 at pci0 dev 31 function 0 "Intel 82801IB LPC" rev 0x02
+Dec 10 15:46:23 rig /bsd: ahci0 at pci0 dev 31 function 2 "Intel 82801I AHCI" rev 0x02: msi, AHCI 1.0
+Dec 10 15:46:23 rig /bsd: scsibus3 at ahci0: 32 targets
+Dec 10 15:46:23 rig /bsd: ichiic0 at pci0 dev 31 function 3 "Intel 82801I SMBus" rev 0x02: SMBus disabled
+Dec 10 15:46:23 rig /bsd: isa0 at pcib0
+Dec 10 15:46:23 rig /bsd: isadma0 at isa0
+Dec 10 15:46:23 rig /bsd: pcppi0 at isa0 port 0x61
+Dec 10 15:46:23 rig /bsd: spkr0 at pcppi0
+Dec 10 15:46:23 rig /bsd: efifb0 at mainbus0: 1360x768, 32bpp
+Dec 10 15:46:23 rig /bsd: wsdisplay0 at efifb0 mux 1: console (std, vt100 emulation)
+Dec 10 15:46:23 rig /bsd: wsdisplay0: screen 1-5 added (std, vt100 emulation)
+Dec 10 15:46:23 rig /bsd: enable mbufs in high memory
+Dec 10 15:46:23 rig /bsd: uhidev0 at uhub0 port 5 configuration 1 interface 0 "QEMU QEMU USB Keyboard" rev 2.00/0.00 addr 2
+Dec 10 15:46:23 rig /bsd: uhidev0: iclass 3/1
+Dec 10 15:46:23 rig /bsd: ukbd0 at uhidev0: 8 variable keys, 6 key codes
+Dec 10 15:46:23 rig /bsd: usbd_free_xfer: xfer=0xfffffb817ff288c0 not free
+Dec 10 15:46:23 rig /bsd: usbd_free_xfer: xfer=0xfffffb817ff288c0 not free
+Dec 10 15:46:23 rig /bsd: wskbd0 at ukbd0: console keyboard, using wsdisplay0
+Dec 10 15:46:23 rig /bsd: uhidev1 at uhub0 port 6 configuration 1 interface 0 "QEMU QEMU USB Tablet" rev 2.00/0.00 addr 3
+Dec 10 15:46:23 rig /bsd: uhidev1: iclass 3/0
+Dec 10 15:46:23 rig /bsd: ums0 at uhidev1: 5 buttons, Z dir
+Dec 10 15:46:23 rig /bsd: wsmouse0 at ums0 mux 0
+Dec 10 15:46:23 rig /bsd: uaudio0 at uhub0 port 7 configuration 1 interface 1 "QEMU QEMU USB Audio" rev 1.00/0.00 addr 4
+Dec 10 15:46:23 rig /bsd: uaudio0: class v1, full-speed, sync, channels: 2 play, 0 rec, 3 ctls
+Dec 10 15:46:23 rig /bsd: audio0 at uaudio0
+Dec 10 15:46:23 rig /bsd: uhub1 at uhub0 port 8 configuration 1 interface 0 "QEMU QEMU USB Hub" rev 1.10/1.01 addr 5
+Dec 10 15:46:23 rig /bsd: umass0 at uhub1 port 1 configuration 1 interface 0 "QEMU QEMU USB HARDDRIVE" rev 2.00/0.00 addr 6
+Dec 10 15:46:23 rig /bsd: umass0: using SCSI over Bulk-Only
+Dec 10 15:46:23 rig /bsd: scsibus4 at umass0: 2 targets, initiator 0
+Dec 10 15:46:23 rig /bsd: sd2 at scsibus4 targ 1 lun 0: <QEMU, QEMU HARDDISK, 2.5+> serial.46f40001:00:02.0-4.1
+Dec 10 15:46:23 rig /bsd: sd2: 800MB, 512 bytes/sector, 1639360 sectors
+Dec 10 15:46:23 rig /bsd: vscsi0 at root
+Dec 10 15:46:23 rig /bsd: scsibus5 at vscsi0: 256 targets
+Dec 10 15:46:23 rig /bsd: softraid0 at root
+Dec 10 15:46:23 rig /bsd: scsibus6 at softraid0: 256 targets
+Dec 10 15:46:23 rig /bsd: root on sd0a (a76631baaf82ee75.a) swap on sd0b dump on sd0b
+Dec 10 15:46:23 rig /bsd: uhub1: illegal enable change, port 1
+Dec 10 15:46:23 rig ntpd[63115]: creating new /var/db/ntpd.drift
+Dec 10 15:46:29 rig ntpd[94368]: DNS root probe failed 6 times (gave up)
+Dec 10 15:46:30 rig savecore: no core dump
+Dec 10 15:46:37 rig reorder_kernel: kernel relinking done
+=== end
+=== mailbox of root
+[welcome message of OpenBSD removed]
+=== end
+=== mailbox of tester
+[welcome message of OpenBSD removed]
+From root@rig.my.domain Thu Dec 10 15:46:30 2026
+Return-Path: <root@rig.my.domain>
+Delivered-To: root@rig.my.domain
+Received: from localhost (rig.my.domain [local])
+	by rig.my.domain (OpenSMTPD) with ESMTPA id 749b1f8d
+	for <root@rig.my.domain>;
+	Thu, 10 Dec 2026 15:46:30 +0000 (UTC)
+From: Charlie Root <root@rig.my.domain>
+Date: Thu, 10 Dec 2026 15:46:30 +0000 (UTC)
+To: root@rig.my.domain
+Subject: rig.my.domain install log
+Message-ID: <2b8eb3635ed69ebc@rig.my.domain>
+
+Choose your keyboard layout ('?' or 'L' for list) [default] default
+System hostname? (short form, e.g. 'foo') rig
+
+Available network interfaces are: vio0 vlan0.
+Network interface to configure? (name, lladdr, '?', or 'done') [vio0] vio0
+IPv4 address for vio0? (or 'autoconf' or 'none') [autoconf] autoconf
+IPv6 address for vio0? (or 'autoconf' or 'none') [autoconf] autoconf
+Available network interfaces are: vio0 vlan0.
+Network interface to configure? (name, lladdr, '?', or 'done') [done] done
+Default IPv4 route? (IPv4 address or 'none') none
+Using DNS domainname my.domain
+DNS nameservers? (IP address list or 'none') [none] none
+
+Password for root account? <provided>
+Public ssh key for root account? [none] none
+Start sshd(8) by default? [yes] no
+Do you want the X Window System to be started by xenodm(1)? [no] no
+Change the default console to com0? [no] no
+Setup a user? (enter a lower-case loginname, or 'no') [no] tester
+Full name for user tester? [tester] Test Account
+Password for user tester? <provided>
+Public ssh key for user tester [none] none
+
+Available disks are: sd0 sd1 sd2.
+Which disk is the root disk? ('?' for details) [sd0] sd0
+Encrypt the root disk with a (p)assphrase or (k)eydisk? [no] no
+No valid MBR or GPT.
+Use (W)hole disk MBR, whole disk (G)PT or (E)dit? [gpt] gpt
+Setting OpenBSD GPT partition to whole sd0...done.
+URL to autopartitioning template for disklabel? [none] none
+The auto-allocated layout for sd0 is:
+#                size           offset  fstype [fsize bsize   cpg]
+  a:          1024.0M           532544  4.2BSD   2048 16384     1 # /
+  b:          2689.8M          2629696    swap                    
+  c:         40960.0M                0  unused                    
+  d:          2207.8M          8138400  4.2BSD   2048 16384     1 # /tmp
+  e:          3472.7M         12660032  4.2BSD   2048 16384     1 # /var
+  f:          4109.8M         19772160  4.2BSD   2048 16384     1 # /usr
+  g:          1024.0M         28188992  4.2BSD   2048 16384     1 # /usr/X11R6
+  h:          4938.7M         30286144  4.2BSD   2048 16384     1 # /usr/local
+  i:           260.0M               64   MSDOS                    
+  j:          2570.0M         40400576  4.2BSD   2048 16384     1 # /usr/src
+  k:          9235.9M         45663840  4.2BSD   2048 16384     1 # /usr/obj
+  l:          9427.3M         64578976  4.2BSD   2048 16384     1 # /home
+Use (A)uto layout, (E)dit auto layout, or create (C)ustom layout? [a] a
+/dev/rsd0a: 1024.0MB in 2097152 sectors of 512 bytes
+6 cylinder groups of 202.50MB, 12960 blocks, 25920 inodes each
+/dev/rsd0l: 9427.3MB in 19307040 sectors of 512 bytes
+47 cylinder groups of 202.50MB, 12960 blocks, 25920 inodes each
+/dev/rsd0d: 2207.8MB in 4521632 sectors of 512 bytes
+11 cylinder groups of 202.50MB, 12960 blocks, 25920 inodes each
+/dev/rsd0f: 4109.8MB in 8416832 sectors of 512 bytes
+21 cylinder groups of 202.50MB, 12960 blocks, 25920 inodes each
+/dev/rsd0g: 1024.0MB in 2097152 sectors of 512 bytes
+6 cylinder groups of 202.50MB, 12960 blocks, 25920 inodes each
+/dev/rsd0h: 4938.7MB in 10114432 sectors of 512 bytes
+25 cylinder groups of 202.50MB, 12960 blocks, 25920 inodes each
+/dev/rsd0k: 9235.9MB in 18915136 sectors of 512 bytes
+46 cylinder groups of 202.50MB, 12960 blocks, 25920 inodes each
+/dev/rsd0j: 2570.0MB in 5263264 sectors of 512 bytes
+13 cylinder groups of 202.50MB, 12960 blocks, 25920 inodes each
+/dev/rsd0e: 3472.7MB in 7112128 sectors of 512 bytes
+18 cylinder groups of 202.50MB, 12960 blocks, 25920 inodes each
+Available disks are: sd1 sd2.
+Which disk do you wish to initialize? (or 'done') [done] done
+/dev/sd0a (a76631baaf82ee75.a) on /mnt type ffs (rw, asynchronous, local)
+/dev/sd0l (a76631baaf82ee75.l) on /mnt/home type ffs (rw, asynchronous, local, nodev, nosuid)
+/dev/sd0d (a76631baaf82ee75.d) on /mnt/tmp type ffs (rw, asynchronous, local, nodev, nosuid)
+/dev/sd0f (a76631baaf82ee75.f) on /mnt/usr type ffs (rw, asynchronous, local, nodev)
+/dev/sd0g (a76631baaf82ee75.g) on /mnt/usr/X11R6 type ffs (rw, asynchronous, local, nodev)
+/dev/sd0h (a76631baaf82ee75.h) on /mnt/usr/local type ffs (rw, asynchronous, local, nodev)
+/dev/sd0k (a76631baaf82ee75.k) on /mnt/usr/obj type ffs (rw, asynchronous, local, nodev, nosuid)
+/dev/sd0j (a76631baaf82ee75.j) on /mnt/usr/src type ffs (rw, asynchronous, local, nodev, nosuid)
+/dev/sd0e (a76631baaf82ee75.e) on /mnt/var type ffs (rw, asynchronous, local, nodev, nosuid)
+
+Let's install the sets!
+Location of sets? (disk http nfs or 'done') [http] disk
+Is the disk partition already mounted? [no] no
+Available disks are: sd0 sd1 sd2.
+Which disk contains the install media? (or 'done') [sd1] sd2
+  a:          1637376             1024  4.2BSD   2048 16384 16142 
+  i:              960               64   MSDOS                    
+Available sd2 partitions are: a i.
+Which sd2 partition has the install sets? (or 'done') [a] a
+Pathname to the sets? (or 'done') [8.0/amd64] 8.0/amd64
+
+Select sets by entering a set name, a file name pattern or 'all'. De-select
+sets by prepending a '-', e.g.: '-game*'. Selected sets are labelled '[X]'.
+    [X] bsd          [X] bsd.rd       [X] comp80.tgz   [X] game80.tgz   [X] xshare80.tgz [X] xserv80.tgz
+    [X] bsd.mp       [X] base80.tgz   [X] man80.tgz    [X] xbase80.tgz  [X] xfont80.tgz
+Set name(s)? (or 'abort' or 'done') [done] done
+Directory does not contain SHA256.sig. Continue without verification? [no] yes
+Installing bsd          100% |**************************| 32494 KB    00:00    
+Installing bsd.mp       100% |**************************| 32653 KB    00:00    
+Installing bsd.rd       100% |**************************|  4782 KB    00:00    
+Installing base80.tgz   100% |**************************|   530 MB    00:07    
+Extracting etc.tgz      100% |**************************|   243 KB    00:00    
+Installing comp80.tgz   100% |**************************|    99 MB    00:02    
+Installing man80.tgz    100% |**************************|  8417 KB    00:00    
+Installing game80.tgz   100% |**************************|  2743 KB    00:00    
+Installing xbase80.tgz  100% |**************************| 47568 KB    00:01    
+Extracting xetc.tgz     100% |**************************|  8717       00:00    
+Installing xshare80.tgz 100% |**************************|  4568 KB    00:00    
+Installing xfont80.tgz  100% |**************************| 23022 KB    00:00    
+Installing xserv80.tgz  100% |**************************| 11739 KB    00:00    
+Installing BUILDINFO    100% |**************************|    54       00:00    
+Location of sets? (disk http nfs or 'done') [done] done
+
+What timezone are you in? ('?' for list) [Canada/Mountain] UTC
+Saving configuration files... done.
+Making all device nodes... done.
+Multiprocessor machine; using bsd.mp instead of bsd.
+fw_update: add none; update none
+Relinking to create unique kernel... done.
+
+CONGRATULATIONS! Your OpenBSD install has been successfully completed!
+
+When you login to your new system the first time, please read your mail
+using the 'mail' command.
+
+
+From root@rig.my.domain Thu Dec 10 15:46:30 2026
+Return-Path: <root@rig.my.domain>
+Delivered-To: root@rig.my.domain
+Received: from localhost (rig.my.domain [local])
+	by rig.my.domain (OpenSMTPD) with ESMTPA id 1e577a57
+	for <root@rig.my.domain>;
+	Thu, 10 Dec 2026 15:46:30 +0000 (UTC)
+From: Charlie Root <root@rig.my.domain>
+Date: Thu, 10 Dec 2026 15:46:30 +0000 (UTC)
+To: root@rig.my.domain
+Subject: rig.my.domain rc.firsttime output
+Message-ID: <2b8eb3672c236fc9@rig.my.domain>
+
+fw_update: add none; update none
+Checking for available binary patches...
+syspatch: cdn.openbsd.org: no address associated with name
+
+From root@rig.my.domain Thu Dec 10 15:46:30 2026
+Return-Path: <root@rig.my.domain>
+Delivered-To: root@rig.my.domain
+Received: from localhost (rig.my.domain [local])
+	by rig.my.domain (OpenSMTPD) with ESMTPA id 9ad5f8c1
+	for <root@rig.my.domain>;
+	Thu, 10 Dec 2026 15:46:30 +0000 (UTC)
+From: Charlie Root <root@rig.my.domain>
+Date: Thu, 10 Dec 2026 15:46:30 +0000 (UTC)
+To: root@rig.my.domain
+Subject: rig.my.domain install response file
+Message-ID: <2b8eb362c7f5b6f9@rig.my.domain>
+
+System hostname = rig
+Network interface to configure = vio0
+IPv4 address for vio0 = autoconf
+IPv6 address for vio0 = autoconf
+Network interface to configure = done
+Default IPv4 route = none
+DNS nameservers = none
+Public ssh key for root account = none
+Start sshd(8) by default = no
+Do you want the X Window System to be started by xenodm(1) = no
+Change the default console to com0 = no
+Setup a user = tester
+Full name for user tester = Test Account
+Public ssh key for user tester = none
+Which disk is the root disk = sd0
+Encrypt the root disk with a (p)assphrase or (k)eydisk = no
+Use (W)hole disk MBR, whole disk (G)PT or (E)dit = gpt
+URL to autopartitioning template for disklabel = none
+Use (A)uto layout, (E)dit auto layout, or create (C)ustom layout = a
+Which disk do you wish to initialize = done
+Location of sets = disk
+Is the disk partition already mounted = no
+Which disk contains the install media = sd2
+Which sd2 partition has the install sets = a
+Pathname to the sets = 8.0/amd64
+Set name(s) = done
+Directory does not contain SHA256.sig. Continue without verification = yes
+Location of sets = done
+What timezone are you in = UTC
+
+=== end
+RIG-FIRST-START-RECORDED

@@ -1,0 +1,59 @@
+BdsDxe: loading Boot0004 "OpenBSD" from HD(1,GPT,515A8FAA-6EF8-41CF-A11E-C5BD2FCA65F1,0x40,0x82000)/\EFI\OPENBSD\BOOTX64.EFI
+BdsDxe: starting Boot0004 "OpenBSD" from HD(1,GPT,515A8FAA-6EF8-41CF-A11E-C5BD2FCA65F1,0x40,0x82000)/\EFI\OPENBSD\BOOTX64.EFI
+probing: pc0 com0 mem[640K 7M 24K 990M 19M 32K]
+disk: hd0
+>> OpenBSD/amd64 BOOTX64 3.71
+boot> 
+booting hd0a:/bsd: 23201717+4826129+459968+0+1392640 [2101537+137+1572048+1266956]=0x21377d8
+entry point at 0x1001000
+RIGSHA 270d76ca9f624c9f6dfc6b7403786659bbc193d4af1b786e470bed1042dc5ce0
+=== guest-variant begin
+--- sysctl
+hw.physmem=1031008256
+hw.usermem=1031004160
+hw.ncpu=2
+hw.disknames=sd0:d739804706b94450
+--- memory and disks in the message buffer of the start
+real mem = 1031008256 (983MB)
+avail mem = 978358272 (933MB)
+sd0 at scsibus1 targ 0 lun 0: <VirtIO, Block Device, >
+sd0: 16384MB, 512 bytes/sector, 33554432 sectors
+root on sd0a (d739804706b94450.a) swap on sd0b dump on sd0b
+--- swapctl -l
+Device      512-blocks     Used    Avail Capacity  Priority
+/dev/sd0b       475530        0   475530     0%    0
+--- df -h
+Filesystem     Size    Used   Avail Capacity  Mounted on
+/dev/sd0a      217M   98.5M    108M    48%    /
+/dev/sd0l      1.4G   18.0K    1.3G     1%    /home
+/dev/sd0d      232M   18.0K    221M     1%    /tmp
+/dev/sd0f      1.6G    1.2G    279M    82%    /usr
+/dev/sd0g      413M    270M    122M    69%    /usr/X11R6
+/dev/sd0h      1.2G    146K    1.1G     1%    /usr/local
+/dev/sd0k      7.8G    2.0K    7.4G     1%    /usr/obj
+/dev/sd0j      2.0G    2.0K    1.9G     1%    /usr/src
+/dev/sd0e      267M    8.1M    245M     4%    /var
+--- disklabel sd0 (the partition lines)
+# /dev/rsd0c:
+label: Block Device    
+duid: d739804706b94450
+total sectors: 33554432
+  a:           463040           532544  4.2BSD   2048 16384  3587 # /
+  b:           475530           995584    swap                    # none
+  c:         33554432                0  unused                    
+  d:           495072          1471136  4.2BSD   2048 16384  3836 # /tmp
+  e:           569024          1966208  4.2BSD   2048 16384  4409 # /var
+  f:          3383680          2535232  4.2BSD   2048 16384 12960 # /usr
+  g:           879936          5918912  4.2BSD   2048 16384  6819 # /usr/X11R6
+  h:          2564672          6798848  4.2BSD   2048 16384 12960 # /usr/local
+  i:           532480               64   MSDOS                    
+  j:          4256640          9363520  4.2BSD   2048 16384 12960 # /usr/src
+  k:         16901888         13620160  4.2BSD   2048 16384 12960 # /usr/obj
+  l:          3032320         30522048  4.2BSD   2048 16384 12960 # /home
+--- relinking of the kernel
+/usr/share/relink/kernel/GENERIC.MP/relink.log:
+-rw-r--r--  1 root  wheel  98 Dec 10 15:49 /usr/share/relink/kernel/GENERIC.MP/relink.log
+(SHA256) /bsd: OK
+make: don't know how to make newbsd
+Stop in /usr/share/relink/kernel/GENERIC.MP
+=== guest-variant end 0

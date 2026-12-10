@@ -1,0 +1,8 @@
+BdsDxe: failed to load Boot0002 "UEFI Misc Device" from PciRoot(0x0)/Pci(0x1,0x0): Not Found
+probing: pc0 com0 mem[640K 7M 24K 2011M 19M 32K 2048M]
+disk: hd0 hd1*
+>> OpenBSD/amd64 BOOTX64 3.71
+boot> 
+cannot open hd0a:/etc/random.seed: No such file or directory
+booting hd0a:/8.0/amd64/bsd.rd: 4387730+1852417+3896264+0+716800 [118+503808+355282]=0xb2e010
+entry point at 0x1001000

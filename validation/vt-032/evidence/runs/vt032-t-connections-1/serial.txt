@@ -1,0 +1,22 @@
+BdsDxe: loading Boot0005 "OpenBSD" from HD(1,GPT,A678216C-FCE0-4545-A923-D573CF9287C8,0x40,0x82000)/\EFI\OPENBSD\BOOTX64.EFI
+BdsDxe: starting Boot0005 "OpenBSD" from HD(1,GPT,A678216C-FCE0-4545-A923-D573CF9287C8,0x40,0x82000)/\EFI\OPENBSD\BOOTX64.EFI
+probing: pc0 com0 mem[640K 7M 24K 2014M 19M 32K 2048M]
+disk: hd0
+>> OpenBSD/amd64 BOOTX64 3.71
+boot> 
+booting hd0a:/bsd: 23201717+4826129+459968+0+1392640 [2098860+137+1572048+1266956]=0x2136d60
+entry point at 0x1001000
+RIGSHA 909decbdd6f50f5fcc616c01f0f8940f69a3dd3b0231007dee894843ab258e73
+=== guest-connections begin
+--- A: one request
+RIGCONN a 0 f567e56e47231da18de48cdf96931e28a8137f776794c0c0164d2f3e092163b8
+--- B: an idle connection, and one request during it
+idle connection: 1 established
+RIGCONN b 0 f567e56e47231da18de48cdf96931e28a8137f776794c0c0164d2f3e092163b8
+idle connection ended with status 0; it received 0 bytes
+--- C: two requests at the same time
+RIGCONN c1 0 f567e56e47231da18de48cdf96931e28a8137f776794c0c0164d2f3e092163b8
+RIGCONN c2 0 f567e56e47231da18de48cdf96931e28a8137f776794c0c0164d2f3e092163b8
+--- D: one request
+RIGCONN d 0 f567e56e47231da18de48cdf96931e28a8137f776794c0c0164d2f3e092163b8
+=== guest-connections end 0

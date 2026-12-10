@@ -1,0 +1,11 @@
+BdsDxe: failed to load Boot0002 "UEFI Misc Device" from PciRoot(0x0)/Pci(0x1,0x0): Not Found
+probing: pc0 com0 mem[640K 7M 24K 2011M 19M 32K 2048M]
+disk: hd0 hd1*
+>> OpenBSD/amd64 BOOTX64 3.71
+boot>                       machine gop
+Mode 0: 640 x 480 (stride = 640)
+Mode 1: 800 x 600 (stride = 800)
+Mode 2: 1024 x 768 (stride = 1024)
+
+Current Mode = 1
+boot> 

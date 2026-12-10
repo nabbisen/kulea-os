@@ -4,11 +4,11 @@
 |---|---|
 | Task | VT-032 ([KOS-PMG-04](../../docs/src/project/backlog.md), section 3) |
 | RFC and Handoff | [RFC 001](../../rfcs/accepted/001-validation-environment-and-baseline-facts.md); [H-001-01](../../rfcs/handoffs/001-validation-environment-and-baseline-facts/H-001-01-work-area-and-installation-rig.md) (step 1 of 3); [H-001-04](../../rfcs/handoffs/001-validation-environment-and-baseline-facts/H-001-04-graphical-session.md) (step 2, part 1, with the changes of its review) |
-| Date | Step 1: 2026-12-09. The times in the evidence are UTC, from 2026-12-08 23:09 to 2026-12-09 02:00. Step 2, part 1: 2026-12-10, runs from 00:38 to 02:14 UTC. Changes of its review: 2026-12-10, runs from 03:42 to 05:06 UTC and from 10:47 to 10:55 UTC; test of the changed guard on the host at 12:38 UTC. Part 2: 2026-12-10, runs from 12:40 UTC. |
+| Date | Step 1: 2026-12-09. The times in the evidence are UTC, from 2026-12-08 23:09 to 2026-12-09 02:00. Step 2, part 1: 2026-12-10, runs from 00:38 to 02:14 UTC. Changes of its review: 2026-12-10, runs from 03:42 to 05:06 UTC and from 10:47 to 10:55 UTC; test of the changed guard on the host at 12:38 UTC. Part 2: 2026-12-10, runs from 12:40 to 16:00 UTC. |
 | Baseline release | OpenBSD 8.0, amd64, as released. No patch is applied. |
 | Carried out by | Step 1: the architecture role, in place of the developer role, on the instruction of the project owner of 2026-12-09. Step 2: the implementation and testing role. |
 | State | In progress |
-| Result | Partly confirmed. Step 1 is complete. Of step 2 (H-001-04), part 1 is complete with the changes of its review; of part 2, WP-8 and WP-9 are done and the rest is in progress. Step 3 (H-001-05) is not started. |
+| Result | Partly confirmed. Step 1 is complete. Of step 2 (H-001-04), part 1 is complete with the changes of its review; part 2 is complete (WP-8 to WP-10 and the additions W-1 to W-3); one question on WP-8 is open (O-46). Step 3 (H-001-05) is not started. |
 
 ## 1. Question
 
@@ -62,7 +62,8 @@ The processor count, the memory size, the disk size, and the processor model are
 - The variable `KULEA_RIG_DISPLAY` names another display device. Only `75-display.py` sets it. The device keeps its place in the command line, so the other devices keep their addresses on the PCI bus.
 - The option `transfer` attaches `RUNDIR/transfer.img` as a second virtio block device after all other devices. It is written also with `snapshot` (`snapshot=off` for this drive), so that results reach the host.
 - For part 2, and not used in part 1: the variable `KULEA_RIG_MEMORY` (memory in MB, 4096 when it is not set), the option `audio-out` (the audio back end writes `RUNDIR/audio.wav`), the option `second-disk` (a second disk image `NAME-second.qcow2`), and the variable `KULEA_RIG_EXTRA` (further device options). The option `writethrough` (part 2, O-46) opens the target disk with `cache=writethrough`.
-- **Audio device (part 2, WP-9).** `-device usb-audio,bus=usb.0,audiodev=audio` instead of `-device intel-hda -device hda-duplex,audiodev=audio`, on the evidence of O-47. Runs before that used Intel HDA, which gives no `audio(4)` device. `40-install.py` takes the disk size from `KULEA_RIG_DISK_SIZE` (40G when it is not set) and creates a second disk with `KULEA_RIG_SECOND_DISK`.
+- **Audio device (part 2, WP-9).** `-device usb-audio,bus=usb.0,audiodev=audio` instead of `-device intel-hda -device hda-duplex,audiodev=audio`, on the evidence of O-47. Runs before that used Intel HDA, which gives no `audio(4)` device.
+- **Guests of the variants (part 2, WP-10).** `vt032-min`, installed with `KULEA_RIG_MEMORY=1024` and `KULEA_RIG_DISK_SIZE=16G`, and `vt032-two`, installed with `KULEA_RIG_SECOND_DISK=8G` (the second disk `vt032-two-second.qcow2`). Both with `40-install.py` and the guest definition with the selected audio device. `40-install.py` takes the disk size from `KULEA_RIG_DISK_SIZE` (40G when it is not set) and creates a second disk with `KULEA_RIG_SECOND_DISK`.
 
 | Guest | What it is |
 |---|---|
@@ -214,6 +215,12 @@ The guest of the runs on the text console is `vt032-t` (section 3). Every comman
 |---|---|---|
 | 27 | `python3 validation/vt-032/86-power.py vt032-t WAY [REPETITIONS]`, with `WAY` `start` (control, 1), `kill` (3), `reset` (3), and `kill-writethrough` (3) | Removal of power at a chosen step (WP-8, O-46). Each repetition runs on a new overlay image of the recorded disk state. It writes `power.txt` from the runs with the current procedure files. The frames of the display are looked at, and `power-display.txt` is their transcription. |
 | 28 | `python3 validation/vt-032/87-audio.py vt032-t [LABEL...]`, with the labels `ac97`, `es1370`, `usb-audio`, and `definition` (the guest definition as it is); `--evidence vt032-t` writes `audio-tone.txt` from the last stored run of each | The played tone (WP-9, O-47). Each label is one start with `snapshot` and `audio-out`. |
+| 29 | `KULEA_RIG_MEMORY=1024 KULEA_RIG_DISK_SIZE=16G python3 validation/vt-032/40-install.py vt032-min`, then `KULEA_RIG_MEMORY=1024 python3 validation/vt-032/92-variants.py vt032-min` | The variant "minimum resources" (WP-10, item 2, O-49): installation, and a start with `snapshot` in which `guest-variant.sh` reports memory, disks, filesystems, swap, and the log of the relinking of the kernel |
+| 30 | `KULEA_RIG_SECOND_DISK=8G python3 validation/vt-032/40-install.py vt032-two`, then `python3 validation/vt-032/92-variants.py vt032-two second-disk` | The variant "two disks" (WP-10, item 3, O-50). `92-variants.py --evidence vt032-min vt032-two` writes `variants.txt`. |
+| 31 | `python3 validation/vt-032/89-devices.py vt032-t` | The variant "unknown devices" (WP-10, item 4, O-51): `devices.txt` |
+| 32 | `python3 validation/vt-032/75-display.py --out display-other.txt vt032-w1 "-device ramfb" "-device virtio-vga"`, and `75-display.py --modes vt032-w1-modes-ramfb "-device ramfb"` and the same with `virtio-vga` | Other display devices (review W-1, O-52), without a change of the guest definition |
+| 33 | `python3 validation/vt-032/85-stopped.py vt032-g` | AT-SPI and an application that does not answer (review W-2, O-53): `atspi-stopped.txt` |
+| 34 | `python3 validation/vt-032/84-connections.py vt032-t` | Connections of the guest to the service of the rig (review W-3, O-54): `connections.txt` |
 
 Typed lines of part 2: the sign-in as root, the retrieval line, and `sh /tmp/rig.sh`, as in part 1. After a removal of power, the rig types them only after the guest has written `RIGRC rc.local` on the serial port (O-46).
 
@@ -226,6 +233,11 @@ python3 validation/vt-032/70-evidence.py vt032-t-audio2-ac97-1 vt032-t-audio2-ac
     vt032-t-audio2-es1370-1 vt032-t-audio2-es1370-2 vt032-t-audio2-usb-audio-1 \
     vt032-t-audio2-definition-1
 python3 -I validation/vt-032/87-audio.py --evidence vt032-t
+python3 validation/vt-032/70-evidence.py vt032-min vt032-two vt032-min-variant-1 \
+    vt032-two-variant-1 vt032-t-devices-1 vt032-t-connections-1 vt032-w1-1 vt032-w1-2 \
+    vt032-w1-modes-ramfb vt032-w1-modes-virtio-vga vt032-w1-modes-virtio-vga/modes.png \
+    vt032-g-stopped-1
+python3 validation/vt-032/92-variants.py --evidence vt032-min vt032-two
 ```
 
 ## 6. Observations
@@ -414,6 +426,11 @@ Every run of step 2 is listed. Runs that are not stored are in the work area. Th
 | `vt032-t-audio2-ac97-1`, `vt032-t-audio2-es1370-1`, `vt032-t-audio2-usb-audio-1` | Part 2, WP-9: the tone with each device. With `AC97` and `ES1370` the playback did not end and the rig stopped after 300 seconds (O-47). | Yes, text only. `audio.wav` stays in the work area. |
 | `vt032-t-audio2-ac97-2`, `vt032-t-audio2-es1370-2` | The same with a limit of 30 seconds for the playback and the interrupt counts, in `guest-tone.sh` as committed | Yes, text only |
 | `vt032-t-audio2-definition-1` | The guest definition with the selected device | Yes, text only |
+| `vt032-min`, `vt032-min-variant-1`, `vt032-two`, `vt032-two-variant-1` | Part 2, WP-10: installations and starts of the variants | Yes, text only |
+| `vt032-t-devices-1` | Unknown devices | Yes, text only |
+| `vt032-w1-1`, `vt032-w1-2`, `vt032-w1-modes-ramfb`, `vt032-w1-modes-virtio-vga` | Other display devices | Yes, text only, and `modes.png` of `virtio-vga` |
+| `vt032-g-stopped-1` | AT-SPI and a stopped editor | Yes, text only |
+| `vt032-t-connections-1` | Connections to the service | Yes, text only |
 | `vt032-g-installed-reach-2` | `65-reach.py` with the change of the rig: the result of step 1 (O-43) | Yes, and `reach-step2.txt` |
 | `vt032-g-tamper-1` to `-3` | The check of signatures with a changed package file (O-42). Run 1 did not test the check. | Yes, and `package-tamper-mousepad.txt`, `package-tamper-body.txt`, `package-tamper-header.txt` |
 
@@ -645,6 +662,55 @@ What was read in the sources of OpenBSD 8.0 by the architecture role, and what w
 - **Recording.** Not shown. The device of QEMU offers no recording channel (`0 rec`). `aucat -o` ended with status 0 and wrote 408,960 samples, all of value 0. Whether a recording reaches a program with another device, and the setting `kern.audio.record` of OpenBSD, were not examined.
 - **The file of QEMU.** QEMU leaves the sizes of the RIFF chunk and of the data chunk of `audio.wav` at 0, so the module `wave` refuses the file. The host reads the header itself and takes the rest of the file as the data.
 
+### 6.16 The variants of the virtual reference machine (part 2)
+
+**O-48. Standard** (WP-10, item 1). Two processors (`-smp 2`), 4096 MB of memory, a disk of 40 GB, and the processor model `qemu64` without the virtualization extension (`-cpu qemu64,svm=off`), as in `30-guest.sh` (section 3). The packages of the session (`xfce`, `mousepad`, `py3-atspi` with their dependencies) ran with this model in every graphical run of step 2, and the logs that the session user can read held no illegal instruction (O-34). No installed package was seen to need a processor feature that `qemu64` lacks. A program that checks for a feature and does without it is not seen this way.
+
+**O-49. Minimum resources** (WP-10, item 2; `variants.txt`, run `vt032-min`). Chosen values: 1024 MB of memory and a disk of 16 GB; two processors and `qemu64` as in the standard. The minimums of the release were not measured.
+
+- The unattended installation completed with all sets, in 228 seconds under the guard, and the installed system started. The kernel reports `real mem = 1031008256 (983MB)`.
+- The installer made its automatic layout with every partition, smaller: `/` 226.1M, swap 232.2M, `/tmp` 241.7M, `/var` 277.8M, `/usr` 1652.2M, `/usr/X11R6` 429.7M, `/usr/local` 1252.3M, `/usr/src` 2078.4M, `/usr/obj` 8252.9M, `/home` 1480.6M. After the installation `/usr` was 82 % full (279 MB free) and `/` 48 %.
+- **The relinking of the kernel failed.** The installer printed `Relinking to create unique kernel... failed.`, and at every start `reorder_kernel: failed -- see /usr/share/relink/kernel/GENERIC.MP/relink.log`. The log holds `(SHA256) /bsd: OK`, `make: don't know how to make newbsd`, `Stop in /usr/share/relink/kernel/GENERIC.MP`. The system runs the kernel of the release without a unique order of its objects. With 40 GB (`vt032-two`, and every earlier installation) the relinking completed. Why it fails with these values (memory, the size of a partition, or something else) was not examined.
+
+**O-50. Two disks** (WP-10, item 3; `variants.txt`, run `vt032-two`). A second virtio block device of 8 GB attached at the installation, before the installation medium.
+
+- The kernel of the installer and of the installed system names the target disk `sd0` (40 GB), the second disk `sd1` (8 GB), and the USB installation medium `sd2`. The installer offered `Available disks are: sd0 sd1 sd2.`, took `sd0` as the root disk from the response file, and then offered `sd1 sd2` for initialization; the response file answered `done`. The response file names the medium `sd2` in this variant (`40-install.py`).
+- After the installation, `sd1` has no label (`duid: 0000000000000000`) and is not used. The layout of `sd0` is the same as with one disk.
+
+**O-51. Unknown devices** (WP-10, item 4; `devices.txt`). The guest `vt032-t` started with four further devices (`KULEA_RIG_EXTRA`); no device of the host was passed to it.
+
+| Case of KOS-OPS-03, section 3.1 | QEMU device | What the guest reported |
+|---|---|---|
+| Wireless network adapter without a driver | none: no device model of QEMU 11.1.4 names `wlan`, `wifi`, `wireless`, `80211`, or `802.11` (`-device help`) | Not presented |
+| Further device without a driver on the PCI bus | `edu` | `vendor "Bochs", unknown product 0x11e8 (class prehistoric unknown subclass 0xff, rev 0x10) at pci0 dev 6 function 0 not configured` |
+| Further device without a driver on the USB bus | `usb-ccid` | `ugen0 at uhub1 port 1 "QEMU QEMU USB CCID"`; `usbdevs` names the driver `ugen0`, the generic driver. It attached behind a hub that QEMU added (`uhub1`, "QEMU USB Hub"). |
+| Network adapter whose firmware is not on the installation media | `i82550` and `i82559b` (`fxp(4)`) | Both attached (`fxp0` "Intel 82559ER", `fxp1` "Intel 8255x"), without a message about firmware. The firmware of `fxp(4)` is part of the base system (`/etc/firmware/fxp-*`). Not presented. |
+
+The display device `VGA` is also reported as `"Bochs VGA" rev 0x02 at pci0 dev 5 function 0 not configured`; the kernel uses the frame buffer of the firmware (`efifb(4)`).
+
+### 6.17 Additions of the review (part 2)
+
+**O-52. Other display devices** (review W-1; `display-other.txt`, `runs/vt032-w1-modes-virtio-vga/modes.png`). Without a change of the guest definition.
+
+| Device | Modes of the firmware (`machine gop`) | Mode of the firmware before the boot loader | Capture at the prompt of the installer |
+|---|---|---|---|
+| `ramfb` | 640 x 480, 800 x 600, 1024 x 768 | 800 x 600 | 1024 x 768 |
+| `virtio-vga` | 23 modes from 640 x 480 to 1920 x 1080, among them 1360 x 768 and **1366 x 768** (mode 16, stride 1366) | 1280 x 800 | 1920 x 1080 |
+
+The boot loader takes the largest mode, as with `VGA`. With `virtio-vga` the firmware offers the size of 1366 by 768 pixels that `VGA` does not reach (O-31); whether `machine gop 16` gives it on the display of QEMU and in the X server was not tried, because W-1 does not change the guest definition. The kernel of the release has the driver of the virtio graphics adapter disabled (KOS-OPS-03, section 3.1), so the frame buffer of the firmware would stay. The mode list of `virtio-vga` was looked at by the implementation and testing role and is committed; that of `ramfb` is transcribed above.
+
+**O-53. AT-SPI and an application that does not answer** (review W-2; `atspi-stopped.txt`, run `vt032-g-stopped-1`). The test program found `mousepad`, its window, and its text area through AT-SPI, and then stopped the process of `mousepad` with `SIGSTOP`.
+
+| Call | Result | Time |
+|---|---|---|
+| `Text.getText` of the text area | `atspi_error: timeout from dbind (1)` | 14.7 s |
+| `name` of the window | returned `''`, an empty name, without an error | 0.8 s |
+| `EditableText.insertText` | `atspi_error: timeout from dbind (1)` | 0.8 s |
+
+The test program then continued `mousepad`, which ended, and the program ended with status 1 after 18 seconds. The watchdog of 330 seconds was not needed. The first call waited for the timeout of the D-Bus binding; the later calls failed or answered after 0.8 seconds. The empty name is a wrong answer, not a failure: a test that takes it for the name of the window is deceived.
+
+**O-54. Connections to the service of the rig** (review W-3; `connections.txt`, run `vt032-t-connections-1`). The guest retrieved a file of 94,000 bytes with `ftp(1)` alone, while an idle connection (`nc(1)`, 20 seconds without a request) was open, twice at the same time, and alone again. All five retrievals ended with status 0 and the correct SHA-256. The service answers a second connection while one is open. The idle connection sent no request line and has no line in the log of the service. Why one connection was refused in round 5 of the package rounds (O-26) is still not known.
+
 ## 7. Differences
 
 Differences from Handoff H-001-01, with the reason.
@@ -691,6 +757,9 @@ Differences from Handoff H-001-04, part 2, with the reason.
 31. **Changes of the copy in the power test.** A line in `/etc/rc.local` and the file `/var/power-test`, on the overlay image of each run only.
 32. **A change of `rig.py`.** `_read_message` waits for its whole time again (O-46).
 33. **Audio: a second run of two devices, and the definition.** WP-9 asks for one tone. After the playback with `AC97` and `ES1370` did not end, `guest-tone.sh` got a limit of 30 seconds and the interrupt counts, and those two devices ran once more. A run with the guest definition after the selection shows the selected device in place (O-47).
+34. **A program for the reports of the variants.** WP-10 asks for an observation of each variant. `92-variants.py` and `guest-variant.sh` start an installed variant with `snapshot` and report it, because the installation run reads only the first start (O-49, O-50).
+35. **Unknown devices: two cases not presented.** QEMU 11.1.4 has no wireless adapter, and the network adapters of `fxp(4)` load firmware from the base system (O-51).
+36. **Evidence of W-1 in its own file.** `75-display.py` got the option `--out`, so that `display-variants.txt` of WP-2 stays.
 
 ## 8. Limits
 
@@ -727,6 +796,9 @@ Limits of step 2, part 1. Limits 2, 3, and 5 of step 1, and the transfer with a 
     - The runs of `vt032-s` were made before the changes of the review: without the watchdog of `atspi.sh`, without the processor line of `session/observe.sh`, and with S-1 in `guest-setup.sh`. The runs of `vt032-g` used the files with these changes.
 24. **Removal of power.** One chosen step, one file, one filesystem (`/var`), and the overlay image of a qcow2 disk. The difference between `kill` and `reset` is not explained, and the configuration of the virtual disk that KOS-SEC-05, section 6.2, asks for is not established (O-46). Until it is, a result of `kill` with the rig is a result of this configuration, not of a storage device.
 25. **Audio.** One tone, one frequency, through `sndiod(8)` as root on the text console. Recording was not shown (O-47). The playback in the graphical session and why `AC97` and `ES1370` do not play were not examined.
+26. **Variants.** One installation of each variant. The minimum resources are one choice, not the minimums of the release, and the cause of the failed relinking was not examined (O-49). The second disk was not used by the installed system.
+27. **Unknown devices.** Two of four cases were presented, each with one device model (O-51). The response of the installer and of the product to them was not examined.
+28. **Other display devices and AT-SPI.** One trial each, without a change of the guest definition (O-52). One stopped application, three calls (O-53).
 
 ## 9. Proposed consequences
 
@@ -768,5 +840,10 @@ No statement of a document was contradicted, except the audio row (C-1).
 | C-25 | KOS-ARC-04, section 4.2: the resources of the sign-in widget set `allowRootLogin` to false | O-43: with the default configuration of OpenBSD 8.0, a sign-in as root in the login window of `xenodm` gives root an X session. | Record that the default allows it, so the setting of the project is needed. Add to the acceptance tests that a sign-in as root in the login window is refused. |
 | C-26 | KOS-ARC-05, item 14 ("a check that cannot repair a filesystem ends in single-user mode"), and KOS-SEC-05, section 6.2 (the configuration of the virtual disk, established by VT-032) | O-46 | Record the observation for item 14: after a removal of power with `kill`, the start ended at the prompt for a single-user shell three of three times. Keep section 6.2 open: the configuration of the virtual disk is not established, and the next trial is a decision of the architecture role (review request). The fault-injection harness must recognize the single-user prompt and must not type a sign-in into it. |
 | C-27 | C-1 and KOS-OPS-03, section 3.1, row Audio | O-47 | Replace the High Definition Audio device of the row with USB audio (`uaudio(4)`, QEMU `usb-audio`), on the evidence of a played tone. State that recording is not confirmed: the QEMU device has no recording channel. |
+| C-28 | C-3 and KOS-OPS-03, section 3.1: "The exact configuration is fixed by VT-032" | O-48 | Fix the standard of the virtual reference machine: two processors, 4096 MB, a disk of 40 GB (qcow2), the processor model `qemu64` without the virtualization extension, the display of C-12, and the audio device of C-27. Add a row for the processor model to the table. |
+| C-29 | NFR-SEC-010 (kernel relinking is a protection of the baseline release that the product must not weaken) | O-49: with 1024 MB and a disk of 16 GB, the relinking of the kernel failed at the installation and at every start | State a minimum of memory and disk for the product at which the relinking succeeds, and measure it. Add to the protection inventory test that `reorder_kernel` succeeded on the installed system, also at the minimum. |
+| C-30 | KOS-OPS-03, section 3.1, row Unknown devices ("The device models ... are fixed by VT-032") | O-51 | Fix `edu` for the device without a driver on the PCI bus and `usb-ccid` for the one on the USB bus. Record that the wireless adapter and the network adapter without its firmware cannot be presented with QEMU 11.1.4, and move those two cases to the reference machines (HW-017). |
+| C-31 | C-12 and limit 15: the display size | O-52: `virtio-vga` offers 1366 by 768 in its firmware | For the architecture role: decide whether a trial of `virtio-vga` with `machine gop` for 1366 by 768 is wanted, with the observation runs of WP-3 and an AT-SPI run, before the display of C-12 is fixed. |
+| C-32 | C-16 and KOS-OPS-02, section 2.4: tests through AT-SPI | O-53 | A test through AT-SPI bounds every call, treats a timeout as a failure, and does not take an empty answer as a value: it confirms a property that it reads by a second means. |
 
 **Host operating system of the rig.** RFC 001, section 5.3, asks for a statement on the selection that ADR-0019 leaves to this task. Step 1 was established on a Linux host with KVM. The statement is made when steps 2 and 3 are complete. No OpenBSD host was examined in this step.

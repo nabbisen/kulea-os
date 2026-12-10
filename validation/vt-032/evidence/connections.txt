@@ -1,0 +1,34 @@
+Connections of a guest to the service of the rig (VT-032, step 2, review W-3)
+
+Run: vt032-t-connections-1, guest vt032-t with snapshot.
+Offered: rig/probe.txt, 94000 bytes, SHA-256 f567e56e47231da18de48cdf96931e28a8137f776794c0c0164d2f3e092163b8
+
+Request, when, exit status of ftp, file received:
+  a   alone                        status 0   the file
+  b   during an idle connection    status 0   the file
+  c1  at the same time as c2       status 0   the file
+  c2  at the same time as c1       status 0   the file
+  d   alone, after the others      status 0   the file
+
+Output of guest-connections.sh in the guest:
+  | === guest-connections begin
+  | --- A: one request
+  | RIGCONN a 0 f567e56e47231da18de48cdf96931e28a8137f776794c0c0164d2f3e092163b8
+  | --- B: an idle connection, and one request during it
+  | idle connection: 1 established
+  | RIGCONN b 0 f567e56e47231da18de48cdf96931e28a8137f776794c0c0164d2f3e092163b8
+  | idle connection ended with status 0; it received 0 bytes
+  | --- C: two requests at the same time
+  | RIGCONN c1 0 f567e56e47231da18de48cdf96931e28a8137f776794c0c0164d2f3e092163b8
+  | RIGCONN c2 0 f567e56e47231da18de48cdf96931e28a8137f776794c0c0164d2f3e092163b8
+  | --- D: one request
+  | RIGCONN d 0 f567e56e47231da18de48cdf96931e28a8137f776794c0c0164d2f3e092163b8
+
+All requests in the log of the service, in order (time removed: status, request).
+An empty request is a connection that sent no request line:
+  200 GET /rig/guest-connections.sh HTTP/1.1
+  200 GET /rig/probe.txt HTTP/1.1
+  200 GET /rig/probe.txt HTTP/1.1
+  200 GET /rig/probe.txt HTTP/1.1
+  200 GET /rig/probe.txt HTTP/1.1
+  200 GET /rig/probe.txt HTTP/1.1

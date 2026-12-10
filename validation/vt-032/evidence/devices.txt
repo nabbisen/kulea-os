@@ -1,0 +1,104 @@
+Devices without a driver (VT-032, step 2, WP-10, variant "unknown devices")
+
+Run: vt032-t-devices-1, guest vt032-t with snapshot.
+
+Wireless adapter: device models of QEMU whose line of "-device help" names
+one of wlan, wifi, wireless, 80211, 802.11: none
+
+Further devices of the run:
+  further device on the PCI bus: -device edu
+  further device on the USB bus: -device usb-ccid,bus=usb.0
+  network adapter with firmware (fxp, 82550): -device i82550
+  network adapter with firmware (fxp, 82559 B): -device i82559b
+
+Report of the guest:
+  | --- devices that no driver configured (message buffer of the start)
+  | "ACPI0006" at acpi0 not configured
+  | "PNP0A06" at acpi0 not configured
+  | "PNP0A06" at acpi0 not configured
+  | "PNP0A06" at acpi0 not configured
+  | "QEMU0002" at acpi0 not configured
+  | "ACPI0010" at acpi0 not configured
+  | "Bochs VGA" rev 0x02 at pci0 dev 5 function 0 not configured
+  | vendor "Bochs", unknown product 0x11e8 (class prehistoric unknown subclass 0xff, rev 0x10) at pci0 dev 6 function 0 not configured
+  | --- network adapters and firmware (message buffer of the start)
+  | vio0 at virtio1: 1 queue, address 52:54:00:12:34:56
+  | fxp0 at pci0 dev 7 function 0 "Intel 82559ER" rev 0x0e, i82551: apic 0 int 23, address 52:54:00:12:34:57
+  | fxp1 at pci0 dev 8 function 0 "Intel 8255x" rev 0x07, i82558: apic 0 int 20, address 52:54:00:12:34:58
+  | fxp0: restrict all mbufs to low memory
+  | uhidev0 at uhub0 port 5 configuration 1 interface 0 "QEMU QEMU USB Keyboard" rev 2.00/0.00 addr 2
+  | uhidev0: iclass 3/1
+  | uhidev1 at uhub0 port 6 configuration 1 interface 0 "QEMU QEMU USB Tablet" rev 2.00/0.00 addr 3
+  | uhidev1: iclass 3/0
+  | ums0 at uhidev1: 5 buttons, Z dir
+  | ugen0 at uhub1 port 1 "QEMU QEMU USB CCID" rev 1.10/0.00 addr 6
+  | --- pcidump
+  | Domain /dev/pci0:
+  |  0:0:0: Intel 82G33 Host
+  |  0:1:0: Qumranet Virtio Storage
+  |  0:2:0: Red Hat xHCI
+  |  0:3:0: Qumranet Virtio Network
+  |  0:4:0: Qumranet Virtio RNG
+  |  0:5:0: Bochs VGA
+  |  0:6:0: Bochs unknown
+  |  0:7:0: Intel 82559ER
+  |  0:8:0: Intel 8255x
+  |  0:31:0: Intel 82801IB LPC
+  |  0:31:2: Intel 82801I AHCI
+  |  0:31:3: Intel 82801I SMBus
+  | --- usbdevs -v
+  | Controller /dev/usb0:
+  | addr 01: 1b36:0000 Red Hat, xHCI root hub
+  | 	 super speed, self powered, config 1, rev 1.00
+  | 	 driver: uhub0
+  | addr 02: 0627:0001 QEMU, QEMU USB Keyboard
+  | 	 high speed, power 100 mA, config 1, rev 0.00, iSerial 68284-0000:00:02.0-1
+  | 	 driver: uhidev0
+  | addr 03: 0627:0001 QEMU, QEMU USB Tablet
+  | 	 high speed, power 100 mA, config 1, rev 0.00, iSerial 28754-0000:00:02.0-2
+  | 	 driver: uhidev1
+  | addr 04: 46f4:0002 QEMU, QEMU USB Audio
+  | 	 full speed, self powered, config 1, rev 0.00, iSerial 1-0000:00:02.0-3
+  | 	 driver: uaudio0
+  | addr 05: 0409:55aa QEMU, QEMU USB Hub
+  | 	 full speed, self powered, config 1, rev 1.01, iSerial 314159-0000:00:02.0-4
+  | 	 driver: uhub1
+  | addr 06: 08e6:4433 QEMU, QEMU USB CCID
+  | 	 full speed, self powered, config 1, rev 0.00, iSerial 1-0000:00:02.0-4.1
+  | 	 driver: ugen0
+  | --- ifconfig, interfaces
+  | lo0: flags=2008049<UP,LOOPBACK,RUNNING,MULTICAST,LRO> mtu 32768
+  | vio0: flags=4a48843<UP,BROADCAST,RUNNING,SIMPLEX,MULTICAST,AUTOCONF6TEMP,AUTOCONF6,AUTOCONF4> mtu 1500
+  | fxp0: flags=8802<BROADCAST,SIMPLEX,MULTICAST> mtu 1500
+  | fxp1: flags=8802<BROADCAST,SIMPLEX,MULTICAST> mtu 1500
+  | enc0: flags=0<>
+  | pflog0: flags=141<UP,RUNNING,PROMISC> mtu 33136
+  | --- /etc/firmware
+  | 3c990                      fxp-d101ma                 run-license
+  | 3c990-license              fxp-d101s                  run-rt2870
+  | atu-at76c503-i3863-ext     fxp-d102                   run-rt3071
+  | atu-at76c503-i3863-int     fxp-d102c                  symbol-eprim
+  | atu-at76c503-rfmd-acc-ext  fxp-d102e                  symbol-esec
+  | atu-at76c503-rfmd-acc-int  fxp-license                symbol-license
+  | atu-at76c505-rfmd-ext      kue                        tht
+  | atu-at76c505-rfmd-int      kue-license                tht-license
+  | atu-intersil-ext           myx-eth_z8e                tigon-license
+  | atu-intersil-int           myx-ethp_z8e               tigon1
+  | atu-license                myx-license                tigon2
+  | atu-rfmd-ext               ral-license                tusb3410
+  | atu-rfmd-int               ral-rt2561                 tusb3410-license
+  | atu-rfmd2958-ext           ral-rt2561s                udl_huffman
+  | atu-rfmd2958-int           ral-rt2661                 urtwn-license
+  | atu-rfmd2958smc-ext        ral-rt2860                 urtwn-rtl8188eu
+  | atu-rfmd2958smc-int        ral-rt3290                 urtwn-rtl8188ftv
+  | bnx-b06                    rsu-license                urtwn-rtl8192cT
+  | bnx-b09                    rsu-rtl8712                urtwn-rtl8192cU
+  | bnx-license                rtwn-license               urtwn-rtl8192eu
+  | bnx-rv2p                   rtwn-rtl8188e              yds
+  | bnx-xi-rv2p                rtwn-rtl8192cU             yds-license
+  | bnx-xi90-rv2p              rtwn-rtl8192cU_B           zd1211
+  | cs4280                     rtwn-rtl8723               zd1211-license
+  | cs4280-license             rtwn-rtl8723_B             zd1211b
+  | fxp-d101a                  rum-license
+  | fxp-d101b0                 rum-rt2573
+  | 

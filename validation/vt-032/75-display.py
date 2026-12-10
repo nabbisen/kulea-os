@@ -2,7 +2,7 @@
 """VT-032, step 2, WP-2: which display device gives a frame buffer of 1366 by
 768 pixels.
 
-usage: python3 validation/vt-032/75-display.py NAME [VARIANT...]
+usage: python3 validation/vt-032/75-display.py [--out FILE] NAME [VARIANT...]
        python3 validation/vt-032/75-display.py --modes NAME VARIANT
 
   NAME      name of the probe; the files of each variant are in
@@ -27,7 +27,9 @@ medium, which lists the modes of the firmware and changes nothing, and
 captures the list (modes.png). It types a space every half second during the
 start first, so that the boot loader waits at its prompt.
 
-Writes evidence/display-variants.txt (not with --modes).
+Writes evidence/display-variants.txt, or evidence/FILE with --out (not with
+--modes). The trials of other display devices in part 2 (review W-1) write
+display-other.txt, so that the evidence of WP-2 stays.
 """
 
 import os
@@ -137,10 +139,14 @@ def main():
     if len(sys.argv) == 4 and sys.argv[1] == "--modes":
         modes(sys.argv[2], sys.argv[3])
         return
-    if len(sys.argv) < 2:
-        rig.fail("usage: 75-display.py NAME [VARIANT...]")
-    name = sys.argv[1]
-    variants = sys.argv[2:] or VARIANTS
+    arguments = sys.argv[1:]
+    out = "display-variants.txt"
+    if len(arguments) >= 2 and arguments[0] == "--out":
+        out, arguments = arguments[1], arguments[2:]
+    if not arguments or "/" in out:
+        rig.fail("usage: 75-display.py [--out FILE] NAME [VARIANT...]")
+    name = arguments[0]
+    variants = arguments[1:] or VARIANTS
     lines = ["Display devices and the size of the frame buffer (VT-032, step 2, WP-2)", "",
              "Each variant: start from the verified installation medium with an empty scratch",
              "disk, wait until the prompt of the installer has stayed for 12 s, capture the",
@@ -153,7 +159,7 @@ def main():
         shown = variant.replace(rig.WORK + "/", "(work area)/")
         lines.append(f"{name}-{index}\t{shown}\t{size}")
         print(lines[-1], flush=True)
-    rig.write_evidence("display-variants.txt", lines)
+    rig.write_evidence(out, lines)
 
 
 if __name__ == "__main__":

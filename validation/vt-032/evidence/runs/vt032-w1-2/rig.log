@@ -1,0 +1,8 @@
+     0.0s  QEMU started: 30-guest.sh RUNDIR DISK install
+     1.6s  display device: -device virtio-vga
+     2.6s  event RTC_CHANGE {"offset": -1, "qom-path": "/machine/unattached/device[4]/rtc"}
+    30.9s  display unchanged since 18.7s: prompt of the installer
+    30.9s  display captured: installer-prompt.png
+    30.9s  capture size: 1920x1080
+    30.9s  event SHUTDOWN {"guest": false, "reason": "host-qmp-quit"}
+    30.9s  QEMU ended

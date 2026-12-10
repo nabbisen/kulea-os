@@ -1,0 +1,6 @@
+2026-12-10T15:54:39Z 200 GET /rig/guest-connections.sh HTTP/1.1
+2026-12-10T15:54:40Z 200 GET /rig/probe.txt HTTP/1.1
+2026-12-10T15:54:42Z 200 GET /rig/probe.txt HTTP/1.1
+2026-12-10T15:55:10Z 200 GET /rig/probe.txt HTTP/1.1
+2026-12-10T15:55:10Z 200 GET /rig/probe.txt HTTP/1.1
+2026-12-10T15:55:10Z 200 GET /rig/probe.txt HTTP/1.1

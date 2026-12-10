@@ -1,0 +1,122 @@
+Installed variants of the guest (VT-032, step 2, WP-10)
+
+Each run starts the installed guest with snapshot; guest-variant.sh prints
+what the guest reports. The installation runs are runs/NAME.
+
+Run vt032-min-variant-1
+  | --- sysctl
+  | hw.physmem=1031008256
+  | hw.usermem=1031004160
+  | hw.ncpu=2
+  | hw.disknames=sd0:d739804706b94450
+  | --- memory and disks in the message buffer of the start
+  | real mem = 1031008256 (983MB)
+  | avail mem = 978358272 (933MB)
+  | sd0 at scsibus1 targ 0 lun 0: <VirtIO, Block Device, >
+  | sd0: 16384MB, 512 bytes/sector, 33554432 sectors
+  | root on sd0a (d739804706b94450.a) swap on sd0b dump on sd0b
+  | --- swapctl -l
+  | Device      512-blocks     Used    Avail Capacity  Priority
+  | /dev/sd0b       475530        0   475530     0%    0
+  | --- df -h
+  | Filesystem     Size    Used   Avail Capacity  Mounted on
+  | /dev/sd0a      217M   98.5M    108M    48%    /
+  | /dev/sd0l      1.4G   18.0K    1.3G     1%    /home
+  | /dev/sd0d      232M   18.0K    221M     1%    /tmp
+  | /dev/sd0f      1.6G    1.2G    279M    82%    /usr
+  | /dev/sd0g      413M    270M    122M    69%    /usr/X11R6
+  | /dev/sd0h      1.2G    146K    1.1G     1%    /usr/local
+  | /dev/sd0k      7.8G    2.0K    7.4G     1%    /usr/obj
+  | /dev/sd0j      2.0G    2.0K    1.9G     1%    /usr/src
+  | /dev/sd0e      267M    8.1M    245M     4%    /var
+  | --- disklabel sd0 (the partition lines)
+  | # /dev/rsd0c:
+  | label: Block Device    
+  | duid: d739804706b94450
+  | total sectors: 33554432
+  |   a:           463040           532544  4.2BSD   2048 16384  3587 # /
+  |   b:           475530           995584    swap                    # none
+  |   c:         33554432                0  unused                    
+  |   d:           495072          1471136  4.2BSD   2048 16384  3836 # /tmp
+  |   e:           569024          1966208  4.2BSD   2048 16384  4409 # /var
+  |   f:          3383680          2535232  4.2BSD   2048 16384 12960 # /usr
+  |   g:           879936          5918912  4.2BSD   2048 16384  6819 # /usr/X11R6
+  |   h:          2564672          6798848  4.2BSD   2048 16384 12960 # /usr/local
+  |   i:           532480               64   MSDOS                    
+  |   j:          4256640          9363520  4.2BSD   2048 16384 12960 # /usr/src
+  |   k:         16901888         13620160  4.2BSD   2048 16384 12960 # /usr/obj
+  |   l:          3032320         30522048  4.2BSD   2048 16384 12960 # /home
+  | --- relinking of the kernel
+  | /usr/share/relink/kernel/GENERIC.MP/relink.log:
+  | -rw-r--r--  1 root  wheel  98 Dec 10 15:49 /usr/share/relink/kernel/GENERIC.MP/relink.log
+  | (SHA256) /bsd: OK
+  | make: don't know how to make newbsd
+  | Stop in /usr/share/relink/kernel/GENERIC.MP
+
+Run vt032-two-variant-1
+  | --- sysctl
+  | hw.physmem=4252233728
+  | hw.usermem=4252229632
+  | hw.ncpu=2
+  | hw.disknames=sd0:a76631baaf82ee75,sd1:
+  | --- memory and disks in the message buffer of the start
+  | real mem = 4252233728 (4055MB)
+  | avail mem = 4101382144 (3911MB)
+  | sd0 at scsibus1 targ 0 lun 0: <VirtIO, Block Device, >
+  | sd0: 40960MB, 512 bytes/sector, 83886080 sectors
+  | sd1 at scsibus2 targ 0 lun 0: <VirtIO, Block Device, >
+  | sd1: 8192MB, 512 bytes/sector, 16777216 sectors
+  | root on sd0a (a76631baaf82ee75.a) swap on sd0b dump on sd0b
+  | --- swapctl -l
+  | Device      512-blocks     Used    Avail Capacity  Priority
+  | /dev/sd0b      5508700        0  5508700     0%    0
+  | --- df -h
+  | Filesystem     Size    Used   Avail Capacity  Mounted on
+  | /dev/sd0a      986M    130M    806M    14%    /
+  | /dev/sd0l      8.9G   18.0K    8.5G     1%    /home
+  | /dev/sd0d      2.1G   18.0K    2.0G     1%    /tmp
+  | /dev/sd0f      3.9G    1.6G    2.1G    44%    /usr
+  | /dev/sd0g      986M    270M    666M    29%    /usr/X11R6
+  | /dev/sd0h      4.7G    146K    4.4G     1%    /usr/local
+  | /dev/sd0k      8.7G    2.0K    8.3G     1%    /usr/obj
+  | /dev/sd0j      2.4G    2.0K    2.3G     1%    /usr/src
+  | /dev/sd0e      3.3G    8.1M    3.1G     1%    /var
+  | --- disklabel sd0 (the partition lines)
+  | # /dev/rsd0c:
+  | label: Block Device    
+  | duid: a76631baaf82ee75
+  | total sectors: 83886080
+  |   a:          2097152           532544  4.2BSD   2048 16384 12960 # /
+  |   b:          5508700          2629696    swap                    # none
+  |   c:         83886080                0  unused                    
+  |   d:          4521632          8138400  4.2BSD   2048 16384 12960 # /tmp
+  |   e:          7112128         12660032  4.2BSD   2048 16384 12960 # /var
+  |   f:          8416832         19772160  4.2BSD   2048 16384 12960 # /usr
+  |   g:          2097152         28188992  4.2BSD   2048 16384 12960 # /usr/X11R6
+  |   h:         10114432         30286144  4.2BSD   2048 16384 12960 # /usr/local
+  |   i:           532480               64   MSDOS                    
+  |   j:          5263264         40400576  4.2BSD   2048 16384 12960 # /usr/src
+  |   k:         18915136         45663840  4.2BSD   2048 16384 12960 # /usr/obj
+  |   l:         19307040         64578976  4.2BSD   2048 16384 12960 # /home
+  | --- disklabel sd1 (the partition lines)
+  | # /dev/rsd1c:
+  | label: Block Device    
+  | duid: 0000000000000000
+  | total sectors: 16777216
+  |   c:         16777216                0  unused                    
+  | --- relinking of the kernel
+  | /usr/share/relink/kernel/GENERIC.MP/relink.log:
+  | -rw-r--r--  1 root  wheel  592 Dec 10 15:51 /usr/share/relink/kernel/GENERIC.MP/relink.log
+  | (SHA256) /bsd: OK
+  | LD="ld" sh makegap.sh 0xcccccccc gapdummy.o
+  | ld -T ld.script -X --warn-common -nopie --no-mmap-output-file -o newbsd ${SYSTEM_HEAD} vers.o ${OBJS}
+  | text	data	bss	dec	hex
+  | 27979030	500344	1392640	29872014	1c7cf8e
+  | mv newbsd newbsd.gdb
+  | ctfstrip -S -o newbsd newbsd.gdb
+  | rm -f newbsd.gdb
+  | mv -f newbsd bsd
+  | [[ ! -f /etc/bsd.re-config ]] || config -e -c /etc/bsd.re-config -f bsd
+  | install -F -m 700 bsd /bsd && sha256 -h /var/db/kernel.SHA256 /bsd
+  | Kernel has been relinked and is active on next reboot.
+  | SHA256 (/bsd) = 2a8ac02ee4479c00aaf1f56b0a0ca68fcb5abe84d51fff8766bd879a0770140e

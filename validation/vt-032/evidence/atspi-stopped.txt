@@ -1,0 +1,21 @@
+AT-SPI and an application that does not answer (VT-032, step 2, review W-2)
+
+Run: vt032-g-stopped-1, guest vt032-g with snapshot.
+Result files: agree with the guest
+
+results.txt (test, status, seconds; then the processes of mousepad):
+  | stopped 1 18
+  | no process of mousepad
+
+atspi.log of the test program:
+  | 15:58:05 test stopped begins; DISPLAY=':0.0', session bus set
+  | 15:58:05 started mousepad /home/tester/.rig/out/edited.txt, process 13206
+  | 15:58:06 found application mousepad: application 'org.xfce.mousepad'
+  | 15:58:06 found window of mousepad: frame '~/.rig/out/edited.txt - Mousepad'
+  | 15:58:07 found editable text area: text ''
+  | 15:58:07 process 13206 of mousepad stopped with SIGSTOP
+  | 15:58:21 call Text.getText of the text area: Error: atspi_error: timeout from dbind (1) after 14.7 s
+  | 15:58:22 call name of the window: returned '' after 0.8 s
+  | 15:58:23 call EditableText.insertText: Error: atspi_error: timeout from dbind (1) after 0.8 s
+  | 15:58:23 process 13206 of mousepad continued and ended
+  | 15:58:23 test stopped ends with status 1
