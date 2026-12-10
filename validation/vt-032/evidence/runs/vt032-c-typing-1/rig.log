@@ -1,0 +1,36 @@
+     0.0s  QEMU started: 30-guest.sh RUNDIR DISK snapshot
+     1.2s  event RTC_CHANGE {"offset": -1, "qom-path": "/machine/unattached/device[4]/rtc"}
+    14.4s  event NIC_RX_FILTER_CHANGED {"path": "/machine/peripheral-anon/device[3]/virtio-backend"}
+    47.0s  display unchanged since 26.6s: login prompt
+    47.0s  keys: 'root\n'
+    49.4s  keys: '(password of root)'
+    55.8s  program guest-typing.sh offered, SHA-256 d930cb2a09e9f5626b0ad95a0a2c16429ae22737122e780f9d1ab54cba41180c
+    55.8s  keys: 'ftp -Vo /tmp/rig.sh http://10.0.2.100/rig/guest-typing.sh&&echo RIGSHA $(sha256 -q /tmp/rig.sh)>/dev/cua00\n'
+    65.5s  checksum of guest-typing.sh in the guest agrees
+    65.5s  keys: 'sh /tmp/rig.sh\n'
+    66.7s  keys: '(line 1, 200 characters)'
+    97.8s  trial 1: pause after 14.1 s, typing took 31.1 s, differs from character 177: typed '', received 'q' (lengths 200 and 201)
+    97.8s  keys: '(line 2, 200 characters)'
+   129.0s  trial 2: pause after 13.8 s, typing took 31.2 s, same
+   129.0s  keys: '(line 3, 200 characters)'
+   160.2s  trial 3: pause after 4.1 s, typing took 31.2 s, same
+   160.2s  keys: '(line 4, 200 characters)'
+   191.3s  trial 4: pause after 7.7 s, typing took 31.1 s, differs from character 97: typed '', received '5' (lengths 200 and 201)
+   191.3s  keys: '(line 5, 200 characters)'
+   222.5s  trial 5: pause after 7.0 s, typing took 31.2 s, differs from character 89: typed '', received 'n' (lengths 200 and 201)
+   222.5s  keys: '(line 6, 200 characters)'
+   253.7s  trial 6: pause after 11.0 s, typing took 31.2 s, differs from character 138: typed '', received 'w' (lengths 200 and 201)
+   253.7s  keys: '(line 7, 200 characters)'
+   284.8s  trial 7: pause after 6.6 s, typing took 31.2 s, differs from character 84: typed '', received 'p' (lengths 200 and 201)
+   284.8s  keys: '(line 8, 200 characters)'
+   316.0s  trial 8: pause after 4.7 s, typing took 31.2 s, same
+   316.0s  keys: '(line 9, 200 characters)'
+   347.2s  trial 9: pause after 4.8 s, typing took 31.2 s, differs from character 62: typed '', received 'c' (lengths 200 and 201)
+   347.2s  keys: '(line 10, 200 characters)'
+   378.3s  trial 10: pause after 10.3 s, typing took 31.2 s, differs from character 129: typed '', received 'g' (lengths 200 and 201)
+   378.3s  keys: 'end\n'
+   378.7s  program guest-typing ended with status 0
+   378.7s  event POWERDOWN {}
+   391.0s  event RTC_CHANGE {"offset": -130, "qom-path": "/machine/unattached/device[4]/rtc"}
+   391.5s  event SHUTDOWN {"guest": true, "reason": "guest-shutdown"}
+   391.5s  QEMU ended

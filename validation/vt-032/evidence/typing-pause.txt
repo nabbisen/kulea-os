@@ -1,0 +1,22 @@
+Pauses of the process group while the rig types (VT-032, step 2, WP-6, item 3)
+
+Run: vt032-c-typing-1. Each trial: a line of 200 random letters and
+digits, typed as key events (0.08 s for each character); the
+process group of the run (this program and QEMU) stopped with SIGSTOP at the
+stated time after the start of the line and continued after 15 s. The guest
+printed each line that it read on the serial port (guest-typing.sh).
+
+trial	pause after (s)	typing took (s)	result
+1	14.1	31.1	differs from character 177: typed '', received 'q' (lengths 200 and 201); one extra character, the key before it repeated
+2	13.8	31.2	same
+3	4.1	31.2	same
+4	7.7	31.1	differs from character 97: typed '', received '5' (lengths 200 and 201); one extra character, the key before it repeated
+5	7.0	31.2	differs from character 89: typed '', received 'n' (lengths 200 and 201); one extra character, the key before it repeated
+6	11.0	31.2	differs from character 138: typed '', received 'w' (lengths 200 and 201); one extra character, the key before it repeated
+7	6.6	31.2	differs from character 84: typed '', received 'p' (lengths 200 and 201); one extra character, the key before it repeated
+8	4.7	31.2	same
+9	4.8	31.2	differs from character 62: typed '', received 'c' (lengths 200 and 201); one extra character, the key before it repeated
+10	10.3	31.2	differs from character 129: typed '', received 'g' (lengths 200 and 201); one extra character, the key before it repeated
+
+Lines received as typed: 3 of 10.
+The typed lines and the received lines are in the work area: runs/vt032-c-typing-1/typing.txt and serial.log.
