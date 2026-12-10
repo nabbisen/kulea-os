@@ -1,0 +1,283 @@
+Observations in the graphical session (VT-032, step 2, WP-2, WP-3, WP-6)
+
+Run: vt032-s-observe-1, guest of the session with "snapshot" and "transfer".
+Exit status of the job: 0
+
+Signals of the guest, seconds after the start of QEMU:
+  29.2	start-complete
+  29.2	job-received
+  48.3	signed-in tester
+  48.3	session-ready
+  49.3	job-start
+  51.3	test capture
+  63.3	test pointer-ready
+  92.3	job-end [0-9]+
+
+Kernel, efifb(4), from the message buffer of the start:
+  efifb0 at mainbus0: 1366x768, 32bpp
+
+Size of the capture of the desktop: 1360 x 768
+
+--- session-environment (result file of the guest)
+  | XDG_CONFIG_HOME=/home/tester/.config
+  | XDG_RUNTIME_DIR=/tmp/run/user/1000
+  | XDG_MENU_PREFIX=xfce-
+  | XDG_DATA_DIRS=/usr/local/share:/usr/share
+  | DISPLAY=:0.0
+  | XDG_CURRENT_DESKTOP=XFCE
+  | XDG_CONFIG_DIRS=/etc/xdg
+  | XDG_CACHE_HOME=/home/tester/.cache
+  | DBUS_SESSION_BUS_ADDRESS=unix:path=/tmp/dbus-zz0koBQTQE,guid=5f0599c7d9add3ec295b76ad6b1a024a
+
+--- observations.txt (result file of the guest)
+  | --- id
+  | uid=1000(tester) gid=1000(tester) groups=1000(tester), 0(wheel)
+  | --- device nodes that /etc/X11/xenodm/GiveConsole names
+  | crw-------  1 tester  tester  0, 0 Dec 10 01:36 /dev/console
+  | crw-------  1 tester  tester  87, 0 Dec 10 00:52 /dev/dri/card0
+  | crw-------  1 tester  tester  87, 128 Dec 10 00:52 /dev/dri/renderD128
+  | --- DISPLAY
+  | :0.0
+  | --- xdpyinfo: screen
+  |   dimensions:    1366x768 pixels (361x203 millimeters)
+  |   resolution:    96x96 dots per inch
+  |   depth of root window:    24 planes
+  | --- X server log: driver, modes, outputs
+  | [    16.408] (--) Using wscons driver on /dev/ttyC4
+  | [    16.414] (==) Using system config directory "/usr/X11R6/share/X11/xorg.conf.d"
+  | [    16.415] (==) No Layout section.  Using the first Screen section.
+  | [    16.415] (==) No screen section available. Using defaults.
+  | 	Using a default monitor configuration.
+  | [    16.419] (II) LoadModule: "glx"
+  | [    16.457] (==) Matched wsfb as autoconfigured driver 0
+  | [    16.457] (II) LoadModule: "wsfb"
+  | [    16.458] (II) Loading /usr/X11R6/lib/modules/drivers/wsfb_drv.so
+  | [    16.458] (II) Module wsfb: vendor="X.Org Foundation"
+  | [    16.458] (II) wsfb: driver for wsdisplay framebuffer: wsfb
+  | [    16.458] (WW) Falling back to old probe method for wsfb
+  | [    16.458] (II) wsfb(0): using default device
+  | [    16.458] (II) wsfb(0): Creating default Display subsection in Screen section
+  | [    16.458] (==) wsfb(0): Depth 24, (--) framebuffer bpp 32
+  | [    16.458] (==) wsfb(0): RGB weight 888
+  | [    16.458] (==) wsfb(0): Default visual is TrueColor
+  | [    16.458] (==) wsfb(0): Using gamma correction (1.0, 1.0, 1.0)
+  | [    16.458] (II) wsfb(0): Vidmem: 4098k
+  | [    16.459] (==) wsfb(0): DPI set to (96, 96)
+  | [    16.459] (**) wsfb(0): Using "Shadow Framebuffer"
+  | [    16.459] (II) LoadModule: "shadow"
+  | [    16.460] (II) LoadModule: "fb"
+  | [    16.461] (==) wsfb(0): Backing store enabled
+  | [    16.503] (II) LoadModule: "kbd"
+  | [    16.504] (II) Using input driver 'kbd' for '/dev/wskbd'
+  | [    16.504] (II) LoadModule: "ws"
+  | [    16.505] (II) Using input driver 'ws' for '/dev/wsmouse0'
+  | [    16.506] (II) Using input driver 'ws' for '/dev/wsmouse'
+  | [    16.506] (EE) wsfb(0): error in WSDISPLAY_SVIDEO Operation not supported
+  | --- glxinfo -B
+  | name of display: :0.0
+  | display: :0  screen: 0
+  | direct rendering: Yes
+  | Extended renderer info (GLX_MESA_query_renderer):
+  |     Vendor: Mesa (0xffffffff)
+  |     Device: llvmpipe (LLVM 22.1.6, 128 bits) (0xffffffff)
+  |     Version: 25.0.7
+  |     Accelerated: no
+  |     Video memory: 4055MB
+  |     Unified memory: yes
+  |     Preferred profile: core (0x1)
+  |     Max core profile version: 4.5
+  |     Max compat profile version: 4.5
+  |     Max GLES1 profile version: 1.1
+  |     Max GLES[23] profile version: 3.2
+  | Memory info (GL_ATI_meminfo):
+  |     VBO free memory - total: 912655 MB, largest block: 912655 MB
+  |     VBO free aux. memory - total: 1536 MB, largest block: 1536 MB
+  |     Texture free memory - total: 28 MB, largest block: 28 MB
+  |     Texture free aux. memory - total: 1536 MB, largest block: 1536 MB
+  |     Renderbuffer free memory - total: 28 MB, largest block: 28 MB
+  |     Renderbuffer free aux. memory - total: 1536 MB, largest block: 1536 MB
+  | Memory info (GL_NVX_gpu_memory_info):
+  |     Dedicated video memory: 4292981688 MB
+  |     Total available memory: 4292985743 MB
+  |     Currently available dedicated video memory: 28 MB
+  | OpenGL vendor string: Mesa
+  | OpenGL renderer string: llvmpipe (LLVM 22.1.6, 128 bits)
+  | OpenGL core profile version string: 4.5 (Core Profile) Mesa 25.0.7
+  | OpenGL core profile shading language version string: 4.50
+  | OpenGL core profile context flags: (none)
+  | OpenGL core profile profile mask: core profile
+  | 
+  | OpenGL version string: 4.5 (Compatibility Profile) Mesa 25.0.7
+  | OpenGL shading language version string: 4.50
+  | OpenGL context flags: (none)
+  | OpenGL profile mask: compatibility profile
+  | 
+  | OpenGL ES profile version string: OpenGL ES 3.2 Mesa 25.0.7
+  | OpenGL ES profile shading language version string: OpenGL ES GLSL ES 3.20
+  | 
+  | --- accessibility bus
+  | method return time=1796866641.055238 sender=:1.2 -> destination=:1.25 serial=8 reply_serial=2
+  |    variant       boolean false
+  | --- processes of the session user
+  |   PID COMMAND
+  | 65993 /bin/sh /etc/X11/xenodm/Xsession
+  | 46910 /bin/sh /home/tester/.xsession
+  | 33662 dbus-launch --sh-syntax --exit-with-x11
+  | 76323 /usr/local/bin/dbus-daemon --syslog --fork --print-pid 5 --print-address 
+  | 97630 xfce4-session
+  | 68287 /usr/local/libexec/at-spi-bus-launcher
+  | 76152 /usr/local/bin/dbus-daemon --config-file=/usr/local/share/defaults/at-spi
+  | 87239 /usr/local/lib/xfce4/xfconf/xfconfd
+  | 44402 /usr/local/libexec/at-spi2-registryd
+  | 88999 /usr/bin/ssh-agent -s
+  | 69414 /usr/local/bin/gpg-agent --sh --daemon
+  | 66045 xfwm4
+  | 46558 /usr/local/libexec/gvfsd
+  | 93473 xfsettingsd
+  | 53893 /usr/local/libexec/dconf-service
+  | 51865 xfce4-panel
+  | 75995 Thunar --daemon (thunar)
+  | 18677 xfdesktop
+  | 87773 /bin/sh /home/tester/.rig/launcher.sh
+  | 15114 xfce4-screensaver
+  | 57412 /usr/local/lib/xfce4/notifyd/xfce4-notifyd
+  | 38498 /usr/local/lib/tumbler-1/tumblerd
+  | 76975 /usr/local/lib/xfce4/panel/wrapper-2.0 /usr/local/lib/xfce4/panel/plugins
+  | 29009 /usr/local/libexec/gvfsd-metadata
+  | 24996 /usr/local/libexec/gvfsd-trash --spawner :1.8 /org/gtk/gvfs/exec_spaw/0
+  | 88983 /usr/local/lib/xfce4/panel/wrapper-2.0 /usr/local/lib/xfce4/panel/plugins
+  | 81111 sh /home/tester/.rig/in/test.sh /home/tester/.rig/out
+  | 34359 ps -U tester -o pid
+  | 47205 cut -c1-160
+
+--- pointer-recorder.txt (result file of the guest)
+  | recorder: xinput test-xi2 --root
+
+--- pointer-devices.txt (result file of the guest)
+  | + Virtual core pointer                    	id=2	[master pointer  (3)]
+  | |   + Virtual core XTEST pointer              	id=4	[slave  pointer  (2)]
+  | |   + /dev/wsmouse0                           	id=7	[slave  pointer  (2)]
+  | |   + /dev/wsmouse                            	id=8	[slave  pointer  (2)]
+  | + Virtual core keyboard                   	id=3	[master keyboard (2)]
+  |     + Virtual core XTEST keyboard             	id=5	[slave  keyboard (3)]
+  |     + /dev/wskbd                              	id=6	[slave  keyboard (3)]
+
+--- pointer.txt (result file of the guest)
+  | + Virtual core pointer                    	id=2	[master pointer  (3)]
+  | |   + Virtual core XTEST pointer              	id=4	[slave  pointer  (2)]
+  | |   + /dev/wsmouse0                           	id=7	[slave  pointer  (2)]
+  | |   + /dev/wsmouse                            	id=8	[slave  pointer  (2)]
+  | + Virtual core keyboard                   	id=3	[master keyboard (2)]
+  |     + Virtual core XTEST keyboard             	id=5	[slave  keyboard (3)]
+  |     + /dev/wskbd                              	id=6	[slave  keyboard (3)]
+  | EVENT type 1 (DeviceChanged)
+  |     device: 2 (7)
+  |     time: 53190
+  |     reason: SlaveSwitch
+  | 	Reporting 7 classes:
+  | 		Class originated from: 7. Type: XIButtonClass
+  | 		Buttons supported: 7
+  | 		Button labels: "Button Left" "Button Middle" "Button Right" None None None None
+  | 		Button state:
+  | 		Class originated from: 7. Type: XIValuatorClass
+  | 		Detail for Valuator 0:
+  | 		  Label: Abs X
+  | 		  Range: 0.000000 - 32767.000000
+  | 		  Resolution: 1 units/m
+  | 		  Mode: absolute
+  | 		  Current value: 683.000000
+  | 		Class originated from: 7. Type: XIValuatorClass
+  | 		Detail for Valuator 1:
+  | 		  Label: Abs Y
+  | 		  Range: 0.000000 - 32767.000000
+  | 		  Resolution: 1 units/m
+  | 		  Mode: absolute
+  | 		  Current value: 384.000000
+  | 		Class originated from: 7. Type: XIValuatorClass
+  | 		Detail for Valuator 2:
+  | 		  Label: Rel Horiz Scroll
+  | 		  Range: 0.000000 - -1.000000
+  | 		  Resolution: 0 units/m
+  | 		  Mode: relative
+  | 		Class originated from: 7. Type: XIValuatorClass
+  | 		Detail for Valuator 3:
+  | 		  Label: Rel Vert Scroll
+  | 		  Range: 0.000000 - -1.000000
+  | 		  Resolution: 0 units/m
+  | 		  Mode: relative
+  | 		Class originated from: 7. Type: XIScrollClass
+  | 		Scroll info for Valuator 2
+  | 		  type: 2 (horizontal)
+  | 		  increment: 4096.000000
+  | 		  flags: 0x0
+  | 		Class originated from: 7. Type: XIScrollClass
+  | 		Scroll info for Valuator 3
+  | 		  type: 1 (vertical)
+  | 		  increment: 4096.000000
+  | 		  flags: 0x0
+  | 
+  | EVENT type 17 (RawMotion)
+  |     device: 2 (7)
+  |     time:   53190
+  |     detail: 0
+  |     flags: 
+  |     valuators:
+  |           0: 16384.00 (16384.00)
+  |           1: 16384.00 (16384.00)
+  | 
+  | EVENT type 6 (Motion)
+  |     device: 7 (7)
+  |     time: 53190
+  |     detail: 0
+  |     flags: 
+  |     root: 683.00/384.00
+  |     event: 683.00/384.00
+  |     buttons:
+  |     modifiers: locked 0 latched 0 base 0 effective: 0
+  |     group: locked 0 latched 0 base 0 effective: 0
+  |     valuators:
+  |         0: 16384.00
+  |         1: 16384.00
+  |     windows: root 0x220 event 0x220 child 0xe01bb1
+  | EVENT type 15 (RawButtonPress)
+  |     device: 2 (7)
+  |     time:   53192
+  |     detail: 1
+  |     flags: 
+  |     valuators:
+  | 
+  | EVENT type 4 (ButtonPress)
+  |     device: 7 (7)
+  |     time: 53192
+  |     detail: 1
+  |     flags: 
+  |     root: 683.00/384.00
+  |     event: 683.00/384.00
+  |     buttons:
+  |     modifiers: locked 0 latched 0 base 0 effective: 0
+  |     group: locked 0 latched 0 base 0 effective: 0
+  |     valuators:
+  |     windows: root 0x220 event 0x220 child 0xe01bb1
+  | EVENT type 5 (ButtonRelease)
+  |     device: 7 (7)
+  |     time: 53192
+  |     detail: 1
+  |     flags: 
+  |     root: 683.00/384.00
+  |     event: 683.00/384.00
+  |     buttons: 1
+  |     modifiers: locked 0 latched 0 base 0 effective: 0
+  |     group: locked 0 latched 0 base 0 effective: 0
+  |     valuators:
+  |     windows: root 0x220 event 0x220 child 0xe01bb1
+  | EVENT type 16 (RawButtonRelease)
+  |     device: 2 (7)
+  |     time:   53192
+  |     detail: 1
+  |     flags: 
+  |     valuators:
+
+Pointer events sent by the host: abs x 16384, abs y 16384 (the middle of the tablet range 0 to 32767); button left pressed, then released
+
+
+Checks: all result files agree with the checksums that the guest printed

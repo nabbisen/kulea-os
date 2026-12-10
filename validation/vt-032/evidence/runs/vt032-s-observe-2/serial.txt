@@ -1,0 +1,38 @@
+BdsDxe: loading Boot0005 "OpenBSD" from HD(1,GPT,8D4362F0-6C74-4A0D-997D-417676F70CD4,0x40,0x82000)/\EFI\OPENBSD\BOOTX64.EFI
+BdsDxe: starting Boot0005 "OpenBSD" from HD(1,GPT,8D4362F0-6C74-4A0D-997D-417676F70CD4,0x40,0x82000)/\EFI\OPENBSD\BOOTX64.EFI
+probing: pc0 com0 mem[640K 7M 24K 2014M 19M 32K 2048M]
+disk: hd0
+>> OpenBSD/amd64 BOOTX64 3.71
+Current Mode = 18
+boot> 
+booting hd0a:/bsd: 23201717+4826121+459968+0+1392640 [2143586+137+1572048+1266956]=0x2141c18
+entry point at 0x1001000
+RIGSIGNAL start-complete
+RIGFILE in fd4f2760d45c03bf743605de48ddabee8827b4edc410d34459e67ad516d6d0d6 job.sh
+RIGFILE in 03ed5806248418b13d9c355d4bff682473191b2860d1dc187adb9d4bf3265cac test.sh
+RIGSIGNAL job-received
+RIGSIGNAL signed-in tester
+RIGSIGNAL session-ready
+RIGSIGNAL job-start
+=== job begin
+--- display devices in the message buffer of the start
+efifb0 at mainbus0: 1440x900, 32bpp
+wsdisplay0 at efifb0 mux 1: console (std, vt100 emulation)
+wsdisplay0: screen 1-5 added (std, vt100 emulation)
+total 4
+-rw-------  1 tester  tester  1992 Dec 10 01:50 test.sh
+test started through the launcher of the session
+RIGSIGNAL test capture
+RIGSIGNAL test pointer-ready
+status of the test: 0
+--- log of the test
+RIGFILE out 6771ea5cf1a5eb9caed80297fbba4da2704da69dd9518716c63584a66ba8b7a3 observations.txt
+RIGFILE out e1ec24d6602ba4b363fc26873fb79a6e4641657239d37fafc403493b7ac2b314 pointer-devices.txt
+RIGFILE out 6b6fcf7295464a84dc27103a3b65e807283311870927da2529fa4d8792fec275 pointer-recorder.txt
+RIGFILE out 7bd94170894a359d7274d7bb15c2faf1151cf8a2724f4fde918b80c2534530f9 pointer.txt
+RIGFILE out 4dfc27f8fc4ce6c3d18684af7ed18c4195dc14aef2b2de85e28b741c2cd9674a session-environment
+RIGFILE out 9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa status
+RIGFILE out e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855 test.log
+archive of the results written to /dev/rsd1c
+=== job end 0
+RIGSIGNAL job-end 0
