@@ -1,0 +1,29 @@
+     0.0s  QEMU started: 30-guest.sh RUNDIR DISK install
+     2.6s  event RTC_CHANGE {"offset": -1, "qom-path": "/machine/unattached/device[4]/rtc"}
+    28.7s  display unchanged since 16.7s: prompt of the installer
+    28.8s  display captured: 1-installer-prompt.png
+    28.8s  keys: 'a\n'
+    28.9s  event NIC_RX_FILTER_CHANGED {"path": "/machine/peripheral-anon/device[3]/virtio-backend"}
+    42.0s  display unchanged since 29.9s: question for the response file
+    42.0s  display captured: 2-response-file-question.png
+    42.0s  keys: 'http://10.0.2.100/install.conf\n'
+   429.8s  event RTC_CHANGE {"offset": -303, "qom-path": "/machine/unattached/device[4]/rtc"}
+   429.8s  event RESET {"guest": true, "reason": "guest-reset"}
+   429.8s  installer restarted the machine after 385 s of installation
+   429.8s  display captured: 3-after-restart.png
+   430.8s  event RTC_CHANGE {"offset": -302, "qom-path": "/machine/unattached/device[4]/rtc"}
+   558.6s  display unchanged since 498.2s: first start of the installed system
+   558.6s  display captured: 4-first-start.png
+   558.6s  first start took 68 s
+   558.6s  from the start of QEMU to the login prompt: 498 s
+   558.6s  keys: 'root\n'
+   561.0s  keys: '(password of root)'
+   567.4s  keys: "{ echo '=== kernel message buffer of the first start'; cat /var/run/dmesg.boot; echo '=== end'; } >/dev/cua00 2>&1\n"
+   577.7s  keys: "{ echo '=== messages of the first start'; cat /var/log/messages; echo '=== end'; } >/dev/cua00 2>&1\n"
+   586.7s  keys: "{ echo '=== mailbox of root'; cat /var/mail/root; echo '=== end'; } >/dev/cua00 2>&1\n"
+   594.6s  keys: "{ echo '=== mailbox of tester'; cat /var/mail/tester; echo '=== end'; } >/dev/cua00 2>&1\n"
+   602.7s  keys: 'echo RIG-FIRST-START-RECORDED >/dev/cua00\n'
+   608.1s  event POWERDOWN {}
+   620.4s  event RTC_CHANGE {"offset": -302, "qom-path": "/machine/unattached/device[4]/rtc"}
+   620.9s  event SHUTDOWN {"guest": true, "reason": "guest-shutdown"}
+   621.0s  QEMU ended

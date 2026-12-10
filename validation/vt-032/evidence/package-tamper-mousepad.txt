@@ -1,0 +1,33 @@
+pkg_add and a changed package file (VT-032, step 2, review R-3)
+
+Run: vt032-g-tamper-1, guest vt032-g with snapshot.
+Package file: mousepad-0.7.0.tgz, 851360 bytes, from the local copy.
+  SHA-256 (base64), unchanged: DcmDlUVItjV6jmljTd+94MTjTzLTvQrUDs8ZrSmk06I= (agrees with the signed list)
+  SHA-256 (base64), changed:   u575PWP71xwhpO0kA11fwUSeeI5jD8bngMd2akDnb20=
+  changed byte: offset 638520 (three quarters of the length), 0x44 -> 0xbb
+The host did not unpack either file. Both were offered in directories of their
+own below served/rig/, with a listing, and removed after the run.
+
+Requests of the guest for the two directories (status, method, path):
+  200 GET /rig/tamper/
+  200 GET /rig/tamper/mousepad-0.7.0.tgz
+  200 GET /rig/genuine/
+  200 GET /rig/genuine/mousepad-0.7.0.tgz
+
+Output of the job in the guest (tamper.txt, through the second disk):
+  | package: mousepad
+  | --- before: installed
+  | --- pkg_delete mousepad
+  | can't delete mousepad-0.7.0 without deleting xfce-4.20.0p0
+  | status 1
+  | --- after pkg_delete: installed
+  | --- PKG_PATH=http://10.0.2.100/rig/tamper/ pkg_add -I -v mousepad
+  | mousepad-0.7.0 (processing)
+  | status 0
+  | --- after the changed file: installed
+  | --- PKG_PATH=http://10.0.2.100/rig/genuine/ pkg_add -I -v mousepad
+  | mousepad-0.7.0 (processing)
+  | status 0
+  | --- after the unchanged file: installed
+
+Result: NOT as expected: status ['1', '0', '0']; states [('pkg_delete', 'installed'), ('the changed file', 'installed'), ('the unchanged file', 'installed')]

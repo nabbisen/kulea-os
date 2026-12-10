@@ -1,6 +1,6 @@
 Changes of the guest for the graphical session (VT-032, step 2, WP-3)
 
-Run: vt032-s-setup-5. Output of guest-setup.sh on the serial port. Each change S-1 to S-5
+Run: vt032-g-setup-1. Output of guest-setup.sh on the serial port. Each change S-2 to S-5 (S-1 was dropped)
 is preceded by the lines of the documentation in the guest that it follows.
 Removed here: the example autostart entry of at-spi2-core except the keys that
 the entry of the launcher uses, and the manual page of xfce4-session, which the
@@ -10,37 +10,8 @@ program prints at the end.
 --- files delivered with this program
 SHA256 (/tmp/rig-agent.sh) = 8514f24a04a999e52d3ed4bc7e3fda908a85ad33e093d2e73e51a083f1ef9cbd
 SHA256 (/tmp/rig-launcher.sh) = 30c1fea1e5462151b82fb58571025c3629293a1556692fad1bc9b8a884ef96c0
-=== S-1 boot.conf
---- quoted: boot, after "^[[:space:]]*gop \["
-	      gop [mode]
-			On efifb(4) systems, sets the video resolution in
-			pixels to mode.	 If mode is not given, a list of
-			available modes is shown.
-
-	      idle [secs]
-			On efi(4) systems, sets the timeout in seconds to
-			power down the machine, if no input has been given at
-			the softraid(4) passphrase prompt.  A value of 0
---- quoted: boot, after "/etc/boot.conf"
-     5.	  If the file /etc/boot.conf exists on the filesystem boot was loaded
-	  from, open and parse it.  Lines beginning with the `#' character, as
-	  well as whitespace at the beginning of lines, are ignored.  The file
---
-     /etc/boot.conf	   system bootstrap's startup file
-     /bsd		   kernel image
-     /bsd.sp		   kernel image for single processor machines
---
-	   # echo "boot" > /etc/boot.conf
-
-     Use serial console.  A null modem cable should connect the specified
---
-	   # echo "set tty com0" > /etc/boot.conf
-
-     Boot the kernel named /bsd from the second hard disk in "User Kernel
---- /etc/boot.conf before
+--- /etc/boot.conf, not changed
 cat: /etc/boot.conf: No such file or directory
---- /etc/boot.conf after
-machine gop 18
 === S-2 xenodm
 --- quoted: /etc/rc.conf, the default of xenodm
 82:xenodm_flags=NO		# on some architectures, you must also
@@ -62,51 +33,12 @@ DESCRIPTION
 	   dhcpd_flags=
 
      To start it with some options:
---- quoted: rcctl, after "enable"
-     rcctl disable|enable|order [daemon ...]
-     rcctl ls all|failed|off|on|rogue|started|stopped
-
-DESCRIPTION
---
-     The rcctl utility can enable or disable a base system service or a base
-     system or package daemon in rc.conf.local(8) or display its configuration
-     and status.  For a daemon, it can also change the command line arguments,
-     the user to run as, the rc.d(8) action timeout or call its rc.d(8) daemon
---
+--- quoted: rcctl, after "^[[:space:]]*enable service"
      enable service ... | daemon ...
 	     Alias for set service|daemon status on.
-
-     get service | daemon [variable]
---
-		   failed   enabled but stopped daemons
-		   off	    disabled services and daemons
-		   on	    enabled services and daemons
-		   rogue    daemons which are disabled but currently running
-		   started  running daemons
-		   stopped  stopped daemons
---
-	     pkg_scripts.  They need to be already enabled.  If no daemon is
-	     specified, display the current order.
-
-	     The order command is only needed after enabling a new daemon that
---
-	     needs to run before one or more already enabled daemons.  Specify
-	     the new daemon preceded by all that need to run before it, but
-	     not the ones depending on it.
-
---
+--- quoted: rcctl, after "It is used to enable or disable service"
 	     arguments.	 It is used to enable or disable service or daemon in
 	     rc.conf.local(8).	When a disabled package daemon is enabled, it
-	     is appended to the end of pkg_scripts.  When a package daemon is
-	     disabled, it is removed from pkg_scripts and its variables are
-	     removed if any.
---
-     is enabled and 1 if it is not.  rcctl getdef daemon | service [status]
-     exits with 0 if the daemon or service is enabled by default and 1 if it
-     is not.  rcctl ls failed | rogue exits with 1 if an enabled daemon is not
-     running or vice versa.  Otherwise, the rcctl utility exits with 0 on
-     success, and >0 if an error occurs (2 indicates a non-existent daemon |
-     service).
 --- /etc/rc.conf.local after
 sshd_flags=NO
 xenodm_flags=
@@ -125,7 +57,7 @@ Simply add '/usr/local/bin/startxfce4' to your .xinitrc .xsession
      The user's .xsession file might look something like this example.	Don't
      forget that the file must have execute permission.
 
--rwxr-xr-x  1 tester  tester  166 Dec 10 01:49 /home/tester/.xsession
+-rwxr-xr-x  1 tester  tester  166 Dec 10 04:04 /home/tester/.xsession
 #!/bin/sh
 if [ -x /usr/local/bin/dbus-launch -a -z "${DBUS_SESSION_BUS_ADDRESS}" ]; then
 	eval `dbus-launch --sh-syntax --exit-with-x11`
@@ -158,8 +90,8 @@ FILES
 cat: /etc/rc.local: No such file or directory
 --- /etc/rc.local after
 sh /root/rig/agent.sh &
--rw-r--r--  1 root  wheel    24 Dec 10 01:49 /etc/rc.local
--rw-------  1 root  wheel  2167 Dec 10 01:49 /root/rig/agent.sh
+-rw-r--r--  1 root  wheel    24 Dec 10 04:04 /etc/rc.local
+-rw-------  1 root  wheel  2167 Dec 10 04:04 /root/rig/agent.sh
 === S-5 launcher
 --- form of an autostart entry: the example of at-spi2-core
 [Desktop Entry]
@@ -168,21 +100,21 @@ Name=AT-SPI D-Bus Bus
 Exec=/usr/local/libexec/at-spi-bus-launcher --launch-immediately
 --- autostart entries of the system
 total 44
--rw-r--r--  1 root  wheel   322 Dec 10 01:13 at-spi-dbus-bus.desktop
--rw-r--r--  1 root  wheel  1761 Dec 10 01:15 xfce4-notifyd.desktop
--rw-r--r--  1 root  wheel  6929 Dec 10 01:15 xfce4-screensaver.desktop
--rw-r--r--  1 root  wheel  9878 Dec 10 01:15 xfsettingsd.desktop
+-rw-r--r--  1 root  wheel   322 Dec 10 04:00 at-spi-dbus-bus.desktop
+-rw-r--r--  1 root  wheel  1761 Dec 10 04:00 xfce4-notifyd.desktop
+-rw-r--r--  1 root  wheel  6929 Dec 10 04:00 xfce4-screensaver.desktop
+-rw-r--r--  1 root  wheel  9878 Dec 10 04:00 xfsettingsd.desktop
 /home/tester/.config:
 total 4
-drwx------  2 tester  tester  512 Dec 10 01:49 autostart
+drwx------  2 tester  tester  512 Dec 10 04:04 autostart
 
 /home/tester/.config/autostart:
 total 4
--rw-------  1 tester  tester  114 Dec 10 01:49 rig-launcher.desktop
+-rw-------  1 tester  tester  114 Dec 10 04:04 rig-launcher.desktop
 
 /home/tester/.rig:
 total 4
--rw-------  1 tester  tester  1054 Dec 10 01:49 launcher.sh
+-rw-------  1 tester  tester  1054 Dec 10 04:04 launcher.sh
 [Desktop Entry]
 Type=Application
 Name=Launcher of the tests of the rig

@@ -1,0 +1,40 @@
+BdsDxe: loading Boot0005 "OpenBSD" from HD(1,GPT,A678216C-FCE0-4545-A923-D573CF9287C8,0x40,0x82000)/\EFI\OPENBSD\BOOTX64.EFI
+BdsDxe: starting Boot0005 "OpenBSD" from HD(1,GPT,A678216C-FCE0-4545-A923-D573CF9287C8,0x40,0x82000)/\EFI\OPENBSD\BOOTX64.EFI
+probing: pc0 com0 mem[640K 7M 24K 2014M 19M 32K 2048M]
+disk: hd0
+>> OpenBSD/amd64 BOOTX64 3.71
+boot> 
+booting hd0a:/bsd: 23201717+4830232+459968+0+1392640 [2132597+137+1572048+1266956]=0x2140128
+entry point at 0x1001000
+RIGSIGNAL start-complete
+RIGFILE in 8c666dcec0e5cf3eac4823b03ebc0d7e3f54a0a67201079348f4eebad2bed143 atspi-test.py
+RIGFILE in fd4f2760d45c03bf743605de48ddabee8827b4edc410d34459e67ad516d6d0d6 job.sh
+RIGFILE in d8f715e2e3d3b91ded48d08998d02e0dbb44c9b7ab9a57211d4192e04d35ff70 test.sh
+RIGSIGNAL job-received
+RIGSIGNAL signed-in tester
+RIGSIGNAL session-ready
+RIGSIGNAL job-start
+=== job begin
+--- display devices in the message buffer of the start
+efifb0 at mainbus0: 1360x768, 32bpp
+wsdisplay0 at efifb0 mux 1: console (std, vt100 emulation)
+wsdisplay0: screen 1-5 added (std, vt100 emulation)
+total 28
+-rw-------  1 tester  tester  8382 Dec 10 04:14 atspi-test.py
+-rw-------  1 tester  tester  2209 Dec 10 04:14 test.sh
+test started through the launcher of the session
+RIGSIGNAL test capture
+status of the test: 0
+--- log of the test
+
+(org.xfce.mousepad:78324): Gtk-CRITICAL **: 04:14:04.189: gtk_accessible_get_widget: assertion 'GTK_IS_ACCESSIBLE (accessible)' failed
+RIGFILE out 60b45879f0e9f4a59fe21d99943225863f98ae00f3f010d6c172cc1401fb500b atspi.log
+RIGFILE out ee5f509ccb2f1053be28058cc1e88c84fe29a9ec4e4640aeed4230de30679bf4 edited.txt
+RIGFILE out 8be7c51ac6ea4cf24c118a97d062e7664ab90e70a5d39ac591a76b092190420c python.txt
+RIGFILE out c360fda35820ef13d8d41d873b9a4896c0fa0b19bdfa6a3af59d935d0216d9f1 results.txt
+RIGFILE out ba8b9f9e358f8ff49af1292a0bbffe2ee44f2487470330a99dd417908d1eaec9 session-environment
+RIGFILE out 9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa status
+RIGFILE out 5d204732a6dced7cdbf60b3a328a8f2f4dd73c1e4c5af40f51283019b61d9638 test.log
+archive of the results written to /dev/rsd1c
+=== job end 0
+RIGSIGNAL job-end 0

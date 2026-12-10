@@ -1,0 +1,57 @@
+pkg_add, signify, and a changed package file (VT-032, step 2, review R-3, header)
+
+Run: vt032-g-tamper-3, guest vt032-g with snapshot.
+Package file: py3-atspi-2.58.2.tgz, 102134 bytes, from the local copy;
+its SHA-256 (base64) Tv8EX7/3tnNqzB0BK3OuvXM76j364eKmpmj4dC2lApg= agrees with the signed list.
+Steps of the job: delete; signify body; signify genuine; signify header; add header; add genuine
+Files offered, each in a directory of its own below served/rig/ with a listing,
+removed after the run. The host did not unpack any of them.
+  body: offset 76600 (three quarters of the length), 0xd5 -> 0x2a; SHA-256 (base64) PAGBPY/xR6vB6vPYJGUnT9Iw0FayF4fqQT3WGmw5a18=
+  genuine: unchanged; SHA-256 (base64) Tv8EX7/3tnNqzB0BK3OuvXM76j364eKmpmj4dC2lApg=
+  header: offset 253, in the comment of the gzip header (bytes 10 to 378), the sixth character of the first block checksum of the signed list: '0' -> '1'; SHA-256 (base64) K7uLaqETjCnKzh0naS9GT1I6lgVukx11nIuNVDiX0uk=
+
+Requests of the guest for these directories (status, method, path):
+  200 GET /rig/body/
+  200 GET /rig/body/py3-atspi-2.58.2.tgz
+  200 GET /rig/genuine/
+  200 GET /rig/genuine/py3-atspi-2.58.2.tgz
+  200 GET /rig/header/
+  200 GET /rig/header/py3-atspi-2.58.2.tgz
+  200 GET /rig/header/
+  200 GET /rig/header/py3-atspi-2.58.2.tgz
+  200 GET /rig/genuine/
+  200 GET /rig/genuine/py3-atspi-2.58.2.tgz
+
+Output of the job in the guest (tamper.txt, through the second disk):
+  | package: py3-atspi
+  | --- state before: py3-atspi: installed; partial-py3-atspi: not present
+  | --- pkg_delete -I py3-atspi
+  | status 0
+  | --- state after delete: py3-atspi: not installed; partial-py3-atspi: not present
+  | --- signify -zV -t pkg -x body/py3-atspi-2.58.2.tgz >/dev/null
+  | status 4
+  | signify: signature mismatch
+  | --- state after signify body: py3-atspi: not installed; partial-py3-atspi: not present
+  | --- signify -zV -t pkg -x genuine/py3-atspi-2.58.2.tgz >/dev/null
+  | status 0
+  | --- state after signify genuine: py3-atspi: not installed; partial-py3-atspi: not present
+  | --- signify -zV -t pkg -x header/py3-atspi-2.58.2.tgz >/dev/null
+  | status 1
+  | signify: signature verification failed
+  | --- state after signify header: py3-atspi: not installed; partial-py3-atspi: not present
+  | --- PKG_PATH=http://10.0.2.100/rig/header/ pkg_add -I -v py3-atspi
+  | py3-atspi-2.58.2 (processing)
+  | http://10.0.2.100/rig/header/py3-atspi-2.58.2.tgz: signify: signature verification failed
+  | Couldn't install py3-atspi-2.58.2
+  | status 1
+  | --- state after add header: py3-atspi: not installed; partial-py3-atspi: not present
+  | --- PKG_PATH=http://10.0.2.100/rig/genuine/ pkg_add -I -v py3-atspi
+  | py3-atspi-2.58.2 (processing)
+  | py3-atspi-2.58.2 (extracting)
+  | py3-atspi-2.58.2 (skipping)
+  | py3-atspi-2.58.2 (installing)
+  | Adding py3-atspi-2.58.2
+  | status 0
+  | --- state after add genuine: py3-atspi: installed; partial-py3-atspi: not present
+
+Result: as expected

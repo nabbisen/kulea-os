@@ -1,0 +1,44 @@
+pkg_add and a changed package file (VT-032, step 2, review R-3)
+
+Run: vt032-g-tamper-2, guest vt032-g with snapshot.
+Package file: py3-atspi-2.58.2.tgz, 102134 bytes, from the local copy.
+  SHA-256 (base64), unchanged: Tv8EX7/3tnNqzB0BK3OuvXM76j364eKmpmj4dC2lApg= (agrees with the signed list)
+  SHA-256 (base64), changed:   PAGBPY/xR6vB6vPYJGUnT9Iw0FayF4fqQT3WGmw5a18=
+  changed byte: offset 76600 (three quarters of the length), 0xd5 -> 0x2a
+The host did not unpack either file. Both were offered in directories of their
+own below served/rig/, with a listing, and removed after the run.
+
+Requests of the guest for the two directories (status, method, path):
+  200 GET /rig/tamper/
+  200 GET /rig/tamper/py3-atspi-2.58.2.tgz
+  200 GET /rig/genuine/
+  200 GET /rig/genuine/py3-atspi-2.58.2.tgz
+
+Output of the job in the guest (tamper.txt, through the second disk):
+  | package: py3-atspi
+  | --- before: installed
+  | --- pkg_delete py3-atspi
+  | status 0
+  | --- after pkg_delete: not installed
+  | --- PKG_PATH=http://10.0.2.100/rig/tamper/ pkg_add -I -v py3-atspi
+  | py3-atspi-2.58.2 (processing)
+  | Ustar [http://10.0.2.100/rig/tamper/py3-atspi-2.58.2.tgz][lib/python3.14/site-packages/pyatspi/__pycache__/value.cpython-314.pyc]: Premature end of archive
+  | pkg_add: Installation of py3-atspi-2.58.2 failed, partial installation recorded as partial-py3-atspi-2.58.2
+  | py3-atspi-2.58.2 (extracting)
+  | Adjusting sha for /usr/local/lib/python3.14/site-packages/pyatspi/__pycache__/value.cpython-314.pyc from aCfpa0cfK/WDM2qapcXkW8aHvuGQO91cEammkO52EL0= to 47DEQpj8HBSa+/TImW+5JCeuQeRkm5NMpJWZG3hSuFU=
+  | status 1
+  | --- after the changed file: not installed
+  | --- PKG_PATH=http://10.0.2.100/rig/genuine/ pkg_add -I -v py3-atspi
+  | py3-atspi-2.58.2 (processing)
+  | partial-py3-atspi-2.58.2->py3-atspi-2.58.2 (processing)
+  | partial-py3-atspi-2.58.2 (hashing)
+  | py3-atspi-2.58.2 (tieing)
+  | py3-atspi-2.58.2 (extracting)
+  | py3-atspi-2.58.2 (skipping)
+  | partial-py3-atspi-2.58.2 (deleting)
+  | py3-atspi-2.58.2 (installing)
+  | Adding partial-py3-atspi-2.58.2->py3-atspi-2.58.2
+  | status 0
+  | --- after the unchanged file: installed
+
+Result: the changed file was refused and the package was not installed; the unchanged file was installed

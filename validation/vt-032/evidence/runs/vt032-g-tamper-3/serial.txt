@@ -1,0 +1,50 @@
+BdsDxe: loading Boot0005 "OpenBSD" from HD(1,GPT,A678216C-FCE0-4545-A923-D573CF9287C8,0x40,0x82000)/\EFI\OPENBSD\BOOTX64.EFI
+BdsDxe: starting Boot0005 "OpenBSD" from HD(1,GPT,A678216C-FCE0-4545-A923-D573CF9287C8,0x40,0x82000)/\EFI\OPENBSD\BOOTX64.EFI
+probing: pc0 com0 mem[640K 7M 24K 2014M 19M 32K 2048M]
+disk: hd0
+>> OpenBSD/amd64 BOOTX64 3.71
+boot> 
+booting hd0a:/bsd: 23201717+4830232+459968+0+1392640 [2132597+137+1572048+1266956]=0x2140128
+entry point at 0x1001000
+RIGSIGNAL start-complete
+RIGFILE in ae19a4f961be550f23cf243bbcafec951e20bc17a3c2a09c1239fe364b984d2d job.sh
+RIGFILE in d27f85ced81b8ba3d3d3e46828b98b09f6d9388032ba0acbe19f7f557f21ad75 package
+RIGFILE in 8057e1e062cf214887ead70c2058587909c4e45e3c6e09e00c2526de3bfa29c0 plan
+RIGSIGNAL job-received
+RIGSIGNAL signed-in tester
+RIGSIGNAL session-ready
+RIGSIGNAL job-start
+=== job begin
+package: py3-atspi
+--- state before: py3-atspi: installed; partial-py3-atspi: not present
+--- pkg_delete -I py3-atspi
+status 0
+--- state after delete: py3-atspi: not installed; partial-py3-atspi: not present
+--- signify -zV -t pkg -x body/py3-atspi-2.58.2.tgz >/dev/null
+status 4
+signify: signature mismatch
+--- state after signify body: py3-atspi: not installed; partial-py3-atspi: not present
+--- signify -zV -t pkg -x genuine/py3-atspi-2.58.2.tgz >/dev/null
+status 0
+--- state after signify genuine: py3-atspi: not installed; partial-py3-atspi: not present
+--- signify -zV -t pkg -x header/py3-atspi-2.58.2.tgz >/dev/null
+status 1
+signify: signature verification failed
+--- state after signify header: py3-atspi: not installed; partial-py3-atspi: not present
+--- PKG_PATH=http://10.0.2.100/rig/header/ pkg_add -I -v py3-atspi
+py3-atspi-2.58.2 (processing)
+http://10.0.2.100/rig/header/py3-atspi-2.58.2.tgz: signify: signature verification failed
+Couldn't install py3-atspi-2.58.2
+status 1
+--- state after add header: py3-atspi: not installed; partial-py3-atspi: not present
+--- PKG_PATH=http://10.0.2.100/rig/genuine/ pkg_add -I -v py3-atspi
+py3-atspi-2.58.2 (processing)
+py3-atspi-2.58.2 (extracting)
+py3-atspi-2.58.2 (skipping)
+py3-atspi-2.58.2 (installing)
+Adding py3-atspi-2.58.2
+status 0
+--- state after add genuine: py3-atspi: installed; partial-py3-atspi: not present
+RIGFILE out 15d7a7f39cc71c8ee4bd4360fcccf16ee6233e26a34e8f3a665ed20bbe1f4a56 tamper.txt
+=== job end 0
+RIGSIGNAL job-end 0

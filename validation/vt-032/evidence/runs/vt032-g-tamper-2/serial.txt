@@ -1,0 +1,44 @@
+BdsDxe: loading Boot0005 "OpenBSD" from HD(1,GPT,A678216C-FCE0-4545-A923-D573CF9287C8,0x40,0x82000)/\EFI\OPENBSD\BOOTX64.EFI
+BdsDxe: starting Boot0005 "OpenBSD" from HD(1,GPT,A678216C-FCE0-4545-A923-D573CF9287C8,0x40,0x82000)/\EFI\OPENBSD\BOOTX64.EFI
+probing: pc0 com0 mem[640K 7M 24K 2014M 19M 32K 2048M]
+disk: hd0
+>> OpenBSD/amd64 BOOTX64 3.71
+boot> 
+booting hd0a:/bsd: 23201717+4830232+459968+0+1392640 [2132597+137+1572048+1266956]=0x2140128
+entry point at 0x1001000
+RIGSIGNAL start-complete
+RIGFILE in 71d5fcfe9388aba343e58640fdb4ccb0ffd8224ee3fe3d58dc5d680e76d019da job.sh
+RIGFILE in d27f85ced81b8ba3d3d3e46828b98b09f6d9388032ba0acbe19f7f557f21ad75 package
+RIGSIGNAL job-received
+RIGSIGNAL signed-in tester
+RIGSIGNAL session-ready
+RIGSIGNAL job-start
+=== job begin
+package: py3-atspi
+--- before: installed
+--- pkg_delete py3-atspi
+status 0
+--- after pkg_delete: not installed
+--- PKG_PATH=http://10.0.2.100/rig/tamper/ pkg_add -I -v py3-atspi
+py3-atspi-2.58.2 (processing)
+Ustar [http://10.0.2.100/rig/tamper/py3-atspi-2.58.2.tgz][lib/python3.14/site-packages/pyatspi/__pycache__/value.cpython-314.pyc]: Premature end of archive
+pkg_add: Installation of py3-atspi-2.58.2 failed, partial installation recorded as partial-py3-atspi-2.58.2
+py3-atspi-2.58.2 (extracting)
+Adjusting sha for /usr/local/lib/python3.14/site-packages/pyatspi/__pycache__/value.cpython-314.pyc from aCfpa0cfK/WDM2qapcXkW8aHvuGQO91cEammkO52EL0= to 47DEQpj8HBSa+/TImW+5JCeuQeRkm5NMpJWZG3hSuFU=
+status 1
+--- after the changed file: not installed
+--- PKG_PATH=http://10.0.2.100/rig/genuine/ pkg_add -I -v py3-atspi
+py3-atspi-2.58.2 (processing)
+partial-py3-atspi-2.58.2->py3-atspi-2.58.2 (processing)
+partial-py3-atspi-2.58.2 (hashing)
+py3-atspi-2.58.2 (tieing)
+py3-atspi-2.58.2 (extracting)
+py3-atspi-2.58.2 (skipping)
+partial-py3-atspi-2.58.2 (deleting)
+py3-atspi-2.58.2 (installing)
+Adding partial-py3-atspi-2.58.2->py3-atspi-2.58.2
+status 0
+--- after the unchanged file: installed
+RIGFILE out c88e1dc826897666ff9160930fe703232382c3d241ee69aada2fdf78590742be tamper.txt
+=== job end 0
+RIGSIGNAL job-end 0

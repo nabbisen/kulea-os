@@ -1,0 +1,33 @@
+BdsDxe: loading Boot0005 "OpenBSD" from HD(1,GPT,A678216C-FCE0-4545-A923-D573CF9287C8,0x40,0x82000)/\EFI\OPENBSD\BOOTX64.EFI
+BdsDxe: starting Boot0005 "OpenBSD" from HD(1,GPT,A678216C-FCE0-4545-A923-D573CF9287C8,0x40,0x82000)/\EFI\OPENBSD\BOOTX64.EFI
+probing: pc0 com0 mem[640K 7M 24K 2014M 19M 32K 2048M]
+disk: hd0
+>> OpenBSD/amd64 BOOTX64 3.71
+boot> 
+booting hd0a:/bsd: 23201717+4830232+459968+0+1392640 [2132597+137+1572048+1266956]=0x2140128
+entry point at 0x1001000
+RIGSIGNAL start-complete
+RIGFILE in 7a58393249d28ff7dcb1954de0668fecadc8c6c8d1bd08e5c989b996a5c08f1f job.sh
+RIGFILE in 951dbdfd2434404c2c5387a5f554e866a4ced1dc289a8e25ab314b7ab85b5cda package
+RIGSIGNAL job-received
+RIGSIGNAL signed-in tester
+RIGSIGNAL session-ready
+RIGSIGNAL job-start
+=== job begin
+package: mousepad
+--- before: installed
+--- pkg_delete mousepad
+can't delete mousepad-0.7.0 without deleting xfce-4.20.0p0
+status 1
+--- after pkg_delete: installed
+--- PKG_PATH=http://10.0.2.100/rig/tamper/ pkg_add -I -v mousepad
+mousepad-0.7.0 (processing)
+status 0
+--- after the changed file: installed
+--- PKG_PATH=http://10.0.2.100/rig/genuine/ pkg_add -I -v mousepad
+mousepad-0.7.0 (processing)
+status 0
+--- after the unchanged file: installed
+RIGFILE out 2668bb6a0dcb2bd0800e11c154003a094674bc9c272bc0df977f5a257d1d7636 tamper.txt
+=== job end 0
+RIGSIGNAL job-end 0
