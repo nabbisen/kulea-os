@@ -1,6 +1,6 @@
 # RFC 002 — Classification of the installed objects that no file set contains
 
-**Status.** Proposed
+**Status.** Accepted
 **Tracks.** Validation task VT-044 (KOS-PMG-04, section 3.6), in the first group of Phase 1. Related decision: ADR-0001 (Accepted). Related requirement: NFR-CMP-001.
 **Touches.** The new directory `validation/vt-044/`. After the review of the record: KOS-ARC-02, section 3.2, and the header of ADR-0001 (section 14).
 
@@ -194,3 +194,4 @@ One Handoff, H-002-01, in `handoffs/002-objects-outside-the-file-sets/`. It depe
 | Date | Change |
 |---|---|
 | 2026-12-10 | Proposed. |
+| 2026-12-10 | Accepted by the project owner. Moved to `accepted/`. |
