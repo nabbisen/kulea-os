@@ -4,11 +4,11 @@
 |---|---|
 | Task | VT-032 ([KOS-PMG-04](../../docs/src/project/backlog.md), section 3) |
 | RFC and Handoff | [RFC 001](../../rfcs/accepted/001-validation-environment-and-baseline-facts.md); [H-001-01](../../rfcs/handoffs/001-validation-environment-and-baseline-facts/H-001-01-work-area-and-installation-rig.md) (step 1 of 3); [H-001-04](../../rfcs/handoffs/001-validation-environment-and-baseline-facts/H-001-04-graphical-session.md) (step 2, part 1, with the changes of its review) |
-| Date | Step 1: 2026-12-09. The times in the evidence are UTC, from 2026-12-08 23:09 to 2026-12-09 02:00. Step 2, part 1: 2026-12-10, runs from 00:38 to 02:14 UTC. Changes of its review: 2026-12-10, runs from 03:42 to 05:06 UTC and from 10:47 to 10:55 UTC; test of the changed guard on the host at 12:38 UTC. |
+| Date | Step 1: 2026-12-09. The times in the evidence are UTC, from 2026-12-08 23:09 to 2026-12-09 02:00. Step 2, part 1: 2026-12-10, runs from 00:38 to 02:14 UTC. Changes of its review: 2026-12-10, runs from 03:42 to 05:06 UTC and from 10:47 to 10:55 UTC; test of the changed guard on the host at 12:38 UTC. Part 2: 2026-12-10, runs from 12:40 UTC. |
 | Baseline release | OpenBSD 8.0, amd64, as released. No patch is applied. |
 | Carried out by | Step 1: the architecture role, in place of the developer role, on the instruction of the project owner of 2026-12-09. Step 2: the implementation and testing role. |
 | State | In progress |
-| Result | Partly confirmed. Step 1 is complete. Of step 2 (H-001-04), part 1 is complete with the changes of its review; part 2 is not started. Step 3 (H-001-05) is not started. |
+| Result | Partly confirmed. Step 1 is complete. Of step 2 (H-001-04), part 1 is complete with the changes of its review; of part 2, WP-8 is done and the rest is in progress. Step 3 (H-001-05) is not started. |
 
 ## 1. Question
 
@@ -61,7 +61,7 @@ The processor count, the memory size, the disk size, and the processor model are
 - **Display device.** `-device VGA,vgamem_mb=4` instead of `-device VGA`, on the decision of the architecture role (question 01, C-12). With 4 MB of video memory, the largest mode that the firmware offers is 1360 by 768, and the boot loader takes it (O-28, O-29). The guest needs no `/etc/boot.conf`. The guests `vt032-s` and `vt032-c` were installed before the decision, with `-device VGA`.
 - The variable `KULEA_RIG_DISPLAY` names another display device. Only `75-display.py` sets it. The device keeps its place in the command line, so the other devices keep their addresses on the PCI bus.
 - The option `transfer` attaches `RUNDIR/transfer.img` as a second virtio block device after all other devices. It is written also with `snapshot` (`snapshot=off` for this drive), so that results reach the host.
-- For part 2, and not used in part 1: the variable `KULEA_RIG_MEMORY` (memory in MB, 4096 when it is not set), the option `audio-out` (the audio back end writes `RUNDIR/audio.wav`), the option `second-disk` (a second disk image `NAME-second.qcow2`), and the variable `KULEA_RIG_EXTRA` (further device options). `40-install.py` takes the disk size from `KULEA_RIG_DISK_SIZE` (40G when it is not set) and creates a second disk with `KULEA_RIG_SECOND_DISK`.
+- For part 2, and not used in part 1: the variable `KULEA_RIG_MEMORY` (memory in MB, 4096 when it is not set), the option `audio-out` (the audio back end writes `RUNDIR/audio.wav`), the option `second-disk` (a second disk image `NAME-second.qcow2`), and the variable `KULEA_RIG_EXTRA` (further device options). The option `writethrough` (part 2, O-46) opens the target disk with `cache=writethrough`. `40-install.py` takes the disk size from `KULEA_RIG_DISK_SIZE` (40G when it is not set) and creates a second disk with `KULEA_RIG_SECOND_DISK`.
 
 | Guest | What it is |
 |---|---|
@@ -204,6 +204,23 @@ python3 validation/vt-032/88-start-pause.py --evidence vt032-g-installed
 The first four commands wrote the evidence of the runs before the decision on the display size. Their files were renamed afterwards, without a change of content: `session-observations-gop18.txt`, `atspi-runs-gop18.txt`, `packages-guest-vt032s.txt`, and `session-setup-vt032s.txt`. The two captures with 1440 by 900 pixels (`vt032-s-observe-2/desktop.png`, `vt032-s-atspi-4/atspi.png`) were removed after the decision, because the record no longer cites them. `82-atspi.py` wrote `atspi-runs.txt`, and `83-tamper.py` the files `package-tamper-*.txt`. `65-reach.py` wrote `reach-step2.txt` in the run `vt032-g-installed-reach-2`; the result of `vt032-s-reach` is kept as `reach-step2-vt032s.txt`.
 
 The runs of the package rounds, of the documentation, and of the setup are not copied whole: their serial output holds readme files and manual pages of the packages and of the release. `79-session-evidence.py` stores extracts.
+
+### 5.2 Step 2, part 2
+
+The guest of the runs on the text console is `vt032-t` (section 3). Every command runs under the changed guard (section 5.1).
+
+| Step | Command | What it does |
+|---|---|---|
+| 27 | `python3 validation/vt-032/86-power.py vt032-t WAY [REPETITIONS]`, with `WAY` `start` (control, 1), `kill` (3), `reset` (3), and `kill-writethrough` (3) | Removal of power at a chosen step (WP-8, O-46). Each repetition runs on a new overlay image of the recorded disk state. It writes `power.txt` from the runs with the current procedure files. The frames of the display are looked at, and `power-display.txt` is their transcription. |
+
+Typed lines of part 2: the sign-in as root, the retrieval line, and `sh /tmp/rig.sh`, as in part 1. After a removal of power, the rig types them only after the guest has written `RIGRC rc.local` on the serial port (O-46).
+
+The stored evidence of part 2 was written with:
+
+```
+python3 validation/vt-032/70-evidence.py $(cd .git-exclude/work/phase1/runs && \
+    ls -d vt032-t-power-* | sort -V) vt032-t-power-kill-12-restart/stopped.png
+```
 
 ## 6. Observations
 
@@ -381,6 +398,13 @@ Every run of step 2 is listed. Runs that are not stored are in the work area. Th
 | `vt032-g-reach-2` | `65-reach.py` after its change to design rule 1, by mistake on `vt032-g` after the setup. Failed: the sign-in as root went into the login window of `xenodm` (O-43), and no checksum arrived. | Yes, with `failed.png` |
 | `vt032-g-installed-reach` | The same, on the installed state. Failed: a pause of the guard during the start ended the wait for the login prompt too early (O-44). | Yes, text only. Its capture shows the typed password of the test account and stays in the work area. |
 | `vt032-g-installed-start-pause-1` to `-3` | Stops of 30 seconds during the start, with the change of the rig (O-44) | Yes, text only, and `start-pause.txt` |
+| `vt032-t-power-kill-1` to `-3` (each with `-restart`) | Part 2, WP-8. `guest-power.sh` used `head -c`, which OpenBSD does not have, and wrote no data; it also set `set tty com0` in `/etc/boot.conf`. The restarts failed: the rig waited for `/etc/rc` on the serial port, which the guest wrote to the display (O-46). | Yes, text only |
+| `vt032-t-power-kill-4` to `-6`, `vt032-t-power-reset-1` to `-3` | The test file in `/var/tmp`, which is a link to `/tmp`; `/etc/rc` empties `/tmp` at every start, so no state of the file could be seen (O-46). The checks ran. | Yes, text only |
+| `vt032-t-power-start-1` | Control: a start of the recorded state without a removal of power | Yes, text only |
+| `vt032-t-power-kill-7` to `-9` | The test file in `/var`. The start stopped in the single-user shell; the rig took the still display for the login prompt and typed the sign-in and the retrieval line into that shell, without an effect (O-46) | Yes, text only. The captures show the typed password and stay in the work area. |
+| `vt032-t-power-reset-4` to `-6` | As `reset-7` to `-9`, without the line in `/etc/rc.local` | Yes, text only |
+| `vt032-t-power-kill-10`, `-11` | Failed in the first start by a fault of `rig.py`: a command to QEMU waited one second instead of 60 (O-46) | Yes, text only |
+| `vt032-t-power-kill-12` to `-14`, `vt032-t-power-reset-7` to `-9`, `vt032-t-power-kill-writethrough-1` to `-3` | The series of `power.txt` | Yes, text only, and `stopped.png` of `kill-12-restart` |
 | `vt032-g-installed-reach-2` | `65-reach.py` with the change of the rig: the result of step 1 (O-43) | Yes, and `reach-step2.txt` |
 | `vt032-g-tamper-1` to `-3` | The check of signatures with a changed package file (O-42). Run 1 did not test the check. | Yes, and `package-tamper-mousepad.txt`, `package-tamper-body.txt`, `package-tamper-header.txt` |
 
@@ -588,6 +612,19 @@ What was read in the sources of OpenBSD 8.0 by the architecture role, and what w
 - **The guard before the change** (commit `138c14b`, copy in the work area), as a check that the test can fail: the case `outside` failed. The guard read every 5 seconds, and after the outside `SIGCONT` the program ran until the guard continued the group, 7.46 seconds later. The case `guard` passed.
 - **The evidence of VT-027.** After the change, `sh validation/vt-027/98-evidence.sh` completed and changed no committed file.
 
+### 6.14 Removal of power (part 2)
+
+**O-46. Removal of power at a chosen step** (`power.txt`, `power-display.txt`; step 27).
+
+- **The step.** `guest-power.sh` writes `/var/power-test` in chunks of 1 MiB, one each second, calls `sync(8)` after chunk 4, and prints `RIGSTEP N written` after each chunk. The rig removes power when it reads `RIGSTEP 8 written`, so 8 MiB were written and 4 MiB were followed by `sync`. In every run of the series the last step printed was 8.
+- **Where the start reports.** The kernel and `/etc/rc` of the installed guest write to the display, not to the serial port. In the first three runs, `set tty com0` in `/etc/boot.conf` did not change this; whether the boot loader read the file was not examined. The rig therefore stores every changed display from the removal to the login prompt, and the frames were looked at and transcribed (`power-display.txt`).
+- **Control.** A start of the recorded state without a removal: every filesystem `file system is clean; not checking`.
+- **`reset` (three of three alike).** The start checked the filesystems and repaired them without help: in `/usr` and `/var`, unreferenced files of the time of the recorded state were cleared, and counts and maps were salvaged; the other filesystems that the frames show (all but `/`, whose lines were not looked at) were marked clean. `/etc/rc` completed, and the kernel reported `WARNING: / was not properly unmounted`. The file had 4,194,304 bytes: chunks 1 to 4 equal to what was written, nothing after them. The four chunks before `sync` survived; the four after it were lost, without a partial chunk.
+- **`kill` (three of three alike).** The check of `/var` found the entry `/power-test` with an inode that was never allocated (`UNALLOCATED I=4 OWNER=root MODE=0`, `SIZE=0 MTIME=Jan 1 00:00 1970`) and ended with `UNEXPECTED INCONSISTENCY; RUN fsck_ffs MANUALLY` and `Automatic file system check failed; help!`. The start stopped at the prompt for a single-user shell. The filesystems before it that the capture shows (from `/home` on) were checked as with `reset`. The rig typed nothing, so the state of the file could not be read without a repair, which the test does not make.
+- **`kill-writethrough` (three of three alike).** The same as `kill`. With `cache=writethrough`, QEMU completes a write of the guest only after the image file holds it, so the loss of writes that QEMU had held when it was ended does not explain the result alone.
+- **What remains open.** After `reset` the inode of the file was on the disk with the size of the `sync`; after `kill` its directory entry was there and the inode was not. Whether the difference comes from the guest (writes still queued when QEMU ended), from QEMU with the overlay image (the qcow2 metadata of the run), or from something else was not determined. KOS-SEC-05, section 6.2, leaves to VT-032 "the configuration of the virtual disk under which the image holds the writes that the guest has completed". That configuration is not established: the overlay image with the default cache and with `cache=writethrough` gave the same result.
+- **Faults found on the way, each corrected and each run listed (section 6.5).** `head -c` is not in OpenBSD; `perl(1)` writes the chunks. `/var/tmp` is a link to `../tmp`, which `/etc/rc` empties (`clearing /tmp`); the file is now in `/var`. The rig took the prompt of the single-user shell for the login prompt and typed the sign-in into it; it now signs in only after the line `RIGRC rc.local`, which a line added to `/etc/rc.local` of the copy writes on the serial port (a stated change of the copy), and stores `stopped.png` and types nothing when the display stays unchanged for 60 seconds without it. A command to QEMU (`_read_message` in `rig.py`) returned after one second without an answer instead of waiting for its 60 seconds; this fault came with the change of section 10 of the review (O-44) and made two first starts fail. A run that passed never took that path. Tried on the host: an answer after 3 seconds arrives, and no answer ends the wait after its time.
+
 ## 7. Differences
 
 Differences from Handoff H-001-01, with the reason.
@@ -627,6 +664,13 @@ Differences that come from the review of part 1, with the reason.
 27. **Waits in a time without pauses.** `rig.py` and `desk.py` (section 5.1, item 5), after the failure of O-44, on the decision of the architecture role. `pause-helper.py` replaces the helper inside `78-typing.py` and is used by `88-start-pause.py`.
 28. **A change of the guard of VT-027.** `validation/vt-027/guard.py` was changed in two points, after O-44, on the decision of the architecture role, and both make it stricter: it reads the temperature every second instead of every 5 seconds, and while it waits for its resume limit it stops the process group again at every reading (O-45). No limit, variable, or argument of the guard was changed or added. It is the only change of a file of `validation/vt-027/`; `98-evidence.sh` still changes no committed file. The runs of part 1 used the guard before the change, and the runs of part 2 use the changed guard.
 
+Differences from Handoff H-001-04, part 2, with the reason.
+
+29. **Removal of power: a control and a third way.** WP-8 asks for two ways. A start without a removal shows which messages come from the recorded state. `kill-writethrough` was added after the result of `kill`, to test whether the cache of the image explains it (O-46).
+30. **What the start reported, from the display.** WP-8 asks to record the check of the filesystems. It is on the display, so it is recorded from frames that a person looked at and transcribed, not from the serial port (O-46). The state of the file after `kill` was not read, because the start stopped before a sign-in and a repair would change what is examined.
+31. **Changes of the copy in the power test.** A line in `/etc/rc.local` and the file `/var/power-test`, on the overlay image of each run only.
+32. **A change of `rig.py`.** `_read_message` waits for its whole time again (O-46).
+
 ## 8. Limits
 
 1. **Audio.** The guest as defined has no audio device. Which audio device the rig uses is not decided. Only the codec `hda-duplex` and a back end without sound were tried with the High Definition Audio device. Why `azalia(4)` finds no codec is not established. No sound was played or recorded with any device.
@@ -660,6 +704,7 @@ Limits of step 2, part 1. Limits 2, 3, and 5 of step 1, and the transfer with a 
     - Comments in `rig.py` and `80-session.py`.
     - The three runs of `88-start-pause.py` used a helper inside the procedure that sent `SIGCONT` after 30 seconds without regard to the guard (O-44). Both procedures now start `pause-helper.py`; `78-typing.py` was not run again.
     - The runs of `vt032-s` were made before the changes of the review: without the watchdog of `atspi.sh`, without the processor line of `session/observe.sh`, and with S-1 in `guest-setup.sh`. The runs of `vt032-g` used the files with these changes.
+24. **Removal of power.** One chosen step, one file, one filesystem (`/var`), and the overlay image of a qcow2 disk. The difference between `kill` and `reset` is not explained, and the configuration of the virtual disk that KOS-SEC-05, section 6.2, asks for is not established (O-46). Until it is, a result of `kill` with the rig is a result of this configuration, not of a storage device.
 
 ## 9. Proposed consequences
 
@@ -699,5 +744,6 @@ No statement of a document was contradicted, except the audio row (C-1).
 | C-23 | KOS-ARC-06, section 10.1, item 2: a package `partial-NAME` shows an installation that `pkg_add` recorded as interrupted by a signal | O-42, run 2: after a refused file whose change lies in a later block, `pkg_add` recorded `partial-py3-atspi-2.58.2`, without an interruption | For the package handling of the product: a refused installation, not only an interrupted one, can leave a partial installation. "Not installed" is not "nothing on disk". The helper has to find a partial installation after every refused or interrupted installation and remove it with the repair of section 10.2. |
 | C-24 | C-16 and C-21, KOS-OPS-02, section 2.4: how the rig recognizes that a guest waits | O-44 | State in BL-012 that the rig measures its waits in a time without the pauses of the process group, and starts the interval of an unchanged display again after a pause. A program that stops the process group of a run for a test continues it only below the resume limit of the guard, and the guard stops the group again at every reading of its pause, so that its pause does not depend on the conduct of other programs (O-45). |
 | C-25 | KOS-ARC-04, section 4.2: the resources of the sign-in widget set `allowRootLogin` to false | O-43: with the default configuration of OpenBSD 8.0, a sign-in as root in the login window of `xenodm` gives root an X session. | Record that the default allows it, so the setting of the project is needed. Add to the acceptance tests that a sign-in as root in the login window is refused. |
+| C-26 | KOS-ARC-05, item 14 ("a check that cannot repair a filesystem ends in single-user mode"), and KOS-SEC-05, section 6.2 (the configuration of the virtual disk, established by VT-032) | O-46 | Record the observation for item 14: after a removal of power with `kill`, the start ended at the prompt for a single-user shell three of three times. Keep section 6.2 open: the configuration of the virtual disk is not established, and the next trial is a decision of the architecture role (review request). The fault-injection harness must recognize the single-user prompt and must not type a sign-in into it. |
 
 **Host operating system of the rig.** RFC 001, section 5.3, asks for a statement on the selection that ADR-0019 leaves to this task. Step 1 was established on a Linux host with KVM. The statement is made when steps 2 and 3 are complete. No OpenBSD host was examined in this step.

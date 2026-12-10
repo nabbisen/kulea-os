@@ -1,0 +1,50 @@
+BdsDxe: loading Boot0005 "OpenBSD" from HD(1,GPT,A678216C-FCE0-4545-A923-D573CF9287C8,0x40,0x82000)/\EFI\OPENBSD\BOOTX64.EFI
+BdsDxe: starting Boot0005 "OpenBSD" from HD(1,GPT,A678216C-FCE0-4545-A923-D573CF9287C8,0x40,0x82000)/\EFI\OPENBSD\BOOTX64.EFI
+probing: pc0 com0 mem[640K 7M 24K 2014M 19M 32K 2048M]
+disk: hd0
+>> OpenBSD/amd64 BOOTX64 3.71
+boot> 
+booting hd0a:/bsd: 23201717+4826129+459968+0+1392640 [2098860+137+1572048+1266956]=0x2136d60
+entry point at 0x1001000
+RIGSHA a441020bf7ac0ea821274cd760b27a6d192890785466fe80f504453922d23008
+=== guest-power begin
+RIGSTEP 0 sync
+RIGSTEP 1 written
+RIGSTEP 2 written
+RIGSTEP 3 written
+RIGSTEP 4 written, sync
+RIGSTEP 5 written
+RIGSTEP 6 written
+RIGSTEP 7 written
+RIGSTEP 8 written
+BdsDxe: loading Boot0005 "OpenBSD" from HD(1,GPT,A678216C-FCE0-4545-A923-D573CF9287C8,0x40,0x82000)/\EFI\OPENBSD\BOOTX64.EFI
+BdsDxe: starting Boot0005 "OpenBSD" from HD(1,GPT,A678216C-FCE0-4545-A923-D573CF9287C8,0x40,0x82000)/\EFI\OPENBSD\BOOTX64.EFI
+probing: pc0 com0 mem[640K 7M 24K 2014M 19M 32K 2048M]
+disk: hd0
+>> OpenBSD/amd64 BOOTX64 3.71
+boot> 
+booting hd0a:/bsd: 23205813+4826136+459968+0+1392640 [2128123+137+1572048+1266956]=0x213efb0
+entry point at 0x1001000
+RIGSHA f42059b9cc9e6ba20add29e63b978090082f3cc18376d7edb15e0554022046a8
+=== guest-power-check begin
+--- the file
+RIGSIZE none
+--- messages of the kernel about the filesystems
+sd0 at scsibus1 targ 0 lun 0: <VirtIO, Block Device, >
+sd0: 40960MB, 512 bytes/sector, 83886080 sectors
+root on sd0a (c2a570b48af14701.a) swap on sd0b dump on sd0b
+sd0 at scsibus1 targ 0 lun 0: <VirtIO, Block Device, >
+sd0: 40960MB, 512 bytes/sector, 83886080 sectors
+root on sd0a (c2a570b48af14701.a) swap on sd0b dump on sd0b
+WARNING: / was not properly unmounted
+--- mounted filesystems
+/dev/sd0a on / type ffs (local)
+/dev/sd0l on /home type ffs (local, nodev, nosuid)
+/dev/sd0d on /tmp type ffs (local, nodev, nosuid)
+/dev/sd0f on /usr type ffs (local, nodev)
+/dev/sd0g on /usr/X11R6 type ffs (local, nodev)
+/dev/sd0h on /usr/local type ffs (local, nodev, wxallowed)
+/dev/sd0k on /usr/obj type ffs (local, nodev, nosuid)
+/dev/sd0j on /usr/src type ffs (local, nodev, nosuid)
+/dev/sd0e on /var type ffs (local, nodev, nosuid)
+=== guest-power-check end 0

@@ -1,0 +1,39 @@
+BdsDxe: loading Boot0005 "OpenBSD" from HD(1,GPT,A678216C-FCE0-4545-A923-D573CF9287C8,0x40,0x82000)/\EFI\OPENBSD\BOOTX64.EFI
+BdsDxe: starting Boot0005 "OpenBSD" from HD(1,GPT,A678216C-FCE0-4545-A923-D573CF9287C8,0x40,0x82000)/\EFI\OPENBSD\BOOTX64.EFI
+probing: pc0 com0 mem[640K 7M 24K 2014M 19M 32K 2048M]
+disk: hd0
+>> OpenBSD/amd64 BOOTX64 3.71
+boot> 
+booting hd0a:/bsd: 23201717+4826129+459968+0+1392640 [2098860+137+1572048+1266956]=0x2136d60
+entry point at 0x1001000
+RIGSHA c3887d0968dc1f1248756dd44ffc631867901ba1e811b081beb707eaea30bf9b
+=== guest-power begin
+--- /etc/boot.conf before
+cat: /etc/boot.conf: No such file or directory
+--- /etc/boot.conf after
+set tty com0
+RIGSTEP 0 boot.conf written, sync
+head: unknown option -- c
+usage: head [-count | -n count] [file ...]
+RIGSTEP 1 written
+head: unknown option -- c
+usage: head [-count | -n count] [file ...]
+RIGSTEP 2 written
+head: unknown option -- c
+usage: head [-count | -n count] [file ...]
+RIGSTEP 3 written
+head: unknown option -- c
+usage: head [-count | -n count] [file ...]
+RIGSTEP 4 written, sync
+head: unknown option -- c
+usage: head [-count | -n count] [file ...]
+RIGSTEP 5 written
+head: unknown option -- c
+usage: head [-count | -n count] [file ...]
+RIGSTEP 6 written
+head: unknown option -- c
+usage: head [-count | -n count] [file ...]
+RIGSTEP 7 written
+head: unknown option -- c
+usage: head [-count | -n count] [file ...]
+RIGSTEP 8 written

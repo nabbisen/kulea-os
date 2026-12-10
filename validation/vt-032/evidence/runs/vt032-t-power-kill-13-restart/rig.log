@@ -1,0 +1,6 @@
+     0.0s  QEMU started: 30-guest.sh RUNDIR DISK
+     1.2s  event RTC_CHANGE {"offset": 0, "qom-path": "/machine/unattached/device[4]/rtc"}
+    76.7s  frames stored: 11; no signal of /etc/rc.local, and the display unchanged for 60 s: the start stopped, nothing is typed
+    76.7s  display captured: stopped.png
+    76.7s  event SHUTDOWN {"guest": false, "reason": "host-qmp-quit"}
+    76.8s  QEMU ended

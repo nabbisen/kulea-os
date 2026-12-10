@@ -231,7 +231,7 @@ class Guest:
             try:
                 data = self.sock.recv(65536)
             except socket.timeout:
-                return None
+                continue        # poll again until the deadline
             if not data:
                 raise RigError("QEMU closed the control socket")
             self.buffer += data

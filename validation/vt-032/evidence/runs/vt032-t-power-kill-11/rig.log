@@ -1,0 +1,6 @@
+     0.0s  QEMU started: 30-guest.sh RUNDIR DISK
+     1.2s  event RTC_CHANGE {"offset": 0, "qom-path": "/machine/unattached/device[4]/rtc"}
+    14.3s  event NIC_RX_FILTER_CHANGED {"path": "/machine/peripheral-anon/device[3]/virtio-backend"}
+    32.4s  FAILED: no answer to screendump after 60 s
+    32.5s  display captured: failed.png
+    32.7s  QEMU ended

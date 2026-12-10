@@ -1,0 +1,103 @@
+Removal of power at a chosen step (VT-032, step 2, WP-8)
+
+Guest vt032-t; each repetition on a new overlay image of its recorded disk state.
+Chosen step: the line "RIGSTEP 8 written" of guest-power.sh. The program wrote
+chunks of 1 MiB, one each second, and called sync(8) after chunk 4.
+Runs vt032-t-power-kill-1 to -11 and -reset-1 to -6 are not listed: earlier forms of the
+programs wrote no data or wrote it to /var/tmp, and kill-10 and -11 failed by a
+fault of the rig (record, O-46).
+start: control, no removal of power; frames from the start of QEMU.
+kill: QEMU ended with SIGKILL, then started again (run RUN-restart).
+reset: system_reset over QMP; the same QEMU process started the guest again.
+kill-writethrough: as kill, with the target disk in the mode writethrough.
+
+Way: start
+vt032-t-power-start-1: no removal of power
+  frames of the display from the start to the login prompt: 14 (runs/vt032-t-power-start-1/frames, work area; the check of the filesystems is transcribed in power-display.txt)
+  file after the restart: size none
+  check: ended with status 0
+  messages of the kernel about the filesystems after the restart:
+    | sd0 at scsibus1 targ 0 lun 0: <VirtIO, Block Device, >
+    | sd0: 40960MB, 512 bytes/sector, 83886080 sectors
+    | root on sd0a (c2a570b48af14701.a) swap on sd0b dump on sd0b
+
+Way: kill
+vt032-t-power-kill-12: last step printed before the removal: 8
+  frames of the display from the removal to the login prompt: 11 (runs/vt032-t-power-kill-12-restart/frames, work area; the check of the filesystems is transcribed in power-display.txt)
+  file after the restart: size not reported
+  signal of /etc/rc.local after the removal: no; the start stopped (stopped.png, work area)
+  check: not run
+vt032-t-power-kill-13: last step printed before the removal: 8
+  frames of the display from the removal to the login prompt: 11 (runs/vt032-t-power-kill-13-restart/frames, work area; the check of the filesystems is transcribed in power-display.txt)
+  file after the restart: size not reported
+  signal of /etc/rc.local after the removal: no; the start stopped (stopped.png, work area)
+  check: not run
+vt032-t-power-kill-14: last step printed before the removal: 8
+  frames of the display from the removal to the login prompt: 12 (runs/vt032-t-power-kill-14-restart/frames, work area; the check of the filesystems is transcribed in power-display.txt)
+  file after the restart: size not reported
+  signal of /etc/rc.local after the removal: no; the start stopped (stopped.png, work area)
+  check: not run
+
+Way: reset
+vt032-t-power-reset-7: last step printed before the removal: 8
+  frames of the display from the removal to the login prompt: 13 (runs/vt032-t-power-reset-7/frames, work area; the check of the filesystems is transcribed in power-display.txt)
+  file after the restart: size 4194304
+  chunks: 1-4 same, 5-16 missing
+  bytes other than zero after the last complete chunk: 0
+  signal of /etc/rc.local after the removal: yes
+  check: ended with status 0
+  messages of the kernel about the filesystems after the restart:
+    | sd0 at scsibus1 targ 0 lun 0: <VirtIO, Block Device, >
+    | sd0: 40960MB, 512 bytes/sector, 83886080 sectors
+    | root on sd0a (c2a570b48af14701.a) swap on sd0b dump on sd0b
+    | sd0 at scsibus1 targ 0 lun 0: <VirtIO, Block Device, >
+    | sd0: 40960MB, 512 bytes/sector, 83886080 sectors
+    | root on sd0a (c2a570b48af14701.a) swap on sd0b dump on sd0b
+    | WARNING: / was not properly unmounted
+vt032-t-power-reset-8: last step printed before the removal: 8
+  frames of the display from the removal to the login prompt: 14 (runs/vt032-t-power-reset-8/frames, work area; the check of the filesystems is transcribed in power-display.txt)
+  file after the restart: size 4194304
+  chunks: 1-4 same, 5-16 missing
+  bytes other than zero after the last complete chunk: 0
+  signal of /etc/rc.local after the removal: yes
+  check: ended with status 0
+  messages of the kernel about the filesystems after the restart:
+    | sd0 at scsibus1 targ 0 lun 0: <VirtIO, Block Device, >
+    | sd0: 40960MB, 512 bytes/sector, 83886080 sectors
+    | root on sd0a (c2a570b48af14701.a) swap on sd0b dump on sd0b
+    | sd0 at scsibus1 targ 0 lun 0: <VirtIO, Block Device, >
+    | sd0: 40960MB, 512 bytes/sector, 83886080 sectors
+    | root on sd0a (c2a570b48af14701.a) swap on sd0b dump on sd0b
+    | WARNING: / was not properly unmounted
+vt032-t-power-reset-9: last step printed before the removal: 8
+  frames of the display from the removal to the login prompt: 13 (runs/vt032-t-power-reset-9/frames, work area; the check of the filesystems is transcribed in power-display.txt)
+  file after the restart: size 4194304
+  chunks: 1-4 same, 5-16 missing
+  bytes other than zero after the last complete chunk: 0
+  signal of /etc/rc.local after the removal: yes
+  check: ended with status 0
+  messages of the kernel about the filesystems after the restart:
+    | sd0 at scsibus1 targ 0 lun 0: <VirtIO, Block Device, >
+    | sd0: 40960MB, 512 bytes/sector, 83886080 sectors
+    | root on sd0a (c2a570b48af14701.a) swap on sd0b dump on sd0b
+    | sd0 at scsibus1 targ 0 lun 0: <VirtIO, Block Device, >
+    | sd0: 40960MB, 512 bytes/sector, 83886080 sectors
+    | root on sd0a (c2a570b48af14701.a) swap on sd0b dump on sd0b
+    | WARNING: / was not properly unmounted
+
+Way: kill-writethrough
+vt032-t-power-kill-writethrough-1: last step printed before the removal: 8
+  frames of the display from the removal to the login prompt: 11 (runs/vt032-t-power-kill-writethrough-1-restart/frames, work area; the check of the filesystems is transcribed in power-display.txt)
+  file after the restart: size not reported
+  signal of /etc/rc.local after the removal: no; the start stopped (stopped.png, work area)
+  check: not run
+vt032-t-power-kill-writethrough-2: last step printed before the removal: 8
+  frames of the display from the removal to the login prompt: 11 (runs/vt032-t-power-kill-writethrough-2-restart/frames, work area; the check of the filesystems is transcribed in power-display.txt)
+  file after the restart: size not reported
+  signal of /etc/rc.local after the removal: no; the start stopped (stopped.png, work area)
+  check: not run
+vt032-t-power-kill-writethrough-3: last step printed before the removal: 8
+  frames of the display from the removal to the login prompt: 11 (runs/vt032-t-power-kill-writethrough-3-restart/frames, work area; the check of the filesystems is transcribed in power-display.txt)
+  file after the restart: size not reported
+  signal of /etc/rc.local after the removal: no; the start stopped (stopped.png, work area)
+  check: not run

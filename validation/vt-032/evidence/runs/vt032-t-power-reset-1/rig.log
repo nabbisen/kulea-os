@@ -1,0 +1,26 @@
+     0.0s  QEMU started: 30-guest.sh RUNDIR DISK
+     1.2s  event RTC_CHANGE {"offset": 0, "qom-path": "/machine/unattached/device[4]/rtc"}
+    14.3s  event NIC_RX_FILTER_CHANGED {"path": "/machine/peripheral-anon/device[3]/virtio-backend"}
+    46.5s  display unchanged since 26.3s: login prompt
+    46.5s  keys: 'root\n'
+    48.9s  keys: '(password of root)'
+    55.3s  program guest-power.sh offered, SHA-256 a441020bf7ac0ea821274cd760b27a6d192890785466fe80f504453922d23008
+    55.3s  keys: 'ftp -Vo /tmp/rig.sh http://10.0.2.100/rig/guest-power.sh&&echo RIGSHA $(sha256 -q /tmp/rig.sh)>/dev/cua00\n'
+    65.8s  checksum of guest-power.sh in the guest agrees
+    65.8s  keys: 'sh /tmp/rig.sh\n'
+    75.1s  event RESET {"guest": false, "reason": "host-qmp-system-reset"}
+    75.1s  step 8 seen: power removed, system_reset
+    76.1s  event RTC_CHANGE {"offset": 0, "qom-path": "/machine/unattached/device[4]/rtc"}
+   121.5s  display unchanged since 101.3s: login prompt after the restart
+   121.5s  frames stored from the removal of power to the login prompt: 13
+   121.5s  keys: 'root\n'
+   123.9s  keys: '(password of root)'
+   130.3s  program guest-power-check.sh offered, SHA-256 f42059b9cc9e6ba20add29e63b978090082f3cc18376d7edb15e0554022046a8
+   130.3s  keys: 'ftp -Vo /tmp/rig.sh http://10.0.2.100/rig/guest-power-check.sh&&echo RIGSHA $(sha256 -q /tmp/rig.sh)>/dev/cua00\n'
+   141.3s  checksum of guest-power-check.sh in the guest agrees
+   141.3s  keys: 'sh /tmp/rig.sh\n'
+   142.5s  program guest-power-check ended with status 0
+   142.5s  event POWERDOWN {}
+   154.8s  event RTC_CHANGE {"offset": -1, "qom-path": "/machine/unattached/device[4]/rtc"}
+   155.4s  event SHUTDOWN {"guest": true, "reason": "guest-shutdown"}
+   155.4s  QEMU ended

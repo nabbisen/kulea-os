@@ -1,0 +1,10 @@
+     0.0s  QEMU started: 30-guest.sh RUNDIR DISK
+    54.5s  pause detected (SIGCONT): 51.3 s since the poll before, not counted
+   189.1s  pause detected (SIGCONT): 130.5 s since the poll before, not counted
+   524.8s  pause detected (SIGCONT): 53.7 s since the poll before, not counted
+  1135.9s  FAILED: no line '^starting local daemons:' on the serial port within 900 s
+  1135.9s  event RTC_CHANGE {"offset": -1, "qom-path": "/machine/unattached/device[4]/rtc"}
+  1135.9s  event NIC_RX_FILTER_CHANGED {"path": "/machine/peripheral-anon/device[3]/virtio-backend"}
+  1135.9s  display captured: failed.png
+  1135.9s  event SHUTDOWN {"guest": false, "reason": "host-qmp-quit"}
+  1136.0s  QEMU ended

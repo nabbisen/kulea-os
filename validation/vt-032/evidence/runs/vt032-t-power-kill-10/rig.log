@@ -1,0 +1,8 @@
+     0.0s  QEMU started: 30-guest.sh RUNDIR DISK
+     1.2s  event RTC_CHANGE {"offset": 0, "qom-path": "/machine/unattached/device[4]/rtc"}
+    14.3s  event NIC_RX_FILTER_CHANGED {"path": "/machine/peripheral-anon/device[3]/virtio-backend"}
+    31.3s  pause detected (SIGCONT): 8.0 s since the poll before, not counted
+    31.3s  the interval of an unchanged display starts again: login prompt
+    39.4s  FAILED: no answer to screendump after 60 s
+    39.6s  display captured: failed.png
+    39.7s  QEMU ended

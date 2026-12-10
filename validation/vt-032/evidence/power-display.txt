@@ -1,0 +1,71 @@
+Removal of power: what the start reported on the display (VT-032, step 2, WP-8)
+
+The kernel and /etc/rc of the guest report the check of the filesystems on
+the display, not on the serial port (record, O-46). 86-power.py stores the
+frames of the display from the removal of power (or, for the control, from
+the start of QEMU) to the login prompt in the work area. This file is a
+transcription of those frames by the implementation and testing role, who
+looked at the frames named below. Only the frames named were looked at; a
+line that scrolled away before them is not transcribed. One capture is
+committed: runs/vt032-t-power-kill-12-restart/stopped.png.
+
+Disk names: sd0a /, sd0d /tmp, sd0e /var, sd0f /usr, sd0g /usr/X11R6,
+sd0h /usr/local, sd0j /usr/src, sd0k /usr/obj, sd0l /home (mount(8) in the
+check of the runs). The label of every partition begins with the DUID
+c2a570b48af14701 of the disk, left out below.
+
+Control, no removal of power
+  vt032-t-power-start-1, frame 014 (login prompt):
+    Automatic boot in progress: starting file system checks.
+    sd0a, sd0l, sd0d, sd0f, sd0g, sd0h, sd0k, sd0j, sd0e:
+      file system is clean; not checking
+    then /etc/rc to the end: "starting local daemons: cron.", the date,
+    "login:".
+
+Way reset (system_reset; the same QEMU process)
+  vt032-t-power-reset-7, frames 009 to 013:
+    sd0l: MARKING FILE SYSTEM CLEAN (its line of counts is above frame 009)
+    sd0d: a line of counts and MARKING FILE SYSTEM CLEAN, no repair
+    sd0f: UNREF FILE I=51958 OWNER=root MODE=100444
+          SIZE=4084640 MTIME=Dec 10 03:45 2026 (CLEARED)
+          UNREF FILE I=414801 OWNER=root MODE=100444
+          SIZE=343616 MTIME=Dec 10 03:45 2026 (CLEARED)
+          FREE BLK COUNT(S) WRONG IN SUPERBLK (SALVAGED)
+          SUMMARY INFORMATION BAD (SALVAGED)
+          BLK(S) MISSING IN BIT MAPS (SALVAGED)
+          MARKING FILE SYSTEM CLEAN
+    sd0g, sd0h, sd0k, sd0j: a line of counts and MARKING FILE SYSTEM CLEAN, no repair
+    sd0e: UNREF FILE I=233290 OWNER=root MODE=100444
+          SIZE=11256 MTIME=Dec 10 03:45 2026 (CLEARED)
+          FREE BLK COUNT(S) WRONG IN SUPERBLK (SALVAGED)
+          SUMMARY INFORMATION BAD (SALVAGED)
+          BLK(S) MISSING IN BIT MAPS (SALVAGED)
+          171 files, MARKING FILE SYSTEM CLEAN
+    then /etc/rc to the end and "login:" (frame 013).
+  vt032-t-power-reset-8, frame 012: the same lines for sd0f, sd0g, sd0h,
+    sd0k, sd0j, and sd0e (sd0e: 173 files); /etc/rc continues.
+  vt032-t-power-reset-9, frame 011: the same lines for sd0f, sd0g, sd0h,
+    sd0k, sd0j, and sd0e (sd0e: 171 files); /etc/rc continues.
+
+Way kill (QEMU ended with SIGKILL, then started again)
+  vt032-t-power-kill-12-restart, -13-restart, -14-restart, stopped.png (the
+  last display; the rig typed nothing), the same lines in all three:
+    sd0l, sd0d: a line of counts and MARKING FILE SYSTEM CLEAN, no repair
+    sd0f: the same four kinds of line as in the way reset (the files
+          I=51958 and I=414801 of Dec 10 03:45 cleared), MARKING FILE
+          SYSTEM CLEAN
+    sd0g, sd0h, sd0k, sd0j: a line of counts and MARKING FILE SYSTEM CLEAN, no repair
+    sd0e: UNALLOCATED I=4 OWNER=root MODE=0
+          SIZE=0 MTIME=Jan 1 00:00 1970
+          NAME=/power-test
+          UNEXPECTED INCONSISTENCY; RUN fsck_ffs MANUALLY.
+    THE FOLLOWING FILE SYSTEM HAD AN UNEXPECTED INCONSISTENCY:
+            ffs: c2a570b48af14701.e (/var)
+    Automatic file system check failed; help!
+    Enter pathname of shell or RETURN for sh:
+
+Way kill-writethrough (as kill, the target disk with cache=writethrough)
+  vt032-t-power-kill-writethrough-1-restart, -2-restart, -3-restart,
+  stopped.png (the last display; the rig typed nothing): the same lines as
+  in the way kill, in all three, from sd0l to the prompt
+  "Enter pathname of shell or RETURN for sh:".

@@ -1,0 +1,13 @@
+     0.0s  QEMU started: 30-guest.sh RUNDIR DISK
+     1.2s  event RTC_CHANGE {"offset": 0, "qom-path": "/machine/unattached/device[4]/rtc"}
+    36.6s  display unchanged since 16.4s: login prompt after the restart
+    36.6s  frames stored from the removal of power to the login prompt: 11
+    36.6s  keys: 'root\n'
+    39.0s  keys: '(password of root)'
+    45.4s  program guest-power-check.sh offered, SHA-256 50a5c7883c8a4ba6fd58692e95fc98b29bf0da3408ff3ccbe5a698e484d4fba3
+    45.4s  keys: 'ftp -Vo /tmp/rig.sh http://10.0.2.100/rig/guest-power-check.sh&&echo RIGSHA $(sha256 -q /tmp/rig.sh)>/dev/cua00\n'
+    99.9s  pause detected (SIGCONT): 27.5 s since the poll before, not counted
+   201.9s  FAILED: no line '^RIGSHA ([0-9a-f]{64})$' on the serial port within 120 s
+   201.9s  display captured: failed.png
+   201.9s  event SHUTDOWN {"guest": false, "reason": "host-qmp-quit"}
+   202.0s  QEMU ended

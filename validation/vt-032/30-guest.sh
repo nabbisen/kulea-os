@@ -5,7 +5,7 @@
 # line of the guest is written. It prints the complete command line before
 # it starts QEMU.
 #
-# usage: sh validation/vt-032/30-guest.sh RUNDIR DISK [install] [snapshot] [transfer] [audio-out] [second-disk]
+# usage: sh validation/vt-032/30-guest.sh RUNDIR DISK [install] [snapshot] [transfer] [audio-out] [second-disk] [writethrough]
 #
 #   RUNDIR    directory for the control socket and the logs of this run
 #   DISK      image of the target disk (qcow2)
@@ -21,6 +21,10 @@
 #             produces and records no sound.
 #   second-disk attach DISK without .qcow2, followed by -second.qcow2, as a
 #             second virtio block device: the variant "two disks" (WP-10)
+#   writethrough  the target disk with cache=writethrough: QEMU completes a
+#             write of the guest only after the image file has it, so that
+#             the image holds every completed write when QEMU is ended
+#             (removal of power, WP-8, record O-46)
 #
 # environment:
 #   KULEA_FW_CODE     firmware image, when it is not at the path below
@@ -43,7 +47,7 @@
 
 . validation/vt-032/lib.sh
 
-[ $# -ge 2 ] || die "usage: 30-guest.sh RUNDIR DISK [install] [snapshot] [transfer] [audio-out] [second-disk]"
+[ $# -ge 2 ] || die "usage: 30-guest.sh RUNDIR DISK [install] [snapshot] [transfer] [audio-out] [second-disk] [writethrough]"
 run=$1
 disk=$2
 shift 2
@@ -79,6 +83,7 @@ install=no
 snapshot=no
 transfer=no
 second=no
+cache=
 audiodev=none,id=audio
 for opt in "$@"; do
 	case $opt in
@@ -87,6 +92,7 @@ for opt in "$@"; do
 	transfer) transfer=yes ;;
 	audio-out) audiodev=wav,id=audio,path=$run/audio.wav ;;
 	second-disk) second=yes ;;
+	writethrough) cache=,cache=writethrough ;;
 	*) die "unknown option $opt" ;;
 	esac
 done
@@ -106,7 +112,7 @@ set -- \
     -rtc base=utc \
     -drive "if=pflash,unit=0,format=raw,readonly=on,file=$FW_CODE" \
     -drive "if=pflash,unit=1,format=raw,file=$FW_VARS" \
-    -drive "if=none,id=target,format=qcow2,file=$disk" \
+    -drive "if=none,id=target,format=qcow2,file=$disk$cache" \
     -device virtio-blk-pci,drive=target,bootindex=1 \
     -device qemu-xhci,id=usb \
     -device usb-kbd,bus=usb.0 \

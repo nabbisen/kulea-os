@@ -1,0 +1,19 @@
+     0.0s  QEMU started: 30-guest.sh RUNDIR DISK
+     1.2s  event RTC_CHANGE {"offset": 0, "qom-path": "/machine/unattached/device[4]/rtc"}
+    14.3s  event NIC_RX_FILTER_CHANGED {"path": "/machine/peripheral-anon/device[3]/virtio-backend"}
+    42.3s  pause detected (SIGCONT): 14.9 s since the poll before, not counted
+    42.3s  the interval of an unchanged display starts again: login prompt
+    78.7s  pause detected (SIGCONT): 18.3 s since the poll before, not counted
+    78.7s  the interval of an unchanged display starts again: login prompt
+   114.0s  pause detected (SIGCONT): 16.2 s since the poll before, not counted
+   114.0s  the interval of an unchanged display starts again: login prompt
+   143.3s  pause detected (SIGCONT): 16.2 s since the poll before, not counted
+   143.4s  the interval of an unchanged display starts again: login prompt
+   163.5s  display unchanged since 143.4s: login prompt
+   163.5s  keys: 'root\n'
+   165.9s  keys: '(password of root)'
+   172.3s  program guest-power.sh offered, SHA-256 1cb69b5ec4a44f95f39af8d5fdc4a11e967928858d3efac5bbcd005059922a2a
+   172.3s  keys: 'ftp -Vo /tmp/rig.sh http://10.0.2.100/rig/guest-power.sh&&echo RIGSHA $(sha256 -q /tmp/rig.sh)>/dev/cua00\n'
+   181.9s  checksum of guest-power.sh in the guest agrees
+   181.9s  keys: 'sh /tmp/rig.sh\n'
+   191.1s  step 8 seen: power removed, QEMU ended with SIGKILL

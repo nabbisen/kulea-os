@@ -1,0 +1,30 @@
+     0.0s  QEMU started: 30-guest.sh RUNDIR DISK
+     1.2s  event RTC_CHANGE {"offset": 0, "qom-path": "/machine/unattached/device[4]/rtc"}
+    14.3s  event NIC_RX_FILTER_CHANGED {"path": "/machine/peripheral-anon/device[3]/virtio-backend"}
+    83.7s  pause detected (SIGCONT): 43.1 s since the poll before, not counted
+    83.8s  the interval of an unchanged display starts again: login prompt
+   152.7s  pause detected (SIGCONT): 49.8 s since the poll before, not counted
+   152.7s  the interval of an unchanged display starts again: login prompt
+   172.8s  display unchanged since 152.7s: login prompt
+   172.8s  keys: 'root\n'
+   175.2s  keys: '(password of root)'
+   181.7s  program guest-power.sh offered, SHA-256 1cb69b5ec4a44f95f39af8d5fdc4a11e967928858d3efac5bbcd005059922a2a
+   181.7s  keys: 'ftp -Vo /tmp/rig.sh http://10.0.2.100/rig/guest-power.sh&&echo RIGSHA $(sha256 -q /tmp/rig.sh)>/dev/cua00\n'
+   192.2s  checksum of guest-power.sh in the guest agrees
+   192.2s  keys: 'sh /tmp/rig.sh\n'
+   201.4s  event RESET {"guest": false, "reason": "host-qmp-system-reset"}
+   201.4s  step 8 seen: power removed, system_reset
+   202.4s  event RTC_CHANGE {"offset": -1, "qom-path": "/machine/unattached/device[4]/rtc"}
+   248.8s  display unchanged since 228.7s: login prompt after the restart
+   248.8s  frames stored from the removal of power to the login prompt: 15
+   248.8s  keys: 'root\n'
+   251.2s  keys: '(password of root)'
+   257.6s  program guest-power-check.sh offered, SHA-256 50a5c7883c8a4ba6fd58692e95fc98b29bf0da3408ff3ccbe5a698e484d4fba3
+   257.6s  keys: 'ftp -Vo /tmp/rig.sh http://10.0.2.100/rig/guest-power-check.sh&&echo RIGSHA $(sha256 -q /tmp/rig.sh)>/dev/cua00\n'
+   268.6s  checksum of guest-power-check.sh in the guest agrees
+   268.6s  keys: 'sh /tmp/rig.sh\n'
+   269.9s  program guest-power-check ended with status 0
+   269.9s  event POWERDOWN {}
+   282.1s  event RTC_CHANGE {"offset": -1, "qom-path": "/machine/unattached/device[4]/rtc"}
+   282.7s  event SHUTDOWN {"guest": true, "reason": "guest-shutdown"}
+   282.7s  QEMU ended

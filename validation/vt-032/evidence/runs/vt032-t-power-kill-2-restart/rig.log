@@ -1,0 +1,23 @@
+     0.0s  QEMU started: 30-guest.sh RUNDIR DISK
+   163.9s  pause detected (SIGCONT): 102.7 s since the poll before, not counted
+   241.8s  pause detected (SIGCONT): 48.9 s since the poll before, not counted
+   285.3s  pause detected (SIGCONT): 40.5 s since the poll before, not counted
+   427.9s  pause detected (SIGCONT): 45.5 s since the poll before, not counted
+   485.5s  pause detected (SIGCONT): 45.6 s since the poll before, not counted
+   740.3s  pause detected (SIGCONT): 151.8 s since the poll before, not counted
+   840.4s  pause detected (SIGCONT): 62.1 s since the poll before, not counted
+   954.7s  pause detected (SIGCONT): 14.3 s since the poll before, not counted
+  1036.6s  pause detected (SIGCONT): 50.9 s since the poll before, not counted
+  1048.8s  pause detected (SIGCONT): 6.1 s since the poll before, not counted
+  1181.2s  pause detected (SIGCONT): 44.5 s since the poll before, not counted
+  1287.5s  pause detected (SIGCONT): 55.2 s since the poll before, not counted
+  1331.0s  pause detected (SIGCONT): 15.5 s since the poll before, not counted
+  1359.3s  pause detected (SIGCONT): 25.3 s since the poll before, not counted
+  1508.9s  pause detected (SIGCONT): 25.6 s since the poll before, not counted
+  1687.9s  pause detected (SIGCONT): 87.0 s since the poll before, not counted
+  1721.9s  FAILED: no line '^starting local daemons:' on the serial port within 900 s
+  1721.9s  event RTC_CHANGE {"offset": 0, "qom-path": "/machine/unattached/device[4]/rtc"}
+  1721.9s  event NIC_RX_FILTER_CHANGED {"path": "/machine/peripheral-anon/device[3]/virtio-backend"}
+  1721.9s  display captured: failed.png
+  1721.9s  event SHUTDOWN {"guest": false, "reason": "host-qmp-quit"}
+  1722.1s  QEMU ended
