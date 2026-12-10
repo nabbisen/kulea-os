@@ -1,0 +1,28 @@
+# VT-032: the heat guard holds its own pause (review of H-001-04, section 11.2)
+# guard: .git-exclude/work/phase1/guard-test/guard-138c14b.py
+# SHA-256 of the guard: b40fb43aec2a36efcad6d2ba9f9401faf2271eace89e0b8c69035684cbf2a7c3
+# The reading function of the guard is replaced in memory by scripted values;
+# no reading of the host is used or written. Times are seconds.
+# Scripted pause: 8 s of hot readings; outside SIGCONT 2.5 s after the first hot reading.
+
+case outside: FAILED
+  status of the command under the guard: 0
+  hot readings: 3; longest interval between two readings during the pause: 5.00 s (POLL of the guard: 5 s)
+  outside SIGCONT at 2.54 s after the first hot reading; the child ran after it: yes
+  last sample in which the child ran: 7.46 s after the SIGCONT; first reading after the SIGCONT: 2.46 s after it
+  stopped from that reading until the guard continued the group: no (96 samples)
+  the child ran again after the guard continued it: yes
+  lines of rig.log for pauses: 2
+    pause detected (SIGCONT): 3.5 s since the poll before, not counted
+    pause detected (SIGCONT): 1.0 s since the poll before, not counted
+  (one or two are right: two when the child polled between the outside SIGCONT and the next stop of the guard, one otherwise)
+
+case guard: passed
+  status of the command under the guard: 0
+  hot readings: 3; longest interval between two readings during the pause: 5.00 s (POLL of the guard: 5 s)
+  stopped from the first hot reading until the guard continued the group: yes (196 samples, 10.0 s)
+  the child ran again after the guard continued it: yes
+  lines of rig.log for pauses: 1
+    pause detected (SIGCONT): 11.0 s since the poll before, not counted
+
+Result: FAILED

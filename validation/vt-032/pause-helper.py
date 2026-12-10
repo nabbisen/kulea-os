@@ -16,7 +16,9 @@ once (record, O-44). So the helper sends SIGCONT only when the
 host is below the resume limit of the guard, which is the condition under
 which the guard itself continues: the stop of the helper can be longer
 than PAUSE, never a pause of the guard shorter. It reads the temperature
-with the function of the guard and prints no reading.
+with the function of the guard and prints no reading. Since then the guard
+also stops the group again at every reading of its pause (record, O-45), so
+that such a SIGCONT would last one reading at most; the helper keeps its check.
 
 With LOG, one line is appended to that file: the planned and the actual
 length of the stop, and whether the helper waited for the resume limit.

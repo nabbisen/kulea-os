@@ -8,8 +8,11 @@ above half the number of processors (a rule of the project owner), and until
 the temperature of the host is below the stop limit. It starts the command at
 the lowest scheduling priority (nice -n 19, ionice -c 3), so that it takes only
 what others leave. While the command runs, it reads the temperature
-every few seconds. At 85 degrees Celsius it stops the whole process group of
+every second. At 85 degrees Celsius it stops the whole process group of
 the command, and it continues the group when the temperature is below 70.
+The guard holds its own pause: while it waits for the resume limit, it stops
+the group again at every reading, so that a SIGCONT from another program
+lasts one reading at most (review of H-001-04, section 11).
 A stopped group also stops the clocks of the command: the command must not
 depend on a time limit that a pause can use up. The procedure files of
 VT-027 use limits of several hours for this reason.
@@ -37,7 +40,7 @@ sys.dont_write_bytecode = True
 WORK = os.environ.get("KULEA_WORK", ".git-exclude/work/phase1")
 STOP_AT = 85.0          # degrees Celsius
 RESUME_BELOW = 70.0
-POLL = 5.0              # seconds between two readings
+POLL = 1.0              # seconds between two readings
 LOAD_WAIT = 1800        # longest wait for the load to fall, seconds
 
 
@@ -55,11 +58,14 @@ def hottest():
 
 def wait_cool(child=None):
     """Wait until the temperature is below the resume limit, or until the
-    command has ended (it can be killed from outside while it is stopped)."""
+    command has ended (it can be killed from outside while it is stopped).
+    With a command, its process group is stopped again at every reading."""
     paused = 0.0
     while True:
-        if child is not None and child.poll() is not None:
-            return paused
+        if child is not None:
+            if child.poll() is not None:
+                return paused
+            os.killpg(child.pid, signal.SIGSTOP)
         temp = hottest()
         if temp is not None and temp < RESUME_BELOW:
             return paused
