@@ -1,0 +1,32 @@
+     0.0s  QEMU started: 30-guest.sh RUNDIR DISK install
+     1.6s  display device: -device VGA
+     1.6s  keys: '(space)'
+     2.2s  keys: '(space)'
+     2.2s  event RTC_CHANGE {"offset": 0, "qom-path": "/machine/unattached/device[4]/rtc"}
+     2.8s  keys: '(space)'
+     3.3s  keys: '(space)'
+     3.9s  keys: '(space)'
+     4.5s  keys: '(space)'
+     5.1s  keys: '(space)'
+     5.7s  keys: '(space)'
+     6.2s  keys: '(space)'
+     6.8s  keys: '(space)'
+     7.4s  keys: '(space)'
+     8.0s  keys: '(space)'
+     8.6s  keys: '(space)'
+     9.2s  keys: '(space)'
+     9.7s  keys: '(space)'
+    10.3s  keys: '(space)'
+    10.9s  keys: '(space)'
+    11.5s  keys: '(space)'
+    12.1s  keys: '(space)'
+    12.6s  keys: '(space)'
+    13.2s  keys: '(space)'
+    13.8s  keys: '(space)'
+    14.4s  keys: '(space)'
+    15.0s  keys: '(space)'
+    15.6s  display captured: boot-prompt.png
+    15.6s  keys: 'machine gop\n'
+    19.5s  display captured: modes.png
+    19.5s  event SHUTDOWN {"guest": false, "reason": "host-qmp-quit"}
+    19.6s  QEMU ended

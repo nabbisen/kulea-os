@@ -1,0 +1,18 @@
+Display devices and the size of the frame buffer (VT-032, step 2, WP-2)
+
+Each variant: start from the verified installation medium with an empty scratch
+disk, wait until the prompt of the installer has stayed for 12 s, capture the
+display with screendump, read the size of the PNG file. Firmware: as in section 3
+of the record, with a new copy of the variable store for each variant: the empty
+store of the firmware package, or the store that a variant names (74-varstore.py).
+
+run	display device options	size of the capture
+vt032-dispfinal-1	-device VGA	2048 x 2048
+vt032-dispfinal-2	-device VGA,xres=1366,yres=768	2048 x 2048
+vt032-dispfinal-3	-device VGA,edid=off,xres=1366,yres=768	2048 x 2048
+vt032-dispfinal-4	-device bochs-display,xres=1366,yres=768	2048 x 2048
+vt032-dispfinal-5	-device VGA,vgamem_mb=4	1360 x 768
+vt032-dispfinal-6	-device VGA,vgamem_mb=8	1920 x 1080
+vt032-dispfinal-7	-device bochs-display,vgamem=4718592	1920 x 1080
+vt032-dispfinal-8	vars=(work area)/firmware/OVMF_VARS-1366x768.fd -device VGA	2048 x 2048
+vt032-dispfinal-9	vars=(work area)/firmware/OVMF_VARS-1280x800.fd -device VGA	2048 x 2048
