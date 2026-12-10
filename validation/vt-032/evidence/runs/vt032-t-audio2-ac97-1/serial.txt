@@ -1,0 +1,33 @@
+BdsDxe: loading Boot0005 "OpenBSD" from HD(1,GPT,A678216C-FCE0-4545-A923-D573CF9287C8,0x40,0x82000)/\EFI\OPENBSD\BOOTX64.EFI
+BdsDxe: starting Boot0005 "OpenBSD" from HD(1,GPT,A678216C-FCE0-4545-A923-D573CF9287C8,0x40,0x82000)/\EFI\OPENBSD\BOOTX64.EFI
+probing: pc0 com0 mem[640K 7M 24K 2014M 19M 32K 2048M]
+disk: hd0
+>> OpenBSD/amd64 BOOTX64 3.71
+boot> 
+booting hd0a:/bsd: 23201717+4826129+459968+0+1392640 [2098860+137+1572048+1266956]=0x2136d60
+entry point at 0x1001000
+RIGSHA ccc43e38bcd17ad0d22489f6ed9dba9fdea70a7bc12e0bd1fd4f92fa6a75fbe0
+=== guest-tone begin
+--- audio devices in the message buffer of the start
+auich0 at pci0 dev 6 function 0 "Intel 82801AA AC97" rev 0x01: apic 0 int 22, ICH
+audio0 at auich0
+--- audioctl
+name=auich0
+mode=
+pause=0
+active=0
+nblks=2
+blksz=960
+rate=48000
+encoding=s16le
+play.channels=2
+play.bytes=0
+play.errors=0
+record.channels=2
+record.bytes=0
+record.errors=0
+--- sndiod
+sndiod(ok)
+--- tone: 1000 Hz, 3 s
+-rw-r--r--  1 root  wheel  288044 Dec 10 15:12 /tmp/tone.wav
+RIGTONE start

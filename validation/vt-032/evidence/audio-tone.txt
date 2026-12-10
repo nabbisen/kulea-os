@@ -1,0 +1,161 @@
+Audio: a played tone (VT-032, step 2, WP-9)
+
+Guest vt032-t with snapshot. The guest played a sine tone of 1000 Hz, 3 s,
+with aucat(1); QEMU wrote the output of the device to audio.wav (back end wav).
+
+Device ac97: -device AC97,audiodev=audio; run vt032-t-audio2-ac97-2
+  in the guest (guest-tone.sh did not end; the rig stopped the run):
+    | --- audio devices in the message buffer of the start
+    | auich0 at pci0 dev 6 function 0 "Intel 82801AA AC97" rev 0x01: apic 0 int 22, ICH
+    | audio0 at auich0
+    | --- audioctl
+    | name=auich0
+    | mode=
+    | pause=0
+    | active=0
+    | nblks=2
+    | blksz=960
+    | rate=48000
+    | encoding=s16le
+    | play.channels=2
+    | play.bytes=0
+    | play.errors=0
+    | record.channels=2
+    | record.bytes=0
+    | record.errors=0
+    | --- sndiod
+    | sndiod(ok)
+    | --- tone: 1000 Hz, 3 s
+    | -rw-r--r--  1 root  wheel  288044 Dec 10 15:27 /tmp/tone.wav
+    | --- interrupts before playing
+    | irq51/xhci0                       355        6
+    | RIGTONE start
+    | RIGTONE aucat still running after 30 s: ended
+  on the host:
+    audio.wav: 13205714 frames, 44100 Hz, 2 channels, 16 bits
+    the size of the data chunk in the header is 0; the 52822856 bytes after it are taken
+    largest sample value: 0
+    no sound in the file
+  result: the tone was NOT found
+
+Device es1370: -device ES1370,audiodev=audio; run vt032-t-audio2-es1370-2
+  in the guest (guest-tone.sh did not end; the rig stopped the run):
+    | --- audio devices in the message buffer of the start
+    | eap0 at pci0 dev 6 function 0 "Ensoniq AudioPCI" rev 0x00: apic 0 int 22
+    | audio0 at eap0
+    | --- audioctl
+    | name=eap0
+    | mode=
+    | pause=0
+    | active=0
+    | nblks=2
+    | blksz=960
+    | rate=48000
+    | encoding=s16le
+    | play.channels=2
+    | play.bytes=0
+    | play.errors=0
+    | record.channels=2
+    | record.bytes=0
+    | record.errors=0
+    | --- sndiod
+    | sndiod(ok)
+    | --- tone: 1000 Hz, 3 s
+    | -rw-r--r--  1 root  wheel  288044 Dec 10 15:33 /tmp/tone.wav
+    | --- interrupts before playing
+    | irq51/xhci0                       355        6
+    | RIGTONE start
+    | RIGTONE aucat still running after 30 s: ended
+  on the host:
+    audio.wav: 12768573 frames, 44100 Hz, 2 channels, 16 bits
+    the size of the data chunk in the header is 0; the 51074292 bytes after it are taken
+    largest sample value: 0
+    no sound in the file
+  result: the tone was NOT found
+
+Device usb-audio: -device usb-audio,bus=usb.0,audiodev=audio; run vt032-t-audio2-usb-audio-1
+  in the guest:
+    | --- audio devices in the message buffer of the start
+    | uaudio0 at uhub0 port 7 configuration 1 interface 1 "QEMU QEMU USB Audio" rev 1.00/0.00 addr 4
+    | uaudio0: class v1, full-speed, sync, channels: 2 play, 0 rec, 3 ctls
+    | audio0 at uaudio0
+    | --- audioctl
+    | name=USB Audio
+    | mode=
+    | pause=0
+    | active=0
+    | nblks=2
+    | blksz=960
+    | rate=48000
+    | encoding=s16le
+    | play.channels=2
+    | play.bytes=0
+    | play.errors=0
+    | record.channels=2
+    | record.bytes=0
+    | record.errors=0
+    | --- sndiod
+    | sndiod(ok)
+    | --- tone: 1000 Hz, 3 s
+    | -rw-r--r--  1 root  wheel  288044 Dec 10 15:24 /tmp/tone.wav
+    | RIGTONE start
+    | RIGTONE end 0
+    | --- recording, 3 s
+    | aucat ended with status 0
+    | -rw-r--r--  1 root  wheel  817988 Dec 10 15:25 /tmp/record.wav
+    | RIGRECORD 408960 samples, largest value 0
+  on the host:
+    audio.wav: 272338 frames, 44100 Hz, 2 channels, 16 bits
+    the size of the data chunk in the header is 0; the 1089352 bytes after it are taken
+    largest sample value: 11292
+    sound from 0.16 s to 3.16 s of the file (3.00 s)
+    zero crossings in that part: 5999, 999.9 Hz
+    frequency with the most energy (steps of 10 Hz): 1000 Hz, 100.0 % of the energy of all steps; next: 2900 Hz, 4900 Hz, 6800 Hz
+  result: the tone was found
+
+Device definition: the audio device of 30-guest.sh; run vt032-t-audio2-definition-1
+  in the guest:
+    | --- audio devices in the message buffer of the start
+    | uaudio0 at uhub0 port 7 configuration 1 interface 1 "QEMU QEMU USB Audio" rev 1.00/0.00 addr 4
+    | uaudio0: class v1, full-speed, sync, channels: 2 play, 0 rec, 3 ctls
+    | audio0 at uaudio0
+    | --- audioctl
+    | name=USB Audio
+    | mode=
+    | pause=0
+    | active=0
+    | nblks=2
+    | blksz=960
+    | rate=48000
+    | encoding=s16le
+    | play.channels=2
+    | play.bytes=0
+    | play.errors=0
+    | record.channels=2
+    | record.bytes=0
+    | record.errors=0
+    | --- sndiod
+    | sndiod(ok)
+    | --- tone: 1000 Hz, 3 s
+    | -rw-r--r--  1 root  wheel  288044 Dec 10 15:39 /tmp/tone.wav
+    | --- interrupts before playing
+    | irq51/xhci0                       379        6
+    | RIGTONE start
+    | RIGTONE end 0 after about 4 s
+    | --- interrupts after playing
+    | irq51/xhci0                      3575       59
+    | --- audioctl after playing
+    | play.bytes=0
+    | play.errors=0
+    | --- recording, 3 s
+    | aucat ended with status 0
+    | -rw-r--r--  1 root  wheel  817988 Dec 10 15:40 /tmp/record.wav
+    | RIGRECORD 408960 samples, largest value 0
+  on the host:
+    audio.wav: 278932 frames, 44100 Hz, 2 channels, 16 bits
+    the size of the data chunk in the header is 0; the 1115728 bytes after it are taken
+    largest sample value: 11292
+    sound from 0.16 s to 3.16 s of the file (3.00 s)
+    zero crossings in that part: 5999, 999.9 Hz
+    frequency with the most energy (steps of 10 Hz): 1000 Hz, 100.0 % of the energy of all steps; next: 2900 Hz, 4900 Hz, 6800 Hz
+  result: the tone was found

@@ -1,0 +1,15 @@
+     0.0s  QEMU started: 30-guest.sh RUNDIR DISK snapshot audio-out
+     1.2s  event RTC_CHANGE {"offset": 0, "qom-path": "/machine/unattached/device[4]/rtc"}
+    15.3s  event NIC_RX_FILTER_CHANGED {"path": "/machine/peripheral-anon/device[3]/virtio-backend"}
+    46.5s  display unchanged since 26.4s: login prompt
+    46.5s  keys: 'root\n'
+    48.9s  keys: '(password of root)'
+    55.3s  program guest-tone.sh offered, SHA-256 ccc43e38bcd17ad0d22489f6ed9dba9fdea70a7bc12e0bd1fd4f92fa6a75fbe0
+    55.3s  keys: 'ftp -Vo /tmp/rig.sh http://10.0.2.100/rig/guest-tone.sh&&echo RIGSHA $(sha256 -q /tmp/rig.sh)>/dev/cua00\n'
+    64.8s  checksum of guest-tone.sh in the guest agrees
+    64.8s  keys: 'sh /tmp/rig.sh\n'
+    73.0s  program guest-tone ended with status 0
+    73.0s  event POWERDOWN {}
+    85.3s  event RTC_CHANGE {"offset": -1, "qom-path": "/machine/unattached/device[4]/rtc"}
+    85.8s  event SHUTDOWN {"guest": true, "reason": "guest-shutdown"}
+    85.8s  QEMU ended

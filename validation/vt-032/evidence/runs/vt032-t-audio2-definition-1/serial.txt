@@ -1,0 +1,47 @@
+BdsDxe: loading Boot0005 "OpenBSD" from HD(1,GPT,A678216C-FCE0-4545-A923-D573CF9287C8,0x40,0x82000)/\EFI\OPENBSD\BOOTX64.EFI
+BdsDxe: starting Boot0005 "OpenBSD" from HD(1,GPT,A678216C-FCE0-4545-A923-D573CF9287C8,0x40,0x82000)/\EFI\OPENBSD\BOOTX64.EFI
+probing: pc0 com0 mem[640K 7M 24K 2014M 19M 32K 2048M]
+disk: hd0
+>> OpenBSD/amd64 BOOTX64 3.71
+boot> 
+booting hd0a:/bsd: 23201717+4826129+459968+0+1392640 [2098860+137+1572048+1266956]=0x2136d60
+entry point at 0x1001000
+RIGSHA cf4031818e67bef5ea0016cd3704f7d5ca47588f67c5c5b623fa83dc1036f8da
+=== guest-tone begin
+--- audio devices in the message buffer of the start
+uaudio0 at uhub0 port 7 configuration 1 interface 1 "QEMU QEMU USB Audio" rev 1.00/0.00 addr 4
+uaudio0: class v1, full-speed, sync, channels: 2 play, 0 rec, 3 ctls
+audio0 at uaudio0
+--- audioctl
+name=USB Audio
+mode=
+pause=0
+active=0
+nblks=2
+blksz=960
+rate=48000
+encoding=s16le
+play.channels=2
+play.bytes=0
+play.errors=0
+record.channels=2
+record.bytes=0
+record.errors=0
+--- sndiod
+sndiod(ok)
+--- tone: 1000 Hz, 3 s
+-rw-r--r--  1 root  wheel  288044 Dec 10 15:39 /tmp/tone.wav
+--- interrupts before playing
+irq51/xhci0                       379        6
+RIGTONE start
+RIGTONE end 0 after about 4 s
+--- interrupts after playing
+irq51/xhci0                      3575       59
+--- audioctl after playing
+play.bytes=0
+play.errors=0
+--- recording, 3 s
+aucat ended with status 0
+-rw-r--r--  1 root  wheel  817988 Dec 10 15:40 /tmp/record.wav
+RIGRECORD 408960 samples, largest value 0
+=== guest-tone end 0

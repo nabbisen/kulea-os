@@ -8,7 +8,7 @@
 | Baseline release | OpenBSD 8.0, amd64, as released. No patch is applied. |
 | Carried out by | Step 1: the architecture role, in place of the developer role, on the instruction of the project owner of 2026-12-09. Step 2: the implementation and testing role. |
 | State | In progress |
-| Result | Partly confirmed. Step 1 is complete. Of step 2 (H-001-04), part 1 is complete with the changes of its review; of part 2, WP-8 is done and the rest is in progress. Step 3 (H-001-05) is not started. |
+| Result | Partly confirmed. Step 1 is complete. Of step 2 (H-001-04), part 1 is complete with the changes of its review; of part 2, WP-8 and WP-9 are done and the rest is in progress. Step 3 (H-001-05) is not started. |
 
 ## 1. Question
 
@@ -61,7 +61,8 @@ The processor count, the memory size, the disk size, and the processor model are
 - **Display device.** `-device VGA,vgamem_mb=4` instead of `-device VGA`, on the decision of the architecture role (question 01, C-12). With 4 MB of video memory, the largest mode that the firmware offers is 1360 by 768, and the boot loader takes it (O-28, O-29). The guest needs no `/etc/boot.conf`. The guests `vt032-s` and `vt032-c` were installed before the decision, with `-device VGA`.
 - The variable `KULEA_RIG_DISPLAY` names another display device. Only `75-display.py` sets it. The device keeps its place in the command line, so the other devices keep their addresses on the PCI bus.
 - The option `transfer` attaches `RUNDIR/transfer.img` as a second virtio block device after all other devices. It is written also with `snapshot` (`snapshot=off` for this drive), so that results reach the host.
-- For part 2, and not used in part 1: the variable `KULEA_RIG_MEMORY` (memory in MB, 4096 when it is not set), the option `audio-out` (the audio back end writes `RUNDIR/audio.wav`), the option `second-disk` (a second disk image `NAME-second.qcow2`), and the variable `KULEA_RIG_EXTRA` (further device options). The option `writethrough` (part 2, O-46) opens the target disk with `cache=writethrough`. `40-install.py` takes the disk size from `KULEA_RIG_DISK_SIZE` (40G when it is not set) and creates a second disk with `KULEA_RIG_SECOND_DISK`.
+- For part 2, and not used in part 1: the variable `KULEA_RIG_MEMORY` (memory in MB, 4096 when it is not set), the option `audio-out` (the audio back end writes `RUNDIR/audio.wav`), the option `second-disk` (a second disk image `NAME-second.qcow2`), and the variable `KULEA_RIG_EXTRA` (further device options). The option `writethrough` (part 2, O-46) opens the target disk with `cache=writethrough`.
+- **Audio device (part 2, WP-9).** `-device usb-audio,bus=usb.0,audiodev=audio` instead of `-device intel-hda -device hda-duplex,audiodev=audio`, on the evidence of O-47. Runs before that used Intel HDA, which gives no `audio(4)` device. `40-install.py` takes the disk size from `KULEA_RIG_DISK_SIZE` (40G when it is not set) and creates a second disk with `KULEA_RIG_SECOND_DISK`.
 
 | Guest | What it is |
 |---|---|
@@ -212,6 +213,7 @@ The guest of the runs on the text console is `vt032-t` (section 3). Every comman
 | Step | Command | What it does |
 |---|---|---|
 | 27 | `python3 validation/vt-032/86-power.py vt032-t WAY [REPETITIONS]`, with `WAY` `start` (control, 1), `kill` (3), `reset` (3), and `kill-writethrough` (3) | Removal of power at a chosen step (WP-8, O-46). Each repetition runs on a new overlay image of the recorded disk state. It writes `power.txt` from the runs with the current procedure files. The frames of the display are looked at, and `power-display.txt` is their transcription. |
+| 28 | `python3 validation/vt-032/87-audio.py vt032-t [LABEL...]`, with the labels `ac97`, `es1370`, `usb-audio`, and `definition` (the guest definition as it is); `--evidence vt032-t` writes `audio-tone.txt` from the last stored run of each | The played tone (WP-9, O-47). Each label is one start with `snapshot` and `audio-out`. |
 
 Typed lines of part 2: the sign-in as root, the retrieval line, and `sh /tmp/rig.sh`, as in part 1. After a removal of power, the rig types them only after the guest has written `RIGRC rc.local` on the serial port (O-46).
 
@@ -220,6 +222,10 @@ The stored evidence of part 2 was written with:
 ```
 python3 validation/vt-032/70-evidence.py $(cd .git-exclude/work/phase1/runs && \
     ls -d vt032-t-power-* | sort -V) vt032-t-power-kill-12-restart/stopped.png
+python3 validation/vt-032/70-evidence.py vt032-t-audio2-ac97-1 vt032-t-audio2-ac97-2 \
+    vt032-t-audio2-es1370-1 vt032-t-audio2-es1370-2 vt032-t-audio2-usb-audio-1 \
+    vt032-t-audio2-definition-1
+python3 -I validation/vt-032/87-audio.py --evidence vt032-t
 ```
 
 ## 6. Observations
@@ -405,6 +411,9 @@ Every run of step 2 is listed. Runs that are not stored are in the work area. Th
 | `vt032-t-power-reset-4` to `-6` | As `reset-7` to `-9`, without the line in `/etc/rc.local` | Yes, text only |
 | `vt032-t-power-kill-10`, `-11` | Failed in the first start by a fault of `rig.py`: a command to QEMU waited one second instead of 60 (O-46) | Yes, text only |
 | `vt032-t-power-kill-12` to `-14`, `vt032-t-power-reset-7` to `-9`, `vt032-t-power-kill-writethrough-1` to `-3` | The series of `power.txt` | Yes, text only, and `stopped.png` of `kill-12-restart` |
+| `vt032-t-audio2-ac97-1`, `vt032-t-audio2-es1370-1`, `vt032-t-audio2-usb-audio-1` | Part 2, WP-9: the tone with each device. With `AC97` and `ES1370` the playback did not end and the rig stopped after 300 seconds (O-47). | Yes, text only. `audio.wav` stays in the work area. |
+| `vt032-t-audio2-ac97-2`, `vt032-t-audio2-es1370-2` | The same with a limit of 30 seconds for the playback and the interrupt counts, in `guest-tone.sh` as committed | Yes, text only |
+| `vt032-t-audio2-definition-1` | The guest definition with the selected device | Yes, text only |
 | `vt032-g-installed-reach-2` | `65-reach.py` with the change of the rig: the result of step 1 (O-43) | Yes, and `reach-step2.txt` |
 | `vt032-g-tamper-1` to `-3` | The check of signatures with a changed package file (O-42). Run 1 did not test the check. | Yes, and `package-tamper-mousepad.txt`, `package-tamper-body.txt`, `package-tamper-header.txt` |
 
@@ -625,6 +634,17 @@ What was read in the sources of OpenBSD 8.0 by the architecture role, and what w
 - **What remains open.** After `reset` the inode of the file was on the disk with the size of the `sync`; after `kill` its directory entry was there and the inode was not. Whether the difference comes from the guest (writes still queued when QEMU ended), from QEMU with the overlay image (the qcow2 metadata of the run), or from something else was not determined. KOS-SEC-05, section 6.2, leaves to VT-032 "the configuration of the virtual disk under which the image holds the writes that the guest has completed". That configuration is not established: the overlay image with the default cache and with `cache=writethrough` gave the same result.
 - **Faults found on the way, each corrected and each run listed (section 6.5).** `head -c` is not in OpenBSD; `perl(1)` writes the chunks. `/var/tmp` is a link to `../tmp`, which `/etc/rc` empties (`clearing /tmp`); the file is now in `/var`. The rig took the prompt of the single-user shell for the login prompt and typed the sign-in into it; it now signs in only after the line `RIGRC rc.local`, which a line added to `/etc/rc.local` of the copy writes on the serial port (a stated change of the copy), and stores `stopped.png` and types nothing when the display stays unchanged for 60 seconds without it. A command to QEMU (`_read_message` in `rig.py`) returned after one second without an answer instead of waiting for its 60 seconds; this fault came with the change of section 10 of the review (O-44) and made two first starts fail. A run that passed never took that path. Tried on the host: an answer after 3 seconds arrives, and no answer ends the wait after its time.
 
+### 6.15 Audio (part 2)
+
+**O-47. A played tone, and the selection of the audio device** (`audio-tone.txt`; step 28).
+
+- **The test.** `guest-tone.sh` writes a sine tone of 1000 Hz, 3 seconds, 48,000 samples each second, with `perl(1)` and plays it with `aucat -i` through `sndiod(8)`; QEMU writes the output of the device to `audio.wav` (back end `wav`, 44,100 Hz, 2 channels, 16 bits). The host reads that file with the standard library and finds the frequency with the most energy (Goertzel filters in steps of 10 Hz) and counts the zero crossings.
+- **`usb-audio`** (`uaudio(4)`, `class v1, full-speed, sync, channels: 2 play, 0 rec`). `aucat` ended with status 0. The file holds sound for 3.00 seconds, 999.9 Hz by the zero crossings, and 1000 Hz with 100.0 % of the energy of the steps. The same with the guest definition after the selection (`definition`).
+- **`AC97`** (`auich(4)`) and **`ES1370`** (`eap(4)`). `aucat` did not end: in the first run of each, `guest-tone.sh` did not end within the 300 seconds of the rig; in the second, `aucat` still ran after 30 seconds, received `SIGTERM`, and still did not end. `audio.wav` held only samples of value 0, for as long as the run lasted. Before the playback the guest counted no interrupt of the audio device (`vmstat -i` lists only `xhci0`); after it, nothing could be read, because the program waited for `aucat`. Why the playback does not progress was not examined.
+- **Selection.** `usb-audio` is now the audio device of `30-guest.sh` (section 3). It is the only one of the three devices of step 1 whose tone reached the output of QEMU.
+- **Recording.** Not shown. The device of QEMU offers no recording channel (`0 rec`). `aucat -o` ended with status 0 and wrote 408,960 samples, all of value 0. Whether a recording reaches a program with another device, and the setting `kern.audio.record` of OpenBSD, were not examined.
+- **The file of QEMU.** QEMU leaves the sizes of the RIFF chunk and of the data chunk of `audio.wav` at 0, so the module `wave` refuses the file. The host reads the header itself and takes the rest of the file as the data.
+
 ## 7. Differences
 
 Differences from Handoff H-001-01, with the reason.
@@ -670,6 +690,7 @@ Differences from Handoff H-001-04, part 2, with the reason.
 30. **What the start reported, from the display.** WP-8 asks to record the check of the filesystems. It is on the display, so it is recorded from frames that a person looked at and transcribed, not from the serial port (O-46). The state of the file after `kill` was not read, because the start stopped before a sign-in and a repair would change what is examined.
 31. **Changes of the copy in the power test.** A line in `/etc/rc.local` and the file `/var/power-test`, on the overlay image of each run only.
 32. **A change of `rig.py`.** `_read_message` waits for its whole time again (O-46).
+33. **Audio: a second run of two devices, and the definition.** WP-9 asks for one tone. After the playback with `AC97` and `ES1370` did not end, `guest-tone.sh` got a limit of 30 seconds and the interrupt counts, and those two devices ran once more. A run with the guest definition after the selection shows the selected device in place (O-47).
 
 ## 8. Limits
 
@@ -705,6 +726,7 @@ Limits of step 2, part 1. Limits 2, 3, and 5 of step 1, and the transfer with a 
     - The three runs of `88-start-pause.py` used a helper inside the procedure that sent `SIGCONT` after 30 seconds without regard to the guard (O-44). Both procedures now start `pause-helper.py`; `78-typing.py` was not run again.
     - The runs of `vt032-s` were made before the changes of the review: without the watchdog of `atspi.sh`, without the processor line of `session/observe.sh`, and with S-1 in `guest-setup.sh`. The runs of `vt032-g` used the files with these changes.
 24. **Removal of power.** One chosen step, one file, one filesystem (`/var`), and the overlay image of a qcow2 disk. The difference between `kill` and `reset` is not explained, and the configuration of the virtual disk that KOS-SEC-05, section 6.2, asks for is not established (O-46). Until it is, a result of `kill` with the rig is a result of this configuration, not of a storage device.
+25. **Audio.** One tone, one frequency, through `sndiod(8)` as root on the text console. Recording was not shown (O-47). The playback in the graphical session and why `AC97` and `ES1370` do not play were not examined.
 
 ## 9. Proposed consequences
 
@@ -745,5 +767,6 @@ No statement of a document was contradicted, except the audio row (C-1).
 | C-24 | C-16 and C-21, KOS-OPS-02, section 2.4: how the rig recognizes that a guest waits | O-44 | State in BL-012 that the rig measures its waits in a time without the pauses of the process group, and starts the interval of an unchanged display again after a pause. A program that stops the process group of a run for a test continues it only below the resume limit of the guard, and the guard stops the group again at every reading of its pause, so that its pause does not depend on the conduct of other programs (O-45). |
 | C-25 | KOS-ARC-04, section 4.2: the resources of the sign-in widget set `allowRootLogin` to false | O-43: with the default configuration of OpenBSD 8.0, a sign-in as root in the login window of `xenodm` gives root an X session. | Record that the default allows it, so the setting of the project is needed. Add to the acceptance tests that a sign-in as root in the login window is refused. |
 | C-26 | KOS-ARC-05, item 14 ("a check that cannot repair a filesystem ends in single-user mode"), and KOS-SEC-05, section 6.2 (the configuration of the virtual disk, established by VT-032) | O-46 | Record the observation for item 14: after a removal of power with `kill`, the start ended at the prompt for a single-user shell three of three times. Keep section 6.2 open: the configuration of the virtual disk is not established, and the next trial is a decision of the architecture role (review request). The fault-injection harness must recognize the single-user prompt and must not type a sign-in into it. |
+| C-27 | C-1 and KOS-OPS-03, section 3.1, row Audio | O-47 | Replace the High Definition Audio device of the row with USB audio (`uaudio(4)`, QEMU `usb-audio`), on the evidence of a played tone. State that recording is not confirmed: the QEMU device has no recording channel. |
 
 **Host operating system of the rig.** RFC 001, section 5.3, asks for a statement on the selection that ADR-0019 leaves to this task. Step 1 was established on a Linux host with KVM. The statement is made when steps 2 and 3 are complete. No OpenBSD host was examined in this step.

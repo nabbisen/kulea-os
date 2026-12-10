@@ -33,7 +33,8 @@
 #   KULEA_RIG_EXTRA   QEMU options of further devices, appended at the end:
 #                     the variant "unknown devices" (89-devices.py only)
 #   KULEA_RIG_AUDIO   QEMU options of another audio device, for the
-#                     comparison of 55-audio.py only
+#                     comparison of 55-audio.py and the tone of
+#                     87-audio.py only
 #   KULEA_RIG_DISPLAY QEMU options of another display device, for the
 #                     comparison of 75-display.py only
 #
@@ -56,7 +57,11 @@ FW_CODE=${KULEA_FW_CODE:-/usr/share/edk2/x64/OVMF_CODE.4m.fd}
 FW_VARS=$(dirname "$disk")/$(basename "$disk" .qcow2).vars.fd
 MEDIUM=$LOCAL/$ARCH/install$REL.img
 SERVED=$WORK/served                      # files that the rig offers to the guest
-AUDIO=${KULEA_RIG_AUDIO:-"-device intel-hda -device hda-duplex,audiodev=audio"}
+# The audio device: USB audio on the xHCI bus, selected in step 2, WP-9: of
+# the devices that gave an audio(4) device in step 1, it is the only one
+# whose played tone reached the output of QEMU (O-47). Intel HDA, the
+# device until then, gives no audio(4) device (O-24).
+AUDIO=${KULEA_RIG_AUDIO:-"-device usb-audio,bus=usb.0,audiodev=audio"}
 # The display: 4 MB of video memory make the firmware offer 1360 by 768
 # pixels as its largest mode, which the boot loader of OpenBSD takes. The
 # width of the display of QEMU is a multiple of 8, so 1366 by 768 cannot be
