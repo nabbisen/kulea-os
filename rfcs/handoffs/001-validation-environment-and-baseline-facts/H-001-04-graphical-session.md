@@ -245,7 +245,7 @@ Stop and write a question when:
 5. a resource rule blocks the work;
 6. an instruction of this Handoff contradicts RFC 001 or a document.
 
-Write the question as `.git-exclude/tasks/architect/H-001-04-question-NN.md` with: what you were doing, what you found, the options you see, and what you need. Continue only with work that does not depend on the answer.
+Write the question at the top of the review request, `.git-exclude/review-requests/H-001-04-review-request.md`, with: what you were doing, what you found, the options you see, and what you need. The answer is a numbered section of `.git-exclude/reviewed/H-001-04-review.md`. Continue only with work that does not depend on the answer.
 
 ## 13. Commit, review, and push
 
