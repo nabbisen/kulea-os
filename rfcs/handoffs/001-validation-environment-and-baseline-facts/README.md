@@ -10,4 +10,4 @@ The Handoffs are carried out in the order of the RFC, section 13. A Handoff is a
 | [H-001-02](./H-001-02-release-facts.md) | Re-verification of release facts (VT-039) |
 | [H-001-03](./H-001-03-base-conformance.md) | Base conformance procedure (VT-027) |
 | [H-001-04](./H-001-04-graphical-session.md) | Graphical session, file transfer, and fault injection in the test rig (VT-032, step 2) |
-| H-001-05 | Build host. Not issued yet. |
+| [H-001-05](./H-001-05-build-host.md) | Build host, statement on `vmd(8)`, and evaluation of the job schedulers (VT-032, step 3) |
