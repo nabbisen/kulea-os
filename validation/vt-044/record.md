@@ -7,7 +7,7 @@
 | Date | 2026-12-11 (runs and record) |
 | Baseline release | OpenBSD 8.0, amd64. State A: as released, after the first start. State B: with the 35 binary patches of its errata, installed by `syspatch(8)` (the states of VT-027). |
 | Carried out by | The developer role |
-| State | In progress. The work packages of the Handoff and the changes of the review are done; the final check of the architecture role follows. |
+| State | Complete. Reviewed by the architecture role on 2026-12-11, and changed after the first pass of the review. |
 | Result | Confirmed, with findings. Every object that no file set holds gets one result. In state A, every object of three starts (1,348, 1,349 and 1,348 objects) has a result from a rule written from the release sources. In state B, 1,417 of 1,455 objects have such a result, and 37 are members of installed patches. The last is `/etc/installurl`, a registered deviation of the test system: the procedure of VT-027 wrote it. 1,253 device nodes equal what `MAKEDEV` makes in an empty directory, and 9 have rules. The ACPI tables are bound to the tables that the kernel names. The five additions of RFC 002, section 5.5, each fail the procedure, while the comparison of VT-027 alone passes them. Two starts of each state have the same objects, except a directory of the mail queue that `smtpd(8)` names anew at every start. |
 
 ## 1. Question
