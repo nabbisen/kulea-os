@@ -1,0 +1,32 @@
+List of areas (VT-044, WP-2, E-2)
+
+Objects outside the sets covered by each area, per judgment: A4, A3, B3, B2
+
+directory	scope	treatment	A4	A3	B3	B2	reason
+/	directory	closed	2	2	2	2	The kernels of the sets lie here (/bsd, /bsd.rd, /bsd.sp): programs. The start script adds only /bsd.booted (etc/rc:455), which has a rule of its own path.
+/bin	tree	closed	0	0	0	0	Programs of the base set.
+/sbin	tree	closed	0	0	0	0	Programs of the base set, some with set-user-ID.
+/usr	directory	rules	3	3	3	3	The directories of the sets and of the installer: install.sub makes /usr/obj, /usr/src, /usr/xobj (distrib/miniroot/install.sub:2973-2981); each needs a rule.
+/usr/bin	tree	closed	0	0	0	0	Programs of the base set, some with set-user-ID.
+/usr/sbin	tree	closed	0	0	1	1	Programs of the base set; a patch adds /usr/sbin/dbupdate (member of patch 005_dbupdate).
+/usr/lib	tree	closed	0	0	0	0	Libraries; the library relinking replaces files that the sets hold (VT-027).
+/usr/libexec	tree	closed	1	1	1	1	Programs and the dynamic linker; the library relinking leaves /usr/libexec/ld.so.save (etc/rc:228), which has a rule of its own path.
+/usr/libdata	tree	closed	0	0	0	0	Shared data of programs (perl modules and others).
+/usr/include	tree	closed	0	0	0	0	Header files of the comp set.
+/usr/share	tree	closed	5	5	6	6	Shared data and manual pages; the relinking kits below /usr/share/relink; the kernel relinking leaves files beside its products, each with a rule of its own path (RFC 002, section 5.1).
+/usr/games	tree	closed	0	0	0	0	Programs of the game set.
+/usr/mdec	tree	closed	0	0	0	0	Boot programs.
+/usr/X11R6	tree	closed	0	0	0	0	Programs, libraries, and data of the X sets.
+/usr/local	tree	closed	0	0	0	0	The sets hold only directories here (RFC 002, section 5.4: package files are non-goal 1). Section 9 of the record proposes how package files could be assigned.
+/usr/obj	tree	rules	0	0	0	0	Build directory that install.sub makes (distrib/miniroot/install.sub:2973-2981); empty after the installation.
+/usr/src	tree	rules	0	0	0	0	Source directory that install.sub makes (distrib/miniroot/install.sub:2973-2981); empty after the installation.
+/usr/xobj	tree	rules	0	0	0	0	Build directory that install.sub makes (distrib/miniroot/install.sub:2973-2981); empty after the installation.
+/etc	tree	rules	21	21	21	21	Configuration, keys, and seeds that the installer and the start script write (RFC 002, section 5.4).
+/root	tree	rules	1	1	1	1	The home directory of root; the installer writes .forward (RFC 002, section 5.4).
+/home	tree	rules	9	9	9	9	The home directory of the user of the response file, from the skeleton directory of the sets (RFC 002, section 5.4).
+/var	tree	rules	37	36	141	141	State of the system: databases, logs, mail, spools, run files (RFC 002, section 5.4).
+/tmp	tree	rules	8	8	8	8	Directories and sockets that the start script and the running programs make (RFC 002, section 5.4).
+/altroot	tree	rules	0	0	0	0	Empty directory of the sets for a copy of the root file system.
+/mnt	tree	rules	0	0	0	0	Empty directory of the sets for mounts.
+/dev	tree	devices	1262	1262	1262	1262	The nodes that MAKEDEV makes (distrib/miniroot/install.sub:2958-2965), the nodes that a sign-in or the start script changes or adds, and the lock files and sockets of running programs (RFC 002, section 5.4).
+(no area)	-	-	0	0	0	0	not explained
