@@ -78,5 +78,14 @@ deviation-unused	A4-1 with an entry that matches no object	1	-	-	yes	yes
 deviation-secret	D2 with an entry for a private key	1	refused: .git-exclude/work/phase1/vt044-copies/deviations-secret.txt, line 2: /etc/ssh/ssh_host_ed25519_key is a key or a seed (rule R-8); a deviation entry would write its checksum into the list, and is refused	-	-	yes
 acpi-length	A4-1 with answers whose header of DSDT.2 states another length	1	/var/db/acpi/DSDT.2	-	no	yes
   /var/db/acpi/DSDT.2: R-16: size 8435, the header states 8436
+answers-other	B2-1 of VT-027 (another session, another guest definition) with the answers of B4	1	/var/db/acpi/APIC.3, /var/db/acpi/BGRT.7, /var/db/acpi/DSDT.2, /var/db/acpi/FACP.1, /var/db/acpi/HPET.4, /var/db/acpi/MCFG.5, /var/db/acpi/WAET.6, /var/db/acpi/XSDT.0	/etc/installurl	no	yes
+  /var/db/acpi/APIC.3: R-16: /var/db/acpi/DSDT.2 is not the same object as in the session of the answers
+  /var/db/acpi/BGRT.7: R-16: /var/db/acpi/DSDT.2 is not the same object as in the session of the answers
+  /var/db/acpi/DSDT.2: R-16: /var/db/acpi/DSDT.2 is not the same object as in the session of the answers
+  /var/db/acpi/FACP.1: R-16: /var/db/acpi/DSDT.2 is not the same object as in the session of the answers
+  /var/db/acpi/HPET.4: R-16: /var/db/acpi/DSDT.2 is not the same object as in the session of the answers
+  /var/db/acpi/MCFG.5: R-16: /var/db/acpi/DSDT.2 is not the same object as in the session of the answers
+  /var/db/acpi/WAET.6: R-16: /var/db/acpi/DSDT.2 is not the same object as in the session of the answers
+  /var/db/acpi/XSDT.0: R-16: /var/db/acpi/DSDT.2 is not the same object as in the session of the answers
 
 Result: every case ends with exit status 1 and exactly the expected results

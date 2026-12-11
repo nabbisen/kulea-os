@@ -16,6 +16,10 @@ the task, and must end with exit status 1 and exactly the expected results:
   pattern    a copy of A4-1 or B3-1 with an object in the directory of a
              pattern rule that its mechanism does not write;
   acpi       A4-1 with answers whose header of DSDT.2 states another length;
+  answers    B2-1 of VT-027, a measurement of another session with another
+             guest definition, with the answers of B4: exactly its numbered
+             ACPI tables are not explained, because the answers do not
+             belong to it (review of H-002-01, section 7.3);
   deviation  D2 with a deviation list that registers /etc/vt044-added.conf:
              that object is a deviation, the others still fail; A4-1 with
              a deviation list whose entry matches no object; and D2 with a
@@ -50,6 +54,7 @@ REFERENCE = os.path.join(records.WORK, "reference", "vt027-a.txt")
 A = "vt044-a2-A4-1"
 B = "vt044-b1-B3-1"
 D = "vt044-d2-D2-1"
+B2 = "vt027-b2-B2-1"
 ANSWERS_A = ["--answers", f"{M}/vt044-a4-A5-answers.txt",
              "--answers-measurement", f"{M}/vt044-a4-A5-1.txt"]
 ANSWERS_B = ["--answers", f"{M}/vt044-b2-B4-answers.txt",
@@ -259,6 +264,7 @@ def main():
     cases.append(("deviation-secret", f"{M}/{D}.txt", D, ["--deviations", dev3],
                   "D2 with an entry for a private key", None, set(), False))
     refusals["deviation-secret"] = "is a key or a seed (rule R-8)"
+    reasons = {}
 
     # A table whose header states another length than its file has.
     with open(f"{M}/vt044-a4-A5-answers.txt", encoding="ascii") as f:
@@ -283,6 +289,17 @@ def main():
     cases.append(("acpi-length", f"{M}/{A}.txt", A, ["--answers", acpi_answers],
                   "A4-1 with answers whose header of DSDT.2 states another length",
                   {"/var/db/acpi/DSDT.2"} | base_failures[A], set(), False))
+
+    # Answers do not carry over to a measurement of another session: B2-1 of
+    # VT-027, judged as state B with the answers of B4.
+    b2_tables = {l.split(" ")[1] for l in lines_of(B2)
+                 if l.startswith("f /var/db/acpi/") and not l.startswith("f /var/db/acpi/headers ")}
+    if not b2_tables:
+        records.fail(f"{B2} has no ACPI table")
+    cases.append(("answers-other", f"{M}/{B2}.txt", B, [],
+                  "B2-1 of VT-027 (another session, another guest definition) with the answers of B4",
+                  b2_tables | base_failures[B], base_deviations[B], False))
+    reasons["answers-other"] = "is not the same object as in the session of the answers"
 
     lines = ["Demonstration that the procedure fails (VT-044, WP-8)", "",
              f"Base measurements: {A} (state A), {B} (state B); run D2: {D}.",
@@ -309,7 +326,9 @@ def main():
         not_explained = {p for p, r in results.items() if r[0] == "not explained"}
         deviation = {p for p, r in results.items() if r[0] == "deviation"}
         ok = (status == 1 and not_explained == expected and deviation == expected_dev
-              and unused == expected_unused)
+              and unused == expected_unused
+              and all(results[p][2].endswith(reasons[name]) for p in not_explained
+                      if name in reasons))
         failed |= not ok
         lines.append(f"{name}\t{note}\t{status}\t{', '.join(sorted(not_explained)) or '-'}\t"
                      f"{', '.join(sorted(deviation)) or '-'}\t{'yes' if unused else 'no'}\t"
