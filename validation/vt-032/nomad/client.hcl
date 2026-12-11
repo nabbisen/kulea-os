@@ -10,6 +10,14 @@ bind_addr = "127.0.0.1"
 
 disable_update_check = true
 
+# Second attempt: the block "advertise", as in server.hcl, with the ports
+# of this agent. This is the only change of the file.
+advertise {
+  http = "127.0.0.1:4656"
+  rpc  = "127.0.0.1:4657"
+  serf = "127.0.0.1:4658"
+}
+
 ports {
   http = 4656
   rpc  = 4657

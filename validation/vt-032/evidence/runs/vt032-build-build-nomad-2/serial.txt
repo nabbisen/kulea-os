@@ -1,0 +1,531 @@
+BdsDxe: loading Boot0005 "OpenBSD" from HD(1,GPT,A678216C-FCE0-4545-A923-D573CF9287C8,0x40,0x82000)/\EFI\OPENBSD\BOOTX64.EFI
+BdsDxe: starting Boot0005 "OpenBSD" from HD(1,GPT,A678216C-FCE0-4545-A923-D573CF9287C8,0x40,0x82000)/\EFI\OPENBSD\BOOTX64.EFI
+probing: pc0 com0 mem[640K 7M 24K 2014M 19M 32K 2048M]
+disk: hd0
+>> OpenBSD/amd64 BOOTX64 3.71
+boot> 
+booting hd0a:/bsd: 23197621+4826136+459968+0+1396736 [2105560+137+1572048+1266956]=0x2138788
+entry point at 0x1001000
+RIGSHA 3f13cdeb5160ea63105350fcd3b86340557e881f739956faf0fb1fac731cc8f3
+RIGSHA 110d27df0efcbd0fb159c57f93c08fecd3b7ab4346afbc1c7496169b4b9ce265
+RIGSHA 7c950dec2ea1b08b254eef84698d72f9250abd4247047bca30e05fad44efa7e7
+RIGSHA 182afb544095c183e8daee67da12170701658462346f59742688d82388961457
+=== guest-build begin
+mode: nomad
+RIGSTEP packages 1797032635
+--- packages
+/etc/installurl before: https://cdn.openbsd.org/pub/OpenBSD
+pkg_add -v nomad: status 0
+pkg_info -I nomad: nomad-2.0.0p0       cluster scheduler
+packing list as the guest shows it (pkg_info -f nomad):
+  | Information for inst:nomad-2.0.0p0
+  | 
+  | Packing-list:
+  | @name nomad-2.0.0p0
+  | @url http://10.0.2.100/pub/OpenBSD/8.0/packages/amd64/nomad-2.0.0p0.tgz
+  | @version 57
+  | @signer openbsd-80-pkg
+  | @digital-signature signify2:2026-10-06T16:24:14Z:external
+  | @option manual-installation
+  | @comment pkgpath=sysutils/nomad ftp=yes
+  | @arch amd64
+  | +DESC
+  | @sha dkfi8ITEix6yuGqd9FSvgjal5IQHUTqhFChMR/IDiTk=
+  | @size 418
+  | @wantlib c.104.0
+  | @wantlib pthread.28.1
+  | @newgroup _nomad:819
+  | @newuser _nomad:819:_nomad::Nomad Agent:/nonexistent:/sbin/nologin
+  | @cwd /usr/local
+  | @rcscript /etc/rc.d/nomad
+  | @sha Hibpo7rgYctM+Kaxquqcyrni2Tq5v+KkY8jopSWkCgI=
+  | @size 175
+  | @ts 1791236898
+  | @bin bin/nomad
+  | @sha pfucPah1BAc0HfRT8PGCzZ2U7j6rCZk2LsDNEJMv6PM=
+  | @size 104453312
+  | @ts 1791236898
+  | share/examples/nomad/
+  | @sample /etc/nomad/
+  | share/examples/nomad/nomad.hcl
+  | @sha wBKCxX+2eJlWD26vD5/zgSSbjMo+ggk5h/D9lysjw+g=
+  | @size 695
+  | @ts 1791236898
+  | @sample /etc/nomad/nomad.hcl
+  | share/examples/nomad/nomad_client.hcl
+  | @sha Dt1p0whSjbx6fneEVugNQFV1MsZo/riuVeU/S9E8dq8=
+  | @size 389
+  | @ts 1791236898
+  | share/examples/nomad/nomad_server.hcl
+  | @sha hXBXejQOQM5rNZOenZoElwS7o42814YbpFyTPtkuWQE=
+  | @size 444
+  | @ts 1791236898
+  | 
+  | 
+account: uid=819(_nomad) gid=819(_nomad) groups=819(_nomad); _nomad:819:819::/nonexistent:/sbin/nologin
+rc script (-rwxr-xr-x  1 root  bin  175 Oct  5 21:48 /etc/rc.d/nomad):
+  | #!/bin/ksh
+  | 
+  | daemon="/usr/local/bin/nomad agent"
+  | daemon_flags="-config /etc/nomad/nomad.hcl"
+  | daemon_user="_nomad"
+  | 
+  | . /etc/rc.d/rc.subr
+  | 
+  | rc_bg=YES
+  | rc_stop_signal=INT
+  | 
+  | rc_cmd $1
+RIGSTEP agents 1797032636
+--- agents
+  | total 16
+  | -rw-r--r--  1 root  wheel   282 Dec 11 11:53 Makefile
+  | -rw-r--r--  1 root  wheel   881 Dec 11 23:42 client.hcl
+  | -rw-r--r--  1 root  wheel  1037 Dec 11 23:42 server.hcl
+  | -rw-r--r--  1 root  wheel  1012 Dec 11 11:53 vt032.nomad.hcl
+file server.hcl (SHA-256 2bc2e87444461ff2a82648874cf29af7358857d5a081d4703dd8d596e89b3703):
+  | # VT-032, step 3, WP-10, item 4: the server agent of the trial of Nomad
+  | # (review of H-001-05, section 7). The server and the client are two
+  | # processes with one configuration file each, on the loopback interface of
+  | # the guest. Keys: the documentation "nomad-config" and
+  | # "nomad-config-server" of evidence/scheduler-docs.txt.
+  | 
+  | name      = "vt032-server"
+  | data_dir  = "/var/nomad/server"
+  | bind_addr = "127.0.0.1"
+  | 
+  | # The default is false: the agent would check for updates on the internet.
+  | disable_update_check = true
+  | 
+  | # Second attempt (review of H-001-05, section 9.2): the first attempt ended
+  | # at its start, "Defaulting advertise to localhost is unsafe, please set
+  | # advertise manually". The block names the loopback address and the ports
+  | # of the block "ports". This is the only change of the file.
+  | advertise {
+  |   http = "127.0.0.1:4646"
+  |   rpc  = "127.0.0.1:4647"
+  |   serf = "127.0.0.1:4648"
+  | }
+  | 
+  | ports {
+  |   http = 4646
+  |   rpc  = 4647
+  |   serf = 4648
+  | }
+  | 
+  | server {
+  |   enabled          = true
+  |   bootstrap_expect = 1
+  | }
+  | 
+  | client {
+  |   enabled = false
+  | }
+file client.hcl (SHA-256 8f90786cea026e458b044562750d0d61a31915131e37edb2850a84f355b249de):
+  | # VT-032, step 3, WP-10, item 4: the client agent of the trial of Nomad,
+  | # the job host. It registers with the server at 127.0.0.1:4647. Its ports
+  | # differ from those of the server, which runs on the same guest. On
+  | # OpenBSD, only the driver raw_exec can run a task, and it is disabled by
+  | # default (documentation "nomad-raw-exec", "nomad-exec").
+  | 
+  | name      = "vt032-client"
+  | data_dir  = "/var/nomad/client"
+  | bind_addr = "127.0.0.1"
+  | 
+  | disable_update_check = true
+  | 
+  | # Second attempt: the block "advertise", as in server.hcl, with the ports
+  | # of this agent. This is the only change of the file.
+  | advertise {
+  |   http = "127.0.0.1:4656"
+  |   rpc  = "127.0.0.1:4657"
+  |   serf = "127.0.0.1:4658"
+  | }
+  | 
+  | ports {
+  |   http = 4656
+  |   rpc  = 4657
+  |   serf = 4658
+  | }
+  | 
+  | server {
+  |   enabled = false
+  | }
+  | 
+  | client {
+  |   enabled = true
+  |   servers = ["127.0.0.1:4647"]
+  | }
+  | 
+  | plugin "raw_exec" {
+  |   config {
+  |     enabled = true
+  |   }
+  | }
+file vt032.nomad.hcl (SHA-256 dd2dfb948f48cea31581d4546b1631f842335baaca1a3697beabafd4bdc6e58a):
+  | # VT-032, step 3, WP-10, item 4: the batch job of the trial of Nomad. Two
+  | # groups, each with one task that runs one target of the Makefile beside
+  | # this file: "pass" ends with status 0, "fail" with an error (the control,
+  | # design rule 6). No restart and no rescheduling, so that a failure stays
+  | # a failure.
+  | 
+  | job "vt032" {
+  |   datacenters = ["dc1"]
+  |   type        = "batch"
+  | 
+  |   group "pass" {
+  |     restart {
+  |       attempts = 0
+  |       mode     = "fail"
+  |     }
+  |     reschedule {
+  |       attempts  = 0
+  |       unlimited = false
+  |     }
+  |     task "pass" {
+  |       driver = "raw_exec"
+  |       config {
+  |         command = "/usr/bin/make"
+  |         args    = ["-f", "/tmp/rig-nomad/Makefile", "pass"]
+  |       }
+  |     }
+  |   }
+  | 
+  |   group "fail" {
+  |     restart {
+  |       attempts = 0
+  |       mode     = "fail"
+  |     }
+  |     reschedule {
+  |       attempts  = 0
+  |       unlimited = false
+  |     }
+  |     task "fail" {
+  |       driver = "raw_exec"
+  |       config {
+  |         command = "/usr/bin/make"
+  |         args    = ["-f", "/tmp/rig-nomad/Makefile", "fail"]
+  |       }
+  |     }
+  |   }
+  | }
+file Makefile (SHA-256 2a58ecdac444542659e3e37736a3f7d4aa12769a34c9c0a3597f5342ed949395):
+  | # VT-032, step 3, WP-10, item 4: the targets that the job of the trial of
+  | # Nomad runs (vt032.nomad.hcl). Test data.
+  | 
+  | pass:
+  | 	@echo "VT032 target pass: account $$(id -un), uid $$(id -u), directory $$(pwd)"
+  | 
+  | fail:
+  | 	@echo "VT032 target fail: account $$(id -un), uid $$(id -u)"
+  | 	@false
+  | drwx------  4 _nomad  _nomad  512 Dec 11 23:43 /var/nomad
+  | drwx------  2 _nomad  _nomad  512 Dec 11 23:43 /var/nomad/client
+  | drwx------  2 _nomad  _nomad  512 Dec 11 23:43 /var/nomad/server
+nomad node status (after 122 s):
+  | No nodes registered
+processes: server 80216
+10568, client 
+  | USER       PID  PPID COMMAND
+  | _nomad   80216 10568 /usr/local/bin/nomad agent -config /tmp/rig-nomad/server.h
+  | USER       PID  PPID COMMAND
+  | _nomad   10568 82933 sh -c /usr/local/bin/nomad agent -config /tmp/rig-nomad/se
+RIGSTEP sockets 1797032772
+--- sockets
+sockets after the start:
+  client agent (process 80216), fstat -p 80216:
+  | _nomad   nomad      80216    7* internet stream tcp 0xffff800000ceeb80 127.0.0.1:4647
+  | _nomad   nomad      80216   10* internet stream tcp 0xffff800000cee8a0 127.0.0.1:4648
+  | _nomad   nomad      80216   11* internet dgram udp 127.0.0.1:4648
+  | _nomad   nomad      80216   12* internet stream tcp 0xffff800000cee000 127.0.0.1:4646
+  client agent (process 10568), fstat -p 10568:
+  TCP of 127.0.0.1 (netstat -an -f inet -p tcp):
+  | tcp          0      0  127.0.0.1.20167        127.0.0.1.4646         TIME_WAIT
+  | tcp          0      0  127.0.0.1.12120        127.0.0.1.4646         TIME_WAIT
+  | tcp          0      0  127.0.0.1.25675        127.0.0.1.4646         TIME_WAIT
+  | tcp          0      0  127.0.0.1.26795        127.0.0.1.4646         TIME_WAIT
+  | tcp          0      0  127.0.0.1.20451        127.0.0.1.4646         TIME_WAIT
+  | tcp          0      0  127.0.0.1.47050        127.0.0.1.4646         TIME_WAIT
+  | tcp          0      0  127.0.0.1.28839        127.0.0.1.4646         TIME_WAIT
+  | tcp          0      0  127.0.0.1.11238        127.0.0.1.4646         TIME_WAIT
+  | tcp          0      0  127.0.0.1.35826        127.0.0.1.4646         TIME_WAIT
+  | tcp          0      0  127.0.0.1.22558        127.0.0.1.4646         TIME_WAIT
+  | tcp          0      0  127.0.0.1.26400        127.0.0.1.4646         TIME_WAIT
+  | tcp          0      0  127.0.0.1.24985        127.0.0.1.4646         TIME_WAIT
+  | tcp          0      0  127.0.0.1.2999         127.0.0.1.4646         TIME_WAIT
+  | tcp          0      0  127.0.0.1.46599        127.0.0.1.4646         TIME_WAIT
+  | tcp          0      0  127.0.0.1.17511        127.0.0.1.4646         TIME_WAIT
+  | tcp          0      0  127.0.0.1.33320        127.0.0.1.4646         TIME_WAIT
+  | tcp          0      0  127.0.0.1.3730         127.0.0.1.4646         TIME_WAIT
+  | tcp          0      0  127.0.0.1.11903        127.0.0.1.4646         TIME_WAIT
+  | tcp          0      0  127.0.0.1.39432        127.0.0.1.4646         TIME_WAIT
+  | tcp          0      0  127.0.0.1.38504        127.0.0.1.4646         TIME_WAIT
+  | tcp          0      0  127.0.0.1.18747        127.0.0.1.4646         TIME_WAIT
+  | tcp          0      0  127.0.0.1.39686        127.0.0.1.4646         TIME_WAIT
+  | tcp          0      0  127.0.0.1.8537         127.0.0.1.4646         TIME_WAIT
+  | tcp          0      0  127.0.0.1.24276        127.0.0.1.4646         TIME_WAIT
+  | tcp          0      0  127.0.0.1.14726        127.0.0.1.4646         TIME_WAIT
+  | tcp          0      0  127.0.0.1.31551        127.0.0.1.4646         TIME_WAIT
+  | tcp          0      0  127.0.0.1.6299         127.0.0.1.4646         TIME_WAIT
+  | tcp          0      0  127.0.0.1.20230        127.0.0.1.4646         TIME_WAIT
+  | tcp          0      0  127.0.0.1.45988        127.0.0.1.4646         TIME_WAIT
+  | tcp          0      0  127.0.0.1.9952         127.0.0.1.4646         TIME_WAIT
+  | tcp          0      0  127.0.0.1.7206         127.0.0.1.4646         TIME_WAIT
+  | tcp          0      0  127.0.0.1.4647         *.*                    LISTEN
+  | tcp          0      0  127.0.0.1.4646         *.*                    LISTEN
+  | tcp          0      0  127.0.0.1.4648         *.*                    LISTEN
+RIGSTEP job 1797032772
+--- job
+  | Job registration successful
+  | Evaluation ID: e4da9f64-d99c-8ac4-eee7-42f4fa92d7e6
+  | 
+  | 
+  | ==> View this job in the Web UI: http://127.0.0.1:4646/ui/jobs/vt032@default
+the job ended within 182 s (or the wait of 180 s ran out)
+sockets after the job:
+  client agent (process 80216), fstat -p 80216:
+  | _nomad   nomad      80216    7* internet stream tcp 0xffff800000ceeb80 127.0.0.1:4647
+  | _nomad   nomad      80216   10* internet stream tcp 0xffff800000cee8a0 127.0.0.1:4648
+  | _nomad   nomad      80216   11* internet dgram udp 127.0.0.1:4648
+  | _nomad   nomad      80216   12* internet stream tcp 0xffff800000cee000 127.0.0.1:4646
+  client agent (process 10568), fstat -p 10568:
+  TCP of 127.0.0.1 (netstat -an -f inet -p tcp):
+  | tcp          0      0  127.0.0.1.31785        127.0.0.1.4646         TIME_WAIT
+  | tcp          0      0  127.0.0.1.19451        127.0.0.1.4646         TIME_WAIT
+  | tcp          0      0  127.0.0.1.8266         127.0.0.1.4646         TIME_WAIT
+  | tcp          0      0  127.0.0.1.2028         127.0.0.1.4646         TIME_WAIT
+  | tcp          0      0  127.0.0.1.26522        127.0.0.1.4646         TIME_WAIT
+  | tcp          0      0  127.0.0.1.15676        127.0.0.1.4646         TIME_WAIT
+  | tcp          0      0  127.0.0.1.37570        127.0.0.1.4646         TIME_WAIT
+  | tcp          0      0  127.0.0.1.28563        127.0.0.1.4646         TIME_WAIT
+  | tcp          0      0  127.0.0.1.38563        127.0.0.1.4646         TIME_WAIT
+  | tcp          0      0  127.0.0.1.6850         127.0.0.1.4646         TIME_WAIT
+  | tcp          0      0  127.0.0.1.1200         127.0.0.1.4646         TIME_WAIT
+  | tcp          0      0  127.0.0.1.43364        127.0.0.1.4646         TIME_WAIT
+  | tcp          0      0  127.0.0.1.8694         127.0.0.1.4646         TIME_WAIT
+  | tcp          0      0  127.0.0.1.33496        127.0.0.1.4646         TIME_WAIT
+  | tcp          0      0  127.0.0.1.20139        127.0.0.1.4646         TIME_WAIT
+  | tcp          0      0  127.0.0.1.27969        127.0.0.1.4646         TIME_WAIT
+  | tcp          0      0  127.0.0.1.14070        127.0.0.1.4646         TIME_WAIT
+  | tcp          0      0  127.0.0.1.18285        127.0.0.1.4646         TIME_WAIT
+  | tcp          0      0  127.0.0.1.3547         127.0.0.1.4646         TIME_WAIT
+  | tcp          0      0  127.0.0.1.48267        127.0.0.1.4646         TIME_WAIT
+  | tcp          0      0  127.0.0.1.39694        127.0.0.1.4646         TIME_WAIT
+  | tcp          0      0  127.0.0.1.9279         127.0.0.1.4646         TIME_WAIT
+  | tcp          0      0  127.0.0.1.6913         127.0.0.1.4646         TIME_WAIT
+  | tcp          0      0  127.0.0.1.21696        127.0.0.1.4646         TIME_WAIT
+  | tcp          0      0  127.0.0.1.27994        127.0.0.1.4646         TIME_WAIT
+  | tcp          0      0  127.0.0.1.44052        127.0.0.1.4646         TIME_WAIT
+  | tcp          0      0  127.0.0.1.5982         127.0.0.1.4646         TIME_WAIT
+  | tcp          0      0  127.0.0.1.10429        127.0.0.1.4646         TIME_WAIT
+  | tcp          0      0  127.0.0.1.33418        127.0.0.1.4646         TIME_WAIT
+  | tcp          0      0  127.0.0.1.37622        127.0.0.1.4646         TIME_WAIT
+  | tcp          0      0  127.0.0.1.41678        127.0.0.1.4646         TIME_WAIT
+  | tcp          0      0  127.0.0.1.48519        127.0.0.1.4646         TIME_WAIT
+  | tcp          0      0  127.0.0.1.8153         127.0.0.1.4646         TIME_WAIT
+  | tcp          0      0  127.0.0.1.18667        127.0.0.1.4646         TIME_WAIT
+  | tcp          0      0  127.0.0.1.3842         127.0.0.1.4646         TIME_WAIT
+  | tcp          0      0  127.0.0.1.24820        127.0.0.1.4646         TIME_WAIT
+  | tcp          0      0  127.0.0.1.44431        127.0.0.1.4646         TIME_WAIT
+  | tcp          0      0  127.0.0.1.14954        127.0.0.1.4646         TIME_WAIT
+  | tcp          0      0  127.0.0.1.13661        127.0.0.1.4646         TIME_WAIT
+  | tcp          0      0  127.0.0.1.47481        127.0.0.1.4646         TIME_WAIT
+  | tcp          0      0  127.0.0.1.12850        127.0.0.1.4646         TIME_WAIT
+  | tcp          0      0  127.0.0.1.29142        127.0.0.1.4646         TIME_WAIT
+  | tcp          0      0  127.0.0.1.41884        127.0.0.1.4646         TIME_WAIT
+  | tcp          0      0  127.0.0.1.20684        127.0.0.1.4646         TIME_WAIT
+  | tcp          0      0  127.0.0.1.43170        127.0.0.1.4646         TIME_WAIT
+  | tcp          0      0  127.0.0.1.15382        127.0.0.1.4646         TIME_WAIT
+  | tcp          0      0  127.0.0.1.38827        127.0.0.1.4646         TIME_WAIT
+  | tcp          0      0  127.0.0.1.43195        127.0.0.1.4646         TIME_WAIT
+  | tcp          0      0  127.0.0.1.47678        127.0.0.1.4646         TIME_WAIT
+  | tcp          0      0  127.0.0.1.23214        127.0.0.1.4646         TIME_WAIT
+  | tcp          0      0  127.0.0.1.7988         127.0.0.1.4646         TIME_WAIT
+  | tcp          0      0  127.0.0.1.1067         127.0.0.1.4646         TIME_WAIT
+  | tcp          0      0  127.0.0.1.35765        127.0.0.1.4646         TIME_WAIT
+  | tcp          0      0  127.0.0.1.13574        127.0.0.1.4646         TIME_WAIT
+  | tcp          0      0  127.0.0.1.16313        127.0.0.1.4646         TIME_WAIT
+  | tcp          0      0  127.0.0.1.47405        127.0.0.1.4646         TIME_WAIT
+  | tcp          0      0  127.0.0.1.36245        127.0.0.1.4646         TIME_WAIT
+  | tcp          0      0  127.0.0.1.41321        127.0.0.1.4646         TIME_WAIT
+  | tcp          0      0  127.0.0.1.5241         127.0.0.1.4646         TIME_WAIT
+  | tcp          0      0  127.0.0.1.23988        127.0.0.1.4646         TIME_WAIT
+  | tcp          0      0  127.0.0.1.4646         *.*                    LISTEN
+  | tcp          0      0  127.0.0.1.4648         *.*                    LISTEN
+  | tcp          0      0  127.0.0.1.4647         *.*                    LISTEN
+RIGSTEP result 1797032963
+--- result
+nomad job status vt032:
+  | ID            = vt032
+  | Name          = vt032
+  | Submit Date   = 2026-12-11T23:46:12Z
+  | Type          = batch
+  | Priority      = 50
+  | Datacenters   = dc1
+  | Namespace     = default
+  | Node Pool     = default
+  | Status        = pending
+  | Periodic      = false
+  | Parameterized = false
+  | 
+  | Summary
+  | Task Group  Queued  Starting  Running  Failed  Complete  Lost  Unknown
+  | fail        1       0         0        0       0         0     0
+  | pass        1       0         0        0       0         0     0
+  | 
+  | Placement Failure
+  | Task Group "fail":
+  |   * No nodes were eligible for evaluation
+  | 
+  | Task Group "pass":
+  |   * No nodes were eligible for evaluation
+  | 
+  | Allocations
+  | No allocations placed
+  | 
+  | 
+  | ==> View job details and metrics in the Web UI: http://127.0.0.1:4646/ui/jobs/vt032@default
+the allocations of the job from the HTTP interface of the server (GET /v1/job/vt032/allocations):
+RIGSTEP stop 1797032963
+--- stop
+nomad processes after the stop: 
+output of the server agent (lines:       40; the first 40 and the last 40):
+  | ==> WARNING: mTLS is not configured - Nomad is not secure without mTLS!
+  | ==> WARNING: Bootstrap mode enabled! Potentially unsafe operation.
+  | ==> Loaded configuration from /tmp/rig-nomad/server.hcl
+  | ==> Starting Nomad agent...
+  | ==> Nomad agent configuration:
+  | 
+  |        Advertise Addrs: HTTP: 127.0.0.1:4646; RPC: 127.0.0.1:4647; Serf: 127.0.0.1:4648
+  |             Bind Addrs: HTTP: [127.0.0.1:4646]; RPC: 127.0.0.1:4647; Serf: 127.0.0.1:4648
+  |                 Client: false
+  |              Log Level: INFO
+  |                Node Id: a1781576-346b-744d-36dd-1da8757dc573
+  |                 Region: global (DC: dc1)
+  |                 Server: true
+  |                Version: 2.0.0
+  | 
+  | ==> Nomad agent started! Log data will stream in below:
+  | 
+  |     2026-12-11T23:43:59.827Z [INFO]  nomad: setting up raft bolt store: no_freelist_sync=false
+  |     2026-12-11T23:43:59.828Z [INFO]  nomad.raft: initial configuration: index=1 servers="[{Suffrage:Voter ID:da24d848-ac86-c0f4-ab12-d7a2e4cccc8b Address:127.0.0.1:4647}]"
+  |     2026-12-11T23:43:59.828Z [INFO]  nomad.raft: entering follower state: follower="Node at 127.0.0.1:4647 [Follower]" leader-address= leader-id=
+  |     2026-12-11T23:43:59.829Z [INFO]  nomad: serf: EventMemberJoin: vt032-server.global 127.0.0.1
+  |     2026-12-11T23:43:59.829Z [INFO]  nomad: starting scheduling worker(s): num_workers=2 schedulers=["sysbatch", "service", "batch", "system", "_core"]
+  |     2026-12-11T23:43:59.829Z [INFO]  nomad: started scheduling worker(s): num_workers=2 schedulers=["sysbatch", "service", "batch", "system", "_core"]
+  |     2026-12-11T23:43:59.830Z [INFO]  nomad: server event: type=member-join name=vt032-server.global addr=127.0.0.1:4647 dc=dc1
+  |     2026-12-11T23:44:01.688Z [WARN]  nomad.raft: heartbeat timeout reached, starting election: last-leader-addr= last-leader-id=
+  |     2026-12-11T23:44:01.688Z [INFO]  nomad.raft: entering candidate state: node="Node at 127.0.0.1:4647 [Candidate]" term=2
+  |     2026-12-11T23:44:01.688Z [INFO]  nomad.raft: pre-vote successful, starting election: term=2 tally=1 refused=0 votesNeeded=1
+  |     2026-12-11T23:44:01.688Z [INFO]  nomad.raft: election won: term=2 tally=1
+  |     2026-12-11T23:44:01.688Z [INFO]  nomad.raft: entering leader state: leader="Node at 127.0.0.1:4647 [Leader]"
+  |     2026-12-11T23:44:01.688Z [INFO]  nomad: cluster leadership acquired
+  |     2026-12-11T23:44:01.691Z [INFO]  nomad.core: established cluster id: cluster_id=d54c8d09-5a3b-5056-b1a3-f823a10d4877 create_time=1797032641690575622
+  |     2026-12-11T23:44:01.691Z [INFO]  nomad: eval broker status modified: paused=false
+  |     2026-12-11T23:44:01.691Z [INFO]  nomad: blocked evals status modified: paused=false
+  |     2026-12-11T23:44:01.701Z [INFO]  nomad.keyring: initialized keyring: id=85760ff9-be2f-574d-5268-ab981c37715f
+  | ==> Caught signal: interrupt
+  |     2026-12-11T23:49:23.826Z [INFO]  agent: requesting shutdown
+  |     2026-12-11T23:49:23.826Z [INFO]  nomad: shutting down server
+  |     2026-12-11T23:49:23.827Z [INFO]  nomad: cluster leadership lost
+  |     2026-12-11T23:49:23.827Z [WARN]  nomad: serf: Shutdown without a Leave
+  |     2026-12-11T23:49:23.827Z [INFO]  agent: shutdown complete
+  | ...
+  | ==> WARNING: mTLS is not configured - Nomad is not secure without mTLS!
+  | ==> WARNING: Bootstrap mode enabled! Potentially unsafe operation.
+  | ==> Loaded configuration from /tmp/rig-nomad/server.hcl
+  | ==> Starting Nomad agent...
+  | ==> Nomad agent configuration:
+  | 
+  |        Advertise Addrs: HTTP: 127.0.0.1:4646; RPC: 127.0.0.1:4647; Serf: 127.0.0.1:4648
+  |             Bind Addrs: HTTP: [127.0.0.1:4646]; RPC: 127.0.0.1:4647; Serf: 127.0.0.1:4648
+  |                 Client: false
+  |              Log Level: INFO
+  |                Node Id: a1781576-346b-744d-36dd-1da8757dc573
+  |                 Region: global (DC: dc1)
+  |                 Server: true
+  |                Version: 2.0.0
+  | 
+  | ==> Nomad agent started! Log data will stream in below:
+  | 
+  |     2026-12-11T23:43:59.827Z [INFO]  nomad: setting up raft bolt store: no_freelist_sync=false
+  |     2026-12-11T23:43:59.828Z [INFO]  nomad.raft: initial configuration: index=1 servers="[{Suffrage:Voter ID:da24d848-ac86-c0f4-ab12-d7a2e4cccc8b Address:127.0.0.1:4647}]"
+  |     2026-12-11T23:43:59.828Z [INFO]  nomad.raft: entering follower state: follower="Node at 127.0.0.1:4647 [Follower]" leader-address= leader-id=
+  |     2026-12-11T23:43:59.829Z [INFO]  nomad: serf: EventMemberJoin: vt032-server.global 127.0.0.1
+  |     2026-12-11T23:43:59.829Z [INFO]  nomad: starting scheduling worker(s): num_workers=2 schedulers=["sysbatch", "service", "batch", "system", "_core"]
+  |     2026-12-11T23:43:59.829Z [INFO]  nomad: started scheduling worker(s): num_workers=2 schedulers=["sysbatch", "service", "batch", "system", "_core"]
+  |     2026-12-11T23:43:59.830Z [INFO]  nomad: server event: type=member-join name=vt032-server.global addr=127.0.0.1:4647 dc=dc1
+  |     2026-12-11T23:44:01.688Z [WARN]  nomad.raft: heartbeat timeout reached, starting election: last-leader-addr= last-leader-id=
+  |     2026-12-11T23:44:01.688Z [INFO]  nomad.raft: entering candidate state: node="Node at 127.0.0.1:4647 [Candidate]" term=2
+  |     2026-12-11T23:44:01.688Z [INFO]  nomad.raft: pre-vote successful, starting election: term=2 tally=1 refused=0 votesNeeded=1
+  |     2026-12-11T23:44:01.688Z [INFO]  nomad.raft: election won: term=2 tally=1
+  |     2026-12-11T23:44:01.688Z [INFO]  nomad.raft: entering leader state: leader="Node at 127.0.0.1:4647 [Leader]"
+  |     2026-12-11T23:44:01.688Z [INFO]  nomad: cluster leadership acquired
+  |     2026-12-11T23:44:01.691Z [INFO]  nomad.core: established cluster id: cluster_id=d54c8d09-5a3b-5056-b1a3-f823a10d4877 create_time=1797032641690575622
+  |     2026-12-11T23:44:01.691Z [INFO]  nomad: eval broker status modified: paused=false
+  |     2026-12-11T23:44:01.691Z [INFO]  nomad: blocked evals status modified: paused=false
+  |     2026-12-11T23:44:01.701Z [INFO]  nomad.keyring: initialized keyring: id=85760ff9-be2f-574d-5268-ab981c37715f
+  | ==> Caught signal: interrupt
+  |     2026-12-11T23:49:23.826Z [INFO]  agent: requesting shutdown
+  |     2026-12-11T23:49:23.826Z [INFO]  nomad: shutting down server
+  |     2026-12-11T23:49:23.827Z [INFO]  nomad: cluster leadership lost
+  |     2026-12-11T23:49:23.827Z [WARN]  nomad: serf: Shutdown without a Leave
+  |     2026-12-11T23:49:23.827Z [INFO]  agent: shutdown complete
+output of the client agent (lines:       18; the first 40 and the last 40):
+  | ==> WARNING: mTLS is not configured - Nomad is not secure without mTLS!
+  | ==> Loaded configuration from /tmp/rig-nomad/client.hcl
+  | ==> Starting Nomad agent...
+  | ==> Error starting agent: client setup failed: fingerprinting failed: short syscall ret 104 bytes
+  |     2026-12-11T23:44:09.823Z [WARN]  agent.plugin_loader: skipping external plugins since plugin_dir doesn't exist: plugin_dir=/var/nomad/client/plugins
+  |     2026-12-11T23:44:09.825Z [INFO]  agent: detected plugin: name=exec type=driver plugin_version=0.1.0
+  |     2026-12-11T23:44:09.825Z [INFO]  agent: detected plugin: name=qemu type=driver plugin_version=0.1.0
+  |     2026-12-11T23:44:09.825Z [INFO]  agent: detected plugin: name=java type=driver plugin_version=0.1.0
+  |     2026-12-11T23:44:09.825Z [INFO]  agent: detected plugin: name=docker type=driver plugin_version=0.1.0
+  |     2026-12-11T23:44:09.825Z [INFO]  agent: detected plugin: name=mock_driver type=driver plugin_version=0.1.0
+  |     2026-12-11T23:44:09.825Z [INFO]  agent: detected plugin: name=raw_exec type=driver plugin_version=0.1.0
+  |     2026-12-11T23:44:09.826Z [INFO]  client: using state directory: state_dir=/var/nomad/client/client
+  |     2026-12-11T23:44:09.827Z [INFO]  client: using alloc directory: alloc_dir=/var/nomad/client/alloc
+  |     2026-12-11T23:44:09.827Z [INFO]  client: using dynamic ports: min=20000 max=32000 reserved=""
+  |     2026-12-11T23:44:09.830Z [WARN]  client.fingerprint_mgr.consul: failed to acquire consul self endpoint: cluster=default error="Get \"http://localhost:8500/v1/agent/self\": dial tcp [::1]:8500: connect: connection refused"
+  |     2026-12-11T23:44:09.831Z [WARN]  client.fingerprint_mgr.landlock: failed to fingerprint kernel landlock feature: error="landlock not supported on this platform"
+  |     2026-12-11T23:44:09.831Z [WARN]  client.fingerprint_mgr.memory: error reading memory information: error="short syscall ret 104 bytes"
+  |     2026-12-11T23:44:09.831Z [ERROR] agent: error starting agent: error="client setup failed: fingerprinting failed: short syscall ret 104 bytes"
+  | ...
+  | ==> WARNING: mTLS is not configured - Nomad is not secure without mTLS!
+  | ==> Loaded configuration from /tmp/rig-nomad/client.hcl
+  | ==> Starting Nomad agent...
+  | ==> Error starting agent: client setup failed: fingerprinting failed: short syscall ret 104 bytes
+  |     2026-12-11T23:44:09.823Z [WARN]  agent.plugin_loader: skipping external plugins since plugin_dir doesn't exist: plugin_dir=/var/nomad/client/plugins
+  |     2026-12-11T23:44:09.825Z [INFO]  agent: detected plugin: name=exec type=driver plugin_version=0.1.0
+  |     2026-12-11T23:44:09.825Z [INFO]  agent: detected plugin: name=qemu type=driver plugin_version=0.1.0
+  |     2026-12-11T23:44:09.825Z [INFO]  agent: detected plugin: name=java type=driver plugin_version=0.1.0
+  |     2026-12-11T23:44:09.825Z [INFO]  agent: detected plugin: name=docker type=driver plugin_version=0.1.0
+  |     2026-12-11T23:44:09.825Z [INFO]  agent: detected plugin: name=mock_driver type=driver plugin_version=0.1.0
+  |     2026-12-11T23:44:09.825Z [INFO]  agent: detected plugin: name=raw_exec type=driver plugin_version=0.1.0
+  |     2026-12-11T23:44:09.826Z [INFO]  client: using state directory: state_dir=/var/nomad/client/client
+  |     2026-12-11T23:44:09.827Z [INFO]  client: using alloc directory: alloc_dir=/var/nomad/client/alloc
+  |     2026-12-11T23:44:09.827Z [INFO]  client: using dynamic ports: min=20000 max=32000 reserved=""
+  |     2026-12-11T23:44:09.830Z [WARN]  client.fingerprint_mgr.consul: failed to acquire consul self endpoint: cluster=default error="Get \"http://localhost:8500/v1/agent/self\": dial tcp [::1]:8500: connect: connection refused"
+  |     2026-12-11T23:44:09.831Z [WARN]  client.fingerprint_mgr.landlock: failed to fingerprint kernel landlock feature: error="landlock not supported on this platform"
+  |     2026-12-11T23:44:09.831Z [WARN]  client.fingerprint_mgr.memory: error reading memory information: error="short syscall ret 104 bytes"
+  |     2026-12-11T23:44:09.831Z [ERROR] agent: error starting agent: error="client setup failed: fingerprinting failed: short syscall ret 104 bytes"
+packet filter log during the trial (tcpdump -n -e -ttt -i pflog0):
+  | tcpdump: WARNING: snaplen raised from 116 to 160
+  | tcpdump: listening on pflog0, link-type PFLOG
+  | 
+  | 0 packets received by filter
+  | 0 packets dropped by kernel
+packets on vio0 during the trial (tcpdump -n -ttt -i vio0):
+  | tcpdump: listening on vio0, link-type EN10MB
+  | Dec 11 23:46:21.814330 fe80::2 > ff02::1: icmp6: router advertisement
+  | Dec 11 23:49:33.020587 fe80::2 > ff02::1: icmp6: router advertisement
+  | 
+  | 2 packets received by filter
+  | 0 packets dropped by kernel
+changes of the guest: /etc/installurl; the package nomad with its account _nomad and
+  /etc/rc.d/nomad and /etc/nomad; /var/nomad; /tmp/rig-nomad and its logs
+  | 132	/var/nomad
+  | 102016	/usr/local/bin/nomad
+RIGSTEP end 1797032975
+--- end
+=== guest-build end 0

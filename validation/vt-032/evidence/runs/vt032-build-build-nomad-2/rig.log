@@ -1,0 +1,43 @@
+     0.0s  QEMU started: 30-guest.sh RUNDIR DISK snapshot
+     1.2s  event RTC_CHANGE {"offset": -1, "qom-path": "/machine/unattached/device[4]/rtc"}
+    15.3s  event NIC_RX_FILTER_CHANGED {"path": "/machine/peripheral-anon/device[3]/virtio-backend"}
+    46.5s  display unchanged since 26.3s: login prompt
+    46.5s  keys: 'root\n'
+    48.9s  keys: '(password of root)'
+    55.3s  program build-mode offered, SHA-256 3f13cdeb5160ea63105350fcd3b86340557e881f739956faf0fb1fac731cc8f3
+    55.3s  keys: 'ftp -Vo /tmp/rig-mode http://10.0.2.100/rig/build-mode&&echo RIGSHA $(sha256 -q /tmp/rig-mode)>/dev/cua00\n'
+    65.9s  checksum of build-mode in the guest agrees
+    65.9s  program port.tar offered, SHA-256 110d27df0efcbd0fb159c57f93c08fecd3b7ab4346afbc1c7496169b4b9ce265
+    65.9s  keys: 'ftp -Vo /tmp/rig-port.tar http://10.0.2.100/rig/port.tar&&echo RIGSHA $(sha256 -q /tmp/rig-port.tar)>/dev/cua00\n'
+    76.9s  checksum of port.tar in the guest agrees
+    76.9s  program nomad.tar offered, SHA-256 7c950dec2ea1b08b254eef84698d72f9250abd4247047bca30e05fad44efa7e7
+    76.9s  keys: 'ftp -Vo /tmp/rig-nomad.tar http://10.0.2.100/rig/nomad.tar&&echo RIGSHA $(sha256 -q /tmp/rig-nomad.tar)>/dev/cua00\n'
+    88.1s  checksum of nomad.tar in the guest agrees
+    88.1s  program guest-build.sh offered, SHA-256 182afb544095c183e8daee67da12170701658462346f59742688d82388961457
+    88.1s  keys: 'ftp -Vo /tmp/rig.sh http://10.0.2.100/rig/guest-build.sh&&echo RIGSHA $(sha256 -q /tmp/rig.sh)>/dev/cua00\n'
+    98.7s  checksum of guest-build.sh in the guest agrees
+    98.7s  keys: 'sh /tmp/rig.sh\n'
+    99.9s  step packages
+   100.9s  step agents
+   236.9s  step sockets
+   236.9s  step job
+   254.0s  pause detected (SIGCONT): 12.1 s since the poll before, not counted
+   334.9s  pause detected (SIGCONT): 25.9 s since the poll before, not counted
+   381.4s  pause detected (SIGCONT): 17.5 s since the poll before, not counted
+   414.8s  pause detected (SIGCONT): 25.4 s since the poll before, not counted
+   497.7s  pause detected (SIGCONT): 67.9 s since the poll before, not counted
+   561.7s  step result
+   561.7s  step stop
+   573.7s  step end
+   573.7s  guest-build.sh ended with status 0
+   573.7s  step  guest seconds  rig seconds  pauses of the guard during the step
+   573.7s  packages  1  1  0
+   573.7s  agents  136  136  0
+   573.7s  sockets  0  0  0
+   573.7s  job  191  176  5
+   573.7s  result  0  0  0
+   573.7s  stop  12  12  0
+   573.7s  event POWERDOWN {}
+   586.0s  event RTC_CHANGE {"offset": -135, "qom-path": "/machine/unattached/device[4]/rtc"}
+   586.5s  event SHUTDOWN {"guest": true, "reason": "guest-shutdown"}
+   586.6s  QEMU ended

@@ -11,6 +11,16 @@ bind_addr = "127.0.0.1"
 # The default is false: the agent would check for updates on the internet.
 disable_update_check = true
 
+# Second attempt (review of H-001-05, section 9.2): the first attempt ended
+# at its start, "Defaulting advertise to localhost is unsafe, please set
+# advertise manually". The block names the loopback address and the ports
+# of the block "ports". This is the only change of the file.
+advertise {
+  http = "127.0.0.1:4646"
+  rpc  = "127.0.0.1:4647"
+  serf = "127.0.0.1:4648"
+}
+
 ports {
   http = 4646
   rpc  = 4647

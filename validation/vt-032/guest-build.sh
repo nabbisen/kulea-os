@@ -414,7 +414,9 @@ nomad_trial() {
 	spid=$(pgrep -f -u _nomad 'agent -config /tmp/rig-nomad/server.hcl')
 	cpid=$(pgrep -f -u _nomad 'agent -config /tmp/rig-nomad/client.hcl')
 	echo "processes: server $spid, client $cpid"
-	ps -o user,pid,ppid,command -p "${spid:-0}" -p "${cpid:-0}" | sed 's/^/  | /'
+	for p in $spid $cpid; do
+		ps -o user,pid,ppid,command -p "$p" | sed 's/^/  | /'
+	done
 	step sockets
 	sockets "after the start"
 	step job
@@ -432,7 +434,7 @@ nomad_trial() {
 	$NOMAD job status -address=$ADDR vt032 2>&1 | sed 's/^/  | /'
 	echo "the allocations of the job from the HTTP interface of the server (GET /v1/job/vt032/allocations):"
 	ftp -V -o - "$ADDR/v1/job/vt032/allocations" 2>&1 | tr ',' '\n' |
-	    grep -E '"(ID|TaskGroup|ClientStatus|NodeName|ExitCode|Type|DisplayMessage|Failed|State)"' |
+	    grep -E '"(ID|TaskGroup|ClientStatus|NodeName|exit_code|Type|DisplayMessage|Failed|State)"' |
 	    sed 's/^/  | /'
 	for a in $($NOMAD job allocs -address=$ADDR -t '{{range .}}{{.ID}}:{{.TaskGroup}} {{end}}' vt032); do
 		id=${a%%:*}
