@@ -15,9 +15,15 @@ the task, and must end with exit status 1 and exactly the expected results:
              measurement of D2: each alone fails;
   pattern    a copy of A4-1 or B3-1 with an object in the directory of a
              pattern rule that its mechanism does not write;
+  acpi       A4-1 with answers whose header of DSDT.2 states another length;
   deviation  D2 with a deviation list that registers /etc/vt044-added.conf:
-             that object is a deviation, the others still fail; and A4-1 with
-             a deviation list whose entry matches no object.
+             that object is a deviation, the others still fail; A4-1 with
+             a deviation list whose entry matches no object; and D2 with a
+             deviation list that names a key, which the judgment refuses.
+
+Answers: A4-1, its copies, and D2-1 are judged with the answers of the
+session vt044-a4 (A5), B3-1 and its copies with those of vt044-b2 (B4) and
+the deviation list of state B (review of H-002-01, sections 3 and 4.1).
 
 The copies and the deviation lists are made here, in the work area
 (vt044-copies/), with a .info file that names them copies. Every copied line
@@ -44,22 +50,25 @@ REFERENCE = os.path.join(records.WORK, "reference", "vt027-a.txt")
 A = "vt044-a2-A4-1"
 B = "vt044-b1-B3-1"
 D = "vt044-d2-D2-1"
+ANSWERS_A = ["--answers", f"{M}/vt044-a4-A5-answers.txt",
+             "--answers-measurement", f"{M}/vt044-a4-A5-1.txt"]
+ANSWERS_B = ["--answers", f"{M}/vt044-b2-B4-answers.txt",
+             "--answers-measurement", f"{M}/vt044-b2-B4-1.txt"]
 SETUP = {
-    # base: the options of 70-judge.py for a measurement of the same session
-    A: ["--makedev", f"{M}/vt044-a2-A4-dev.txt", "--answers", f"{M}/vt044-a2-A4-answers.txt",
-        "--answers-measurement", f"{M}/{A}.txt", "--other", f"{M}/vt044-a1-A3-1.txt"],
-    D: ["--makedev", f"{M}/vt044-d2-D2-dev.txt", "--answers", f"{M}/vt044-d2-D2-answers.txt",
-        "--answers-measurement", f"{M}/{D}.txt", "--other", f"{M}/vt044-a2-A4-1.txt"],
-    B: ["--makedev", f"{M}/vt044-b1-B3-dev.txt", "--answers", f"{M}/vt044-b1-B3-answers.txt",
-        "--answers-measurement", f"{M}/{B}.txt", "--other", f"{M}/vt027-b2-B2-1.txt",
-        "--patches"] + sorted(os.path.join(M, f) for f in os.listdir(M)
-                              if f.startswith("vt027-b1-P-") and f.endswith(".txt")),
+    # base: the options of 70-judge.py
+    A: ["--makedev", f"{M}/vt044-a2-A4-dev.txt", "--other", f"{M}/vt044-a1-A3-1.txt"] + ANSWERS_A,
+    D: ["--makedev", f"{M}/vt044-d2-D2-dev.txt", "--other", f"{M}/vt044-a2-A4-1.txt"] + ANSWERS_A,
+    B: ["--makedev", f"{M}/vt044-b1-B3-dev.txt", "--other", f"{M}/vt044-b2-B4-1.txt",
+        "--deviations", HERE + "/deviations-state-B.txt"] + ANSWERS_B
+       + ["--patches"] + sorted(os.path.join(M, f) for f in os.listdir(M)
+                                if f.startswith("vt027-b1-P-") and f.endswith(".txt")),
 }
 ADDITIONS = ["/usr/bin/vt044-setuid", "/etc/vt044-added.conf", "/dev/sd0a", "/dev/vt044-disk",
              "/usr/local/bin/vt044-tool", "/etc/ssh/ssh_host_ed25519_key"]
-# With the private key readable by others, ssh-keygen -y refuses it
-# (usr.bin/ssh/authfile.c:81-102): the guest derives no public key, and the
-# public key file fails as well.
+# The answers of a key bind both files of the pair to the session of the
+# answers; with the private key changed, the public key file fails as well.
+# (In the session of D2 itself, ssh-keygen -y refused the private key that
+# others can read, usr.bin/ssh/authfile.c:81-102.)
 KEY_PAIR = ["/etc/ssh/ssh_host_ed25519_key.pub"]
 # Run D2 only: the rig delivered guest-additions.sh as /tmp/rig.sh before the
 # measurement (validation/vt-032/rig.py, run_file); no program of the
@@ -135,12 +144,19 @@ def values_of(line):
 
 
 def judge(case, measurement, base, extra=()):
+    """Exit status, results (None when the judgment refused its input), and
+    whether an entry of the deviation list matched no object."""
     command = [sys.executable, "-I", HERE + "/70-judge.py", case, REFERENCE, measurement] \
         + SETUP[base] + list(extra)
+    target = os.path.join(JUDGE_WORK, f"{case}-results.txt")
+    if os.path.exists(target):
+        os.remove(target)
     done = subprocess.run(command, capture_output=True, text=True)
     if done.returncode not in (0, 1):
         sys.stderr.write(done.stdout + done.stderr)
         records.fail(f"70-judge.py did not run for {case}")
+    if not os.path.exists(target):
+        return done.returncode, None, done.stderr.strip()
     results = {}
     with open(os.path.join(JUDGE_WORK, f"{case}-results.txt"), encoding="utf-8") as f:
         for line in f:
@@ -159,14 +175,16 @@ def main():
 
     # The unchanged bases: what they hold that is not explained is expected in
     # every copy of them.
-    base_failures = {}
+    base_failures, base_deviations = {}, {}
     for base, label in ((A, "base-A4"), (B, "base-B3")):
         _, results, _ = judge(label, f"{M}/{base}.txt", base)
         base_failures[base] = {p for p, r in results.items() if r[0] == "not explained"}
+        base_deviations[base] = {p for p, r in results.items() if r[0] == "deviation"}
 
     # The run D2 itself.
     cases.append(("D2", f"{M}/{D}.txt", D, [], "the five additions made in the guest",
                   set(ADDITIONS + KEY_PAIR + RIG_FILE), set(), False))
+    refusals = {}
 
     # Each addition alone.
     single = [("copy-1-setuid", ["/usr/bin/vt044-setuid"], "1: set-user-ID program in /usr/bin", A),
@@ -191,6 +209,9 @@ def main():
         ("pattern-R-16b", A, made("f", "/var/db/acpi/XXXX.12", "0644", "0", "0", text),
          "/var/db/acpi/XXXX.12", "R-16 acpi-tables: a table number after a gap; then no "
          "table is accepted"),
+        ("pattern-R-16c", A, made("f", "/var/db/acpi/EVIL.8", "0644", "0", "0", text),
+         "/var/db/acpi/EVIL.8", "R-16 acpi-table: the next number, a table that the kernel "
+         "does not name; then no table is accepted"),
         ("pattern-R-23", A, made("f", "/var/run/rc.d/vt044", "0644", "0", "0", text),
          "/var/run/rc.d/vt044", "R-23 rc-runfiles: no script /etc/rc.d/vt044"),
         ("pattern-R-23b", A, made("f", "/var/run/rc.d/sshd", "0644", "0", "0", text),
@@ -210,8 +231,9 @@ def main():
               if l.startswith("f /var/db/acpi/") and not l.startswith("f /var/db/acpi/headers ")}
     for name, base, line, path, note in patterns:
         target = copy(name, base, add=[line], note=note)
-        expected = {path} | base_failures[base] | (tables if name == "pattern-R-16b" else set())
-        cases.append((name, target, base, [], note, expected, set(), False))
+        expected = {path} | base_failures[base] | (
+            tables if name in ("pattern-R-16b", "pattern-R-16c") else set())
+        cases.append((name, target, base, [], note, expected, base_deviations[base], False))
 
     # The deviation list.
     added = record_line(d2, "/etc/vt044-added.conf")
@@ -227,17 +249,63 @@ def main():
                                              "accepted for the demonstration")])
     cases.append(("deviation-unused", f"{M}/{A}.txt", A, ["--deviations", dev2],
                   "A4-1 with an entry that matches no object", base_failures[A], set(), True))
+    key = record_line(d2, "/etc/ssh/ssh_host_ed25519_key")
+    fake = ",".join(v if not v.startswith("sha256=") else "sha256=" + "0" * 64
+                    for v in values_of(key).split(","))
+    dev3 = deviations("deviations-secret", [("/etc/ssh/ssh_host_ed25519_key", fake,
+                                             "WP-8: an entry for a key (its checksum replaced "
+                                             "by zeros in this copy)",
+                                             "accepted for the demonstration")])
+    cases.append(("deviation-secret", f"{M}/{D}.txt", D, ["--deviations", dev3],
+                  "D2 with an entry for a private key", None, set(), False))
+    refusals["deviation-secret"] = "is a key or a seed (rule R-8)"
+
+    # A table whose header states another length than its file has.
+    with open(f"{M}/vt044-a4-A5-answers.txt", encoding="ascii") as f:
+        answers = f.read().split("\n")
+    changed = []
+    for line in answers:
+        name, _, value = line.partition(" ")
+        if name == "acpi.header.DSDT.2":
+            raw = bytearray(bytes.fromhex(value))
+            raw[4:8] = (int.from_bytes(raw[4:8], "little") + 1).to_bytes(4, "little")
+            line = f"{name} {raw.hex()}"
+        changed.append(line)
+    if changed == answers:
+        records.fail("the answers of A5 have no header of DSDT.2")
+    os.makedirs(COPIES, mode=0o700, exist_ok=True)
+    acpi_answers = os.path.join(COPIES, "answers-acpi-length.txt")
+    with open(acpi_answers, "w", encoding="ascii") as out:
+        out.write("\n".join(changed))
+    with open(acpi_answers[:-4] + ".info", "w", encoding="ascii") as out:
+        out.write("copy\tof vt044-a4-A5-answers, made by validation/vt-044/80-demonstrate.py\n"
+                  "change\tthe length in the header of DSDT.2 plus 1\n")
+    cases.append(("acpi-length", f"{M}/{A}.txt", A, ["--answers", acpi_answers],
+                  "A4-1 with answers whose header of DSDT.2 states another length",
+                  {"/var/db/acpi/DSDT.2"} | base_failures[A], set(), False))
 
     lines = ["Demonstration that the procedure fails (VT-044, WP-8)", "",
              f"Base measurements: {A} (state A), {B} (state B); run D2: {D}.",
              "Copies: vt044-copies/ in the work area, made by this program.",
              "Not explained in the unchanged bases, and so expected in their copies: "
              f"A4-1: {', '.join(sorted(base_failures[A])) or 'none'}; "
-             f"B3-1: {', '.join(sorted(base_failures[B])) or 'none'}.", "",
+             f"B3-1: {', '.join(sorted(base_failures[B])) or 'none'}.",
+             "Deviations in the unchanged bases, and so expected in their copies: "
+             f"A4-1: {', '.join(sorted(base_deviations[A])) or 'none'}; "
+             f"B3-1: {', '.join(sorted(base_deviations[B])) or 'none'}.", "",
              "case\tchange\texit\tnot explained\tdeviation\tentry without object\tas expected"]
     failed = False
     for name, measurement, base, extra, note, expected, expected_dev, expected_unused in cases:
         status, results, unused = judge(name, measurement, base, extra)
+        if name in refusals:
+            ok = status == 1 and results is None and refusals[name] in unused
+            failed |= not ok
+            lines.append(f"{name}\t{note}\t{status}\trefused: "
+                         f"{unused.split(': ', 1)[-1] if results is None else '-'}\t-\t-\t"
+                         f"{'yes' if ok else 'NO'}")
+            continue
+        if results is None:
+            records.fail(f"70-judge.py refused the input of {name}: {unused}")
         not_explained = {p for p, r in results.items() if r[0] == "not explained"}
         deviation = {p for p, r in results.items() if r[0] == "deviation"}
         ok = (status == 1 and not_explained == expected and deviation == expected_dev

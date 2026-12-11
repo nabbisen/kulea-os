@@ -18,6 +18,11 @@ For the objects that the reference does not hold, the program reports:
 It names no checksum (H-002-01, section 6). Exit status 1 when a list 1, 2,
 or 3 is not empty, or when an object of list 4 has a rule of a mechanism that
 does not run at every start (installer, syspatch).
+
+One exception (review of H-002-01, section 4.2): an object of one start only
+whose result is a rule of RENAMED does not fail. Its writer gives it a new
+random name at every start, so two starts that both have one still differ.
+Such objects are listed under a heading of their own, with the rule.
 """
 
 import collections
@@ -32,6 +37,12 @@ HERE = "validation/vt-044"
 EVIDENCE = HERE + "/evidence"
 JUDGE_WORK = os.path.join(records.WORK, "vt044-judge")
 ONCE = ("installer", "syspatch")
+# Rules whose objects are named anew at every start, with the source of the
+# naming. Only these; every other difference between two starts fails.
+RENAMED = {
+    "P-10": "usr.sbin/smtpd/util.c:283-312 (purge/ and arc4random() at each rename), "
+            "usr.sbin/smtpd/queue_backend.c:130-138 (the rename of temporary/ at each start)",
+}
 
 
 def read_results(name):
@@ -78,8 +89,10 @@ def main():
     o1, o2 = read_objects(m1), read_objects(m2)
     rules = read_rules(HERE + "/rules.txt")
 
-    only = [(p, "first", r1[p]) for p in sorted(set(r1) - set(r2))] + \
-           [(p, "second", r2[p]) for p in sorted(set(r2) - set(r1))]
+    one = [(p, "first", r1[p]) for p in sorted(set(r1) - set(r2))] + \
+          [(p, "second", r2[p]) for p in sorted(set(r2) - set(r1))]
+    renamed = [x for x in one if x[2][0] == "mechanism" and x[2][1] in RENAMED]
+    only = [x for x in one if x not in renamed]
     common = sorted(set(r1) & set(r2), key=lambda p: p.encode("latin-1"))
     other_result = [p for p in common if r1[p] != r2[p]]
     attributes, content = [], []
@@ -97,6 +110,10 @@ def main():
              f"second: {os.path.basename(m2)} ({len(r2)} objects outside the sets)", "",
              f"1. Objects of one start only: {len(only)}"]
     lines += [f"  {p}\tonly at the {which} start\t{res}\t{rule}" for p, which, (res, rule) in only]
+    lines += ["", f"1a. Objects of one start only that their writer names anew at every start: "
+                  f"{len(renamed)}"]
+    lines += [f"  {p}\tonly at the {which} start\t{res}\t{rule}\t{RENAMED[rule]}"
+              for p, which, (res, rule) in renamed]
     lines += ["", f"2. Objects with another result or rule: {len(other_result)}"]
     lines += [f"  {p}\t{r1[p]}\t{r2[p]}" for p in other_result]
     lines += ["", f"3. Objects with another type, mode, owner, or group: {len(attributes)}"]

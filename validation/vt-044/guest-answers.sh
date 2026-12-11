@@ -21,6 +21,15 @@
 #   - the label identifier (DUID) of the root disk sd0, which is not secret:
 #     /etc/fstab names the partitions by it, so the host can derive the
 #     file.
+#   - the ACPI tables that the kernel names at its start: the signatures of
+#     the line "acpi0: tables ..." of the message buffer (sys/dev/acpi/
+#     acpi.c:1246-1249), joined by commas, and the number of such lines.
+#     Only that line leaves the guest; the rest of the message buffer
+#     describes the machine and is not read out.
+#   - for each table that acpidump wrote to /var/db/acpi/SIGNATURE.N: its
+#     first 8 bytes in hexadecimal, the signature and the length that its
+#     header states (usr.sbin/acpidump/acpidump.c:70-80, 361-382). The
+#     tables are those of the firmware of the virtual machine.
 #
 # Public keys are not secret; their checksums stay in the work area (the
 # measurement). The answers are a value each; the host judges them. Nothing
@@ -72,6 +81,21 @@ answer() {
 
 	# The label of the root disk: /etc/fstab names its partitions by it.
 	answer disk.sd0.duid "$(disklabel sd0 2>/dev/null | sed -n 's/^duid: //p')"
+
+	# The ACPI tables: the kernel's line, and the header of each file.
+	answer acpi.kernel-table-lines \
+	    "$(dmesg | grep -c '^acpi0: tables ')"
+	answer acpi.kernel-tables \
+	    "$(dmesg | sed -n 's/^acpi0: tables //p' | tail -n 1 | tr ' ' ',')"
+	for table in /var/db/acpi/*.*; do
+		name=${table##*/}
+		case $name in
+		[A-Z0-9][A-Z0-9][A-Z0-9][A-Z0-9].[0-9]*) ;;
+		*) continue ;;
+		esac
+		answer "acpi.header.$name" \
+		    "$(od -An -tx1 -N8 "$table" | tr -d ' \n')"
+	done
 
 	answer soii.lines "$(wc -l </etc/soii.key | tr -d ' ')"
 	answer soii.hex-digits "$(tr -cd '0-9a-f' </etc/soii.key | wc -c | tr -d ' ')"

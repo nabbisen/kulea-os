@@ -1,0 +1,11 @@
+# VT-044: deviation list of state B (RFC 002, section 5.1; KOS-ARC-02,
+# section 6.1, rule 6; review of H-002-01, section 4.1).
+#
+# Fields, separated by one tab: path, values, reason, decision; the format
+# of deviations.txt. State B only: state A has no such object, and an entry
+# that matches no object fails the procedure.
+#
+# The content of /etc/installurl in state B is the 30 bytes
+# "http://10.0.2.100/pub/OpenBSD" and a newline, which the record of VT-027
+# shows (O-13). The checksum below is that of this public text.
+/etc/installurl	type=f,mode=0644,uid=0,gid=0,size=30,sha256=0523512e0586e97316ba5b540a84884e36240e1ca1fdbc598e8d9a3181b427af	Written by the procedure of VT-027 (validation/vt-027/60-patch.py) so that syspatch reaches the mirror of the rig; no program of the release writes it.	Accepted for the test system of state B.

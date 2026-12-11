@@ -216,20 +216,29 @@ def pattern_rc_runfiles(ctx):
     return found
 
 
-def pattern_acpi_tables(ctx):
-    """acpidump -o /var/db/acpi/ writes SIGNATURE.N for each table (the four
-    characters of the signature, N counting the tables from 0) and the file
-    headers. The tables are accepted only when their numbers are 0 to K-1,
-    each once; otherwise none is."""
+ACPI_TABLE = re.compile(r"/var/db/acpi/([A-Z0-9]{4})\.(0|[1-9][0-9]{0,2})")
+
+
+def acpi_tables(ctx):
+    """The files SIGNATURE.N of the measurement: {N: [path, ...]}."""
     tables = {}
     for path in ctx.measurement.objects:
-        match = re.fullmatch(r"/var/db/acpi/[A-Z0-9]{4}\.(0|[1-9][0-9]{0,2})", text(path))
+        match = ACPI_TABLE.fullmatch(text(path))
         if match:
-            tables.setdefault(int(match.group(1)), []).append(text(path))
-    found = {"/var/db/acpi/headers"}
+            tables.setdefault(int(match.group(2)), []).append(text(path))
+    return tables
+
+
+def pattern_acpi_tables(ctx):
+    """acpidump -o /var/db/acpi/ writes SIGNATURE.N for each table, the four
+    characters of the signature and N counting the tables from 0
+    (usr.sbin/acpidump/acpidump.c:361-382). The tables are accepted only when
+    their numbers are 0 to K-1, each once; otherwise none is. The check
+    acpi-table binds them to the tables that the kernel names."""
+    tables = acpi_tables(ctx)
     if sorted(tables) == list(range(len(tables))) and all(len(v) == 1 for v in tables.values()):
-        found.update(v[0] for v in tables.values())
-    return found
+        return {v[0] for v in tables.values()}
+    return set()
 
 
 def pattern_smtpd_buckets(ctx):
@@ -707,6 +716,43 @@ def check_soii_key(ctx, path, fields, arg):
                           f"{fields[5]} bytes; openssl rand -hex 16 writes 1, 32, 33")
 
 
+def check_acpi_table(ctx, path, fields, arg):
+    """A table that acpidump wrote: the signatures of all files SIGNATURE.N
+    are those that the kernel of the session names in its line "acpi0:
+    tables" (sys/dev/acpi/acpi.c:1246-1249), each as often, and one root
+    table, XSDT or RSDT, which acpidump writes first, as number 0
+    (acpidump.c:548-590, 638-660). The file begins with its signature and has
+    the length that its header states, as aml_dump writes it (acpidump.c:70-80,
+    361-382). The answers of the guest bind to the tables of their session."""
+    if ctx.answers is None:
+        raise CheckFailed("no answers of the guest")
+    answered = ["/var/db/acpi/" + n[len("acpi.header."):] for n in ctx.answers
+                if n.startswith("acpi.header.")]
+    if not answered:
+        raise CheckFailed("the guest gave no header of an ACPI table")
+    if ctx.answer("acpi.kernel-table-lines", *answered) != "1":
+        raise CheckFailed("the message buffer of the session of the answers has not exactly "
+                          "one line of the ACPI tables")
+    kernel = collections.Counter(ctx.answer("acpi.kernel-tables", *answered).split(","))
+    measured = {number: ACPI_TABLE.fullmatch(paths[0]).group(1)
+                for number, paths in acpi_tables(ctx).items()}
+    roots = collections.Counter(measured.values()) - kernel
+    if collections.Counter(measured.values()) - roots != kernel or \
+            sum(roots.values()) != 1 or measured.get(0) not in ("XSDT", "RSDT") or \
+            set(roots) != {measured[0]}:
+        raise CheckFailed("the tables are not those that the kernel names, with one root "
+                          "table XSDT or RSDT as number 0")
+    header = ctx.answer("acpi.header." + path.rsplit("/", 1)[1], path)
+    if not re.fullmatch(r"[0-9a-f]{16}", header):
+        raise CheckFailed("the guest gave no header of 8 bytes")
+    raw = bytes.fromhex(header)
+    if raw[:4] != path.rsplit("/", 1)[1][:4].encode():
+        raise CheckFailed("the file does not begin with the signature of its name")
+    if str(struct.unpack("<I", raw[4:8])[0]) != fields[5]:
+        raise CheckFailed(f"size {fields[5]}, the header states "
+                          f"{struct.unpack('<I', raw[4:8])[0]}")
+
+
 def check_makedev(ctx, path, fields, arg):
     """Link target and device numbers as MAKEDEV made them."""
     for name in ("target", "rdev"):
@@ -740,7 +786,14 @@ CONTENT_CHECKS = {
     "soii-key": check_soii_key,
     "makedev": check_makedev,
     "rootdisk": check_rootdisk,
+    "acpi-table": check_acpi_table,
 }
+
+# A rule whose content clauses include SECRET is a key or a seed: the
+# checks of these names must carry it, and no deviation entry may name its
+# path, so that no checksum of such a file is written into a list.
+SECRET = "secret"
+SECRET_CHECKS = {"ssh-host-key", "openssl-key", "soii-key"}
 
 
 # -- checks of the attributes -------------------------------------------------------------
@@ -879,9 +932,14 @@ def load_rules(path, reference, areas):
                 if rule.type not in "dsp":
                     records.fail(f"{where}: an object of type {rule.type} has a content to check")
             else:
+                names = {c.partition(":")[0] for c in rule.clauses}
+                if names & SECRET_CHECKS and SECRET not in names:
+                    records.fail(f"{where}: a check of a key needs the clause {SECRET}")
+                if SECRET in names and rule.path.startswith("pattern:"):
+                    records.fail(f"{where}: {SECRET} is for a rule of one path")
                 for clause in rule.clauses:
                     name, _, arg = clause.partition(":")
-                    if name.startswith(("size=", "target=", "rdev=")):
+                    if name.startswith(("size=", "target=", "rdev=")) or clause == SECRET:
                         continue
                     if name not in CONTENT_CHECKS:
                         records.fail(f"{where}: unknown check {clause!r}")
@@ -917,6 +975,8 @@ def apply_rule(ctx, rule, path, fields):
         elif clause.startswith("rdev="):
             if fields[8] != clause[5:]:
                 raise CheckFailed(f"device {fields[8]}, the rule requires {clause[5:]}")
+        elif clause == SECRET:
+            continue
         else:
             name, _, arg = clause.partition(":")
             CONTENT_CHECKS[name](ctx, path, fields, arg)
@@ -1130,6 +1190,12 @@ def main():
     areas = load_areas(args.areas)
     rules = load_rules(args.rules, reference, areas)
     deviations, deviations_of_the_sets = split_deviations(args.deviations, reference, args.state)
+    secret = {key(r.path): r.id for r in rules if SECRET in r.clauses}
+    for entry in deviations:
+        if entry["path"] in secret:
+            records.fail(f"{args.deviations}, line {entry['line']}: {text(entry['path'])} is a key "
+                         f"or a seed (rule {secret[entry['path']]}); a deviation entry would "
+                         f"write its checksum into the list, and is refused")
 
     status27, summary27, unexplained27 = compare_vt027(args, deviations_of_the_sets)
     results = judge(ctx, areas, rules, deviations)

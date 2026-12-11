@@ -34,6 +34,8 @@ OTHER = {
     "vt044-a2-A4-1": ("vt044-a1-A3-1", False),
     "vt044-b1-B3-1": ("vt027-b2-B2-1", True),
     "vt044-d2-D2-1": ("vt044-a2-A4-1", False),
+    "vt044-a4-A5-1": ("vt044-a2-A4-1", False),
+    "vt044-b2-B4-1": ("vt044-b1-B3-1", True),
 }
 
 
@@ -102,7 +104,7 @@ def main():
             label = note.split("\t")[0]
             if re.fullmatch(r"[A-Z][0-9]+-(1|dev)", label) and label not in accepted:
                 lines.append(f"  measurement {label}: the session noted it, but 55-extract.py "
-                             f"accepted no measurement {label}: it did not take place")
+                             f"accepted no measurement {label}; the record, section 5, says why")
         lines.append("")
     print("\n".join(lines))
     if evidence:
