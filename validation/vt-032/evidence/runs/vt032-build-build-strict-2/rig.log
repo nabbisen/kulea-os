@@ -1,0 +1,54 @@
+     0.0s  QEMU started: 30-guest.sh RUNDIR DISK snapshot
+     1.2s  event RTC_CHANGE {"offset": -1, "qom-path": "/machine/unattached/device[4]/rtc"}
+    15.3s  event NIC_RX_FILTER_CHANGED {"path": "/machine/peripheral-anon/device[3]/virtio-backend"}
+    46.5s  display unchanged since 26.3s: login prompt
+    46.5s  keys: 'root\n'
+    48.9s  keys: '(password of root)'
+    55.3s  program build-mode offered, SHA-256 0974043862386ed7d22a83fa4dc8733d75a10d779f5742781eaf1efe5763e62e
+    55.3s  keys: 'ftp -Vo /tmp/rig-mode http://10.0.2.100/rig/build-mode&&echo RIGSHA $(sha256 -q /tmp/rig-mode)>/dev/cua00\n'
+    65.8s  checksum of build-mode in the guest agrees
+    65.8s  program port.tar offered, SHA-256 0228c302ddbfce93c7a32a98ddb406fb35b6e412dead224b630c2e1df0ab0601
+    65.8s  keys: 'ftp -Vo /tmp/rig-port.tar http://10.0.2.100/rig/port.tar&&echo RIGSHA $(sha256 -q /tmp/rig-port.tar)>/dev/cua00\n'
+    76.8s  checksum of port.tar in the guest agrees
+    76.8s  program pf-strict.conf offered, SHA-256 6a8ac25c8d4ccae88fefb75c8fc09ac0dbded47ea4fb55a66fbae17ceb9febb4
+    76.8s  keys: 'ftp -Vo /tmp/rig-pf-strict.conf http://10.0.2.100/rig/pf-strict.conf&&echo RIGSHA $(sha256 -q /tmp/rig-pf-strict.conf)>/dev/cua00\n'
+    89.3s  checksum of pf-strict.conf in the guest agrees
+    89.3s  program guest-build.sh offered, SHA-256 4ede2b1b43e7fc4eda167ea89259c454d6d703f9b6e54e99805478f2753e4dc0
+    89.3s  keys: 'ftp -Vo /tmp/rig.sh http://10.0.2.100/rig/guest-build.sh&&echo RIGSHA $(sha256 -q /tmp/rig.sh)>/dev/cua00\n'
+    99.8s  checksum of guest-build.sh in the guest agrees
+    99.8s  keys: 'sh /tmp/rig.sh\n'
+   101.0s  step setup
+   102.0s  step strict-rules
+   102.0s  step network
+   108.0s  step escape
+   189.1s  step fetch
+   189.1s  step checksum
+   189.1s  step extract
+   190.1s  step build
+   190.1s  step test
+   190.1s  step fake
+   190.1s  step package
+   190.1s  step install
+   191.1s  step program
+   191.1s  step uninstall
+   191.1s  step end
+   191.1s  guest-build.sh ended with status 0
+   191.1s  step  guest seconds  rig seconds  pauses of the guard during the step
+   191.1s  setup  0  1  0
+   191.1s  strict-rules  0  0  0
+   191.1s  network  6  6  0
+   191.1s  escape  82  81  0
+   191.1s  fetch  0  0  0
+   191.1s  checksum  0  0  0
+   191.1s  extract  0  1  0
+   191.1s  build  1  0  0
+   191.1s  test  0  0  0
+   191.1s  fake  0  0  0
+   191.1s  package  0  0  0
+   191.1s  install  0  1  0
+   191.1s  program  0  0  0
+   191.1s  uninstall  0  0  0
+   191.1s  event POWERDOWN {}
+   203.4s  event RTC_CHANGE {"offset": -1, "qom-path": "/machine/unattached/device[4]/rtc"}
+   203.9s  event SHUTDOWN {"guest": true, "reason": "guest-shutdown"}
+   203.9s  QEMU ended

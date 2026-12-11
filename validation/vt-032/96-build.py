@@ -7,7 +7,8 @@ usage: python3 validation/vt-032/96-build.py NAME MODE
   NAME   the build host of 94-build-host.py; it is started with "snapshot"
          from its recorded disk state, which must be unchanged before and
          after the run (guests/NAME.state)
-  MODE   privsep, changed, missing, noprivsep, defects, or escape
+  MODE   privsep, changed, missing, noprivsep, defects, escape, strict, or
+         checklib
          (guest-build.sh)
 
 What the service of the rig offers for the run:
@@ -18,7 +19,9 @@ What the service of the rig offers for the run:
   - vt-032/probe.txt, the file of the retrievals of WP-4 and of the build.
   - The port as a tar archive; for "defects" also two variants, each with
     one defect: "libs" without the line WANTLIB, and "extra" with a stray
-    file Makefile.orig in the port directory.
+    file Makefile.orig in the port directory; for "checklib" the variant
+    "libs".
+  - For "strict", the rule set of the task, pf-strict.conf.
 
 The rig signs in as root, delivers the mode and the archives, and runs
 guest-build.sh. While it waits for the end, it notes each line
@@ -45,7 +48,8 @@ sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import rig  # noqa: E402  (procedure file beside this one)
 
 ROOT_PASSWORD = "rig-root-password"     # test account, as in install.conf
-MODES = ("privsep", "changed", "missing", "noprivsep", "defects", "escape")
+MODES = ("privsep", "changed", "missing", "noprivsep", "defects", "escape", "strict",
+         "checklib")
 PORT = os.path.join(rig.HERE, "testport", "vt032probe")
 SERVED = os.path.join(rig.WORK, "served", "vt-032")
 DISTFILE = os.path.join(SERVED, "distfiles", "vt032probe-1.0.tar.gz")
@@ -233,6 +237,8 @@ def main():
         archives = [("port.tar", None)]
         if mode == "defects":
             archives += [("port-libs.tar", without_wantlib), ("port-extra.tar", with_stray_file)]
+        if mode == "checklib":
+            archives += [("port-libs.tar", without_wantlib)]
         for file, change in archives:
             port_archive(os.path.join(run, file), change)
         with open(os.path.join(run, "mode"), "w", encoding="ascii") as f:
@@ -244,6 +250,9 @@ def main():
             rig.deliver(g, os.path.join(run, "mode"), "build-mode", "/tmp/rig-mode")
             for file, _ in archives:
                 rig.deliver(g, os.path.join(run, file), file, "/tmp/rig-" + file)
+            if mode == "strict":
+                rig.deliver(g, os.path.join(rig.HERE, "pf-strict.conf"), "pf-strict.conf",
+                            "/tmp/rig-pf-strict.conf")
             stem = rig.deliver(g, os.path.join(rig.HERE, "guest-build.sh"))
             offset = rig.start_delivered(g, stem)
             status, seen = follow(g, offset, 5400)

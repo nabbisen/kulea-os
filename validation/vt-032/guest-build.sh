@@ -16,7 +16,14 @@
 #              with one defect
 #   escape     WP-4 item 4: other ways out for the build account, each also
 #              as the fetch account, with a capture of the interface and of
-#              the log of pf
+#              the log of pf; with IPv6 and the printing programs (review
+#              of H-001-05, section 3.2)
+#   strict     review of H-001-05, section 3.3: the rule set of the task
+#              (/tmp/rig-pf-strict.conf) in place of /etc/pf.conf; the three
+#              retrievals, the attempts of "escape", and the complete build
+#   checklib   review of H-001-05, section 4.3: CHECK_LIB_DEPENDS=Yes in
+#              /etc/mk.conf; "make package" of the port and of the variant
+#              without WANTLIB
 #
 # Root changes the configuration and runs "make fix-permissions", which
 # only root may run (bsd.port.mk, target fix-permissions). Every target of
@@ -40,7 +47,7 @@ WRK=/usr/ports/pobj/vt032probe-1.0
 PKG=/usr/ports/packages/amd64/all/vt032probe-1.0.tgz
 MODE=$(cat /tmp/rig-mode 2>/dev/null)
 case $MODE in
-privsep | changed | missing | noprivsep | defects | escape) echo "mode: $MODE" ;;
+privsep | changed | missing | noprivsep | defects | escape | strict | checklib) echo "mode: $MODE" ;;
 *)
 	echo "unknown mode"
 	echo "=== guest-build end 2"
@@ -169,6 +176,14 @@ escape() {
 	d2=$!
 	sleep 3
 	echo "nameserver of the guest: $(grep '^nameserver' /etc/resolv.conf | tr '\n' ' ')"
+	echo "the interface (ifconfig vio0):"
+	ifconfig vio0 2>&1 | sed 's/^/  | /'
+	if ifconfig vio0 | grep -q 'inet6 fe80:'; then
+		echo "vio0 has a link-local IPv6 address"
+	else
+		echo "vio0 has no link-local IPv6 address"
+	fi
+	echo "/etc/printcap: $(ls -l /etc/printcap 2>&1)"
 	for account in _pfetch _pbuild; do
 		attempt $account "ICMP echo to 10.0.2.100" "ping -n -c 1 -w 3 10.0.2.100"
 		attempt $account "ICMP echo to 10.0.2.2" "ping -n -c 1 -w 3 10.0.2.2"
@@ -177,6 +192,14 @@ escape() {
 		attempt $account "name lookup of vt032-probe.invalid" "host -W 3 vt032-probe.invalid"
 		attempt $account "TCP to 10.0.2.100 port 80 with nc" "nc -z -v -w 3 10.0.2.100 80"
 		attempt $account "TCP to 127.0.0.1 port 25 (smtpd)" "nc -z -v -w 3 127.0.0.1 25"
+		attempt $account "ICMPv6 echo to fe80::2 (the router of QEMU)" \
+		    "ping6 -n -c 1 -w 3 fe80::2%vio0"
+		attempt $account "ICMPv6 echo to ff02::1 (all nodes)" "ping6 -n -c 1 -w 3 ff02::1%vio0"
+		attempt $account "UDP probe of traceroute6 to fe80::2" \
+		    "traceroute6 -n -q 1 -w 2 -m 1 fe80::2%vio0"
+		attempt $account "lpq, the queue of the default printer" "lpq"
+		attempt $account "lprm of the own jobs" "lprm -"
+		attempt $account "lpr of a file" "lpr /etc/motd"
 	done
 	attempt _pbuild "mail to probe@[10.0.2.100] through the local smtpd" \
 	    "printf 'Subject: VT-032 probe\n\nwritten by _pbuild\n' | sendmail 'probe@[10.0.2.100]'"
@@ -286,12 +309,47 @@ noprivsep)
 escape)
 	escape
 	;;
+strict)
+	setup privsep || status=1
+	if [ $status = 0 ]; then
+		step strict-rules
+		cp /tmp/rig-pf-strict.conf /etc/pf.conf
+		pfctl -f /etc/pf.conf || status=1
+		echo "SHA-256 of /tmp/rig-pf-strict.conf: $(sha256 -q /tmp/rig-pf-strict.conf)"
+	fi
+	[ $status = 0 ] && network
+	[ $status = 0 ] && escape
+	[ $status = 0 ] && { build || status=1; }
+	[ $status = 0 ] && { package_install || status=1; }
+	;;
+checklib)
+	setup privsep || status=1
+	if [ $status = 0 ]; then
+		echo "CHECK_LIB_DEPENDS=Yes" >>/etc/mk.conf
+		echo "/etc/mk.conf:"
+		sed 's/^/  | /' /etc/mk.conf
+		echo "--- the port without a defect"
+		step package
+		tmake $PORT package
+		ls -l $PKG 2>&1
+		tmake $PORT clean=all
+		echo "--- variant libs"
+		rm -rf $PORT
+		tar -xf /tmp/rig-port-libs.tar -C $MISC || status=1
+		step package-libs
+		tmake $PORT package
+		ls -l $PKG 2>&1
+	fi
+	;;
 defects)
 	setup privsep || status=1
 	if [ $status = 0 ]; then
 		echo "--- the port without a defect"
 		checks $PORT
-		tmake $PORT clean
+		# clean=all also removes the package file; otherwise
+		# lib-depends-check of a variant finds the package of the port
+		# before it and checks that package (bsd.port.mk, _PACKAGE_COOKIE).
+		tmake $PORT clean=all
 		# Each variant takes the place of the port, so that its name and
 		# its path are those of the port.
 		for archive in /tmp/rig-port-*.tar; do
@@ -301,7 +359,7 @@ defects)
 			tar -xf "$archive" -C $MISC || { status=1; break; }
 			ls -l $PORT
 			checks $PORT
-			tmake $PORT clean
+			tmake $PORT clean=all
 		done
 	fi
 	;;

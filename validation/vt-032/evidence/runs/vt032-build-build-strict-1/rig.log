@@ -1,0 +1,18 @@
+     0.0s  QEMU started: 30-guest.sh RUNDIR DISK snapshot
+     1.2s  event RTC_CHANGE {"offset": -1, "qom-path": "/machine/unattached/device[4]/rtc"}
+    15.3s  event NIC_RX_FILTER_CHANGED {"path": "/machine/peripheral-anon/device[3]/virtio-backend"}
+   104.8s  pause detected (SIGCONT): 69.4 s since the poll before, not counted
+   104.8s  the interval of an unchanged display starts again: login prompt
+   125.0s  display unchanged since 104.8s: login prompt
+   125.0s  keys: 'root\n'
+   127.4s  keys: '(password of root)'
+   133.8s  program build-mode offered, SHA-256 0974043862386ed7d22a83fa4dc8733d75a10d779f5742781eaf1efe5763e62e
+   133.8s  keys: 'ftp -Vo /tmp/rig-mode http://10.0.2.100/rig/build-mode&&echo RIGSHA $(sha256 -q /tmp/rig-mode)>/dev/cua00\n'
+   144.4s  checksum of build-mode in the guest agrees
+   144.4s  program port.tar offered, SHA-256 7c1a02b82c2c51a616fb71ba64fe1ae4dbb6705cc43a745c61b81bf239ea4133
+   144.4s  keys: 'ftp -Vo /tmp/rig-port.tar http://10.0.2.100/rig/port.tar&&echo RIGSHA $(sha256 -q /tmp/rig-port.tar)>/dev/cua00\n'
+   191.8s  pause detected (SIGCONT): 0.0 s since the poll before, not counted
+   319.8s  FAILED: no line '^RIGSHA ([0-9a-f]{64})$' on the serial port within 120 s
+   319.8s  display captured: failed.png
+   319.8s  event SHUTDOWN {"guest": false, "reason": "host-qmp-quit"}
+   319.9s  QEMU ended

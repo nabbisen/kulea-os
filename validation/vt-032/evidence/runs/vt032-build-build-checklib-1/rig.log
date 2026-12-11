@@ -1,0 +1,35 @@
+     0.0s  QEMU started: 30-guest.sh RUNDIR DISK snapshot
+     1.2s  event RTC_CHANGE {"offset": -1, "qom-path": "/machine/unattached/device[4]/rtc"}
+    15.3s  event NIC_RX_FILTER_CHANGED {"path": "/machine/peripheral-anon/device[3]/virtio-backend"}
+    46.4s  display unchanged since 26.3s: login prompt
+    46.4s  keys: 'root\n'
+    48.9s  keys: '(password of root)'
+    67.5s  program build-mode offered, SHA-256 7f18577b905cff6e0892f3fd2c2f1c60a85e85eb5645e0d2c86d31fe3999f1f6
+    67.5s  keys: 'ftp -Vo /tmp/rig-mode http://10.0.2.100/rig/build-mode&&echo RIGSHA $(sha256 -q /tmp/rig-mode)>/dev/cua00\n'
+    67.5s  pause detected (SIGCONT): 0.0 s since the poll before, not counted
+    78.0s  checksum of build-mode in the guest agrees
+    78.0s  program port.tar offered, SHA-256 6bf829fbe7a090362b77d47727178a002395bee69108d6eac01ee59022abf262
+    78.0s  keys: 'ftp -Vo /tmp/rig-port.tar http://10.0.2.100/rig/port.tar&&echo RIGSHA $(sha256 -q /tmp/rig-port.tar)>/dev/cua00\n'
+    89.0s  checksum of port.tar in the guest agrees
+    89.0s  program port-libs.tar offered, SHA-256 f51682d2ca0be221e1957dcd1cff3495701d1a988d523de3f6740efa8f0ceba7
+    89.0s  keys: 'ftp -Vo /tmp/rig-port-libs.tar http://10.0.2.100/rig/port-libs.tar&&echo RIGSHA $(sha256 -q /tmp/rig-port-libs.tar)>/dev/cua00\n'
+   101.2s  checksum of port-libs.tar in the guest agrees
+   101.2s  program guest-build.sh offered, SHA-256 4ede2b1b43e7fc4eda167ea89259c454d6d703f9b6e54e99805478f2753e4dc0
+   101.2s  keys: 'ftp -Vo /tmp/rig.sh http://10.0.2.100/rig/guest-build.sh&&echo RIGSHA $(sha256 -q /tmp/rig.sh)>/dev/cua00\n'
+   151.4s  pause detected (SIGCONT): 0.0 s since the poll before, not counted
+   156.2s  checksum of guest-build.sh in the guest agrees
+   156.2s  keys: 'sh /tmp/rig.sh\n'
+   157.5s  step setup
+   158.5s  step package
+   164.5s  pause detected (SIGCONT): 6.1 s since the poll before, not counted
+   165.5s  step package-libs
+   165.5s  step end
+   165.5s  guest-build.sh ended with status 0
+   165.5s  step  guest seconds  rig seconds  pauses of the guard during the step
+   165.5s  setup  0  1  0
+   165.5s  package  3  1  1
+   165.5s  package-libs  0  0  0
+   165.5s  event POWERDOWN {}
+   177.9s  event RTC_CHANGE {"offset": -61, "qom-path": "/machine/unattached/device[4]/rtc"}
+   178.4s  event SHUTDOWN {"guest": true, "reason": "guest-shutdown"}
+   178.5s  QEMU ended

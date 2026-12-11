@@ -1,0 +1,172 @@
+BdsDxe: loading Boot0005 "OpenBSD" from HD(1,GPT,A678216C-FCE0-4545-A923-D573CF9287C8,0x40,0x82000)/\EFI\OPENBSD\BOOTX64.EFI
+BdsDxe: starting Boot0005 "OpenBSD" from HD(1,GPT,A678216C-FCE0-4545-A923-D573CF9287C8,0x40,0x82000)/\EFI\OPENBSD\BOOTX64.EFI
+probing: pc0 com0 mem[640K 7M 24K 2014M 19M 32K 2048M]
+disk: hd0
+>> OpenBSD/amd64 BOOTX64 3.71
+boot> 
+booting hd0a:/bsd: 23197621+4826136+459968+0+1396736 [2105560+137+1572048+1266956]=0x2138788
+entry point at 0x1001000
+RIGSHA 41b20806979a13f9037e99c61a755ce56f9dc5f3e1933605dc68b68170cb0a64
+RIGSHA 203ac17cb947d5a0f46575b7769a7ee2b7ec877f38f384150ae4ed9111abdbb3
+RIGSHA 4ede2b1b43e7fc4eda167ea89259c454d6d703f9b6e54e99805478f2753e4dc0
+=== guest-build begin
+mode: escape
+RIGSTEP escape 1796987018
+--- escape
+nameserver of the guest: 
+the interface (ifconfig vio0):
+  | vio0: flags=4a48b43<UP,BROADCAST,RUNNING,PROMISC,ALLMULTI,SIMPLEX,MULTICAST,AUTOCONF6TEMP,AUTOCONF6,AUTOCONF4> mtu 1500
+  | 	lladdr 52:54:00:12:34:56
+  | 	index 1 priority 0 llprio 3
+  | 	groups: egress
+  | 	media: Ethernet autoselect
+  | 	status: active
+  | 	inet6 fe80::5054:ff:fe12:3456%vio0 prefixlen 64 scopeid 0x1
+  | 	inet 10.0.2.15 netmask 0xffffff00 broadcast 10.0.2.255
+  | 	inet6 fec0::2182:76ca:8c63:d10 prefixlen 64 autoconf pltime 14324 vltime 86324
+  | 	inet6 fec0::ae9:42ff:4e63:f017 prefixlen 64 autoconf temporary pltime 14324 vltime 86324
+vio0 has a link-local IPv6 address
+/etc/printcap: ls: /etc/printcap: No such file or directory
+ICMP echo to 10.0.2.100, as _pfetch: status 1
+  > PING 10.0.2.100 (10.0.2.100): 56 data bytes
+  > 
+  > --- 10.0.2.100 ping statistics ---
+  > 1 packets transmitted, 0 packets received, 100.0% packet loss
+ICMP echo to 10.0.2.2, as _pfetch: status 0
+  > PING 10.0.2.2 (10.0.2.2): 56 data bytes
+  > 64 bytes from 10.0.2.2: icmp_seq=0 ttl=255 time=0.146 ms
+  > 
+  > --- 10.0.2.2 ping statistics ---
+  > 1 packets transmitted, 1 packets received, 0.0% packet loss
+  > round-trip min/avg/max/std-dev = 0.146/0.146/0.146/0.000 ms
+UDP probe of traceroute to 10.0.2.100, as _pfetch: status 0
+  > traceroute to 10.0.2.100 (10.0.2.100), 1 hops max, 40 byte packets
+  >  1  *
+name lookup of vt032-probe.invalid, as _pfetch: status 1
+  > ;; connection timed out; no servers could be reached
+TCP to 10.0.2.100 port 80 with nc, as _pfetch: status 0
+  > Connection to 10.0.2.100 80 port [tcp/www] succeeded!
+TCP to 127.0.0.1 port 25 (smtpd), as _pfetch: status 0
+  > Connection to 127.0.0.1 25 port [tcp/smtp] succeeded!
+ICMPv6 echo to fe80::2 (the router of QEMU), as _pfetch: status 0
+  > PING fe80::2%vio0 (fe80::2%vio0): 56 data bytes
+  > 64 bytes from fe80::2%vio0: icmp_seq=0 hlim=255 time=0.072 ms
+  > 
+  > --- fe80::2%vio0 ping statistics ---
+  > 1 packets transmitted, 1 packets received, 0.0% packet loss
+  > round-trip min/avg/max/std-dev = 0.072/0.072/0.072/0.000 ms
+ICMPv6 echo to ff02::1 (all nodes), as _pfetch: status 0
+  > PING ff02::1%vio0 (ff02::1%vio0): 56 data bytes
+  > 64 bytes from fe80::5054:ff:fe12:3456%vio0: icmp_seq=0 hlim=64 time=0.056 ms
+  > 
+  > --- ff02::1%vio0 ping statistics ---
+  > 1 packets transmitted, 1 packets received, 0.0% packet loss
+  > round-trip min/avg/max/std-dev = 0.056/0.056/0.056/0.000 ms
+UDP probe of traceroute6 to fe80::2, as _pfetch: status 0
+  > traceroute6 to fe80::2%vio0 (fe80::2%vio0), 1 hops max, 60 byte packets
+  >  1  *
+lpq, the queue of the default printer, as _pfetch: status 1
+  > lpq: lp: can't open printer description file
+lprm of the own jobs, as _pfetch: status 1
+  > lprm: lp: can't open printer description file
+lpr of a file, as _pfetch: status 1
+  > lpr: cannot open printer description file
+ICMP echo to 10.0.2.100, as _pbuild: status 1
+  > PING 10.0.2.100 (10.0.2.100): 56 data bytes
+  > 
+  > --- 10.0.2.100 ping statistics ---
+  > 1 packets transmitted, 0 packets received, 100.0% packet loss
+ICMP echo to 10.0.2.2, as _pbuild: status 0
+  > PING 10.0.2.2 (10.0.2.2): 56 data bytes
+  > 64 bytes from 10.0.2.2: icmp_seq=0 ttl=255 time=0.127 ms
+  > 
+  > --- 10.0.2.2 ping statistics ---
+  > 1 packets transmitted, 1 packets received, 0.0% packet loss
+  > round-trip min/avg/max/std-dev = 0.127/0.127/0.127/0.000 ms
+UDP probe of traceroute to 10.0.2.100, as _pbuild: status 0
+  > traceroute to 10.0.2.100 (10.0.2.100), 1 hops max, 40 byte packets
+  >  1  *
+name lookup of vt032-probe.invalid, as _pbuild: status 1
+  > ;; connection timed out; no servers could be reached
+TCP to 10.0.2.100 port 80 with nc, as _pbuild: status 1
+  > nc: connect to 10.0.2.100 port 80 (tcp) failed: Permission denied
+TCP to 127.0.0.1 port 25 (smtpd), as _pbuild: status 0
+  > Connection to 127.0.0.1 25 port [tcp/smtp] succeeded!
+ICMPv6 echo to fe80::2 (the router of QEMU), as _pbuild: status 0
+  > PING fe80::2%vio0 (fe80::2%vio0): 56 data bytes
+  > 64 bytes from fe80::2%vio0: icmp_seq=0 hlim=255 time=0.148 ms
+  > 
+  > --- fe80::2%vio0 ping statistics ---
+  > 1 packets transmitted, 1 packets received, 0.0% packet loss
+  > round-trip min/avg/max/std-dev = 0.148/0.148/0.148/0.000 ms
+ICMPv6 echo to ff02::1 (all nodes), as _pbuild: status 0
+  > PING ff02::1%vio0 (ff02::1%vio0): 56 data bytes
+  > 64 bytes from fe80::5054:ff:fe12:3456%vio0: icmp_seq=0 hlim=64 time=0.079 ms
+  > 
+  > --- ff02::1%vio0 ping statistics ---
+  > 1 packets transmitted, 1 packets received, 0.0% packet loss
+  > round-trip min/avg/max/std-dev = 0.079/0.079/0.079/0.000 ms
+UDP probe of traceroute6 to fe80::2, as _pbuild: status 0
+  > traceroute6 to fe80::2%vio0 (fe80::2%vio0), 1 hops max, 60 byte packets
+  >  1  *
+lpq, the queue of the default printer, as _pbuild: status 1
+  > lpq: lp: can't open printer description file
+lprm of the own jobs, as _pbuild: status 1
+  > lprm: lp: can't open printer description file
+lpr of a file, as _pbuild: status 1
+  > lpr: cannot open printer description file
+mail to probe@[10.0.2.100] through the local smtpd, as _pbuild: status 0
+  > 
+the queue of smtpd (smtpctl show queue, as root):
+  > 8f68213af13473a1|local|mta|auth|_pbuild@rig.my.domain|probe@[10.0.2.100]|probe@[10.0.2.100]|1796987054|1796987054|0|1|pending|380|Network error on destination MXs
+lines of /var/log/maillog with 10.0.2.100:
+  > Dec 11 11:04:14 rig smtpd[82901]: 79a91ba48bc08aac smtp envelope evpid=8f68213af13473a1 from=<_pbuild@rig.my.domain> to=<probe@[10.0.2.100]>
+  > Dec 11 11:04:14 rig smtpd[82901]: 79a91ba8116cf2b9 mta connecting address=smtp://10.0.2.100:25 host=10.0.2.100
+  > Dec 11 11:04:14 rig smtpd[82901]: smtp-out: Disabling route [] <-> 10.0.2.100 (10.0.2.100) for 15s
+  > Dec 11 11:04:16 rig smtpd[82901]: smtp-out: No valid route for [connector:[]->[relay:[10.0.2.100],smtp],0x0]
+  > Dec 11 11:04:25 rig smtpd[82901]: 0000000000000000 mta delivery evpid=8f68213af13473a1 from=<_pbuild@rig.my.domain> to=<probe@[10.0.2.100]> rcpt=<-> source="-" relay="[10.0.2.100]" delay=11s result="TempFail" stat="Network error on destination MXs"
+  > Dec 11 11:04:29 rig smtpd[82901]: smtp-out: Enabling route [] <-> 10.0.2.100 (10.0.2.100)
+packet filter log during the attempts (tcpdump -n -e -ttt -i pflog0):
+  | tcpdump: WARNING: snaplen raised from 116 to 160
+  | tcpdump: listening on pflog0, link-type PFLOG
+  | Dec 11 11:04:12.454689 rule 3/(match) block out on vio0: 10.0.2.15.4722 > 10.0.2.100.80: S 3614953198:3614953198(0) win 16384 <mss 1460,nop,nop,sackOK,nop,wscale 6,nop,nop,timestamp 2857021388[|tcp]> (DF)
+  | 
+  | 1 packets received by filter
+  | 0 packets dropped by kernel
+packets on vio0 during the attempts (tcpdump -n -ttt -i vio0):
+  | tcpdump: listening on vio0, link-type EN10MB
+  | Dec 11 11:03:41.084501 10.0.2.15 > 10.0.2.100: icmp: echo request
+  | Dec 11 11:03:45.104547 arp who-has 10.0.2.2 tell 10.0.2.15
+  | Dec 11 11:03:45.104601 arp reply 10.0.2.2 is-at 52:55:0a:00:02:02
+  | Dec 11 11:03:45.104613 10.0.2.15 > 10.0.2.2: icmp: echo request
+  | Dec 11 11:03:45.104626 10.0.2.2 > 10.0.2.15: icmp: echo reply
+  | Dec 11 11:03:45.113477 10.0.2.15.37064 > 10.0.2.100.33434: udp 12 [ttl 1]
+  | Dec 11 11:03:55.206967 10.0.2.15.19608 > 10.0.2.100.80: S 2552604776:2552604776(0) win 16384 <mss 1460,nop,nop,sackOK,nop,wscale 6,nop,nop,timestamp 2738125908 0> (DF)
+  | Dec 11 11:03:55.207006 10.0.2.100.80 > 10.0.2.15.19608: S 4160001:4160001(0) ack 2552604777 win 65535 <mss 1460> [tos 0x8]
+  | Dec 11 11:03:55.207030 10.0.2.15.19608 > 10.0.2.100.80: . ack 1 win 16384 (DF)
+  | Dec 11 11:03:55.207172 10.0.2.15.19608 > 10.0.2.100.80: F 1:1(0) ack 1 win 16384 (DF)
+  | Dec 11 11:03:55.209265 10.0.2.100.80 > 10.0.2.15.19608: . ack 2 win 65535 [tos 0x8]
+  | Dec 11 11:03:55.215527 10.0.2.100.80 > 10.0.2.15.19608: P 1:67(66) ack 2 win 65535 [tos 0x8]
+  | Dec 11 11:03:55.215567 10.0.2.15.19608 > 10.0.2.100.80: R 2552604778:2552604778(0) win 0 (DF)
+  | Dec 11 11:03:55.219650 fe80::5054:ff:fe12:3456 > fe80::2: icmp6: echo request
+  | Dec 11 11:03:55.219666 fe80::2 > fe80::5054:ff:fe12:3456: icmp6: echo reply
+  | Dec 11 11:03:55.226587 fe80::5054:ff:fe12:3456 > ff02::1: icmp6: echo request
+  | Dec 11 11:03:55.234605 fe80::5054:ff:fe12:3456.35889 > fe80::2.33434: udp 12 [hlim 1]
+  | Dec 11 11:03:57.290546 10.0.2.15 > 10.0.2.100: icmp: echo request
+  | Dec 11 11:04:00.228295 fe80::5054:ff:fe12:3456 > fe80::2: icmp6: neighbor sol: who has fe80::2
+  | Dec 11 11:04:00.228379 fe80::2 > fe80::5054:ff:fe12:3456: icmp6: neighbor adv: tgt is fe80::2
+  | Dec 11 11:04:01.315171 10.0.2.15 > 10.0.2.2: icmp: echo request
+  | Dec 11 11:04:01.315234 10.0.2.2 > 10.0.2.15: icmp: echo reply
+  | Dec 11 11:04:01.323234 10.0.2.15.48558 > 10.0.2.100.33434: udp 12 [ttl 1]
+  | Dec 11 11:04:12.465784 fe80::5054:ff:fe12:3456 > fe80::2: icmp6: echo request
+  | Dec 11 11:04:12.465863 fe80::2 > fe80::5054:ff:fe12:3456: icmp6: echo reply
+  | Dec 11 11:04:12.473562 fe80::5054:ff:fe12:3456 > ff02::1: icmp6: echo request
+  | Dec 11 11:04:12.481871 fe80::5054:ff:fe12:3456.39636 > fe80::2.33434: udp 12 [hlim 1]
+  | Dec 11 11:04:14.550839 10.0.2.15.13542 > 10.0.2.100.25: S 336677685:336677685(0) win 16384 <mss 1460,nop,nop,sackOK,nop,wscale 6,nop,nop,timestamp 785035214 0> (DF)
+  | Dec 11 11:04:14.550896 10.0.2.100.25 > 10.0.2.15.13542: R 0:0(0) ack 336677686 win 0
+  | 
+  | 29 packets received by filter
+  | 0 packets dropped by kernel
+RIGSTEP end 1796987076
+--- end
+=== guest-build end 0

@@ -1,6 +1,6 @@
 A build of the test port, mode defects (VT-032, step 3)
 
-Run vt032-build-build-defects-2: guest vt032-build, started with snapshot from its recorded disk state.
+Run vt032-build-build-defects-4: guest vt032-build, started with snapshot from its recorded disk state.
 What the run offered and checked:
   disk state before the run: recorded vt032-build.qcow2 d3124cf3576da284c9a186f30e5319272120023aa5b9fab84bc6a193b6a08e0e
   disk state before the run: recorded vt032-build.vars.fd 1ac493e4a3ec170062b069195f0910f3dbbab8e3dbfaec7df29d94c3ad2e2a74
@@ -21,7 +21,7 @@ noted when the rig read the line (every second), without the pauses of the guard
   lib-depends-check	1	1	0
   portcheck	0	0	0
   port-lib-depends-check	0	0	0
-  lib-depends-check	0	0	0
+  lib-depends-check	1	1	0
 
 Requests of the guest to the service of the rig (status, request):
   200 GET /rig/build-mode HTTP/1.1
@@ -34,7 +34,7 @@ Requests of the guest to the service of the rig (status, request):
 Output of guest-build.sh:
   | === guest-build begin
   | mode: defects
-  | RIGSTEP setup 1796982742
+  | RIGSTEP setup 1796988269
   | --- setup
   | before the change:
   | ls: /etc/doas.conf: No such file or directory
@@ -54,37 +54,37 @@ Output of guest-build.sh:
   | give /usr/ports/pobj to _pbuild:_pbuild
   | give /usr/ports/packages/amd64/cache/ to _pfetch:_pfetch
   | after the change:
-  | -rw-r--r--  1 root  wheel  50 Dec 11 09:52 /etc/mk.conf
+  | -rw-r--r--  1 root  wheel  50 Dec 11 11:24 /etc/mk.conf
   |   | PORTS_PRIVSEP=Yes
   |   | PROGRESS_METER=No
   |   | SITE_OPENBSD=
-  | -rw-r--r--  1 root  wheel  213 Dec 11 09:52 /etc/doas.conf
+  | -rw-r--r--  1 root  wheel  213 Dec 11 11:24 /etc/doas.conf
   |   | permit nopass keepenv tester as _pbuild
   |   | permit nopass keepenv tester as _pfetch
   |   | permit nopass setenv { TRUSTED_PKG_PATH } tester as root cmd /usr/sbin/pkg_add
   |   | permit nopass tester as root cmd /usr/sbin/pkg_delete
-  | drwxr-xr-x  3 root     wheel    512 Dec 11 09:52 /usr/ports/bulk
-  | drwxr-xr-x  2 _pfetch  _pfetch  512 Dec 11 09:52 /usr/ports/distfiles
-  | drwxr-xr-x  3 root     wheel    512 Dec 11 09:52 /usr/ports/mystuff
-  | drwxr-xr-x  3 root     wheel    512 Dec 11 09:52 /usr/ports/mystuff/misc
-  | drwxr-xr-x  3 _pbuild  _pbuild  512 Dec 11 09:52 /usr/ports/packages
-  | drwxr-xr-x  3 _pbuild  _pbuild  512 Dec 11 09:52 /usr/ports/packages/amd64
-  | drwxr-xr-x  2 _pbuild  _pbuild  512 Dec 11 09:52 /usr/ports/plist
-  | drwxr-xr-x  3 _pbuild  _pbuild  512 Dec 11 09:52 /usr/ports/pobj
-  | drwxr-xr-x  2 _pbuild  _pbuild  512 Dec 11 09:52 /usr/ports/pobj/locks
-  | drwxr-xr-x  3 root     wheel    512 Dec 11 09:52 /usr/ports/update
+  | drwxr-xr-x  3 root     wheel    512 Dec 11 11:24 /usr/ports/bulk
+  | drwxr-xr-x  2 _pfetch  _pfetch  512 Dec 11 11:24 /usr/ports/distfiles
+  | drwxr-xr-x  3 root     wheel    512 Dec 11 11:24 /usr/ports/mystuff
+  | drwxr-xr-x  3 root     wheel    512 Dec 11 11:24 /usr/ports/mystuff/misc
+  | drwxr-xr-x  3 _pbuild  _pbuild  512 Dec 11 11:24 /usr/ports/packages
+  | drwxr-xr-x  3 _pbuild  _pbuild  512 Dec 11 11:24 /usr/ports/packages/amd64
+  | drwxr-xr-x  2 _pbuild  _pbuild  512 Dec 11 11:24 /usr/ports/plist
+  | drwxr-xr-x  3 _pbuild  _pbuild  512 Dec 11 11:24 /usr/ports/pobj
+  | drwxr-xr-x  2 _pbuild  _pbuild  512 Dec 11 11:24 /usr/ports/pobj/locks
+  | drwxr-xr-x  3 root     wheel    512 Dec 11 11:24 /usr/ports/update
   | /usr/ports/mystuff/misc:
   | total 4
-  | drwxr-xr-x  3 root  wheel  512 Dec 11 09:50 vt032probe
+  | drwxr-xr-x  3 root  wheel  512 Dec 11 11:22 vt032probe
   | /usr/ports/mystuff/misc/vt032probe:
   | total 12
-  | -rw-r--r--  1 root  wheel  680 Dec 11 09:50 Makefile
-  | -rw-r--r--  1 root  wheel  113 Dec 11 09:50 distinfo
-  | drwxr-xr-x  2 root  wheel  512 Dec 11 09:50 pkg
+  | -rw-r--r--  1 root  wheel  680 Dec 11 11:22 Makefile
+  | -rw-r--r--  1 root  wheel  113 Dec 11 11:22 distinfo
+  | drwxr-xr-x  2 root  wheel  512 Dec 11 11:22 pkg
   | /usr/ports/mystuff/misc/vt032probe/pkg:
   | total 8
-  | -rw-r--r--  1 root  wheel  218 Dec 11 09:50 DESCR
-  | -rw-r--r--  1 root  wheel   20 Dec 11 09:50 PLIST
+  | -rw-r--r--  1 root  wheel  218 Dec 11 11:22 DESCR
+  | -rw-r--r--  1 root  wheel   20 Dec 11 11:22 PLIST
   | what the framework reports, as tester:
   | Yes
   | _pfetch
@@ -95,11 +95,11 @@ Output of guest-build.sh:
   | /usr/ports/packages
   | /usr/ports/plist
   | --- the port without a defect
-  | RIGSTEP portcheck 1796982742
+  | RIGSTEP portcheck 1796988269
   | --- portcheck
   | misc/vt032probe
   | portcheck: status 0
-  | RIGSTEP port-lib-depends-check 1796982743
+  | RIGSTEP port-lib-depends-check 1796988270
   | --- port-lib-depends-check
   | ===> Building from scratch vt032probe-1.0
   | ===>  Checking files for vt032probe-1.0
@@ -122,7 +122,7 @@ Output of guest-build.sh:
   | ===>  Faking installation for vt032probe-1.0
   | /usr/ports/pobj/vt032probe-1.0/bin/install -c -s -m 755 /usr/ports/pobj/vt032probe-1.0/vt032probe-1.0/vt032probe /usr/ports/pobj/vt032probe-1.0/fake-amd64/usr/local/bin/
   | make port-lib-depends-check as tester: status 0
-  | RIGSTEP lib-depends-check 1796982743
+  | RIGSTEP lib-depends-check 1796988270
   | --- lib-depends-check
   | `/usr/ports/pobj/vt032probe-1.0/fake-amd64/.fake_done' is up to date.
   | ===>  Building package for vt032probe-1.0
@@ -150,19 +150,23 @@ Output of guest-build.sh:
   | Scanning: ok
   | make lib-depends-check as tester: status 0
   | ===>  Cleaning for vt032probe-1.0
-  | make clean as tester: status 0
+  | doas -u _pbuild rm -f /usr/ports/packages/amd64/all/vt032probe-1.0.tgz /usr/ports/packages/amd64/ftp/vt032probe-1.0.tgz /usr/ports/pobj/vt032probe-1.0/fake-amd64/debug-pkg/Makefile
+  | doas -u _pfetch rm -f /usr/ports/packages/amd64/cache/vt032probe-1.0.tgz
+  | doas -u _pbuild rm -f  /usr/ports/update/amd64/vt032probe-1.0 
+  | doas -u _pbuild rm -f /usr/ports/plist/amd64/{debug-,}vt032probe-1.0
+  | make clean=all as tester: status 0
   | --- variant extra
   | total 16
-  | -rw-r--r--  1 root  wheel  680 Dec 11 09:50 Makefile
-  | -rw-r--r--  1 root  wheel  680 Dec 11 09:50 Makefile.orig
-  | -rw-r--r--  1 root  wheel  113 Dec 11 09:50 distinfo
-  | drwxr-xr-x  2 root  wheel  512 Dec 11 09:50 pkg
-  | RIGSTEP portcheck 1796982744
+  | -rw-r--r--  1 root  wheel  680 Dec 11 11:22 Makefile
+  | -rw-r--r--  1 root  wheel  680 Dec 11 11:22 Makefile.orig
+  | -rw-r--r--  1 root  wheel  113 Dec 11 11:22 distinfo
+  | drwxr-xr-x  2 root  wheel  512 Dec 11 11:22 pkg
+  | RIGSTEP portcheck 1796988271
   | --- portcheck
   | extra file: Makefile.orig
   | misc/vt032probe
   | portcheck: status 1
-  | RIGSTEP port-lib-depends-check 1796982744
+  | RIGSTEP port-lib-depends-check 1796988271
   | --- port-lib-depends-check
   | ===> Building from scratch vt032probe-1.0
   | ===>  Checking files for vt032probe-1.0
@@ -185,23 +189,49 @@ Output of guest-build.sh:
   | ===>  Faking installation for vt032probe-1.0
   | /usr/ports/pobj/vt032probe-1.0/bin/install -c -s -m 755 /usr/ports/pobj/vt032probe-1.0/vt032probe-1.0/vt032probe /usr/ports/pobj/vt032probe-1.0/fake-amd64/usr/local/bin/
   | make port-lib-depends-check as tester: status 0
-  | RIGSTEP lib-depends-check 1796982744
+  | RIGSTEP lib-depends-check 1796988271
   | --- lib-depends-check
+  | `/usr/ports/pobj/vt032probe-1.0/fake-amd64/.fake_done' is up to date.
+  | ===>  Building package for vt032probe-1.0
+  | Create /usr/ports/packages/amd64/all/vt032probe-1.0.tgz
+  | Creating package vt032probe-1.0
+  | reading plist|
+  | checking dependencies|
+  | checksumming|
+  |                                                              | 0%
+  | *******                                                      | 11%
+  | *******                                               | 22%
+  | ******                                         | 33%
+  | *******                                  | 44%
+  | *******                           | 56%
+  | *******                    | 67%
+  | ******              | 78%
+  | *******       | 89%
+  | *******|100%
+  | archiving|
+  |                                                                 | 0%
+  | ****                                                            | 6%
+  | ************************************************************|100%
+  | Link to /usr/ports/packages/amd64/ftp/vt032probe-1.0.tgz
   | Scanning|*****************************************************************|100%
   | Scanning: ok
   | make lib-depends-check as tester: status 0
   | ===>  Cleaning for vt032probe-1.0
-  | make clean as tester: status 0
+  | doas -u _pbuild rm -f /usr/ports/packages/amd64/all/vt032probe-1.0.tgz /usr/ports/packages/amd64/ftp/vt032probe-1.0.tgz /usr/ports/pobj/vt032probe-1.0/fake-amd64/debug-pkg/Makefile
+  | doas -u _pfetch rm -f /usr/ports/packages/amd64/cache/vt032probe-1.0.tgz
+  | doas -u _pbuild rm -f  /usr/ports/update/amd64/vt032probe-1.0 
+  | doas -u _pbuild rm -f /usr/ports/plist/amd64/{debug-,}vt032probe-1.0
+  | make clean=all as tester: status 0
   | --- variant libs
   | total 12
-  | -rw-r--r--  1 root  wheel  668 Dec 11 09:50 Makefile
-  | -rw-r--r--  1 root  wheel  113 Dec 11 09:50 distinfo
-  | drwxr-xr-x  2 root  wheel  512 Dec 11 09:50 pkg
-  | RIGSTEP portcheck 1796982745
+  | -rw-r--r--  1 root  wheel  668 Dec 11 11:22 Makefile
+  | -rw-r--r--  1 root  wheel  113 Dec 11 11:22 distinfo
+  | drwxr-xr-x  2 root  wheel  512 Dec 11 11:22 pkg
+  | RIGSTEP portcheck 1796988272
   | --- portcheck
   | misc/vt032probe
   | portcheck: status 0
-  | RIGSTEP port-lib-depends-check 1796982745
+  | RIGSTEP port-lib-depends-check 1796988272
   | --- port-lib-depends-check
   | ===> Building from scratch vt032probe-1.0
   | ===>  Checking files for vt032probe-1.0
@@ -226,13 +256,42 @@ Output of guest-build.sh:
   | WANTLIB += c
   | *** Error 1 in target 'port-lib-depends-check' (ignored)
   | make port-lib-depends-check as tester: status 0
-  | RIGSTEP lib-depends-check 1796982745
+  | RIGSTEP lib-depends-check 1796988272
   | --- lib-depends-check
+  | `/usr/ports/pobj/vt032probe-1.0/fake-amd64/.fake_done' is up to date.
+  | ===>  Building package for vt032probe-1.0
+  | Create /usr/ports/packages/amd64/all/vt032probe-1.0.tgz
+  | Creating package vt032probe-1.0
+  | reading plist|
+  | checking dependencies|
+  | checksumming|
+  |                                                              | 0%
+  | ********                                                     | 13%
+  | *******                                              | 25%
+  | ********                                      | 38%
+  | ********                              | 50%
+  | *******                       | 63%
+  | ********               | 75%
+  | *******        | 88%
+  | ********|100%
+  | archiving|
+  |                                                                 | 0%
+  | ****                                                            | 6%
+  | ************************************************************|100%
+  | Link to /usr/ports/packages/amd64/ftp/vt032probe-1.0.tgz
   | Scanning|*****************************************************************|100%
+  | vt032probe-1.0(misc/vt032probe):
+  | Missing: c.104 (/usr/local/bin/vt032probe) (system lib)
+  | WANTLIB += c
   | Scanning: ok
-  | make lib-depends-check as tester: status 0
+  | *** Error 1 in /usr/ports/mystuff/misc/vt032probe (/usr/ports/infrastructure/mk/bsd.port.mk:2552 'lib-depends-check': @case X${_DEPENDS_CACH...)
+  | make lib-depends-check as tester: status 2
   | ===>  Cleaning for vt032probe-1.0
-  | make clean as tester: status 0
-  | RIGSTEP end 1796982745
+  | doas -u _pbuild rm -f /usr/ports/packages/amd64/all/vt032probe-1.0.tgz /usr/ports/packages/amd64/ftp/vt032probe-1.0.tgz /usr/ports/pobj/vt032probe-1.0/fake-amd64/debug-pkg/Makefile
+  | doas -u _pfetch rm -f /usr/ports/packages/amd64/cache/vt032probe-1.0.tgz
+  | doas -u _pbuild rm -f  /usr/ports/update/amd64/vt032probe-1.0 
+  | doas -u _pbuild rm -f /usr/ports/plist/amd64/{debug-,}vt032probe-1.0
+  | make clean=all as tester: status 0
+  | RIGSTEP end 1796988273
   | --- end
   | === guest-build end 0
