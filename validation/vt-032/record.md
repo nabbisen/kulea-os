@@ -8,7 +8,7 @@
 | Baseline release | OpenBSD 8.0, amd64, as released. No patch is applied. |
 | Carried out by | Step 1: the architecture role, in place of the developer role, on the instruction of the project owner of 2026-12-09. Step 2: the implementation and testing role. Step 3: the implementation and testing role. |
 | State | In progress |
-| Result | Partly confirmed. Step 1 is complete. Of step 2 (H-001-04), part 1 is complete with the changes of its review; part 2 is complete (WP-8 to WP-10 and the additions W-1 to W-3) with the items of the second pass of its review; the configuration of the virtual disk for a removal of power is a raw image (O-46). Of step 3 (H-001-05), part 1 is complete except for question 01 of its review request: the build account reaches the network by ways that the rule of the release does not cover (O-62). Part 2 is not started. |
+| Result | Partly confirmed. Step 1 is complete. Of step 2 (H-001-04), part 1 is complete with the changes of its review; part 2 is complete (WP-8 to WP-10 and the additions W-1 to W-3) with the items of the second pass of its review; the configuration of the virtual disk for a removal of power is a raw image (O-46). Of step 3 (H-001-05), part 1 is complete with the runs of its review: the rule of the release does not stop every way out of the build account (O-62, O-64, O-65), and a rule set of the task that blocks every packet but those of the fetch account did (O-66). Of part 2, the statement on `vmd(8)` and the evaluation of the job schedulers, items 1 to 3, are written (O-68 to O-71); the bulk build tool and the trial are not started. |
 
 ## 1. Question
 
@@ -28,7 +28,7 @@ Yes, with one device class that does not work. The unmodified installation image
 
 **Step 2, part 1.** Yes. A test program in the session of the test user operated the editor `mousepad` through AT-SPI alone, in five of five runs from the recorded disk state, on a display of 1360 by 768 pixels: it inserted a text through the interface `EditableText` and saved the file through the action of the menu item `Save`. In each run the host found the text in the saved file, which root sent out on the second disk, and the test that looks for an element that does not exist ended with status 1 after 60 to 61 seconds. Five runs show no failure rate. The session was set up only from the documentation in the guest, with four stated changes. `pkg_add` installed its 190 packages (477,662,136 bytes) from the local copy with its signature check, and every package file of the local copy agrees with the signed list. A copy of a package file with one changed byte was refused, by `signify` alone and by `pkg_add`, and the unchanged file was installed. A change in the body of the file left a partial installation recorded in the package database. The firmware offers a mode of 1366 by 768 pixels, and the kernel and the X server used it. However, the display of QEMU shows 1360 pixels of each line, so that the capture is sheared. The architecture role decided on 1360 by 768 pixels, the largest mode that the firmware offers when the display device has 4 MB of video memory. In it the kernel, the X server, and the capture agree. The runs before the decision used 1440 by 900; they are listed and passed as well. Text and binary files went into the guest and out of it on a second disk with agreeing checksums, and the reader of the host rejected seven archives that break its rules. In the graphical runs, signals of the guest replace the unchanged display for the end of the start, the sign-in, and the ready session. The login window of `xenodm` is still recognized by an unchanged display. The hypothesis of the VT-027 record was confirmed. A stop and continuation of the process group of a run while the rig typed a line, as the heat guard does, added one character in seven of ten lines: a repeat of the key typed just before. Design rule 1 is therefore needed: a typed line is confirmed by the checksum or the signal that it causes, and a damaged line causes none. A pause of the heat guard while the guest started also ended a wait for an unchanged display too early, so that the rig typed the sign-in into the output of the start. The rig now measures its waits in a time without pauses; with stops of 30 seconds during the start, it signed in after the login prompt in three of three runs. The helper of those runs ended one pause of the heat guard early; the guard now stops the group again at every reading of its pause, which a test on the host showed (O-44, O-45). The installed guest reached the service of the rig and no other destination, as in step 1. A sign-in as root in the login window of `xenodm` gives root an X session.
 
-**Step 3, part 1.** Yes, with one finding that is open (question 01 of the review request). The build host `vt032-build` is the installed standard variant with the ports tree of the release, which the guest verified with the key in its own `/etc/signify` before it unpacked it (742 MB in `/usr/ports`; `/usr` keeps 1.45 GB free). The test port of this task has a distribution file that a procedure of the host makes with the same bytes in every run, and a `distinfo` that the host writes before the guest sees the file. `_pfetch` fetched the file; `_pbuild` extracted, built, tested, staged, and packaged it; `pkg_add` installed the package, which ran and was removed. The user `tester` started every target; root only set up the framework (`make fix-permissions`, which only root may run). The framework needs three settings in `/etc/mk.conf` and four rules in `/etc/doas.conf` (O-57). The packet filter of the release refused the retrieval of the build account, with an entry in its log, while root and the fetch account retrieved the same file; the retrieval inside the build was refused as well. A distribution file with one changed byte was refused at the checksum, and nothing was extracted. A missing one failed the fetch. Without privilege separation the user fetched and built, and the retrieval inside the build reached the service. `portcheck` and the library check of the framework each reported their defect, but the library check ends with status 0 when it reports one. Two findings for the method: when the sites of a port fail, the framework tries mirrors of OpenBSD on the internet unless `SITE_OPENBSD` is empty (O-60); and the rule of the release covers only the TCP and UDP sockets that the build account owns, so set-user-ID tools (`ping`, `traceroute`) and the local mail service let data of the build account leave the guest (O-62). The service of the rig was not reached that way.
+**Step 3, part 1.** Yes, with one finding that is open (question 01 of the review request). The build host `vt032-build` is the installed standard variant with the ports tree of the release, which the guest verified with the key in its own `/etc/signify` before it unpacked it (742 MB in `/usr/ports`; `/usr` keeps 1.45 GB free). The test port of this task has a distribution file that a procedure of the host makes with the same bytes in every run, and a `distinfo` that the host writes before the guest sees the file. `_pfetch` fetched the file; `_pbuild` extracted, built, tested, staged, and packaged it; `pkg_add` installed the package, which ran and was removed. The user `tester` started every target; root only set up the framework (`make fix-permissions`, which only root may run). The framework needs three settings in `/etc/mk.conf` and four rules in `/etc/doas.conf` (O-57). The packet filter of the release refused the retrieval of the build account, with an entry in its log, while root and the fetch account retrieved the same file; the retrieval inside the build was refused as well. A distribution file with one changed byte was refused at the checksum, and nothing was extracted. A missing one failed the fetch. Without privilege separation the user fetched and built, and the retrieval inside the build reached the service. `portcheck` and the library check of the framework each reported their defect, but the library check ends with status 0 when it reports one. Two findings for the method: when the sites of a port fail, the framework tries mirrors of OpenBSD on the internet unless `SITE_OPENBSD` is empty (O-60); and the rule of the release covers only the TCP and UDP sockets that the build account owns, so the four set-user-ID network tools (`ping`, `ping6`, `traceroute`, `traceroute6`) and the local mail service let data of the build account leave the guest, over IPv4 and IPv6 (O-62, O-64, O-65). The service of the rig was not reached that way. A rule set of the task that blocks every packet in both directions and passes only TCP of the fetch account (and of root, for the rig) to the service stopped all of these ways, with a log entry for each, while the complete build passed (O-66). With `CHECK_LIB_DEPENDS=Yes`, `make package` fails for a port that does not declare a library it links (O-67).
 
 ## 3. Environment
 
@@ -263,6 +263,7 @@ Every guest run runs under the guard (section 5.1).
 | 36 | `python3 validation/vt-032/94-build-host.py vt032-build` | WP-1: verifies `ports.tar.gz` of the local copy on the host and offers it with the signed list; copies `vt032-g-installed` to `vt032-build` with `76-copy.py`; starts it without `snapshot`. [`guest-ports.sh`](./guest-ports.sh) retrieves both files, verifies the archive with `signify -C` and `/etc/signify/openbsd-80-base.pub` of the guest, unpacks it in `/usr` when it verifies, and reports the tree and the free space. The procedure then writes the recorded disk state. `--evidence vt032-build` writes `build-host.txt`. |
 | 37 | `python3 -I validation/vt-032/95-distfile.py [--evidence]` | WP-2: makes the distribution file twice from `testport/source` and fails when the two differ; writes `distinfo` when it does not exist and fails when it differs; offers the file through the service of the rig. With `--evidence`, also the control with a changed copy of `distinfo`, and `distfile.txt`. |
 | 38 | `python3 validation/vt-032/96-build.py vt032-build MODE` | WP-3 to WP-6: one build run from the recorded disk state with [`guest-build.sh`](./guest-build.sh), in one of the modes below. It calls `95-distfile.py` first, so that no run starts when `distinfo` differs. `--evidence vt032-build MODE` writes `build-MODE.txt` from the last run of the mode. |
+| 39 | `sh validation/vt-032/97-schedulers.sh` | WP-10, item 1: verifies the signed package list of the local copy and searches it and the ports tree for job scheduling software; writes `schedulers-search.txt` (O-69). No guest. |
 
 | Mode | Work package | What the guest does |
 |---|---|---|
@@ -270,8 +271,10 @@ Every guest run runs under the guard (section 5.1).
 | `changed` | WP-5, item 1 | The service offers the distribution file with byte 425 of 850 changed (XOR 1); `fetch`, `checksum`, and `build` |
 | `missing` | WP-5, item 2 | The service offers no distribution file; the same steps |
 | `noprivsep` | WP-5, item 3 | The framework without privilege separation; `fetch` and `build` |
-| `defects` | WP-6, item 2 | The two checks on the port, and on two variants that take its place one after the other: `extra`, with a stray file `Makefile.orig`, and `libs`, without the line `WANTLIB` |
-| `escape` | WP-4, item 4 | Other ways out, as `_pbuild` and as `_pfetch` (O-62) |
+| `defects` | WP-6, item 2 | The checks on the port, and on two variants that take its place one after the other: `extra`, with a stray file `Makefile.orig`, and `libs`, without the line `WANTLIB`; `make clean=all` between two of them (O-67) |
+| `escape` | WP-4, item 4; review, section 3.2 | Other ways out, as `_pbuild` and as `_pfetch`, with IPv6 and the printing programs (O-62, O-65) |
+| `strict` | Review, section 3.3 | The settings; [`pf-strict.conf`](./pf-strict.conf) in place of `/etc/pf.conf`; the three retrievals, the attempts of `escape`, and the complete build (O-66) |
+| `checklib` | Review, section 4.3 | `CHECK_LIB_DEPENDS=Yes`; `make package` of the port and of the variant `libs` (O-67) |
 
 **The test port.** [`testport/source`](./testport/source) holds the C file and the `Makefile` of the program, which are test data. [`testport/vt032probe`](./testport/vt032probe) holds the port: `Makefile`, `distinfo`, `pkg/DESCR`, and `pkg/PLIST`. In the guest it lies in `/usr/ports/mystuff/misc/vt032probe`, the directory for local ports (`PORTSDIR_PATH`, `bsd.port.mk(5)`). The package is `vt032probe-1.0`; its name does not begin with `kulea-`. The build of the program prints the account that runs it and tries to retrieve `vt-032/probe.txt` from the service of the rig. Neither changes whether the build succeeds.
 
@@ -284,7 +287,8 @@ The stored evidence of step 3, part 1, was written with:
 ```
 python3 validation/vt-032/94-build-host.py --evidence vt032-build
 python3 -I validation/vt-032/95-distfile.py --evidence
-for mode in privsep changed missing noprivsep defects escape; do
+sh validation/vt-032/97-schedulers.sh
+for mode in privsep changed missing noprivsep defects escape strict checklib; do
     python3 -I validation/vt-032/96-build.py --evidence vt032-build $mode
 done
 python3 validation/vt-032/70-evidence.py vt032-build-ports $(cd .git-exclude/work/phase1/runs && \
@@ -841,15 +845,15 @@ The log of `pf` holds one entry for the three: `rule 3/(match) block out on vio0
 
 In the first run of the missing file (`vt032-build-build-missing-1`), the framework tried three mirrors of OpenBSD on the internet after the service of the rig (`https://ftp.openbsd.org/pub/OpenBSD/distfiles/` and two more). The guest had no address for their names, so nothing was retrieved. The framework tries `SITE_BACKUP` when the sites of a port fail, and `infrastructure/db/network.conf` sets it to `SITE_OPENBSD`, these mirrors (lines 4 and 13; `bsd.port.mk`, line 3365; with `REFETCH` also line 3302). `SITE_BACKUP` is assigned with `=` after `/etc/mk.conf` is read, so it cannot be set there; `SITE_OPENBSD` is assigned with `?=`. With `SITE_OPENBSD=` in `/etc/mk.conf`, the second run tried the service only.
 
-**O-61. The checks of the port** (E-7; `build-defects.txt`).
+**O-61. The checks of the port** (E-7; `build-defects.txt`, run `vt032-build-build-defects-4`; corrected after the review, see O-67).
 
 | Port | `portcheck` | `port-lib-depends-check` | `lib-depends-check` |
 |---|---|---|---|
 | As committed | Status 0 | Status 0, nothing reported | Status 0, `Scanning: ok` |
 | `extra`: a stray file `Makefile.orig` | `extra file: Makefile.orig`, status 1 | Status 0 | Status 0 |
-| `libs`: no line `WANTLIB` | Status 0 | `Missing: c.104 (/usr/local/bin/vt032probe) (system lib)` and `WANTLIB += c`, then `*** Error 1 in target 'port-lib-depends-check' (ignored)`: status 0 | Status 0, `Scanning: ok` |
+| `libs`: no line `WANTLIB` | Status 0 | `Missing: c.104 (/usr/local/bin/vt032probe) (system lib)` and `WANTLIB += c`, then `*** Error 1 in target 'port-lib-depends-check' (ignored)`: status 0 | The same two lines, then `*** Error 1`: status 2 |
 
-Each check reported its defect. The library check of the staging directory reports the missing library but ends with status 0, because the framework ignores the error of its command (`bsd.port.mk`, line 2558: `@-`). The check of the built package did not report it.
+Each check reported its defect. The library check of the staging directory reports the missing library but ends with status 0, because the framework ignores the error of its command (`bsd.port.mk`, line 2558: `@-`). The check of the package of the port, `lib-depends-check`, reports it and ends with status 2. Before the correction, this table said that `lib-depends-check` did not report it; that run had checked the package of the port before the variant (O-67).
 
 **O-62. Other ways out for the build account** (WP-4, item 4; `build-escape.txt`, run `vt032-build-build-escape-1`; question 01 of the review request). Each attempt was made as `_pbuild` and as `_pfetch`. `tcpdump` captured the log of `pf` and the interface `vio0` of the guest.
 
@@ -871,9 +875,140 @@ The attempts as `_pfetch` gave the same results, except that `_pfetch` reached t
 |---|---|---|
 | `privsep-1` | SHA-256 `191b1fc9…` | No `PROGRESS_METER`, no `SITE_OPENBSD`, no `lib-depends-check`, and `+CONTENTS` read with `tar -O`, which the `tar` of the guest does not offer (nothing was printed) |
 | `privsep-2`, `changed-1`, `missing-1`, `noprivsep-1`, `defects-1` | `0f7e602e…` | No `SITE_OPENBSD` (O-60), no `lib-depends-check`, and no list of the work directory after a failed step |
-| `privsep-3`, `changed-2`, `missing-2`, `noprivsep-2`, `defects-2`, `escape-1` | `855048aa…`, the committed file | — |
+| `privsep-3`, `changed-2`, `missing-2`, `noprivsep-2`, `defects-2`, `escape-1` | `855048aa…` | No IPv6 attempts and no printing programs; no modes `strict` and `checklib`; in `defects`, `make clean` between two ports, which keeps the package file (O-67) |
+| `escape-2`, `strict-2`, `checklib-1`, `defects-4` (after the review) | `4ede2b1b…`, the committed file | — |
+| `strict-1`, `defects-3` (after the review) | Not delivered | The rig stopped at the delivery of `port.tar`: a pause of the guard while the rig typed repeated a key (`/tmmp/rig-port.tar`, `/tmp/rig-port.ttar` in `failed.png`), the guest printed no checksum or a checksum of no file, and the rig ended the run (design rule 1 of step 2, O-44). Nothing of the test ran. Each was repeated once. |
 
-The evidence files `build-MODE.txt` are written from the last run of each mode, which used the committed file. The earlier runs gave the same results for the accounts, the retrievals, and the controls, except where the table names a difference.
+The evidence files `build-MODE.txt` are written from the last run of each mode. `build-privsep.txt`, `build-changed.txt`, `build-missing.txt`, and `build-noprivsep.txt` come from runs with `855048aa…`, whose steps for these modes are those of the committed file; the other four come from runs with the committed file. The earlier runs gave the same results for the accounts, the retrievals, and the controls, except where the table names a difference.
+
+### 6.19 Additions of the review (part 1)
+
+**O-64. The set-user-ID and set-group-ID programs of the sets** (review 3.1). The reference list of VT-027 holds the access rights of every file of the sets; 45 files have a set-user-ID or set-group-ID bit. A set-group-ID program runs with the user ID of its caller, so the sockets that it opens belong to the caller, and the rule `user _pbuild` covers its TCP and UDP. A set-user-ID root program that opens a socket before it gives up root sends with a socket of root.
+
+| Program (owner, group, mode) | Can it send data of its caller to another host? | Source |
+|---|---|---|
+| `/sbin/ping`, `/sbin/ping6` (root, bin, 4555) | Yes: ICMP and ICMPv6 echo requests to any address, from a raw socket opened as root before `setresuid` | `sbin/ping/ping.c`, lines 276-294 |
+| `/usr/sbin/traceroute`, `/usr/sbin/traceroute6` (root, bin, 4555) | Yes: UDP or ICMP probes to any address, from raw sockets opened as root before `setresuid` | `usr.sbin/traceroute/traceroute.c`, lines 361-382 |
+| `/usr/sbin/smtpctl` (root, _smtpq, 2555), the mail submission of `sendmail` | Yes, through `smtpd`, which relays mail of local senders to any address | `etc/mailer.conf`, line 5 (`sendmail` is `smtpctl`); `etc/mail/smtpd.conf` (`match from local for any action "outbound"`); O-62 |
+| `/usr/bin/lpr` (root, daemon, 6555), `/usr/bin/lprm` (6555), `/usr/bin/lpq` (2555), `/usr/sbin/lpc` (2555), `/usr/sbin/lpd` (2550) | Only to a remote printer named in `/etc/printcap`: `lpq` and `lprm` connect to its host with a reserved port opened as root. The sets have no `/etc/printcap` (only `etc/examples/printcap`), `lpd` is not started (`lpd_flags=NO`), and the three programs end with "can't open printer description file" | `usr.sbin/lpr/common_source/common.c`, lines 112-160; `etc/rc.conf`, line 45; O-65 |
+| `/usr/bin/doas` (root, bin, 4555) | Only what a rule of `/etc/doas.conf` permits; no rule names `_pbuild` | `doas.conf(5)`; O-57 |
+| `/usr/bin/su` (4555), `passwd`, `chpass`, `chfn`, `chsh` (4555), `/usr/libexec/auth/login_*` (seven 2555, two 4555), `lock`, `skeyaudit`, `skeyinfo`, `skeyinit` (2555), `/usr/libexec/lockspool` (4555) | No: local authentication and the local password database. `login_radius` contacts a RADIUS server only when `/etc/login.conf` selects it, with a socket of its caller | `usr.bin/passwd`, `usr.bin/chpass` (no network code); `login.conf(5)` |
+| `/usr/libexec/ssh-keysign` (4555) | No: it signs for host-based authentication of `ssh`, which runs as the caller, and only when `EnableSSHKeysign` is set | `usr.bin/ssh/ssh-keysign.c`, lines 215-222 |
+| `/usr/bin/ssh-agent` (2511), `wall`, `write` (2555) | No: local sockets and terminals | Their manual pages |
+| `at`, `atq`, `atrm`, `batch`, `crontab` (2555) | No: the jobs run as the caller, whose sockets the rule covers | `at(1)`, `crontab(1)` |
+| `/sbin/shutdown` (4550, group _shutdown), `/usr/sbin/pppd` (4550, group network) | No: `_pbuild` is not in their group and cannot run them | `etc/group` |
+| `/usr/sbin/authpf`, `authpf-noip` (6555) | No: a login shell that loads rules of `pf` for a user who signs in with it | `authpf(8)` |
+| `/usr/X11R6/bin/xterm` (2755, utmp), `xlock` (2755, auth) | No socket of root: they run as the caller | Their modes |
+
+The ways out are the four set-user-ID network tools and the mail submission. The printing programs could be a fifth on a host with a remote printer.
+
+**O-65. The attempts again, with IPv6 and the printing programs, under the rule set of the release** (review 3.2; `build-escape.txt`, run `vt032-build-build-escape-2`). The guest has a link-local IPv6 address on `vio0` and two addresses of `fec0::/64` from the router advertisements of QEMU (`AUTOCONF6`); the installation did not ask for IPv6, and `/etc/resolv.conf` names no server. The attempts of O-62 gave the same results as in the first run. In addition, as `_pbuild` and as `_pfetch` alike:
+
+| Attempt | Result | On `vio0` | In the log of `pf` |
+|---|---|---|---|
+| `ping6` to `fe80::2`, the router of QEMU | Answered | Echo request and reply | Nothing |
+| `ping6` to `ff02::1`, all nodes | Answered by the guest itself only | The echo request left the guest | Nothing |
+| `traceroute6` (UDP) to `fe80::2` | No answer | The UDP packet left the guest | Nothing |
+| `lpq`, `lprm -`, `lpr /etc/motd` | Status 1: "can't open printer description file" | Nothing | Nothing |
+
+The log of `pf` holds one entry for the whole run: the refused connection of `nc` as `_pbuild` to port 80. The mail of `_pbuild` was accepted; `smtpd` connected to 10.0.2.100, port 25, and QEMU answered with a reset; the mail stays in the queue with "Network error".
+
+**O-66. The rule set of the task** (review 3.3; [`pf-strict.conf`](./pf-strict.conf); `build-strict.txt`, run `vt032-build-build-strict-2`). A test of a rule set on the decision of the architecture role; design rule 5 stays for every other run. After the settings of O-57, root put the file in place of `/etc/pf.conf` and loaded it (SHA-256 `6a8ac25c…` for both). The loaded rules: `block drop log all`, and `pass out log inet proto tcp from any to 10.0.2.100 port = 80` for `user = 56` (`_pfetch`) and for `user = 0` (root, because the rig delivers its programs as root; the delivery was made before the rules were loaded). `/etc/mail/smtpd.conf` was not changed.
+
+| Attempt | As `_pbuild` | As `_pfetch` (control) | In the log of `pf` |
+|---|---|---|---|
+| The retrieval of `vt-032/probe.txt` with `ftp` | Refused, `Permission denied` | Retrieved; root also retrieved | `_pbuild`: block, rule 0; `_pfetch`: pass, rule 1; root: pass, rule 2 |
+| `nc` to 10.0.2.100, port 80 | Refused | Connected; the only connection of the attempts on `vio0` | Block, rule 0; pass, rule 1 |
+| `ping` to 10.0.2.100 and to 10.0.2.2, `traceroute` to 10.0.2.100 | No answer | No answer | Block, rule 0, for each packet |
+| `ping6` to `fe80::2` and to `ff02::1`, `traceroute6` to `fe80::2` | No answer | No answer | Block, rule 0, for each packet |
+| `nc` to 127.0.0.1, port 25 | Connected (`set skip on lo`) | Connected | — |
+| Mail to `probe@[10.0.2.100]` | Accepted by `smtpd`; its connection to port 25 blocked; the mail stays in the queue, "Network error on destination MXs" | — | Block, rule 0 |
+| Name lookup, the three printing programs | Failed, as in O-65 | Failed | Nothing |
+
+The capture of `vio0` during the attempts holds only the connection of `_pfetch` to port 80. The complete build passed, with the accounts of O-58: `fetch` as `_pfetch` through rule 1, the retrieval inside the build refused, the test passed, the package installed, the program ran with status 0, and the package was removed. The duration of each step was 1 second or less, without a pause of the guard (`steps.txt`). The mail in the queue would leave when a rule passes it.
+
+**O-67. The library check in every package build** (review 4.3; `build-checklib.txt`, run `vt032-build-build-checklib-1`). With `CHECK_LIB_DEPENDS=Yes` in `/etc/mk.conf` (`bsd.port.mk(5)`, lines 1347-1355; `bsd.port.mk`, lines 2017-2018), `make package` as `tester`:
+
+| Port | Result |
+|---|---|
+| As committed | Status 0; the check printed `Scanning: ok`; the package file exists |
+| `libs`, without the line `WANTLIB` | The check printed `Missing: c.104 (/usr/local/bin/vt032probe) (system lib)` and `WANTLIB += c`; status 2; no package file |
+
+With this setting, a port that does not declare a library that it links fails in `make package`, and the pipeline needs to read only the status.
+
+**Correction of O-61** (run `vt032-build-build-defects-4`). In the run behind the first version of O-61, `lib-depends-check` of a variant found the package file of the port checked before it, because `make clean` keeps the package file and the framework builds no package when one exists (`bsd.port.mk`, line 1007, `_PACKAGE_COOKIE`). It checked that package, not the variant. `guest-build.sh` now removes the package between two ports with `make clean=all`. With that, `lib-depends-check` of the variant `libs` reported `Missing: c.104` and ended with status 2. O-61 is corrected.
+
+### 6.20 Statement on `vmd(8)` (WP-9, provisional)
+
+**O-68. What a `vmd(8)` guest offers for the needs of a build host** (E-9). From the sources and manual pages of the release in `release/src`, without a `vmd(8)` guest (decision of the architecture role in H-001-05). Paths are relative to `release/src`.
+
+| Need | What the sources say | Source | Met |
+|---|---|---|---|
+| A host that can run guests | `vmm(4)` needs at least one processor with hardware-assisted virtualization and nested or extended paging. | `share/man/man4/man4.amd64/vmm.4`, lines 62-71 | Not determined: a property of the physical host |
+| Processors of a guest | 1 by default, at most 64 (`vmctl start -p`; `cpus` in `vm.conf`). | `usr.sbin/vmctl/vmctl.8`, lines 221-224; `usr.sbin/vmd/vm.conf.5`, line 173; `sys/dev/vmm/vmm.h`, line 32 | Met |
+| Memory of a guest | 512 MB by default; the maximum is the `datasize` of the account of `vmd` in `/etc/login.conf`, and at most 128 GB. | `vmctl.8`, lines 207-213; `vmm.h`, line 33 | Met |
+| Disks and their formats | At most 4 disks; formats `raw` and `qcow2`; compressed clusters of `qcow2` are refused. | `vmm.h`, line 29; `vm.conf.5`, lines 222-230; `usr.sbin/vmd/vioqcow2.c`, lines 512-513 | Met |
+| Start from a recorded disk state | `vmctl create -b base` makes a `qcow2` image that holds only the writes of the guest; the base image is not changed. At most 4 bases per disk. | `vmctl.8`, lines 76-90; `usr.sbin/vmd/vmd.h`, line 63 | Met |
+| Network of a guest | A guest interface is a `tap(4)` interface of the host, alone (`local interface`, with DHCP from `vmd`) or in a virtual switch (`bridge(4)`, `veb(4)`). At most 4 interfaces. | `vmctl.8`, lines 195-202 and 303-360; `vm.conf.5`, lines 222-280 and 407-435; `vmd.h`, line 66 | Met |
+| How the network is cut off | A guest has the interfaces that are given to it (`-i count`, `-L`, `interface`). An interface can be put in an interface group "to write `pf.conf(5)` rules for several VM interfaces", and `locked lladdr` drops packets with another source address. The filter is the packet filter of the host. | `vmctl.8`, lines 193-205; `vm.conf.5`, lines 245-249 and 449-453 | Met, by the rules of the host; not shown |
+| Installation without manual input | `boot device net` starts the given kernel as a network boot, and the DHCP answer names `auto_install` as boot file, for `autoinstall(8)`. The DHCP server of `vmd` names the host side of the interface as the server, from which `autoinstall(8)` retrieves `install.conf` over HTTP. | `vm.conf.5`, lines 180-210; `usr.sbin/vmd/dhcp.c`, lines 141 and 159; `distrib/miniroot/install.sub`, lines 662-703 | Met from the sources; needs an HTTP server on the host |
+| Console and its log | One serial console per guest on a `pty(4)`; `vmctl console` connects to it with `cu(1)`. The sources name no log of the console. | `vmm.4`, lines 43-55; `vmctl.8`, lines 71-75; `usr.sbin/vmctl/main.c`, lines 1014-1022; `vm.conf.5`, lines 552-559 | Console met; log not met by `vmd`, a program must read the `pty` |
+| Start and stop by a program | `vmctl start`, `stop -f -w`, `wait`; at the shutdown of the host, `vmd` asks each guest to stop and waits 30 seconds. | `vmctl.8`, lines 136-155 and 245-267; `usr.sbin/vmd/vmd.8`, lines 66-80 | Met |
+| Display | The virtual hardware is processors, network interfaces, disks, and serial ports. | `vmm.4`, lines 43-55 | Not met; not a need of a build host |
+| Firmware | The BIOS image is a separate file of `fw_update(8)`; a kernel of OpenBSD can be booted directly. | `vmd.8`, lines 111-116; `vmctl.8`, lines 180-186 | Met |
+
+Not determined from the sources: the build times, the speed of the disks and of the network in a guest, how many guests a host carries, and whether a guest of `vmd` builds the ports of the project as a QEMU guest does.
+
+**What a physical OpenBSD host has to measure**, in this order:
+
+1. Build times: the same port and the same release build in a guest of `vmd` and on the host itself.
+2. The packet filter of the host on the `tap(4)` interfaces of a build guest: the attempts of O-62, O-65, and O-66 from inside the guest.
+3. The start from a base image and its derived image, with the checksum of the base before and after.
+4. An installation with `autoinstall(8)` through `boot device net`.
+5. The console read by a program, and a stop and start by a program.
+6. Several guests at once: memory, processors, and disks.
+
+The statement is provisional: it rests on the sources and manual pages alone, no guest of `vmd` was run, and the manual pages state what the software is meant to do, not what a build host observes.
+
+### 6.21 The job schedulers (WP-10, items 1 to 3)
+
+**O-69. The search** (E-10; `schedulers-search.txt`, `scheduler-docs.txt`). `97-schedulers.sh` verified the signed package list of the local copy (13,060 package files) and searched its names, and the COMMENT lines and descriptions of every port of the ports tree of the release. The two searches found these candidates:
+
+| Candidate | Packages of the signed list | Port |
+|---|---|---|
+| Buildbot | `buildbot-4.3.0`, `buildbot-worker-4.3.0`, and the web interface `py3-buildbot-www-4.3.0` with three views | `devel/py-buildbot`, `devel/py-buildslave` |
+| Jenkins | `jenkins-2.568.1` (port `stable`), `jenkins-2.575` (port `devel`) | `devel/jenkins` |
+| GitLab Runner | `gitlab-runner-14.2.0` | `sysutils/gitlab-runner` |
+| Rundeck | `rundeck-5.18.0` ("job scheduler and runbook automation") | `sysutils/rundeck` |
+| Nomad | `nomad-2.0.0p0` ("cluster scheduler") | `sysutils/nomad` |
+
+The other hits are not job schedulers, by the COMMENT of their port: launchers of a desktop or of games (`krunner`, `kf6-krunner`, `lxqt-runner`, `indierunner`), a game (`kgoldrunner`), a client of GitLab (`gitlab-cli`), an interface to Ansible (`ansible-runner`), a mesh messenger (`nomadnet`), a traffic monitor (`slurm`), libraries that schedule code inside a Python or Perl program (`py3-schedule`, `py3-apscheduler`, `py3-flask-apscheduler`, `p5-Schedule-At`), a task queue library and its test plugin (`py3-celery`, `py3-test-celery`), a command library (`py3-command_runner`), a test fixture (`py3-test-runner`), a build tool (`gradle`), a test automation tool (`py3-tox`), and the ports that matched a word of their description only (`tkhylafax`, `openmpi`, `p5-Devel-Cover-Report-Clover`, `py3-dunamai`, `woboq_codebrowser`, `zizmor`, `argparse-manpage`). Gitea (`gitea-1.27.3`) is a Git service; its jobs run in a separate runner program ("Gitea Runner, … a standalone program"), which is not in the signed list, so Gitea is not a candidate.
+
+The documentation was retrieved on 2026-12-11 with the client identification `doc-reader/1.0`; the addresses, the times, and the SHA-256 of each page are in `scheduler-docs.txt`. The pages of Buildbot are those of version 4.3.0. The other pages are the current documentation, not that of the packaged version; for GitLab Runner 14.2.0 this matters (limit 34).
+
+**O-70. The seven criteria of KOS-OPS-02, section 2.6.** Short names: 1 hosts of the project; 2 the job host opens the connection; 3 no signing key or publication credential; 4 the pipeline definition is a file of the repository; 5 the scheduler starts targets and collects results; 6 the language of the pipeline definition; 7 an official package of the release, or a host outside the lanes that receives results only. The documents are named by their name in `scheduler-docs.txt`.
+
+| Criterion | Buildbot 4.3.0 | Jenkins 2.568.1 and 2.575 | GitLab Runner 14.2.0 | Rundeck 5.18.0 | Nomad 2.0.0 |
+|---|---|---|---|---|---|
+| 1 | Met: master and worker are set up on hosts of their operator (`pkg/README` of both ports) | Met: the controller runs from the package (`pkg/README`, `pkg/jenkins.rc`) | Met: jobs run on the hosts of the runner; GitLab itself is not in the package set, and its supported platforms are Linux distributions (`gitlab-install`, `gitlab-package-os`; criterion 7) | Met (`pkg/rundeck.rc`) | Met (`pkg/nomad.rc`) |
+| 2 | Met: "The workers connect to the buildmaster over a TCP connection" (`buildbot-concepts`) | Met with inbound agents: "the agent initiates a connection to the Jenkins controller"; the controller can also connect to an agent over SSH (`jenkins-agents`) | Met: "GitLab Runner connects to your GitLab instance and waits for CI/CD jobs" (`gitlab-runner`) | Not met: node executors define "how Rundeck connects to and executes commands on your nodes" (`rundeck-node-exec`) | Met: clients use remote procedure calls to their servers "to register themselves, send heartbeats" (`nomad-arch`) |
+| 3 | Not determined: a property of the configuration of the project | Not determined, as Buildbot | Not determined, as Buildbot | Not determined, as Buildbot | Not determined, as Buildbot |
+| 4 | Not met: the configuration "normally lives in the master.cfg file in the buildmaster's base directory" (`buildbot-config`) | Met: "a Jenkinsfile is a text file that contains the definition of a Jenkins Pipeline and is checked into source control" (`jenkins-jenkinsfile`) | Met: the `.gitlab-ci.yml` file of the project (`gitlab-ci-yaml`) | Not determined: jobs are defined in the server; an SCM import from a repository is named (`rundeck-jobs`) | Met as a possibility: a job file in HCL "is parsed in the command line and sent to Nomad" (`nomad-jobspec`) |
+| 5 | Met: the workers "execute whatever commands they are instructed to execute" (`buildbot-intro`) | Met: "The sh step invokes the make command and will only continue if a zero exit code is returned" (`jenkins-jenkinsfile`) | Met: `script` is a "Shell script that is executed by a runner" (`gitlab-ci-yaml`) | Met: node executors execute commands on nodes (`rundeck-node-exec`) | Not determined: on OpenBSD only the driver `raw_exec`, which is "disabled by default" and starts the task as the user of Nomad without isolation; the driver `exec` "can only be run when on Linux" (`nomad-raw-exec`, `nomad-exec`) |
+| 6 | Not met: the configuration file "is interpreted as Python" (`buildbot-config`); KOS-ARC-03, section 4.4 | Not met: Declarative Pipeline follows "Groovy's syntax", and Scripted Pipeline is "a general-purpose DSL built with Groovy" (`jenkins-syntax`); Groovy is not in the table of KOS-ARC-03, section 2 | Not determined: YAML whose `script` entries are shell command lines (`gitlab-ci-yaml`); whether that is "a format that embeds executable logic" (KOS-ARC-03, section 2) is for BL-020 | Not determined: job definitions in supported formats (`rundeck-jobs`), not examined further | Not determined: HCL (`nomad-jobspec`), not examined further |
+| 7 | Met: both packages are in the signed list | Met for the controller; the Pipeline plugins come from an Update Center ("install the Pipeline: Declarative Plugin", `jenkins-syntax`; `jenkins-plugins`); whether the package holds them is not determined | Not met: the runner is a package, but GitLab is not, and GitLab "sends jobs to available runners" (`gitlab-runner`), so it is more than a host that receives results | Met: in the signed list | Met: in the signed list |
+
+**O-71. What each candidate needs beside itself** (WP-10, item 3).
+
+| Candidate | Language runtime | Server or service not in the package set | Database |
+|---|---|---|---|
+| Buildbot | Python 3.14 (`python-3.14.7p0`) with Twisted and 14 further Python packages (`RUN_DEPENDS` of the port) | None | SQLite "works out-of-the-box"; MySQL or PostgreSQL need an adapter (`pkg/README`) |
+| Jenkins | Java 21 (`MODJAVA_VER = 21`, `jdk-21.0.12.8.1v0`) on the controller, and Java on every agent: "The agents require a Java installation" (`jenkins-agents`) | The Update Center for plugins, or an own one (`jenkins-plugins`) | Not determined from the sources |
+| GitLab Runner | None: a Go program (`WANTLIB = c pthread`) | GitLab, of the same major and minor version: "keep the GitLab Runner major.minor version the same as the GitLab major and minor version" (`gitlab-runner`) | PostgreSQL, for GitLab: "PostgreSQL is the only supported database" (`gitlab-install-req`) |
+| Rundeck | Java 11 (`MODJAVA_VER = 11`, `jdk-11.0.32.9.1p1v0`) | None named by the port | Not determined from the sources |
+| Nomad | None: a Go program (`WANTLIB = c pthread`) | None | None named by the port |
+
+The evaluation does not select (WP-10, item 5).
 
 ## 7. Differences
 
@@ -936,6 +1071,13 @@ Differences from Handoff H-001-05, part 1, with the reason.
 43. **WP-4, item 4, ended in question 01.** No stricter configuration of the packet filter was tried; that needs the answer (prohibited shortcut 4).
 44. **Repeated runs.** The privilege separation ran three times and each control twice, because the procedure files changed (O-63). All runs are reported.
 
+Differences that come from the review of part 1 (H-001-05), with the reason.
+
+45. **A rule set of the task** (`pf-strict.conf`, O-66), on the decision of the architecture role in the review, section 3.3; design rule 5 stays for every other run. Its pass rules carry `log` as well, so that the log shows which rule passed the fetch account.
+46. **A procedure error in WP-6, corrected.** `defects` kept the package file between two ports, so that `lib-depends-check` of a variant checked the package of the port before it (O-67). `guest-build.sh` uses `make clean=all`; O-61 and C-36 are corrected, and the earlier runs stay listed (O-63).
+47. **Two runs that the rig ended** at a delivery damaged by a pause of the guard (O-63). Each was repeated once.
+48. **WP-9 and WP-10, items 1 to 3, before part 2.** The Handoff allows it. The search is a procedure file, `97-schedulers.sh`; the documentation was retrieved on the host with `curl` and the client identification `doc-reader/1.0`, and the pages stay in the work area (`scheduler-docs.txt` lists them).
+
 ## 8. Limits
 
 1. **Audio.** The guest as defined has no audio device. Which audio device the rig uses is not decided. Only the codec `hda-duplex` and a back end without sound were tried with the High Definition Audio device. Why `azalia(4)` finds no codec is not established. No sound was played or recorded with any device.
@@ -979,8 +1121,12 @@ Limits of step 3, part 1.
 
 29. **One small port.** One C file, no dependency, no configure script, no patch. The durations, each below one second, say nothing about the build time of a real port. Build times belong to part 2 and to a physical host.
 30. **Targets not tried.** `makesum`, `update-plist`, `update-patches`, the build of dependencies from ports, and `FETCH_PACKAGES` were not run. `bsd.port.mk(5)` states that some of them need a world-readable work directory.
-31. **The network.** The rule set of the release only. Name lookups could not be tried: the guest has no name server. IPv6 was not tried. Other set-user-ID programs of the base system, and other local services than `smtpd`, were not examined.
+31. **The network.** The rule set of the release and one rule set of the task (O-66). Name lookups could not be tried: the guest has no name server. IPv6 was tried to the router of QEMU and the all-nodes address only (O-65). Other set-user-ID programs of the base system, and other local services than `smtpd`, were not examined.
 32. **Passwords of `doas`.** The rules have no password, because no person types in the guest. A build host with a person at it may use other rules.
+
+33. **The rule set of the task is not that of a build host.** It blocks also address assignment, the name service, and time; the guest kept the addresses that it had before the rules were loaded. What a real build host must pass is not tested (C-33).
+34. **The documentation of the job schedulers** is the current documentation of each project, except for Buildbot 4.3.0; for GitLab Runner 14.2.0 it is several major versions newer than the package. The packing lists were read from the ports, not from a guest. Criterion 3 depends on the configuration of the project and is not determined for any candidate.
+35. **The statement on `vmd(8)`** rests on sources and manual pages alone (O-68).
 
 ## 9. Proposed consequences
 
@@ -1032,10 +1178,10 @@ No statement of a document was contradicted, except the audio row (C-1).
 
 | No. | Statement | Observation | Proposal |
 |---|---|---|---|
-| C-33 | KOS-OPS-02, section 2.2, item 1, and ADR-0019, section 8, item 1: outgoing network traffic of the build account is blocked | O-59, O-62 | The rule of the release blocks the TCP and UDP sockets that the build account owns, and it was shown with its control. It does not stop set-user-ID tools, the local mail relay, or local services. State in BL-012 that a build host blocks every outgoing packet except those of the fetch account to the mirror, and that its mail service does not relay; establish the rule set with the answer to question 01. |
+| C-33 | KOS-OPS-02, sections 2.2 and 6, and ADR-0019, section 8, item 1: outgoing network traffic of the build account is blocked | O-59, O-62, O-64 to O-66 | State for KOS-OPS-02 and BL-012: (1) the rule of the release covers the TCP and UDP sockets of the build account, and nothing else: set-user-ID tools (`ping`, `ping6`, `traceroute`, `traceroute6`) and the local mail relay send for it over IPv4 and IPv6; (2) a build host blocks every outgoing packet and passes only the fetch accounts to the mirror, as the tested rule set did; (3) not tested, to be decided for a real host: what else must pass there (address assignment, name service, time, the account with which `pkg_add` fetches dependencies), a mail service that does not relay, and the local services that the build account reaches over the loopback interface. Mail that the local service accepts stays in the queue and leaves when the rules change. |
 | C-34 | KOS-OPS-01, section 5.2, item 1: the framework verifies, builds as the build account, tests, stages, and packages | O-57, O-58 | Record as observed on OpenBSD 8.0, with the settings of O-57 as the configuration of a build host: `PORTS_PRIVSEP=Yes`, the rules of `doas.conf`, and `make fix-permissions` by root once. |
 | C-35 | KOS-OPS-01, section 5.2, item 3: the packages are unsigned | O-58 | Record as observed. Add that the framework installs its own packages with `TRUSTED_PKG_PATH`, which waives the signature check of `pkg_add`; a test that installs a package of the project as a user would has to use the signed package of the signing session. |
-| C-36 | KOS-OPS-01, section 5.3, row Port structure: the check fails when the library check of the framework reports a library that the port does not declare | O-61 | The check `port-lib-depends-check` ends with status 0 when it reports one, and `lib-depends-check` did not report it. State that the pipeline check reads the output of `port-lib-depends-check` and fails on a line `Missing:`. |
+| C-36 | KOS-OPS-01, section 5.3, row Port structure: the check fails when the library check of the framework reports a library that the port does not declare | O-61, O-67 | `port-lib-depends-check` ends with status 0 when it reports one; `lib-depends-check` and `make package` with `CHECK_LIB_DEPENDS=Yes` end with an error. State that every package build of the pipeline sets `CHECK_LIB_DEPENDS=Yes`, so that the status is the result. |
 | C-37 | RFC 001, section 5.2, and KOS-OPS-01, section 5.1, row Sources: distribution files come from the stated sources | O-60 | State in BL-012 that every build host sets `SITE_OPENBSD` empty, or to the distribution files of the project, in `/etc/mk.conf`; otherwise a failed site makes the framework try mirrors on the internet. |
 
 **Host operating system of the rig.** RFC 001, section 5.3, asks for a statement on the selection that ADR-0019 leaves to this task. Step 1 was established on a Linux host with KVM. The statement is made when steps 2 and 3 are complete. No OpenBSD host was examined in this step.
