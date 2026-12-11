@@ -182,7 +182,7 @@ No guest of this task has a package. Write in the record, in one section, how th
 | E-6 | The comparison of two starts for each state |
 | E-7 | Run D2, the five single changes, the object inside each pattern, and the two results with a deviation list |
 
-**No evidence file of this task has a checksum of a file that no set and no patch holds.** Checksums stay in the work area.
+**No evidence file of this task has a checksum of a file that no set and no patch holds.** Checksums stay in the work area. An entry of a deviation list pins a file by its checksum by its nature. It is allowed for a file whose content is public and is stated by the entry, and never for a key, a seed, or a password file; the judgment refuses such an entry (review of 2026-12-11).
 
 ## 7. Document updates
 
