@@ -1,0 +1,86 @@
+VT-032, step 3, WP-10, item 1: job scheduling software in the package set
+(97-schedulers.sh)
+
+Signed package list: .git-exclude/work/phase1/mirror/pub/OpenBSD/8.0/packages/amd64/SHA256.sig, verified with openbsd-80-pkg.pub
+of the release sources (signify -V -e); 13060 package files named.
+
+1. Package names matching (case ignored): buildbot|jenkins|hudson|gitlab|runner|laminar|concourse|gocd|drone|woodpecker|cruise|teamcity|bamboo|forgejo|gitea|zuul|tekton|airflow|rundeck|nomad|slurm|torque|celery|jobber|cronicle|schedul|^ci-|-ci-
+   ansible-runner-2.4.3
+   buildbot-4.3.0
+   buildbot-worker-4.3.0
+   debug-kf6-krunner-6.30.0
+   debug-krunner-5.116.0
+   gitea-1.27.3
+   gitlab-cli-1.118.0
+   gitlab-runner-14.2.0
+   indierunner-0.3p0
+   jenkins-2.568.1
+   jenkins-2.575
+   kf6-krunner-6.30.0
+   kgoldrunner-26.08.1
+   krunner-5.116.0
+   lxqt-runner-2.4.0
+   nomad-2.0.0p0
+   nomadnet-1.2.8
+   p5-Schedule-At-1.15p1
+   py3-apscheduler-3.10.4p3
+   py3-buildbot-console-view-4.3.0
+   py3-buildbot-grid-view-4.3.0
+   py3-buildbot-pkg-4.3.0
+   py3-buildbot-waterfall-view-4.3.0
+   py3-buildbot-www-4.3.0
+   py3-celery-5.5.3p1
+   py3-command_runner-1.7.6
+   py3-flask-apscheduler-1.13.1p3
+   py3-schedule-1.2.2p2
+   py3-test-celery-1.2.1p2
+   py3-test-runner-6.0.1p3
+   rundeck-5.18.0
+   slurm-0.4.4pl0p0
+
+2. Ports whose COMMENT or pkg/DESCR matches (case ignored): continuous integration|continuous delivery|build ?bot|build farm|build server|automation server|job schedul|batch schedul|cluster schedul|workload orchestr|ci/cd|ci server|ci system|ci runner|job runner|task runner|workflow engine|build automation
+   (infrastructure/ excluded; the directory of the port, its COMMENT, its lines
+   PKGNAME and DISTNAME as written, and the packages of the signed list whose
+   name is the directory name, without py-, followed by a version)
+   comms/tkhylafax: Tcl/Tk interface to Sam Leffler's fax package
+      DISTNAME= tkhylafax-3.2; packages named *-tkhylafax-VERSION: tkhylafax-3.2p2 
+   devel/jenkins: continuous integration server
+      (no PKGNAME or DISTNAME line) packages named *-jenkins-VERSION: jenkins-2.568.1 jenkins-2.575 
+   devel/openmpi: open source MPI-3.1 implementation
+      DISTNAME = openmpi-$V; packages named *-openmpi-VERSION: openmpi-4.1.6p2 
+   devel/p5-Devel-Cover-Report-Clover: backend for Clover reporting of coverage statistics
+      DISTNAME = Devel-Cover-Report-Clover-1.01; packages named *-p5-Devel-Cover-Report-Clover-VERSION: p5-Devel-Cover-Report-Clover-1.01p0 
+   devel/py-buildbot/buildbot: continuous integration framework
+      DISTNAME = buildbot-${MODPY_DISTV};PKGNAME = ${DISTNAME}; packages named *-buildbot-VERSION: buildbot-4.3.0 
+   devel/py-buildbot/console-view: console view web interface plugin for buildbot
+      (no PKGNAME or DISTNAME line) packages named *-console-view-VERSION: py3-buildbot-console-view-4.3.0 
+   devel/py-buildbot/grid-view: grid view web interface plugin for buildbot
+      (no PKGNAME or DISTNAME line) packages named *-grid-view-VERSION: py3-buildbot-grid-view-4.3.0 
+   devel/py-buildbot/pkg: packaging tools for buildbot
+      (no PKGNAME or DISTNAME line) packages named *-pkg-VERSION: py3-buildbot-pkg-4.3.0 
+   devel/py-buildbot/waterfall-view: waterfall view web interface plugin for buildbot
+      (no PKGNAME or DISTNAME line) packages named *-waterfall-view-VERSION: py3-buildbot-waterfall-view-4.3.0 
+   devel/py-buildbot/www: web interface for buildbot
+      (no PKGNAME or DISTNAME line) packages named *-www-VERSION: py3-buildbot-www-4.3.0 
+   devel/py-buildslave: buildworker for the buildbot CI system
+      DISTNAME= buildbot_worker-${MODPY_DISTV};PKGNAME= ${DISTNAME:S/_/-/}; packages named *-buildslave-VERSION: none
+   devel/py-dunamai: dynamic versioning library and CLI
+      DISTNAME= dunamai-${MODPY_DISTV};PKGNAME= py-dunamai-${MODPY_DISTV}; packages named *-dunamai-VERSION: py3-dunamai-1.26.1 
+   devel/py-tox: virtualenv-based automation of test activities
+      DISTNAME= tox-${MODPY_DISTV};PKGNAME= py-${DISTNAME}; packages named *-tox-VERSION: py3-tox-4.47.0p0 
+   devel/woboq_codebrowser: generator for the woboq code browser
+      DISTNAME = woboq_codebrowser-2.1pl20260406; packages named *-woboq_codebrowser-VERSION: woboq_codebrowser-2.1pl20260406 
+   devel/zizmor: static analysis tool for GitHub Actions
+      (no PKGNAME or DISTNAME line) packages named *-zizmor-VERSION: zizmor-1.30.1 
+   java/gradle: build automation tool
+      DISTNAME = gradle-9.3.1; packages named *-gradle-VERSION: gradle-9.3.1v0 
+   sysutils/gitlab-runner: CI/CD job runner for GitLab
+      DISTNAME = gitlab-runner-${V};PKGNAME = ${DISTNAME:S/v//}; packages named *-gitlab-runner-VERSION: gitlab-runner-14.2.0 
+   sysutils/nomad: cluster scheduler
+      PKGNAME= nomad-${VERSION};DISTNAME= nomad-vendored-${VERSION}; packages named *-nomad-VERSION: nomad-2.0.0p0 
+   sysutils/py-schedule: job scheduling for humans
+      DISTNAME = schedule-${MODPY_DISTV};PKGNAME = py-${DISTNAME}; packages named *-schedule-VERSION: py3-schedule-1.2.2p2 
+   sysutils/rundeck: job scheduler and runbook automation
+      DISTNAME= rundeck-${V}-20251216;PKGNAME= rundeck-${V}; packages named *-rundeck-VERSION: rundeck-5.18.0 
+   textproc/argparse-manpage: build manual page from python's ArgumentParser object
+      DISTNAME= argparse-manpage-${MODPY_DISTV}; packages named *-argparse-manpage-VERSION: argparse-manpage-4.6p0 

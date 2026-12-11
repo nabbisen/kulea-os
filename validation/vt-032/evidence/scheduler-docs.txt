@@ -1,0 +1,28 @@
+VT-032, step 3, WP-10: the documentation of the candidates, as retrieved
+Client identification of every retrieval: doc-reader/1.0 (curl -A). The pages
+stay in the work area; this list gives name, time (UTC), HTTP status, SHA-256
+of the page as retrieved, and the address.
+
+buildbot-intro 2026-12-11T11:03Z 200 52594e45aaf601f21dad272cf86d219b1beb120f2b32802fea0c3d77657bf557 https://docs.buildbot.net/4.3.0/manual/introduction.html
+buildbot-concepts 2026-12-11T11:03Z 200 9a5b6770a7596d11423bf9f878ef4d0b20794e938fe0aa431c44c3de9e2b133b https://docs.buildbot.net/4.3.0/manual/concepts.html
+buildbot-config 2026-12-11T11:03Z 200 6b9c5d5deda8bddc271527e56a66b6f2f6677931542e09129f9558332921874a https://docs.buildbot.net/4.3.0/manual/configuration/intro.html
+jenkins-nodes 2026-12-11T11:03Z 200 9455875dcc6b1d6f58ee242df371f961105e8e2de1dd08b4f4625ce1935f7c1b https://www.jenkins.io/doc/book/managing/nodes/
+jenkins-jenkinsfile 2026-12-11T11:03Z 200 90c7b5ddcbe4a8bbe2710efebd6c78443ea42dc6d580770f5ed62bf3201b0ed1 https://www.jenkins.io/doc/book/pipeline/jenkinsfile/
+jenkins-plugins 2026-12-11T11:03Z 200 1681fe6ade830434901170b41eec325e62adf72d7cddd609216611a76077e377 https://www.jenkins.io/doc/book/managing/plugins/
+jenkins-syntax 2026-12-11T11:03Z 200 ab7708bea237598c6cde00858b1a6a434bfdb3858a6577b8122fc7c1a70bcb52 https://www.jenkins.io/doc/book/pipeline/syntax/
+gitlab-runner 2026-12-11T11:03Z 200 81f292df67f634c4ae847a26f9c909fbc7663c73a315eefa9963271191733427 https://docs.gitlab.com/runner/
+gitlab-ci-yaml 2026-12-11T11:03Z 200 701a4027ca566d80bd372da4107358786bcba54de5135d7ea5c414a07da2486b https://docs.gitlab.com/ci/yaml/
+gitlab-install-req 2026-12-11T11:03Z 200 24c679d955911d1b08d4cca1d58a2745881f807aa572d1e637027c83e1769bdd https://docs.gitlab.com/install/requirements/
+rundeck-node-exec 2026-12-11T11:03Z 200 94b13c99e64ab4b0d89ea2c05e1c8483118c612ab5bd3b26f0d6bc61b4d3f860 https://docs.rundeck.com/docs/manual/projects/node-execution/
+rundeck-jobs 2026-12-11T11:03Z 200 afb71c0909788eaee9e46cfa9c0619bf316a76bdee3e281af715a7e382eeb4bf https://docs.rundeck.com/docs/manual/jobs/
+nomad-arch 2026-12-11T11:03Z 200 491de127efc06af1d1f2096b833d8f99d57f9a3dbfd3d18bda6fe2e5c9967c57 https://developer.hashicorp.com/nomad/docs/architecture
+nomad-jobspec 2026-12-11T11:03Z 200 5e15dcdb5b23f2b28ff9cf0798cfe366a54ffc4b6567a1d91de09733791ea8af https://developer.hashicorp.com/nomad/docs/job-specification
+nomad-raw-exec 2026-12-11T11:03Z 200 2e45a04b122c9d981f538299d9e2a4f7c8f22978caf233285f5385b426640f4a https://developer.hashicorp.com/nomad/docs/drivers/raw_exec
+gitea-actions 2026-12-11T11:03Z 200 51254d0110891ec2b49acca40dfdf350c54f1eacd65770b090c4f11e5adbfab5 https://docs.gitea.com/usage/actions/overview
+jenkins-agents 2026-12-11T11:03Z 200 0dbd894386a0aff84d0917fcaf3700cd8719f6acf7fd3a6971173bff23f81193 https://www.jenkins.io/doc/book/using/using-agents/
+jenkins-services 2026-12-11T11:03Z 200 879910e1c67d15d03bc19188e8bee873fd80526db0354431e26d4b93b74fce38 https://www.jenkins.io/doc/book/security/services/
+jenkins-pipeline 2026-12-11T11:03Z 200 c97d6c47df89fa9ddd4c6778bb6cc534ddd02bc88a2428e53e914dc260b63f55 https://www.jenkins.io/doc/book/pipeline/
+nomad-exec 2026-12-11T11:04Z 200 d3ab3a8261cdd4a0dbd9eeb7d82b44b80493a30e91274f4fb328b741736679ba https://developer.hashicorp.com/nomad/docs/drivers/exec
+buildbot-worker-cmd 2026-12-11T11:04Z 200 c905d260e364de1705d1961fc65f50b0799ec291e57cdc4ca68dd181b8b02dd9 https://docs.buildbot.net/4.3.0/manual/installation/worker.html
+gitlab-install 2026-12-11T11:07Z 200 5a2879f0467f4886736f0ce9db1e46e1422703fe7654c061d57ec1c74893c843 https://docs.gitlab.com/install/
+gitlab-package-os 2026-12-11T11:07Z 200 a5c865db3c03aefa45685a70a7480f8300974b10cbe6ef7d2c5a0532c6a2b015 https://docs.gitlab.com/install/package/
