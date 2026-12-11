@@ -1,0 +1,16 @@
+The distribution file of the test port (VT-032, step 3, WP-2, E-2)
+
+Members, in this order: vt032probe-1.0/ and Makefile, vt032probe.c of testport/source;
+time 2026-12-11 00:00 UTC, owner 0, group 0, mode 0644 (directory 0755);
+gzip without time and name, level 9.
+
+First build:  850 bytes, SHA-256 41e5f9f49e08a4da86e9ada63e1c12d1ec7407c98b32ac7e14d367f0fec7df9a
+Second build: 850 bytes, SHA-256 41e5f9f49e08a4da86e9ada63e1c12d1ec7407c98b32ac7e14d367f0fec7df9a
+The two builds are equal.
+distinfo of the port equals the computed lines:
+  SHA256 (vt032probe-1.0.tar.gz) = QeX59J4IpNqG6a2mPhwS0ex0B8mLMqx+FNNn8P7H35o=
+  SIZE (vt032probe-1.0.tar.gz) = 850
+Offered to the guest: vt-032/distfiles/vt032probe-1.0.tar.gz of the service of the rig.
+
+Control: a copy of distinfo whose checksum has its first character changed
+(work area, vt032-distinfo-changed): refused, as the procedure refuses a committed distinfo that differs.

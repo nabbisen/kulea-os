@@ -1,0 +1,3 @@
+vt032probe prints one line. It is the test program of the validation task
+VT-032 of kulea OS, which shows how a package is built with the ports
+framework of OpenBSD, with separate accounts for the fetch and the build.
