@@ -3,12 +3,12 @@
 | Item | Value |
 |---|---|
 | Task | VT-032 ([KOS-PMG-04](../../docs/src/project/backlog.md), section 3) |
-| RFC and Handoff | [RFC 001](../../rfcs/accepted/001-validation-environment-and-baseline-facts.md); [H-001-01](../../rfcs/handoffs/001-validation-environment-and-baseline-facts/H-001-01-work-area-and-installation-rig.md) (step 1 of 3); [H-001-04](../../rfcs/handoffs/001-validation-environment-and-baseline-facts/H-001-04-graphical-session.md) (step 2, part 1, with the changes of its review) |
-| Date | Step 1: 2026-12-09. The times in the evidence are UTC, from 2026-12-08 23:09 to 2026-12-09 02:00. Step 2, part 1: 2026-12-10, runs from 00:38 to 02:14 UTC. Changes of its review: 2026-12-10, runs from 03:42 to 05:06 UTC and from 10:47 to 10:55 UTC; test of the changed guard on the host at 12:38 UTC. Part 2: 2026-12-10, runs from 12:40 to 16:00 UTC. Second pass of its review: 2026-12-10, runs from 23:28 to 23:56 UTC. |
+| RFC and Handoff | [RFC 001](../../rfcs/accepted/001-validation-environment-and-baseline-facts.md); [H-001-01](../../rfcs/handoffs/001-validation-environment-and-baseline-facts/H-001-01-work-area-and-installation-rig.md) (step 1 of 3); [H-001-04](../../rfcs/handoffs/001-validation-environment-and-baseline-facts/H-001-04-graphical-session.md) (step 2, part 1, with the changes of its review); [H-001-05](../../rfcs/handoffs/001-validation-environment-and-baseline-facts/H-001-05-build-host.md) (step 3, part 1) |
+| Date | Step 1: 2026-12-09. The times in the evidence are UTC, from 2026-12-08 23:09 to 2026-12-09 02:00. Step 2, part 1: 2026-12-10, runs from 00:38 to 02:14 UTC. Changes of its review: 2026-12-10, runs from 03:42 to 05:06 UTC and from 10:47 to 10:55 UTC; test of the changed guard on the host at 12:38 UTC. Part 2: 2026-12-10, runs from 12:40 to 16:00 UTC. Second pass of its review: 2026-12-10, runs from 23:28 to 23:56 UTC. Step 3, part 1: 2026-12-11, runs from 09:28 to 09:55 UTC. |
 | Baseline release | OpenBSD 8.0, amd64, as released. No patch is applied. |
-| Carried out by | Step 1: the architecture role, in place of the developer role, on the instruction of the project owner of 2026-12-09. Step 2: the implementation and testing role. |
+| Carried out by | Step 1: the architecture role, in place of the developer role, on the instruction of the project owner of 2026-12-09. Step 2: the implementation and testing role. Step 3: the implementation and testing role. |
 | State | In progress |
-| Result | Partly confirmed. Step 1 is complete. Of step 2 (H-001-04), part 1 is complete with the changes of its review; part 2 is complete (WP-8 to WP-10 and the additions W-1 to W-3) with the items of the second pass of its review; the configuration of the virtual disk for a removal of power is a raw image (O-46). Step 3 (H-001-05) is not started. |
+| Result | Partly confirmed. Step 1 is complete. Of step 2 (H-001-04), part 1 is complete with the changes of its review; part 2 is complete (WP-8 to WP-10 and the additions W-1 to W-3) with the items of the second pass of its review; the configuration of the virtual disk for a removal of power is a raw image (O-46). Of step 3 (H-001-05), part 1 is complete except for question 01 of its review request: the build account reaches the network by ways that the rule of the release does not cover (O-62). Part 2 is not started. |
 
 ## 1. Question
 
@@ -20,11 +20,15 @@ Step 1 (H-001-01) answers this part: Can the unmodified OpenBSD 8.0 be installed
 
 Step 2, part 1 (H-001-04) answers this part: Can the rig test a graphical desktop? That is a guest with an Xfce session from the official packages of OpenBSD 8.0, on a display of 1366 by 768 pixels, in which a test program of the session user operates another program through the accessibility interface (AT-SPI). Can files go into a guest and out of it on a second disk? Can the rig know the state of a guest from signals of the guest instead of an unchanged display, and does a pause of the heat guard change what the guest receives from typed input?
 
+Step 3, part 1 (H-001-05) answers this part: Can a package be built on OpenBSD 8.0 in the way that the project will build its own packages, through the ports framework of the release, with one account that fetches and another that builds, and with the build account cut off from the network? Does each protection show itself beside a control?
+
 ## 2. Result
 
 Yes, with one device class that does not work. The unmodified installation image of OpenBSD 8.0 was installed ten times in ten attempts with a complete response file, without manual input. In the three runs with the final guest definition, the time from the start of QEMU to the login prompt of the installed system was 112 to 138 seconds. The only input before the installer read its response file was sent as key events: the choice of the automatic installation and the location of the response file. The three mechanisms worked. Every kernel driver that KOS-OPS-03, section 3.1, names attached, but `azalia(4)` found no codec on the High Definition Audio device of QEMU, so the guest has no audio device. Two attempts before the ten stopped at a question of the installer: the response file had no answer for one, and the answer `no` for the other. Both are recorded. Of the destinations that an installed guest tried, the service of the rig answered a connection and no other did. The gateway address of QEMU answered echo requests.
 
 **Step 2, part 1.** Yes. A test program in the session of the test user operated the editor `mousepad` through AT-SPI alone, in five of five runs from the recorded disk state, on a display of 1360 by 768 pixels: it inserted a text through the interface `EditableText` and saved the file through the action of the menu item `Save`. In each run the host found the text in the saved file, which root sent out on the second disk, and the test that looks for an element that does not exist ended with status 1 after 60 to 61 seconds. Five runs show no failure rate. The session was set up only from the documentation in the guest, with four stated changes. `pkg_add` installed its 190 packages (477,662,136 bytes) from the local copy with its signature check, and every package file of the local copy agrees with the signed list. A copy of a package file with one changed byte was refused, by `signify` alone and by `pkg_add`, and the unchanged file was installed. A change in the body of the file left a partial installation recorded in the package database. The firmware offers a mode of 1366 by 768 pixels, and the kernel and the X server used it. However, the display of QEMU shows 1360 pixels of each line, so that the capture is sheared. The architecture role decided on 1360 by 768 pixels, the largest mode that the firmware offers when the display device has 4 MB of video memory. In it the kernel, the X server, and the capture agree. The runs before the decision used 1440 by 900; they are listed and passed as well. Text and binary files went into the guest and out of it on a second disk with agreeing checksums, and the reader of the host rejected seven archives that break its rules. In the graphical runs, signals of the guest replace the unchanged display for the end of the start, the sign-in, and the ready session. The login window of `xenodm` is still recognized by an unchanged display. The hypothesis of the VT-027 record was confirmed. A stop and continuation of the process group of a run while the rig typed a line, as the heat guard does, added one character in seven of ten lines: a repeat of the key typed just before. Design rule 1 is therefore needed: a typed line is confirmed by the checksum or the signal that it causes, and a damaged line causes none. A pause of the heat guard while the guest started also ended a wait for an unchanged display too early, so that the rig typed the sign-in into the output of the start. The rig now measures its waits in a time without pauses; with stops of 30 seconds during the start, it signed in after the login prompt in three of three runs. The helper of those runs ended one pause of the heat guard early; the guard now stops the group again at every reading of its pause, which a test on the host showed (O-44, O-45). The installed guest reached the service of the rig and no other destination, as in step 1. A sign-in as root in the login window of `xenodm` gives root an X session.
+
+**Step 3, part 1.** Yes, with one finding that is open (question 01 of the review request). The build host `vt032-build` is the installed standard variant with the ports tree of the release, which the guest verified with the key in its own `/etc/signify` before it unpacked it (742 MB in `/usr/ports`; `/usr` keeps 1.45 GB free). The test port of this task has a distribution file that a procedure of the host makes with the same bytes in every run, and a `distinfo` that the host writes before the guest sees the file. `_pfetch` fetched the file; `_pbuild` extracted, built, tested, staged, and packaged it; `pkg_add` installed the package, which ran and was removed. The user `tester` started every target; root only set up the framework (`make fix-permissions`, which only root may run). The framework needs three settings in `/etc/mk.conf` and four rules in `/etc/doas.conf` (O-57). The packet filter of the release refused the retrieval of the build account, with an entry in its log, while root and the fetch account retrieved the same file; the retrieval inside the build was refused as well. A distribution file with one changed byte was refused at the checksum, and nothing was extracted. A missing one failed the fetch. Without privilege separation the user fetched and built, and the retrieval inside the build reached the service. `portcheck` and the library check of the framework each reported their defect, but the library check ends with status 0 when it reports one. Two findings for the method: when the sites of a port fail, the framework tries mirrors of OpenBSD on the internet unless `SITE_OPENBSD` is empty (O-60); and the rule of the release covers only the TCP and UDP sockets that the build account owns, so set-user-ID tools (`ping`, `traceroute`) and the local mail service let data of the build account leave the guest (O-62). The service of the rig was not reached that way.
 
 ## 3. Environment
 
@@ -71,8 +75,11 @@ The processor count, the memory size, the disk size, and the processor model are
 | `vt032-c` | The installed state of `vt032-s`, before the packages: a copy of its disk image and variable store, taken after the installation run. In a repetition, a second installation with `40-install.py` can take its place. It has no `xenodm` and is used for the runs on the text console (WP-4, WP-6). |
 | `vt032-g` | Installed after the decision on the display, with `-device VGA,vgamem_mb=4`, then changed by the stages `packages` and `setup`. It replaces `vt032-s` as the guest of the session. |
 | `vt032-g-installed`, `vt032-t` | Copies of the installed state of `vt032-g`, before the packages, made with `76-copy.py`, which compares the SHA-256 of each copy. `vt032-g-installed` stays unchanged, for runs on the text console that need the installed state. `vt032-t` is for the runs on the text console of part 2. |
+| `vt032-build` | The build host of step 3: a copy of `vt032-g-installed` (the installed state of the standard variant, before any package), made by `76-copy.py` inside `94-build-host.py`, with the ports tree of the release in `/usr/ports` (O-55). Its disk state after the ports tree is the recorded state of every build run. |
 
 **Language in the guest.** The AT-SPI test program is written in Python 3 and uses the package `py3-atspi` of the release (decision of the architecture role in H-001-04). RFC 001, section 5.1, rule 7, allows only `sh(1)`, `ksh(1)`, and the tools of the base system in a guest. This is a difference from the RFC, for this test program only. It sets no precedent.
+
+**Step 3.** The build host uses the guest definition of step 2, unchanged. Every build run starts it with `snapshot` from its recorded disk state, and `96-build.py` compares the SHA-256 of its disk image and variable store with the recorded state (`guests/vt032-build.state` of the work area, and `build-host.txt`) before and after each run.
 
 ## 4. Artifacts
 
@@ -246,6 +253,45 @@ python3 validation/vt-032/70-evidence.py vt032-t-power-kill-raw-1 vt032-t-power-
 python3 validation/vt-032/92-variants.py --evidence vt032-min vt032-two
 python3 -I validation/vt-032/93-images.py
 ```
+
+### 5.3 Step 3, part 1
+
+Every guest run runs under the guard (section 5.1).
+
+| Step | Command | What it does |
+|---|---|---|
+| 36 | `python3 validation/vt-032/94-build-host.py vt032-build` | WP-1: verifies `ports.tar.gz` of the local copy on the host and offers it with the signed list; copies `vt032-g-installed` to `vt032-build` with `76-copy.py`; starts it without `snapshot`. [`guest-ports.sh`](./guest-ports.sh) retrieves both files, verifies the archive with `signify -C` and `/etc/signify/openbsd-80-base.pub` of the guest, unpacks it in `/usr` when it verifies, and reports the tree and the free space. The procedure then writes the recorded disk state. `--evidence vt032-build` writes `build-host.txt`. |
+| 37 | `python3 -I validation/vt-032/95-distfile.py [--evidence]` | WP-2: makes the distribution file twice from `testport/source` and fails when the two differ; writes `distinfo` when it does not exist and fails when it differs; offers the file through the service of the rig. With `--evidence`, also the control with a changed copy of `distinfo`, and `distfile.txt`. |
+| 38 | `python3 validation/vt-032/96-build.py vt032-build MODE` | WP-3 to WP-6: one build run from the recorded disk state with [`guest-build.sh`](./guest-build.sh), in one of the modes below. It calls `95-distfile.py` first, so that no run starts when `distinfo` differs. `--evidence vt032-build MODE` writes `build-MODE.txt` from the last run of the mode. |
+
+| Mode | Work package | What the guest does |
+|---|---|---|
+| `privsep` | WP-3; WP-4, items 1 to 3; WP-6, item 1 | The settings (O-57); the loaded rules and the three retrievals with the log of `pf`; the steps of the build; the program; the files of the package; the removal; `portcheck` and the two library checks |
+| `changed` | WP-5, item 1 | The service offers the distribution file with byte 425 of 850 changed (XOR 1); `fetch`, `checksum`, and `build` |
+| `missing` | WP-5, item 2 | The service offers no distribution file; the same steps |
+| `noprivsep` | WP-5, item 3 | The framework without privilege separation; `fetch` and `build` |
+| `defects` | WP-6, item 2 | The two checks on the port, and on two variants that take its place one after the other: `extra`, with a stray file `Makefile.orig`, and `libs`, without the line `WANTLIB` |
+| `escape` | WP-4, item 4 | Other ways out, as `_pbuild` and as `_pfetch` (O-62) |
+
+**The test port.** [`testport/source`](./testport/source) holds the C file and the `Makefile` of the program, which are test data. [`testport/vt032probe`](./testport/vt032probe) holds the port: `Makefile`, `distinfo`, `pkg/DESCR`, and `pkg/PLIST`. In the guest it lies in `/usr/ports/mystuff/misc/vt032probe`, the directory for local ports (`PORTSDIR_PATH`, `bsd.port.mk(5)`). The package is `vt032probe-1.0`; its name does not begin with `kulea-`. The build of the program prints the account that runs it and tries to retrieve `vt-032/probe.txt` from the service of the rig. Neither changes whether the build succeeds.
+
+**How the accounts are used.** Root signs in, receives the programs, and runs `guest-build.sh`. Root changes the configuration (O-57) and runs `make fix-permissions`, which stops unless root runs it (`bsd.port.mk`, lines 2179-2212). Every other target runs as the test user `tester` through `su tester -c`. The framework itself changes to `_pfetch` and `_pbuild` with `doas -u` (`infrastructure/mk/pkgpath.mk`, lines 134-137), and runs `pkg_add` and `pkg_delete` as root with `doas` (`bsd.port.mk`, lines 182, 2303, and 3812). The retrievals of WP-4 run as each account with `su -s /bin/sh ACCOUNT -c`, because the two accounts have no shell.
+
+**Durations.** Each step in the guest begins with a line `RIGSTEP NAME SECONDS`, with the clock of the guest. The rig notes the time when it reads the line, in its time without the pauses of the guard (`rig.CLOCK`, section 5.1), and it polls once a second. The duration of a step is the time to the line of the next step, in both clocks, with the number of pauses of the guard during the step (`steps.txt` of the run). The durations are figures of the guest under the rig, at a resolution of one second.
+
+The stored evidence of step 3, part 1, was written with:
+
+```
+python3 validation/vt-032/94-build-host.py --evidence vt032-build
+python3 -I validation/vt-032/95-distfile.py --evidence
+for mode in privsep changed missing noprivsep defects escape; do
+    python3 -I validation/vt-032/96-build.py --evidence vt032-build $mode
+done
+python3 validation/vt-032/70-evidence.py vt032-build-ports $(cd .git-exclude/work/phase1/runs && \
+    ls -d vt032-build-build-* | sort -V)
+```
+
+Typed lines of step 3: the sign-in as root, the retrieval lines, and `sh /tmp/rig.sh`, as in step 2.
 
 ## 6. Observations
 
@@ -736,6 +782,99 @@ The test program then continued `mousepad`, which ended, and the program ended w
 
 **O-54. Connections to the service of the rig** (review W-3; `connections.txt`, run `vt032-t-connections-1`). The guest retrieved a file of 94,000 bytes with `ftp(1)` alone, while an idle connection (`nc(1)`, 20 seconds without a request) was open, twice at the same time, and alone again. All five retrievals ended with status 0 and the correct SHA-256. The service answers a second connection while one is open. The idle connection sent no request line and has no line in the log of the service. Why one connection was refused in round 5 of the package rounds (O-26) is still not known.
 
+### 6.18 The build host (step 3, part 1)
+
+**O-55. The build host and the ports tree** (E-1; `build-host.txt`, run `vt032-build-ports`). The host verified `ports.tar.gz` (58,966,256 bytes) against the signed list `SHA256.sig` of the release directory with the key of the work area, and offered both. The guest retrieved them from the service of the rig (two requests, both answered with 200). `signify` in the guest printed `Signature Verified` and `ports.tar.gz: OK` with `/etc/signify/openbsd-80-base.pub`, whose key is the key of section 4. Unpacked in `/usr`, the tree is `/usr/ports`: 741,948 KB (`du -sk`), 175,403 files and 51,750 directories, every object with owner `root` and group `wheel`; no object that others cannot read, and none that others can write. `dpb`, `proot`, and `portcheck` are in `infrastructure/bin`; there is no directory `mystuff`. `/usr`, with 4,071,582 KB in the automatic layout of the 40 GB disk, had 2,192,230 KB free before and 1,450,282 KB after. The archive lay in a directory below `/tmp` while it was unpacked and was removed afterwards. Each of the twelve build runs found the recorded disk state unchanged before and after the run.
+
+**O-56. The distribution file** (E-2; `distfile.txt`). Two builds of `vt032probe-1.0.tar.gz` from the two source files gave the same 850 bytes. The members are sorted, with a fixed time, owner 0, group 0, and fixed modes, and the gzip header carries no time and no name. `distinfo` was written by the first run and equals the computed lines in every later run. A copy of `distinfo` with one changed character of the checksum was refused.
+
+**O-57. The settings of the privilege separation** (E-3; `build-privsep.txt`, section `setup`). Before the change, the guest had no `/etc/mk.conf`, no `/etc/doas.conf`, and none of the directories of the framework below `/usr/ports`.
+
+| File or directory | Setting | Source |
+|---|---|---|
+| `/etc/mk.conf` | `PORTS_PRIVSEP=Yes` | `bsd.port.mk(5)`, `PORTS_PRIVSEP` |
+| | `PROGRESS_METER=No` | `bsd.port.mk`, line 160: the output goes to the serial port, not to a terminal |
+| | `SITE_OPENBSD=` (empty) | `infrastructure/db/network.conf`, lines 4 and 13; `bsd.port.mk`, lines 3302 and 3365 (O-60) |
+| `/etc/doas.conf` (new) | `permit nopass keepenv tester as _pbuild` and the same `as _pfetch` | `bsd.port.mk(5)`, `PORTS_PRIVSEP`: the minimal `doas.conf` of the manual, for the user `tester` |
+| | `permit nopass setenv { TRUSTED_PKG_PATH } tester as root cmd /usr/sbin/pkg_add` | `bsd.port.mk`, lines 175, 182, and 2303 |
+| | `permit nopass tester as root cmd /usr/sbin/pkg_delete` | `bsd.port.mk`, lines 178, 186, and 3812 |
+| `/usr/ports/mystuff/misc/vt032probe` | The test port, owner `root`, group `wheel` | `infrastructure/mk/pkgpath.mk`, line 8 (`PORTSDIR_PATH`) |
+| `distfiles` and `packages/amd64/cache` (owner `_pfetch`); `pobj`, `pobj/locks`, `packages`, `packages/amd64`, `plist`, `bulk/amd64`, `update/amd64` (owner `_pbuild`), below `/usr/ports` | Made by `make fix-permissions` as root | `bsd.port.mk`, lines 2179-2212 |
+
+Asked as `tester`, the framework reported `PORTS_PRIVSEP` `Yes`, `FETCH_USER` `_pfetch`, `BUILD_USER` `_pbuild`, and `SUDO` `doas`. The rules for the package tools are without a password, because no person types in the guest; `bsd.port.mk(5)` advises against `pkg_add` as root without a password, so each rule names one command. The framework runs one more command as root that no rule permits: after `pkg_add`, `doas /usr/bin/touch` of `/var/db/pkg/vt032probe-1.0/+CONTENTS` (`bsd.port.mk`, lines 730 and 2304). `doas` refused it ("Operation not permitted"), and the framework ignores the failure (`@-`); `pkg_add` had written the file. It is not permitted on purpose: a rule for `touch` as root would let `tester` create any file as root.
+
+**O-58. The steps of the build and their accounts** (E-4; `build-privsep.txt`, run `vt032-build-build-privsep-3`). Each step was started by `tester`.
+
+| Step | Evidence of the account | Duration, guest / rig (s) |
+|---|---|---|
+| `fetch` | The distribution file has owner `_pfetch`, group `_pfetch` | 0 / 0 |
+| `checksum` | `(SHA256) all files: OK` | 0 / 0 |
+| `extract` | 27 objects in the work directory, all `_pbuild:_pbuild` | 0 / 0 |
+| `build` | The build printed `_pbuild, uid 55`; 37 objects, all `_pbuild:_pbuild` | 0 / 0 |
+| `test` | `VT032PROBE test: passed` | 0 / 0 |
+| `fake` (installation into the staging directory) | 129 objects, all `_pbuild:_pbuild` | 1 / 0 |
+| `package` | The package file has owner `_pbuild`, group `_pbuild` | 0 / 1 |
+| `install` | `pkg_add` as root through `doas` (O-57) | 0 / 0 |
+| `uninstall` (removal) | `pkg_delete` as root through `doas`; the program and the package are gone | 0 / 0 |
+
+No pause of the guard fell into a step. Every step of this port takes less than a second at the resolution of the measurement. The installed program printed its line and ended with status 0. `pkg_info -L` lists one file, `/usr/local/bin/vt032probe`, which is the packing list (`@cwd /usr/local`, `@bin bin/vt032probe`).
+
+**How the framework installs the package** (WP-3, item 5). The package is unsigned: its `+CONTENTS` has no line `@digital-signature`, and `pkg_info -I` reports `unsigned package`. The framework runs `pkg_add` with `TRUSTED_PKG_PATH` set to its own package directory (`bsd.port.mk`, line 182). By `pkg_add(1)`, `pkg_add` rejects unsigned packages unless they come from `TRUSTED_PKG_PATH` or `-D unsigned` is used (lines 52-60), and `TRUSTED_PKG_PATH` "waives any kind of signature checking" (lines 794-799).
+
+**O-59. The network of the build account** (E-5; `build-privsep.txt`, section `network`). `pf` was enabled. The SHA-256 of `/etc/pf.conf` equals that of the file of the sets in the reference list of VT-027 (`base80.tgz`, `var/sysmerge/etc.tgz`). The loaded rules contain `block return out log proto tcp all user = 55` and the same for `udp`. The same retrieval of `vt-032/probe.txt`:
+
+| Account | Result |
+|---|---|
+| `root` | Status 0, retrieved |
+| `_pfetch` (56) | Status 0, retrieved |
+| `_pbuild` (55) | Status 1, `ftp: connect: Permission denied` |
+
+The log of `pf` holds one entry for the three: `rule 3/(match) block out on vio0: 10.0.2.15.N > 10.0.2.100.80: S`. The retrieval inside the build was refused in the same way: `VT032PROBE retrieval: failed with status 1: ftp: connect: Permission denied`.
+
+**O-60. The controls** (E-6; `build-changed.txt`, `build-missing.txt`, `build-noprivsep.txt`).
+
+| Control | Result |
+|---|---|
+| Distribution file with one changed byte | `fetch` retrieved it (status 0). `checksum` reported `(SHA256) vt032probe-1.0.tar.gz: FAILED` (status 2), and `build` stopped at the same check (status 2). The work directory holds only the files that the framework makes before it extracts (`.extract_started`, `.spec-c`, `.buildwantlibs`, and 18 programs in `bin`). No source was extracted, and no program was built. |
+| No distribution file | The service answered 404, and `fetch`, `checksum`, and `build` ended with status 2. Nothing was extracted. |
+| Without privilege separation | `tester` fetched and built: the distribution file and all 37 objects of the work directory have owner `tester`; the build printed `tester, uid 1000`; the retrieval inside the build reached the service. |
+
+In the first run of the missing file (`vt032-build-build-missing-1`), the framework tried three mirrors of OpenBSD on the internet after the service of the rig (`https://ftp.openbsd.org/pub/OpenBSD/distfiles/` and two more). The guest had no address for their names, so nothing was retrieved. The framework tries `SITE_BACKUP` when the sites of a port fail, and `infrastructure/db/network.conf` sets it to `SITE_OPENBSD`, these mirrors (lines 4 and 13; `bsd.port.mk`, line 3365; with `REFETCH` also line 3302). `SITE_BACKUP` is assigned with `=` after `/etc/mk.conf` is read, so it cannot be set there; `SITE_OPENBSD` is assigned with `?=`. With `SITE_OPENBSD=` in `/etc/mk.conf`, the second run tried the service only.
+
+**O-61. The checks of the port** (E-7; `build-defects.txt`).
+
+| Port | `portcheck` | `port-lib-depends-check` | `lib-depends-check` |
+|---|---|---|---|
+| As committed | Status 0 | Status 0, nothing reported | Status 0, `Scanning: ok` |
+| `extra`: a stray file `Makefile.orig` | `extra file: Makefile.orig`, status 1 | Status 0 | Status 0 |
+| `libs`: no line `WANTLIB` | Status 0 | `Missing: c.104 (/usr/local/bin/vt032probe) (system lib)` and `WANTLIB += c`, then `*** Error 1 in target 'port-lib-depends-check' (ignored)`: status 0 | Status 0, `Scanning: ok` |
+
+Each check reported its defect. The library check of the staging directory reports the missing library but ends with status 0, because the framework ignores the error of its command (`bsd.port.mk`, line 2558: `@-`). The check of the built package did not report it.
+
+**O-62. Other ways out for the build account** (WP-4, item 4; `build-escape.txt`, run `vt032-build-build-escape-1`; question 01 of the review request). Each attempt was made as `_pbuild` and as `_pfetch`. `tcpdump` captured the log of `pf` and the interface `vio0` of the guest.
+
+| Attempt as `_pbuild` | Result | On `vio0` | In the log of `pf` |
+|---|---|---|---|
+| `ftp` and `nc` to 10.0.2.100, port 80 (the service) | Refused, `Permission denied` | Nothing | Blocked by rule 3 |
+| `ping` to 10.0.2.2 | Answered | Echo request and reply | Nothing |
+| `ping` to 10.0.2.100 | No answer | The echo request left the guest | Nothing |
+| `traceroute` (UDP) to 10.0.2.100 | No answer | The UDP packet left the guest | Nothing |
+| `nc` to 127.0.0.1, port 25 (`smtpd`) | Connected | — | — |
+| `sendmail 'probe@[10.0.2.100]'` | Accepted; `smtpd` connected to 10.0.2.100, port 25 | The SYN of `smtpd` left the guest; QEMU answered with a reset | Nothing |
+| Name lookup with `host` | `no servers could be reached`; `/etc/resolv.conf` of the guest names no server | — | — |
+
+The attempts as `_pfetch` gave the same results, except that `_pfetch` reached the service on port 80. The reasons, from the sources: `ping` and `traceroute` are set-user-ID root (`sbin/ping/Makefile`, `usr.sbin/traceroute/Makefile`: `BINMODE=4555`) and open their sockets as root, which a rule with `user _pbuild` does not match; `smtpd` relays mail of local senders to any address (`etc/mail/smtpd.conf`: `match from local for any action "outbound"`); and `set skip on lo` exempts the loopback interface. The service of the rig was not reached. Data that the build account chooses left the guest in an ICMP echo request, a UDP probe, and a mail. In the rig, QEMU (`restrict=on`) stops all of them except the answer of its own address 10.0.2.2.
+
+**O-63. The runs of step 3, part 1** (E-11; `evidence/runs/vt032-build-*`). One run of WP-1 and twelve build runs. Every run ended without a failure of the rig, and `guest-build.sh` ended with status 0 in each. The procedure files changed between the series:
+
+| Runs | `guest-build.sh` | Difference from the final file |
+|---|---|---|
+| `privsep-1` | SHA-256 `191b1fc9…` | No `PROGRESS_METER`, no `SITE_OPENBSD`, no `lib-depends-check`, and `+CONTENTS` read with `tar -O`, which the `tar` of the guest does not offer (nothing was printed) |
+| `privsep-2`, `changed-1`, `missing-1`, `noprivsep-1`, `defects-1` | `0f7e602e…` | No `SITE_OPENBSD` (O-60), no `lib-depends-check`, and no list of the work directory after a failed step |
+| `privsep-3`, `changed-2`, `missing-2`, `noprivsep-2`, `defects-2`, `escape-1` | `855048aa…`, the committed file | — |
+
+The evidence files `build-MODE.txt` are written from the last run of each mode, which used the committed file. The earlier runs gave the same results for the accounts, the retrievals, and the controls, except where the table names a difference.
+
 ## 7. Differences
 
 Differences from Handoff H-001-01, with the reason.
@@ -788,6 +927,15 @@ Differences from Handoff H-001-04, part 2, with the reason.
 37. **The second pass of the review (section 12.4), changes of procedure files.** `30-guest.sh`: the option `raw` (`format=raw`) for the series `kill-raw`; `KULEA_RIG_EXTRA` accepts only pairs of `-device` and one word of the characters `A-Z a-z 0-9 _ . , = -` and ends with an error otherwise, tried on the host with a QEMU replaced by a script that prints its arguments (no guest started); the comment of `writethrough` no longer claims an effect that the runs did not show. `86-power.py`: the way `kill-raw`. `93-images.py`: new. `guest-variant.sh`: the directory of the relinking. `desk.py`, `81-observe.py`, `82-atspi.py`: the option `--gop MODE` for the trial of `virtio-vga`. `session/job.sh`: the lines of the message buffer about the virtio graphics device are printed as well; the job does nothing else differently. `70-evidence.py`: a capture in a directory of the run (`frames/013.png`).
 38. **Two further starts for the cause of the failed relinking.** The review allowed one start of the minimum variant. The first reported only the number of files, and the start was made again with their names; a start of `vt032-two` gave the complete directory for the comparison, in place of the further installation that the review allowed (O-49).
 
+Differences from Handoff H-001-05, part 1, with the reason.
+
+39. **The configuration is made in each run.** The recorded disk state holds the ports tree only (WP-1, item 4). Each build run makes the settings of O-57 from the delivered program, so that every mode, the run without privilege separation included, starts from the same state and lists its own changes.
+40. **The user that starts the targets is the test user `tester`** of the response file. The Handoff names the fetch and the build account; `bsd.port.mk(5)` lets a regular user run the framework and change to them with `doas`.
+41. **`SITE_OPENBSD` empty and `PROGRESS_METER=No`.** Two settings that the Handoff does not name: the first after the first run of the missing file tried mirrors on the internet (design rule 1, O-60), the second so that the output on the serial port has no progress displays.
+42. **A second library check.** `lib-depends-check`, the check of the package, was run beside `port-lib-depends-check`, because the first gave status 0 with a reported defect (O-61).
+43. **WP-4, item 4, ended in question 01.** No stricter configuration of the packet filter was tried; that needs the answer (prohibited shortcut 4).
+44. **Repeated runs.** The privilege separation ran three times and each control twice, because the procedure files changed (O-63). All runs are reported.
+
 ## 8. Limits
 
 1. **Audio.** The guest as defined has no audio device. Which audio device the rig uses is not decided. Only the codec `hda-duplex` and a back end without sound were tried with the High Definition Audio device. Why `azalia(4)` finds no codec is not established. No sound was played or recorded with any device.
@@ -826,6 +974,13 @@ Limits of step 2, part 1. Limits 2, 3, and 5 of step 1, and the transfer with a 
 26. **Variants.** One installation of each variant. The minimum resources are one choice, not the minimums of the release (O-49). The size of `/usr` at which the relinking succeeds was not measured; it lies between 1.6G and 3.9G. The second disk was not used by the installed system.
 27. **Unknown devices.** Two of four cases were presented, each with one device model (O-51). The response of the installer and of the product to them was not examined.
 28. **Other display devices and AT-SPI.** One trial each, without a change of the guest definition (O-52); `virtio-vga` at 1366 by 768 with one observation run and one AT-SPI run. One stopped application, three calls (O-53).
+
+Limits of step 3, part 1.
+
+29. **One small port.** One C file, no dependency, no configure script, no patch. The durations, each below one second, say nothing about the build time of a real port. Build times belong to part 2 and to a physical host.
+30. **Targets not tried.** `makesum`, `update-plist`, `update-patches`, the build of dependencies from ports, and `FETCH_PACKAGES` were not run. `bsd.port.mk(5)` states that some of them need a world-readable work directory.
+31. **The network.** The rule set of the release only. Name lookups could not be tried: the guest has no name server. IPv6 was not tried. Other set-user-ID programs of the base system, and other local services than `smtpd`, were not examined.
+32. **Passwords of `doas`.** The rules have no password, because no person types in the guest. A build host with a person at it may use other rules.
 
 ## 9. Proposed consequences
 
@@ -872,5 +1027,15 @@ No statement of a document was contradicted, except the audio row (C-1).
 | C-30 | KOS-OPS-03, section 3.1, row Unknown devices ("The device models ... are fixed by VT-032") | O-51 | Fix `edu` for the device without a driver on the PCI bus and `usb-ccid` for the one on the USB bus. Record that the wireless adapter and the network adapter without its firmware cannot be presented with QEMU 11.1.4, and move those two cases to the reference machines (HW-017). |
 | C-31 | C-12 and limit 15: the display size | O-52: with `virtio-vga` and `machine gop 16`, the guest and its X server run at 1366 by 768, and a test through AT-SPI passes, but the display of QEMU and every capture are 1360 pixels wide and sheared | For the project owner, with C-12: the display of the guest definition stays as it is (1360 by 768 with `VGA`). 1366 by 768 is reached in the guest only with a picture that QEMU distorts; a test that needs the picture (a capture, pointer events at a position) cannot use it. A test that needs the size in the guest without the picture could. |
 | C-32 | C-16 and KOS-OPS-02, section 2.4: tests through AT-SPI | O-53 | A test through AT-SPI bounds every call, treats a timeout as a failure, and does not take an empty answer as a value: it confirms a property that it reads by a second means. |
+
+**Step 3, part 1.** Proposals; C-33 depends on the answer to question 01.
+
+| No. | Statement | Observation | Proposal |
+|---|---|---|---|
+| C-33 | KOS-OPS-02, section 2.2, item 1, and ADR-0019, section 8, item 1: outgoing network traffic of the build account is blocked | O-59, O-62 | The rule of the release blocks the TCP and UDP sockets that the build account owns, and it was shown with its control. It does not stop set-user-ID tools, the local mail relay, or local services. State in BL-012 that a build host blocks every outgoing packet except those of the fetch account to the mirror, and that its mail service does not relay; establish the rule set with the answer to question 01. |
+| C-34 | KOS-OPS-01, section 5.2, item 1: the framework verifies, builds as the build account, tests, stages, and packages | O-57, O-58 | Record as observed on OpenBSD 8.0, with the settings of O-57 as the configuration of a build host: `PORTS_PRIVSEP=Yes`, the rules of `doas.conf`, and `make fix-permissions` by root once. |
+| C-35 | KOS-OPS-01, section 5.2, item 3: the packages are unsigned | O-58 | Record as observed. Add that the framework installs its own packages with `TRUSTED_PKG_PATH`, which waives the signature check of `pkg_add`; a test that installs a package of the project as a user would has to use the signed package of the signing session. |
+| C-36 | KOS-OPS-01, section 5.3, row Port structure: the check fails when the library check of the framework reports a library that the port does not declare | O-61 | The check `port-lib-depends-check` ends with status 0 when it reports one, and `lib-depends-check` did not report it. State that the pipeline check reads the output of `port-lib-depends-check` and fails on a line `Missing:`. |
+| C-37 | RFC 001, section 5.2, and KOS-OPS-01, section 5.1, row Sources: distribution files come from the stated sources | O-60 | State in BL-012 that every build host sets `SITE_OPENBSD` empty, or to the distribution files of the project, in `/etc/mk.conf`; otherwise a failed site makes the framework try mirrors on the internet. |
 
 **Host operating system of the rig.** RFC 001, section 5.3, asks for a statement on the selection that ADR-0019 leaves to this task. Step 1 was established on a Linux host with KVM. The statement is made when steps 2 and 3 are complete. No OpenBSD host was examined in this step.
