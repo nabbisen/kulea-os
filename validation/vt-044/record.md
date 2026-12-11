@@ -7,8 +7,8 @@
 | Date | 2026-12-11 (runs and record) |
 | Baseline release | OpenBSD 8.0, amd64. State A: as released, after the first start. State B: with the 35 binary patches of its errata, installed by `syspatch(8)` (the states of VT-027). |
 | Carried out by | The developer role |
-| State | In progress. The work packages of the Handoff are done; one question to the architecture role is open (section 7, item 1), and the review follows. |
-| Result | Partly confirmed, with findings. Every object of state A that no file set holds has a result from a rule written from the release sources: 1,348 and 1,349 objects in two starts. None is "not explained". In state B, 1,454 of 1,455 have a result: 1,417 by rules and 37 as members of installed patches. The one object without a result is `/etc/installurl`, which the procedure of VT-027 changed to reach the mirror of the rig; no program of the release writes it. 1,253 device nodes equal what `MAKEDEV` makes in an empty directory, and 9 have rules. The five additions of RFC 002, section 5.5, each fail the procedure. The comparison of VT-027 alone passes all of them. Two starts of state A differ in one directory of the mail queue, because two processes of `smtpd(8)` race. |
+| State | In progress. The work packages of the Handoff and the changes of the review are done; the final check of the architecture role follows. |
+| Result | Confirmed, with findings. Every object that no file set holds gets one result. In state A, every object of three starts (1,348, 1,349 and 1,348 objects) has a result from a rule written from the release sources. In state B, 1,417 of 1,455 objects have such a result, and 37 are members of installed patches. The last is `/etc/installurl`, a registered deviation of the test system: the procedure of VT-027 wrote it. 1,253 device nodes equal what `MAKEDEV` makes in an empty directory, and 9 have rules. The ACPI tables are bound to the tables that the kernel names. The five additions of RFC 002, section 5.5, each fail the procedure, while the comparison of VT-027 alone passes them. Two starts of each state have the same objects, except a directory of the mail queue that `smtpd(8)` names anew at every start. |
 
 ## 1. Question
 
@@ -27,7 +27,7 @@ RFC 002 and the Handoff H-002-01 ask for one result for every object that the re
 
 The procedure exists, and one command gives every object its result: `70-judge.py`. It runs the comparison of VT-027 unchanged for the paths of the reference, and then judges every other object. The guest measures and the host judges: the guest receives no rule and no reference.
 
-1. **State A.** The measurements A3-1 and A4-1 of two new starts hold 1,348 and 1,349 objects outside the sets. Every one has a result by a rule, and none is "not explained". By mechanism, for A4-1:
+1. **State A.** The measurements A3-1, A4-1 and A5-1 of three new starts hold 1,348, 1,349 and 1,348 objects outside the sets. Every one has a result by a rule, and none is "not explained". By mechanism, for A4-1:
    - 1,253 by `MAKEDEV`
    - 44 by the start script
    - 24 by the installer
@@ -35,14 +35,14 @@ The procedure exists, and one command gives every object its result: `70-judge.p
    - 6 by the kernel relinking
    - 2 at a sign-in
    - 1 by the library relinking
-2. **State B.** The measurement B3-1 holds 1,455 objects outside the sets.
+2. **State B.** The measurements B3-1 and B4-1 of two new starts each hold 1,455 objects outside the sets.
    - 1,417 have a result by a rule; 71 of these are written by `syspatch`.
    - 37 are members of installed patches and equal the member of the newest patch that holds them: 35 signature files and the two files of `dbupdate`.
-   - 1 is "not explained": `/etc/installurl`. The procedure of VT-027 wrote it (O-13 of VT-027), not a program of the release. The question of how to register it is open (section 7, item 1).
+   - 1 is a deviation: `/etc/installurl`, which the procedure of VT-027 wrote (O-13 of VT-027), not a program of the release. It is registered in the deviation list of state B (section 7, item 1).
 3. **Device nodes.** `MAKEDEV` of the installed system made 1,254 objects in an empty directory of the guest. 1,253 objects of `/dev` are as it made them. None that it made is missing from `/dev`. 9 objects of `/dev` are not as it made them, and each has a rule: `ttyC0` after a sign-in, the two nodes of the root disk, and six sockets and lock files of running programs.
-4. **Repeatability.** Two starts of state B have the same objects, with the same results and rules. Every content that differs has a writer that writes at every start. Two starts of state A differ in one object: a directory below `/var/spool/smtpd/purge` (O-16). Its rule explains it, but WP-7 requires the same objects, so the comparison of the starts of A fails.
-5. **Detection.** Run D2 made five additions in a guest of state A. The procedure reported each as "not explained" and failed. So did each addition alone on a copy of a measurement, an object in the directory of each pattern that its mechanism does not write, and a deviation entry that matches no object. A deviation entry for the added file in `/etc` turned that file into a deviation; the others still failed.
-6. **Content.** Of the 87 objects of state A outside `/dev`, 23 are directories and sockets. The content of 27 files equals a text that the host derives from the sources and the response file, a file of the sets, or another measured file. 13 keys are checked through the answers of the guest, and 5 files by their form. The content of 19 is not checked. State B adds 35 rollback archives whose content is not checked. Section 8 lists them with the reasons.
+4. **Repeatability.** Two starts of each state have the same objects, with the same results and rules, and every content that differs has a writer that writes at every start. The one exception is a directory below `/var/spool/smtpd/purge` that `smtpd` names anew at every start and that is present at some starts only (O-16). The comparison lists it under a heading of its own.
+5. **Detection.** Run D2 made five additions in a guest of state A. The procedure reported each as "not explained" and failed. So did each addition alone on a copy of a measurement, an object in the directory of each pattern that its mechanism does not write, and a deviation entry that matches no object. A deviation entry for the added file in `/etc` turned that file into a deviation; the others still failed. A deviation entry for a key is refused.
+6. **Content.** Of the 87 objects of state A outside `/dev`, 23 are directories and sockets. The content of 27 files equals a text that the host derives from the sources and the response file, a file of the sets, or another measured file. 13 keys are checked through the answers of the guest, and 13 files by their form, among them the 8 ACPI tables. The content of 11 is not checked. State B adds 35 rollback archives whose content is not checked. Section 8 lists them with the reasons.
 
 ## 3. Environment
 
@@ -82,7 +82,7 @@ Every command is run from the top directory of the repository, by an account wit
 | 8 (WP-7) | `python3 -I validation/vt-044/75-starts.py [--evidence NAME] STATE J1 M1 J2 M2` | Compares the judgments of two starts. |
 | 9 (WP-8) | `python3 -I validation/vt-044/80-demonstrate.py [--evidence NAME]` | Judges run D2 and the changed copies, and checks each result. |
 | 10 | `python3 -I validation/vt-044/95-runs.py [--evidence NAME]` | Lists the runs and their measurements, with the comparison of VT-027 for each. |
-| 11 | `sh validation/vt-044/98-evidence.sh` | Runs steps 1 and 5 to 10 on the stored measurements and writes the evidence. No guest. |
+| 11 | `sh validation/vt-044/98-evidence.sh` | Runs steps 1 and 5 to 10 on the stored measurements and writes the evidence. No guest. Exit status 0 only when every check ends as required. |
 | 12 | `sh validation/vt-032/90-check.sh` | Checks the files under `validation/` before a commit. |
 
 The options of `70-judge.py`: `--other` (the other start, for the comparison of VT-027), `--patches` (the patch measurements of VT-027), `--makedev` (the measurement of `MAKEDEV`), `--answers` and `--answers-measurement` (the answers of the guest, and the measurement of the same session, which binds them), `--rules`, `--areas`, `--deviations`, `--response` (the response file of the installation), `--reference-etc`, and `--evidence NAME`.
@@ -94,13 +94,16 @@ The runs of the record:
 | `vt044-a1` | A | `50-session.py vt027-a vt044-a1 A3` | A3-1 and the answers. The measurement of `MAKEDEV` did not take place: `perl` refused the option of the call (section 7, item 3). |
 | `vt044-a2` | A | `50-session.py vt027-a vt044-a2 A4` | A4-1, A4-dev, and the answers |
 | `vt044-b1` | B | `50-session.py vt027-b vt044-b1 B3` | B3-1, B3-dev, and the answers |
+| `vt044-a3` | A | `50-session.py vt027-a vt044-a3 A5` | Failed: under pauses of the heat guard the guest received doubled keys, and no measurement was accepted (O-32) |
+| `vt044-a4` | A | `50-session.py vt027-a vt044-a4 A5` | The repetition of `vt044-a3`: A5-1, A5-dev, and the answers with the ACPI tables |
+| `vt044-b2` | B | `50-session.py vt027-b vt044-b2 B4` | B4-1, B4-dev, and the answers with the ACPI tables |
 | `vt044-d2` | A, changed | `50-session.py --before guest-additions.sh vt027-a vt044-d2 D2` | [`guest-additions.sh`](./guest-additions.sh) makes the additions; then D2-1, D2-dev, and the answers |
 
 **The files.**
 
-- [`rules.txt`](./rules.txt) holds the rules, [`areas.txt`](./areas.txt) the list of areas, and [`deviations.txt`](./deviations.txt) the deviation list, which is empty.
+- [`rules.txt`](./rules.txt) holds the rules, [`areas.txt`](./areas.txt) the list of areas, [`deviations.txt`](./deviations.txt) the deviation list, which is empty, and [`deviations-state-B.txt`](./deviations-state-B.txt) the deviation list of state B, with one entry.
 - [`guest-makedev.sh`](./guest-makedev.sh) runs `MAKEDEV all sd0 sd1`, the calls of the installer for this guest, in a new empty directory below `/tmp`, and removes the directory after the measurement.
-- [`guest-answers.sh`](./guest-answers.sh) reports what only a tool of the guest can compute, without a secret: for each host key its type and size, the SHA-256 of the public key that the tool derives from the private key, and the SHA-256 of the public key file; the curve or size of the keys of `iked` and `isakmpd`; the form of `soii.key`; the identifier of the disk label, which `/etc/fstab` names. The answers stay in the work area. The host compares them; the guest judges nothing.
+- [`guest-answers.sh`](./guest-answers.sh) reports what only a tool of the guest can compute, without a secret: for each host key its type and size, the SHA-256 of the public key that the tool derives from the private key, and the SHA-256 of the public key file; the curve or size of the keys of `iked` and `isakmpd`; the form of `soii.key`; the identifier of the disk label, which `/etc/fstab` names; and, from runs `vt044-a4` and `vt044-b2` on, the line in which the kernel names its ACPI tables (`sys/dev/acpi/acpi.c:1246-1249`), the only line of the message buffer that leaves the guest, and the first 8 bytes of each table file. The answers stay in the work area. The host compares them; the guest judges nothing.
 
 **The judgment.** For an object that the reference does not hold, in this order:
 
@@ -116,7 +119,12 @@ The runs of the record:
 - a rule whose source is not a file of `release/src`;
 - a rule whose literal path is held by the reference;
 - a pattern that could reach into a closed area;
-- "not checked" for an object other than a file, or without a note that says why.
+- "not checked" for an object other than a file, or without a note that says why;
+- a check of a key without the clause `secret`, and `secret` on a pattern.
+
+It refuses a deviation list with an entry for a path whose rule carries `secret`.
+
+**Which answers.** The measurements of state A are judged with the answers of `vt044-a4` (A5), those of state B with the answers of `vt044-b2` (B4) and the deviation list of state B. An answer is used only for objects that have the same record in the judged measurement as in the measurement of the session of the answers.
 
 A pattern is a function of the program that computes the set of paths that its mechanism writes, from the naming rule of the sources and from the reference or the measurement, for example the numbers of the ACPI tables or the accounts of `master.passwd`. It matches no other path. A pattern whose function returns a path outside the directories of the rule stops the procedure.
 
@@ -127,38 +135,38 @@ A pattern is a function of the program that computes the set of paths that its m
 | No | Observation | Evidence |
 |---|---|---|
 | O-1 | The stored measurements A1-1 and B1-1 of VT-027 hold 1,348 and 1,455 objects that the reference does not hold. These are the counts of the record of VT-027. | [`evidence/inventory.txt`](./evidence/inventory.txt) |
-| O-2 | `55-extract.py` of VT-027 accepted every measurement of the runs `vt044-a2`, `vt044-b1` and `vt044-d2`, and A3-1 of `vt044-a1`. For each, the line count and the SHA-256 that the guest reported agree with the received lines. | [`evidence/runs.txt`](./evidence/runs.txt) |
-| O-3 | The comparison of VT-027, unchanged, on the new measurements: A3-1, A4-1 and D2-1 have 35 differences, all explained; B3-1 has 140, all explained. These are the results of the record of VT-027. | [`evidence/runs.txt`](./evidence/runs.txt), section 1 of each judgment |
-| O-4 | A3-1 holds 1,348 objects outside the sets and A4-1 holds 1,349. The extra object of A4-1 is `/var/spool/smtpd/purge/529151791` (O-16). B3-1 holds 1,455. | [`evidence/inventory.txt`](./evidence/inventory.txt) |
-| O-5 | Every guest run was started by the guard after its checks had passed, and ended with status 0. | Work area, `runs/` |
+| O-2 | `55-extract.py` of VT-027 accepted every measurement of the runs `vt044-a2`, `vt044-a4`, `vt044-b1`, `vt044-b2` and `vt044-d2`, and A3-1 of `vt044-a1`. For each, the line count and the SHA-256 that the guest reported agree with the received lines. It accepted none of `vt044-a3` (O-32). | [`evidence/runs.txt`](./evidence/runs.txt) |
+| O-3 | The comparison of VT-027, unchanged, on the new measurements: A3-1, A4-1, A5-1 and D2-1 have 35 differences, all explained; B3-1 and B4-1 have 140, all explained. These are the results of the record of VT-027. | [`evidence/runs.txt`](./evidence/runs.txt), section 1 of each judgment |
+| O-4 | A3-1 and A5-1 hold 1,348 objects outside the sets, and A4-1 holds 1,349. The extra object of A4-1 is `/var/spool/smtpd/purge/529151791` (O-16). B3-1 and B4-1 hold 1,455. | [`evidence/inventory.txt`](./evidence/inventory.txt) |
+| O-5 | Every guest run was started by the guard after its checks had passed. Every run ended with status 0, except `vt044-a3` (O-32). | Work area, `runs/` |
 
 ### 6.2 Results
 
 | No | Observation | Evidence |
 |---|---|---|
-| O-6 | State A, A4-1: 1,349 objects, all "mechanism". D-1 accepted 1,253 objects, R-16 9 (eight ACPI tables and `headers`), R-23 6 run files, P-9 3 directories of the queue, and each other rule one object. K-2, Y-1 and Y-2, rules of `syspatch`, accepted none. A3-1: 1,348 objects, all "mechanism", with the same rules except P-10. | [`evidence/judgment-A4.txt`](./evidence/judgment-A4.txt), [`evidence/judgment-A3.txt`](./evidence/judgment-A3.txt) |
-| O-7 | State B, B3-1: 1,417 "mechanism", 37 "patch member", 1 "not explained". The 71 objects of `syspatch` are 35 directories `/var/syspatch/80-NNN_name` (Y-1), 35 archives `rollback.tgz` (Y-2), and the kernel working directory `GENERIC.MP` with the owner and mode that `install -D` gives it (K-2). I-5, K-1 and P-10 accepted none. The measurement B2-1 of VT-027, judged the same way, has the same results. | [`evidence/judgment-B3.txt`](./evidence/judgment-B3.txt), [`evidence/judgment-B2.txt`](./evidence/judgment-B2.txt) |
-| O-8 | In state B, `/etc/installurl` is 30 bytes, mode 0644, root:wheel. Rule I-5 requires the text that the installer writes, which state A has (36 bytes). The comparison reports "I-5: the content is not the text installurl that the host derives", and the object is "not explained". | [`evidence/judgment-B3.txt`](./evidence/judgment-B3.txt) |
+| O-6 | State A, A4-1: 1,349 objects, all "mechanism". D-1 accepted 1,253 objects, R-16 8 ACPI tables, R-23 6 run files, P-9 3 directories of the queue, and each other rule one object. K-2, Y-1 and Y-2, rules of `syspatch`, accepted none. A3-1 and A5-1: 1,348 objects, all "mechanism", with the same rules except P-10. | [`evidence/judgment-A4.txt`](./evidence/judgment-A4.txt), [`evidence/judgment-A3.txt`](./evidence/judgment-A3.txt), [`evidence/judgment-A5.txt`](./evidence/judgment-A5.txt) |
+| O-7 | State B, B3-1 and B4-1: 1,417 "mechanism", 37 "patch member", 1 "deviation". The 71 objects of `syspatch` are 35 directories `/var/syspatch/80-NNN_name` (Y-1), 35 archives `rollback.tgz` (Y-2), and the kernel working directory `GENERIC.MP` with the owner and mode that `install -D` gives it (K-2). I-5, K-1 and P-10 accepted none. | [`evidence/judgment-B3.txt`](./evidence/judgment-B3.txt), [`evidence/judgment-B4.txt`](./evidence/judgment-B4.txt) |
+| O-8 | In state B, `/etc/installurl` is 30 bytes, mode 0644, root:wheel. Rule I-5 requires the text that the installer writes, which state A has (36 bytes), and does not accept it. The entry of the deviation list of state B, with all attributes of the file, accepts it as a deviation. | [`evidence/judgment-B3.txt`](./evidence/judgment-B3.txt), [`deviations-state-B.txt`](./deviations-state-B.txt) |
 | O-9 | Each of the nine files of the installer whose content follows from the response file and the sources equals the text that the host derives: `/etc/fstab`, `hostname.vio0`, `hosts`, `installurl` (state A), `myname`, `rc.conf.local`, `resolv.conf`, `/root/.forward`, and `/var/db/kernel.SHA256`. `/etc/fstab` follows from the automatic layout of `install.sub` and the identifier of the disk label, which the guest reports. `installed.SHA256` equals the signed list of the local copy without the lines of the installation images, and `installed.BUILDINFO` equals `BUILDINFO`. | Rules I-2 to I-9, I-23, I-24, K-7 |
 | O-10 | The six files of the home directory of `tester` equal the files of `/etc/skel` in the reference. The lease of `dhcpleased`, the header of `/var/log/pflog`, and every run file of `/var/run/rc.d` equal the text that the host derives from the sources and the configuration of the guest. | Rules I-11 to I-16, P-7, P-11, R-23 |
 | O-11 | For every host key of `sshd`, the guest reported the type and size that `make_keys` of `etc/rc` makes, and the public key file equals the public key that `ssh-keygen -y` derives from the private key. The keys of `isakmpd` (RSA, 2048 bits) and `iked` (prime256v1) are as `etc/rc` makes them, and their public files equal the derived public keys. `soii.key` is one line of 32 hexadecimal digits. | Rules R-2 to R-14; answers in the work area |
-| O-12 | Every attribute that the `mtree(8)` specifications of the release state for an object outside the sets agrees with the measured object: 20 objects in each state, among them `/etc/fstab`, the host keys, `/var/db/host.random`, `kvm_bsd.db` and `/var/run/utmp`. | [`evidence/mtree.txt`](./evidence/mtree.txt) |
+| O-12 | Every attribute that the `mtree(8)` specifications of the release state for an object outside the sets agrees with the measured object: 20 objects in each of the six judged measurements, among them `/etc/fstab`, the host keys, `/var/db/host.random`, `kvm_bsd.db` and `/var/run/utmp`. | [`evidence/mtree.txt`](./evidence/mtree.txt) |
 
 ### 6.3 Device nodes (WP-4)
 
 | No | Observation | Evidence |
 |---|---|---|
-| O-13 | `MAKEDEV all sd0 sd1` in an empty directory of the guest made 1,254 objects. The measurements A4-dev, B3-dev and D2-dev of three runs have the same lines. | [`evidence/runs.txt`](./evidence/runs.txt), section 4 of the judgments |
-| O-14 | In A4-1 and B3-1, 1,253 objects of `/dev` are as `MAKEDEV` made them, in type, mode, owner, group, link target and device numbers. None that it made is missing. Nine are not as it made them, each with a rule:<br>- `/dev/ttyC0`: group 4 instead of 0, after the sign-in of root on the console (D-2)<br>- `/dev/rootdisk` (b 4:0) and `/dev/rrootdisk` (c 13:0), which `rootdisk_nodes` of `etc/rc` makes for the root disk (D-3, D-4)<br>- `/dev/log`, a socket of `syslogd` (D-5)<br>- the lock files and sockets of `dhcpleased`, `slaacd` and `resolvd` (D-6 to D-10) | Section 4 of [`evidence/judgment-A4.txt`](./evidence/judgment-A4.txt) and [`evidence/judgment-B3.txt`](./evidence/judgment-B3.txt) |
+| O-13 | `MAKEDEV all sd0 sd1` in an empty directory of the guest made 1,254 objects. The measurements A4-dev, A5-dev, B3-dev, B4-dev and D2-dev of five runs have the same lines. | [`evidence/runs.txt`](./evidence/runs.txt), section 4 of the judgments |
+| O-14 | In A4-1, A5-1, B3-1 and B4-1, 1,253 objects of `/dev` are as `MAKEDEV` made them, in type, mode, owner, group, link target and device numbers. None that it made is missing. Nine are not as it made them, each with a rule:<br>- `/dev/ttyC0`: group 4 instead of 0, after the sign-in of root on the console (D-2)<br>- `/dev/rootdisk` (b 4:0) and `/dev/rrootdisk` (c 13:0), which `rootdisk_nodes` of `etc/rc` makes for the root disk (D-3, D-4)<br>- `/dev/log`, a socket of `syslogd` (D-5)<br>- the lock files and sockets of `dhcpleased`, `slaacd` and `resolvd` (D-6 to D-10) | Section 4 of [`evidence/judgment-A4.txt`](./evidence/judgment-A4.txt) and [`evidence/judgment-B3.txt`](./evidence/judgment-B3.txt) |
 | O-15 | The devices of `/etc/fbtab` for the console of root, other than `ttyC0`, are as `MAKEDEV` made them: the sign-in of root changed only the group of the terminal. | Section 4 of the judgments |
 
 ### 6.4 Two starts (WP-7)
 
 | No | Observation | Evidence |
 |---|---|---|
-| O-16 | State A, A3-1 and A4-1: one object is in one start only, `/var/spool/smtpd/purge/529151791` (directory, 0700, owner 103, group 0). Its writer, from the sources: at every start, the queue process of `smtpd` renames its directory `temporary` to `purge/` and a random 32-bit number (`queue_backend.c:130-138`, `util.c:283-312`). The parent process calls `purge_task` once at the start (`smtpd.c:1109`). That task removes the content of `purge` only when it finds something there (`smtpd.c:1244-1290`). So the moved directory remains until the next start when the queue process renames after the parent has looked. Rule P-10 explains the object. No other object has another result, rule, type, mode, owner or group. | [`evidence/starts-A.txt`](./evidence/starts-A.txt) |
-| O-17 | State B, B3-1 and B2-1: the same objects, with the same results and rules. 12 objects differ in content, each with a writer that writes at every start: the two seed files, `bsd`, `gap.link`, `lorder` and `relink.log` of the kernel working directory, `kernel.SHA256`, `dmesg.boot`, `syslog.pid`, `utmp`, and two ACPI files, `DSDT.2` and `headers`. The ACPI tables of the runs of VT-027 (A1-1, A2-1, B1-1, B2-1) are equal in size (`DSDT.2` 8,452 bytes), and so are those of the runs of this task (A3-1, A4-1, B3-1: 8,435 bytes). The two sets of runs had different guest definitions (section 3). Which of the two changed devices changes the table was not determined. | [`evidence/starts-B.txt`](./evidence/starts-B.txt) |
-| O-18 | State A: 10 objects differ in content, the same as in O-17 without the two ACPI files. | [`evidence/starts-A.txt`](./evidence/starts-A.txt) |
+| O-16 | State A, A3-1 and A4-1: one object is in one start only, `/var/spool/smtpd/purge/529151791` (directory, 0700, owner 103, group 0). Its writer, from the sources: at every start, the queue process of `smtpd` renames its directory `temporary` to `purge/` and a random 32-bit number (`queue_backend.c:130-138`, `util.c:283-312`). The parent process calls `purge_task` once at the start (`smtpd.c:1109`). That task removes the content of `purge` only when it finds something there (`smtpd.c:1244-1290`). So the moved directory remains until the next start when the queue process renames after the parent has looked. Rule P-10 explains the object. A5-1 has no such directory; every session starts from the unchanged disk image, so whether the directory remains is decided at each start. No other object has another result, rule, type, mode, owner or group. The comparison of the starts lists the object under its own heading, as one whose writer names it anew at every start (section 7, item 2). | [`evidence/starts-A.txt`](./evidence/starts-A.txt), [`evidence/starts-A-2.txt`](./evidence/starts-A-2.txt) |
+| O-17 | State B, B3-1 and B4-1: the same objects, with the same results and rules. 10 objects differ in content, each with a writer that writes at every start: the two seed files, `bsd`, `gap.link`, `lorder` and `relink.log` of the kernel working directory, `kernel.SHA256`, `dmesg.boot`, `syslog.pid` and `utmp`. B3-1 and B2-1 of VT-027 differ also in two ACPI files, `DSDT.2` and `headers`. The ACPI tables of the runs of VT-027 (A1-1, A2-1, B1-1, B2-1) are equal in size (`DSDT.2` 8,452 bytes), and so are those of the runs of this task (8,435 bytes). The two sets of runs had different guest definitions (section 3). Which of the two changed devices changes the table was not determined. | [`evidence/starts-B.txt`](./evidence/starts-B.txt), [`evidence/starts-B-vt027.txt`](./evidence/starts-B-vt027.txt) |
+| O-18 | State A: in each of the two comparisons, A3-1 with A4-1 and A4-1 with A5-1, the same 10 objects differ in content as in state B. | [`evidence/starts-A.txt`](./evidence/starts-A.txt), [`evidence/starts-A-2.txt`](./evidence/starts-A-2.txt) |
 
 ### 6.5 Detection (WP-8)
 
@@ -166,11 +174,11 @@ A pattern is a function of the program that computes the set of paths that its m
 |---|---|---|
 | O-19 | In run D2 the guest made the five additions of RFC 002, section 5.5, before the measurement: `/usr/bin/vt044-setuid` (a copy of `/bin/ls`, mode 4555); `/etc/vt044-added.conf`; mode 0666 for `/dev/sd0a`; `/dev/vt044-disk` (b 4:0, the numbers of `sd0a`); `/usr/local/bin/vt044-tool`; mode 0644 for `/etc/ssh/ssh_host_ed25519_key`. Its output ends with status 0. | `runs/vt044-d2/serial.log` of the work area; [`evidence/demonstration.txt`](./evidence/demonstration.txt) |
 | O-20 | The comparison of VT-027 alone gave 35 differences for D2-1, all explained, and passed. None of the additions is a path of the reference with a changed attribute. | [`evidence/runs.txt`](./evidence/runs.txt) |
-| O-21 | The judgment of D2-1 ended with status 1, with eight objects "not explained": the six objects of the five additions; `/etc/ssh/ssh_host_ed25519_key.pub`; and `/tmp/rig.sh`. The public key file fails because `ssh-keygen -y` refuses a private key that others can read (`usr.bin/ssh/authfile.c:81-102`), so the guest derived no public key. `/tmp/rig.sh` is the program of the rig that delivered `guest-additions.sh` before the measurement; in the other runs, the rig delivers its programs after the measurement. | [`evidence/demonstration.txt`](./evidence/demonstration.txt) |
+| O-21 | The judgment of D2-1 ended with status 1, with eight objects "not explained": the six objects of the five additions; `/etc/ssh/ssh_host_ed25519_key.pub`; and `/tmp/rig.sh`. The public key file fails with its private key: the answers of a key bind both files to the session of the answers (A5), and the private key is not the same object there. In the session of D2 itself, `ssh-keygen -y` refused the private key that others can read (`usr.bin/ssh/authfile.c:81-102`), so its own answers derived no public key. `/tmp/rig.sh` is the program of the rig that delivered `guest-additions.sh` before the measurement; in the other runs, the rig delivers its programs after the measurement. | [`evidence/demonstration.txt`](./evidence/demonstration.txt) |
 | O-22 | Each addition alone, on a copy of A4-1 with that one record (the key from D2-1), ended with status 1 and exactly that object "not explained", together with its public key file for the key. | [`evidence/demonstration.txt`](./evidence/demonstration.txt) |
-| O-23 | For each pattern rule, an object in its directory that its mechanism does not write ended with status 1 and exactly that object "not explained": `/dev/vt044-node` (D-1); `/var/db/acpi/vt044`, and `XXXX.12` after a gap in the numbers, which makes every table fail (R-16); `/var/run/rc.d/vt044`, and `sshd`, which the configuration does not start (R-23); `/tmp/run/user/4242`, with no such account (S-1); `queue/xy` (P-9); `purge/4294967296` (P-10); `/var/syspatch/80-036_vt044` (Y-1); `80-001_ppp/vt044.tgz` (Y-2). The copies of state B also hold `/etc/installurl` (O-8). | [`evidence/demonstration.txt`](./evidence/demonstration.txt) |
+| O-23 | For each pattern rule, an object in its directory that its mechanism does not write ended with status 1 and exactly that object "not explained": `/dev/vt044-node` (D-1); `/var/db/acpi/vt044`, `XXXX.12` after a gap in the numbers, and `EVIL.8`, the next number, which the kernel does not name; the last two make every table fail (R-16); `/var/run/rc.d/vt044`, and `sshd`, which the configuration does not start (R-23); `/tmp/run/user/4242`, with no such account (S-1); `queue/xy` (P-9); `purge/4294967296` (P-10); `/var/syspatch/80-036_vt044` (Y-1); `80-001_ppp/vt044.tgz` (Y-2). The copies of state B also hold the deviation `/etc/installurl` (O-8). | [`evidence/demonstration.txt`](./evidence/demonstration.txt) |
 | O-24 | With a deviation list that registers `/etc/vt044-added.conf` with all its attributes, the judgment of D2-1 reported that file as a deviation, the seven others "not explained", and ended with status 1. A deviation list with an entry for a path that no object has ended with status 1, and the output names the entry. | [`evidence/demonstration.txt`](./evidence/demonstration.txt) |
-| O-25 | The copies, their notes, and the deviation lists of O-22 to O-24 are made by `80-demonstrate.py` in `vt044-copies/` of the work area, with names that say they are copies. | [`evidence/demonstration.txt`](./evidence/demonstration.txt) |
+| O-25 | The copies, their notes, the deviation lists, and the copy of answers of O-22 to O-24, O-29 and O-31 are made by `80-demonstrate.py` in `vt044-copies/` of the work area, with names that say they are copies. | [`evidence/demonstration.txt`](./evidence/demonstration.txt) |
 
 ### 6.6 Patches (WP-6)
 
@@ -214,11 +222,20 @@ The list of areas, [`areas.txt`](./areas.txt). "tree" covers the directory and e
 
 | No | Observation | Evidence |
 |---|---|---|
-| O-28 | The 26 areas cover every object outside the sets of A3-1, A4-1, B3-1 and B2-1. Objects outside the sets lie in four closed areas: `/` (the root directory and `/bsd.booted`), `/usr/libexec` (`ld.so.save`), `/usr/share` (the kernel working directory `GENERIC.MP`, and in state B the manual page of `dbupdate`), and `/usr/sbin` in state B (`dbupdate`). Each passes by a rule of its exact path or as a patch member. | [`evidence/areas.txt`](./evidence/areas.txt) |
+| O-28 | The 26 areas cover every object outside the sets of A3-1, A4-1, A5-1, B3-1, B4-1 and B2-1. Objects outside the sets lie in four closed areas: `/` (the root directory and `/bsd.booted`), `/usr/libexec` (`ld.so.save`), `/usr/share` (the kernel working directory `GENERIC.MP`, and in state B the manual page of `dbupdate`), and `/usr/sbin` in state B (`dbupdate`). Each passes by a rule of its exact path or as a patch member. | [`evidence/areas.txt`](./evidence/areas.txt) |
 
-### 6.8 The rules
+### 6.8 The changes of the review
 
-The rules of [`rules.txt`](./rules.txt), in the order in which they are tried. Each names its mechanism, one path or a pattern, the four attributes as a value or as a named check, the checks of the content, and its source lines in `release/src`. The note of each rule in `rules.txt` says what the source shows. Checks named in the table: `makedev` (as `MAKEDEV` made it), `uid-in-name` and `gid-of-uid-in-name` (the account in the name of the directory), `group-of-directory`, `patch-directory` (as `install -D` of `syspatch` makes it); `text:NAME` (equal to the text that the host derives), `same-as-reference:PATH`, `same-as-measured:PATH`, `size=N`, `record-size:N`, `pid-file`, `ssh-host-key:TYPE`, `openssl-key:NAME`, `soii-key`, `rootdisk:b\|c`.
+| No | Observation | Evidence |
+|---|---|---|
+| O-29 | In both sessions `vt044-a4` and `vt044-b2`, the message buffer has one line of the ACPI tables, and the kernel names `DSDT FACP APIC HPET MCFG WAET BGRT`. The files are these seven and `XSDT.0`, the root table, as number 0. Each file begins with its signature and has the length that its header states. A3-1, A4-1, A5-1 and D2-1 have the same tables as A5-1, and B3-1 has the same as B4-1. A copy of A4-1 with `EVIL.8`, the next number, ended with status 1 and every table "not explained". The same with answers in which the header of `DSDT.2` states one byte more ended with status 1 and exactly `DSDT.2` "not explained". | [`evidence/judgment-A5.txt`](./evidence/judgment-A5.txt), [`evidence/demonstration.txt`](./evidence/demonstration.txt) |
+| O-30 | B2-1 of VT-027 was measured in a session with another guest definition, and its tables differ from those of the sessions of this task (O-17). No answer binds them: its judgment ends with status 1 and exactly its 8 numbered tables "not explained", because `DSDT.2` "is not the same object as in the session of the answers". The comparison of the starts B3-1 and B2-1 has the same objects and attributes, and another result for exactly these 8 tables. `98-evidence.sh` checks both outcomes exactly. | [`evidence/judgment-B2.txt`](./evidence/judgment-B2.txt), [`evidence/starts-B-vt027.txt`](./evidence/starts-B-vt027.txt) |
+| O-31 | A deviation list with an entry for `/etc/ssh/ssh_host_ed25519_key` (in the copy, its checksum replaced by zeros) is refused before the judgment: status 1, and the message names the rule R-8. | [`evidence/demonstration.txt`](./evidence/demonstration.txt) |
+| O-32 | In run `vt044-a3`, under pauses of the heat guard, the guest received doubled keys: the command that fetches `measure.pl` asked for `mmeasure.pl` (404 Not Found), and `sh` became `shh`. The guest printed the SHA-256 of empty input for the program, no measurement was accepted, and the rig ended with a failure when the begin line of `guest-makedev.sh` did not come. This is the fault of the record of VT-027, section 8, item 10. The run was repeated as `vt044-a4`, which ended with status 0. | `runs/vt044-a3/` of the work area |
+
+### 6.9 The rules
+
+The rules of [`rules.txt`](./rules.txt), in the order in which they are tried. Each names its mechanism, one path or a pattern, the four attributes as a value or as a named check, the checks of the content, and its source lines in `release/src`. The note of each rule in `rules.txt` says what the source shows. Checks named in the table: `makedev` (as `MAKEDEV` made it), `uid-in-name` and `gid-of-uid-in-name` (the account in the name of the directory), `group-of-directory`, `patch-directory` (as `install -D` of `syspatch` makes it); `text:NAME` (equal to the text that the host derives), `same-as-reference:PATH`, `same-as-measured:PATH`, `size=N`, `record-size:N`, `pid-file`, `ssh-host-key:TYPE`, `openssl-key:NAME`, `soii-key`, `rootdisk:b\|c`, `acpi-table` (the ACPI tables, O-29); and `secret`, which marks a key or a seed (O-31).
 
 | Id | Mechanism | Path | Type, mode, owner, group | Content | Source in `release/src` |
 |---|---|---|---|---|---|
@@ -257,21 +274,21 @@ The rules of [`rules.txt`](./rules.txt), in the order in which they are tried. E
 | I-23 | installer | `/var/db/installed.BUILDINFO` | f 0644 0 0 | text:installed-buildinfo | `distrib/miniroot/install.sub:1831-1832` |
 | I-24 | installer | `/var/db/installed.SHA256` | f 0644 0 0 | text:installed-sha256 | `distrib/miniroot/install.sub:1860-1865`, `distrib/amd64/iso/Makefile:52-53` |
 | R-1 | start script | `/bsd.booted` | f 0700 0 0 | not checked | `etc/rc:454-455` |
-| R-2 | start script | `/etc/isakmpd/private/local.key` | f 0600 0 0 | openssl-key:isakmpd | `etc/rc:129-147` |
-| R-3 | start script | `/etc/isakmpd/local.pub` | f 0644 0 0 | openssl-key:isakmpd | `etc/rc:129-147` |
-| R-4 | start script | `/etc/iked/private/local.key` | f 0600 0 0 | openssl-key:iked | `etc/rc:129-131`, `etc/rc:148-159` |
-| R-5 | start script | `/etc/iked/local.pub` | f 0644 0 0 | openssl-key:iked | `etc/rc:129-131`, `etc/rc:148-159` |
-| R-6 | start script | `/etc/ssh/ssh_host_ecdsa_key` | f 0600 0 0 | ssh-host-key:ecdsa | `etc/rc:160-167`, `usr.bin/ssh/ssh-keygen.c:1029-1129`, `usr.bin/ssh/authfile.c:47-55` |
-| R-7 | start script | `/etc/ssh/ssh_host_ecdsa_key.pub` | f 0644 0 0 | ssh-host-key:ecdsa | `etc/rc:160-167`, `usr.bin/ssh/ssh-keygen.c:1029-1129` |
-| R-8 | start script | `/etc/ssh/ssh_host_ed25519_key` | f 0600 0 0 | ssh-host-key:ed25519 | `etc/rc:160-167`, `usr.bin/ssh/ssh-keygen.c:1029-1129`, `usr.bin/ssh/authfile.c:47-55` |
-| R-9 | start script | `/etc/ssh/ssh_host_ed25519_key.pub` | f 0644 0 0 | ssh-host-key:ed25519 | `etc/rc:160-167`, `usr.bin/ssh/ssh-keygen.c:1029-1129` |
-| R-10 | start script | `/etc/ssh/ssh_host_mldsa44_ed25519_key` | f 0600 0 0 | ssh-host-key:mldsa44_ed25519 | `etc/rc:160-167`, `usr.bin/ssh/ssh-keygen.c:1029-1129`, `usr.bin/ssh/authfile.c:47-55` |
-| R-11 | start script | `/etc/ssh/ssh_host_mldsa44_ed25519_key.pub` | f 0644 0 0 | ssh-host-key:mldsa44_ed25519 | `etc/rc:160-167`, `usr.bin/ssh/ssh-keygen.c:1029-1129` |
-| R-12 | start script | `/etc/ssh/ssh_host_rsa_key` | f 0600 0 0 | ssh-host-key:rsa | `etc/rc:160-167`, `usr.bin/ssh/ssh-keygen.c:1029-1129`, `usr.bin/ssh/authfile.c:47-55` |
-| R-13 | start script | `/etc/ssh/ssh_host_rsa_key.pub` | f 0644 0 0 | ssh-host-key:rsa | `etc/rc:160-167`, `usr.bin/ssh/ssh-keygen.c:1029-1129` |
-| R-14 | start script | `/etc/soii.key` | f 0600 0 0 | soii-key | `etc/rc:170-173` |
+| R-2 | start script | `/etc/isakmpd/private/local.key` | f 0600 0 0 | openssl-key:isakmpd;secret | `etc/rc:129-147` |
+| R-3 | start script | `/etc/isakmpd/local.pub` | f 0644 0 0 | openssl-key:isakmpd;secret | `etc/rc:129-147` |
+| R-4 | start script | `/etc/iked/private/local.key` | f 0600 0 0 | openssl-key:iked;secret | `etc/rc:129-131`, `etc/rc:148-159` |
+| R-5 | start script | `/etc/iked/local.pub` | f 0644 0 0 | openssl-key:iked;secret | `etc/rc:129-131`, `etc/rc:148-159` |
+| R-6 | start script | `/etc/ssh/ssh_host_ecdsa_key` | f 0600 0 0 | ssh-host-key:ecdsa;secret | `etc/rc:160-167`, `usr.bin/ssh/ssh-keygen.c:1029-1129`, `usr.bin/ssh/authfile.c:47-55` |
+| R-7 | start script | `/etc/ssh/ssh_host_ecdsa_key.pub` | f 0644 0 0 | ssh-host-key:ecdsa;secret | `etc/rc:160-167`, `usr.bin/ssh/ssh-keygen.c:1029-1129` |
+| R-8 | start script | `/etc/ssh/ssh_host_ed25519_key` | f 0600 0 0 | ssh-host-key:ed25519;secret | `etc/rc:160-167`, `usr.bin/ssh/ssh-keygen.c:1029-1129`, `usr.bin/ssh/authfile.c:47-55` |
+| R-9 | start script | `/etc/ssh/ssh_host_ed25519_key.pub` | f 0644 0 0 | ssh-host-key:ed25519;secret | `etc/rc:160-167`, `usr.bin/ssh/ssh-keygen.c:1029-1129` |
+| R-10 | start script | `/etc/ssh/ssh_host_mldsa44_ed25519_key` | f 0600 0 0 | ssh-host-key:mldsa44_ed25519;secret | `etc/rc:160-167`, `usr.bin/ssh/ssh-keygen.c:1029-1129`, `usr.bin/ssh/authfile.c:47-55` |
+| R-11 | start script | `/etc/ssh/ssh_host_mldsa44_ed25519_key.pub` | f 0644 0 0 | ssh-host-key:mldsa44_ed25519;secret | `etc/rc:160-167`, `usr.bin/ssh/ssh-keygen.c:1029-1129` |
+| R-12 | start script | `/etc/ssh/ssh_host_rsa_key` | f 0600 0 0 | ssh-host-key:rsa;secret | `etc/rc:160-167`, `usr.bin/ssh/ssh-keygen.c:1029-1129`, `usr.bin/ssh/authfile.c:47-55` |
+| R-13 | start script | `/etc/ssh/ssh_host_rsa_key.pub` | f 0644 0 0 | ssh-host-key:rsa;secret | `etc/rc:160-167`, `usr.bin/ssh/ssh-keygen.c:1029-1129` |
+| R-14 | start script | `/etc/soii.key` | f 0600 0 0 | soii-key;secret | `etc/rc:170-173` |
 | R-15 | library relinking | `/usr/libexec/ld.so.save` | f 0444 0 7 | not checked | `etc/rc:204-229` |
-| R-16 | start script | pattern `acpi-tables` | f 0644 0 0 | not checked | `etc/rc:607-609`, `usr.sbin/acpidump/acpidump.c:368-375`, `usr.sbin/acpidump/acpidump.c:601`, `usr.sbin/acpidump/acpidump.c:638` |
+| R-16 | start script | pattern `acpi-tables` | f 0644 0 0 | acpi-table | `etc/rc:607-609`, `usr.sbin/acpidump/acpidump.c:70-80`, `usr.sbin/acpidump/acpidump.c:361-382`, `usr.sbin/acpidump/acpidump.c:532-590`, `usr.sbin/acpidump/acpidump.c:638-660`, `sys/dev/acpi/acpi.c:1246-1249` |
 | R-17 | start script | `/var/db/kvm_bsd.db` | f 0640 0 2 | not checked | `etc/rc:598`, `usr.sbin/kvm_mkdb/kvm_mkdb.c:76-79`, `usr.sbin/kvm_mkdb/kvm_mkdb.c:187-195`, `usr.sbin/kvm_mkdb/kvm_mkdb.c:212` |
 | R-18 | start script | `/var/run/dev.db` | f 0644 0 0 | not checked | `etc/rc:599`, `usr.sbin/dev_mkdb/dev_mkdb.c:96-97`, `usr.sbin/dev_mkdb/dev_mkdb.c:140` |
 | R-19 | start script | `/var/run/dmesg.boot` | f 0644 0 0 | not checked | `etc/rc:569` |
@@ -284,8 +301,9 @@ The rules of [`rules.txt`](./rules.txt), in the order in which they are tried. E
 | R-26 | start script | `/tmp/run` | d 0755 0 0 | - | `etc/rc:634` |
 | R-27 | start script | `/tmp/run/user` | d 0755 0 0 | - | `etc/rc:634` |
 | R-28 | start script | `/tmp/vi.recover` | d 1777 0 0 | - | `etc/rc:666`, `usr.bin/vi/build/recover:21-22` |
-| R-29 | start script | `/etc/random.seed` | f 0600 0 0 | size=512 | `etc/rc:77-89`, `etc/rc:549`, `distrib/miniroot/install.sub:2920-2930`, `distrib/miniroot/install.sub:3061` |
-| R-30 | start script | `/var/db/host.random` | f 0600 0 0 | size=65536 | `etc/rc:77-89`, `etc/rc:549`, `distrib/miniroot/install.sub:2920-2930`, `distrib/miniroot/install.sub:3061` |
+| R-29 | start script | `/etc/random.seed` | f 0600 0 0 | size=512;secret | `etc/rc:77-89`, `etc/rc:549`, `distrib/miniroot/install.sub:2920-2930`, `distrib/miniroot/install.sub:3061` |
+| R-30 | start script | `/var/db/host.random` | f 0600 0 0 | size=65536;secret | `etc/rc:77-89`, `etc/rc:549`, `distrib/miniroot/install.sub:2920-2930`, `distrib/miniroot/install.sub:3061` |
+| R-31 | start script | `/var/db/acpi/headers` | f 0644 0 0 | not checked | `etc/rc:607-609`, `usr.sbin/acpidump/acpidump.c:600-601`, `usr.sbin/acpidump/acpidump.c:638-640` |
 | S-1 | sign-in | pattern `xdg-rundir` | d 0700 uid-in-name gid-of-uid-in-name | - | `lib/libc/gen/login_cap.c:574-606`, `lib/libc/gen/login_cap.c:728` |
 | P-1 | running program | `/tmp/sndio` | d 0755 0 0 | - | `lib/libsndio/amsg.h:25-26`, `usr.bin/sndiod/listen.c:86-113` |
 | P-2 | running program | `/tmp/sndio/sock0` | s 0666 0 0 | - | `lib/libsndio/amsg.h:25-26`, `usr.bin/sndiod/listen.c:86-90`, `usr.bin/sndiod/listen.c:137-147` |
@@ -310,21 +328,22 @@ The rules of [`rules.txt`](./rules.txt), in the order in which they are tried. E
 
 ## 7. Differences
 
-1. **Question 01: `/etc/installurl` in state B.** Stop condition 2 of the Handoff: the object has no writer in the release sources. The deviation list is the means for it, but an entry pins the content by its SHA-256, and section 6 of the Handoff forbids an evidence file with a checksum of a file that no set holds. The question went to the architecture role with three options. Until the answer, the deviation list is empty, and state B has one object "not explained".
-2. **Two starts of state A** do not have the same objects (O-16). The rule P-10 explains the extra object, and `75-starts.py` still fails on it. The check was not changed. The finding goes to the review.
+1. **`/etc/installurl` in state B** (question 01). Stop condition 2 of the Handoff: the object has no writer in the release sources. The architecture role decided (review, section 4.1): a deviation entry with size and SHA-256, in a list of its own for state B, [`deviations-state-B.txt`](./deviations-state-B.txt); `deviations.txt` stays empty. The checksum is that of the public text that the record of VT-027 shows. The sentence of section 6 of the Handoff on checksums is about evidence; the architecture role adds this to the Handoff. In addition, the judgment refuses a deviation entry for a path whose rule checks a key or a seed (the clause `secret` of R-2 to R-14, R-29, R-30), so that no checksum of such a file can be written into a list (O-31).
+2. **Two starts of state A** do not have the same objects (O-16, question 02). The architecture role decided (review, section 4.2): `75-starts.py` has a table of the rules whose objects their writer names anew at every start, with the source of the naming. Its only entry is P-10. An object of one start only with such a rule is listed under a heading of its own and does not fail; every other difference fails as before. `70-judge.py` was not changed for it.
 3. **Run `vt044-a1`.** The call of `measure.pl` for the measurement of `MAKEDEV` passed the option `--tree` without a preceding `--`. `perl -e` took the option as its own and refused it. `50-session.py` was corrected to pass `-- --tree` and to wait for the begin marker. The measurement A3-1 and the answers of the run are valid; the run was repeated as `vt044-a2` for WP-4.
 4. **The answers of `vt044-a1`** lack the identifier of the disk label, which was added to `guest-answers.sh` after that run. A3-1 is judged with the answers of `vt044-a2`. The procedure binds an answer to one measured file: it accepts the answer for `/etc/fstab` only when the measured `/etc/fstab` has the same record in both measurements.
-5. **Two starts of state B** are B3-1 of this task and B2-1 of VT-027, made with different guest definitions (O-17). The Handoff asks for one session per state; a second start of B with the rig of this task was not made.
+5. **Two sessions more** (review, section 3): `vt044-a4` (A5, the repetition of the failed `vt044-a3`, O-32) and `vt044-b2` (B4), one for each state, for the answers of the ACPI tables (O-29, O-30). The Handoff asked for one session per state. B4-1 is also the second start of state B with the rig of this task; the comparison of B3-1 with B2-1 of VT-027, made with another guest definition (O-17), stays beside it.
+6. **The rule of the ACPI tables** (finding F-1 of the review). The first version of R-16 took the number of tables from the measurement itself, so a file with the next number passed. R-16 now binds the tables to the line in which the kernel of the session names them, and checks the header of each file; `headers` has a rule of its own, R-31.
 
 ## 8. Limits
 
-1. **Content not checked.** The content of these objects is not checked: 19 in state A, and 35 more in state B. The procedure checks their path, type, mode, owner and group. The evidence does not show their size, which proves nothing for them, and which for `dmesg.boot` and the mail of the first start depends on the machine:
+1. **Content not checked.** The content of these objects is not checked: 11 in state A, and 35 more in state B. The procedure checks their path, type, mode, owner and group. The evidence does not show their size, which proves nothing for them, and which for `dmesg.boot` and the mail of the first start depends on the machine:
 
    | Object | Rule | Why the content is not checked |
    |---|---|---|
    | `/bsd.booted` | R-1 | A relinked kernel of an earlier start |
    | `/usr/libexec/ld.so.save` | R-15 | The dynamic linker of an earlier relinking |
-   | `/var/db/acpi/*.N` and `headers` (9 objects) | R-16 | The tables of the firmware of the virtual machine; only the names and their numbers are checked |
+   | `/var/db/acpi/headers` | R-31 | A text that `acpidump` prints from the tables of the firmware |
    | `/var/db/kvm_bsd.db` | R-17 | A database of the symbols of the running kernel |
    | `/var/run/dev.db` | R-18 | A hash database of `/dev`; `/dev` itself is checked against `MAKEDEV` |
    | `/var/run/dmesg.boot` | R-19 | It describes the machine; it never leaves the work area |
@@ -333,13 +352,14 @@ The rules of [`rules.txt`](./rules.txt), in the order in which they are tried. E
    | `gap.link`, `lorder`, `relink.log` of `GENERIC.MP` | K-4 to K-6 | Random values of the relinking |
    | `/var/syspatch/80-NNN_name/rollback.tgz` (35 objects in state B) | Y-2 | Compressed archives with times of the installation |
 
-2. **Content checked by form only.** The two random seeds by their size (512 and 65,536 bytes). The keys by type, size, and the agreement of the public key file with the private key, as the guest reports them. `soii.key` by its form. The lock files of `/dev` and `ntpd.drift` by size 0. `utmp` by its record size, and the process files by their form.
+2. **Content checked by form only.** The 8 ACPI tables (R-16): their signatures are those that the kernel of the session names, with one root table, and each file begins with its signature and has the length of its header. The two random seeds by their size (512 and 65,536 bytes). The keys by type, size, and the agreement of the public key file with the private key, as the guest reports them. `soii.key` by its form. The lock files of `/dev` and `ntpd.drift` by size 0. `utmp` by its record size, and the process files by their form.
 3. **`ntpd.drift`** is accepted only empty. The guests have no network, so `ntpd` never writes a value. On a system with a network the rule P-8 fails.
 4. **Accounts.** The directory `/tmp/run/user/UID` is accepted for every account of the measured `master.passwd`, also when that account did not sign in.
 5. **One installation.** The rules were written for the installation of the response file of VT-032: one disk, the automatic layout, one interface with DHCP, one user. Another layout, another interface, or other answers to the installer write other objects.
 6. **No package and no firmware.** No guest has a package, and `fw_update` installed no firmware. `/usr/local` is closed (section 9.4).
 7. **The demonstration** shows that the five additions and the objects of O-23 fail. It does not show that every possible addition fails. Each pattern was tested with the objects of O-23 only.
-8. **`/etc/installurl`** in state B is open (section 7, item 1).
+8. **`/etc/installurl`** in state B is a registered deviation of the test system, not a mechanism of the release (section 7, item 1).
+9. **B2-1** of VT-027 can no longer be judged completely: the ACPI tables of its session differ from those of the sessions of this task, and no answer of its own session exists (O-30).
 
 ## 9. Proposed consequences
 
@@ -358,13 +378,14 @@ The rules of [`rules.txt`](./rules.txt), in the order in which they are tried. E
 
 ### 9.2 ADR-0001, header
 
-RFC 002, section 14, assigns the result of VT-044 to the header of ADR-0001. Proposed after the review: state A confirmed; state B confirmed when the answer to section 7, item 1, registers or otherwise settles `/etc/installurl`.
+RFC 002, section 14, assigns the result of VT-044 to the header of ADR-0001. Proposed after the final check: on OpenBSD 8.0, every object of a standard installation that no file set holds is assigned to a mechanism of the release with its source, or to an installed patch, after the first start and after all base patches; in the test system of state B one registered deviation, `/etc/installurl`, which the test procedure wrote. A program, a file, or a device node added to a directory of the base system fails the test.
 
 ### 9.3 The procedure
 
-1. **The mail queue of `smtpd`.** The directory of O-16 makes two starts differ in their objects. Either the procedure accepts objects of one start only when their rule names a writer of every start, or the record of the architecture role states that this one directory is expected.
-2. **The guest definition** changed the ACPI tables between VT-027 and this task (O-17). The rule R-16 does not check their content, so the test passes. A test that compares two starts should use one rig commit for both.
+1. **The mail queue of `smtpd`.** Done in this task: the comparison of two starts names the one rule whose objects are named anew at every start (section 7, item 2). A rule that is added to that table needs the source of the naming.
+2. **The guest definition** changed the ACPI tables between VT-027 and this task (O-17). A test that compares two starts should use one rig commit for both; the answers of the guest that bind the tables hold only for a session with the same tables.
 3. **A test system that is changed by its procedure**, as state B by `60-patch.py`, needs a registered deviation, or the procedure should restore the file it changed.
+4. **Two starts in a row on one disk state.** `/bsd.booted` and `/usr/libexec/ld.so.save` are executable files whose content one start cannot show (section 8, item 1). A test over two starts in a row on one disk state, without snapshot, could check both: `/bsd.booted` of the second start is `/bsd` of the first (`etc/rc:454-455`), and `ld.so.save` of the second is `ld.so` of the first (`etc/rc:204-229`). Proposed; not run.
 
 ### 9.4 Packages (WP-9): a design that was not tried
 

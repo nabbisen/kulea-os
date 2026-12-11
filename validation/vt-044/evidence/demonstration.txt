@@ -2,14 +2,15 @@ Demonstration that the procedure fails (VT-044, WP-8)
 
 Base measurements: vt044-a2-A4-1 (state A), vt044-b1-B3-1 (state B); run D2: vt044-d2-D2-1.
 Copies: vt044-copies/ in the work area, made by this program.
-Not explained in the unchanged bases, and so expected in their copies: A4-1: none; B3-1: /etc/installurl.
+Not explained in the unchanged bases, and so expected in their copies: A4-1: none; B3-1: none.
+Deviations in the unchanged bases, and so expected in their copies: A4-1: none; B3-1: /etc/installurl.
 
 case	change	exit	not explained	deviation	entry without object	as expected
 D2	the five additions made in the guest	1	/dev/sd0a, /dev/vt044-disk, /etc/ssh/ssh_host_ed25519_key, /etc/ssh/ssh_host_ed25519_key.pub, /etc/vt044-added.conf, /tmp/rig.sh, /usr/bin/vt044-setuid, /usr/local/bin/vt044-tool	-	no	yes
   /dev/sd0a: D-1: mode 0666, MAKEDEV made 0640
   /dev/vt044-disk: no rule names the path
   /etc/ssh/ssh_host_ed25519_key: R-8: mode 0644, the rule requires 0600
-  /etc/ssh/ssh_host_ed25519_key.pub: R-9: the guest derived no public key from the private key (the tool refused it or gave no output)
+  /etc/ssh/ssh_host_ed25519_key.pub: R-9: /etc/ssh/ssh_host_ed25519_key is not the same object as in the session of the answers
   /etc/vt044-added.conf: no rule names the path
   /tmp/rig.sh: no rule names the path
   /usr/bin/vt044-setuid: no rule names the path
@@ -26,7 +27,7 @@ copy-4-local	4: file in /usr/local/bin	1	/usr/local/bin/vt044-tool	-	no	yes
   /usr/local/bin/vt044-tool: no rule names the path
 copy-5-key	5: key file with wider access rights	1	/etc/ssh/ssh_host_ed25519_key, /etc/ssh/ssh_host_ed25519_key.pub	-	no	yes
   /etc/ssh/ssh_host_ed25519_key: R-8: mode 0644, the rule requires 0600
-  /etc/ssh/ssh_host_ed25519_key.pub: R-9: the guest derived no public key from the private key (the tool refused it or gave no output)
+  /etc/ssh/ssh_host_ed25519_key.pub: R-9: /etc/ssh/ssh_host_ed25519_key is not the same object as in the session of the answers
 pattern-D-1	D-1 makedev: a node that MAKEDEV does not make	1	/dev/vt044-node	-	no	yes
   /dev/vt044-node: no rule names the path
 pattern-R-16	R-16 acpi-tables: not the name of a table	1	/var/db/acpi/vt044	-	no	yes
@@ -41,6 +42,16 @@ pattern-R-16b	R-16 acpi-tables: a table number after a gap; then no table is acc
   /var/db/acpi/WAET.6: no rule names the path
   /var/db/acpi/XSDT.0: no rule names the path
   /var/db/acpi/XXXX.12: no rule names the path
+pattern-R-16c	R-16 acpi-table: the next number, a table that the kernel does not name; then no table is accepted	1	/var/db/acpi/APIC.3, /var/db/acpi/BGRT.7, /var/db/acpi/DSDT.2, /var/db/acpi/EVIL.8, /var/db/acpi/FACP.1, /var/db/acpi/HPET.4, /var/db/acpi/MCFG.5, /var/db/acpi/WAET.6, /var/db/acpi/XSDT.0	-	no	yes
+  /var/db/acpi/APIC.3: R-16: the tables are not those that the kernel names, with one root table XSDT or RSDT as number 0
+  /var/db/acpi/BGRT.7: R-16: the tables are not those that the kernel names, with one root table XSDT or RSDT as number 0
+  /var/db/acpi/DSDT.2: R-16: the tables are not those that the kernel names, with one root table XSDT or RSDT as number 0
+  /var/db/acpi/EVIL.8: R-16: the tables are not those that the kernel names, with one root table XSDT or RSDT as number 0
+  /var/db/acpi/FACP.1: R-16: the tables are not those that the kernel names, with one root table XSDT or RSDT as number 0
+  /var/db/acpi/HPET.4: R-16: the tables are not those that the kernel names, with one root table XSDT or RSDT as number 0
+  /var/db/acpi/MCFG.5: R-16: the tables are not those that the kernel names, with one root table XSDT or RSDT as number 0
+  /var/db/acpi/WAET.6: R-16: the tables are not those that the kernel names, with one root table XSDT or RSDT as number 0
+  /var/db/acpi/XSDT.0: R-16: the tables are not those that the kernel names, with one root table XSDT or RSDT as number 0
 pattern-R-23	R-23 rc-runfiles: no script /etc/rc.d/vt044	1	/var/run/rc.d/vt044	-	no	yes
   /var/run/rc.d/vt044: no rule names the path
 pattern-R-23b	R-23 rc-runfiles: sshd, which rc.conf.local does not start	1	/var/run/rc.d/sshd	-	no	yes
@@ -51,20 +62,21 @@ pattern-P-9	P-9 smtpd-buckets: not two hexadecimal digits	1	/var/spool/smtpd/que
   /var/spool/smtpd/queue/xy: no rule names the path
 pattern-P-10	P-10 smtpd-purge: above 32 bits	1	/var/spool/smtpd/purge/4294967296	-	no	yes
   /var/spool/smtpd/purge/4294967296: no rule names the path
-pattern-Y-1	Y-1 syspatch-dirs: no installed patch 036_vt044	1	/etc/installurl, /var/syspatch/80-036_vt044	-	no	yes
-  /etc/installurl: I-5: the content is not the text installurl that the host derives
+pattern-Y-1	Y-1 syspatch-dirs: no installed patch 036_vt044	1	/var/syspatch/80-036_vt044	/etc/installurl	no	yes
   /var/syspatch/80-036_vt044: no rule names the path
-pattern-Y-2	Y-2 syspatch-rollback: not rollback.tgz	1	/etc/installurl, /var/syspatch/80-001_ppp/vt044.tgz	-	no	yes
-  /etc/installurl: I-5: the content is not the text installurl that the host derives
+pattern-Y-2	Y-2 syspatch-rollback: not rollback.tgz	1	/var/syspatch/80-001_ppp/vt044.tgz	/etc/installurl	no	yes
   /var/syspatch/80-001_ppp/vt044.tgz: no rule names the path
 deviation-etc	D2 with an entry for /etc/vt044-added.conf	1	/dev/sd0a, /dev/vt044-disk, /etc/ssh/ssh_host_ed25519_key, /etc/ssh/ssh_host_ed25519_key.pub, /tmp/rig.sh, /usr/bin/vt044-setuid, /usr/local/bin/vt044-tool	/etc/vt044-added.conf	no	yes
   /dev/sd0a: D-1: mode 0666, MAKEDEV made 0640
   /dev/vt044-disk: no rule names the path
   /etc/ssh/ssh_host_ed25519_key: R-8: mode 0644, the rule requires 0600
-  /etc/ssh/ssh_host_ed25519_key.pub: R-9: the guest derived no public key from the private key (the tool refused it or gave no output)
+  /etc/ssh/ssh_host_ed25519_key.pub: R-9: /etc/ssh/ssh_host_ed25519_key is not the same object as in the session of the answers
   /tmp/rig.sh: no rule names the path
   /usr/bin/vt044-setuid: no rule names the path
   /usr/local/bin/vt044-tool: no rule names the path
 deviation-unused	A4-1 with an entry that matches no object	1	-	-	yes	yes
+deviation-secret	D2 with an entry for a private key	1	refused: .git-exclude/work/phase1/vt044-copies/deviations-secret.txt, line 2: /etc/ssh/ssh_host_ed25519_key is a key or a seed (rule R-8); a deviation entry would write its checksum into the list, and is refused	-	-	yes
+acpi-length	A4-1 with answers whose header of DSDT.2 states another length	1	/var/db/acpi/DSDT.2	-	no	yes
+  /var/db/acpi/DSDT.2: R-16: size 8435, the header states 8436
 
 Result: every case ends with exit status 1 and exactly the expected results

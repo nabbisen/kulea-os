@@ -1,0 +1,348 @@
+Judgment B4 (VT-044)
+
+Measurement: vt044-b2-B4-1.txt, 28003 objects; reference: 26549 paths
+MAKEDEV: vt044-b2-B4-dev.txt; answers: vt044-b2-B4-answers.txt; patch measurements: 35; other start: vt044-b1-B3-1.txt
+Rules: 86; areas: 26; deviation entries for objects outside the sets: 1
+
+1. Paths of the reference: comparison of VT-027 (70-compare.py, unchanged)
+  Differences: 140 (of them 0 with the attributes of the sets where a patch brings other ones)
+  Objects that no set contains: 1455 in 70 directories (not classified)
+  Rules that accepted no difference in this state: I-3
+  Result: all differences explained
+
+2. Objects that the reference does not hold, by result
+  1	deviation
+  1417	mechanism
+  37	patch member
+  1455	total
+
+  by mechanism:
+  1253	MAKEDEV
+  23	installer
+  5	kernel relinking
+  1	library relinking
+  18	running program
+  2	sign-in
+  44	start script
+  71	syspatch
+  37	syspatch (patch member)
+
+  by rule:
+  1253	D-1	MAKEDEV	pattern:makedev
+  1	D-2	sign-in	/dev/ttyC0
+  1	D-3	start script	/dev/rootdisk
+  1	D-4	start script	/dev/rrootdisk
+  1	D-5	running program	/dev/log
+  1	D-6	running program	/dev/dhcpleased.lock
+  1	D-7	running program	/dev/dhcpleased.sock
+  1	D-8	running program	/dev/slaacd.lock
+  1	D-9	running program	/dev/slaacd.sock
+  1	D-10	running program	/dev/resolvd.lock
+  1	I-1	installer	/
+  1	I-2	installer	/etc/fstab
+  1	I-3	installer	/etc/hostname.vio0
+  1	I-4	installer	/etc/hosts
+  0	I-5	installer	/etc/installurl
+  1	I-6	installer	/etc/myname
+  1	I-7	installer	/etc/rc.conf.local
+  1	I-8	installer	/etc/resolv.conf
+  1	I-9	installer	/root/.forward
+  1	I-10	installer	/home/tester
+  1	I-11	installer	/home/tester/.Xdefaults
+  1	I-12	installer	/home/tester/.cshrc
+  1	I-13	installer	/home/tester/.cvsrc
+  1	I-14	installer	/home/tester/.login
+  1	I-15	installer	/home/tester/.mailrc
+  1	I-16	installer	/home/tester/.profile
+  1	I-17	installer	/home/tester/.ssh
+  1	I-18	installer	/home/tester/.ssh/authorized_keys
+  1	I-19	installer	/var/mail/tester
+  1	I-20	installer	/usr/obj
+  1	I-21	installer	/usr/xobj
+  1	I-22	installer	/usr/src
+  1	I-23	installer	/var/db/installed.BUILDINFO
+  1	I-24	installer	/var/db/installed.SHA256
+  1	R-1	start script	/bsd.booted
+  1	R-2	start script	/etc/isakmpd/private/local.key
+  1	R-3	start script	/etc/isakmpd/local.pub
+  1	R-4	start script	/etc/iked/private/local.key
+  1	R-5	start script	/etc/iked/local.pub
+  1	R-6	start script	/etc/ssh/ssh_host_ecdsa_key
+  1	R-7	start script	/etc/ssh/ssh_host_ecdsa_key.pub
+  1	R-8	start script	/etc/ssh/ssh_host_ed25519_key
+  1	R-9	start script	/etc/ssh/ssh_host_ed25519_key.pub
+  1	R-10	start script	/etc/ssh/ssh_host_mldsa44_ed25519_key
+  1	R-11	start script	/etc/ssh/ssh_host_mldsa44_ed25519_key.pub
+  1	R-12	start script	/etc/ssh/ssh_host_rsa_key
+  1	R-13	start script	/etc/ssh/ssh_host_rsa_key.pub
+  1	R-14	start script	/etc/soii.key
+  1	R-15	library relinking	/usr/libexec/ld.so.save
+  8	R-16	start script	pattern:acpi-tables
+  1	R-17	start script	/var/db/kvm_bsd.db
+  1	R-18	start script	/var/run/dev.db
+  1	R-19	start script	/var/run/dmesg.boot
+  1	R-20	start script	/var/run/ld.so.hints
+  1	R-21	start script	/var/run/utmp
+  1	R-22	start script	/var/run/rc.d
+  6	R-23	start script	pattern:rc-runfiles
+  1	R-24	start script	/tmp/.ICE-unix
+  1	R-25	start script	/tmp/.X11-unix
+  1	R-26	start script	/tmp/run
+  1	R-27	start script	/tmp/run/user
+  1	R-28	start script	/tmp/vi.recover
+  1	R-29	start script	/etc/random.seed
+  1	R-30	start script	/var/db/host.random
+  1	R-31	start script	/var/db/acpi/headers
+  1	S-1	sign-in	pattern:xdg-rundir
+  1	P-1	running program	/tmp/sndio
+  1	P-2	running program	/tmp/sndio/sock0
+  1	P-3	running program	/var/run/cron.sock
+  1	P-4	running program	/var/run/ntpd.sock
+  1	P-5	running program	/var/run/smtpd.sock
+  1	P-6	running program	/var/run/syslog.pid
+  1	P-7	running program	/var/log/pflog
+  1	P-8	running program	/var/db/ntpd.drift
+  3	P-9	running program	pattern:smtpd-buckets
+  0	P-10	running program	pattern:smtpd-purge
+  1	P-11	running program	/var/db/dhcpleased/vio0
+  0	K-1	kernel relinking	/usr/share/relink/kernel/GENERIC.MP
+  1	K-2	syspatch	/usr/share/relink/kernel/GENERIC.MP
+  1	K-3	kernel relinking	/usr/share/relink/kernel/GENERIC.MP/bsd
+  1	K-4	kernel relinking	/usr/share/relink/kernel/GENERIC.MP/gap.link
+  1	K-5	kernel relinking	/usr/share/relink/kernel/GENERIC.MP/lorder
+  1	K-6	kernel relinking	/usr/share/relink/kernel/GENERIC.MP/relink.log
+  1	K-7	kernel relinking	/var/db/kernel.SHA256
+  35	Y-1	syspatch	pattern:syspatch-dirs
+  35	Y-2	syspatch	pattern:syspatch-rollback
+
+3. Members of the installed patches (WP-6)
+  running kernel GENERIC.MP; paths of members (files and links), newest patch for each path: 192
+  108	held by the reference: judged by the comparison of VT-027
+  37	not held by the reference: judged in section 2
+  47	not installed: relinking directory of GENERIC, the kernel that does not run (usr.sbin/syspatch/syspatch.sh:48-53)
+
+4. Objects below /dev (E-4): count by type, result, and rule
+  MAKEDEV made 1254 objects below the empty directory; 1253 objects of /dev are as it made them; 0 that it made are not in /dev; 9 objects of /dev are not as it made them (listed below): 1 that it made with other attributes, 8 that it does not make
+  358	b	mechanism	D-1
+  1	b	mechanism	D-3
+  887	c	mechanism	D-1
+  1	c	mechanism	D-2
+  1	c	mechanism	D-4
+  4	d	mechanism	D-1
+  1	f	mechanism	D-10
+  1	f	mechanism	D-6
+  1	f	mechanism	D-8
+  4	l	mechanism	D-1
+  1	s	mechanism	D-5
+  1	s	mechanism	D-7
+  1	s	mechanism	D-9
+
+  every object below /dev that is not as MAKEDEV made it:
+  path	object	result	rule	reason
+  /dev/dhcpleased.lock	f 0600 0 0 size 0	mechanism	D-6	
+  /dev/dhcpleased.sock	s 0660 0 0	mechanism	D-7	
+  /dev/log	s 0666 0 0	mechanism	D-5	
+  /dev/resolvd.lock	f 0600 0 0 size 0	mechanism	D-10	
+  /dev/rootdisk	b 0600 0 0 4:0	mechanism	D-3	
+  /dev/rrootdisk	c 0600 0 0 13:0	mechanism	D-4	
+  /dev/slaacd.lock	f 0600 0 0 size 0	mechanism	D-8	
+  /dev/slaacd.sock	s 0660 0 0	mechanism	D-9	
+  /dev/ttyC0	c 0600 0 4 12:0	mechanism	D-2	
+
+5. Every other object (E-3); no checksums (H-002-01, section 6)
+  path	object	area	result	rule	reason
+  /	d 0755 0 0	/	mechanism	I-1	
+  /bsd.booted	f 0700 0 0 size not shown	/	mechanism	R-1	
+  /etc/fstab	f 0644 0 0 size 458	/etc	mechanism	I-2	
+  /etc/hostname.vio0	f 0640 0 0 size 29	/etc	mechanism	I-3	
+  /etc/hosts	f 0644 0 0 size 35	/etc	mechanism	I-4	
+  /etc/iked/local.pub	f 0644 0 0 size 178	/etc	mechanism	R-5	
+  /etc/iked/private/local.key	f 0600 0 0 size 302	/etc	mechanism	R-4	
+  /etc/installurl	f 0644 0 0 size 30	/etc	deviation	line 11	
+  /etc/isakmpd/local.pub	f 0644 0 0 size 451	/etc	mechanism	R-3	
+  /etc/isakmpd/private/local.key	f 0600 0 0 size 1679	/etc	mechanism	R-2	
+  /etc/myname	f 0644 0 0 size 14	/etc	mechanism	I-6	
+  /etc/random.seed	f 0600 0 0 size 512	/etc	mechanism	R-29	
+  /etc/rc.conf.local	f 0644 0 0 size 14	/etc	mechanism	I-7	
+  /etc/resolv.conf	f 0644 0 0 size 17	/etc	mechanism	I-8	
+  /etc/soii.key	f 0600 0 0 size 33	/etc	mechanism	R-14	
+  /etc/ssh/ssh_host_ecdsa_key	f 0600 0 0 size 513	/etc	mechanism	R-6	
+  /etc/ssh/ssh_host_ecdsa_key.pub	f 0644 0 0 size 180	/etc	mechanism	R-7	
+  /etc/ssh/ssh_host_ed25519_key	f 0600 0 0 size 411	/etc	mechanism	R-8	
+  /etc/ssh/ssh_host_ed25519_key.pub	f 0644 0 0 size 100	/etc	mechanism	R-9	
+  /etc/ssh/ssh_host_mldsa44_ed25519_key	f 0600 0 0 size 3982	/etc	mechanism	R-10	
+  /etc/ssh/ssh_host_mldsa44_ed25519_key.pub	f 0644 0 0 size 1868	/etc	mechanism	R-11	
+  /etc/ssh/ssh_host_rsa_key	f 0600 0 0 size 2602	/etc	mechanism	R-12	
+  /etc/ssh/ssh_host_rsa_key.pub	f 0644 0 0 size 572	/etc	mechanism	R-13	
+  /home/tester	d 0755 1000 1000	/home	mechanism	I-10	
+  /home/tester/.Xdefaults	f 0644 1000 1000 size 87	/home	mechanism	I-11	
+  /home/tester/.cshrc	f 0644 1000 1000 size 761	/home	mechanism	I-12	
+  /home/tester/.cvsrc	f 0644 1000 1000 size 101	/home	mechanism	I-13	
+  /home/tester/.login	f 0644 1000 1000 size 281	/home	mechanism	I-14	
+  /home/tester/.mailrc	f 0644 1000 1000 size 175	/home	mechanism	I-15	
+  /home/tester/.profile	f 0644 1000 1000 size 199	/home	mechanism	I-16	
+  /home/tester/.ssh	d 0700 1000 1000	/home	mechanism	I-17	
+  /home/tester/.ssh/authorized_keys	f 0600 1000 1000 size 0	/home	mechanism	I-18	
+  /root/.forward	f 0644 0 0 size 7	/root	mechanism	I-9	
+  /tmp/.ICE-unix	d 1777 0 0	/tmp	mechanism	R-24	
+  /tmp/.X11-unix	d 1777 0 0	/tmp	mechanism	R-25	
+  /tmp/run	d 0755 0 0	/tmp	mechanism	R-26	
+  /tmp/run/user	d 0755 0 0	/tmp	mechanism	R-27	
+  /tmp/run/user/0	d 0700 0 0	/tmp	mechanism	S-1	
+  /tmp/sndio	d 0755 0 0	/tmp	mechanism	P-1	
+  /tmp/sndio/sock0	s 0666 0 0	/tmp	mechanism	P-2	
+  /tmp/vi.recover	d 1777 0 0	/tmp	mechanism	R-28	
+  /usr/libexec/ld.so.save	f 0444 0 7 size not shown	/usr/libexec	mechanism	R-15	
+  /usr/obj	d 0770 21 21	/usr	mechanism	I-20	
+  /usr/sbin/dbupdate	f 0555 0 7 size 3053	/usr/sbin	patch member	005_dbupdate	
+  /usr/share/man/man8/dbupdate.8	f 0444 0 7 size 1857	/usr/share	patch member	005_dbupdate	
+  /usr/share/relink/kernel/GENERIC.MP	d 0755 0 21	/usr/share	mechanism	K-2	
+  /usr/share/relink/kernel/GENERIC.MP/bsd	f 0770 0 21 size 33438020	/usr/share	mechanism	K-3	
+  /usr/share/relink/kernel/GENERIC.MP/gap.link	f 0660 0 0 size not shown	/usr/share	mechanism	K-4	
+  /usr/share/relink/kernel/GENERIC.MP/lorder	f 0660 0 0 size not shown	/usr/share	mechanism	K-5	
+  /usr/share/relink/kernel/GENERIC.MP/relink.log	f 0644 0 0 size not shown	/usr/share	mechanism	K-6	
+  /usr/src	d 0775 0 9	/usr	mechanism	I-22	
+  /usr/xobj	d 0770 21 21	/usr	mechanism	I-21	
+  /var/db/acpi/APIC.3	f 0644 0 0 size 128	/var	mechanism	R-16	
+  /var/db/acpi/BGRT.7	f 0644 0 0 size 56	/var	mechanism	R-16	
+  /var/db/acpi/DSDT.2	f 0644 0 0 size 8435	/var	mechanism	R-16	
+  /var/db/acpi/FACP.1	f 0644 0 0 size 244	/var	mechanism	R-16	
+  /var/db/acpi/HPET.4	f 0644 0 0 size 56	/var	mechanism	R-16	
+  /var/db/acpi/MCFG.5	f 0644 0 0 size 60	/var	mechanism	R-16	
+  /var/db/acpi/WAET.6	f 0644 0 0 size 40	/var	mechanism	R-16	
+  /var/db/acpi/XSDT.0	f 0644 0 0 size 84	/var	mechanism	R-16	
+  /var/db/acpi/headers	f 0644 0 0 size not shown	/var	mechanism	R-31	
+  /var/db/dhcpleased/vio0	f 0644 0 0 size 84	/var	mechanism	P-11	
+  /var/db/host.random	f 0600 0 0 size 65536	/var	mechanism	R-30	
+  /var/db/installed.BUILDINFO	f 0644 0 0 size 54	/var	mechanism	I-23	
+  /var/db/installed.SHA256	f 0644 0 0 size 1812	/var	mechanism	I-24	
+  /var/db/kernel.SHA256	f 0600 0 0 size 81	/var	mechanism	K-7	
+  /var/db/kvm_bsd.db	f 0640 0 2 size not shown	/var	mechanism	R-17	
+  /var/db/ntpd.drift	f 0644 0 0 size 0	/var	mechanism	P-8	
+  /var/log/pflog	f 0600 0 0 size 24	/var	mechanism	P-7	
+  /var/mail/tester	f 0600 1000 1000 size not shown	/var	mechanism	I-19	
+  /var/run/cron.sock	s 0660 0 66	/var	mechanism	P-3	
+  /var/run/dev.db	f 0644 0 0 size not shown	/var	mechanism	R-18	
+  /var/run/dmesg.boot	f 0644 0 0 size not shown	/var	mechanism	R-19	
+  /var/run/ld.so.hints	f 0444 0 0 size not shown	/var	mechanism	R-20	
+  /var/run/ntpd.sock	s 0660 0 0	/var	mechanism	P-4	
+  /var/run/rc.d	d 0755 0 0	/var	mechanism	R-22	
+  /var/run/rc.d/cron	f 0644 0 0 size 202	/var	mechanism	R-23	
+  /var/run/rc.d/ntpd	f 0644 0 0 size 204	/var	mechanism	R-23	
+  /var/run/rc.d/pflogd	f 0644 0 0 size 204	/var	mechanism	R-23	
+  /var/run/rc.d/smtpd	f 0644 0 0 size 205	/var	mechanism	R-23	
+  /var/run/rc.d/sndiod	f 0644 0 0 size 203	/var	mechanism	R-23	
+  /var/run/rc.d/syslogd	f 0644 0 0 size 212	/var	mechanism	R-23	
+  /var/run/smtpd.sock	s 0666 0 0	/var	mechanism	P-5	
+  /var/run/syslog.pid	f 0644 0 0 size 6	/var	mechanism	P-6	
+  /var/run/utmp	f 0664 0 45 size 912	/var	mechanism	R-21	
+  /var/spool/smtpd/queue/25	d 0700 103 0	/var	mechanism	P-9	
+  /var/spool/smtpd/queue/a4	d 0700 103 0	/var	mechanism	P-9	
+  /var/spool/smtpd/queue/ad	d 0700 103 0	/var	mechanism	P-9	
+  /var/syspatch/80-001_ppp	d 0755 0 7	/var	mechanism	Y-1	
+  /var/syspatch/80-001_ppp/001_ppp.patch.sig	f 0444 0 7 size 1142	/var	patch member	001_ppp	
+  /var/syspatch/80-001_ppp/rollback.tgz	f 0644 0 0 size not shown	/var	mechanism	Y-2	
+  /var/syspatch/80-002_nsd	d 0755 0 7	/var	mechanism	Y-1	
+  /var/syspatch/80-002_nsd/002_nsd.patch.sig	f 0444 0 7 size 8975	/var	patch member	002_nsd	
+  /var/syspatch/80-002_nsd/rollback.tgz	f 0644 0 0 size not shown	/var	mechanism	Y-2	
+  /var/syspatch/80-003_aesgmac	d 0755 0 7	/var	mechanism	Y-1	
+  /var/syspatch/80-003_aesgmac/003_aesgmac.patch.sig	f 0444 0 7 size 4198	/var	patch member	003_aesgmac	
+  /var/syspatch/80-003_aesgmac/rollback.tgz	f 0644 0 0 size not shown	/var	mechanism	Y-2	
+  /var/syspatch/80-004_video	d 0755 0 7	/var	mechanism	Y-1	
+  /var/syspatch/80-004_video/004_video.patch.sig	f 0444 0 7 size 5813	/var	patch member	004_video	
+  /var/syspatch/80-004_video/rollback.tgz	f 0644 0 0 size not shown	/var	mechanism	Y-2	
+  /var/syspatch/80-005_dbupdate	d 0755 0 7	/var	mechanism	Y-1	
+  /var/syspatch/80-005_dbupdate/005_dbupdate.patch.sig	f 0444 0 7 size 40711	/var	patch member	005_dbupdate	
+  /var/syspatch/80-005_dbupdate/rollback.tgz	f 0644 0 0 size not shown	/var	mechanism	Y-2	
+  /var/syspatch/80-006_isakmpd	d 0755 0 7	/var	mechanism	Y-1	
+  /var/syspatch/80-006_isakmpd/006_isakmpd.patch.sig	f 0444 0 7 size 8477	/var	patch member	006_isakmpd	
+  /var/syspatch/80-006_isakmpd/rollback.tgz	f 0644 0 0 size not shown	/var	mechanism	Y-2	
+  /var/syspatch/80-007_xlibs	d 0755 0 7	/var	mechanism	Y-1	
+  /var/syspatch/80-007_xlibs/007_xlibs.patch.sig	f 0444 0 7 size 47573	/var	patch member	007_xlibs	
+  /var/syspatch/80-007_xlibs/rollback.tgz	f 0644 0 0 size not shown	/var	mechanism	Y-2	
+  /var/syspatch/80-008_pffq	d 0755 0 7	/var	mechanism	Y-1	
+  /var/syspatch/80-008_pffq/008_pffq.patch.sig	f 0444 0 7 size 1374	/var	patch member	008_pffq	
+  /var/syspatch/80-008_pffq/rollback.tgz	f 0644 0 0 size not shown	/var	mechanism	Y-2	
+  /var/syspatch/80-009_unveil	d 0755 0 7	/var	mechanism	Y-1	
+  /var/syspatch/80-009_unveil/009_unveil.patch.sig	f 0444 0 7 size 1463	/var	patch member	009_unveil	
+  /var/syspatch/80-009_unveil/rollback.tgz	f 0644 0 0 size not shown	/var	mechanism	Y-2	
+  /var/syspatch/80-010_xserver	d 0755 0 7	/var	mechanism	Y-1	
+  /var/syspatch/80-010_xserver/010_xserver.patch.sig	f 0444 0 7 size 9055	/var	patch member	010_xserver	
+  /var/syspatch/80-010_xserver/rollback.tgz	f 0644 0 0 size not shown	/var	mechanism	Y-2	
+  /var/syspatch/80-011_zlib	d 0755 0 7	/var	mechanism	Y-1	
+  /var/syspatch/80-011_zlib/011_zlib.patch.sig	f 0444 0 7 size 6566	/var	patch member	011_zlib	
+  /var/syspatch/80-011_zlib/rollback.tgz	f 0644 0 0 size not shown	/var	mechanism	Y-2	
+  /var/syspatch/80-012_syszlib	d 0755 0 7	/var	mechanism	Y-1	
+  /var/syspatch/80-012_syszlib/012_syszlib.patch.sig	f 0444 0 7 size 5326	/var	patch member	012_syszlib	
+  /var/syspatch/80-012_syszlib/rollback.tgz	f 0644 0 0 size not shown	/var	mechanism	Y-2	
+  /var/syspatch/80-013_libressl	d 0755 0 7	/var	mechanism	Y-1	
+  /var/syspatch/80-013_libressl/013_libressl.patch.sig	f 0444 0 7 size 4428	/var	patch member	013_libressl	
+  /var/syspatch/80-013_libressl/rollback.tgz	f 0644 0 0 size not shown	/var	mechanism	Y-2	
+  /var/syspatch/80-014_kbind	d 0755 0 7	/var	mechanism	Y-1	
+  /var/syspatch/80-014_kbind/014_kbind.patch.sig	f 0444 0 7 size 3042	/var	patch member	014_kbind	
+  /var/syspatch/80-014_kbind/rollback.tgz	f 0644 0 0 size not shown	/var	mechanism	Y-2	
+  /var/syspatch/80-015_libcasr	d 0755 0 7	/var	mechanism	Y-1	
+  /var/syspatch/80-015_libcasr/015_libcasr.patch.sig	f 0444 0 7 size 1750	/var	patch member	015_libcasr	
+  /var/syspatch/80-015_libcasr/rollback.tgz	f 0644 0 0 size not shown	/var	mechanism	Y-2	
+  /var/syspatch/80-016_tcpsack	d 0755 0 7	/var	mechanism	Y-1	
+  /var/syspatch/80-016_tcpsack/016_tcpsack.patch.sig	f 0444 0 7 size 1903	/var	patch member	016_tcpsack	
+  /var/syspatch/80-016_tcpsack/rollback.tgz	f 0644 0 0 size not shown	/var	mechanism	Y-2	
+  /var/syspatch/80-017_tcpsyn	d 0755 0 7	/var	mechanism	Y-1	
+  /var/syspatch/80-017_tcpsyn/017_tcpsyn.patch.sig	f 0444 0 7 size 1799	/var	patch member	017_tcpsyn	
+  /var/syspatch/80-017_tcpsyn/rollback.tgz	f 0644 0 0 size not shown	/var	mechanism	Y-2	
+  /var/syspatch/80-018_nd6dad	d 0755 0 7	/var	mechanism	Y-1	
+  /var/syspatch/80-018_nd6dad/018_nd6dad.patch.sig	f 0444 0 7 size 1919	/var	patch member	018_nd6dad	
+  /var/syspatch/80-018_nd6dad/rollback.tgz	f 0644 0 0 size not shown	/var	mechanism	Y-2	
+  /var/syspatch/80-019_wscons	d 0755 0 7	/var	mechanism	Y-1	
+  /var/syspatch/80-019_wscons/019_wscons.patch.sig	f 0444 0 7 size 4835	/var	patch member	019_wscons	
+  /var/syspatch/80-019_wscons/rollback.tgz	f 0644 0 0 size not shown	/var	mechanism	Y-2	
+  /var/syspatch/80-020_xfontlibs	d 0755 0 7	/var	mechanism	Y-1	
+  /var/syspatch/80-020_xfontlibs/020_xfontlibs.patch.sig	f 0444 0 7 size 4300	/var	patch member	020_xfontlibs	
+  /var/syspatch/80-020_xfontlibs/rollback.tgz	f 0644 0 0 size not shown	/var	mechanism	Y-2	
+  /var/syspatch/80-021_pty	d 0755 0 7	/var	mechanism	Y-1	
+  /var/syspatch/80-021_pty/021_pty.patch.sig	f 0444 0 7 size 1184	/var	patch member	021_pty	
+  /var/syspatch/80-021_pty/rollback.tgz	f 0644 0 0 size not shown	/var	mechanism	Y-2	
+  /var/syspatch/80-022_kqueue	d 0755 0 7	/var	mechanism	Y-1	
+  /var/syspatch/80-022_kqueue/022_kqueue.patch.sig	f 0444 0 7 size 1368	/var	patch member	022_kqueue	
+  /var/syspatch/80-022_kqueue/rollback.tgz	f 0644 0 0 size not shown	/var	mechanism	Y-2	
+  /var/syspatch/80-023_vnode	d 0755 0 7	/var	mechanism	Y-1	
+  /var/syspatch/80-023_vnode/023_vnode.patch.sig	f 0444 0 7 size 8782	/var	patch member	023_vnode	
+  /var/syspatch/80-023_vnode/rollback.tgz	f 0644 0 0 size not shown	/var	mechanism	Y-2	
+  /var/syspatch/80-024_swpgonly	d 0755 0 7	/var	mechanism	Y-1	
+  /var/syspatch/80-024_swpgonly/024_swpgonly.patch.sig	f 0444 0 7 size 1236	/var	patch member	024_swpgonly	
+  /var/syspatch/80-024_swpgonly/rollback.tgz	f 0644 0 0 size not shown	/var	mechanism	Y-2	
+  /var/syspatch/80-025_mxcsr	d 0755 0 7	/var	mechanism	Y-1	
+  /var/syspatch/80-025_mxcsr/025_mxcsr.patch.sig	f 0444 0 7 size 1326	/var	patch member	025_mxcsr	
+  /var/syspatch/80-025_mxcsr/rollback.tgz	f 0644 0 0 size not shown	/var	mechanism	Y-2	
+  /var/syspatch/80-026_wsdelete	d 0755 0 7	/var	mechanism	Y-1	
+  /var/syspatch/80-026_wsdelete/026_wsdelete.patch.sig	f 0444 0 7 size 2862	/var	patch member	026_wsdelete	
+  /var/syspatch/80-026_wsdelete/rollback.tgz	f 0644 0 0 size not shown	/var	mechanism	Y-2	
+  /var/syspatch/80-027_sppp	d 0755 0 7	/var	mechanism	Y-1	
+  /var/syspatch/80-027_sppp/027_sppp.patch.sig	f 0444 0 7 size 1908	/var	patch member	027_sppp	
+  /var/syspatch/80-027_sppp/rollback.tgz	f 0644 0 0 size not shown	/var	mechanism	Y-2	
+  /var/syspatch/80-028_tcpqlen	d 0755 0 7	/var	mechanism	Y-1	
+  /var/syspatch/80-028_tcpqlen/028_tcpqlen.patch.sig	f 0444 0 7 size 3868	/var	patch member	028_tcpqlen	
+  /var/syspatch/80-028_tcpqlen/rollback.tgz	f 0644 0 0 size not shown	/var	mechanism	Y-2	
+  /var/syspatch/80-029_tcpfinwait	d 0755 0 7	/var	mechanism	Y-1	
+  /var/syspatch/80-029_tcpfinwait/029_tcpfinwait.patch.sig	f 0444 0 7 size 1718	/var	patch member	029_tcpfinwait	
+  /var/syspatch/80-029_tcpfinwait/rollback.tgz	f 0644 0 0 size not shown	/var	mechanism	Y-2	
+  /var/syspatch/80-030_uvmiomin	d 0755 0 7	/var	mechanism	Y-1	
+  /var/syspatch/80-030_uvmiomin/030_uvmiomin.patch.sig	f 0444 0 7 size 1179	/var	patch member	030_uvmiomin	
+  /var/syspatch/80-030_uvmiomin/rollback.tgz	f 0644 0 0 size not shown	/var	mechanism	Y-2	
+  /var/syspatch/80-031_pfkeyunref	d 0755 0 7	/var	mechanism	Y-1	
+  /var/syspatch/80-031_pfkeyunref/031_pfkeyunref.patch.sig	f 0444 0 7 size 1373	/var	patch member	031_pfkeyunref	
+  /var/syspatch/80-031_pfkeyunref/rollback.tgz	f 0644 0 0 size not shown	/var	mechanism	Y-2	
+  /var/syspatch/80-032_sysvmin	d 0755 0 7	/var	mechanism	Y-1	
+  /var/syspatch/80-032_sysvmin/032_sysvmin.patch.sig	f 0444 0 7 size 1480	/var	patch member	032_sysvmin	
+  /var/syspatch/80-032_sysvmin/rollback.tgz	f 0644 0 0 size not shown	/var	mechanism	Y-2	
+  /var/syspatch/80-033_tcpfinkeep	d 0755 0 7	/var	mechanism	Y-1	
+  /var/syspatch/80-033_tcpfinkeep/033_tcpfinkeep.patch.sig	f 0444 0 7 size 1253	/var	patch member	033_tcpfinkeep	
+  /var/syspatch/80-033_tcpfinkeep/rollback.tgz	f 0644 0 0 size not shown	/var	mechanism	Y-2	
+  /var/syspatch/80-034_pfscrub	d 0755 0 7	/var	mechanism	Y-1	
+  /var/syspatch/80-034_pfscrub/034_pfscrub.patch.sig	f 0444 0 7 size 1370	/var	patch member	034_pfscrub	
+  /var/syspatch/80-034_pfscrub/rollback.tgz	f 0644 0 0 size not shown	/var	mechanism	Y-2	
+  /var/syspatch/80-035_pfafto	d 0755 0 7	/var	mechanism	Y-1	
+  /var/syspatch/80-035_pfafto/035_pfafto.patch.sig	f 0444 0 7 size 2540	/var	patch member	035_pfafto	
+  /var/syspatch/80-035_pfafto/rollback.tgz	f 0644 0 0 size not shown	/var	mechanism	Y-2	
+
+Result: every object has a result; none is not explained

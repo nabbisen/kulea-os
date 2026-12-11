@@ -1,8 +1,8 @@
 Judgment A4 (VT-044)
 
 Measurement: vt044-a2-A4-1.txt, 27897 objects; reference: 26549 paths
-MAKEDEV: vt044-a2-A4-dev.txt; answers: vt044-a2-A4-answers.txt; patch measurements: 0; other start: vt044-a1-A3-1.txt
-Rules: 85; areas: 26; deviation entries for objects outside the sets: 0
+MAKEDEV: vt044-a2-A4-dev.txt; answers: vt044-a4-A5-answers.txt; patch measurements: 0; other start: vt044-a1-A3-1.txt
+Rules: 86; areas: 26; deviation entries for objects outside the sets: 0
 
 1. Paths of the reference: comparison of VT-027 (70-compare.py, unchanged)
   Differences: 35
@@ -73,7 +73,7 @@ Rules: 85; areas: 26; deviation entries for objects outside the sets: 0
   1	R-13	start script	/etc/ssh/ssh_host_rsa_key.pub
   1	R-14	start script	/etc/soii.key
   1	R-15	library relinking	/usr/libexec/ld.so.save
-  9	R-16	start script	pattern:acpi-tables
+  8	R-16	start script	pattern:acpi-tables
   1	R-17	start script	/var/db/kvm_bsd.db
   1	R-18	start script	/var/run/dev.db
   1	R-19	start script	/var/run/dmesg.boot
@@ -88,6 +88,7 @@ Rules: 85; areas: 26; deviation entries for objects outside the sets: 0
   1	R-28	start script	/tmp/vi.recover
   1	R-29	start script	/etc/random.seed
   1	R-30	start script	/var/db/host.random
+  1	R-31	start script	/var/db/acpi/headers
   1	S-1	sign-in	pattern:xdg-rundir
   1	P-1	running program	/tmp/sndio
   1	P-2	running program	/tmp/sndio/sock0
@@ -190,15 +191,15 @@ Rules: 85; areas: 26; deviation entries for objects outside the sets: 0
   /usr/share/relink/kernel/GENERIC.MP/relink.log	f 0644 0 0 size not shown	/usr/share	mechanism	K-6	
   /usr/src	d 0775 0 9	/usr	mechanism	I-22	
   /usr/xobj	d 0770 21 21	/usr	mechanism	I-21	
-  /var/db/acpi/APIC.3	f 0644 0 0 size not shown	/var	mechanism	R-16	
-  /var/db/acpi/BGRT.7	f 0644 0 0 size not shown	/var	mechanism	R-16	
-  /var/db/acpi/DSDT.2	f 0644 0 0 size not shown	/var	mechanism	R-16	
-  /var/db/acpi/FACP.1	f 0644 0 0 size not shown	/var	mechanism	R-16	
-  /var/db/acpi/HPET.4	f 0644 0 0 size not shown	/var	mechanism	R-16	
-  /var/db/acpi/MCFG.5	f 0644 0 0 size not shown	/var	mechanism	R-16	
-  /var/db/acpi/WAET.6	f 0644 0 0 size not shown	/var	mechanism	R-16	
-  /var/db/acpi/XSDT.0	f 0644 0 0 size not shown	/var	mechanism	R-16	
-  /var/db/acpi/headers	f 0644 0 0 size not shown	/var	mechanism	R-16	
+  /var/db/acpi/APIC.3	f 0644 0 0 size 128	/var	mechanism	R-16	
+  /var/db/acpi/BGRT.7	f 0644 0 0 size 56	/var	mechanism	R-16	
+  /var/db/acpi/DSDT.2	f 0644 0 0 size 8435	/var	mechanism	R-16	
+  /var/db/acpi/FACP.1	f 0644 0 0 size 244	/var	mechanism	R-16	
+  /var/db/acpi/HPET.4	f 0644 0 0 size 56	/var	mechanism	R-16	
+  /var/db/acpi/MCFG.5	f 0644 0 0 size 60	/var	mechanism	R-16	
+  /var/db/acpi/WAET.6	f 0644 0 0 size 40	/var	mechanism	R-16	
+  /var/db/acpi/XSDT.0	f 0644 0 0 size 84	/var	mechanism	R-16	
+  /var/db/acpi/headers	f 0644 0 0 size not shown	/var	mechanism	R-31	
   /var/db/dhcpleased/vio0	f 0644 0 0 size 84	/var	mechanism	P-11	
   /var/db/host.random	f 0600 0 0 size 65536	/var	mechanism	R-30	
   /var/db/installed.BUILDINFO	f 0644 0 0 size 54	/var	mechanism	I-23	

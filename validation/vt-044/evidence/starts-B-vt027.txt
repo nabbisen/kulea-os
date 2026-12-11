@@ -1,0 +1,39 @@
+Two starts of state B (VT-044, WP-7)
+
+first:  vt044-b1-B3-1.txt (1455 objects outside the sets)
+second: vt027-b2-B2-1.txt (1455 objects outside the sets)
+
+1. Objects of one start only: 0
+
+1a. Objects of one start only that their writer names anew at every start: 0
+
+2. Objects with another result or rule: 8
+  /var/db/acpi/APIC.3	('mechanism', 'R-16')	('not explained', '-')
+  /var/db/acpi/BGRT.7	('mechanism', 'R-16')	('not explained', '-')
+  /var/db/acpi/DSDT.2	('mechanism', 'R-16')	('not explained', '-')
+  /var/db/acpi/FACP.1	('mechanism', 'R-16')	('not explained', '-')
+  /var/db/acpi/HPET.4	('mechanism', 'R-16')	('not explained', '-')
+  /var/db/acpi/MCFG.5	('mechanism', 'R-16')	('not explained', '-')
+  /var/db/acpi/WAET.6	('mechanism', 'R-16')	('not explained', '-')
+  /var/db/acpi/XSDT.0	('mechanism', 'R-16')	('not explained', '-')
+
+3. Objects with another type, mode, owner, or group: 0
+
+4. Objects whose content differs: 12
+  path	what differs	rule	mechanism	source
+  /etc/random.seed	content	R-29	start script	etc/rc:77-89, etc/rc:549, distrib/miniroot/install.sub:2920-2930, distrib/miniroot/install.sub:3061
+  /usr/share/relink/kernel/GENERIC.MP/bsd	size, content	K-3	kernel relinking	usr.sbin/config/mkmakefile.c:511-521, sys/arch/amd64/conf/Makefile.amd64:139-144, sys/arch/amd64/conf/Makefile.amd64:370-371, libexec/reorder_kernel/reorder_kernel.sh:67-70
+  /usr/share/relink/kernel/GENERIC.MP/gap.link	size, content	K-4	kernel relinking	sys/arch/amd64/conf/Makefile.amd64:207-213, sys/conf/makegap.sh:15, sys/conf/makegap.sh:27-69, usr.sbin/config/mkmakefile.c:511-521
+  /usr/share/relink/kernel/GENERIC.MP/lorder	content	K-5	kernel relinking	sys/arch/amd64/conf/Makefile.amd64:139-144, usr.sbin/config/mkmakefile.c:511-521
+  /usr/share/relink/kernel/GENERIC.MP/relink.log	content	K-6	kernel relinking	libexec/reorder_kernel/reorder_kernel.sh:26, libexec/reorder_kernel/reorder_kernel.sh:38-41, libexec/reorder_kernel/reorder_kernel.sh:73-74
+  /var/db/acpi/DSDT.2	size, content	R-16	start script	etc/rc:607-609, usr.sbin/acpidump/acpidump.c:70-80, usr.sbin/acpidump/acpidump.c:361-382, usr.sbin/acpidump/acpidump.c:532-590, usr.sbin/acpidump/acpidump.c:638-660, sys/dev/acpi/acpi.c:1246-1249
+  /var/db/acpi/headers	size, content	R-31	start script	etc/rc:607-609, usr.sbin/acpidump/acpidump.c:600-601, usr.sbin/acpidump/acpidump.c:638-640
+  /var/db/host.random	content	R-30	start script	etc/rc:77-89, etc/rc:549, distrib/miniroot/install.sub:2920-2930, distrib/miniroot/install.sub:3061
+  /var/db/kernel.SHA256	content	K-7	kernel relinking	distrib/miniroot/install.sub:2999, sys/arch/amd64/conf/Makefile.amd64:370-371, libexec/reorder_kernel/reorder_kernel.sh:55-70
+  /var/run/dmesg.boot	size, content	R-19	start script	etc/rc:569
+  /var/run/syslog.pid	content	P-6	running program	usr.sbin/syslogd/syslogd.c:750-758, sys/sys/proc.h:503
+  /var/run/utmp	content	R-21	start script	etc/rc:565, lib/libutil/login.c:50, include/utmp.h:62-67
+
+  by rule: K-3 1, K-4 1, K-5 1, K-6 1, K-7 1, P-6 1, R-16 1, R-19 1, R-21 1, R-29 1, R-30 1, R-31 1
+
+Result: the starts differ beyond the writers of every start

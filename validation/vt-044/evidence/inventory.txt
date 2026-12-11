@@ -6,7 +6,9 @@ vt027-a1-A1-1	state A	1348 objects	required 1348: agrees
 vt027-b1-B1-1	state B	1455 objects	required 1455: agrees
 vt044-a1-A3-1	state -	1348 objects	no required count
 vt044-a2-A4-1	state -	1349 objects	no required count
+vt044-a4-A5-1	state -	1348 objects	no required count
 vt044-b1-B3-1	state -	1455 objects	no required count
+vt044-b2-B4-1	state -	1455 objects	no required count
 
 vt027-a1-A1-1: objects by directory and type (f d l c b p s)
 directory	f	d	l	c	b	p	s	total
@@ -191,7 +193,117 @@ directory	f	d	l	c	b	p	s	total
 /var/spool/smtpd/purge	0	1	0	0	0	0	0	1
 /var/spool/smtpd/queue	0	3	0	0	0	0	0	3
 
+vt044-a4-A5-1: objects by directory and type (f d l c b p s)
+directory	f	d	l	c	b	p	s	total
+(the root directory itself)	0	1	0	0	0	0	0	1
+/	1	0	0	0	0	0	0	1
+/dev	3	4	4	809	359	0	3	1182
+/dev/dri	0	0	0	8	0	0	0	8
+/dev/fd	0	0	0	64	0	0	0	64
+/dev/fido	0	0	0	4	0	0	0	4
+/dev/ujoy	0	0	0	4	0	0	0	4
+/etc	9	0	0	0	0	0	0	9
+/etc/iked	1	0	0	0	0	0	0	1
+/etc/iked/private	1	0	0	0	0	0	0	1
+/etc/isakmpd	1	0	0	0	0	0	0	1
+/etc/isakmpd/private	1	0	0	0	0	0	0	1
+/etc/ssh	8	0	0	0	0	0	0	8
+/home	0	1	0	0	0	0	0	1
+/home/tester	6	1	0	0	0	0	0	7
+/home/tester/.ssh	1	0	0	0	0	0	0	1
+/root	1	0	0	0	0	0	0	1
+/tmp	0	5	0	0	0	0	0	5
+/tmp/run	0	1	0	0	0	0	0	1
+/tmp/run/user	0	1	0	0	0	0	0	1
+/tmp/sndio	0	0	0	0	0	0	1	1
+/usr	0	3	0	0	0	0	0	3
+/usr/libexec	1	0	0	0	0	0	0	1
+/usr/share/relink/kernel	0	1	0	0	0	0	0	1
+/usr/share/relink/kernel/GENERIC.MP	4	0	0	0	0	0	0	4
+/var/db	6	0	0	0	0	0	0	6
+/var/db/acpi	9	0	0	0	0	0	0	9
+/var/db/dhcpleased	1	0	0	0	0	0	0	1
+/var/log	1	0	0	0	0	0	0	1
+/var/mail	1	0	0	0	0	0	0	1
+/var/run	5	1	0	0	0	0	3	9
+/var/run/rc.d	6	0	0	0	0	0	0	6
+/var/spool/smtpd/queue	0	3	0	0	0	0	0	3
+
 vt044-b1-B3-1: objects by directory and type (f d l c b p s)
+directory	f	d	l	c	b	p	s	total
+(the root directory itself)	0	1	0	0	0	0	0	1
+/	1	0	0	0	0	0	0	1
+/dev	3	4	4	809	359	0	3	1182
+/dev/dri	0	0	0	8	0	0	0	8
+/dev/fd	0	0	0	64	0	0	0	64
+/dev/fido	0	0	0	4	0	0	0	4
+/dev/ujoy	0	0	0	4	0	0	0	4
+/etc	9	0	0	0	0	0	0	9
+/etc/iked	1	0	0	0	0	0	0	1
+/etc/iked/private	1	0	0	0	0	0	0	1
+/etc/isakmpd	1	0	0	0	0	0	0	1
+/etc/isakmpd/private	1	0	0	0	0	0	0	1
+/etc/ssh	8	0	0	0	0	0	0	8
+/home	0	1	0	0	0	0	0	1
+/home/tester	6	1	0	0	0	0	0	7
+/home/tester/.ssh	1	0	0	0	0	0	0	1
+/root	1	0	0	0	0	0	0	1
+/tmp	0	5	0	0	0	0	0	5
+/tmp/run	0	1	0	0	0	0	0	1
+/tmp/run/user	0	1	0	0	0	0	0	1
+/tmp/sndio	0	0	0	0	0	0	1	1
+/usr	0	3	0	0	0	0	0	3
+/usr/libexec	1	0	0	0	0	0	0	1
+/usr/sbin	1	0	0	0	0	0	0	1
+/usr/share/man/man8	1	0	0	0	0	0	0	1
+/usr/share/relink/kernel	0	1	0	0	0	0	0	1
+/usr/share/relink/kernel/GENERIC.MP	4	0	0	0	0	0	0	4
+/var/db	6	0	0	0	0	0	0	6
+/var/db/acpi	9	0	0	0	0	0	0	9
+/var/db/dhcpleased	1	0	0	0	0	0	0	1
+/var/log	1	0	0	0	0	0	0	1
+/var/mail	1	0	0	0	0	0	0	1
+/var/run	5	1	0	0	0	0	3	9
+/var/run/rc.d	6	0	0	0	0	0	0	6
+/var/spool/smtpd/queue	0	3	0	0	0	0	0	3
+/var/syspatch	0	35	0	0	0	0	0	35
+/var/syspatch/80-001_ppp	2	0	0	0	0	0	0	2
+/var/syspatch/80-002_nsd	2	0	0	0	0	0	0	2
+/var/syspatch/80-003_aesgmac	2	0	0	0	0	0	0	2
+/var/syspatch/80-004_video	2	0	0	0	0	0	0	2
+/var/syspatch/80-005_dbupdate	2	0	0	0	0	0	0	2
+/var/syspatch/80-006_isakmpd	2	0	0	0	0	0	0	2
+/var/syspatch/80-007_xlibs	2	0	0	0	0	0	0	2
+/var/syspatch/80-008_pffq	2	0	0	0	0	0	0	2
+/var/syspatch/80-009_unveil	2	0	0	0	0	0	0	2
+/var/syspatch/80-010_xserver	2	0	0	0	0	0	0	2
+/var/syspatch/80-011_zlib	2	0	0	0	0	0	0	2
+/var/syspatch/80-012_syszlib	2	0	0	0	0	0	0	2
+/var/syspatch/80-013_libressl	2	0	0	0	0	0	0	2
+/var/syspatch/80-014_kbind	2	0	0	0	0	0	0	2
+/var/syspatch/80-015_libcasr	2	0	0	0	0	0	0	2
+/var/syspatch/80-016_tcpsack	2	0	0	0	0	0	0	2
+/var/syspatch/80-017_tcpsyn	2	0	0	0	0	0	0	2
+/var/syspatch/80-018_nd6dad	2	0	0	0	0	0	0	2
+/var/syspatch/80-019_wscons	2	0	0	0	0	0	0	2
+/var/syspatch/80-020_xfontlibs	2	0	0	0	0	0	0	2
+/var/syspatch/80-021_pty	2	0	0	0	0	0	0	2
+/var/syspatch/80-022_kqueue	2	0	0	0	0	0	0	2
+/var/syspatch/80-023_vnode	2	0	0	0	0	0	0	2
+/var/syspatch/80-024_swpgonly	2	0	0	0	0	0	0	2
+/var/syspatch/80-025_mxcsr	2	0	0	0	0	0	0	2
+/var/syspatch/80-026_wsdelete	2	0	0	0	0	0	0	2
+/var/syspatch/80-027_sppp	2	0	0	0	0	0	0	2
+/var/syspatch/80-028_tcpqlen	2	0	0	0	0	0	0	2
+/var/syspatch/80-029_tcpfinwait	2	0	0	0	0	0	0	2
+/var/syspatch/80-030_uvmiomin	2	0	0	0	0	0	0	2
+/var/syspatch/80-031_pfkeyunref	2	0	0	0	0	0	0	2
+/var/syspatch/80-032_sysvmin	2	0	0	0	0	0	0	2
+/var/syspatch/80-033_tcpfinkeep	2	0	0	0	0	0	0	2
+/var/syspatch/80-034_pfscrub	2	0	0	0	0	0	0	2
+/var/syspatch/80-035_pfafto	2	0	0	0	0	0	0	2
+
+vt044-b2-B4-1: objects by directory and type (f d l c b p s)
 directory	f	d	l	c	b	p	s	total
 (the root directory itself)	0	1	0	0	0	0	0	1
 /	1	0	0	0	0	0	0	1

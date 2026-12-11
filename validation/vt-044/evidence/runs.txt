@@ -8,7 +8,7 @@ Run vt044-a1: guest vt027-a, rig 2dfad6c (without changes)
   measurement A3-1: 27913 lines, 27896 records, 8 notes, 73 s; check of 55-extract.py: the line count and the SHA-256 that the guest reported agree with the received lines
     comparison of VT-027: exit 0; Differences: 35; Result: all differences explained
   answers A3: 25 answers (stored by 55-answers.py in the work area only)
-  measurement A3-dev: the session noted it, but 55-extract.py accepted no measurement A3-dev: it did not take place
+  measurement A3-dev: the session noted it, but 55-extract.py accepted no measurement A3-dev; the record, section 5, says why
 
 Run vt044-a2: guest vt027-a, rig 2dfad6c (without changes)
   session: A4-1	52 s
@@ -20,6 +20,20 @@ Run vt044-a2: guest vt027-a, rig 2dfad6c (without changes)
   answers A4: 26 answers (stored by 55-answers.py in the work area only)
   measurement A4-dev: 1254 lines, 1254 records, 0 notes, 15 s; check of 55-extract.py: the line count and the SHA-256 that the guest reported agree with the received lines
 
+Run vt044-a3: guest vt027-a, rig 2dfad6c (without changes)
+  session: A5-1	11 s
+  measurement A5-1: the session noted it, but 55-extract.py accepted no measurement A5-1; the record, section 5, says why
+
+Run vt044-a4: guest vt027-a, rig 2dfad6c (without changes)
+  session: A5-1	361 s
+  session: guest-makedev.sh	status 0
+  session: A5-dev	38 s
+  session: guest-answers.sh	status 0
+  measurement A5-1: 27913 lines, 27896 records, 8 notes, 361 s; check of 55-extract.py: the line count and the SHA-256 that the guest reported agree with the received lines
+    comparison of VT-027: exit 0; Differences: 35; Result: all differences explained
+  answers A5: 36 answers (stored by 55-answers.py in the work area only)
+  measurement A5-dev: 1254 lines, 1254 records, 0 notes, 38 s; check of 55-extract.py: the line count and the SHA-256 that the guest reported agree with the received lines; the same lines as vt044-a2 A4-dev
+
 Run vt044-b1: guest vt027-b, rig 2dfad6c (without changes)
   session: B3-1	169 s
   session: guest-makedev.sh	status 0
@@ -29,6 +43,16 @@ Run vt044-b1: guest vt027-b, rig 2dfad6c (without changes)
     comparison of VT-027: exit 0; Differences: 140 (of them 0 with the attributes of the sets where a patch brings other ones); Result: all differences explained
   answers B3: 26 answers (stored by 55-answers.py in the work area only)
   measurement B3-dev: 1254 lines, 1254 records, 0 notes, 15 s; check of 55-extract.py: the line count and the SHA-256 that the guest reported agree with the received lines; the same lines as vt044-a2 A4-dev
+
+Run vt044-b2: guest vt027-b, rig 2dfad6c (without changes)
+  session: B4-1	53 s
+  session: guest-makedev.sh	status 0
+  session: B4-dev	15 s
+  session: guest-answers.sh	status 0
+  measurement B4-1: 28020 lines, 28003 records, 8 notes, 53 s; check of 55-extract.py: the line count and the SHA-256 that the guest reported agree with the received lines
+    comparison of VT-027: exit 0; Differences: 140 (of them 0 with the attributes of the sets where a patch brings other ones); Result: all differences explained
+  answers B4: 36 answers (stored by 55-answers.py in the work area only)
+  measurement B4-dev: 1254 lines, 1254 records, 0 notes, 15 s; check of 55-extract.py: the line count and the SHA-256 that the guest reported agree with the received lines; the same lines as vt044-a2 A4-dev
 
 Run vt044-d2: guest vt027-a, rig 2dfad6c (without changes)
   session: guest-additions.sh	status 0
