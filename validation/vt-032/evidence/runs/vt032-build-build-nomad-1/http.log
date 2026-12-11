@@ -1,0 +1,10 @@
+2026-12-11T11:58:28Z 200 GET /rig/build-mode HTTP/1.1
+2026-12-11T11:58:38Z 200 GET /rig/port.tar HTTP/1.1
+2026-12-11T11:58:50Z 200 GET /rig/nomad.tar HTTP/1.1
+2026-12-11T11:58:59Z 200 GET /rig/guest-build.sh HTTP/1.1
+2026-12-11T11:59:01Z 404 GET /pub/OpenBSD/8.0/packages-stable/amd64/ HTTP/1.1
+2026-12-11T11:59:01Z 200 GET /pub/OpenBSD/8.0/packages/amd64/ HTTP/1.1
+2026-12-11T11:59:02Z 200 GET /pub/OpenBSD/8.0/packages/amd64/quirks-7.227.tgz HTTP/1.1
+2026-12-11T11:59:02Z 200 GET /pub/OpenBSD/8.0/packages/amd64/updatedb-0p0.tgz HTTP/1.1
+2026-12-11T11:59:02Z 200 GET /pub/OpenBSD/8.0/packages/amd64/quirks-7.227.tgz HTTP/1.1
+2026-12-11T11:59:02Z 200 GET /pub/OpenBSD/8.0/packages/amd64/nomad-2.0.0p0.tgz HTTP/1.1

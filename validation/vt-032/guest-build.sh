@@ -24,6 +24,12 @@
 #   checklib   review of H-001-05, section 4.3: CHECK_LIB_DEPENDS=Yes in
 #              /etc/mk.conf; "make package" of the port and of the variant
 #              without WANTLIB
+#   nomad      WP-10, item 4: the trial of Nomad, with the files of
+#              /tmp/rig-nomad.tar (review of H-001-05, section 7)
+#   dpb        WP-8: one attempt of a build directory made by proot(1) and a
+#              build of the variant "attempts" of the port in it by dpb(1),
+#              started as root, as dpb(1) prefers; the build repeats the
+#              attempts of the review, section 3.2
 #
 # Root changes the configuration and runs "make fix-permissions", which
 # only root may run (bsd.port.mk, target fix-permissions). Every target of
@@ -47,7 +53,7 @@ WRK=/usr/ports/pobj/vt032probe-1.0
 PKG=/usr/ports/packages/amd64/all/vt032probe-1.0.tgz
 MODE=$(cat /tmp/rig-mode 2>/dev/null)
 case $MODE in
-privsep | changed | missing | noprivsep | defects | escape | strict | checklib) echo "mode: $MODE" ;;
+privsep | changed | missing | noprivsep | defects | escape | strict | checklib | dpb | nomad) echo "mode: $MODE" ;;
 *)
 	echo "unknown mode"
 	echo "=== guest-build end 2"
@@ -270,6 +276,209 @@ checks() {
 	tmake "$1" lib-depends-check
 }
 
+# WP-8: proot(1) and dpb(1). bulk(8) asks for a chroot on a partition that
+# allows devices ("A chroot setup that can't have devices won't work at
+# all") and wxallowed; proot(1) warns when the area is not nosuid. In the
+# automatic layout every file system but / is nodev, and / is too small, so
+# /usr/obj, the area for build output, is mounted again with dev and
+# wxallowed, nosuid kept. That is the one change of the mounts.
+CHROOT=/usr/obj/build
+dpb_attempt() {
+	step mounts
+	echo "/etc/fstab:"
+	sed 's/^/  | /' /etc/fstab
+	echo "mounts before:"
+	mount | sed 's/^/  | /'
+	df -k / /usr /usr/obj | sed 's/^/  | /'
+	mount -u -o dev,wxallowed /usr/obj || return 1
+	echo "/usr/obj after: $(mount | grep ' /usr/obj ')"
+	step proot
+	cat >/tmp/rig-proot.conf <<-EOF
+	chroot=$CHROOT
+	actions=copy_ports
+	mkconf_lines=PROGRESS_METER=No
+	mkconf_lines=SITE_OPENBSD=
+	EOF
+	echo "configuration file of proot (/tmp/rig-proot.conf):"
+	sed 's/^/  | /' /tmp/rig-proot.conf
+	/usr/ports/infrastructure/bin/proot -c /tmp/rig-proot.conf >/tmp/rig-proot.out 2>&1
+	st=$?
+	echo "proot -c /tmp/rig-proot.conf as root: status $st"
+	echo "output of proot (lines: $(wc -l </tmp/rig-proot.out); the first and the last 60):"
+	head -n 60 /tmp/rig-proot.out | sed 's/^/  | /'
+	echo "  | ..."
+	tail -n 60 /tmp/rig-proot.out | sed 's/^/  | /'
+	[ $st = 0 ] || return 1
+	step chroot
+	echo "size of $CHROOT in KB (du -sk): $(du -sk $CHROOT | cut -f1)"
+	df -k /usr/obj | sed 's/^/  | /'
+	ls -l $CHROOT | sed 's/^/  | /'
+	echo "$CHROOT/etc/mk.conf:"
+	sed 's/^/  | /' $CHROOT/etc/mk.conf 2>&1
+	ls -ld $CHROOT/usr/ports $CHROOT/usr/ports/mystuff/misc/vt032probe \
+	    $CHROOT/usr/ports/distfiles $CHROOT/usr/ports/pobj $CHROOT/usr/ports/packages \
+	    $CHROOT/usr/ports/plist $CHROOT/usr/ports/logs 2>&1 | sed 's/^/  | /'
+	ls -l $CHROOT/sbin/ping $CHROOT/usr/sbin/traceroute $CHROOT/usr/sbin/smtpctl \
+	    $CHROOT/dev/null 2>&1 | sed 's/^/  | /'
+	grep -E '^_p(build|fetch):' $CHROOT/etc/passwd | sed 's/^/  | /'
+	step dpb
+	tcpdump -l -n -e -ttt -i pflog0 >/tmp/rig-pflog.txt 2>&1 &
+	d1=$!
+	tcpdump -l -n -ttt -i vio0 >/tmp/rig-vio0.txt 2>&1 &
+	d2=$!
+	sleep 3
+	# dpb(1) writes a running display to a terminal; its output goes to a
+	# file and its logs are printed afterwards.
+	/usr/ports/infrastructure/bin/dpb -B $CHROOT misc/vt032probe >/tmp/rig-dpb.out 2>&1 </dev/null
+	st=$?
+	echo "dpb -B $CHROOT misc/vt032probe as root: status $st"
+	sleep 20
+	echo "the queue of smtpd (smtpctl show queue, as root):"
+	smtpctl show queue 2>&1 | sed 's/^/  > /'
+	sleep 2
+	kill $d1 $d2
+	wait $d1 $d2 2>/dev/null
+	step logs
+	echo "output of dpb (the last 40 lines):"
+	tail -n 40 /tmp/rig-dpb.out | sed 's/^/  | /'
+	logs=$CHROOT/usr/ports/logs/amd64
+	echo "files of the logs of dpb ($logs):"
+	(cd $logs 2>/dev/null && find . -type f | sort | sed 's/^/  | /')
+	for f in $logs/paths/misc/vt032probe.log $logs/engine.log $logs/fetch/vt032probe-1.0.tar.gz.log \
+	    $logs/build.log; do
+		[ -f "$f" ] || continue
+		echo "log $f:"
+		sed 's/^/  | /' "$f"
+	done
+	echo "distribution file: $(ls -l $CHROOT/usr/ports/distfiles/vt032probe-1.0.tar.gz /usr/ports/distfiles/vt032probe-1.0.tar.gz 2>&1 | tr '\n' ' ')"
+	echo "package: $(ls -l $CHROOT/usr/ports/packages/amd64/all/vt032probe-1.0.tgz 2>&1)"
+	echo "packet filter log during dpb (tcpdump -n -e -ttt -i pflog0):"
+	sed 's/^/  | /' /tmp/rig-pflog.txt
+	echo "packets on vio0 during dpb (tcpdump -n -ttt -i vio0):"
+	sed 's/^/  | /' /tmp/rig-vio0.txt
+	df -k /usr/obj | sed 's/^/  | /'
+	return $st
+}
+
+# WP-10, item 4: the trial of Nomad (review of H-001-05, section 7). The
+# package comes from the local copy through pkg_add(1) with its signature
+# check. The server and the client agent run as two processes of the
+# account _nomad of the package (its rc script names it), each with its
+# configuration file from /tmp/rig-nomad, on the loopback interface. The
+# job file names two targets of a Makefile; the second fails (the
+# control). The results are read with the command nomad and the HTTP
+# interface of the server.
+NOMAD=/usr/local/bin/nomad
+ADDR=http://127.0.0.1:4646
+nomad_trial() {
+	step packages
+	echo "/etc/installurl before: $(cat /etc/installurl 2>&1)"
+	echo "http://10.0.2.100/pub/OpenBSD" >/etc/installurl
+	pkg_add -v nomad
+	st=$?
+	echo "pkg_add -v nomad: status $st"
+	[ $st = 0 ] || return 1
+	echo "pkg_info -I nomad: $(pkg_info -I nomad 2>&1)"
+	echo "packing list as the guest shows it (pkg_info -f nomad):"
+	pkg_info -f nomad 2>&1 | sed 's/^/  | /'
+	echo "account: $(id _nomad 2>&1); $(grep '^_nomad:' /etc/master.passwd | cut -d: -f1,3,4,5,9,10)"
+	echo "rc script ($(ls -l /etc/rc.d/nomad 2>&1)):"
+	sed 's/^/  | /' /etc/rc.d/nomad
+	step agents
+	mkdir -p /tmp/rig-nomad && tar -xf /tmp/rig-nomad.tar -C /tmp/rig-nomad || return 1
+	ls -l /tmp/rig-nomad | sed 's/^/  | /'
+	for f in server.hcl client.hcl vt032.nomad.hcl Makefile; do
+		echo "file $f (SHA-256 $(sha256 -q /tmp/rig-nomad/$f)):"
+		sed 's/^/  | /' /tmp/rig-nomad/$f
+	done
+	install -d -o _nomad -g _nomad -m 700 /var/nomad /var/nomad/server /var/nomad/client
+	ls -ld /var/nomad /var/nomad/server /var/nomad/client | sed 's/^/  | /'
+	tcpdump -l -n -e -ttt -i pflog0 >/tmp/rig-pflog.txt 2>&1 &
+	d1=$!
+	tcpdump -l -n -ttt -i vio0 >/tmp/rig-vio0.txt 2>&1 &
+	d2=$!
+	sleep 3
+	su -s /bin/sh _nomad -c "$NOMAD agent -config /tmp/rig-nomad/server.hcl" \
+	    >/tmp/rig-nomad-server.log 2>&1 &
+	sleep 10
+	su -s /bin/sh _nomad -c "$NOMAD agent -config /tmp/rig-nomad/client.hcl" \
+	    >/tmp/rig-nomad-client.log 2>&1 &
+	n=0
+	until $NOMAD node status -address=$ADDR 2>/dev/null | grep -q ' ready'; do
+		n=$((n + 1))
+		[ $n -gt 60 ] && break
+		sleep 2
+	done
+	echo "nomad node status (after $((n * 2)) s):"
+	$NOMAD node status -address=$ADDR 2>&1 | sed 's/^/  | /'
+	spid=$(pgrep -f -u _nomad 'agent -config /tmp/rig-nomad/server.hcl')
+	cpid=$(pgrep -f -u _nomad 'agent -config /tmp/rig-nomad/client.hcl')
+	echo "processes: server $spid, client $cpid"
+	ps -o user,pid,ppid,command -p "${spid:-0}" -p "${cpid:-0}" | sed 's/^/  | /'
+	step sockets
+	sockets "after the start"
+	step job
+	$NOMAD job run -address=$ADDR -detach /tmp/rig-nomad/vt032.nomad.hcl 2>&1 | sed 's/^/  | /'
+	n=0
+	until $NOMAD job status -address=$ADDR -short vt032 2>/dev/null | grep -q '^Status *= dead'; do
+		n=$((n + 1))
+		[ $n -gt 90 ] && break
+		sleep 2
+	done
+	echo "the job ended within $((n * 2)) s (or the wait of 180 s ran out)"
+	sockets "after the job"
+	step result
+	echo "nomad job status vt032:"
+	$NOMAD job status -address=$ADDR vt032 2>&1 | sed 's/^/  | /'
+	echo "the allocations of the job from the HTTP interface of the server (GET /v1/job/vt032/allocations):"
+	ftp -V -o - "$ADDR/v1/job/vt032/allocations" 2>&1 | tr ',' '\n' |
+	    grep -E '"(ID|TaskGroup|ClientStatus|NodeName|ExitCode|Type|DisplayMessage|Failed|State)"' |
+	    sed 's/^/  | /'
+	for a in $($NOMAD job allocs -address=$ADDR -t '{{range .}}{{.ID}}:{{.TaskGroup}} {{end}}' vt032); do
+		id=${a%%:*}
+		task=${a#*:}
+		echo "allocation $id, task $task (nomad alloc status):"
+		$NOMAD alloc status -address=$ADDR "$id" 2>&1 | sed 's/^/  | /'
+		echo "standard output of the task (nomad alloc logs):"
+		$NOMAD alloc logs -address=$ADDR "$id" "$task" 2>&1 | sed 's/^/  | /'
+		echo "standard error of the task (nomad alloc logs -stderr):"
+		$NOMAD alloc logs -address=$ADDR -stderr "$id" "$task" 2>&1 | sed 's/^/  | /'
+	done
+	step stop
+	pkill -INT -u _nomad -f 'nomad agent'
+	sleep 10
+	echo "nomad processes after the stop: $(pgrep -u _nomad -f 'nomad agent' | tr '\n' ' ')"
+	sleep 2
+	kill $d1 $d2
+	wait $d1 $d2 2>/dev/null
+	for f in server client; do
+		echo "output of the $f agent (lines: $(wc -l </tmp/rig-nomad-$f.log); the first 40 and the last 40):"
+		head -n 40 /tmp/rig-nomad-$f.log | sed 's/^/  | /'
+		echo "  | ..."
+		tail -n 40 /tmp/rig-nomad-$f.log | sed 's/^/  | /'
+	done
+	echo "packet filter log during the trial (tcpdump -n -e -ttt -i pflog0):"
+	sed 's/^/  | /' /tmp/rig-pflog.txt
+	echo "packets on vio0 during the trial (tcpdump -n -ttt -i vio0):"
+	sed 's/^/  | /' /tmp/rig-vio0.txt
+	echo "changes of the guest: /etc/installurl; the package nomad with its account _nomad and"
+	echo "  /etc/rc.d/nomad and /etc/nomad; /var/nomad; /tmp/rig-nomad and its logs"
+	du -sk /var/nomad /usr/local/bin/nomad 2>&1 | sed 's/^/  | /'
+}
+
+# The sockets of the two agents: what each listens on, and its
+# connections, by process (fstat(1)), and the connections (netstat(1)).
+sockets() {
+	echo "sockets $1:"
+	for p in $spid $cpid; do
+		[ "$p" = "$spid" ] && who=server || who=client
+		echo "  $who agent (process $p), fstat -p $p:"
+		fstat -p "$p" | grep -E 'internet' | sed 's/^/  | /'
+	done
+	echo "  TCP of 127.0.0.1 (netstat -an -f inet -p tcp):"
+	netstat -an -f inet -p tcp | grep -E '127\.0\.0\.1\.(46[45][0-9])' | sed 's/^/  | /'
+}
+
 status=0
 case $MODE in
 privsep)
@@ -308,6 +517,18 @@ noprivsep)
 	;;
 escape)
 	escape
+	;;
+nomad)
+	nomad_trial || status=1
+	;;
+dpb)
+	setup privsep || status=1
+	if [ $status = 0 ]; then
+		rm -rf $PORT
+		tar -xf /tmp/rig-port-attempts.tar -C $MISC || status=1
+		ls -l $PORT
+	fi
+	[ $status = 0 ] && { dpb_attempt || status=1; }
 	;;
 strict)
 	setup privsep || status=1

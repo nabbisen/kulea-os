@@ -1,0 +1,4 @@
+2026-12-11T11:53:35Z 200 GET /rig/build-mode HTTP/1.1
+2026-12-11T11:53:46Z 200 GET /rig/port.tar HTTP/1.1
+2026-12-11T11:53:59Z 200 GET /rig/port-attempts.tar HTTP/1.1
+2026-12-11T11:54:09Z 200 GET /rig/guest-build.sh HTTP/1.1

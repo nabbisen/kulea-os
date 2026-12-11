@@ -26,3 +26,16 @@ nomad-exec 2026-12-11T11:04Z 200 d3ab3a8261cdd4a0dbd9eeb7d82b44b80493a30e91274f4
 buildbot-worker-cmd 2026-12-11T11:04Z 200 c905d260e364de1705d1961fc65f50b0799ec291e57cdc4ca68dd181b8b02dd9 https://docs.buildbot.net/4.3.0/manual/installation/worker.html
 gitlab-install 2026-12-11T11:07Z 200 5a2879f0467f4886736f0ce9db1e46e1422703fe7654c061d57ec1c74893c843 https://docs.gitlab.com/install/
 gitlab-package-os 2026-12-11T11:07Z 200 a5c865db3c03aefa45685a70a7480f8300974b10cbe6ef7d2c5a0532c6a2b015 https://docs.gitlab.com/install/package/
+
+Retrieved for the trial of Nomad (review of part 1, section 7), the same way:
+
+nomad-config 2026-12-11T11:52Z 200 03e642d7687f0fbaa8647dafdc76efa299634db6823cf32b31cdd37a07b6efaa https://developer.hashicorp.com/nomad/docs/configuration
+nomad-config-client 2026-12-11T11:52Z 200 08577b5a50ac804e98032fe5877a3570c9c9f99dec0dd2c622eff98ab9c77bf2 https://developer.hashicorp.com/nomad/docs/configuration/client
+nomad-config-server 2026-12-11T11:52Z 200 6e41a3ab43f74b08680324fef04b2e1c9c651f8ea12abbce88b8f78fe1e6050d https://developer.hashicorp.com/nomad/docs/configuration/server
+nomad-jobspec-restart 2026-12-11T11:52Z 200 12e84d1ebe7cde3fa2142797b5fe8ccc5cd0878abfe513465c330e08e411f231 https://developer.hashicorp.com/nomad/docs/job-specification/restart
+nomad-jobspec-reschedule 2026-12-11T11:52Z 200 5663d82cdf40c1753d9699bafecce8fcb0eb77e2f460445d9e5bc98a3ed21821 https://developer.hashicorp.com/nomad/docs/job-specification/reschedule
+nomad-cli-job-run 2026-12-11T11:52Z 200 7160f0f3965c31eff6ac6a1fe68f6080c8bf3965a94a07af0d4c5f0e3c6bc333 https://developer.hashicorp.com/nomad/docs/commands/job/run
+nomad-cli-alloc-logs 2026-12-11T11:52Z 200 20fbb646a21d0d709f8965e6257ed42ed277ea2d534191d1d2ad5248bb740b1a https://developer.hashicorp.com/nomad/docs/commands/alloc/logs
+nomad-cli-job-status 2026-12-11T11:52Z 200 e165e45dd0bade21638f399d4894e59978a7b00d3d5ef2cffd6dc34a040dc1f8 https://developer.hashicorp.com/nomad/docs/commands/job/status
+nomad-cli-job-allocs 2026-12-11T11:53Z 200 1587a40294801a9abd50e79aa41fd776b59be9a958c9576107699ca9cee36fa7 https://developer.hashicorp.com/nomad/docs/commands/job/allocs
+nomad-cli-node-status 2026-12-11T11:53Z 200 908bc18ae54d38347df23308ea762061f68ab4bd686fcfaf201d9e008fd9fece https://developer.hashicorp.com/nomad/docs/commands/node/status

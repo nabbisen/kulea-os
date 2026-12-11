@@ -1,0 +1,257 @@
+BdsDxe: loading Boot0005 "OpenBSD" from HD(1,GPT,A678216C-FCE0-4545-A923-D573CF9287C8,0x40,0x82000)/\EFI\OPENBSD\BOOTX64.EFI
+BdsDxe: starting Boot0005 "OpenBSD" from HD(1,GPT,A678216C-FCE0-4545-A923-D573CF9287C8,0x40,0x82000)/\EFI\OPENBSD\BOOTX64.EFI
+probing: pc0 com0 mem[640K 7M 24K 2014M 19M 32K 2048M]
+disk: hd0
+>> OpenBSD/amd64 BOOTX64 3.71
+boot> 
+booting hd0a:/bsd: 23197621+4826136+459968+0+1396736 [2105560+137+1572048+1266956]=0x2138788
+entry point at 0x1001000
+RIGSHA 3f13cdeb5160ea63105350fcd3b86340557e881f739956faf0fb1fac731cc8f3
+RIGSHA 707713ed078a5452f7badba87dd7cdc94b891646cd3c30a3b67449c7fbc1efd7
+RIGSHA a6720d7b5bca6707195ed722c525ccc6fd95b7827dcd2d7f26e3da32e940f784
+RIGSHA b905ba1d0ff3cab163362e4673fc16188ad50a5d5124989a7143aa22a5334a53
+=== guest-build begin
+mode: nomad
+RIGSTEP packages 1796990340
+--- packages
+/etc/installurl before: https://cdn.openbsd.org/pub/OpenBSD
+pkg_add -v nomad: status 0
+pkg_info -I nomad: nomad-2.0.0p0       cluster scheduler
+packing list as the guest shows it (pkg_info -f nomad):
+  | Information for inst:nomad-2.0.0p0
+  | 
+  | Packing-list:
+  | @name nomad-2.0.0p0
+  | @url http://10.0.2.100/pub/OpenBSD/8.0/packages/amd64/nomad-2.0.0p0.tgz
+  | @version 57
+  | @signer openbsd-80-pkg
+  | @digital-signature signify2:2026-10-06T16:24:14Z:external
+  | @option manual-installation
+  | @comment pkgpath=sysutils/nomad ftp=yes
+  | @arch amd64
+  | +DESC
+  | @sha dkfi8ITEix6yuGqd9FSvgjal5IQHUTqhFChMR/IDiTk=
+  | @size 418
+  | @wantlib c.104.0
+  | @wantlib pthread.28.1
+  | @newgroup _nomad:819
+  | @newuser _nomad:819:_nomad::Nomad Agent:/nonexistent:/sbin/nologin
+  | @cwd /usr/local
+  | @rcscript /etc/rc.d/nomad
+  | @sha Hibpo7rgYctM+Kaxquqcyrni2Tq5v+KkY8jopSWkCgI=
+  | @size 175
+  | @ts 1791236898
+  | @bin bin/nomad
+  | @sha pfucPah1BAc0HfRT8PGCzZ2U7j6rCZk2LsDNEJMv6PM=
+  | @size 104453312
+  | @ts 1791236898
+  | share/examples/nomad/
+  | @sample /etc/nomad/
+  | share/examples/nomad/nomad.hcl
+  | @sha wBKCxX+2eJlWD26vD5/zgSSbjMo+ggk5h/D9lysjw+g=
+  | @size 695
+  | @ts 1791236898
+  | @sample /etc/nomad/nomad.hcl
+  | share/examples/nomad/nomad_client.hcl
+  | @sha Dt1p0whSjbx6fneEVugNQFV1MsZo/riuVeU/S9E8dq8=
+  | @size 389
+  | @ts 1791236898
+  | share/examples/nomad/nomad_server.hcl
+  | @sha hXBXejQOQM5rNZOenZoElwS7o42814YbpFyTPtkuWQE=
+  | @size 444
+  | @ts 1791236898
+  | 
+  | 
+account: uid=819(_nomad) gid=819(_nomad) groups=819(_nomad); _nomad:819:819::/nonexistent:/sbin/nologin
+rc script (-rwxr-xr-x  1 root  bin  175 Oct  5 21:48 /etc/rc.d/nomad):
+  | #!/bin/ksh
+  | 
+  | daemon="/usr/local/bin/nomad agent"
+  | daemon_flags="-config /etc/nomad/nomad.hcl"
+  | daemon_user="_nomad"
+  | 
+  | . /etc/rc.d/rc.subr
+  | 
+  | rc_bg=YES
+  | rc_stop_signal=INT
+  | 
+  | rc_cmd $1
+RIGSTEP agents 1796990341
+--- agents
+  | total 16
+  | -rw-r--r--  1 root  wheel   282 Dec 11 11:53 Makefile
+  | -rw-r--r--  1 root  wheel   660 Dec 11 11:53 client.hcl
+  | -rw-r--r--  1 root  wheel   660 Dec 11 11:53 server.hcl
+  | -rw-r--r--  1 root  wheel  1012 Dec 11 11:53 vt032.nomad.hcl
+file server.hcl (SHA-256 a0870517fa2793e55e2e084cbd4ff362d80dd4451e46c06a382d9e8964b8eca6):
+  | # VT-032, step 3, WP-10, item 4: the server agent of the trial of Nomad
+  | # (review of H-001-05, section 7). The server and the client are two
+  | # processes with one configuration file each, on the loopback interface of
+  | # the guest. Keys: the documentation "nomad-config" and
+  | # "nomad-config-server" of evidence/scheduler-docs.txt.
+  | 
+  | name      = "vt032-server"
+  | data_dir  = "/var/nomad/server"
+  | bind_addr = "127.0.0.1"
+  | 
+  | # The default is false: the agent would check for updates on the internet.
+  | disable_update_check = true
+  | 
+  | ports {
+  |   http = 4646
+  |   rpc  = 4647
+  |   serf = 4648
+  | }
+  | 
+  | server {
+  |   enabled          = true
+  |   bootstrap_expect = 1
+  | }
+  | 
+  | client {
+  |   enabled = false
+  | }
+file client.hcl (SHA-256 a172a9ac79ace6d5b8e81434606ae93421b9e80df4fc5806cda9ceb7c01eb92f):
+  | # VT-032, step 3, WP-10, item 4: the client agent of the trial of Nomad,
+  | # the job host. It registers with the server at 127.0.0.1:4647. Its ports
+  | # differ from those of the server, which runs on the same guest. On
+  | # OpenBSD, only the driver raw_exec can run a task, and it is disabled by
+  | # default (documentation "nomad-raw-exec", "nomad-exec").
+  | 
+  | name      = "vt032-client"
+  | data_dir  = "/var/nomad/client"
+  | bind_addr = "127.0.0.1"
+  | 
+  | disable_update_check = true
+  | 
+  | ports {
+  |   http = 4656
+  |   rpc  = 4657
+  |   serf = 4658
+  | }
+  | 
+  | server {
+  |   enabled = false
+  | }
+  | 
+  | client {
+  |   enabled = true
+  |   servers = ["127.0.0.1:4647"]
+  | }
+  | 
+  | plugin "raw_exec" {
+  |   config {
+  |     enabled = true
+  |   }
+  | }
+file vt032.nomad.hcl (SHA-256 dd2dfb948f48cea31581d4546b1631f842335baaca1a3697beabafd4bdc6e58a):
+  | # VT-032, step 3, WP-10, item 4: the batch job of the trial of Nomad. Two
+  | # groups, each with one task that runs one target of the Makefile beside
+  | # this file: "pass" ends with status 0, "fail" with an error (the control,
+  | # design rule 6). No restart and no rescheduling, so that a failure stays
+  | # a failure.
+  | 
+  | job "vt032" {
+  |   datacenters = ["dc1"]
+  |   type        = "batch"
+  | 
+  |   group "pass" {
+  |     restart {
+  |       attempts = 0
+  |       mode     = "fail"
+  |     }
+  |     reschedule {
+  |       attempts  = 0
+  |       unlimited = false
+  |     }
+  |     task "pass" {
+  |       driver = "raw_exec"
+  |       config {
+  |         command = "/usr/bin/make"
+  |         args    = ["-f", "/tmp/rig-nomad/Makefile", "pass"]
+  |       }
+  |     }
+  |   }
+  | 
+  |   group "fail" {
+  |     restart {
+  |       attempts = 0
+  |       mode     = "fail"
+  |     }
+  |     reschedule {
+  |       attempts  = 0
+  |       unlimited = false
+  |     }
+  |     task "fail" {
+  |       driver = "raw_exec"
+  |       config {
+  |         command = "/usr/bin/make"
+  |         args    = ["-f", "/tmp/rig-nomad/Makefile", "fail"]
+  |       }
+  |     }
+  |   }
+  | }
+file Makefile (SHA-256 2a58ecdac444542659e3e37736a3f7d4aa12769a34c9c0a3597f5342ed949395):
+  | # VT-032, step 3, WP-10, item 4: the targets that the job of the trial of
+  | # Nomad runs (vt032.nomad.hcl). Test data.
+  | 
+  | pass:
+  | 	@echo "VT032 target pass: account $$(id -un), uid $$(id -u), directory $$(pwd)"
+  | 
+  | fail:
+  | 	@echo "VT032 target fail: account $$(id -un), uid $$(id -u)"
+  | 	@false
+  | drwx------  4 _nomad  _nomad  512 Dec 11 11:59 /var/nomad
+  | drwx------  2 _nomad  _nomad  512 Dec 11 11:59 /var/nomad/client
+  | drwx------  2 _nomad  _nomad  512 Dec 11 11:59 /var/nomad/server
+nomad node status (after 122 s):
+  | Error querying node status: Get "http://127.0.0.1:4646/v1/nodes": dial tcp 127.0.0.1:4646: connect: connection refused
+processes: server , client 
+  | USER       PID  PPID COMMAND
+  | root         0     0 (swapper)
+RIGSTEP sockets 1796990477
+--- sockets
+sockets after the start:
+  TCP of 127.0.0.1 (netstat -an -f inet -p tcp):
+RIGSTEP job 1796990477
+--- job
+  | Error submitting job: Put "http://127.0.0.1:4646/v1/jobs": dial tcp 127.0.0.1:4646: connect: connection refused
+the job ended within 182 s (or the wait of 180 s ran out)
+sockets after the job:
+  TCP of 127.0.0.1 (netstat -an -f inet -p tcp):
+RIGSTEP result 1796990662
+--- result
+nomad job status vt032:
+  | Error querying job prefix "vt032": Get "http://127.0.0.1:4646/v1/jobs?per_page=20&prefix=vt032": dial tcp 127.0.0.1:4646: connect: connection refused
+the allocations of the job from the HTTP interface of the server (GET /v1/job/vt032/allocations):
+Error querying job prefix "vt032": Get "http://127.0.0.1:4646/v1/jobs?per_page=20&prefix=vt032": dial tcp 127.0.0.1:4646: connect: connection refused
+RIGSTEP stop 1796990662
+--- stop
+nomad processes after the stop: 
+output of the server agent (lines:        1; the first 40 and the last 40):
+  | ==> Failed to parse HTTP advertise address (, 127.0.0.1, 4646, false): Defaulting advertise to localhost is unsafe, please set advertise manually
+  | ...
+  | ==> Failed to parse HTTP advertise address (, 127.0.0.1, 4646, false): Defaulting advertise to localhost is unsafe, please set advertise manually
+output of the client agent (lines:        1; the first 40 and the last 40):
+  | ==> Failed to parse HTTP advertise address (, 127.0.0.1, 4656, false): Defaulting advertise to localhost is unsafe, please set advertise manually
+  | ...
+  | ==> Failed to parse HTTP advertise address (, 127.0.0.1, 4656, false): Defaulting advertise to localhost is unsafe, please set advertise manually
+packet filter log during the trial (tcpdump -n -e -ttt -i pflog0):
+  | tcpdump: WARNING: snaplen raised from 116 to 160
+  | tcpdump: listening on pflog0, link-type PFLOG
+  | 
+  | 0 packets received by filter
+  | 0 packets dropped by kernel
+packets on vio0 during the trial (tcpdump -n -ttt -i vio0):
+  | tcpdump: listening on vio0, link-type EN10MB
+  | Dec 11 12:03:33.090866 fe80::2 > ff02::1: icmp6: router advertisement
+  | 
+  | 1 packets received by filter
+  | 0 packets dropped by kernel
+changes of the guest: /etc/installurl; the package nomad with its account _nomad and
+  /etc/rc.d/nomad and /etc/nomad; /var/nomad; /tmp/rig-nomad and its logs
+  | 6	/var/nomad
+  | 102016	/usr/local/bin/nomad
+RIGSTEP end 1796990674
+--- end
+=== guest-build end 0

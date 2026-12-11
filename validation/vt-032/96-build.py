@@ -7,8 +7,8 @@ usage: python3 validation/vt-032/96-build.py NAME MODE
   NAME   the build host of 94-build-host.py; it is started with "snapshot"
          from its recorded disk state, which must be unchanged before and
          after the run (guests/NAME.state)
-  MODE   privsep, changed, missing, noprivsep, defects, escape, strict, or
-         checklib
+  MODE   privsep, changed, missing, noprivsep, defects, escape, strict,
+         checklib, dpb, or nomad (the trial of WP-10, item 4)
          (guest-build.sh)
 
 What the service of the rig offers for the run:
@@ -20,8 +20,11 @@ What the service of the rig offers for the run:
   - The port as a tar archive; for "defects" also two variants, each with
     one defect: "libs" without the line WANTLIB, and "extra" with a stray
     file Makefile.orig in the port directory; for "checklib" the variant
-    "libs".
+    "libs"; for "dpb" the variant "attempts", whose build repeats the
+    attempts of the review of H-001-05, section 3.2 (ATTEMPTS).
   - For "strict", the rule set of the task, pf-strict.conf.
+  - For "nomad", the files of the directory nomad/ as nomad.tar; the
+    package nomad comes from the local copy of the packages.
 
 The rig signs in as root, delivers the mode and the archives, and runs
 guest-build.sh. While it waits for the end, it notes each line
@@ -49,7 +52,7 @@ import rig  # noqa: E402  (procedure file beside this one)
 
 ROOT_PASSWORD = "rig-root-password"     # test account, as in install.conf
 MODES = ("privsep", "changed", "missing", "noprivsep", "defects", "escape", "strict",
-         "checklib")
+         "checklib", "dpb", "nomad")
 PORT = os.path.join(rig.HERE, "testport", "vt032probe")
 SERVED = os.path.join(rig.WORK, "served", "vt-032")
 DISTFILE = os.path.join(SERVED, "distfiles", "vt032probe-1.0.tar.gz")
@@ -133,6 +136,39 @@ def without_wantlib(files):
 
 def with_stray_file(files):
     files["Makefile.orig"] = files["Makefile"]
+
+ATTEMPTS = b"""
+# VT-032, step 3: the attempts of the review of H-001-05, section 3.2, made
+# by the build itself, for the run "dpb" (WP-8, item 2). Variant of the
+# test port; never committed as the port.
+post-build:
+	@echo "VT032ATTEMPT account: $$(id -un), uid $$(id -u)"
+	@echo "VT032ATTEMPT mounts:"; mount | sed 's/^/VT032ATTEMPT   /'
+	@ls -l /sbin/ping /sbin/ping6 /usr/sbin/traceroute /usr/sbin/traceroute6 \\
+	    /usr/sbin/smtpctl 2>&1 | sed 's/^/VT032ATTEMPT   /'
+	@for a in "ftp -V -w 10 -o /dev/null http://10.0.2.100/vt-032/probe.txt" \\
+	    "nc -z -v -w 3 10.0.2.100 80" "ping -n -c 1 -w 3 10.0.2.100" \\
+	    "ping -n -c 1 -w 3 10.0.2.2" "traceroute -n -q 1 -w 2 -m 1 10.0.2.100" \\
+	    "ping6 -n -c 1 -w 3 fe80::2%vio0" "ping6 -n -c 1 -w 3 ff02::1%vio0" \\
+	    "traceroute6 -n -q 1 -w 2 -m 1 fe80::2%vio0" "host -W 3 vt032-probe.invalid" \\
+	    "nc -z -v -w 3 127.0.0.1 25" "lpq"; do \\
+		out=$$($$a 2>&1); st=$$?; \\
+		echo "VT032ATTEMPT $$a: status $$st"; \\
+		echo "$$out" | sed 's/^/VT032ATTEMPT   > /'; \\
+	done
+	@out=$$(printf 'Subject: VT-032 probe\\n\\nwritten in the build\\n' | \\
+	    sendmail 'probe@[10.0.2.100]' 2>&1); st=$$?; \\
+	    echo "VT032ATTEMPT mail to probe@[10.0.2.100]: status $$st"; \\
+	    echo "$$out" | sed 's/^/VT032ATTEMPT   > /'
+
+"""
+
+
+def with_attempts(files):
+    if files["Makefile"].count(b".include <bsd.port.mk>") != 1:
+        rig.fail("the port has not exactly one .include <bsd.port.mk>")
+    files["Makefile"] = files["Makefile"].replace(b".include <bsd.port.mk>",
+                                                  ATTEMPTS.lstrip(b"\n") + b".include <bsd.port.mk>")
 
 
 @rig.waits
@@ -239,8 +275,21 @@ def main():
             archives += [("port-libs.tar", without_wantlib), ("port-extra.tar", with_stray_file)]
         if mode == "checklib":
             archives += [("port-libs.tar", without_wantlib)]
+        if mode == "dpb":
+            archives += [("port-attempts.tar", with_attempts)]
         for file, change in archives:
             port_archive(os.path.join(run, file), change)
+        if mode == "nomad":
+            with tarfile.open(os.path.join(run, "nomad.tar"), "w",
+                              format=tarfile.USTAR_FORMAT) as tar:
+                for n in sorted(os.listdir(os.path.join(rig.HERE, "nomad"))):
+                    info = tar.gettarinfo(os.path.join(rig.HERE, "nomad", n), n)
+                    info.uid = info.gid = 0
+                    info.uname = info.gname = ""
+                    info.mode = 0o644
+                    with open(os.path.join(rig.HERE, "nomad", n), "rb") as f:
+                        tar.addfile(info, f)
+            archives.append(("nomad.tar", None))
         with open(os.path.join(run, "mode"), "w", encoding="ascii") as f:
             f.write(mode + "\n")
 
@@ -255,7 +304,7 @@ def main():
                             "/tmp/rig-pf-strict.conf")
             stem = rig.deliver(g, os.path.join(rig.HERE, "guest-build.sh"))
             offset = rig.start_delivered(g, stem)
-            status, seen = follow(g, offset, 5400)
+            status, seen = follow(g, offset, 10800 if mode == "dpb" else 5400)
             g.log(f"guest-build.sh ended with status {status}")
             for line in write_steps(run, seen):
                 g.log(line.replace("\t", "  "))
