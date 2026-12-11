@@ -179,25 +179,24 @@ Output of guest-build.sh:
   | ===>  Building package for vt032probe-1.0
   | Create /usr/ports/packages/amd64/all/vt032probe-1.0.tgz
   | Creating package vt032probe-1.0
-  | reading plist|[K[K
-  | checking dependencies|[K[K
-  | checksumming|[K[K
-  | [13C                                                             | 0%[K
-  | [13C*******                                                      | 11%[K
-  | [20C*******                                               | 22%[K
-  | [27C******                                         | 33%[K
-  | [33C*******                                  | 44%[K
-  | [40C*******                           | 56%[K
-  | [47C*******                    | 67%[K
-  | [54C******              | 78%[K
-  | [60C*******       | 89%[K
-  | [67C*******|100%[K
-  | [K
-  | archiving|[K[K
-  | [10C                                                                | 0%[K
-  | [10C****                                                            | 6%[K
-  | [14C************************************************************|100%[K
-  | [KLink to /usr/ports/packages/amd64/ftp/vt032probe-1.0.tgz
+  | reading plist|
+  | checking dependencies|
+  | checksumming|
+  |                                                              | 0%
+  | *******                                                      | 11%
+  | *******                                               | 22%
+  | ******                                         | 33%
+  | *******                                  | 44%
+  | *******                           | 56%
+  | *******                    | 67%
+  | ******              | 78%
+  | *******       | 89%
+  | *******|100%
+  | archiving|
+  |                                                                 | 0%
+  | ****                                                            | 6%
+  | ************************************************************|100%
+  | Link to /usr/ports/packages/amd64/ftp/vt032probe-1.0.tgz
   | make package as tester: status 0
   | owners in /usr/ports/pobj/vt032probe-1.0 (count, owner:group):
   |  129 _pbuild:_pbuild
@@ -257,8 +256,7 @@ Output of guest-build.sh:
   | make port-lib-depends-check as tester: status 0
   | RIGSTEP lib-depends-check 1796982297
   | --- lib-depends-check
-  | Scanning|*****************************************************************|100%[K
-  | [K
+  | Scanning|*****************************************************************|100%
   | Scanning: ok
   | make lib-depends-check as tester: status 0
   | RIGSTEP end 1796982297

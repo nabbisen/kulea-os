@@ -27,7 +27,8 @@ pause of the process group by the guard is not counted (rig.CLOCK), and
 writes the durations to steps.txt of the run. The run is NAME-build-MODE-N.
 
 With --evidence, evidence/build-MODE.txt is written from the last stored
-run of that mode, without a guest.
+run of that mode, without a guest. Terminal sequences and other control
+characters are removed from the output of the guest.
 """
 
 import hashlib
@@ -49,6 +50,8 @@ PORT = os.path.join(rig.HERE, "testport", "vt032probe")
 SERVED = os.path.join(rig.WORK, "served", "vt-032")
 DISTFILE = os.path.join(SERVED, "distfiles", "vt032probe-1.0.tar.gz")
 PROBE = os.path.join(SERVED, "probe.txt")
+ESCAPE = re.compile(r"\x1b\[[0-9;=?]*[A-Za-z]")
+CONTROL = re.compile(r"[\x00-\x08\x0b-\x1f\x7f]")
 STEP = re.compile(rb"RIGSTEP ([a-z-]{1,40}) ([0-9]{1,12})")
 END = re.compile(rb"=== guest-build end ([0-9]{1,3})")
 
@@ -180,7 +183,9 @@ def evidence(name, mode):
         rig.fail(f"no run of {name} in mode {mode}")
     run = os.path.join(rig.WORK, "runs", runs[-1])
     with open(os.path.join(run, "serial.log"), encoding="utf-8", errors="replace") as f:
-        text = f.read().replace("\r", "")
+        # Terminal sequences of the progress displays of the package tools
+        # and other control characters are removed (as 70-evidence.py does).
+        text = CONTROL.sub("", ESCAPE.sub("", f.read().replace("\r", "")))
     if "=== guest-build begin" not in text:
         rig.fail(f"no output of guest-build.sh in {run}")
     part = text[text.rindex("=== guest-build begin"):].split("\n")
