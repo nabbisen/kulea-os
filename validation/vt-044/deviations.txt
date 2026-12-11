@@ -1,0 +1,8 @@
+# VT-044: deviation list (RFC 002, section 5.1; KOS-ARC-02, section 6.1, rule 6).
+#
+# Fields, separated by one tab: path, values, reason, decision.
+# For a path that the reference holds, the entry goes to the comparison of
+# VT-027 unchanged. For another object, values names every attribute of it:
+# type=,mode=,uid=,gid= and for a file size=,sha256=, for a link target=,
+# for a device rdev=. An entry that matches no object fails the procedure.
+# The list is empty: no deviation is registered.

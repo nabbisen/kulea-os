@@ -1,0 +1,87 @@
+The mtree(8) specifications and the objects outside the sets (VT-044, WP-3)
+
+Specifications: etc/mtree/4.4BSD.dist, etc/mtree/special of release/src, equal to the installed files.
+
+judgment	path	specification	stated	measured	agrees
+A4	/	etc/mtree/special:6	type d, mode 0755, owner 0, group 0	type d, mode 0755, owner 0, group 0	yes
+A4	/dev/fd	etc/mtree/special:9	type d, mode 0555, owner 0, group 0	type d, mode 0555, owner 0, group 0	yes
+A4	/dev/kmem	etc/mtree/special:11	type c, mode 0640, owner 0, group 2	type c, mode 0640, owner 0, group 2	yes
+A4	/dev/mem	etc/mtree/special:12	type c, mode 0640, owner 0, group 2	type c, mode 0640, owner 0, group 2	yes
+A4	/etc/fstab	etc/mtree/special:29	type f, mode 0644, owner 0, group 0	type f, mode 0644, owner 0, group 0	yes
+A4	/etc/hosts	etc/mtree/special:34	type f, mode 0644, owner 0, group 0	type f, mode 0644, owner 0, group 0	yes
+A4	/etc/rc.conf.local	etc/mtree/special:84 (optional)	type f, mode 0644, owner 0, group 0	type f, mode 0644, owner 0, group 0	yes
+A4	/etc/resolv.conf	etc/mtree/special:90 (optional)	type f, mode 0644, owner 0, group 0	type f, mode 0644, owner 0, group 0	yes
+A4	/etc/soii.key	etc/mtree/special:99 (optional)	type f, mode 0600, owner 0, group 0	type f, mode 0600, owner 0, group 0	yes
+A4	/etc/ssh/ssh_host_ecdsa_key	etc/mtree/special:103 (optional)	type f, mode 0600, owner 0, group 0	type f, mode 0600, owner 0, group 0	yes
+A4	/etc/ssh/ssh_host_ecdsa_key.pub	etc/mtree/special:104 (optional)	type f, mode 0644, owner 0, group 0	type f, mode 0644, owner 0, group 0	yes
+A4	/etc/ssh/ssh_host_ed25519_key	etc/mtree/special:105 (optional)	type f, mode 0600, owner 0, group 0	type f, mode 0600, owner 0, group 0	yes
+A4	/etc/ssh/ssh_host_ed25519_key.pub	etc/mtree/special:106 (optional)	type f, mode 0644, owner 0, group 0	type f, mode 0644, owner 0, group 0	yes
+A4	/etc/ssh/ssh_host_mldsa44_ed25519_key	etc/mtree/special:109 (optional)	type f, mode 0600, owner 0, group 0	type f, mode 0600, owner 0, group 0	yes
+A4	/etc/ssh/ssh_host_mldsa44_ed25519_key.pub	etc/mtree/special:110 (optional)	type f, mode 0644, owner 0, group 0	type f, mode 0644, owner 0, group 0	yes
+A4	/etc/ssh/ssh_host_rsa_key	etc/mtree/special:111 (optional)	type f, mode 0600, owner 0, group 0	type f, mode 0600, owner 0, group 0	yes
+A4	/etc/ssh/ssh_host_rsa_key.pub	etc/mtree/special:112 (optional)	type f, mode 0644, owner 0, group 0	type f, mode 0644, owner 0, group 0	yes
+A4	/var/db/host.random	etc/mtree/special:179 (optional)	type f, mode 0600, owner 0, group 0	type f, mode 0600, owner 0, group 0	yes
+A4	/var/db/kvm_bsd.db	etc/mtree/special:180	type f, mode 0640, owner 0, group 2	type f, mode 0640, owner 0, group 2	yes
+A4	/var/run/utmp	etc/mtree/special:195	type f, mode 0664, owner 0, group 45	type f, mode 0664, owner 0, group 45	yes
+A3	/	etc/mtree/special:6	type d, mode 0755, owner 0, group 0	type d, mode 0755, owner 0, group 0	yes
+A3	/dev/fd	etc/mtree/special:9	type d, mode 0555, owner 0, group 0	type d, mode 0555, owner 0, group 0	yes
+A3	/dev/kmem	etc/mtree/special:11	type c, mode 0640, owner 0, group 2	type c, mode 0640, owner 0, group 2	yes
+A3	/dev/mem	etc/mtree/special:12	type c, mode 0640, owner 0, group 2	type c, mode 0640, owner 0, group 2	yes
+A3	/etc/fstab	etc/mtree/special:29	type f, mode 0644, owner 0, group 0	type f, mode 0644, owner 0, group 0	yes
+A3	/etc/hosts	etc/mtree/special:34	type f, mode 0644, owner 0, group 0	type f, mode 0644, owner 0, group 0	yes
+A3	/etc/rc.conf.local	etc/mtree/special:84 (optional)	type f, mode 0644, owner 0, group 0	type f, mode 0644, owner 0, group 0	yes
+A3	/etc/resolv.conf	etc/mtree/special:90 (optional)	type f, mode 0644, owner 0, group 0	type f, mode 0644, owner 0, group 0	yes
+A3	/etc/soii.key	etc/mtree/special:99 (optional)	type f, mode 0600, owner 0, group 0	type f, mode 0600, owner 0, group 0	yes
+A3	/etc/ssh/ssh_host_ecdsa_key	etc/mtree/special:103 (optional)	type f, mode 0600, owner 0, group 0	type f, mode 0600, owner 0, group 0	yes
+A3	/etc/ssh/ssh_host_ecdsa_key.pub	etc/mtree/special:104 (optional)	type f, mode 0644, owner 0, group 0	type f, mode 0644, owner 0, group 0	yes
+A3	/etc/ssh/ssh_host_ed25519_key	etc/mtree/special:105 (optional)	type f, mode 0600, owner 0, group 0	type f, mode 0600, owner 0, group 0	yes
+A3	/etc/ssh/ssh_host_ed25519_key.pub	etc/mtree/special:106 (optional)	type f, mode 0644, owner 0, group 0	type f, mode 0644, owner 0, group 0	yes
+A3	/etc/ssh/ssh_host_mldsa44_ed25519_key	etc/mtree/special:109 (optional)	type f, mode 0600, owner 0, group 0	type f, mode 0600, owner 0, group 0	yes
+A3	/etc/ssh/ssh_host_mldsa44_ed25519_key.pub	etc/mtree/special:110 (optional)	type f, mode 0644, owner 0, group 0	type f, mode 0644, owner 0, group 0	yes
+A3	/etc/ssh/ssh_host_rsa_key	etc/mtree/special:111 (optional)	type f, mode 0600, owner 0, group 0	type f, mode 0600, owner 0, group 0	yes
+A3	/etc/ssh/ssh_host_rsa_key.pub	etc/mtree/special:112 (optional)	type f, mode 0644, owner 0, group 0	type f, mode 0644, owner 0, group 0	yes
+A3	/var/db/host.random	etc/mtree/special:179 (optional)	type f, mode 0600, owner 0, group 0	type f, mode 0600, owner 0, group 0	yes
+A3	/var/db/kvm_bsd.db	etc/mtree/special:180	type f, mode 0640, owner 0, group 2	type f, mode 0640, owner 0, group 2	yes
+A3	/var/run/utmp	etc/mtree/special:195	type f, mode 0664, owner 0, group 45	type f, mode 0664, owner 0, group 45	yes
+B3	/	etc/mtree/special:6	type d, mode 0755, owner 0, group 0	type d, mode 0755, owner 0, group 0	yes
+B3	/dev/fd	etc/mtree/special:9	type d, mode 0555, owner 0, group 0	type d, mode 0555, owner 0, group 0	yes
+B3	/dev/kmem	etc/mtree/special:11	type c, mode 0640, owner 0, group 2	type c, mode 0640, owner 0, group 2	yes
+B3	/dev/mem	etc/mtree/special:12	type c, mode 0640, owner 0, group 2	type c, mode 0640, owner 0, group 2	yes
+B3	/etc/fstab	etc/mtree/special:29	type f, mode 0644, owner 0, group 0	type f, mode 0644, owner 0, group 0	yes
+B3	/etc/hosts	etc/mtree/special:34	type f, mode 0644, owner 0, group 0	type f, mode 0644, owner 0, group 0	yes
+B3	/etc/rc.conf.local	etc/mtree/special:84 (optional)	type f, mode 0644, owner 0, group 0	type f, mode 0644, owner 0, group 0	yes
+B3	/etc/resolv.conf	etc/mtree/special:90 (optional)	type f, mode 0644, owner 0, group 0	type f, mode 0644, owner 0, group 0	yes
+B3	/etc/soii.key	etc/mtree/special:99 (optional)	type f, mode 0600, owner 0, group 0	type f, mode 0600, owner 0, group 0	yes
+B3	/etc/ssh/ssh_host_ecdsa_key	etc/mtree/special:103 (optional)	type f, mode 0600, owner 0, group 0	type f, mode 0600, owner 0, group 0	yes
+B3	/etc/ssh/ssh_host_ecdsa_key.pub	etc/mtree/special:104 (optional)	type f, mode 0644, owner 0, group 0	type f, mode 0644, owner 0, group 0	yes
+B3	/etc/ssh/ssh_host_ed25519_key	etc/mtree/special:105 (optional)	type f, mode 0600, owner 0, group 0	type f, mode 0600, owner 0, group 0	yes
+B3	/etc/ssh/ssh_host_ed25519_key.pub	etc/mtree/special:106 (optional)	type f, mode 0644, owner 0, group 0	type f, mode 0644, owner 0, group 0	yes
+B3	/etc/ssh/ssh_host_mldsa44_ed25519_key	etc/mtree/special:109 (optional)	type f, mode 0600, owner 0, group 0	type f, mode 0600, owner 0, group 0	yes
+B3	/etc/ssh/ssh_host_mldsa44_ed25519_key.pub	etc/mtree/special:110 (optional)	type f, mode 0644, owner 0, group 0	type f, mode 0644, owner 0, group 0	yes
+B3	/etc/ssh/ssh_host_rsa_key	etc/mtree/special:111 (optional)	type f, mode 0600, owner 0, group 0	type f, mode 0600, owner 0, group 0	yes
+B3	/etc/ssh/ssh_host_rsa_key.pub	etc/mtree/special:112 (optional)	type f, mode 0644, owner 0, group 0	type f, mode 0644, owner 0, group 0	yes
+B3	/var/db/host.random	etc/mtree/special:179 (optional)	type f, mode 0600, owner 0, group 0	type f, mode 0600, owner 0, group 0	yes
+B3	/var/db/kvm_bsd.db	etc/mtree/special:180	type f, mode 0640, owner 0, group 2	type f, mode 0640, owner 0, group 2	yes
+B3	/var/run/utmp	etc/mtree/special:195	type f, mode 0664, owner 0, group 45	type f, mode 0664, owner 0, group 45	yes
+B2	/	etc/mtree/special:6	type d, mode 0755, owner 0, group 0	type d, mode 0755, owner 0, group 0	yes
+B2	/dev/fd	etc/mtree/special:9	type d, mode 0555, owner 0, group 0	type d, mode 0555, owner 0, group 0	yes
+B2	/dev/kmem	etc/mtree/special:11	type c, mode 0640, owner 0, group 2	type c, mode 0640, owner 0, group 2	yes
+B2	/dev/mem	etc/mtree/special:12	type c, mode 0640, owner 0, group 2	type c, mode 0640, owner 0, group 2	yes
+B2	/etc/fstab	etc/mtree/special:29	type f, mode 0644, owner 0, group 0	type f, mode 0644, owner 0, group 0	yes
+B2	/etc/hosts	etc/mtree/special:34	type f, mode 0644, owner 0, group 0	type f, mode 0644, owner 0, group 0	yes
+B2	/etc/rc.conf.local	etc/mtree/special:84 (optional)	type f, mode 0644, owner 0, group 0	type f, mode 0644, owner 0, group 0	yes
+B2	/etc/resolv.conf	etc/mtree/special:90 (optional)	type f, mode 0644, owner 0, group 0	type f, mode 0644, owner 0, group 0	yes
+B2	/etc/soii.key	etc/mtree/special:99 (optional)	type f, mode 0600, owner 0, group 0	type f, mode 0600, owner 0, group 0	yes
+B2	/etc/ssh/ssh_host_ecdsa_key	etc/mtree/special:103 (optional)	type f, mode 0600, owner 0, group 0	type f, mode 0600, owner 0, group 0	yes
+B2	/etc/ssh/ssh_host_ecdsa_key.pub	etc/mtree/special:104 (optional)	type f, mode 0644, owner 0, group 0	type f, mode 0644, owner 0, group 0	yes
+B2	/etc/ssh/ssh_host_ed25519_key	etc/mtree/special:105 (optional)	type f, mode 0600, owner 0, group 0	type f, mode 0600, owner 0, group 0	yes
+B2	/etc/ssh/ssh_host_ed25519_key.pub	etc/mtree/special:106 (optional)	type f, mode 0644, owner 0, group 0	type f, mode 0644, owner 0, group 0	yes
+B2	/etc/ssh/ssh_host_mldsa44_ed25519_key	etc/mtree/special:109 (optional)	type f, mode 0600, owner 0, group 0	type f, mode 0600, owner 0, group 0	yes
+B2	/etc/ssh/ssh_host_mldsa44_ed25519_key.pub	etc/mtree/special:110 (optional)	type f, mode 0644, owner 0, group 0	type f, mode 0644, owner 0, group 0	yes
+B2	/etc/ssh/ssh_host_rsa_key	etc/mtree/special:111 (optional)	type f, mode 0600, owner 0, group 0	type f, mode 0600, owner 0, group 0	yes
+B2	/etc/ssh/ssh_host_rsa_key.pub	etc/mtree/special:112 (optional)	type f, mode 0644, owner 0, group 0	type f, mode 0644, owner 0, group 0	yes
+B2	/var/db/host.random	etc/mtree/special:179 (optional)	type f, mode 0600, owner 0, group 0	type f, mode 0600, owner 0, group 0	yes
+B2	/var/db/kvm_bsd.db	etc/mtree/special:180	type f, mode 0640, owner 0, group 2	type f, mode 0640, owner 0, group 2	yes
+B2	/var/run/utmp	etc/mtree/special:195	type f, mode 0664, owner 0, group 45	type f, mode 0664, owner 0, group 45	yes
+
+Result: every attribute that a specification states agrees
