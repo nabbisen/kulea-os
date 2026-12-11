@@ -1,0 +1,57 @@
+The build host and the ports tree (VT-032, step 3, WP-1, E-1)
+
+Guest vt032-build: a copy of vt032-g-installed, made by 76-copy.py.
+Run vt032-build-ports, without snapshot. guest-ports.sh, as root in the guest, between
+the markers. RIGSTEP lines carry the time of the guest in seconds since 1970.
+
+Requests of the guest to the service of the rig (status, request):
+  200 GET /rig/guest-ports.sh HTTP/1.1
+  200 GET /pub/OpenBSD/8.0/SHA256.sig HTTP/1.1
+  200 GET /pub/OpenBSD/8.0/ports.tar.gz HTTP/1.1
+
+Output of the guest:
+  | === guest-ports begin
+  | --- free space before
+  | RIGSTEP free space before 1796981297
+  | Filesystem  1K-blocks      Used     Avail Capacity  Mounted on
+  | /dev/sd0f     4071582   1675774   2192230    44%    /usr
+  | /dev/sd0d     2189102        20   2079628     1%    /tmp
+  | --- retrieval
+  | RIGSTEP retrieval 1796981297
+  | total 115300
+  | -rw-r--r--  1 root  wheel       861 Dec 11 09:28 SHA256.sig
+  | -rw-r--r--  1 root  wheel  58966256 Dec 11 09:28 ports.tar.gz
+  | --- verification
+  | RIGSTEP verification 1796981297
+  | key: /etc/signify/openbsd-80-base.pub, RWSMSt0erHTctUxq2JDAgQRo64ztikp8JvQeiSPte3NZ0Geou0TkTEiE
+  | Signature Verified
+  | ports.tar.gz: OK
+  | --- unpacking
+  | RIGSTEP unpacking 1796981297
+  | --- the tree
+  | RIGSTEP the tree 1796981329
+  | place: /usr/ports
+  | size in KB (du -sk): 741948
+  | files: 175403, directories: 51750, other objects: 0
+  | owners and groups (count, owner:group):
+  | 227153 root:wheel
+  | objects that others cannot read: 0
+  | directories that others cannot search: 0
+  | objects that others can write: 0
+  | drwxr-xr-x  47 root  wheel  1024 Oct  7 03:09 /usr/ports
+  | drwxr-xr-x  10 root  wheel   512 Oct  7 03:08 /usr/ports/infrastructure
+  | drwxr-xr-x   3 root  wheel   512 Sep 28 15:25 /usr/ports/infrastructure/mk
+  | -rwxr-xr-x  1 root  wheel   8840 Aug 14  2023 /usr/ports/infrastructure/bin/dpb
+  | -rwxr-xr-x  1 root  wheel  48339 Apr 16  2026 /usr/ports/infrastructure/bin/portcheck
+  | -rwxr-xr-x  1 root  wheel  28570 Aug 27  2025 /usr/ports/infrastructure/bin/proot
+  | mystuff: ls: /usr/ports/mystuff: No such file or directory
+  | --- free space after
+  | RIGSTEP free space after 1796981358
+  | Filesystem  1K-blocks      Used     Avail Capacity  Mounted on
+  | /dev/sd0f     4071582   2417722   1450282    63%    /usr
+  | /dev/sd0d     2189102     57672   2021976     3%    /tmp
+  | === guest-ports end 0
+
+The recorded disk state (guests/vt032-build.state):
+  recorded vt032-build.qcow2 d3124cf3576da284c9a186f30e5319272120023aa5b9fab84bc6a193b6a08e0e
+  recorded vt032-build.vars.fd 1ac493e4a3ec170062b069195f0910f3dbbab8e3dbfaec7df29d94c3ad2e2a74

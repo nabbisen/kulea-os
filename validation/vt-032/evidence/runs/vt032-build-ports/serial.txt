@@ -1,0 +1,50 @@
+BdsDxe: loading Boot0005 "OpenBSD" from HD(1,GPT,A678216C-FCE0-4545-A923-D573CF9287C8,0x40,0x82000)/\EFI\OPENBSD\BOOTX64.EFI
+BdsDxe: starting Boot0005 "OpenBSD" from HD(1,GPT,A678216C-FCE0-4545-A923-D573CF9287C8,0x40,0x82000)/\EFI\OPENBSD\BOOTX64.EFI
+probing: pc0 com0 mem[640K 7M 24K 2014M 19M 32K 2048M]
+disk: hd0
+>> OpenBSD/amd64 BOOTX64 3.71
+boot> 
+booting hd0a:/bsd: 23201717+4826129+459968+0+1392640 [2098860+137+1572048+1266956]=0x2136d60
+entry point at 0x1001000
+RIGSHA c93cc1710f5a8891fd78c58cfc87d3c4041114ac5f9574b4242137717f3c1f84
+=== guest-ports begin
+--- free space before
+RIGSTEP free space before 1796981297
+Filesystem  1K-blocks      Used     Avail Capacity  Mounted on
+/dev/sd0f     4071582   1675774   2192230    44%    /usr
+/dev/sd0d     2189102        20   2079628     1%    /tmp
+--- retrieval
+RIGSTEP retrieval 1796981297
+total 115300
+-rw-r--r--  1 root  wheel       861 Dec 11 09:28 SHA256.sig
+-rw-r--r--  1 root  wheel  58966256 Dec 11 09:28 ports.tar.gz
+--- verification
+RIGSTEP verification 1796981297
+key: /etc/signify/openbsd-80-base.pub, RWSMSt0erHTctUxq2JDAgQRo64ztikp8JvQeiSPte3NZ0Geou0TkTEiE
+Signature Verified
+ports.tar.gz: OK
+--- unpacking
+RIGSTEP unpacking 1796981297
+--- the tree
+RIGSTEP the tree 1796981329
+place: /usr/ports
+size in KB (du -sk): 741948
+files: 175403, directories: 51750, other objects: 0
+owners and groups (count, owner:group):
+227153 root:wheel
+objects that others cannot read: 0
+directories that others cannot search: 0
+objects that others can write: 0
+drwxr-xr-x  47 root  wheel  1024 Oct  7 03:09 /usr/ports
+drwxr-xr-x  10 root  wheel   512 Oct  7 03:08 /usr/ports/infrastructure
+drwxr-xr-x   3 root  wheel   512 Sep 28 15:25 /usr/ports/infrastructure/mk
+-rwxr-xr-x  1 root  wheel   8840 Aug 14  2023 /usr/ports/infrastructure/bin/dpb
+-rwxr-xr-x  1 root  wheel  48339 Apr 16  2026 /usr/ports/infrastructure/bin/portcheck
+-rwxr-xr-x  1 root  wheel  28570 Aug 27  2025 /usr/ports/infrastructure/bin/proot
+mystuff: ls: /usr/ports/mystuff: No such file or directory
+--- free space after
+RIGSTEP free space after 1796981358
+Filesystem  1K-blocks      Used     Avail Capacity  Mounted on
+/dev/sd0f     4071582   2417722   1450282    63%    /usr
+/dev/sd0d     2189102     57672   2021976     3%    /tmp
+=== guest-ports end 0
