@@ -1,0 +1,43 @@
+     0.0s  QEMU started: 30-guest.sh RUNDIR DISK snapshot
+     1.2s  event RTC_CHANGE {"offset": 0, "qom-path": "/machine/unattached/device[4]/rtc"}
+    15.3s  event NIC_RX_FILTER_CHANGED {"path": "/machine/peripheral-anon/device[3]/virtio-backend"}
+    46.4s  display unchanged since 26.3s: login prompt
+    46.4s  keys: 'root\n'
+    48.8s  keys: '(password of root)'
+    55.3s  program build-mode offered, SHA-256 d47e99538f22ca5ab169d2489acc9be2a698fe57f363ad9b096fe81ad73691d5
+    55.3s  keys: 'ftp -Vo /tmp/rig-mode http://10.0.2.100/rig/build-mode&&echo RIGSHA $(sha256 -q /tmp/rig-mode)>/dev/cua00\n'
+    65.8s  checksum of build-mode in the guest agrees
+    65.8s  program port.tar offered, SHA-256 383d99b30ea052bb40bfca82b5403afe21c1815505d8490cdc6d548eefbb6b94
+    65.8s  keys: 'ftp -Vo /tmp/rig-port.tar http://10.0.2.100/rig/port.tar&&echo RIGSHA $(sha256 -q /tmp/rig-port.tar)>/dev/cua00\n'
+    76.8s  checksum of port.tar in the guest agrees
+    76.8s  program port-libs.tar offered, SHA-256 be5c8ef7abb87a66a9a4d384d07d3a2c5e72169a02b600de25a12a9d2757cfac
+    76.8s  keys: 'ftp -Vo /tmp/rig-port-libs.tar http://10.0.2.100/rig/port-libs.tar&&echo RIGSHA $(sha256 -q /tmp/rig-port-libs.tar)>/dev/cua00\n'
+    89.0s  checksum of port-libs.tar in the guest agrees
+    89.0s  program port-extra.tar offered, SHA-256 91fbb583d3809894b1fd904f72e0f7428bb5aeb617c068450ac7516016bba8a8
+    89.0s  keys: 'ftp -Vo /tmp/rig-port-extra.tar http://10.0.2.100/rig/port-extra.tar&&echo RIGSHA $(sha256 -q /tmp/rig-port-extra.tar)>/dev/cua00\n'
+   101.5s  checksum of port-extra.tar in the guest agrees
+   101.5s  program guest-build.sh offered, SHA-256 0f7e602e03828f1c08b83043cf693ee6c37b91e70abb0c30ed8385f189e9ff0f
+   101.5s  keys: 'ftp -Vo /tmp/rig.sh http://10.0.2.100/rig/guest-build.sh&&echo RIGSHA $(sha256 -q /tmp/rig.sh)>/dev/cua00\n'
+   112.0s  checksum of guest-build.sh in the guest agrees
+   112.0s  keys: 'sh /tmp/rig.sh\n'
+   113.2s  step setup
+   114.2s  step portcheck
+   114.2s  step lib-depends-check
+   114.2s  step portcheck
+   115.2s  step lib-depends-check
+   115.2s  step portcheck
+   115.2s  step lib-depends-check
+   116.2s  step end
+   116.2s  guest-build.sh ended with status 0
+   116.2s  step  guest seconds  rig seconds  pauses of the guard during the step
+   116.2s  setup  0  1  0
+   116.2s  portcheck  1  0  0
+   116.2s  lib-depends-check  0  0  0
+   116.2s  portcheck  0  1  0
+   116.2s  lib-depends-check  1  0  0
+   116.2s  portcheck  0  0  0
+   116.2s  lib-depends-check  1  1  0
+   116.2s  event POWERDOWN {}
+   128.6s  event RTC_CHANGE {"offset": -1, "qom-path": "/machine/unattached/device[4]/rtc"}
+   129.1s  event SHUTDOWN {"guest": true, "reason": "guest-shutdown"}
+   129.1s  QEMU ended

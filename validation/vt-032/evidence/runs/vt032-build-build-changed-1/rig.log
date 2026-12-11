@@ -1,0 +1,31 @@
+     0.0s  QEMU started: 30-guest.sh RUNDIR DISK snapshot
+     1.2s  event RTC_CHANGE {"offset": -1, "qom-path": "/machine/unattached/device[4]/rtc"}
+    15.3s  event NIC_RX_FILTER_CHANGED {"path": "/machine/peripheral-anon/device[3]/virtio-backend"}
+    46.5s  display unchanged since 26.3s: login prompt
+    46.5s  keys: 'root\n'
+    48.9s  keys: '(password of root)'
+    55.3s  program build-mode offered, SHA-256 7f8b1dfc466b6249f06cbe55c9174df2578e7754da793fded244ef5cba2a38f1
+    55.3s  keys: 'ftp -Vo /tmp/rig-mode http://10.0.2.100/rig/build-mode&&echo RIGSHA $(sha256 -q /tmp/rig-mode)>/dev/cua00\n'
+    65.9s  checksum of build-mode in the guest agrees
+    65.9s  program port.tar offered, SHA-256 7b4c44197a94fbac610a8c04972248cb8d93e70994dc081e6ed4fa3d0a7bd473
+    65.9s  keys: 'ftp -Vo /tmp/rig-port.tar http://10.0.2.100/rig/port.tar&&echo RIGSHA $(sha256 -q /tmp/rig-port.tar)>/dev/cua00\n'
+    76.9s  checksum of port.tar in the guest agrees
+    76.9s  program guest-build.sh offered, SHA-256 0f7e602e03828f1c08b83043cf693ee6c37b91e70abb0c30ed8385f189e9ff0f
+    76.9s  keys: 'ftp -Vo /tmp/rig.sh http://10.0.2.100/rig/guest-build.sh&&echo RIGSHA $(sha256 -q /tmp/rig.sh)>/dev/cua00\n'
+    87.4s  checksum of guest-build.sh in the guest agrees
+    87.4s  keys: 'sh /tmp/rig.sh\n'
+    88.6s  step setup
+    89.6s  step fetch
+    89.6s  step checksum
+    89.6s  step build
+    89.6s  step end
+    89.6s  guest-build.sh ended with status 0
+    89.6s  step  guest seconds  rig seconds  pauses of the guard during the step
+    89.6s  setup  0  1  0
+    89.6s  fetch  0  0  0
+    89.6s  checksum  0  0  0
+    89.6s  build  0  0  0
+    89.6s  event POWERDOWN {}
+   101.9s  event RTC_CHANGE {"offset": -1, "qom-path": "/machine/unattached/device[4]/rtc"}
+   102.4s  event SHUTDOWN {"guest": true, "reason": "guest-shutdown"}
+   102.5s  QEMU ended

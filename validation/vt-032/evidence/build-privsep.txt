@@ -1,0 +1,266 @@
+A build of the test port, mode privsep (VT-032, step 3)
+
+Run vt032-build-build-privsep-3: guest vt032-build, started with snapshot from its recorded disk state.
+What the run offered and checked:
+  disk state before the run: recorded vt032-build.qcow2 d3124cf3576da284c9a186f30e5319272120023aa5b9fab84bc6a193b6a08e0e
+  disk state before the run: recorded vt032-build.vars.fd 1ac493e4a3ec170062b069195f0910f3dbbab8e3dbfaec7df29d94c3ad2e2a74
+  offered: the distribution file of 95-distfile.py
+  disk state after the run: recorded vt032-build.qcow2 d3124cf3576da284c9a186f30e5319272120023aa5b9fab84bc6a193b6a08e0e
+  disk state after the run: recorded vt032-build.vars.fd 1ac493e4a3ec170062b069195f0910f3dbbab8e3dbfaec7df29d94c3ad2e2a74
+
+Durations of the steps in seconds: from the line RIGSTEP of the step to the
+line of the next one. Guest: the clock of the guest. Rig: the time of the rig,
+noted when the rig read the line (every second), without the pauses of the guard.
+  step	guest seconds	rig seconds	pauses of the guard during the step
+  setup	0	1	0
+  network	6	6	0
+  fetch	0	0	0
+  checksum	0	0	0
+  extract	0	0	0
+  build	0	0	0
+  test	0	0	0
+  fake	1	0	0
+  package	0	1	0
+  install	0	0	0
+  program	0	0	0
+  uninstall	0	0	0
+  portcheck	0	0	0
+  port-lib-depends-check	1	0	0
+  lib-depends-check	0	1	0
+
+Requests of the guest to the service of the rig (status, request):
+  200 GET /rig/build-mode HTTP/1.1
+  200 GET /rig/port.tar HTTP/1.1
+  200 GET /rig/guest-build.sh HTTP/1.1
+  200 GET /vt-032/probe.txt HTTP/1.1
+  200 GET /vt-032/probe.txt HTTP/1.1
+  200 GET /vt-032/distfiles/vt032probe-1.0.tar.gz HTTP/1.1
+
+Output of guest-build.sh:
+  | === guest-build begin
+  | mode: privsep
+  | RIGSTEP setup 1796982289
+  | --- setup
+  | before the change:
+  | ls: /etc/doas.conf: No such file or directory
+  | ls: /etc/mk.conf: No such file or directory
+  | ls: /usr/ports/distfiles: No such file or directory
+  | ls: /usr/ports/mystuff: No such file or directory
+  | ls: /usr/ports/packages: No such file or directory
+  | ls: /usr/ports/plist: No such file or directory
+  | ls: /usr/ports/pobj: No such file or directory
+  | give /usr/ports/distfiles to _pfetch:_pfetch (but not build-stats)
+  | give /usr/ports/pobj/locks to _pbuild:_pbuild
+  | give /usr/ports/packages to _pbuild:_pbuild
+  | give /usr/ports/packages/amd64 to _pbuild:_pbuild
+  | give /usr/ports/bulk/amd64 to _pbuild:_pbuild
+  | give /usr/ports/update/amd64 to _pbuild:_pbuild
+  | give /usr/ports/plist to _pbuild:_pbuild
+  | give /usr/ports/pobj to _pbuild:_pbuild
+  | give /usr/ports/packages/amd64/cache/ to _pfetch:_pfetch
+  | after the change:
+  | -rw-r--r--  1 root  wheel  50 Dec 11 09:44 /etc/mk.conf
+  |   | PORTS_PRIVSEP=Yes
+  |   | PROGRESS_METER=No
+  |   | SITE_OPENBSD=
+  | -rw-r--r--  1 root  wheel  213 Dec 11 09:44 /etc/doas.conf
+  |   | permit nopass keepenv tester as _pbuild
+  |   | permit nopass keepenv tester as _pfetch
+  |   | permit nopass setenv { TRUSTED_PKG_PATH } tester as root cmd /usr/sbin/pkg_add
+  |   | permit nopass tester as root cmd /usr/sbin/pkg_delete
+  | drwxr-xr-x  3 root     wheel    512 Dec 11 09:44 /usr/ports/bulk
+  | drwxr-xr-x  2 _pfetch  _pfetch  512 Dec 11 09:44 /usr/ports/distfiles
+  | drwxr-xr-x  3 root     wheel    512 Dec 11 09:44 /usr/ports/mystuff
+  | drwxr-xr-x  3 root     wheel    512 Dec 11 09:44 /usr/ports/mystuff/misc
+  | drwxr-xr-x  3 _pbuild  _pbuild  512 Dec 11 09:44 /usr/ports/packages
+  | drwxr-xr-x  3 _pbuild  _pbuild  512 Dec 11 09:44 /usr/ports/packages/amd64
+  | drwxr-xr-x  2 _pbuild  _pbuild  512 Dec 11 09:44 /usr/ports/plist
+  | drwxr-xr-x  3 _pbuild  _pbuild  512 Dec 11 09:44 /usr/ports/pobj
+  | drwxr-xr-x  2 _pbuild  _pbuild  512 Dec 11 09:44 /usr/ports/pobj/locks
+  | drwxr-xr-x  3 root     wheel    512 Dec 11 09:44 /usr/ports/update
+  | /usr/ports/mystuff/misc:
+  | total 4
+  | drwxr-xr-x  3 root  wheel  512 Dec 11 09:43 vt032probe
+  | /usr/ports/mystuff/misc/vt032probe:
+  | total 12
+  | -rw-r--r--  1 root  wheel  680 Dec 11 09:43 Makefile
+  | -rw-r--r--  1 root  wheel  113 Dec 11 09:43 distinfo
+  | drwxr-xr-x  2 root  wheel  512 Dec 11 09:43 pkg
+  | /usr/ports/mystuff/misc/vt032probe/pkg:
+  | total 8
+  | -rw-r--r--  1 root  wheel  218 Dec 11 09:43 DESCR
+  | -rw-r--r--  1 root  wheel   20 Dec 11 09:43 PLIST
+  | what the framework reports, as tester:
+  | Yes
+  | _pfetch
+  | _pbuild
+  | doas
+  | /usr/ports/distfiles
+  | /usr/ports/pobj
+  | /usr/ports/packages
+  | /usr/ports/plist
+  | RIGSTEP network 1796982289
+  | --- network
+  | pf: Status: Enabled for 0 days 00:01:14              Debug: err
+  | SHA-256 of /etc/pf.conf: 479bf4f96743322aa7aa914ca0fcaa993347da9fc7bb210c87a8cd7272a3cbaf
+  | the loaded rules (pfctl -s rules):
+  |   | block return all
+  |   | pass all flags S/SA
+  |   | block return in on ! lo0 proto tcp from any to any port 6000:6010
+  |   | block return out log proto tcp all user = 55
+  |   | block return out log proto udp all user = 55
+  | pflogd: 5454 pflogd 45911 pflogd 
+  | retrieval of http://10.0.2.100/vt-032/probe.txt as root (uid 0): status 0 
+  | retrieval of http://10.0.2.100/vt-032/probe.txt as _pfetch (uid 56): status 0 
+  | retrieval of http://10.0.2.100/vt-032/probe.txt as _pbuild (uid 55): status 1, ftp: connect: Permission denied 
+  | packet filter log during the retrievals (tcpdump -n -e -ttt -i pflog0):
+  |   | tcpdump: WARNING: snaplen raised from 116 to 160
+  |   | tcpdump: listening on pflog0, link-type PFLOG
+  |   | Dec 11 09:44:52.345038 rule 3/(match) block out on vio0: 10.0.2.15.9720 > 10.0.2.100.80: S 874745835:874745835(0) win 16384 <mss 1460,nop,nop,sackOK,nop,wscale 6,nop,nop,timestamp 2414323359[|tcp]> (DF)
+  |   | 
+  |   | 1 packets received by filter
+  |   | 0 packets dropped by kernel
+  | RIGSTEP fetch 1796982295
+  | --- fetch
+  | ===>  Checking files for vt032probe-1.0
+  | >> Fetch http://10.0.2.100/vt-032/distfiles/vt032probe-1.0.tar.gz
+  | make fetch as tester: status 0
+  | -rw-r--r--  1 56  56  850 Dec 11 09:44 /usr/ports/distfiles/vt032probe-1.0.tar.gz
+  | owner of the distribution file: _pfetch:_pfetch
+  | RIGSTEP checksum 1796982295
+  | --- checksum
+  | ===>  Checking files for vt032probe-1.0
+  | `/usr/ports/distfiles/vt032probe-1.0.tar.gz' is up to date.
+  | >> (SHA256) all files: OK
+  | make checksum as tester: status 0
+  | RIGSTEP extract 1796982295
+  | --- extract
+  | ===> Building from scratch vt032probe-1.0
+  | ===>  Checking files for vt032probe-1.0
+  | `/usr/ports/distfiles/vt032probe-1.0.tar.gz' is up to date.
+  | >> (SHA256) all files: OK
+  | ===>  Verifying specs:  c
+  | ===>  found c.104.0
+  | ===>  Extracting for vt032probe-1.0
+  | make extract as tester: status 0
+  | owners in /usr/ports/pobj/vt032probe-1.0 (count, owner:group):
+  |   27 _pbuild:_pbuild
+  | RIGSTEP build 1796982295
+  | --- build
+  | ===>  Patching for vt032probe-1.0
+  | ===>  Compiler link: clang -> /usr/bin/clang
+  | ===>  Compiler link: clang++ -> /usr/bin/clang++
+  | ===>  Compiler link: cc -> /usr/bin/cc
+  | ===>  Compiler link: c++ -> /usr/bin/c++
+  | ===>  Generating configure for vt032probe-1.0
+  | ===>  Configuring for vt032probe-1.0
+  | ===>  Building for vt032probe-1.0
+  | VT032PROBE account: _pbuild, uid 55
+  | VT032PROBE retrieval: failed with status 1: ftp: connect: Permission denied 
+  | cc -O2 -pipe -o vt032probe vt032probe.c
+  | make build as tester: status 0
+  | owners in /usr/ports/pobj/vt032probe-1.0 (count, owner:group):
+  |   37 _pbuild:_pbuild
+  | RIGSTEP test 1796982295
+  | --- test
+  | ===>  Regression tests for vt032probe-1.0
+  | VT032PROBE test: passed
+  | make test as tester: status 0
+  | RIGSTEP fake 1796982295
+  | --- fake
+  | ===>  Faking installation for vt032probe-1.0
+  | /usr/ports/pobj/vt032probe-1.0/bin/install -c -s -m 755 /usr/ports/pobj/vt032probe-1.0/vt032probe-1.0/vt032probe /usr/ports/pobj/vt032probe-1.0/fake-amd64/usr/local/bin/
+  | make fake as tester: status 0
+  | owners in /usr/ports/pobj/vt032probe-1.0 (count, owner:group):
+  |  129 _pbuild:_pbuild
+  | RIGSTEP package 1796982296
+  | --- package
+  | `/usr/ports/pobj/vt032probe-1.0/fake-amd64/.fake_done' is up to date.
+  | ===>  Building package for vt032probe-1.0
+  | Create /usr/ports/packages/amd64/all/vt032probe-1.0.tgz
+  | Creating package vt032probe-1.0
+  | reading plist|[K[K
+  | checking dependencies|[K[K
+  | checksumming|[K[K
+  | [13C                                                             | 0%[K
+  | [13C*******                                                      | 11%[K
+  | [20C*******                                               | 22%[K
+  | [27C******                                         | 33%[K
+  | [33C*******                                  | 44%[K
+  | [40C*******                           | 56%[K
+  | [47C*******                    | 67%[K
+  | [54C******              | 78%[K
+  | [60C*******       | 89%[K
+  | [67C*******|100%[K
+  | [K
+  | archiving|[K[K
+  | [10C                                                                | 0%[K
+  | [10C****                                                            | 6%[K
+  | [14C************************************************************|100%[K
+  | [KLink to /usr/ports/packages/amd64/ftp/vt032probe-1.0.tgz
+  | make package as tester: status 0
+  | owners in /usr/ports/pobj/vt032probe-1.0 (count, owner:group):
+  |  129 _pbuild:_pbuild
+  | -rw-r--r--  2 _pbuild  _pbuild  2437 Dec 11 09:44 /usr/ports/packages/amd64/all/vt032probe-1.0.tgz
+  | owner of the package file: _pbuild:_pbuild
+  | RIGSTEP install 1796982296
+  | --- install
+  | ===>  Verifying specs: c
+  | ===>  found c.104.0
+  | ===>  Installing vt032probe-1.0 from /usr/ports/packages/amd64/all/
+  | doas: Operation not permitted
+  | *** Error 1 in target '/var/db/pkg/vt032probe-1.0/+CONTENTS' (ignored)
+  | make install as tester: status 0
+  | RIGSTEP program 1796982296
+  | --- program
+  | vt032probe 1.0: test program of VT-032
+  | status of the program: 0
+  | files of the installed package (pkg_info -L):
+  |   | Information for inst:vt032probe-1.0
+  |   | 
+  |   | Files:
+  |   | /usr/local/bin/vt032probe
+  |   | 
+  |   | 
+  | packing list in the package (+CONTENTS):
+  |   | @name vt032probe-1.0
+  |   | @version 18
+  |   | @comment pkgpath=misc/vt032probe ftp=yes
+  |   | @arch amd64
+  |   | +DESC
+  |   | @sha +ivg3BP7jk4pjZDpSirPbIaDYoJ0KrMwpmLzuJ+r9ho=
+  |   | @size 325
+  |   | @wantlib c.104.0
+  |   | @cwd /usr/local
+  |   | @bin bin/vt032probe
+  |   | @sha HvJoCzA5vQMayMYpwE85C4WY4NATuJEgOO/z0+7bSzc=
+  |   | @size 5240
+  |   | @ts 1796982296
+  | lines @digital-signature in +CONTENTS: 0
+  | pkg_info -I of the package file: file:/usr/ports/packages/amd64/all/vt032probe-1.0.tgz: unsigned package
+  | Can't find /usr/ports/packages/amd64/all/vt032probe-1.0.tgz
+  | members of the package file:
+  |   | -r--r--r--  1 root     wheel          281 Dec 11 09:44 +CONTENTS
+  |   | -r--r--r--  1 root     wheel          325 Dec 11 09:44 +DESC
+  |   | -rwxr-xr-x  1 root     bin           5240 Jan  1  1970 bin/vt032probe
+  | RIGSTEP uninstall 1796982296
+  | --- uninstall
+  | ===> Deinstalling for vt032probe-1.0
+  | make uninstall as tester: status 0
+  | after the removal: ls: /usr/local/bin/vt032probe: No such file or directory; pkg_info: none
+  | RIGSTEP portcheck 1796982296
+  | --- portcheck
+  | misc/vt032probe
+  | portcheck: status 0
+  | RIGSTEP port-lib-depends-check 1796982296
+  | --- port-lib-depends-check
+  | make port-lib-depends-check as tester: status 0
+  | RIGSTEP lib-depends-check 1796982297
+  | --- lib-depends-check
+  | Scanning|*****************************************************************|100%[K
+  | [K
+  | Scanning: ok
+  | make lib-depends-check as tester: status 0
+  | RIGSTEP end 1796982297
+  | --- end
+  | === guest-build end 0

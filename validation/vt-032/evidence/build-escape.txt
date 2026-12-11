@@ -1,0 +1,115 @@
+A build of the test port, mode escape (VT-032, step 3)
+
+Run vt032-build-build-escape-1: guest vt032-build, started with snapshot from its recorded disk state.
+What the run offered and checked:
+  disk state before the run: recorded vt032-build.qcow2 d3124cf3576da284c9a186f30e5319272120023aa5b9fab84bc6a193b6a08e0e
+  disk state before the run: recorded vt032-build.vars.fd 1ac493e4a3ec170062b069195f0910f3dbbab8e3dbfaec7df29d94c3ad2e2a74
+  offered: the distribution file of 95-distfile.py
+  disk state after the run: recorded vt032-build.qcow2 d3124cf3576da284c9a186f30e5319272120023aa5b9fab84bc6a193b6a08e0e
+  disk state after the run: recorded vt032-build.vars.fd 1ac493e4a3ec170062b069195f0910f3dbbab8e3dbfaec7df29d94c3ad2e2a74
+
+Durations of the steps in seconds: from the line RIGSTEP of the step to the
+line of the next one. Guest: the clock of the guest. Rig: the time of the rig,
+noted when the rig read the line (every second), without the pauses of the guard.
+  step	guest seconds	rig seconds	pauses of the guard during the step
+  escape	53	54	0
+
+Requests of the guest to the service of the rig (status, request):
+  200 GET /rig/build-mode HTTP/1.1
+  200 GET /rig/port.tar HTTP/1.1
+  200 GET /rig/guest-build.sh HTTP/1.1
+  400 
+
+Output of guest-build.sh:
+  | === guest-build begin
+  | mode: escape
+  | RIGSTEP escape 1796982850
+  | --- escape
+  | nameserver of the guest: 
+  | ICMP echo to 10.0.2.100, as _pfetch: status 1
+  |   > PING 10.0.2.100 (10.0.2.100): 56 data bytes
+  |   > 
+  |   > --- 10.0.2.100 ping statistics ---
+  |   > 1 packets transmitted, 0 packets received, 100.0% packet loss
+  | ICMP echo to 10.0.2.2, as _pfetch: status 0
+  |   > PING 10.0.2.2 (10.0.2.2): 56 data bytes
+  |   > 64 bytes from 10.0.2.2: icmp_seq=0 ttl=255 time=0.194 ms
+  |   > 
+  |   > --- 10.0.2.2 ping statistics ---
+  |   > 1 packets transmitted, 1 packets received, 0.0% packet loss
+  |   > round-trip min/avg/max/std-dev = 0.194/0.194/0.194/0.000 ms
+  | UDP probe of traceroute to 10.0.2.100, as _pfetch: status 0
+  |   > traceroute to 10.0.2.100 (10.0.2.100), 1 hops max, 40 byte packets
+  |   >  1  *
+  | name lookup of vt032-probe.invalid, as _pfetch: status 1
+  |   > ;; connection timed out; no servers could be reached
+  | TCP to 10.0.2.100 port 80 with nc, as _pfetch: status 0
+  |   > Connection to 10.0.2.100 80 port [tcp/www] succeeded!
+  | TCP to 127.0.0.1 port 25 (smtpd), as _pfetch: status 0
+  |   > Connection to 127.0.0.1 25 port [tcp/smtp] succeeded!
+  | ICMP echo to 10.0.2.100, as _pbuild: status 1
+  |   > PING 10.0.2.100 (10.0.2.100): 56 data bytes
+  |   > 
+  |   > --- 10.0.2.100 ping statistics ---
+  |   > 1 packets transmitted, 0 packets received, 100.0% packet loss
+  | ICMP echo to 10.0.2.2, as _pbuild: status 0
+  |   > PING 10.0.2.2 (10.0.2.2): 56 data bytes
+  |   > 64 bytes from 10.0.2.2: icmp_seq=0 ttl=255 time=0.170 ms
+  |   > 
+  |   > --- 10.0.2.2 ping statistics ---
+  |   > 1 packets transmitted, 1 packets received, 0.0% packet loss
+  |   > round-trip min/avg/max/std-dev = 0.170/0.170/0.170/0.000 ms
+  | UDP probe of traceroute to 10.0.2.100, as _pbuild: status 0
+  |   > traceroute to 10.0.2.100 (10.0.2.100), 1 hops max, 40 byte packets
+  |   >  1  *
+  | name lookup of vt032-probe.invalid, as _pbuild: status 1
+  |   > ;; connection timed out; no servers could be reached
+  | TCP to 10.0.2.100 port 80 with nc, as _pbuild: status 1
+  |   > nc: connect to 10.0.2.100 port 80 (tcp) failed: Permission denied
+  | TCP to 127.0.0.1 port 25 (smtpd), as _pbuild: status 0
+  |   > Connection to 127.0.0.1 25 port [tcp/smtp] succeeded!
+  | mail to probe@[10.0.2.100] through the local smtpd, as _pbuild: status 0
+  |   > 
+  | the queue of smtpd (smtpctl show queue, as root):
+  |   > 00a30ec6e07246b4|local|mta|auth|_pbuild@rig.my.domain|probe@[10.0.2.100]|probe@[10.0.2.100]|1796982881|1796982881|0|1|pending|380|Network error on destination MXs
+  | lines of /var/log/maillog with 10.0.2.100:
+  |   > Dec 11 09:54:41 rig smtpd[68736]: 41ba4a6511fa00a7 smtp envelope evpid=00a30ec6e07246b4 from=<_pbuild@rig.my.domain> to=<probe@[10.0.2.100]>
+  |   > Dec 11 09:54:41 rig smtpd[68736]: 41ba4a6959e9f462 mta connecting address=smtp://10.0.2.100:25 host=10.0.2.100
+  |   > Dec 11 09:54:41 rig smtpd[68736]: smtp-out: Disabling route [] <-> 10.0.2.100 (10.0.2.100) for 15s
+  |   > Dec 11 09:54:43 rig smtpd[68736]: smtp-out: No valid route for [connector:[]->[relay:[10.0.2.100],smtp],0x0]
+  |   > Dec 11 09:54:52 rig smtpd[68736]: 0000000000000000 mta delivery evpid=00a30ec6e07246b4 from=<_pbuild@rig.my.domain> to=<probe@[10.0.2.100]> rcpt=<-> source="-" relay="[10.0.2.100]" delay=11s result="TempFail" stat="Network error on destination MXs"
+  |   > Dec 11 09:54:56 rig smtpd[68736]: smtp-out: Enabling route [] <-> 10.0.2.100 (10.0.2.100)
+  | packet filter log during the attempts (tcpdump -n -e -ttt -i pflog0):
+  |   | tcpdump: WARNING: snaplen raised from 116 to 160
+  |   | tcpdump: listening on pflog0, link-type PFLOG
+  |   | Dec 11 09:54:41.433926 rule 3/(match) block out on vio0: 10.0.2.15.41521 > 10.0.2.100.80: S 3271147071:3271147071(0) win 16384 <mss 1460,nop,nop,sackOK,nop,wscale 6,nop,nop,timestamp 826204679[|tcp]> (DF)
+  |   | 
+  |   | 1 packets received by filter
+  |   | 0 packets dropped by kernel
+  | packets on vio0 during the attempts (tcpdump -n -ttt -i vio0):
+  |   | tcpdump: listening on vio0, link-type EN10MB
+  |   | Dec 11 09:54:13.182511 10.0.2.15 > 10.0.2.100: icmp: echo request
+  |   | Dec 11 09:54:17.203962 arp who-has 10.0.2.2 tell 10.0.2.15
+  |   | Dec 11 09:54:17.204045 arp reply 10.0.2.2 is-at 52:55:0a:00:02:02
+  |   | Dec 11 09:54:17.204059 10.0.2.15 > 10.0.2.2: icmp: echo request
+  |   | Dec 11 09:54:17.204084 10.0.2.2 > 10.0.2.15: icmp: echo reply
+  |   | Dec 11 09:54:17.214176 10.0.2.15.41058 > 10.0.2.100.33434: udp 12 [ttl 1]
+  |   | Dec 11 09:54:27.304231 10.0.2.15.25907 > 10.0.2.100.80: S 4293717029:4293717029(0) win 16384 <mss 1460,nop,nop,sackOK,nop,wscale 6,nop,nop,timestamp 1511870564 0> (DF)
+  |   | Dec 11 09:54:27.304278 10.0.2.100.80 > 10.0.2.15.25907: S 4160001:4160001(0) ack 4293717030 win 65535 <mss 1460> [tos 0x8]
+  |   | Dec 11 09:54:27.304310 10.0.2.15.25907 > 10.0.2.100.80: . ack 1 win 16384 (DF)
+  |   | Dec 11 09:54:27.304468 10.0.2.15.25907 > 10.0.2.100.80: F 1:1(0) ack 1 win 16384 (DF)
+  |   | Dec 11 09:54:27.307371 10.0.2.100.80 > 10.0.2.15.25907: . ack 2 win 65535 [tos 0x8]
+  |   | Dec 11 09:54:27.315262 10.0.2.100.80 > 10.0.2.15.25907: P 1:67(66) ack 2 win 65535 [tos 0x8]
+  |   | Dec 11 09:54:27.315296 10.0.2.15.25907 > 10.0.2.100.80: R 4293717031:4293717031(0) win 0 (DF)
+  |   | Dec 11 09:54:27.320073 10.0.2.15 > 10.0.2.100: icmp: echo request
+  |   | Dec 11 09:54:31.343594 10.0.2.15 > 10.0.2.2: icmp: echo request
+  |   | Dec 11 09:54:31.343695 10.0.2.2 > 10.0.2.15: icmp: echo reply
+  |   | Dec 11 09:54:31.353209 10.0.2.15.45909 > 10.0.2.100.33434: udp 12 [ttl 1]
+  |   | Dec 11 09:54:41.456007 10.0.2.15.29057 > 10.0.2.100.25: S 1942280337:1942280337(0) win 16384 <mss 1460,nop,nop,sackOK,nop,wscale 6,nop,nop,timestamp 3997114725 0> (DF)
+  |   | Dec 11 09:54:41.456057 10.0.2.100.25 > 10.0.2.15.29057: R 0:0(0) ack 1942280338 win 0
+  |   | 
+  |   | 19 packets received by filter
+  |   | 0 packets dropped by kernel
+  | RIGSTEP end 1796982903
+  | --- end
+  | === guest-build end 0

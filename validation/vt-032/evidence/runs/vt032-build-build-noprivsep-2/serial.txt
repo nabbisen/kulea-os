@@ -1,0 +1,101 @@
+BdsDxe: loading Boot0005 "OpenBSD" from HD(1,GPT,A678216C-FCE0-4545-A923-D573CF9287C8,0x40,0x82000)/\EFI\OPENBSD\BOOTX64.EFI
+BdsDxe: starting Boot0005 "OpenBSD" from HD(1,GPT,A678216C-FCE0-4545-A923-D573CF9287C8,0x40,0x82000)/\EFI\OPENBSD\BOOTX64.EFI
+probing: pc0 com0 mem[640K 7M 24K 2014M 19M 32K 2048M]
+disk: hd0
+>> OpenBSD/amd64 BOOTX64 3.71
+boot> 
+booting hd0a:/bsd: 23197621+4826136+459968+0+1396736 [2105560+137+1572048+1266956]=0x2138788
+entry point at 0x1001000
+RIGSHA fddbb838fd3bf06d43f92c7825cb9592dd7e3fecd2605ca0c09fa8570938b9aa
+RIGSHA 6cea818cadacd6c5d20960af72542655c77a806db72dbedcfaaf86faf7aebac4
+RIGSHA 855048aaf9c625875e7e851a7bd658c7c28c90064a480cb9d2a47b1ac7b969b1
+=== guest-build begin
+mode: noprivsep
+RIGSTEP setup 1796982613
+--- setup
+before the change:
+ls: /etc/doas.conf: No such file or directory
+ls: /etc/mk.conf: No such file or directory
+ls: /usr/ports/distfiles: No such file or directory
+ls: /usr/ports/mystuff: No such file or directory
+ls: /usr/ports/packages: No such file or directory
+ls: /usr/ports/plist: No such file or directory
+ls: /usr/ports/pobj: No such file or directory
+give /usr/ports/distfiles to tester:tester (but not build-stats)
+give /usr/ports/pobj/locks to tester:tester
+give /usr/ports/packages to tester:tester
+give /usr/ports/packages/amd64 to tester:tester
+give /usr/ports/bulk/amd64 to tester:tester
+give /usr/ports/update/amd64 to tester:tester
+give /usr/ports/plist to tester:tester
+give /usr/ports/pobj to tester:tester
+give /usr/ports/packages/amd64/cache/ to tester:tester
+after the change:
+-rw-r--r--  1 root  wheel  32 Dec 11 09:50 /etc/mk.conf
+  | PROGRESS_METER=No
+  | SITE_OPENBSD=
+drwxr-xr-x  3 root    wheel   512 Dec 11 09:50 /usr/ports/bulk
+drwxr-xr-x  2 tester  tester  512 Dec 11 09:50 /usr/ports/distfiles
+drwxr-xr-x  3 root    wheel   512 Dec 11 09:50 /usr/ports/mystuff
+drwxr-xr-x  3 root    wheel   512 Dec 11 09:50 /usr/ports/mystuff/misc
+drwxr-xr-x  3 tester  tester  512 Dec 11 09:50 /usr/ports/packages
+drwxr-xr-x  3 tester  tester  512 Dec 11 09:50 /usr/ports/packages/amd64
+drwxr-xr-x  2 tester  tester  512 Dec 11 09:50 /usr/ports/plist
+drwxr-xr-x  3 tester  tester  512 Dec 11 09:50 /usr/ports/pobj
+drwxr-xr-x  2 tester  tester  512 Dec 11 09:50 /usr/ports/pobj/locks
+drwxr-xr-x  3 root    wheel   512 Dec 11 09:50 /usr/ports/update
+/usr/ports/mystuff/misc:
+total 4
+drwxr-xr-x  3 root  wheel  512 Dec 11 09:48 vt032probe
+
+/usr/ports/mystuff/misc/vt032probe:
+total 12
+-rw-r--r--  1 root  wheel  680 Dec 11 09:48 Makefile
+-rw-r--r--  1 root  wheel  113 Dec 11 09:48 distinfo
+drwxr-xr-x  2 root  wheel  512 Dec 11 09:48 pkg
+
+/usr/ports/mystuff/misc/vt032probe/pkg:
+total 8
+-rw-r--r--  1 root  wheel  218 Dec 11 09:48 DESCR
+-rw-r--r--  1 root  wheel   20 Dec 11 09:48 PLIST
+what the framework reports, as tester:
+No
+_pfetch
+_pbuild
+
+/usr/ports/distfiles
+/usr/ports/pobj
+/usr/ports/packages
+/usr/ports/plist
+RIGSTEP fetch 1796982613
+--- fetch
+===>  Checking files for vt032probe-1.0
+>> Fetch http://10.0.2.100/vt-032/distfiles/vt032probe-1.0.tar.gz
+make fetch as tester: status 0
+RIGSTEP build 1796982613
+--- build
+===> Building from scratch vt032probe-1.0
+===>  Verifying specs:  c
+===>  found c.104.0
+===>  Checking files for vt032probe-1.0
+`/usr/ports/distfiles/vt032probe-1.0.tar.gz' is up to date.
+>> (SHA256) all files: OK
+===>  Extracting for vt032probe-1.0
+===>  Patching for vt032probe-1.0
+===>  Compiler link: clang -> /usr/bin/clang
+===>  Compiler link: clang++ -> /usr/bin/clang++
+===>  Compiler link: cc -> /usr/bin/cc
+===>  Compiler link: c++ -> /usr/bin/c++
+===>  Generating configure for vt032probe-1.0
+===>  Configuring for vt032probe-1.0
+===>  Building for vt032probe-1.0
+VT032PROBE account: tester, uid 1000
+VT032PROBE retrieval: retrieved http://10.0.2.100/vt-032/probe.txt
+cc -O2 -pipe -o vt032probe vt032probe.c
+make build as tester: status 0
+owner of the distribution file: tester:tester
+owners in /usr/ports/pobj/vt032probe-1.0 (count, owner:group):
+  37 tester:tester
+RIGSTEP end 1796982613
+--- end
+=== guest-build end 0

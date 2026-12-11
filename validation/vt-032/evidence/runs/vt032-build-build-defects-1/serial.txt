@@ -1,0 +1,182 @@
+BdsDxe: loading Boot0005 "OpenBSD" from HD(1,GPT,A678216C-FCE0-4545-A923-D573CF9287C8,0x40,0x82000)/\EFI\OPENBSD\BOOTX64.EFI
+BdsDxe: starting Boot0005 "OpenBSD" from HD(1,GPT,A678216C-FCE0-4545-A923-D573CF9287C8,0x40,0x82000)/\EFI\OPENBSD\BOOTX64.EFI
+probing: pc0 com0 mem[640K 7M 24K 2014M 19M 32K 2048M]
+disk: hd0
+>> OpenBSD/amd64 BOOTX64 3.71
+boot> 
+booting hd0a:/bsd: 23197621+4826136+459968+0+1396736 [2105560+137+1572048+1266956]=0x2138788
+entry point at 0x1001000
+RIGSHA d47e99538f22ca5ab169d2489acc9be2a698fe57f363ad9b096fe81ad73691d5
+RIGSHA 383d99b30ea052bb40bfca82b5403afe21c1815505d8490cdc6d548eefbb6b94
+RIGSHA be5c8ef7abb87a66a9a4d384d07d3a2c5e72169a02b600de25a12a9d2757cfac
+RIGSHA 91fbb583d3809894b1fd904f72e0f7428bb5aeb617c068450ac7516016bba8a8
+RIGSHA 0f7e602e03828f1c08b83043cf693ee6c37b91e70abb0c30ed8385f189e9ff0f
+=== guest-build begin
+mode: defects
+RIGSTEP setup 1796982137
+--- setup
+before the change:
+ls: /etc/doas.conf: No such file or directory
+ls: /etc/mk.conf: No such file or directory
+ls: /usr/ports/distfiles: No such file or directory
+ls: /usr/ports/mystuff: No such file or directory
+ls: /usr/ports/packages: No such file or directory
+ls: /usr/ports/plist: No such file or directory
+ls: /usr/ports/pobj: No such file or directory
+give /usr/ports/distfiles to _pfetch:_pfetch (but not build-stats)
+give /usr/ports/pobj/locks to _pbuild:_pbuild
+give /usr/ports/packages to _pbuild:_pbuild
+give /usr/ports/packages/amd64 to _pbuild:_pbuild
+give /usr/ports/bulk/amd64 to _pbuild:_pbuild
+give /usr/ports/update/amd64 to _pbuild:_pbuild
+give /usr/ports/plist to _pbuild:_pbuild
+give /usr/ports/pobj to _pbuild:_pbuild
+give /usr/ports/packages/amd64/cache/ to _pfetch:_pfetch
+after the change:
+-rw-r--r--  1 root  wheel  36 Dec 11 09:42 /etc/mk.conf
+  | PORTS_PRIVSEP=Yes
+  | PROGRESS_METER=No
+-rw-r--r--  1 root  wheel  213 Dec 11 09:42 /etc/doas.conf
+  | permit nopass keepenv tester as _pbuild
+  | permit nopass keepenv tester as _pfetch
+  | permit nopass setenv { TRUSTED_PKG_PATH } tester as root cmd /usr/sbin/pkg_add
+  | permit nopass tester as root cmd /usr/sbin/pkg_delete
+drwxr-xr-x  3 root     wheel    512 Dec 11 09:42 /usr/ports/bulk
+drwxr-xr-x  2 _pfetch  _pfetch  512 Dec 11 09:42 /usr/ports/distfiles
+drwxr-xr-x  3 root     wheel    512 Dec 11 09:42 /usr/ports/mystuff
+drwxr-xr-x  3 root     wheel    512 Dec 11 09:42 /usr/ports/mystuff/misc
+drwxr-xr-x  3 _pbuild  _pbuild  512 Dec 11 09:42 /usr/ports/packages
+drwxr-xr-x  3 _pbuild  _pbuild  512 Dec 11 09:42 /usr/ports/packages/amd64
+drwxr-xr-x  2 _pbuild  _pbuild  512 Dec 11 09:42 /usr/ports/plist
+drwxr-xr-x  3 _pbuild  _pbuild  512 Dec 11 09:42 /usr/ports/pobj
+drwxr-xr-x  2 _pbuild  _pbuild  512 Dec 11 09:42 /usr/ports/pobj/locks
+drwxr-xr-x  3 root     wheel    512 Dec 11 09:42 /usr/ports/update
+/usr/ports/mystuff/misc:
+total 4
+drwxr-xr-x  3 root  wheel  512 Dec 11 09:40 vt032probe
+
+/usr/ports/mystuff/misc/vt032probe:
+total 12
+-rw-r--r--  1 root  wheel  680 Dec 11 09:40 Makefile
+-rw-r--r--  1 root  wheel  113 Dec 11 09:40 distinfo
+drwxr-xr-x  2 root  wheel  512 Dec 11 09:40 pkg
+
+/usr/ports/mystuff/misc/vt032probe/pkg:
+total 8
+-rw-r--r--  1 root  wheel  218 Dec 11 09:40 DESCR
+-rw-r--r--  1 root  wheel   20 Dec 11 09:40 PLIST
+what the framework reports, as tester:
+Yes
+_pfetch
+_pbuild
+doas
+/usr/ports/distfiles
+/usr/ports/pobj
+/usr/ports/packages
+/usr/ports/plist
+--- the port without a defect
+RIGSTEP portcheck 1796982137
+--- portcheck
+misc/vt032probe
+portcheck: status 0
+RIGSTEP lib-depends-check 1796982138
+--- lib-depends-check
+===> Building from scratch vt032probe-1.0
+===>  Checking files for vt032probe-1.0
+>> Fetch http://10.0.2.100/vt-032/distfiles/vt032probe-1.0.tar.gz
+>> (SHA256) all files: OK
+===>  Verifying specs:  c
+===>  found c.104.0
+===>  Extracting for vt032probe-1.0
+===>  Patching for vt032probe-1.0
+===>  Compiler link: clang -> /usr/bin/clang
+===>  Compiler link: clang++ -> /usr/bin/clang++
+===>  Compiler link: cc -> /usr/bin/cc
+===>  Compiler link: c++ -> /usr/bin/c++
+===>  Generating configure for vt032probe-1.0
+===>  Configuring for vt032probe-1.0
+===>  Building for vt032probe-1.0
+VT032PROBE account: _pbuild, uid 55
+VT032PROBE retrieval: failed with status 1: ftp: connect: Permission denied 
+cc -O2 -pipe -o vt032probe vt032probe.c
+===>  Faking installation for vt032probe-1.0
+/usr/ports/pobj/vt032probe-1.0/bin/install -c -s -m 755 /usr/ports/pobj/vt032probe-1.0/vt032probe-1.0/vt032probe /usr/ports/pobj/vt032probe-1.0/fake-amd64/usr/local/bin/
+make port-lib-depends-check as tester: status 0
+===>  Cleaning for vt032probe-1.0
+make clean as tester: status 0
+--- variant extra
+total 16
+-rw-r--r--  1 root  wheel  680 Dec 11 09:40 Makefile
+-rw-r--r--  1 root  wheel  680 Dec 11 09:40 Makefile.orig
+-rw-r--r--  1 root  wheel  113 Dec 11 09:40 distinfo
+drwxr-xr-x  2 root  wheel  512 Dec 11 09:40 pkg
+RIGSTEP portcheck 1796982138
+--- portcheck
+extra file: Makefile.orig
+misc/vt032probe
+portcheck: status 1
+RIGSTEP lib-depends-check 1796982138
+--- lib-depends-check
+===> Building from scratch vt032probe-1.0
+===>  Checking files for vt032probe-1.0
+`/usr/ports/distfiles/vt032probe-1.0.tar.gz' is up to date.
+>> (SHA256) all files: OK
+===>  Verifying specs:  c
+===>  found c.104.0
+===>  Extracting for vt032probe-1.0
+===>  Patching for vt032probe-1.0
+===>  Compiler link: clang -> /usr/bin/clang
+===>  Compiler link: clang++ -> /usr/bin/clang++
+===>  Compiler link: cc -> /usr/bin/cc
+===>  Compiler link: c++ -> /usr/bin/c++
+===>  Generating configure for vt032probe-1.0
+===>  Configuring for vt032probe-1.0
+===>  Building for vt032probe-1.0
+VT032PROBE account: _pbuild, uid 55
+VT032PROBE retrieval: failed with status 1: ftp: connect: Permission denied 
+cc -O2 -pipe -o vt032probe vt032probe.c
+===>  Faking installation for vt032probe-1.0
+/usr/ports/pobj/vt032probe-1.0/bin/install -c -s -m 755 /usr/ports/pobj/vt032probe-1.0/vt032probe-1.0/vt032probe /usr/ports/pobj/vt032probe-1.0/fake-amd64/usr/local/bin/
+make port-lib-depends-check as tester: status 0
+===>  Cleaning for vt032probe-1.0
+make clean as tester: status 0
+--- variant libs
+total 12
+-rw-r--r--  1 root  wheel  668 Dec 11 09:40 Makefile
+-rw-r--r--  1 root  wheel  113 Dec 11 09:40 distinfo
+drwxr-xr-x  2 root  wheel  512 Dec 11 09:40 pkg
+RIGSTEP portcheck 1796982139
+--- portcheck
+misc/vt032probe
+portcheck: status 0
+RIGSTEP lib-depends-check 1796982139
+--- lib-depends-check
+===> Building from scratch vt032probe-1.0
+===>  Checking files for vt032probe-1.0
+`/usr/ports/distfiles/vt032probe-1.0.tar.gz' is up to date.
+>> (SHA256) all files: OK
+===>  Extracting for vt032probe-1.0
+===>  Patching for vt032probe-1.0
+===>  Compiler link: clang -> /usr/bin/clang
+===>  Compiler link: clang++ -> /usr/bin/clang++
+===>  Compiler link: cc -> /usr/bin/cc
+===>  Compiler link: c++ -> /usr/bin/c++
+===>  Generating configure for vt032probe-1.0
+===>  Configuring for vt032probe-1.0
+===>  Building for vt032probe-1.0
+VT032PROBE account: _pbuild, uid 55
+VT032PROBE retrieval: failed with status 1: ftp: connect: Permission denied 
+cc -O2 -pipe -o vt032probe vt032probe.c
+===>  Faking installation for vt032probe-1.0
+/usr/ports/pobj/vt032probe-1.0/bin/install -c -s -m 755 /usr/ports/pobj/vt032probe-1.0/vt032probe-1.0/vt032probe /usr/ports/pobj/vt032probe-1.0/fake-amd64/usr/local/bin/
+
+vt032probe-1.0(misc/vt032probe):
+Missing: c.104 (/usr/local/bin/vt032probe) (system lib)
+WANTLIB += c
+*** Error 1 in target 'port-lib-depends-check' (ignored)
+make port-lib-depends-check as tester: status 0
+===>  Cleaning for vt032probe-1.0
+make clean as tester: status 0
+RIGSTEP end 1796982140
+--- end
+=== guest-build end 0

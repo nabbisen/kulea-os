@@ -1,0 +1,4 @@
+2026-12-11T09:46:19Z 200 GET /rig/build-mode HTTP/1.1
+2026-12-11T09:46:30Z 200 GET /rig/port.tar HTTP/1.1
+2026-12-11T09:46:41Z 200 GET /rig/guest-build.sh HTTP/1.1
+2026-12-11T09:46:43Z 200 GET /vt-032/distfiles/vt032probe-1.0.tar.gz HTTP/1.1
