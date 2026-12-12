@@ -3,9 +3,9 @@
 | Field | Value |
 |---|---|
 | Document ID | KOS-SEC-05 |
-| Version | 1.0.0 |
+| Version | 1.0.1 |
 | Status | Approved by the project owner on 2026-12-08 |
-| Date | 2026-12-08 |
+| Date | 2026-12-12 |
 
 ## 1. Purpose
 
@@ -197,7 +197,7 @@ A conformance suite compares an installed system or a set of artifacts with a st
 1. **Baseline conformance suite.** One test for each platform constraint and one for each upstream interface. An upstream interface test executes the tool of the baseline release and compares the form of its output, its exit status, or its file format with what the kulea OS component expects, which includes the output formats that the helper interprets (KOS-ARC-06, section 10.4). The suite contains the toolchain checks: the compiler version, the settings that the ports cargo module applies, and the other constraints of KOS-ARC-03, section 3.4. It contains the binding conformance tests of the platform library, which compare each declaration of an OpenBSD interface that the library uses with the headers of the release. It also observes the assumptions of the workflow specifications that concern documented behavior of the baseline release (KOS-SEC-04, section 9).
 2. **Base conformance test.** The files that the baseline release changes by its own mechanisms after installation are excluded by the requirement. The list of these files, and the means of the comparison, are established by VT-027. Every other difference is an entry of the deviation register or a failure.
 3. **Package conformance test.** At every build, the test fails when a kulea package has the name of an official package or installs a file at a path that an official package installs. On an installed system, it fails when a package whose name does not begin with `kulea-` carries a signer other than the package key of OpenBSD for the release, and when `pkg_check(8)` reports an error ([S-MAN-PKG-CHECK]).
-4. **Protection inventory test.** The test reads each protection of NFR-SEC-010 on both systems and fails on a value that is weaker on the kulea OS system. The reference installation uses the same disk layout choice, so that mount options are comparable.
+4. **Protection inventory test.** The test reads each protection of NFR-SEC-010 on both systems and fails on a value that is weaker on the kulea OS system. The reference installation uses the same disk layout choice, so that mount options are comparable. For kernel relinking the test also requires that the relinking of the last start succeeded on the kulea OS system, on the standard variant and on the minimum resources variant of the virtual reference machine. Two systems on which the relinking fails would otherwise compare as equal: on a disk whose `/usr` filesystem cannot hold the kernel objects, the relinking of the baseline release fails at the installation and at every start, and the display shows only the word `failed` (record of VT-032).
 5. **Socket inventory conformance suite.** The suite lists the listening sockets of the default configuration after installation, after first start, and after every setting of Settings that the inventory names, and it scans the guest from a second host of the test network. It includes the ruleset test: the behavior of the default packet filter ruleset that ADR-0015 specifies, observed from the second host.
 
 ### 5.2 Rules
@@ -226,7 +226,7 @@ The test rig supplies what the product does not contain (KOS-REQ-05, section 2.2
 | Capturing the network traffic of the guest | The statement of what a workflow transmits, and of what it does not transmit |
 | Test builds with a stub | A tool that ends successfully without a change, or that fails on request (section 3.2). OpenBSD native lane only. |
 
-The procedure that ends a guest at a chosen step and starts it again, and the configuration of the virtual disk under which the image holds the writes that the guest has completed, are established by VT-032.
+VT-032 established the procedure that ends a guest at a chosen step and starts it again, and the configuration of the virtual disk under which the image holds the writes that the guest has completed (record of VT-032). The disk is a raw image, and the command line states its format. With a copy-on-write image of the format qcow2, the end of the QEMU process lost writes that the guest had completed, and the guest then stopped in single-user mode for a reason that lay in the rig. With a raw image, the end of the process gave the result of a hard reset: the automatic repair of the filesystem, and the data that the guest had written and synchronized. The harness recognizes the prompt of single-user mode and types no sign-in into it.
 
 ### 6.3 Procedure
 

@@ -12,6 +12,7 @@
 | Decision date | 2026-12-08 |
 | Conditions | None. VT-027 verifies the decided approach after the decision (section 8). |
 | Result of VT-027 | 2026-12-10: the procedure and the initial classification exist. On a standard installation of OpenBSD 8.0, every difference from the file sets has a rule, after the first start and after all base patches. The procedure does not yet judge objects that no file set contains (VT-044). It has not been run on a kulea OS system. |
+| Result of VT-044 | 2026-12-11: the judgment of the objects that no file set contains exists. On a standard installation of OpenBSD 8.0, every such object is assigned to a mechanism of the release with its source, or to an installed base patch, after the first start and after all base patches. A program, a file, or a device node that is added to a directory of the base system fails the test. The content of some objects is not checked (record of VT-044, section 8). The test has not been run on a kulea OS system. |
 
 ## 1. Context
 

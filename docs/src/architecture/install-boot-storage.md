@@ -3,9 +3,9 @@
 | Field | Value |
 |---|---|
 | Document ID | KOS-ARC-05 |
-| Version | 1.0.1 |
+| Version | 1.0.2 |
 | Status | Approved by the project owner on 2026-12-08 |
-| Date | 2026-12-09 |
+| Date | 2026-12-12 |
 
 ## 1. Purpose
 
@@ -33,7 +33,7 @@ The amd64 image has the structure of the installation image of the baseline rele
 | Content filesystem: firmware | The firmware archives that the firmware license review of the release admits (NFR-LIC-003), with the checksum list of the OpenBSD firmware directory and its signature | OpenBSD, unmodified ([S-MIR-FIRMWARE]) | `fw_update(8)`, with the OpenBSD firmware key |
 | Content filesystem: records | The checksum list of the project content signed with the media key, the inventory of NFR-LIC-002, license texts, and the source archives that licenses require | kulea OS | Image signature, media key |
 
-The official installation image of OpenBSD carries the file sets without the signature file, so that its installer asks whether to continue without verification ([S-SRC-IMG-AMD64], [S-SRC-ETC-MAKEFILE]). The kulea OS image carries the published `SHA256.sig`, so that the installation script verifies every official set (FR-INS-012).
+The official installation image of OpenBSD carries the file sets without the signature file, so that its installer asks whether to continue without verification ([S-SRC-IMG-AMD64], [S-SRC-ETC-MAKEFILE]). VT-032 observed this question with the image `install80.img` (record of VT-032). The kulea OS image carries the published `SHA256.sig`, so that the installation script verifies every official set (FR-INS-012).
 
 The firmware archives are kept in a directory of their own and not at the top level of the content filesystem. The installation script installs firmware archives that it finds at that top level by naming the files to `fw_update(8)`, and `fw_update(8)` does not verify files named as arguments. With a source directory given by the option `-p`, it verifies the signed checksum list of the directory and each archive ([S-SRC-INSTALL-SUB], [S-SRC-FW-UPDATE]).
 
@@ -217,7 +217,7 @@ The template has one line per partition with a minimum size, a maximum size, and
 | Partition | Rule |
 |---|---|
 | `/` | Holds the kernels of the file sets, the relinked kernel, and the upgrade kernel during a release upgrade, with margin. |
-| `/usr` | After installation, after all base patches of the maintenance period, and after one release upgrade, its use stays below 90 %. `sysupgrade(8)` stops at 90 % ([S-SRC-SYSUPGRADE]). |
+| `/usr` | After installation, after all base patches of the maintenance period, and after one release upgrade, its use stays below 90 %. `sysupgrade(8)` stops at 90 % ([S-SRC-SYSUPGRADE]). The partition holds the extracted kernel objects that kernel relinking needs (NFR-SEC-010). On a disk of 16 GB, the automatic layout of the baseline release gave `/usr` too little space for them, and the relinking failed at the installation and at every start (record of VT-032). |
 | `/usr/X11R6` | Holds the X sets with margin for one release upgrade. |
 | `/usr/local` | Holds the default package set and one generation of package updates, with a share of the remaining space for software that the user adds. |
 | `/var` | Holds the package database, logs, and one patch archive per installed base patch over the maintenance period ([S-SRC-SYSPATCH]). |
@@ -489,7 +489,7 @@ A user who departs from the documented answers and configures a network at the i
 |---|---|---|
 | Language and accessibility | Supported languages, keyboard operation, enlarged text, high contrast, speech where available | English text console without assistive functions (KOS-REQ-04, section 6). The language of the system is chosen in the Setup Assistant. |
 | Storage layout | Template of section 4 | Automatic layout of the baseline release, which includes filesystems for `/usr/src` and `/usr/obj`, because the template interface exists only in unattended mode ([S-SRC-INSTALL-SUB]). FR-INS-021 applies to the graphical Installer. |
-| Minimum disk size | Published value of section 4.4 | A separate value, because the automatic layout reserves space for the two additional filesystems. It is measured with the automatic layout in VT-004. |
+| Minimum disk size | Published value of section 4.4 | A separate value, because the automatic layout reserves space for the two additional filesystems. It is measured with the automatic layout in VT-004, and it is not smaller than the size at which kernel relinking succeeds with that layout (record of VT-032). |
 | Hibernation | Swap sized by the rule of section 4.3 | Swap sized by the automatic layout. Whether the system is prepared for hibernation follows from the condition of section 4.3. |
 | Disk encryption | Preselected, passphrase only | Offered by the installer with the default "no". The documented answer selects it. A key disk is offered by the installer and is outside the documented answers. |
 | Passphrase | Held in the response file in memory. Character set checked. | Typed at the prompt of the installer, never stored. No check of the character set. |

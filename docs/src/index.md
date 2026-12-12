@@ -8,8 +8,8 @@ This book is the documentation baseline of the project. It specifies the product
 
 | Item | State |
 |---|---|
-| Documentation baseline | Version 1.0.2. The project owner approved version 1.0.0 on 2026-12-08. Version 1.0.1 corrects facts after validation task VT-039. Version 1.0.2 completes the mechanisms of the base conformance test after validation task VT-027 and adds validation task VT-044. |
-| Date | 2026-12-10 |
+| Documentation baseline | Version 1.0.3. The project owner approved version 1.0.0 on 2026-12-08. Version 1.0.1 corrects facts after validation task VT-039. Version 1.0.2 completes the mechanisms of the base conformance test after validation task VT-027 and adds validation task VT-044. Version 1.0.3 records the results of validation tasks VT-032 and VT-044. |
+| Date | 2026-12-12 |
 | Baseline OpenBSD release | OpenBSD 8.0 |
 | Architecture decisions | 32 Architecture Decision Records: 8 Accepted, 24 Proposed |
 | Software | No kulea OS software has been released |

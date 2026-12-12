@@ -396,3 +396,11 @@ No guest of this task has a package. This is how the files of installed packages
 3. **Trust.** A packing list in the guest proves nothing by itself. The host takes the packing list of each package from the signed package file of the local copy, after it has verified the signature with the package key of the release (`etc/signify/openbsd-80-pkg.pub`). It compares that list with the reported one, and uses only the signed one.
 4. **Judgment.** A new treatment of an area, "packages": an object below `/usr/local` passes only as a file of the signed list of an installed package, with its size, SHA-256, mode, owner and group; or as a `@sample` file, whose content may differ by a decision of the administrator but whose path, owner and mode are fixed; or as an `@extra` path. Objects that packages place elsewhere (`/etc/rc.d`, `/var`) and the accounts they add need rules of the same kind.
 5. **What it needs.** The package files of the local copy and their signatures, with one guest that has packages; the semantics of each element of the packing list from `PackingElement.pm`, written as rules; and a decision of the architecture role on what a changed `@sample` file is: system state of the administrator (KOS-ARC-02, section 6.1, rule 4) or a deviation.
+
+### 9.5 Decisions
+
+Decided by the architecture role and approved by the project owner with documentation baseline 1.0.3 (`CHANGELOG.md`).
+
+1. Section 9.1: applied to KOS-ARC-02, sections 3.2, 5, and 6.1, and to the exit evidence of VT-044 in KOS-PMG-04. Property 3 also states that the content of some objects is not checked (section 8).
+2. Section 9.2: the header of ADR-0001 has the result.
+3. Sections 9.3 and 9.4 are proposals for later work on the test and change no document.

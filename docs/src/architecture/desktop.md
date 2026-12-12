@@ -3,9 +3,9 @@
 | Field | Value |
 |---|---|
 | Document ID | KOS-ARC-04 |
-| Version | 1.0.1 |
+| Version | 1.0.2 |
 | Status | Approved by the project owner on 2026-12-08 |
-| Date | 2026-12-09 |
+| Date | 2026-12-12 |
 
 ## 1. Purpose
 
@@ -217,7 +217,7 @@ The directory `/etc/kulea/xenodm` is delivered by the default configuration pack
 | File | Content |
 |---|---|
 | `xenodm-config` | The resources of the display manager. The entries for the server list, the authorization directory, and the exported environment keep the values of the default configuration file of the baseline release and name the unmodified files of the base system. The startup and reset entries of the console display name the two session record programs of the project ([KOS-SEC-03](../security/privilege-trust.md), section 6.2). The entries for the widget resources, the setup script, and the session script name the three files below. The resource `autoLogin` is not set in the delivered file. Operation OP-32 sets it, and operation OP-22 removes it. |
-| `Xresources` | The resources of the sign-in widget: prompts, greeting, faces, colors, key translations, and `allowRootLogin` set to false. The file defines the translation table of the widget in full and does not extend the built-in table. The built-in table binds a key combination to an action that disables the access control of the X server ([S-XENOCARA-XENODM], [S-MAN-XENODM]). The kulea table contains the editing keys, the keys that complete a field, and the keys of the fallback session (section 4.6), and it does not contain that action. |
+| `Xresources` | The resources of the sign-in widget: prompts, greeting, faces, colors, key translations, and `allowRootLogin` set to false. With the default configuration of OpenBSD 8.0, a sign-in as root at the sign-in screen starts an X session for root (record of VT-032), so this setting is necessary, and AT-DSK-01 tests it. The file defines the translation table of the widget in full and does not extend the built-in table. The built-in table binds a key combination to an action that disables the access control of the X server ([S-XENOCARA-XENODM], [S-MAN-XENODM]). The kulea table contains the editing keys, the keys that complete a field, and the keys of the fallback session (section 4.6), and it does not contain that action. |
 | `Xsetup_0` | The script that prepares the screen before the sign-in widget is shown. It sets the background, applies the keyboard layout of `/etc/kulea/keyboard` ([KOS-ARC-08](configuration.md), section 8), removes the session record, and starts no window. The manual states that windows started by this script remain operable with the pointer while the widget holds the keyboard ([S-MAN-XENODM]). The setup script of the base system starts a console log window ([S-XENOCARA-XENODM]). The kulea script does not. |
 | `Xsession` | The session script of section 4.4. It executes the session start file that the profile package delivers. |
 

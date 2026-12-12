@@ -1351,3 +1351,37 @@ No statement of a document was contradicted, except the audio row (C-1).
 | 22 | A build directory on a `nosuid` file system takes the rights of the set-user-ID tools from the build account in the chroot; the loopback connection to the mail port stays open. | O-75 (C-38) |
 
 **Host operating system of the rig.** RFC 001, section 5.3, asks for a statement on the selection that ADR-0019, section 6, item 6, leaves to this task. The three steps ran on one Linux host with KVM, with QEMU 11.1.4 and the firmware image of section 3. Every observation of the rig rests on that host: the installation without input (O-7), key events, the capture, and the start from a recorded disk state (O-14 to O-16), pointer events (O-36), the test through AT-SPI (O-38), the transfer (O-39), the removal of power (O-46), and the build host (O-55 to O-67). No other host operating system was examined; OpenBSD as the host of the rig was not tried, and `vmd(8)` is the subject of O-68 only. The statement: a Linux host with KVM carried the mechanisms of KOS-OPS-02, section 2.4, and a build host, with the versions of section 3. It is the only host operating system that this record supports, and it was not compared with another (C-44).
+
+## 10. Decisions on the proposed consequences
+
+Decided by the architecture role and approved by the project owner with documentation baseline 1.0.3 (`CHANGELOG.md`), as RFC 001, section 12, item 5, requires. "Supplement" is the supplement of BL-012. It is a rule file of the project team and is not a file of this repository; the list at the end of section 9 holds its rules with their observations.
+
+| Consequence | Decision |
+|---|---|
+| C-1, C-27 | KOS-OPS-03, section 3.1: the audio device is USB audio. |
+| C-2 | KOS-OPS-03, section 3.1: the attachment of the drivers is recorded. |
+| C-3, C-28 | KOS-OPS-03, section 3.1: the configuration and the standard variant are stated, with the processor model. |
+| C-4, C-13, C-14 | KOS-OPS-02, section 2.4: the mechanisms are recorded as confirmed. |
+| C-5, C-15 | KOS-OPS-02, section 2.4: the serial port is a mechanism for short text results. |
+| C-6, C-16, C-24 | KOS-OPS-02, section 2.4: a row for the signal of a guest. The details are in the supplement. |
+| C-7 | KOS-ARC-05, section 2.1: recorded. ADR-0012 is not changed; it states the same from the sources. |
+| C-8 | No change, as proposed. |
+| C-9 | No change to the rule, as proposed. The supplement states how a guest names the local copy. |
+| C-10, C-12, C-31 | KOS-OPS-03, section 3.1, and KOS-REQ-05, section 3: the display of the virtual reference machine has 1360 by 768 pixels, and an item for 1366 by 768 pixels runs at that size on it. AX-003, LN-010, and their items keep 1366 by 768 pixels, which is the size that they require of the product. The row of VT-032 in KOS-PMG-04 is not changed; it states the task as it was issued. |
+| C-11 | The supplement. |
+| C-17 | KOS-OPS-02, section 2.4, rule 5, and the header of ADR-0019. |
+| C-18 | No document states the owners of these nodes or the renderer. The observation completes C-19 of the record of VT-039. No change. |
+| C-19 | No change now. The language of the test programs of the acceptance suite is decided under ADR-0006 with the RFC that begins that suite. |
+| C-20, C-22 | KOS-OPS-02, section 2.4, rule 2: the refusal by `pkg_add(1)` is recorded. The method of the local copy is in the supplement. |
+| C-21, C-32 | KOS-OPS-02, section 2.4, rule 6, and the supplement. |
+| C-23 | KOS-ARC-06, section 10.1. |
+| C-25 | KOS-ARC-04, section 4.2, and AT-DSK-01. |
+| C-26 | KOS-SEC-05, section 6.2, and KOS-OPS-02, section 2.4, rule 4. Item 14 of KOS-ARC-05 is not changed: the single-user prompt that was seen came from the rig. |
+| C-29 | KOS-SEC-05, section 3: the protection inventory test requires that the relinking succeeded. KOS-ARC-05, sections 4.3 and 9: the `/usr` partition holds the kernel objects. The minimum disk size is measured in VT-004. |
+| C-30 | KOS-OPS-03, section 3.1, and AT-INS-03 and AT-FBS-03: the two adapters that QEMU cannot present are tested on a reference machine. |
+| C-33, C-39 | KOS-OPS-02, sections 2.2 and 6.2, rule 4; KOS-OPS-01, section 4.2; the header of ADR-0019; the supplement. |
+| C-34, C-35, C-36, C-37 | KOS-OPS-01, sections 4.2, 5.2, and 5.3; the supplement for C-37. |
+| C-38 | KOS-OPS-01, section 5.2, item 2. The rest of the configuration stays with VT-009. |
+| C-40 | KOS-OPS-02, section 2.2, item 5; KOS-OPS-01, section 4.2; the header of ADR-0019. The measurement on a physical OpenBSD host is open. |
+| C-41, C-42, C-43 | KOS-OPS-02, section 2.6. The selection stays with BL-020, which reads sections 6.21 and 6.23 of this record. |
+| C-44 | KOS-OPS-02, section 2.4, and the header of ADR-0019: the host operating system of the rig is Linux with KVM. |

@@ -3,9 +3,9 @@
 | Field | Value |
 |---|---|
 | Document ID | KOS-OPS-01 |
-| Version | 1.0.0 |
+| Version | 1.0.1 |
 | Status | Approved by the project owner on 2026-12-08 |
-| Date | 2026-12-08 |
+| Date | 2026-12-12 |
 
 ## 1. Purpose
 
@@ -129,14 +129,14 @@ Every deliverable is built natively on the baseline release that it targets, fro
 | System | A dedicated installation of the baseline release for the architecture of the build, installed from file sets that were verified against the checksum list signed by OpenBSD. Every base patch published at the time of the build is installed with `syspatch(8)`. |
 | Tools of the base system | The base system provides the C compiler, the linker, `make(1)`, and the package tools. For OpenBSD 8.0 the compiler is LLVM/Clang 22.1.6 ([S-OB-80]). |
 | Official packages | The Rust toolchain of the baseline release, which is Rust 1.98.1 for OpenBSD 8.0 ([S-PORTS-RUST], [S-MIR-80-PKG-AMD64]), and the libraries that the ports of the project name as dependencies. They are installed with `pkg_add(1)`, which verifies their signatures ([S-MAN-PKG-ADD]). The project builds no dependency from the ports tree. |
-| Ports framework | The ports tree archive of the baseline release, verified against the signed checksum list of the release directory ([S-MIR-80-TOP]). The ports directory of the project is added through `PORTSDIR_PATH` ([S-MAN-PORTS7]). |
-| Accounts | Privilege separation of the ports framework is enabled. The framework then retrieves as the account `_pfetch` and builds as the account `_pbuild` ([S-MAN-PORTS7]). |
-| Network | None during a build. The packet filter rules that the baseline release installs block outgoing TCP and UDP traffic of the account `_pbuild` ([S-SRC-PF-CONF]). In addition, the host has no route to another network while a build runs. Before each build a connection attempt as the build account is made and has to fail, and the result is written to the build record. |
+| Ports framework | The ports tree archive of the baseline release, verified against the signed checksum list of the release directory ([S-MIR-80-TOP]). The ports directory of the project is added through `PORTSDIR_PATH` ([S-MAN-PORTS7]). `/etc/mk.conf` sets `SITE_OPENBSD` to an empty value or to the location of the distribution files of the project. Without this setting the framework tries mirrors on the internet when a site fails (record of VT-032). |
+| Accounts | Privilege separation of the ports framework is enabled. The framework then retrieves as the account `_pfetch` and builds as the account `_pbuild` ([S-MAN-PORTS7]). VT-032 observed this on OpenBSD 8.0 with the setting `PORTS_PRIVSEP=Yes`, with rules of `doas.conf(5)` that let the user of the build act as the two accounts, and after one run of `make fix-permissions` by root (record of VT-032). |
+| Network | None during a build. The packet filter rules that the baseline release installs block outgoing TCP and UDP traffic of the account `_pbuild` ([S-SRC-PF-CONF]) and nothing else of that account. The host therefore uses the rule set and the mount option of KOS-OPS-02, section 6.2, rule 4. In addition, the host has no route to another network while a build runs. Before each build, a connection attempt and an echo request are made as the build account and have to fail, and the results are written to the build record. |
 | Secrets | No private key and no credential for publication (KOS-SEC-06, section 2.2). |
 | Use | Release builds of tagged revisions only. No job for a proposed change runs on a release build host (KOS-OPS-02, section 6). |
 | Life | The host is installed anew for each release series. Its installation record names the person, the date, and the checksums of the file sets. |
 
-Whether a `vmd(8)` guest is adequate as a release build host, and the build times, are results of VT-032. A build for arm64 takes place on an arm64 host with the same properties and only by the decision of section 2, rule 5.
+Whether a `vmd(8)` guest is adequate as a release build host is not established. VT-032 gives a provisional statement from the sources of the release, without build times (KOS-OPS-02, section 2.2). A build for arm64 takes place on an arm64 host with the same properties and only by the decision of section 2, rule 5.
 
 ### 4.3 Inputs
 
@@ -179,15 +179,18 @@ The packages into which the components are divided, and their names, are decided
 
 ### 5.2 Build of the packages
 
-1. The framework verifies the checksums of the distribution files, builds each port as the build account, runs the tests of the port, installs the result into a staging directory, and creates the package from it with `pkg_create(1)` ([S-MAN-PORTS7]).
-2. Release builds use the bulk build tool and the build chroot of the ports infrastructure, so that a port sees its declared dependencies only (KOS-SEC-06, section 7.2). Dependencies are taken from official packages. The framework has a setting that makes it retrieve missing dependency packages from the package path before it builds them ([S-MAN-PORTS7]). The configuration of these tools for the ports of the project is established with VT-009 and VT-032.
-3. The framework writes the packages and a list of their checksums to its package directory ([S-PORTS-INFRA]). The packages are unsigned. The ports framework contains no signing step ([S-PORTS-INFRA]), and signing takes place in a signing session (section 7).
+1. The framework verifies the checksums of the distribution files, builds each port as the build account, runs the tests of the port, installs the result into a staging directory, and creates the package from it with `pkg_create(1)` ([S-MAN-PORTS7]). VT-032 observed these steps for a test port on OpenBSD 8.0 (record of VT-032).
+2. Release builds use the bulk build tool and the build chroot of the ports infrastructure, so that a port sees its declared dependencies only (KOS-SEC-06, section 7.2). Dependencies are taken from official packages. The framework has a setting that makes it retrieve missing dependency packages from the package path before it builds them ([S-MAN-PORTS7]). VT-032 built and packaged a test port without dependencies with these tools on OpenBSD 8.0 and established the following for their configuration (record of VT-032). The rest of the configuration is established with VT-009.
+   - The build directory needs a file system of its own that permits device files, has the option `wxallowed`, and can be reached by the accounts `_dpb`, `_pbuild`, and `_pfetch`. The automatic layout of the baseline release has no such file system.
+   - The bulk build tool ends with status 0 also when a port fails. The release procedure therefore reads its report and its logs, and checks that every package exists.
+   - That a port sees its declared dependencies only is not yet shown.
+3. The framework writes the packages and a list of their checksums to its package directory ([S-PORTS-INFRA]). The packages are unsigned. The ports framework contains no signing step ([S-PORTS-INFRA]), and signing takes place in a signing session (section 7). The framework installs the packages that it has built with the setting `TRUSTED_PKG_PATH`, which waives the signature check of `pkg_add(1)`. A test that installs a package as a user does therefore uses the signed package of the signing session (record of VT-032).
 
 ### 5.3 Checks on the built packages
 
 | Check | Fails when | Requirement |
 |---|---|---|
-| Port structure | `portcheck(1)` reports a problem (KOS-ARC-03, section 6.2), or the library dependency check of the framework reports a library that the port does not declare ([S-MAN-PORTS7]). | NFR-MNT-005 |
+| Port structure | `portcheck(1)` reports a problem (KOS-ARC-03, section 6.2), or the library dependency check of the framework reports a library that the port does not declare ([S-MAN-PORTS7]). Every package build sets `CHECK_LIB_DEPENDS=Yes`, with which the build of the package ends with an error on such a library. The target `port-lib-depends-check` reports the library and ends with status 0 (record of VT-032). | NFR-MNT-005 |
 | Package conformance | A package name does not begin with `kulea-`, or a name or a path of a packing list occurs in the package index of the baseline release. | NFR-CMP-004 |
 | Version | A package version differs from the version of the build. | ADR-0026 |
 | Component inventory | A file of a packing list belongs to no entry of the component inventory. | NFR-MNT-001 |

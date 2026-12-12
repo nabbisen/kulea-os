@@ -3,9 +3,9 @@
 | Field | Value |
 |---|---|
 | Document ID | KOS-ARC-06 |
-| Version | 1.0.0 |
+| Version | 1.0.1 |
 | Status | Approved by the project owner on 2026-12-08 |
-| Date | 2026-12-08 |
+| Date | 2026-12-12 |
 
 ## 1. Purpose
 
@@ -414,7 +414,7 @@ Before the helper starts a tool that changes the base system or the package data
 An interrupted operation is detected in two ways.
 
 1. A journal entry without a running operation shows that an operation was interrupted, for example by a loss of power.
-2. A package whose name begins with `partial-` in the package database shows an installation that `pkg_add(1)` recorded as interrupted. `pkg_add(1)` documents that it records an installation interrupted by a signal in this way ([S-MAN-PKG-ADD]). The helper records such a package in the journal as an interrupted package operation when it finds it.
+2. A package whose name begins with `partial-` in the package database shows an installation that `pkg_add(1)` recorded as interrupted. `pkg_add(1)` documents that it records an installation interrupted by a signal in this way ([S-MAN-PKG-ADD]). `pkg_add(1)` also left such a package when it refused a package file whose signature check failed after the first part of the file, without an interruption (record of VT-032). A refused installation can therefore leave files on the disk. The helper records such a package in the journal as an interrupted package operation when it finds it, and it looks for one after every package operation that did not succeed.
 
 The helper evaluates both at its start and at each check. The Update Manager reports the interrupted operation when it is opened and offers the repair (FR-SWM-006). The workflow is then in the state Repair needed, and the helper accepts no other package operation until the repair has run.
 

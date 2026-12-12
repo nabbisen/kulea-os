@@ -6,6 +6,22 @@ No kulea OS software has been released.
 
 ## Documentation baseline
 
+### 1.0.3 (2026-12-12)
+
+Changes after validation tasks VT-032, which established the test rig and a build host on OpenBSD 8.0, and VT-044, which completed the base conformance test (`validation/vt-032/record.md`, sections 9 and 10; `validation/vt-044/record.md`, section 9). They are made under RFC 001, section 14, and RFC 002, section 14, with the approval of the project owner. The statement of no requirement is changed. Six acceptance items change, and one rule for the hosts that build is made stricter.
+
+- KOS-OPS-03 (1.0.1), section 3.1: the configuration of the virtual reference machine as VT-032 established it. The display has 1360 by 768 pixels, because QEMU cannot show 1366 by 768. The audio device is a USB audio device; a High Definition Audio device gave the guest no audio device. The standard variant has two processors, 4,096 MB of memory, and a disk of 40 GB. The unknown devices variant has two devices without a driver. A wireless adapter without a driver and an adapter without its firmware cannot be presented by QEMU and are tested on a reference machine.
+- KOS-REQ-05 (1.0.1): the environment E-VM states the display size, and AT-AX-03, AT-AX-14, and AT-LN-10 state that they run at 1360 by 768 pixels on it. AT-INS-03 and AT-FBS-03 follow the change of the unknown devices variant. AT-DSK-01 also tests that a sign-in as root at the sign-in screen is refused, also when the root account has a password.
+- KOS-OPS-02 (1.0.1): section 2.2 records what VT-032 showed for the build method, and that the question of `vmd(8)` guests is open. Section 2.4 names the host operating system of the rig, records the mechanisms that were confirmed, and adds two mechanisms and one rule. Section 2.6 numbers the criteria and records the evaluation of five job schedulers, none of which is shown to meet all criteria. Section 6.2, rule 4, states that the packet filter rule of the baseline release for the build account is not sufficient, and what a host that builds needs.
+- KOS-OPS-01 (1.0.1), sections 4.2, 5.2, and 5.3: the settings of a build host that VT-032 found necessary, the facts on the bulk build tool, and the setting with which a package build fails on a library that the port does not declare.
+- KOS-SEC-05 (1.0.1): the virtual disk of a test that removes power is a raw image. The protection inventory test requires that kernel relinking succeeded.
+- KOS-ARC-05 (1.0.2): the `/usr` partition holds the kernel objects that relinking needs. The verification question of the official installation image was observed.
+- KOS-ARC-06 (1.0.1), section 10.1: an installation that `pkg_add(1)` refuses can leave a partial package.
+- KOS-ARC-04 (1.0.2), section 4.2: the default configuration of OpenBSD 8.0 allows a sign-in as root at the sign-in screen.
+- KOS-ARC-02 (1.0.3), sections 3.2, 5, and 6.1: the base conformance test consists of the comparison of VT-027 and the judgment of VT-044, and judges the objects that no file set contains. The table of mechanisms has the additions of VT-044.
+- KOS-PMG-04 (1.0.2): the exit evidence of VT-044 names both parts of the test.
+- ADR-0001 and ADR-0019: the headers record the results of VT-044 and VT-032.
+
 ### 1.0.2 (2026-12-10)
 
 Changes after validation task VT-027, which established the base conformance test on OpenBSD 8.0 (`validation/vt-027/record.md`, section 9). They are made under RFC 001, section 14, with the approval of the project owner. The text of no requirement and no decision is changed. The table that NFR-CMP-001 refers to for its exception has two more rows.

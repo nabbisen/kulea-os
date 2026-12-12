@@ -3,9 +3,9 @@
 | Field | Value |
 |---|---|
 | Document ID | KOS-OPS-02 |
-| Version | 1.0.0 |
+| Version | 1.0.1 |
 | Status | Approved by the project owner on 2026-12-08 |
-| Date | 2026-12-08 |
+| Date | 2026-12-12 |
 
 ## 1. Purpose
 
@@ -32,11 +32,11 @@ The four lanes and the statements that a result of each lane supports are decide
 
 ### 2.2 OpenBSD native lane
 
-1. The lane builds with the ports directory and the ports framework that the release build uses (KOS-OPS-01, section 5), with the same privilege separation and with outgoing network traffic of the build account blocked. A pipeline build and a release build therefore differ in the host and in the signature, not in the method.
+1. The lane builds with the ports directory and the ports framework that the release build uses (KOS-OPS-01, section 5), with the same privilege separation and with the network of the host closed as section 6.2, rule 4, states. A pipeline build and a release build therefore differ in the host and in the signature, not in the method. VT-032 showed the method on OpenBSD 8.0 for one port without dependencies (record of VT-032).
 2. The tools of the lane are those of the baseline release: the compiler, Clippy, and rustfmt of the official Rust packages, the shell and `make(1)` of the base system, and the advisory tool `cargo-audit`, which is an official package ([S-PORTS-VERIFICATION]). The result of this lane is the authoritative result of the static checks (KOS-ARC-03, section 6.3).
 3. The model checker of the workflow models needs a Java runtime, which the lane takes from the official packages. That the checker runs on the baseline release is established by VT-028 ([S-TLA-TOOLS]).
 4. The lane has no display. A job that needs a graphical session belongs to the VM graphical lane.
-5. Whether a `vmd(8)` guest is adequate as a job environment of this lane is a result of VT-032.
+5. Whether a `vmd(8)` guest is adequate as a job environment of this lane is not established. VT-032 gives a provisional statement from the sources of the release, without a guest and without build times, and lists what a physical OpenBSD host has to measure (record of VT-032).
 
 ### 2.3 Linux verification lane
 
@@ -49,26 +49,29 @@ The lane exists because three tools that the assurance strategy uses do not run 
 
 ### 2.4 VM graphical lane
 
-Graphical tests do not run in `vmd(8)` guests, because such a guest has a serial console and no display (PC-14, [S-MAN-VMD], [S-OB-FAQ-VMM]). The lane uses QEMU. QEMU 11.1.1 is an official package of OpenBSD 8.0 for amd64 and arm64 ([S-MIR-80-PKG-AMD64], [S-MIR-80-PKG-AARCH64]). Its operation on an OpenBSD host has not been examined, and the host operating system of the rig is selected in VT-032 (ADR-0019, section 6, rule 6).
+Graphical tests do not run in `vmd(8)` guests, because such a guest has a serial console and no display (PC-14, [S-MAN-VMD], [S-OB-FAQ-VMM]). The lane uses QEMU. QEMU 11.1.1 is an official package of OpenBSD 8.0 for amd64 and arm64 ([S-MIR-80-PKG-AMD64], [S-MIR-80-PKG-AARCH64]). Its operation on an OpenBSD host has not been examined. The host operating system of the rig is Linux with KVM acceleration. VT-032 carried out all of its work on such a host with QEMU 11.1.4, and examined no other host operating system (ADR-0019, section 6, rule 6; record of VT-032).
 
 The rig is operated by the rig controller, a program of the conformance and test suites (KC-19). The controller starts each guest with a fixed configuration and operates it through the QEMU Machine Protocol, a protocol for applications that operate QEMU at the machine level ([S-QEMU-DOCS]).
 
 | Need | Mechanism | Source |
 |---|---|---|
-| Input before a system is installed, at the sign-in screen, and in the Installer | Key and pointer events sent to the guest with the commands `send-key` and `input-send-event` | [S-QEMU-DOCS] |
-| Evidence of what a screen showed | Capture of the guest display to a file with the command `screendump` | [S-QEMU-DOCS] |
-| Removal of power at a chosen step | End of the QEMU process, or the command `system_reset`, which performs a hard reset of the guest | [S-QEMU-DOCS] |
-| A guest that starts from a known disk state | A copy of a recorded disk image for each test, or the option that writes to temporary files instead of the disk image | [S-QEMU-DOCS] |
+| Input before a system is installed, at the sign-in screen, and in the Installer | Key and pointer events sent to the guest with the commands `send-key` and `input-send-event`. Pointer events go to a USB tablet device. | [S-QEMU-DOCS], VT-032 |
+| Evidence of what a screen showed | Capture of the guest display to a file with the command `screendump` | [S-QEMU-DOCS], VT-032 |
+| Removal of power at a chosen step | End of the QEMU process, or the command `system_reset`, which performs a hard reset of the guest. The target disk is a raw image (rule 4). | [S-QEMU-DOCS], VT-032 |
+| A guest that starts from a known disk state | A copy of a recorded disk image for each test, or the option that writes to temporary files instead of the disk image | [S-QEMU-DOCS], VT-032 |
 | Operation of programs in an installed system | The accessibility interface of the session, used by a test program that runs as the session user (ADR-0019, section 6) | VT-032 |
-| Transfer of test programs into a guest and of result files out of it | A second virtual disk that is attached to the guest | VT-032 |
+| Transfer of test programs into a guest and of result files out of it | A second virtual disk that is attached to the guest. It is a raw image that holds one archive, and the host reads it as data. | VT-032 |
+| Short text results and signals of a guest | The serial port of the guest, which QEMU writes to a file of the run | VT-032 |
+| Knowledge that a guest is ready for the next step | A signal that a program of the rig in the guest writes to the serial port. The installation script and the sign-in screen run no such program; for them, a display that has not changed for a stated time. | VT-032 |
 
 The following rules apply.
 
 1. The software under test is unmodified. The image and the packages in a guest are the artifacts of the build under test. Content that exists only for a test enters the guest after the installation, as files of the test account, and is listed in the test record.
-2. The guests reach a local copy of the OpenBSD release, package, patch, and firmware directories on a network that only the rig controls. Every artifact from the copy is verified by the tools of the guest against the keys of OpenBSD, as on a user system.
+2. The guests reach a local copy of the OpenBSD release, package, patch, and firmware directories on a network that only the rig controls. Every artifact from the copy is verified by the tools of the guest against the keys of OpenBSD, as on a user system. `pkg_add(1)` in a guest refused a package of the copy in which one byte was changed (record of VT-032).
 3. A guest of a pipeline run is discarded after the run.
-4. The procedure that ends a guest at a chosen step and starts it again is established by VT-032 and is the basis of the fault-injection method of KOS-SEC-05, section 6.
-5. A negative result of VT-032 for the rig moves the graphical acceptance tests to the hardware lane until a rig exists (ADR-0019, section 8).
+4. The procedure that ends a guest at a chosen step and starts it again was established by VT-032 and is the basis of the fault-injection method of KOS-SEC-05, section 6. For such a test the target disk is a raw image, and the command line states its format. A copy-on-write image of the format qcow2 lost completed writes of the guest when the QEMU process was ended (record of VT-032).
+5. The result of VT-032 for the rig is positive. A guest was installed without manual input, and a test operated a program of an Xfce session through the accessibility interface on the display without acceleration, in five of five runs. The graphical acceptance tests therefore stay in this lane (ADR-0019, section 8).
+6. A test does not depend on the speed of the host. Typed input is used only for a sign-in and for one short line, and the guest confirms what it received. A test through the accessibility interface sets a time limit for every call, treats a call that reaches it as a failure, and confirms by a second means a property that it reads (record of VT-032).
 
 ### 2.5 Hardware lane
 
@@ -78,17 +81,21 @@ The hardware lane is not triggered by changes. Its jobs run for each release can
 
 ADR-0019 leaves the selection of the software that schedules the jobs to this document. The selection is bound by the following criteria.
 
-| Criterion | Reason |
-|---|---|
-| Jobs run on hosts that the project operates. | Continuous integration for OpenBSD requires such hosts (ADR-0019, section 7). |
-| The job hosts open the connection to the scheduler. No job host accepts connections from outside the project network. | Section 6 |
-| The scheduler and the job hosts hold no signing key and no credential for publication. | NFR-SEC-013, section 6 |
-| The definition of the pipeline is a file of the repository and is reviewed like source code. | [KOS-OPS-04](quality-assurance.md), section 4 |
-| Every check is a target of the top-level Makefile or a program of the test suites (KOS-ARC-03, section 4.3). The scheduler starts targets and collects results, and contains no logic of a check. | A check gives the same result on the host of a contributor and in the pipeline, and the scheduler can be replaced. |
-| The pipeline definition is not a program in a language that the language policy excludes. | KOS-ARC-03, section 4.4: a tool that decides a release gate falls under the policy. |
-| The scheduler is available as an official package of the baseline release, or runs on a host outside the lanes that receives results only. | DP-2, DP-3 |
+| No. | Criterion | Reason |
+|---|---|---|
+| 1 | Jobs run on hosts that the project operates. | Continuous integration for OpenBSD requires such hosts (ADR-0019, section 7). |
+| 2 | The job hosts open the connection to the scheduler. No job host accepts connections from outside the project network. | Section 6 |
+| 3 | The scheduler and the job hosts hold no signing key and no credential for publication. | NFR-SEC-013, section 6 |
+| 4 | The definition of the pipeline is a file of the repository and is reviewed like source code. | [KOS-OPS-04](quality-assurance.md), section 4 |
+| 5 | Every check is a target of the top-level Makefile or a program of the test suites (KOS-ARC-03, section 4.3). The scheduler starts targets and collects results, and contains no logic of a check. | A check gives the same result on the host of a contributor and in the pipeline, and the scheduler can be replaced. |
+| 6 | The pipeline definition is not a program in a language that the language policy excludes. | KOS-ARC-03, section 4.4: a tool that decides a release gate falls under the policy. |
+| 7 | The scheduler is available as an official package of the baseline release, or runs on a host outside the lanes that receives results only. | DP-2, DP-3 |
 
-The package set of OpenBSD 8.0 for amd64 contains job scheduling software: Buildbot 4.3.0 with a separate package for its workers, Jenkins in two versions, and a job runner for GitLab in version 14.2.0, which is not in the package set for arm64 ([S-MIR-80-PKG-AMD64], [S-MIR-80-PKG-AARCH64], [S-PORTS-CI]). Buildbot is a Python program, and Jenkins runs on a Java runtime ([S-PORTS-CI]). The product is selected against the criteria as part of BL-020, together with the hosting of the source repository, and the selection is recorded as a change of this section. The project owner decides the budget for the hosts at gate G0 (RSK-43).
+The package set of OpenBSD 8.0 for amd64 contains job scheduling software: Buildbot 4.3.0 with a separate package for its workers, Jenkins in two versions, and a job runner for GitLab in version 14.2.0, which is not in the package set for arm64 ([S-MIR-80-PKG-AMD64], [S-MIR-80-PKG-AARCH64], [S-PORTS-CI]). Buildbot is a Python program, and Jenkins runs on a Java runtime ([S-PORTS-CI]). The package set also contains Rundeck 5.18.0 and Nomad 2.0.0 (record of VT-032).
+
+VT-032 evaluated the five candidates against the criteria, from their ports and their documentation, and tried Nomad in a guest. No candidate is shown to meet all seven criteria. Criterion 3 depends on the configuration of the project and is open for all. Buildbot does not meet criteria 4 and 6, Jenkins does not meet criterion 6, the job runner for GitLab does not meet criterion 7, and Rundeck does not meet criterion 2. For Nomad, criteria 5 and 6 are open: its client did not start on OpenBSD 8.0 in the trial, so no job ran, and on OpenBSD it runs jobs only in a way that has no isolation. The record states the license marker of each port; that of Nomad is `BSL-1.1`. The last criterion allows a scheduler outside the lanes, and criterion 5 keeps what a scheduler has to do small.
+
+The product is selected against the criteria as part of BL-020, together with the hosting of the source repository, and the selection is recorded as a change of this section. The project owner decides the budget for the hosts at gate G0 (RSK-43).
 
 ## 3. Pipeline stages and gates
 
@@ -204,7 +211,12 @@ The infrastructure is the boundary between the reviewed sources and the publishe
 1. **No signing key online.** No lane, no scheduler, and no host with a network connection holds a key of a release series (ADR-0019, section 6, rule 7; KOS-SEC-06, section 2.2). The keys in the lanes are test keys.
 2. **No publication from the pipeline.** The credentials that allow publication are issued to named persons whom the project owner appoints. They are kept outside the repository, the scheduler, and the job hosts, and are protected by a second authentication factor at the hosting service. Each use is entered in the publication record. They allow the replacement of files at the publication locations and nothing else (KOS-SEC-06, section 8.3).
 3. **Separate hosts for separate trust.** Job hosts execute proposed changes, which includes the build scripts and tests of code that nobody has reviewed. Release build hosts build tagged revisions of reviewed code only and run no pipeline job (KOS-OPS-01, section 4.2). The assembly machine exists for one assembly. The signing machine has no network connection (KOS-SEC-06, section 4.3).
-4. **Isolated job environments.** A job runs without a credential other than the one that reports its result, without access to another host of the project, and with outgoing network traffic blocked during builds and tests. The environment is restored to its recorded state after each job.
+4. **Isolated job environments.** A job runs without a credential other than the one that reports its result, without access to another host of the project, and with outgoing network traffic blocked during builds and tests. The environment is restored to its recorded state after each job. For a host that builds, the following applies (record of VT-032).
+   - The packet filter rule that the baseline release installs for the build account is not sufficient. It covers the TCP and UDP sockets of that account and nothing else. As the build account, VT-032 sent packets to another host with `ping(8)` and `traceroute(8)` over IPv4 and IPv6, and handed a mail to the local mail service, which tried to deliver it to another host.
+   - The host uses a rule set that blocks every packet in both directions and passes only the connections of the fetch account to the location of the distribution files. With such a rule set every attempt failed, and the build passed.
+   - The file system of the build directory is mounted `nosuid`. In such a directory the four programs did not receive their rights.
+   - The host runs no service that sends data of a local account to another host. The build account reaches the services of the host over the loopback interface, which the rule set does not filter. This rule was not tested.
+   - What a host in operation has to pass in addition (address assignment, name service, time, and the retrieval of dependency packages) is specified with the host. Each connection that is passed is listed in its installation record.
 5. **Outgoing connections only.** Job hosts and build hosts accept no connection from outside the project network. Administrative access uses personal accounts of named persons.
 6. **Changes from outside the team.** A job for a change of a person outside the project team starts after a member of the team has read the change and released it for execution.
 7. **Reviewed pipeline.** The pipeline definition, the scripts, and the configuration of the lanes are files of the repository. Section 3.5, rule 2, applies.

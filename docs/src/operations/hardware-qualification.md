@@ -3,9 +3,9 @@
 | Field | Value |
 |---|---|
 | Document ID | KOS-OPS-03 |
-| Version | 1.0.0 |
+| Version | 1.0.1 |
 | Status | Approved by the project owner on 2026-12-08 |
-| Date | 2026-12-08 |
+| Date | 2026-12-12 |
 
 ## 1. Purpose
 
@@ -40,30 +40,36 @@ The reference environment is the equipment and the configuration against which t
 
 ### 3.1 Virtual reference machine
 
-The virtual reference machine is the platform of the automated acceptance suite (HW-015) and of the tests that remove power or alter artifacts ([KOS-REQ-05](../requirements/acceptance.md), section 3). It is a QEMU virtual machine for the amd64 architecture with UEFI firmware. The table states the device classes. The exact configuration is fixed by VT-032: the QEMU version, the firmware image, the device models, the host operating system, the method of acceleration, and the command line. QEMU is available as a package of the baseline release ([S-PORTS-QEMU]). Its operation on an OpenBSD host has not been examined.
+The virtual reference machine is the platform of the automated acceptance suite (HW-015) and of the tests that remove power or alter artifacts ([KOS-REQ-05](../requirements/acceptance.md), section 3). It is a QEMU virtual machine for the amd64 architecture with UEFI firmware. The table states the device classes. The exact configuration was established by VT-032 and is the guest definition of its record: QEMU 11.1.4 on a Linux host with KVM acceleration, the firmware image that the record names with its checksum, the device models of the table, and the command line (record of VT-032, section 3). QEMU is available as a package of the baseline release ([S-PORTS-QEMU]). Its operation on an OpenBSD host has not been examined.
 
 | Device class | Specified configuration | Driver of the baseline release |
 |---|---|---|
 | Firmware | UEFI firmware image for QEMU. Secure Boot is not enabled. | Not applicable |
-| Processor and memory | Virtual amd64 processors and memory in the variants listed below | Not applicable |
+| Processor and memory | Virtual amd64 processors of the QEMU model `qemu64`, without the virtualization extension, and memory, in the variants listed below | Not applicable |
 | Storage | One virtual block device as the target disk | `vioblk(4)` |
 | Installation media | The installation image attached as a USB storage device, so that the start path is the one of FR-INS-001 | `umass(4)` |
 | Network | One virtual network adapter on a network that only the test rig controls | `vio(4)` |
 | Entropy | Virtual entropy device | `viornd(4)` |
-| Display | A graphics adapter whose frame buffer the firmware passes to the kernel | `efifb(4)`, with the X server driver `wsfb` |
+| Display | A graphics adapter whose frame buffer the firmware passes to the kernel: the QEMU device `VGA` with 4 MB of video memory. The display has 1360 by 768 pixels. | `efifb(4)`, with the X server driver `wsfb` |
 | Keyboard and pointing device | USB keyboard and USB pointing device on a virtual USB 3 host controller | `xhci(4)`, `ukbd(4)`, `ums(4)` |
-| Audio | A High Definition Audio device | `azalia(4)` |
+| Audio | A USB audio device (QEMU `usb-audio`). It has no recording channel. | `uaudio(4)` |
 
-The drivers named are enabled in the amd64 kernel configuration of the baseline release ([S-SRC-GENERIC-AMD64]). That configuration enables mode setting drivers for Intel, AMD, and ATI Radeon graphics devices only, and the driver for the virtual graphics adapter of the virtio family is disabled in it. The display of the virtual reference machine is therefore a firmware frame buffer ([S-MAN-EFIFB]), and the X server driver for such a display is not accelerated ([S-MAN-WSFB]). Items Q-GFX and Q-DISP record this state on the virtual reference machine. Which devices of the table attach as specified is established by VT-032.
+The drivers named are enabled in the amd64 kernel configuration of the baseline release ([S-SRC-GENERIC-AMD64]). That configuration enables mode setting drivers for Intel, AMD, and ATI Radeon graphics devices only, and the driver for the virtual graphics adapter of the virtio family is disabled in it. The display of the virtual reference machine is therefore a firmware frame buffer ([S-MAN-EFIFB]), and the X server driver for such a display is not accelerated ([S-MAN-WSFB]). Items Q-GFX and Q-DISP record this state on the virtual reference machine.
+
+VT-032 confirmed on OpenBSD 8.0 that every driver of the table attaches to its device, that the X server runs with the driver `wsfb`, and that QEMU records a tone that is played in the guest. Three results of that task shape the table (record of VT-032).
+
+1. **Display size.** QEMU shows a display whose width is a multiple of 8 pixels, so the virtual reference machine cannot show 1366 by 768 pixels. Its display has 1360 by 768 pixels. A test that names 1366 by 768 pixels runs at 1360 by 768 pixels on this machine (KOS-REQ-05, section 3).
+2. **Audio.** A High Definition Audio device gives the guest no audio device: `azalia(4)` attaches and finds no codec. The USB audio device plays sound. Recording is tested on a reference machine.
+3. **Processor model.** The packages of the graphical session ran on the model `qemu64`.
 
 The virtual reference machine exists in four variants. Each acceptance item names the variant that it needs.
 
 | Variant | Difference from the standard variant | Used for |
 |---|---|---|
-| Standard | None. Processor count, memory size, and disk size are fixed by VT-032 above the published minimums. | The automated acceptance suite |
+| Standard | None. Two processors, 4,096 MB of memory, and a disk of 40 GB (VT-032). The memory size and the disk size stay above the published minimums. | The automated acceptance suite |
 | Minimum resources | Memory size and disk size are exactly the minimums that the release publishes under NFR-PRF-001. | FR-INS-022, NFR-PRF-001 |
 | Two disks | A second virtual block device. | FR-INS-004, FR-INS-007 |
-| Unknown devices | One wireless network adapter for which the baseline release has no driver, one further device without a driver on the PCI bus and one on the USB bus, and one network adapter whose firmware is not on the installation media. The device models, and the way in which the test rig presents them to the guest, are fixed by VT-032. | FR-INS-003, FR-FBS-003, HW-017 |
+| Unknown devices | One device without a driver on the PCI bus (QEMU `edu`) and one on the USB bus (QEMU `usb-ccid`), added to the command line of the guest. The kernel reports the first as not configured and attaches the second to the generic driver `ugen(4)`. QEMU 11.1.4 has no model of a wireless network adapter and no model of a network adapter whose firmware is not on the installation media (VT-032). These two cases are tested on a reference machine. | FR-INS-003, HW-017 |
 
 How the test rig sends input to the guest, captures its display, and collects result files is part of the test rig design (ADR-0019, [KOS-OPS-02](ci.md)).
 

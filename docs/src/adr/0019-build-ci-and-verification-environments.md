@@ -9,6 +9,7 @@
 | Decision owner | Project owner |
 | Evidence class | Validation pending |
 | Decision gate | G1 |
+| Result of VT-032 | 2026-12-12, on OpenBSD 8.0 (record of VT-032). Section 8, item 1: shown for one test port without dependencies, through the ports framework with separate fetch and build accounts, and with the bulk build tool. The packet filter rule of the release blocks only the TCP and UDP sockets of the build account; a rule set that blocks every packet stopped every way out that was tried (KOS-OPS-02, section 6.2). Item 2: not established. The statement is provisional, from sources only and without build times. Item 3: shown on a Linux host with KVM acceleration and QEMU 11.1.4, on a display without acceleration. Item 4: shown, with a raw disk image. The host operating system of the rig (section 6, rule 6) is Linux with KVM; no other was examined. |
 
 ## 1. Context
 

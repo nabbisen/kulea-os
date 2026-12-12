@@ -3,9 +3,9 @@
 | Field | Value |
 |---|---|
 | Document ID | KOS-REQ-05 |
-| Version | 1.0.0 |
+| Version | 1.0.1 |
 | Status | Approved by the project owner on 2026-12-08 |
-| Date | 2026-12-08 |
+| Date | 2026-12-12 |
 
 ## 1. Purpose
 
@@ -106,7 +106,7 @@ The record of an execution states the item, the version of the release candidate
 
 | Code | Environment | Definition |
 |---|---|---|
-| E-VM | Virtual reference machine | The QEMU virtual machine of [KOS-OPS-03](../operations/hardware-qualification.md), section 3.1, in its standard variant. An item that needs another variant names it: minimum resources, two disks, or unknown devices. |
+| E-VM | Virtual reference machine | The QEMU virtual machine of [KOS-OPS-03](../operations/hardware-qualification.md), section 3.1, in its standard variant. An item that needs another variant names it: minimum resources, two disks, or unknown devices. The display of this machine has 1360 by 768 pixels, because QEMU cannot show a width of 1366 pixels (KOS-OPS-03, section 3.1). An item for a display or a window of 1366 by 768 pixels states in its environment that it runs at 1360 by 768 pixels on this machine. For a screen that keeps its arrangement between the two widths, the smaller width is the stricter case. This is an assumption of the test design and has not been measured. |
 | E-REF | Tier 1 reference machine | Each reference machine of [KOS-REQ-03](hardware.md), section 6, with the peripherals of KOS-OPS-03, section 3.4, in the machine state of KOS-OPS-03, section 3.5, unless the item states another state. |
 | E-NET | Test network | The reference network of KOS-OPS-03, sections 3.2 and 3.3, with the additions of section 3.2 of this document. An item names E-NET together with E-VM or E-REF. |
 | E-OBSD | Reference installation of the baseline release | An installation of the baseline release from the installation media that OpenBSD publishes, with the default answers of its installer, on the standard variant of the virtual reference machine, without kulea packages. An item names the official packages that it adds. |
@@ -238,7 +238,7 @@ The **post-installation checks** to which FR-INS-020 refers are the statements a
 - **Requirements:** FR-INS-003, HW-013, HW-017
 - **Environment:** E-VM (unknown devices), E-REF
 - **Procedure:** Start the Installer and advance to the hardware summary. On a reference machine, compare the summary with the record of qualification item Q-LIMITS for the machine.
-- **Expected result:** The summary appears before the disk selection. It states for graphics, storage controllers, wired network adapters, wireless network adapters, and audio devices whether a driver of the baseline release is attached. On the virtual reference machine, the wireless adapter without a driver is listed as unsupported, each device that the kernel reports as not configured is listed with its bus identifiers, and the adapter whose firmware is not on the media is listed as requiring firmware. On a reference machine, the summary lists each device of the classes of [KOS-REQ-03](hardware.md), section 5, that the machine contains.
+- **Expected result:** The summary appears before the disk selection. It states for graphics, storage controllers, wired network adapters, wireless network adapters, and audio devices whether a driver of the baseline release is attached. On the virtual reference machine, each device that the kernel reports as not configured is listed with its bus identifiers. On a reference machine, the summary lists each device of the classes of [KOS-REQ-03](hardware.md), section 5, that the machine contains, a wireless adapter without a driver is listed as unsupported, and an adapter whose firmware is not on the media is listed as requiring firmware. The virtual reference machine cannot present these two adapters (KOS-OPS-03, section 3.1).
 - **Method:** T, I
 
 #### AT-INS-04 Target disk list
@@ -438,7 +438,7 @@ The cases start after a default installation, before the first sign-in.
 
 - **Objective:** The Setup Assistant offers to install firmware that a detected device requires and that is not installed.
 - **Requirements:** FR-FBS-003, HW-014
-- **Environment:** E-VM (unknown devices) with E-NET, E-REF with E-NET for each reference machine whose qualification record lists a firmware package that is not on the installation media
+- **Environment:** E-REF with E-NET for each reference machine whose qualification record lists a firmware package that is not on the installation media. The virtual reference machine cannot present such a device (KOS-OPS-03, section 3.1).
 - **Procedure:** Install without network access. In the first session connect a network, reach the firmware step, and accept the offer.
 - **Expected result:** The step names the device. After acceptance the firmware tool of the baseline release has installed the firmware package, and the Setup Assistant states whether a restart is required before the device is usable. After the stated restart the device operates. On a reference machine without such a device the result is "not applicable".
 - **Method:** T, D
@@ -656,8 +656,8 @@ The cases are executed in the default desktop profile.
 - **Objective:** The sign-in screen appears after startup, and a valid account name and password start the desktop session.
 - **Requirements:** FR-DSK-001
 - **Environment:** E-VM, E-REF
-- **Procedure:** Start the computer. At the sign-in screen enter a valid account name with a wrong password, then with the correct password.
-- **Expected result:** The sign-in screen appears after startup. The wrong password is refused with a message. The correct password starts the desktop session.
+- **Procedure:** Start the computer. At the sign-in screen enter a valid account name with a wrong password, then with the correct password. Sign out, and enter the name `root`. Then the verifier sets a password for the root account with `passwd(1)`, and the name `root` is entered with that password.
+- **Expected result:** The sign-in screen appears after startup. The wrong password is refused with a message. The correct password starts the desktop session. Both sign-ins as `root` are refused, and no session starts: the first because the root password is disabled, the second by the setting of the sign-in screen ([KOS-ARC-04](../architecture/desktop.md), section 4.2).
 - **Method:** T, D
 
 #### AT-DSK-02 Screen lock
@@ -1992,7 +1992,7 @@ The items of this section and of section 5.11 apply the levels of KOS-SEC-05, se
 
 - **Objective:** A kulea OS component remains fully operable at 200 percent of the default text size.
 - **Requirements:** AX-003
-- **Environment:** E-VM with a display of 1366 by 768 pixels
+- **Environment:** E-VM. Its display has 1360 by 768 pixels, and the item runs at this size in place of 1366 by 768 pixels (section 3).
 - **Procedure:** Set the text size of the desktop to 200 percent. Execute the cases of section 4 of each component. The layout check examines every screen of every component at this text size and at a window size of 1366 by 768 pixels, in every supported language, and reports truncated text, overlapping text, content outside the window, and dialogs that scroll horizontally. A person reviews captures of the worst case, which is this text size and this window size in the language with the longest labels.
 - **Expected result:** The cases pass. The layout check reports no finding on any screen. The review of the captures finds no truncated text, no overlapping text, and no missing content.
 - **Method:** T, I
@@ -2091,7 +2091,7 @@ The items of this section and of section 5.11 apply the levels of KOS-SEC-05, se
 
 - **Objective:** The Installer meets AX-001 to AX-005 and offers, on its first screen, controls for 200 percent text size and for a high-contrast theme.
 - **Requirements:** AX-014
-- **Environment:** E-VM with a display of 1366 by 768 pixels
+- **Environment:** E-VM. Its display has 1360 by 768 pixels, and the item runs at this size in place of 1366 by 768 pixels (section 3).
 - **Procedure:** On the first screen of the Installer, turn both controls on with the keyboard. Perform the default installation of AT-INS-08 and AT-INS-10 with the keyboard alone. Apply AT-AX-01 to AT-AX-05 to the screens of the Installer.
 - **Expected result:** The first screen offers both controls, and both take effect at once. The installation completes with the keyboard alone and with both controls turned on. The screens of the Installer meet the expected results of AT-AX-01 to AT-AX-05.
 - **Method:** T
@@ -2248,7 +2248,7 @@ The items AT-LN-01 to AT-LN-13 verify the requirements LN-001 to LN-013 in this 
 
 - **Objective:** The screens present text that is 40 percent longer than the English text without truncation, overlap, or loss of a control.
 - **Requirements:** LN-010
-- **Environment:** E-VM with a display of 1366 by 768 pixels
+- **Environment:** E-VM. Its display has 1360 by 768 pixels, and the item runs at this size in place of 1366 by 768 pixels (section 3).
 - **Procedure:** Build the components with the pseudo-localization catalog that lengthens every message by 40 percent. The layout check examines every screen of every component at a window size of 1366 by 768 pixels and compares by machine the extent of each text with the extent of its element and the position of each control with the window. A person reviews captures of the worst case of this property, which is the lengthened catalog at this window size.
 - **Expected result:** The layout check reports no truncated text, no overlap, and no control that is missing or unreachable on any screen. The review of the captures finds none.
 - **Method:** T, I
