@@ -270,18 +270,18 @@ The architecture role decides each after this record. No document is changed by 
 
 ## 10. Absences taken from the entries on whole trees (H-001-06)
 
-This section answers section 8, item 7, and C-16. It was carried out on 2026-12-12.
+This section answers section 8, item 7, and C-16. It was carried out on 2026-12-12. The architecture role reviewed it with a sample of its own and asked for terms as wide as the statements and for the drivers of Xenocara; this text includes that addition.
 
 ### 10.1 Result
 
-The documents state 26 absences with S-SRC-TREE or S-PORTS-TREE. **25 hold** for the release and **one does not**: fingerprint readers. None is "not determined". Two hold with a point that a statement has to respect (NVIDIA, the wireless status monitors).
+The documents state 26 absences with S-SRC-TREE or S-PORTS-TREE. **24 hold** for the release and **two do not**: fingerprint readers (A09), and, in part, the union filesystem (A13: none in the kernel, but `amd(8)` of the base system has a type "union"). None is "not determined". Two hold with a point that a statement has to respect (NVIDIA, the wireless status monitors).
 
 | Count | Value |
 |---|---|
 | Citations of the two entries in `docs/src`, without the register | 68, by the procedure and by `grep` (93 occurrences, of which 25 are link definitions) |
 | of these: an absence / an absence and a presence / a presence / a list of sources | 34 / 10 / 5 / 19 |
 | Absences | 26: 15 on the sources (A01 to A15), 11 on the ports tree (P01 to P11). Nine of them VT-039 had searched, and one is the claim of S-SRC-TREE itself |
-| Terms and controls | 142 and 42; every control found |
+| Terms and controls | 175 and 47; every control found |
 | Files searched | 87,021 of `src`, 29,210 of Xenocara, 71,903 of the ports tree; 13,060 package names |
 
 ### 10.2 Procedure
@@ -294,7 +294,7 @@ Each step is one command, run from the top directory of the repository.
 | 2 | `python3 -I -B validation/vt-039/60-absences.py list` | Writes [`evidence/absences.txt`](./evidence/absences.txt) |
 | 3 | `python3 -I -B validation/vt-027/guard.py LABEL -- python3 -I -B validation/vt-039/60-absences.py search` | Verifies the four archives and the package list, compares `release/src`, `release/xenocara`, and `release/ports` with their archives, searches, and writes [`evidence/absences-results.txt`](./evidence/absences-results.txt) and [`evidence/absences-words.txt`](./evidence/absences-words.txt) |
 
-The terms are in [`absences-terms.txt`](./absences-terms.txt), committed before the first search. Each place has a control, a term that is known to exist there; the procedure fails when a control is not found. A hit was judged by reading its line, and for large sets by the distinct words that contain the text (`absences-words.txt`); all hits are in the work area. Lines of port files were read in `release/ports`.
+The terms are in [`absences-terms.txt`](./absences-terms.txt), committed before the first search; later terms are marked "added" there and were committed before their run. The last run works in parts of 3 seconds with rests of 9 seconds between them, beside the guard. Each place has a control, a term that is known to exist there; the procedure fails when a control is not found. A hit was judged by reading its line, and for large sets by the distinct words that contain the text (`absences-words.txt`); all hits are in the work area. Lines of port files were read in `release/ports`.
 
 **Differences from the Handoff.**
 
@@ -303,7 +303,8 @@ The terms are in [`absences-terms.txt`](./absences-terms.txt), committed before 
 3. Three terms were added after the second run, marked "added" in the file and committed before the third: Bluetooth in the ports tree. The fingerprint result had shown that "the baseline release" (KOS-REQ-03, section 5) includes packages. No term was changed or dropped.
 4. `evidence/absences.txt` was written after the commit of the terms. Its classification of the citations is part of that commit.
 5. The term `fprint` also matches `fprintf`: 31,812 lines. It was not dropped. It was judged by its 191 distinct words.
-6. The judgements were made by one session and were not reviewed by a second reader.
+6. The judgements were made by one session. The architecture role examined a sample of them.
+7. After the review, 33 terms and 5 controls were added and committed before a fourth run: for Mesa in Xenocara, for the type "union" of `amd(8)`, and for every absence whose statement speaks of the source tree or the base system while its terms read less. A01 speaks of the kernel only and has no wider term.
 
 The runs kept the resource rules of the team.
 
@@ -318,18 +319,18 @@ The runs kept the resource rules of the team.
 | A01: no binary compatibility layer, no kernel option for one | Holds | No hit |
 | A02: no Capsicum | Holds | 15 lines: LLVM's sanitizer interceptors, switched on for FreeBSD only (`SI_FREEBSD`, or set to 0), and the word "capsicum" in the word lists of `share/dict` |
 | A03: no jails or comparable containers | Holds | `games/monop/jail.c`: the jail of a board game. 56 lines with "cgroup" in the graphics drivers taken from Linux; the functions of `cgroup_dmem.h` are empty |
-| A04: no mandatory access control framework | Holds | No hit |
-| A05: no PAM in the base system | Holds | No hit, also not in the file sets of `src` and Xenocara |
-| A06: no driver for NVIDIA graphics devices | Holds for the kernel and `src` | 6 comments that name `nouveau` in the drivers for other devices; 6 configuration lines for NVIDIA's I2C and Ethernet devices (`nviic`, `nfe`), which are no graphics devices. **Outside `src`:** Xenocara has `driver/xf86-video-nv`, an X driver for NVIDIA devices, built for amd64 and in the X server set; the 9 other lines in Xenocara are change log entries and comments of other drivers. See C-22 |
-| A07: no driver for the graphics processor of Apple Silicon computers | Holds | "asahi" 58 lines: author names that contain it (Masahiko, Masahide), the makers Asahi Kasei and Asahi Optical, comments, and the Asahi Linux copyright of the display driver `dev/pci/drm/apple`, which drives the display and not the graphics processor. No "agx" |
-| A08: no driver for their internal camera | Holds | No hit |
+| A04: no mandatory access control framework | Holds | No hit, also not for the words over all of `src` |
+| A05: no PAM in the base system | Holds | No PAM library, header, or file of a file set, in `src` or Xenocara. Xenocara has code for PAM in `xlockmore` and in the X server (`xserver/os/utils.c:2016`), both behind `USE_PAM`, which needs a header that the release does not have |
+| A06: no driver for NVIDIA graphics devices | Holds for the kernel and `src` | In the kernel, 6 comments that name `nouveau` and 6 configuration lines for NVIDIA's I2C and Ethernet devices (`nviic`, `nfe`), which are no graphics devices. In the rest of `src`, "nouveau" is the French word in the message translations of GCC and binutils, a fortune, and a directory of the X11 file list. **In Xenocara:** the X driver `xf86-video-nv`, built for amd64, i386, and macppc and in their X server sets; the sources of the `nouveau` drivers of Mesa (Gallium, Vulkan) and of libdrm, which no build file selects (below); the file sets install headers of libdrm for `nouveau` and no module of it. See C-22 |
+| A07: no driver for the graphics processor of Apple Silicon computers | Holds | "asahi": author names that contain it (Masahiko, Masahide), the makers Asahi Kasei and Asahi Optical, comments and notes on the Asahi Linux installer and boot, the copyright of the display driver `dev/pci/drm/apple`, which drives the display and not the graphics processor, and a newspaper and a company in data files. "agx": binary files, an NVIDIA product named in clang, certificate and test data. No driver in the kernel. Mesa in Xenocara holds the sources of the `asahi` drivers, which no build file names and no file set installs |
+| A08: no driver for their internal camera | Holds | No hit, also not over all of `src` |
 | A09: no driver for fingerprint readers | **Does not hold** for the release; holds for the source tree | In `sys`: USB device names of `usbdevs` (no driver uses the identifiers), and the operating system "fingerprints" of `pf`. Of the 191 words that contain `fprint` in `src`, none names a fingerprint library: they are names in print code and compiler options, the words `hoofprint` and `offprint`, and the identifiers `USB_PRODUCT_SYNAPTICS_FPRINT` and `_2` of `usbdevs`. **In the release:** the packages `libfprint-0.8.2` ("library for fingerprint reader devices"), `fprintd-0.8.1p3` (its daemon on D-Bus), and `login_fingerprint-1.2p7` ("provide fingerprint authentication" through libfprint, a method of BSD Authentication in `libexec/auth`). Nothing was built or run |
-| A10: no Bluetooth stack and no Bluetooth drivers | Holds | Constants (`AF_BLUETOOTH` without a protocol domain, interface and keyboard types), coexistence settings of wireless drivers, device names of `usbdevs` and `pcidevs`, the radio switch of ThinkPad computers, two entries of USB keyboard and camera drivers for Apple's Bluetooth devices, and two includes of NetBSD's `netbt` headers in LLVM. In the ports tree: the KDE library `bluez-qt` (packages `bluez-qt`, `kf6-bluez-qt`), a client of a stack that no port provides, patches of browsers, and descriptions; that of `qtconnectivity` says "OpenBSD lacks support for Bluetooth" |
+| A10: no Bluetooth stack and no Bluetooth drivers | Holds | Constants (`AF_BLUETOOTH` without a protocol domain, interface and keyboard types), coexistence settings of wireless drivers, device names of `usbdevs` and `pcidevs`, the radio switch of ThinkPad computers, two entries of USB keyboard and camera drivers for Apple's Bluetooth devices, and two includes of NetBSD's `netbt` headers in LLVM. In Xenocara: a key symbol `XF86Bluetooth`, key codes, and change logs. In the ports tree: the KDE library `bluez-qt` (packages `bluez-qt`, `kf6-bluez-qt`), a client of a stack that no port provides, patches of browsers, and descriptions; that of `qtconnectivity` says "OpenBSD lacks support for Bluetooth" |
 | A11: no support for UEFI Secure Boot, no signed boot loader | Holds | A comment in `libcrypto` on the signature format that Secure Boot also uses (`pk7_smime.c:285`), and registers of network devices on the secure boot of their own firmware (`bnxt`, `ice`, `iwm`). No tool that signs a boot loader |
-| A12: no screen reader, speech, or braille software in the base system | Holds | "braille": Unicode character data (Perl, libc++, the locale source), the names of USB HID usages, word lists and fortunes. "speech synthesizer": the option `--speech-friendly` of `info(1)`, which its manual limits to MS-DOS and MS-Windows. "screen reader": two HID usage names. "speakup": a web address. In the file sets, the 60 lines are LLVM header names that contain "orca" |
-| A13: no union or overlay filesystem | Holds | No hit. Beside the absence: `option TMPFS` is commented out in `sys/conf/GENERIC`, as the statement says |
-| A14: no build target for a medium that starts a desktop | Holds | Every directory of `distrib` that builds a medium puts a RAM disk kernel on it (`bsd.rd`, or `bsd.gz`, its compressed form; macppc boots `bsd.rd` through `bsd.tbxi`). The lines on `xenodm` are the question and the notes of the installer on the installed system. "live": one service name in `etc/services` |
-| A15: no Rust compiler and no Python interpreter | Holds | Directories of LLVM with Python bindings and plug-ins, a `file(1)` pattern, and the Python support code of LLDB and of the configuration scripts of `unbound`. No file set lists `python`, `rustc`, or `cargo` |
+| A12: no screen reader, speech, or braille software in the base system | Holds | "braille": Unicode character data (Perl, libc++, the locale source), the names of USB HID usages, word lists and fortunes. In Xenocara: the keyboard layout `brai` of `xkeyboard-config`, installed, which types braille patterns, the translations of its name, and key symbols, compose sequences, and fonts; none of this drives a braille display or speaks. "speech synthesizer": the option `--speech-friendly` of `info(1)`, which its manual limits to MS-DOS and MS-Windows. "screen reader": two HID usage names. "speakup": a web address. In the file sets, the lines are LLVM header names that contain "orca" |
+| A13: no union or overlay filesystem | **Does not hold in part:** holds for the kernel | The kernel has none, and `option TMPFS` is commented out in `sys/conf/GENERIC`, as the statement says. **The base system has a type "union" of the automounter `amd(8)`** (`usr.sbin/amd/include/fstype.h:142` defines `HAS_UNION_FS`; `amd/am_ops.c` lists `union_ops`; `doc/amdref.texinfo`, "Union Filesystem"): "the contents of several directories" are "merged and made visible in a single directory". By that text, the entries point into the underlying directories, a new file is created in the last one, the list is computed when `amd` starts and is not kept up to date, and a removed entry is lost. It is served by the daemon and is no layer that keeps the writes to a read-only filesystem. Not run. Other hits: the in-memory "overlayfs" of clang's dependency scan, the old text of a `diff` test, window overlays of curses, the video overlay of an Intel display driver, and set-union headers. See C-27 |
+| A14: no build target for a medium that starts a desktop | Holds | No "livecd", "liveusb", or "live cd" in all of `src`. Every directory of `distrib` that builds a medium puts a RAM disk kernel on it (`bsd.rd`, or `bsd.gz`, its compressed form; macppc boots `bsd.rd` through `bsd.tbxi`). The lines on `xenodm` are the question and the notes of the installer on the installed system. "live": one service name in `etc/services` |
+| A15: no Rust compiler and no Python interpreter | Holds | Directories of LLVM with Python bindings and plug-ins, a `file(1)` pattern, and the Python support code of LLDB and of the configuration scripts of `unbound`; in Xenocara, a directory of Rust sources of Mesa, Python test scripts, and the word `rustc` in documents, continuous integration files, and `meson` or `cargo` build files of Mesa and fontconfig that the build of OpenBSD does not use. No file set lists `python`, `rustc`, or `cargo` |
 
 **Ports tree**
 
@@ -347,12 +348,24 @@ The runs kept the resource rules of the team.
 | P10: no port of the Wayland compositor of Xfce | Holds | No hit |
 | P11: no other display manager beside GDM and greetd | Holds | GDM, greetd, and descriptions of `lxqt/wayland-session` and `consolekit` that mention display or login managers |
 
+**Which Mesa drivers the build of Xenocara selects** (`xenocara/lib/mesa/mk/config.mk`; the sources are added by those switches in `mk/libgallium_dri/Makefile`):
+
+| Drivers | Line | amd64 | arm64 |
+|---|---|---|---|
+| softpipe | 207 | yes | yes |
+| llvmpipe (`WITH_LLVM`, all but powerpc) | 209 to 222 | yes | yes |
+| r300, r600 | 227 to 233 | yes | yes |
+| radeonsi, AMD Vulkan | 236 to 240 | yes | yes |
+| i915, crocus, iris, Intel Vulkan | 243 to 248 | yes | no |
+
+No switch names `nouveau` or `asahi`, and the only line of a build file that names `nouveau` removes its function from the list of exported symbols (`generated/Makefile:651`). libdrm's build makes no `nouveau` library (`lib/libdrm/mk/Makefile:5-9`) and installs its header (`mk/include/Makefile:17`). The file lists of the sets in the source tree (`xenocara/distrib/sets/lists/*/md.amd64` and `md.arm64`) agree: no `nouveau` and no `asahi` module on either; `nv_drv.so` on amd64 and not on arm64. The built sets of arm64 are not in the work area and were not read.
+
 **What was found by judging, not by a term.** `login_fingerprint` was found as a user of `libfprint` in the ports tree.
 
 ### 10.4 Limits
 
 1. A text search shows that the terms do not occur. A driver, a framework, or a program under another name, code that is present and disabled, and a function inside a larger port are not found. The terms name what I know; no list of them is complete.
-2. The errata patches of the release were not searched.
+2. The errata patches of the release were not searched. Of Mesa, the build files of OpenBSD (`mk/`, `Makefile`) were read by the terms, not the upstream `meson` files.
 3. Nothing was built or run. Whether `libfprint` drives a reader on OpenBSD, and whether the `nv` driver drives a device on a UEFI computer, is not known.
 4. Where a statement mixes an absence with a judgement, the search decides the absence only. "No non-visual access path" (A12) is such a judgement: a serial console was not examined. "No documented path" and "no candidate brings" were not searched as statements.
 5. The absences on the ports tree are those of the release ports tree and of the amd64 package list. The lists of other architectures were not read.
@@ -363,8 +376,9 @@ The runs kept the resource rules of the team.
 | No. | Document and statement | Proposed correction | Basis |
 |---|---|---|---|
 | C-21 | KOS-REQ-03, section 5, row "Fingerprint readers": "The source tree contains no driver", under "not provided by the baseline release on any platform" | State that the base system has no driver, and that packages of the release (`libfprint`, `fprintd`, `login_fingerprint`) drive some readers from user space; neither observed nor qualified. Or state that kulea OS does not provide the function, with the packages named | A09 |
-| C-22 | KOS-REQ-03, the NVIDIA row, and ADR-0003, fact 5: no kernel driver; "The display operates on the firmware frame buffer without acceleration and without kernel mode setting" | The absence in the kernel holds. The X sets of amd64 also contain the `nv` X driver. Examine whether it drives devices of the platform in question; until then, the sentence on the frame buffer is not shown | A06 |
+| C-22 | KOS-REQ-03, the NVIDIA row, and ADR-0003, fact 5: no driver; "The display operates on the firmware frame buffer without acceleration and without kernel mode setting" | The absence in the kernel holds, so there is no kernel mode setting. The X sets of amd64 contain the `nv` X driver; what the X server then uses on such a computer is not observed. Mesa's `nouveau` sources are in the tree and are not built | A06 |
 | C-23 | ADR-0014, fact 8, "no network applet" | "no applet that selects or configures a network"; status monitors exist as packages | P04 |
 | C-24 | KOS-ARC-04, "Ten components of the desktop are absent from the ports tree" | Name the components, or drop the number | P01 |
-| C-25 | S-SRC-TREE, the claim | "No binary compatibility layer, Capsicum, jails, mandatory access control framework, PAM, driver for NVIDIA graphics devices, driver for the graphics processor or camera of Apple Silicon computers, fingerprint driver, Bluetooth stack or driver, UEFI Secure Boot support, screen reader, speech, or braille software, union filesystem, build target for a medium with a desktop, Rust compiler, or Python interpreter in the sources of OpenBSD 8.0. Searched terms and places: `validation/vt-039/absences-terms.txt` (A01 to A15); results: record of VT-039, section 10" | 10.3 |
+| C-25 | S-SRC-TREE, the claim | "In the sources of OpenBSD 8.0: no binary compatibility layer, Capsicum, jails, or mandatory access control framework; no PAM library or header in the base system; no kernel driver for NVIDIA graphics devices, for the graphics processor or camera of Apple Silicon computers, or for fingerprint readers; no Bluetooth stack or driver; no UEFI Secure Boot support; no screen reader, speech, or braille software; no union or overlay filesystem in the kernel (`amd(8)` has a type "union"); no build target for a medium with a desktop; no Rust compiler and no Python interpreter. Searched terms and places: `validation/vt-039/absences-terms.txt` (A01 to A15); results: record of VT-039, section 10" | 10.3 |
 | C-26 | S-PORTS-TREE, the claim, beside what it has | "No Cinnamon or COSMIC port, volume manager for the file manager, udisks2, NetworkManager, ConnMan, iwd, wicd, or network configuration applet, Mozc, crate of iced, egui, or a Rust binding for Qt, on-screen keyboard for Wayland, second synthesizer with Japanese support, graphical installer framework, Wayland compositor of Xfce, or display manager beside GDM and greetd in the ports tree of OpenBSD 8.0. Terms: `absences-terms.txt` (P01 to P11)" | 10.3 |
+| C-27 | ADR-0023, fact 3, "The source tree contains no union or overlay filesystem" (the statements of ADR-0012, KOS-ARC-05 speak of the standard kernel and hold) | "The standard kernel has no union or overlay filesystem. The automounter `amd(8)` of the base system has a type union that shows several directories in one by links; it is no writable layer over a read-only filesystem." The conclusion of the fact, that such a layer cannot be placed over a read-only root, is not affected | A13 |

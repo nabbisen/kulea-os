@@ -57,6 +57,11 @@ Controls (each must be found):
   word :: ports:x11/xfce4 :: xfce :: 842 hits
   sub :: ports:x11/xfce4 :: xfce :: 4587 hits
   pkg :: packages :: ^xfce- :: 2 hits
+  sub :: xenocara :: wsfb :: 339 hits
+  word :: xenocara :: wsfb :: 202 hits
+  name :: xenocara:lib :: ^mesa$ :: 4 hits
+  regex :: xenocara:lib/mesa@make :: radeonsi :: 74 hits
+  regex :: src:usr.sbin/amd :: mount :: 1407 hits
 
 
 == A01: no binary compatibility layer for other operating systems, and no kernel option for one
@@ -193,6 +198,15 @@ Controls (each must be found):
   sub :: src:sys :: apparmor :: 0 hits
     meaning: a framework of Linux
 
+  sub :: src :: mandatory access control :: 0 hits
+    meaning: a framework, or a mention, anywhere in the sources
+
+  sub :: src :: mac_policy :: 0 hits
+    meaning: the same
+
+  sub :: src :: trustedbsd :: 0 hits
+    meaning: the same
+
 
 == A05: no PAM in the base system
 
@@ -213,6 +227,17 @@ Controls (each must be found):
 
   regex :: xenocara:distrib/sets :: libpam|security/pam_ :: 0 hits
     meaning: PAM in an X file set
+
+  sub :: xenocara :: pam_appl.h :: 2 hits
+    meaning: a use of PAM in the sources of the X sets
+    xenocara/app/xlockmore/xlock/passwd.h:19: #include <security/pam_appl.h>
+    xenocara/xserver/os/utils.c:2016: #include <security/pam_appl.h>
+
+  word :: xenocara :: pam_start :: 3 hits
+    meaning: the same
+    xenocara/app/xlockmore/xlock/passwd.c:1195: pam_error = pam_start("xlock", user, &PAM_conversation, &pamh);
+    xenocara/xserver/os/utils.c:2039: retval = pam_start("xserver", pw->pw_name, &conv, &pamh);
+    xenocara/xserver/os/utils.c:2041: FatalError("pam_start() failed.\n"
 
 
 == A06: no driver for NVIDIA graphics devices
@@ -259,6 +284,117 @@ Controls (each must be found):
     xenocara/driver/xf86-video-ati/ChangeLog:10344: Based on Ben's nouveau patch.
     xenocara/driver/xf86-video-ati/src/radeon_xvmc.c:24: * Based on vl_hwmc.c from xf86-video-nouveau
     xenocara/driver/xf86-video-intel/ChangeLog:34163: I've updated the code to have some of the better fixes from nouveau.
+
+  name :: src :: ^(nouveau|nvidia|nvkm)$ :: 0 hits
+    meaning: a driver directory anywhere in the sources
+
+  word :: src :: nouveau :: 47 hits
+    meaning: the driver, or a mention, anywhere in the sources
+    src/etc/mtree/BSD.x11.dist:83: nouveau
+    src/games/fortune/datfiles/fortunes2:10251: Better to be nouveau than never to have been riche at all.
+    src/gnu/gcc/libcpp/po/fr.po:3042: #~ msgstr "le transtypage ajoute un nouveau qualificateur au type de la fonction"
+    src/gnu/gcc/libcpp/po/fr.po:10845: #~ msgstr "taille d'un nouveau tableau (new) doit avoir un type entier"
+    src/gnu/gcc/libcpp/po/fr.po:10875: #~ msgstr "ISO C++ interdit l'initialisation d'un nouveau tableau"
+    src/gnu/gcc/libcpp/po/fr.po:11187: #~ msgstr "expression dans le nouveau déclarateur doit être un type entier ou d'énumération"
+    src/gnu/gcc/libcpp/po/fr.po:16173: #~ msgstr "« %s %T » déclare un nouveau type dans l'étendue de l'espace de noms"
+    src/gnu/usr.bin/binutils-2.17/binutils/po/fr.gmo:1144: (binary file)
+    src/gnu/usr.bin/binutils-2.17/binutils/po/fr.gmo:1145: (binary file)
+    src/gnu/usr.bin/binutils-2.17/binutils/po/fr.gmo:1314: (binary file)
+    src/gnu/usr.bin/binutils-2.17/binutils/po/fr.gmo:1518: (binary file)
+    src/gnu/usr.bin/binutils-2.17/binutils/po/fr.po:1191: msgstr "  définir une entrée pour un nouveau fichier de table\n"
+    src/gnu/usr.bin/binutils-2.17/binutils/po/fr.po:2675: "     --redefine-sym <ancien>=<nouveau>\n"
+    src/gnu/usr.bin/binutils-2.17/binutils/po/fr.po:2676: "                                   redéfinir le nom du symbole <ancien> à <nouveau>\n"
+    src/gnu/usr.bin/binutils-2.17/binutils/po/fr.po:2792: msgstr "%s:%d: nom du nouveau symbole manquant"
+    src/gnu/usr.bin/binutils-2.17/gas/po/fr.gmo:813: (binary file)
+    src/gnu/usr.bin/binutils-2.17/gas/po/fr.gmo:1199: (binary file)
+    src/gnu/usr.bin/binutils-2.17/gas/po/fr.gmo:1210: (binary file)
+    src/gnu/usr.bin/binutils-2.17/gas/po/fr.po:746: msgstr "nouveau groupe de section ignoré pour %s"
+    src/gnu/usr.bin/binutils-2.17/gas/po/fr.po:7952: msgstr "nouveau nom de chaîne manquant"
+    src/gnu/usr.bin/binutils-2.17/gas/po/fr.po:10153: msgstr "'--literal-section-name' est déprécié; utiliser '--rename-section .literal=NOUVEAU_NOM'"
+    src/gnu/usr.bin/binutils-2.17/gas/po/fr.po:10157: msgstr "'--text-section-name' est déprécié; utiliser '--rename-section .text=NOUVEAU_NOM'"
+    src/gnu/usr.bin/binutils-2.17/gas/po/fr.po:10161: msgstr "'--data-section-name' est déprécié; utiliser '--rename-section .data=NOUVEAU_NOM'"
+    src/gnu/usr.bin/binutils-2.17/gas/po/fr.po:10165: msgstr "'--bss-section-name' est déprécié; utiliser '--rename-section .bss=NOUVEAU_NOM'"
+    src/gnu/usr.bin/binutils/binutils/po/fr.gmo:1017: (binary file)
+    src/gnu/usr.bin/binutils/binutils/po/fr.gmo:1018: (binary file)
+    src/gnu/usr.bin/binutils/binutils/po/fr.gmo:1177: (binary file)
+    src/gnu/usr.bin/binutils/binutils/po/fr.gmo:1357: (binary file)
+    src/gnu/usr.bin/binutils/binutils/po/fr.po:1782: "     --redefine-sym <ancien>=<nouveau>\n"
+    src/gnu/usr.bin/binutils/binutils/po/fr.po:1783: "                                   redéfinir le nom du symbole <ancien> à <nouveau>\n"
+    src/gnu/usr.bin/binutils/binutils/po/fr.po:1897: msgstr "%s: nom du nouveau symbole manquant à la ligne %d"
+    src/gnu/usr.bin/binutils/binutils/po/fr.po:3391: msgstr "  définir une entrée pour un nouveau fichier de table\n"
+    src/gnu/usr.bin/binutils/gas/po/fr.gmo:813: (binary file)
+    src/gnu/usr.bin/binutils/gas/po/fr.gmo:1199: (binary file)
+    src/gnu/usr.bin/binutils/gas/po/fr.gmo:1210: (binary file)
+    src/gnu/usr.bin/binutils/gas/po/fr.po:746: msgstr "nouveau groupe de section ignoré pour %s"
+    src/gnu/usr.bin/binutils/gas/po/fr.po:7952: msgstr "nouveau nom de chaîne manquant"
+    src/gnu/usr.bin/binutils/gas/po/fr.po:10153: msgstr "'--literal-section-name' est déprécié; utiliser '--rename-section .literal=NOUVEAU_NOM'"
+    src/gnu/usr.bin/binutils/gas/po/fr.po:10157: msgstr "'--text-section-name' est déprécié; utiliser '--rename-section .text=NOUVEAU_NOM'"
+    src/gnu/usr.bin/binutils/gas/po/fr.po:10161: msgstr "'--data-section-name' est déprécié; utiliser '--rename-section .data=NOUVEAU_NOM'"
+    src/gnu/usr.bin/binutils/gas/po/fr.po:10165: msgstr "'--bss-section-name' est déprécié; utiliser '--rename-section .bss=NOUVEAU_NOM'"
+    src/sys/dev/pci/drm/amd/amdgpu/amdgpu_dma_buf.c:22: * based on nouveau_prime.c
+    src/sys/dev/pci/drm/drm_probe_helper.c:276: * This delay should not be needed, but Optimus/nouveau will
+    src/sys/dev/pci/drm/include/drm/drm_mode_config.h:891: * Special hack for legacy ADDFB to keep nouveau userspace happy. Should
+    src/sys/dev/pci/drm/include/drm/drm_mode_config.h:892: * only ever be set by the nouveau kernel driver.
+    src/sys/dev/pci/drm/include/drm/drm_modeset_helper_vtables.h:713: * Currently radeon, amdgpu and nouveau are using it.
+    src/sys/dev/pci/drm/radeon/radeon_prime.c:22: * based on nouveau_prime.c
+
+  name :: xenocara:lib :: ^(lib)?(vulkan_)?nouveau(_dri)?$ :: 6 hits
+    meaning: sources of a rendering driver for NVIDIA devices
+    xenocara/lib/libdrm/nouveau: (directory)
+    xenocara/lib/libdrm/tests/nouveau: (directory)
+    xenocara/lib/mesa/src/gallium/drivers/nouveau: (directory)
+    xenocara/lib/mesa/src/gallium/winsys/nouveau: (directory)
+    xenocara/lib/mesa/src/nouveau: (directory)
+    xenocara/lib/mesa/src/nouveau/vulkan/nvkmd/nouveau: (directory)
+
+  regex :: xenocara:lib/mesa@make :: (?i)nouveau :: 1 hits
+    meaning: a build file that selects or names the driver
+    xenocara/lib/mesa/generated/Makefile:651: sed -e 's/@nouveau_drm_screen_create@//' \
+
+  regex :: xenocara:distrib/sets :: modules/dri/|libvulkan_[a-z_]+\.so|nouveau|/nv_drv\.so :: 109 hits
+    meaning: the modules that the file sets install
+    xenocara/distrib/sets/lists/xbase/md.alpha:5: ./usr/X11R6/include/libdrm/nouveau
+    xenocara/distrib/sets/lists/xbase/md.alpha:6: ./usr/X11R6/include/libdrm/nouveau/nvif
+    xenocara/distrib/sets/lists/xbase/md.amd64:58: ./usr/X11R6/include/libdrm/nouveau
+    xenocara/distrib/sets/lists/xbase/md.amd64:59: ./usr/X11R6/include/libdrm/nouveau/nvif
+    xenocara/distrib/sets/lists/xbase/md.amd64:60: ./usr/X11R6/include/libdrm/nouveau_drm.h
+    xenocara/distrib/sets/lists/xbase/md.amd64:309: ./usr/X11R6/lib/libvulkan_intel.so
+    xenocara/distrib/sets/lists/xbase/md.amd64:310: ./usr/X11R6/lib/libvulkan_intel_hasvk.so
+    xenocara/distrib/sets/lists/xbase/md.amd64:311: ./usr/X11R6/lib/libvulkan_radeon.so
+    xenocara/distrib/sets/lists/xbase/md.arm64:53: ./usr/X11R6/include/libdrm/nouveau
+    xenocara/distrib/sets/lists/xbase/md.arm64:54: ./usr/X11R6/include/libdrm/nouveau/nvif
+    xenocara/distrib/sets/lists/xbase/md.arm64:55: ./usr/X11R6/include/libdrm/nouveau_drm.h
+    xenocara/distrib/sets/lists/xbase/md.arm64:298: ./usr/X11R6/lib/libvulkan_radeon.so
+    xenocara/distrib/sets/lists/xbase/md.armv7:53: ./usr/X11R6/include/libdrm/nouveau
+    xenocara/distrib/sets/lists/xbase/md.armv7:54: ./usr/X11R6/include/libdrm/nouveau/nvif
+    xenocara/distrib/sets/lists/xbase/md.armv7:55: ./usr/X11R6/include/libdrm/nouveau_drm.h
+    xenocara/distrib/sets/lists/xbase/md.hppa:4: ./usr/X11R6/include/libdrm/nouveau
+    xenocara/distrib/sets/lists/xbase/md.hppa:5: ./usr/X11R6/include/libdrm/nouveau/nvif
+    xenocara/distrib/sets/lists/xbase/md.i386:58: ./usr/X11R6/include/libdrm/nouveau
+    xenocara/distrib/sets/lists/xbase/md.i386:59: ./usr/X11R6/include/libdrm/nouveau/nvif
+    xenocara/distrib/sets/lists/xbase/md.i386:60: ./usr/X11R6/include/libdrm/nouveau_drm.h
+    (first 20 of 109; lines per file, 21 files:)
+      xenocara/distrib/sets/lists/xbase/md.alpha 2
+      xenocara/distrib/sets/lists/xbase/md.amd64 6
+      xenocara/distrib/sets/lists/xbase/md.arm64 4
+      xenocara/distrib/sets/lists/xbase/md.armv7 3
+      xenocara/distrib/sets/lists/xbase/md.hppa 2
+      xenocara/distrib/sets/lists/xbase/md.i386 6
+      xenocara/distrib/sets/lists/xbase/md.landisk 2
+      xenocara/distrib/sets/lists/xbase/md.macppc 3
+      xenocara/distrib/sets/lists/xbase/md.octeon 3
+      xenocara/distrib/sets/lists/xbase/md.powerpc64 3
+      xenocara/distrib/sets/lists/xbase/md.riscv64 4
+      xenocara/distrib/sets/lists/xbase/md.sparc64 3
+      xenocara/distrib/sets/lists/xserv/md.amd64 12
+      xenocara/distrib/sets/lists/xserv/md.arm64 8
+      xenocara/distrib/sets/lists/xserv/md.armv7 3
+      xenocara/distrib/sets/lists/xserv/md.i386 12
+      xenocara/distrib/sets/lists/xserv/md.macppc 7
+      xenocara/distrib/sets/lists/xserv/md.octeon 3
+      xenocara/distrib/sets/lists/xserv/md.powerpc64 9
+      xenocara/distrib/sets/lists/xserv/md.riscv64 8
+      xenocara/distrib/sets/lists/xserv/md.sparc64 6
 
 
 == A07: no driver for the graphics processor of Apple Silicon computers
@@ -333,6 +469,59 @@ Controls (each must be found):
   name :: src:sys :: ^(agx|asahi)([_.].*)?$ :: 0 hits
     meaning: a driver file or directory
 
+  word :: src :: agx :: 7 hits
+    meaning: the graphics processor or its driver, anywhere in the sources
+    src/gnu/gcc/libstdc++-v3/docs/html/ext/pb_ds/hash_policy_cd.png:5: (binary file)
+    src/gnu/gcc/libstdc++-v3/docs/html/ext/pb_ds/multimap_text_find_timing_test_large_s2p_hash_local.png:22: (binary file)
+    src/gnu/llvm/clang/docs/coro-generator-variables.png:504: (binary file)
+    src/gnu/llvm/clang/lib/Basic/OffloadArch.cpp:28: SM(87),                          // Jetson/Drive AGX Orin
+    src/gnu/llvm/llvm/docs/vplan-transform-pipeline.png:1254: (binary file)
+    src/regress/lib/libcrypto/x509/bettertls/certificates/2921.chain:33: b3IgMjkyMTCCASIwDQYJKoZIhvcNAQEBBQADggEPADCCAQoCggEBAJwudOYV+AGx
+    src/regress/usr.bin/awk/t/t.sub1.ok:30: 5220	agx
+
+  word :: src :: asahi :: 27 hits
+    meaning: the driver of the Asahi Linux project, anywhere in the sources
+    src/distrib/notes/arm64/prep:55: to install OpenBSD on these machine you need to run the Asahi Linux
+    src/distrib/notes/arm64/prep:64: Instructions on how to download and run the Asahi Linux installer
+    src/share/zoneinfo/datfiles/asia:2143: # Today's _Asahi Evening News_ (page 4) reports that Japan had
+    src/sys/arch/arm64/dev/aplpmu.c:91: * "apple,spmi-pmu".  Drop these once the Asahi UEFI-only boot
+    src/sys/arch/arm64/dev/aplpmu.c:140: * Drop this (and the code below) once the Asahi
+    src/sys/dev/ic/ac97.c:502: { 0x414b4D00, "Asahi Kasei",		cl(ac97_ak) },
+    src/sys/dev/pci/drm/apple/dcp_backlight.c:2: /* Copyright (C) The Asahi Linux Contributors */
+    src/sys/dev/pci/drm/apple/iomfb_internal.h:2: /* Copyright The Asahi Linux Contributors */
+    src/sys/dev/pci/drm/apple/iomfb_template.c:4: * Copyright The Asahi Linux Contributors
+    src/sys/dev/pci/drm/apple/iomfb_v12_3.c:2: /* Copyright The Asahi Linux Contributors */
+    src/sys/dev/pci/drm/apple/iomfb_v12_3.h:2: /* Copyright The Asahi Linux Contributors */
+    src/sys/dev/pci/drm/apple/iomfb_v13_3.c:2: /* Copyright The Asahi Linux Contributors */
+    src/sys/dev/pci/drm/apple/iomfb_v13_3.h:2: /* Copyright The Asahi Linux Contributors */
+    src/sys/dev/pci/drm/apple/trace.c:5: * Copyright (C) The Asahi Linux Contributors
+    src/sys/dev/pci/drm/apple/trace.h:2: /* Copyright (C) The Asahi Linux Contributors */
+    src/sys/dev/pci/drm/apple/version_utils.h:2: /* Copyright The Asahi Linux Contributors */
+    src/sys/dev/pci/drm/include/uapi/drm/drm_fourcc.h:1598: * https://docs.mesa3d.org/drivers/asahi.html#image-layouts
+    src/sys/dev/pci/eap.c:47: * ftp://ftp.alsa-project.org/pub/manuals/asahi_kasei/4531.pdf
+    src/sys/dev/usb/usbdevs:173: vendor ASAHIKASEI	0x0556	Asahi Kasei Microsystems
+    src/sys/dev/usb/usbdevs:397: vendor ASAHIOPTICAL	0x0a17	Asahi Optical
+    src/sys/dev/usb/usbdevs:1055: /* Asahi Optical products */
+    src/sys/dev/usb/usbdevs.h:180: #define	USB_VENDOR_ASAHIKASEI	0x0556		/* Asahi Kasei Microsystems */
+    src/sys/dev/usb/usbdevs.h:404: #define	USB_VENDOR_ASAHIOPTICAL	0x0a17		/* Asahi Optical */
+    src/sys/dev/usb/usbdevs.h:1062: /* Asahi Optical products */
+    src/sys/dev/usb/usbdevs_data.h:13042: "Asahi Kasei Microsystems",
+    src/sys/dev/usb/usbdevs_data.h:13938: "Asahi Optical",
+    src/usr.sbin/unbound/doc/Changelog:8359: - Patch from Stephane Lapie for ASAHI Net that implements aaaa-filter,
+
+  name :: xenocara:lib :: ^(lib)?(vulkan_)?(asahi|agx)(_dri)?$ :: 4 hits
+    meaning: sources of a rendering driver for this processor
+    xenocara/lib/mesa/src/asahi: (directory)
+    xenocara/lib/mesa/src/asahi/libagx: (directory)
+    xenocara/lib/mesa/src/gallium/drivers/asahi: (directory)
+    xenocara/lib/mesa/src/gallium/winsys/asahi: (directory)
+
+  regex :: xenocara:lib/mesa@make :: (?i)asahi|\bagx :: 0 hits
+    meaning: a build file that selects or names the driver
+
+  regex :: xenocara:distrib/sets :: (?i)asahi|\bagx :: 0 hits
+    meaning: a module in a file set
+
 
 == A08: no driver for the internal camera of Apple Silicon computers
 
@@ -350,6 +539,12 @@ Controls (each must be found):
 
   name :: src:share/man :: ^(apl|apple)[a-z]*(cam|isp)\.4$ :: 0 hits
     meaning: a manual page of such a driver
+
+  sub :: src :: apple,isp :: 0 hits
+    meaning: the camera processor, anywhere in the sources
+
+  sub :: src :: facetime :: 0 hits
+    meaning: the camera, anywhere in the sources
 
 
 == A09: no driver for fingerprint readers
@@ -3859,6 +4054,27 @@ Controls (each must be found):
     ports/x11/qt6/qtconnectivity/pkg/DESCR:4: Qt Bluetooth enables connectivity between Bluetooth enabled devices.
     ports/x11/qt6/qtconnectivity/pkg/DESCR:5: OpenBSD lacks support for Bluetooth, so Qt provides a stub instead.
 
+  sub :: xenocara :: bluetooth :: 18 hits
+    meaning: a use of Bluetooth in the sources of the X sets
+    xenocara/app/xterm/keysym2ucs.c:1623: /*{ 0x1008ff94, 0xf6194 }, **               Bluetooth ? PUA Enable/disable Bluetooth     */
+    xenocara/dist/xkeyboard-config/keycodes/evdev:275: <I245> = 245;	// #define KEY_BLUETOOTH           237
+    xenocara/dist/xkeyboard-config/symbols/inet:211: key <I245>   {      [ XF86Bluetooth         ]       };
+    xenocara/dist/xkeyboard-config/symbols/inet:294: key <I72>   {       [ XF86LaunchB           ]        }; // Bluetooth (HAL)
+    xenocara/dist/xkeyboard-config/symbols/is:93: //   model Apple Laptop and Aluminium USB/Bluetooth keyboards (A1243/A1255 and later)
+    xenocara/lib/libX11/ChangeLog:16840: Add XF86Battery, XF86Bluetooth, XF86WLAN, XF86UWB to keysymdb.
+    xenocara/proto/xorgproto/include/X11/XF86keysym.h:174: #define XF86XK_Bluetooth             0x1008ff94  /* Enable/disable Bluetooth    */
+    xenocara/proto/xorgproto/include/X11/XF86keysym.h:373: /* Use: XF86XK_Bluetooth                _EVDEVK(0x0ed)     v2.6.19 KEY_BLUETOOTH */
+    xenocara/xserver/ChangeLog:93625: 1. Name a Bluetooth keyboard "%n%n%n%n%n%n%n%n"
+    xenocara/xserver/ChangeLog:124169: The Irxon Super Mini Bluetooth Wireless Keyboard for PC/PDA/Cell Phones
+    xenocara/xserver/ChangeLog:124569: Fix udev population of Bluetooth input device product IDs
+    xenocara/xserver/ChangeLog:124575: Bluetooth devices. The product IDs of the event node are actually the
+    xenocara/xserver/ChangeLog:124576: IDs of the Bluetooth receiver instead of the device.
+    xenocara/xserver/ChangeLog:124580: Bluetooth input devices. The following devices have been tested by
+    xenocara/xserver/ChangeLog:124583: * Apple Keyboard (Bluetooth)
+    xenocara/xserver/ChangeLog:124584: * Apple Magic Trackpad (Bluetooth)
+    xenocara/xserver/ChangeLog:124585: * Apple Magic Mouse (Bluetooth)
+    xenocara/xserver/ChangeLog:124586: * Microsoft Bluetooth Notebook Mouse 5000 (Bluetooth)
+
 
 == A11: no support for UEFI Secure Boot, and no signed boot loader
 
@@ -4099,6 +4315,89 @@ Controls (each must be found):
   regex :: xenocara:distrib/sets :: (?i)braille|speech|brltty|espeak|speakup|orca|flite|festival :: 0 hits
     meaning: such software in an X file set
 
+  sub :: xenocara :: screen reader :: 0 hits
+    meaning: a screen reader, or a mention, in the sources of the X sets
+
+  word :: xenocara :: braille :: 532 hits
+    meaning: braille software, or a mention
+    xenocara/app/xterm/keysym2ucs.c:1188: /*{ 0xfff1, 0xe2f1 }, **                braille_dot_1 ? PUA */
+    xenocara/app/xterm/keysym2ucs.c:1189: /*{ 0xfff2, 0xe2f2 }, **                braille_dot_2 ? PUA */
+    xenocara/app/xterm/keysym2ucs.c:1190: /*{ 0xfff3, 0xe2f3 }, **                braille_dot_3 ? PUA */
+    xenocara/app/xterm/keysym2ucs.c:1191: /*{ 0xfff4, 0xe2f4 }, **                braille_dot_4 ? PUA */
+    xenocara/app/xterm/keysym2ucs.c:1192: /*{ 0xfff5, 0xe2f5 }, **                braille_dot_5 ? PUA */
+    xenocara/app/xterm/keysym2ucs.c:1193: /*{ 0xfff6, 0xe2f6 }, **                braille_dot_6 ? PUA */
+    xenocara/app/xterm/keysym2ucs.c:1194: /*{ 0xfff7, 0xe2f7 }, **                braille_dot_7 ? PUA */
+    xenocara/app/xterm/keysym2ucs.c:1195: /*{ 0xfff8, 0xe2f8 }, **                braille_dot_8 ? PUA */
+    xenocara/app/xterm/keysym2ucs.c:1196: /*{ 0xfff9, 0xe2f9 }, **                braille_dot_9 ? PUA */
+    xenocara/app/xterm/keysym2ucs.c:1197: /*{ 0xfffa, 0xe2fa }, **               braille_dot_10 ? PUA */
+    xenocara/data/xkeyboard-config/man/xkeyboard-config.7:852: brai	Braille
+    xenocara/data/xkeyboard-config/man/xkeyboard-config.7:853: brai(left_hand)	Braille (left hand)
+    xenocara/data/xkeyboard-config/man/xkeyboard-config.7:854: brai(right_hand)	Braille (right hand)
+    xenocara/dist/fontconfig/NEWS:2478: Add BRAILLE PATTERN BLANK to list of blank glyphs.
+    xenocara/dist/xkeyboard-config/po/bg.po:3110: #. Keyboard indicator for Braille layouts
+    xenocara/dist/xkeyboard-config/po/bg.po:3116: msgid "Braille"
+    xenocara/dist/xkeyboard-config/po/bg.po:3120: msgid "Braille (left hand)"
+    xenocara/dist/xkeyboard-config/po/bg.po:3124: msgid "Braille (right hand)"
+    xenocara/dist/xkeyboard-config/po/ca.po:3062: #. Keyboard indicator for Braille layouts
+    xenocara/dist/xkeyboard-config/po/ca.po:3068: msgid "Braille"
+    (first 20 of 532; lines per file, 50 files:)
+      xenocara/app/xterm/keysym2ucs.c 10
+      xenocara/data/xkeyboard-config/man/xkeyboard-config.7 3
+      xenocara/dist/fontconfig/NEWS 1
+      xenocara/dist/xkeyboard-config/po/bg.po 4
+      xenocara/dist/xkeyboard-config/po/ca.po 7
+      xenocara/dist/xkeyboard-config/po/crh.po 1
+      xenocara/dist/xkeyboard-config/po/cs.po 4
+      xenocara/dist/xkeyboard-config/po/da.po 4
+      xenocara/dist/xkeyboard-config/po/de.po 7
+      xenocara/dist/xkeyboard-config/po/el.po 4
+      xenocara/dist/xkeyboard-config/po/eo.po 4
+      xenocara/dist/xkeyboard-config/po/es.po 7
+      xenocara/dist/xkeyboard-config/po/fi.po 7
+      xenocara/dist/xkeyboard-config/po/fr.po 7
+      xenocara/dist/xkeyboard-config/po/gl.po 7
+      xenocara/dist/xkeyboard-config/po/hr.po 7
+      xenocara/dist/xkeyboard-config/po/hu.po 7
+      xenocara/dist/xkeyboard-config/po/id.po 7
+      xenocara/dist/xkeyboard-config/po/it.po 7
+      xenocara/dist/xkeyboard-config/po/ja.po 4
+      xenocara/dist/xkeyboard-config/po/ko.po 5
+      xenocara/dist/xkeyboard-config/po/ky.po 1
+      xenocara/dist/xkeyboard-config/po/lt.po 4
+      xenocara/dist/xkeyboard-config/po/nb.po 1
+      xenocara/dist/xkeyboard-config/po/nl.po 7
+      xenocara/dist/xkeyboard-config/po/pl.po 7
+      xenocara/dist/xkeyboard-config/po/pt_BR.po 6
+      xenocara/dist/xkeyboard-config/po/ro.po 2
+      xenocara/dist/xkeyboard-config/po/ru.po 4
+      xenocara/dist/xkeyboard-config/po/sk.po 1
+      xenocara/dist/xkeyboard-config/po/sl.po 4
+      xenocara/dist/xkeyboard-config/po/sv.po 4
+      xenocara/dist/xkeyboard-config/po/tr.po 4
+      xenocara/dist/xkeyboard-config/po/uk.po 4
+      xenocara/dist/xkeyboard-config/po/vi.po 4
+      xenocara/dist/xkeyboard-config/po/zh_CN.po 3
+      xenocara/dist/xkeyboard-config/po/zh_TW.po 4
+      xenocara/dist/xkeyboard-config/rules/base.xml.in 4
+      xenocara/dist/xkeyboard-config/rules/evdev.xml.in 4
+      xenocara/dist/xkeyboard-config/symbols/brai 31
+      xenocara/font/dejavu-ttf/NEWS 2
+      xenocara/font/dejavu-ttf/unicover.txt 1
+      xenocara/lib/freetype/include/freetype/ttnameid.h 2
+      xenocara/lib/freetype/src/autofit/hb-script-list.h 2
+      xenocara/lib/libX11/ChangeLog 18
+      xenocara/lib/libX11/modules/im/ximcp/imLcFlt.c 9
+      xenocara/lib/libX11/modules/im/ximcp/imLcLkup.c 6
+      xenocara/proto/xorgproto/include/X11/XF86keysym.h 10
+      xenocara/proto/xorgproto/include/X11/keysym.h 1
+      xenocara/proto/xorgproto/include/X11/keysymdef.h 268
+
+  sub :: xenocara :: brltty :: 0 hits
+    meaning: the braille display daemon
+
+  sub :: xenocara :: speech synthes :: 0 hits
+    meaning: speech synthesis
+
 
 == A13: no union or overlay filesystem
 
@@ -4120,6 +4419,127 @@ Controls (each must be found):
   regex :: src:sys :: ^#?[ \t]*(option|file-system)[ \t]+TMPFS :: 1 hits
     meaning: the state of the tmpfs option (the statement beside the absence)
     src/sys/conf/GENERIC:42: #option		TMPFS		# efficient memory file system
+
+  sub :: src :: unionfs :: 2 hits
+    meaning: a union filesystem, or a mention, anywhere in the sources
+    src/regress/usr.bin/diff/t9.2:69: * the kernel directly.  This way, we can build unionfs as an LKM.  The
+    src/regress/usr.bin/diff/t9.2:71: * compiled-in unionfs code gets initialized.  For now, we just set
+
+  sub :: src :: union_mount :: 2 hits
+    meaning: the same
+    src/usr.sbin/amd/amd/afs_ops.c:387: union_mounted(mntfs *mf)
+    src/usr.sbin/amd/amd/afs_ops.c:1755: union_mounted,
+
+  sub :: src :: overlayfs :: 45 hits
+    meaning: an overlay filesystem, or a mention
+    src/gnu/llvm/clang/include/clang/DependencyScanning/DependencyScannerImpl.h:156: IntrusiveRefCntPtr<llvm::vfs::OverlayFileSystem> OverlayFS);
+    src/gnu/llvm/clang/include/clang/DependencyScanning/DependencyScanningWorker.h:99: /// OverlayFS should be based on the Worker's dependency scanning file-system
+    src/gnu/llvm/clang/include/clang/DependencyScanning/DependencyScanningWorker.h:110: llvm::IntrusiveRefCntPtr<llvm::vfs::OverlayFileSystem> OverlayFS =
+    src/gnu/llvm/clang/include/clang/DependencyScanning/DependencyScanningWorker.h:116: /// OverlayFS should be based on the Worker's dependency scanning file-system
+    src/gnu/llvm/clang/include/clang/DependencyScanning/DependencyScanningWorker.h:127: llvm::IntrusiveRefCntPtr<llvm::vfs::OverlayFileSystem> OverlayFS =
+    src/gnu/llvm/clang/include/clang/DependencyScanning/DependencyScanningWorker.h:155: IntrusiveRefCntPtr<llvm::vfs::OverlayFileSystem> OverlayFS);
+    src/gnu/llvm/clang/include/clang/Tooling/DependencyScanningTool.h:182: /// OverlayFS should be based on the Worker's dependency scanning file-system
+    src/gnu/llvm/clang/include/clang/Tooling/DependencyScanningTool.h:195: llvm::IntrusiveRefCntPtr<llvm::vfs::OverlayFileSystem> OverlayFS = nullptr);
+    src/gnu/llvm/clang/lib/DependencyScanning/DependencyScannerImpl.cpp:626: IntrusiveRefCntPtr<llvm::vfs::OverlayFileSystem> OverlayFS) {
+    src/gnu/llvm/clang/lib/DependencyScanning/DependencyScannerImpl.cpp:632: assert(OverlayFS && "OverlayFS required!");
+    src/gnu/llvm/clang/lib/DependencyScanning/DependencyScannerImpl.cpp:634: OverlayFS->visit([&](llvm::vfs::FileSystem &VFS) {
+    src/gnu/llvm/clang/lib/DependencyScanning/DependencyScannerImpl.cpp:637: assert(SawDepFS && "OverlayFS not based on DepFS");
+    src/gnu/llvm/clang/lib/DependencyScanning/DependencyScannerImpl.cpp:661: CI, OverlayFS, DiagEngineWithCmdAndOpts->DiagEngine->getClient(),
+    src/gnu/llvm/clang/lib/DependencyScanning/DependencyScanningWorker.cpp:62: llvm::IntrusiveRefCntPtr<llvm::vfs::OverlayFileSystem> OverlayFS) {
+    src/gnu/llvm/clang/lib/DependencyScanning/DependencyScanningWorker.cpp:65: DepConsumer, Controller, DiagConsumer, OverlayFS);
+    src/gnu/llvm/clang/lib/DependencyScanning/DependencyScanningWorker.cpp:72: llvm::IntrusiveRefCntPtr<llvm::vfs::OverlayFileSystem> OverlayFS) {
+    src/gnu/llvm/clang/lib/DependencyScanning/DependencyScanningWorker.cpp:74: if (OverlayFS) {
+    src/gnu/llvm/clang/lib/DependencyScanning/DependencyScanningWorker.cpp:77: OverlayFS->visit(
+    src/gnu/llvm/clang/lib/DependencyScanning/DependencyScanningWorker.cpp:79: assert(SawDepFS && "OverlayFS not based on DepFS");
+    src/gnu/llvm/clang/lib/DependencyScanning/DependencyScanningWorker.cpp:81: FS = std::move(OverlayFS);
+    src/gnu/llvm/clang/lib/DependencyScanning/DependencyScanningWorker.cpp:117: auto [OverlayFS, ModifiedCommandLine] =
+    src/gnu/llvm/clang/lib/DependencyScanning/DependencyScanningWorker.cpp:121: OverlayFS, DC);
+    src/gnu/llvm/clang/lib/DependencyScanning/DependencyScanningWorker.cpp:123: CWD, ModifiedCommandLine, std::move(DiagEngineWithCmdAndOpts), OverlayFS);
+    src/gnu/llvm/clang/lib/DependencyScanning/DependencyScanningWorker.cpp:129: IntrusiveRefCntPtr<llvm::vfs::OverlayFileSystem> OverlayFS) {
+    src/gnu/llvm/clang/lib/DependencyScanning/DependencyScanningWorker.cpp:133: OverlayFS);
+    src/gnu/llvm/clang/lib/DependencyScanning/DependencyScanningWorker.cpp:156: auto OverlayFS =
+    src/gnu/llvm/clang/lib/DependencyScanning/DependencyScanningWorker.cpp:165: OverlayFS->pushOverlay(InMemoryOverlay);
+    src/gnu/llvm/clang/lib/DependencyScanning/DependencyScanningWorker.cpp:169: return std::make_pair(OverlayFS, ModifiedCommandLine);
+    src/gnu/llvm/clang/lib/DependencyScanning/DependencyScanningWorker.cpp:184: auto OverlayFS =
+    src/gnu/llvm/clang/lib/DependencyScanning/DependencyScanningWorker.cpp:194: OverlayFS->pushOverlay(InMemoryOverlay);
+    src/gnu/llvm/clang/lib/DependencyScanning/DependencyScanningWorker.cpp:199: return std::make_pair(OverlayFS, ModifiedCommandLine);
+    src/gnu/llvm/clang/lib/Tooling/DependencyScanningTool.cpp:140: IntrusiveRefCntPtr<llvm::vfs::OverlayFileSystem> OverlayFS) {
+    src/gnu/llvm/clang/lib/Tooling/DependencyScanningTool.cpp:142: if (OverlayFS) {
+    src/gnu/llvm/clang/lib/Tooling/DependencyScanningTool.cpp:143: FS = OverlayFS;
+    src/gnu/llvm/clang/lib/Tooling/DependencyScanningTool.cpp:168: OverlayFS);
+    src/gnu/llvm/clang/lib/Tooling/DependencyScanningTool.cpp:181: llvm::IntrusiveRefCntPtr<llvm::vfs::OverlayFileSystem> OverlayFS) {
+    src/gnu/llvm/clang/lib/Tooling/DependencyScanningTool.cpp:185: DiagConsumer, OverlayFS)
+    src/gnu/llvm/clang/lib/Tooling/DependencyScanningTool.cpp:188: Controller, DiagConsumer, OverlayFS);
+    src/gnu/llvm/clang/lib/Tooling/DependencyScanningTool.cpp:271: IntrusiveRefCntPtr<llvm::vfs::OverlayFileSystem> OverlayFS = nullptr;
+    src/gnu/llvm/clang/lib/Tooling/DependencyScanningTool.cpp:274: std::tie(OverlayFS, CommandLineWithTUBufferInput) =
+    src/gnu/llvm/clang/lib/Tooling/DependencyScanningTool.cpp:281: DiagConsumer, OverlayFS))
+    src/gnu/llvm/clang/lib/Tooling/DependencyScanningTool.cpp:338: auto [OverlayFS, ModifiedCommandLine] = initVFSForByNameScanning(
+    src/gnu/llvm/clang/lib/Tooling/DependencyScanningTool.cpp:342: OverlayFS, DC);
+    src/gnu/llvm/clang/lib/Tooling/DependencyScanningTool.cpp:345: ModifiedCommandLine, *DiagEngineWithCmdAndOpts->DiagEngine, OverlayFS);
+    src/gnu/llvm/clang/lib/Tooling/DependencyScanningTool.cpp:350: CWD, *MaybeFirstCC1, std::move(DiagEngineWithCmdAndOpts), OverlayFS);
+
+  name :: src :: (^|_)(union|unionfs|overlay|overlayfs)(\.[a-z0-9]+)?$ :: 15 hits
+    meaning: a file or a directory of such a filesystem
+    src/gnu/llvm/libc/hdr/wchar_overlay.h: (file)
+    src/gnu/llvm/libc/src/__support/CPP/type_traits/is_union.h: (file)
+    src/gnu/llvm/libcxx/include/__algorithm/ranges_set_union.h: (file)
+    src/gnu/llvm/libcxx/include/__algorithm/set_union.h: (file)
+    src/gnu/llvm/libcxx/include/__cxx03/__algorithm/set_union.h: (file)
+    src/gnu/llvm/libcxx/include/__cxx03/__type_traits/aligned_union.h: (file)
+    src/gnu/llvm/libcxx/include/__cxx03/__type_traits/is_union.h: (file)
+    src/gnu/llvm/libcxx/include/__type_traits/aligned_union.h: (file)
+    src/gnu/llvm/libcxx/include/__type_traits/is_union.h: (file)
+    src/lib/libcurses/base/lib_overlay.c: (file)
+    src/lib/libcurses/curs_overlay.3: (file)
+    src/libexec/tradcpp/union.h: (file)
+    src/sys/dev/pci/drm/i915/display/intel_overlay.c: (file)
+    src/sys/dev/pci/drm/i915/display/intel_overlay.h: (file)
+    src/usr.sbin/amd/amd/info_union.c: (file)
+
+  regex :: src:usr.sbin/amd :: (?i)union(fs|_| filesystem| mount| file system)|type:?=union|"union" :: 42 hits
+    meaning: the type "union" of amd(8)
+    src/usr.sbin/amd/amd/afs_ops.c:334: #ifdef HAS_UNION_FS
+    src/usr.sbin/amd/amd/afs_ops.c:335: else if (mf->mf_ops == &union_ops) mnttype = "union";
+    src/usr.sbin/amd/amd/afs_ops.c:367: #ifdef HAS_UNION_FS
+    src/usr.sbin/amd/amd/afs_ops.c:372: create_union_node(char *dir, void *arg)
+    src/usr.sbin/amd/amd/afs_ops.c:387: union_mounted(mntfs *mf)
+    src/usr.sbin/amd/amd/afs_ops.c:394: * Having made the union mount point,
+    src/usr.sbin/amd/amd/afs_ops.c:400: /* return value from create_union_node is ignored by mapc_keyiter */
+    src/usr.sbin/amd/amd/afs_ops.c:402: (void (*)(char *, void *)) create_union_node, mp);
+    src/usr.sbin/amd/amd/afs_ops.c:418: #endif /* HAS_UNION_FS */
+    src/usr.sbin/amd/amd/afs_ops.c:1743: #ifdef HAS_UNION_FS
+    src/usr.sbin/amd/amd/afs_ops.c:1744: am_ops union_ops = {
+    src/usr.sbin/amd/amd/afs_ops.c:1745: "union",
+    src/usr.sbin/amd/amd/afs_ops.c:1755: union_mounted,
+    src/usr.sbin/amd/amd/afs_ops.c:1760: #endif /* HAS_UNION_FS */
+    src/usr.sbin/amd/amd/am_ops.c:65: #ifdef HAS_UNION_FS
+    src/usr.sbin/amd/amd/am_ops.c:66: &union_ops,
+    src/usr.sbin/amd/amd/info_union.c:51: #define	UNION_PREFIX	"union:"
+    src/usr.sbin/amd/amd/info_union.c:52: #define	UNION_PREFLEN	6
+    src/usr.sbin/amd/amd/info_union.c:58: union_init(char *map, time_t *tp)
+    src/usr.sbin/amd/amd/info_union.c:61: return strncmp(map, UNION_PREFIX, UNION_PREFLEN) == 0 ? 0 : ENOENT;
+    src/usr.sbin/amd/amd/info_union.c:65: union_search(mnt_map *m, char *map, char *key, char **pval, time_t *tp)
+    src/usr.sbin/amd/amd/info_union.c:67: char *mapd = strdup(map + UNION_PREFLEN);
+    src/usr.sbin/amd/amd/info_union.c:81: union_reload(mnt_map *m, char *map, void (*fn)(mnt_map *, char *, char *))
+    src/usr.sbin/amd/amd/info_union.c:83: char *mapd = strdup(map + UNION_PREFLEN);
+    src/usr.sbin/amd/amd/mapc.c:179: extern int	union_init(char *, time_t *);
+    src/usr.sbin/amd/amd/mapc.c:180: extern int	union_search(mnt_map *, char *, char *, char **, time_t *);
+    src/usr.sbin/amd/amd/mapc.c:181: extern int	union_reload(mnt_map *, char *, add_fn *);
+    src/usr.sbin/amd/amd/mapc.c:194: { "union", union_init, union_reload, union_search, error_mtime, MAPC_ALL },
+    src/usr.sbin/amd/doc/amdref.ps:11284: Fl(amd)23 b(...)h(/mtmp)f(union:/tmp:/var/tmp)e(-type:=union)62
+    src/usr.sbin/amd/doc/amdref.ps:13097: 2377 y(5.10)45 b(Union)15 b(Filesystem)f(\(`)p Fl(type:=union)p
+    src/usr.sbin/amd/doc/amdref.texinfo:880: filesystem, @pxref{Union Filesystem}.
+    src/usr.sbin/amd/doc/amdref.texinfo:885: directories take precedence over earlier ones.  The union filesystem
+    src/usr.sbin/amd/doc/amdref.texinfo:1899: * Union Filesystem::
+    src/usr.sbin/amd/doc/amdref.texinfo:2346: @node     Direct Automount Filesystem, Union Filesystem, Automount Filesystem, Filesystem Types
+    src/usr.sbin/amd/doc/amdref.texinfo:2379: @node     Union Filesystem, Error Filesystem, Direct Automount Filesystem, Filesystem Types
+    src/usr.sbin/amd/doc/amdref.texinfo:2381: @section Union Filesystem (@samp{type:=union})
+    src/usr.sbin/amd/doc/amdref.texinfo:2382: @cindex Union filesystem
+    src/usr.sbin/amd/doc/amdref.texinfo:2397: amd ... /mtmp union:/tmp:/var/tmp -type:=union
+    src/usr.sbin/amd/doc/amdref.texinfo:2416: @node     Error Filesystem, Top-level Filesystem, Union Filesystem, Filesystem Types
+    src/usr.sbin/amd/include/fstype.h:140: * Union file system
+    src/usr.sbin/amd/include/fstype.h:142: #define	HAS_UNION_FS
+    src/usr.sbin/amd/include/fstype.h:143: extern am_ops	union_ops;	/* Union FS */
 
 
 == A14: no build target for a medium that starts a desktop
@@ -4221,6 +4641,15 @@ Controls (each must be found):
   name :: src:distrib :: ^(live|desktop)[a-z0-9_.-]*$ :: 0 hits
     meaning: a directory of such a target
 
+  sub :: src :: livecd :: 0 hits
+    meaning: a live medium, anywhere in the sources
+
+  sub :: src :: liveusb :: 0 hits
+    meaning: the same
+
+  sub :: src :: live cd :: 0 hits
+    meaning: the same
+
 
 == A15: no Rust compiler and no Python interpreter in the base system
 
@@ -4249,6 +4678,53 @@ Controls (each must be found):
     src/gnu/llvm/lldb/source/Plugins/ScriptInterpreter/Python/ScriptInterpreterPython.cpp:130: Py_InitializeEx(/*install_sigs=*/0);
     src/usr.sbin/unbound/acx_python.m4:143: Py_Initialize();
     src/usr.sbin/unbound/configure:20517: Py_Initialize();
+
+  name :: xenocara :: ^(rustc|rust|cargo|cpython|[Pp]ython-?[0-9.]*)$ :: 2 hits
+    meaning: sources of a compiler or an interpreter
+    xenocara/lib/mesa/src/compiler/rust: (directory)
+    xenocara/lib/mesa/src/gallium/tests/python: (directory)
+
+  sub :: xenocara :: rustc :: 36 hits
+    meaning: the Rust compiler, or a use of it
+    xenocara/dist/fontconfig/.gitlab-ci/other.yml:26: - rustc --version
+    xenocara/dist/fontconfig/.gitlab-ci/other.yml:88: - rustc --version
+    xenocara/dist/fontconfig/fc-fontations/fcint-bindings/build.rs:21: println!("cargo:rustc-link-search=native={}", build_dir.display());
+    xenocara/dist/fontconfig/fc-fontations/fcint-bindings/build.rs:22: println!("cargo:rustc-link-lib=static=fontconfig");
+    xenocara/dist/fontconfig/fc-fontations/fcint-bindings/build.rs:25: println!("cargo:rustc-link-lib=dylib=freetype");
+    xenocara/dist/fontconfig/fc-fontations/fcint-bindings/build.rs:26: println!("cargo:rustc-link-lib=dylib=expat");
+    xenocara/dist/fontconfig/fc-fontations/fontconfig-bindings/build.rs:21: println!("cargo:rustc-link-search=native={}", build_dir.display());
+    xenocara/dist/fontconfig/fc-fontations/fontconfig-bindings/build.rs:22: println!("cargo:rustc-link-lib=static=fontconfig");
+    xenocara/dist/fontconfig/fc-fontations/fontconfig-bindings/build.rs:25: println!("cargo:rustc-link-lib=dylib=freetype");
+    xenocara/dist/fontconfig/fc-fontations/fontconfig-bindings/build.rs:26: println!("cargo:rustc-link-lib=dylib=expat");
+    xenocara/lib/mesa/.gitlab-ci/container/create-cross-file.sh:14: # Add a line for rustc, which meson env2mfile is missing.
+    xenocara/lib/mesa/.gitlab-ci/container/create-cross-file.sh:28: echo "Needs rustc target mapping"
+    xenocara/lib/mesa/.gitlab-ci/container/create-cross-file.sh:32: sed -i -e '/\[binaries\]/a\' -e "rust = ['rustc', '--target=$rust_target', '-C', 'linker=$cc']" "$cross_file"
+    xenocara/lib/mesa/.pick_status.json:3804: "description": "subprojects: Don't use native option for rustc-hash dependency",
+    xenocara/lib/mesa/.pick_status.json:4584: "description": "nak: Also use rustc-hash for UnionFind",
+    xenocara/lib/mesa/.pick_status.json:4594: "description": "nak: Switch most Hash{Set,Map} uses to rustc-hash",
+    xenocara/lib/mesa/.pick_status.json:4604: "description": "nak: Add a dependency on rustc-hash",
+    xenocara/lib/mesa/docs/meson.rst:104: 1. rustc
+    xenocara/lib/mesa/docs/relnotes/23.0.2.rst:129: - rusticl/icd: Make it work in case Rustc shuffles struct around
+    xenocara/lib/mesa/docs/relnotes/23.1.0.rst:2829: - rusticl/icd: Make it work in case Rustc shuffles struct around
+    xenocara/lib/mesa/docs/relnotes/23.2.1.rst:2927: - rusticl: fix warnings with newer rustc
+    xenocara/lib/mesa/docs/relnotes/23.3.0.rst:3696: - rusticl: fix warnings with newer rustc
+    xenocara/lib/mesa/docs/relnotes/23.3.0.rst:3870: - rusticl: bump rustc version to 1.66
+    xenocara/lib/mesa/docs/relnotes/23.3.2.rst:115: - rusticl: check rustc version for flags requiring newer rustc/clippy
+    xenocara/lib/mesa/docs/relnotes/24.0.0.rst:2709: - rusticl: check rustc version for flags requiring newer rustc/clippy
+    xenocara/lib/mesa/docs/relnotes/24.2.3.rst:40: - Failed to cross-compile Mesa-24.2 & Rusticl with bindgen 0.65.1 and rustc 1.80.0
+    xenocara/lib/mesa/docs/relnotes/24.3.0.rst:182: - Failed to cross-compile Mesa-24.2 & Rusticl with bindgen 0.65.1 and rustc 1.80.0
+    xenocara/lib/mesa/docs/rust.rst:22: if it's required to get around a bug inside rustc.
+    xenocara/lib/mesa/docs/rust.rst:24: As bug fixes might run into rustc compiler bugs, a rust version bump _can_
+    xenocara/lib/mesa/docs/rusticl.rst:36: -  ``rustc``
+    xenocara/lib/mesa/docs/rusticl.rst:73: is ``RUSTC=clippy-driver meson configure -Dgallium-rusticl=true
+    xenocara/lib/mesa/meson.build:808: rustc = meson.get_compiler('rust')
+    xenocara/lib/mesa/meson.build:811: if rustc.version().version_compare('< 1.78')
+    xenocara/lib/mesa/src/nouveau/compiler/meson.build:121: # Otherwise, rustc trips up on -pthread
+    xenocara/lib/mesa/subprojects/packagefiles/proc-macro2/meson.build:11: error('Minimum rustc supported version is 1.31')
+    xenocara/lib/mesa/subprojects/packagefiles/quote/meson.build:11: error('Minimum rustc supported version is 1.31')
+
+  sub :: xenocara :: Py_Initialize :: 0 hits
+    meaning: the Python interpreter, or a program that embeds it
 
 
 == P01: no Cinnamon port, and ten components of Cinnamon absent

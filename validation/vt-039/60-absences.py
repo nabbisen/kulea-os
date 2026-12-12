@@ -13,6 +13,9 @@ the terms with many hits, the distinct words that contain the text to
 evidence/absences-words.txt. All
 hits are also written to the work area, which is not versioned.
 
+The search works in parts of PART seconds and rests REST seconds between them
+(review of H-001-06, section 5). This is beside the guard, not in its place.
+
 Run from the top directory of the repository. The archives are data: their
 members are read and searched, and nothing of them is built, run, or unpacked.
 """
@@ -22,6 +25,7 @@ import re
 import subprocess
 import sys
 import tarfile
+import time
 
 sys.dont_write_bytecode = True
 
@@ -41,11 +45,23 @@ ARCHIVES = (("src", "src.tar.gz", RELEASE + "/src", ""),
 ENTRY = {"SRC": "S-SRC-TREE", "PORTS": "S-PORTS-TREE"}
 CITATION = re.compile(r"\[S-(SRC|PORTS)-TREE\]")
 MANY, FIRST = 100, 20                  # hits listed in full up to MANY
+PART, REST = 3.0, 9.0                  # seconds of work, seconds of rest
 CLOCK = re.compile(r"\d+(?:[.,]\d+)?([ \t]*[MG]Hz)", re.IGNORECASE)
 
 
 def fail(message):
     sys.exit("error: " + message)
+
+
+part_start = 0.0
+
+
+def pace():
+    """Rest when a part of the work is over."""
+    global part_start
+    if time.monotonic() - part_start >= PART:
+        time.sleep(REST)
+        part_start = time.monotonic()
 
 
 # --- The file of the terms ----------------------------------------------------
@@ -287,6 +303,7 @@ def read_archive(tree, archive, extracted, strip, terms, seen, counts):
                 continue
             seen[(tree, path)] = "file"
             counts[tree, "files"] = counts.get((tree, "files"), 0) + 1
+            pace()
             data = tar.extractfile(member).read()
             if extracted:
                 with open(os.path.join(extracted, path), "rb") as copy:
@@ -297,6 +314,7 @@ def read_archive(tree, archive, extracted, strip, terms, seen, counts):
                 continue
             low = data.lower()
             for term in wanted:
+                pace()
                 term.read(path, data, low)
 
 
@@ -334,7 +352,9 @@ def show(term, out, indent="    "):
 def search():
     cites, absences, controls = read_terms()
     compare_citations(cites)
+    time.sleep(REST)
     verify()
+    time.sleep(REST)
     control_terms = [Term(*control) for control in controls]
     search_terms = {a["id"]: [(Term(*t[:3]), t[3]) for t in a["terms"]] for a in absences}
     terms = control_terms + [term for pairs in search_terms.values() for term, _ in pairs]
