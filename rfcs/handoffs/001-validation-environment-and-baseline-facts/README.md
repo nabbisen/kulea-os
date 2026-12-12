@@ -11,3 +11,4 @@ The Handoffs are carried out in the order of the RFC, section 13. A Handoff is a
 | [H-001-03](./H-001-03-base-conformance.md) | Base conformance procedure (VT-027) |
 | [H-001-04](./H-001-04-graphical-session.md) | Graphical session, file transfer, and fault injection in the test rig (VT-032, step 2) |
 | [H-001-05](./H-001-05-build-host.md) | Build host, statement on `vmd(8)`, and evaluation of the job schedulers (VT-032, step 3) |
+| [H-001-06](./H-001-06-absences-in-the-trees.md) | Absences that the documents take from the whole trees (VT-039, C-16) |
