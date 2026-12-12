@@ -1,6 +1,6 @@
 # RFC 002 — Classification of the installed objects that no file set contains
 
-**Status.** Accepted
+**Status.** Implemented
 **Tracks.** Validation task VT-044 (KOS-PMG-04, section 3.6), in the first group of Phase 1. Related decision: ADR-0001 (Accepted). Related requirement: NFR-CMP-001.
 **Touches.** The new directory `validation/vt-044/`. After the review of the record: KOS-ARC-02, section 3.2, and the header of ADR-0001 (section 14).
 
@@ -196,3 +196,4 @@ One Handoff, H-002-01, in `handoffs/002-objects-outside-the-file-sets/`. It depe
 | 2026-12-10 | Proposed. |
 | 2026-12-10 | Accepted by the project owner. Moved to `accepted/`. |
 | 2026-12-10 | Section 5.1: the definition of a closed directory corrected by the architecture role. The accepted text allowed no rule in such a directory. That contradicted section 5.2: relinking leaves files there (`/usr/libexec/ld.so.save`, and the working files of the kernel relinking). |
+| 2026-12-12 | Implemented. The record of VT-044 is complete and reviewed, and its consequences are decided with documentation baseline 1.0.3 (section 12). Moved to `done/`. |

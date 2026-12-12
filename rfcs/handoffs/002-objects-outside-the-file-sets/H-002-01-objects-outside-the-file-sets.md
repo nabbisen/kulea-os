@@ -3,7 +3,7 @@
 | Field | Value |
 |---|---|
 | Handoff | H-002-01 |
-| RFC | [RFC 002](../../accepted/002-objects-outside-the-file-sets.md), and of [RFC 001](../../accepted/001-validation-environment-and-baseline-facts.md) the sections 5.1, 5.2, and 7 |
+| RFC | [RFC 002](../../done/002-objects-outside-the-file-sets.md), and of [RFC 001](../../accepted/001-validation-environment-and-baseline-facts.md) the sections 5.1, 5.2, and 7 |
 | Validation task | VT-044 (`docs/src/project/backlog.md`, section 3.6) |
 | Issued by | Architecture role, 2026-12-10 |
 | For | Implementation and testing role |

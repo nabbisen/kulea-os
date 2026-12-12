@@ -14,7 +14,6 @@ An RFC plans one unit of work of the kulea OS project. The lifecycle of RFCs, th
 | ID | Title | Covers | Handoffs |
 |----|-------|--------|----------|
 | 001 | [Validation environment, release facts, and base conformance](./accepted/001-validation-environment-and-baseline-facts.md) | VT-032, VT-039, VT-027, BL-012 | [handoffs](./handoffs/001-validation-environment-and-baseline-facts/README.md) |
-| 002 | [Classification of the installed objects that no file set contains](./accepted/002-objects-outside-the-file-sets.md) | VT-044 | [handoffs](./handoffs/002-objects-outside-the-file-sets/README.md) |
 
 ## Proposed
 
@@ -25,6 +24,7 @@ None.
 | ID | Title |
 |----|-------|
 | 000 | [RFC lifecycle policy](./done/000-rfc-lifecycle-policy.md) |
+| 002 | [Classification of the installed objects that no file set contains](./done/002-objects-outside-the-file-sets.md), VT-044, with its [handoffs](./handoffs/002-objects-outside-the-file-sets/README.md) |
 
 ## Archive
 
