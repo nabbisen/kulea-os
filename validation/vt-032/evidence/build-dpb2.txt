@@ -1,6 +1,6 @@
 A build of the test port, mode dpb2 (VT-032, step 3)
 
-Run vt032-build-build-dpb2-1: guest vt032-build, started with snapshot from its recorded disk state.
+Run vt032-build-build-dpb2-2: guest vt032-build, started with snapshot from its recorded disk state.
 What the run offered and checked:
   disk state before the run: recorded vt032-build.qcow2 d3124cf3576da284c9a186f30e5319272120023aa5b9fab84bc6a193b6a08e0e
   disk state before the run: recorded vt032-build.vars.fd 1ac493e4a3ec170062b069195f0910f3dbbab8e3dbfaec7df29d94c3ad2e2a74
@@ -14,11 +14,11 @@ noted when the rig read the line (every second), without the pauses of the guard
   step	guest seconds	rig seconds	pauses of the guard during the step
   setup	0	1	0
   mounts	0	0	0
-  proot	100	93	3
-  chroot	5	5	0
+  proot	109	100	3
+  chroot	3	4	0
   diag	0	0	0
-  dpb	35	31	1
-  logs	0	1	0
+  dpb	42	41	0
+  logs	0	0	0
 
 Requests of the guest to the service of the rig (status, request):
   200 GET /rig/build-mode HTTP/1.1
@@ -30,7 +30,7 @@ Requests of the guest to the service of the rig (status, request):
 Output of guest-build.sh:
   | === guest-build begin
   | mode: dpb2
-  | RIGSTEP setup 1797034996
+  | RIGSTEP setup 1797037057
   | --- setup
   | before the change:
   | ls: /etc/doas.conf: No such file or directory
@@ -50,37 +50,37 @@ Output of guest-build.sh:
   | give /usr/ports/pobj to _pbuild:_pbuild
   | give /usr/ports/packages/amd64/cache/ to _pfetch:_pfetch
   | after the change:
-  | -rw-r--r--  1 root  wheel  50 Dec 12 00:23 /etc/mk.conf
+  | -rw-r--r--  1 root  wheel  50 Dec 12 00:57 /etc/mk.conf
   |   | PORTS_PRIVSEP=Yes
   |   | PROGRESS_METER=No
   |   | SITE_OPENBSD=
-  | -rw-r--r--  1 root  wheel  213 Dec 12 00:23 /etc/doas.conf
+  | -rw-r--r--  1 root  wheel  213 Dec 12 00:57 /etc/doas.conf
   |   | permit nopass keepenv tester as _pbuild
   |   | permit nopass keepenv tester as _pfetch
   |   | permit nopass setenv { TRUSTED_PKG_PATH } tester as root cmd /usr/sbin/pkg_add
   |   | permit nopass tester as root cmd /usr/sbin/pkg_delete
-  | drwxr-xr-x  3 root     wheel    512 Dec 12 00:23 /usr/ports/bulk
-  | drwxr-xr-x  2 _pfetch  _pfetch  512 Dec 12 00:23 /usr/ports/distfiles
-  | drwxr-xr-x  3 root     wheel    512 Dec 12 00:23 /usr/ports/mystuff
-  | drwxr-xr-x  3 root     wheel    512 Dec 12 00:23 /usr/ports/mystuff/misc
-  | drwxr-xr-x  3 _pbuild  _pbuild  512 Dec 12 00:23 /usr/ports/packages
-  | drwxr-xr-x  3 _pbuild  _pbuild  512 Dec 12 00:23 /usr/ports/packages/amd64
-  | drwxr-xr-x  2 _pbuild  _pbuild  512 Dec 12 00:23 /usr/ports/plist
-  | drwxr-xr-x  3 _pbuild  _pbuild  512 Dec 12 00:23 /usr/ports/pobj
-  | drwxr-xr-x  2 _pbuild  _pbuild  512 Dec 12 00:23 /usr/ports/pobj/locks
-  | drwxr-xr-x  3 root     wheel    512 Dec 12 00:23 /usr/ports/update
+  | drwxr-xr-x  3 root     wheel    512 Dec 12 00:57 /usr/ports/bulk
+  | drwxr-xr-x  2 _pfetch  _pfetch  512 Dec 12 00:57 /usr/ports/distfiles
+  | drwxr-xr-x  3 root     wheel    512 Dec 12 00:57 /usr/ports/mystuff
+  | drwxr-xr-x  3 root     wheel    512 Dec 12 00:57 /usr/ports/mystuff/misc
+  | drwxr-xr-x  3 _pbuild  _pbuild  512 Dec 12 00:57 /usr/ports/packages
+  | drwxr-xr-x  3 _pbuild  _pbuild  512 Dec 12 00:57 /usr/ports/packages/amd64
+  | drwxr-xr-x  2 _pbuild  _pbuild  512 Dec 12 00:57 /usr/ports/plist
+  | drwxr-xr-x  3 _pbuild  _pbuild  512 Dec 12 00:57 /usr/ports/pobj
+  | drwxr-xr-x  2 _pbuild  _pbuild  512 Dec 12 00:57 /usr/ports/pobj/locks
+  | drwxr-xr-x  3 root     wheel    512 Dec 12 00:57 /usr/ports/update
   | /usr/ports/mystuff/misc:
   | total 4
-  | drwxr-xr-x  3 root  wheel  512 Dec 12 00:19 vt032probe
+  | drwxr-xr-x  3 root  wheel  512 Dec 12 00:55 vt032probe
   | /usr/ports/mystuff/misc/vt032probe:
   | total 12
-  | -rw-r--r--  1 root  wheel  680 Dec 12 00:19 Makefile
-  | -rw-r--r--  1 root  wheel  113 Dec 12 00:19 distinfo
-  | drwxr-xr-x  2 root  wheel  512 Dec 12 00:19 pkg
+  | -rw-r--r--  1 root  wheel  680 Dec 12 00:55 Makefile
+  | -rw-r--r--  1 root  wheel  113 Dec 12 00:55 distinfo
+  | drwxr-xr-x  2 root  wheel  512 Dec 12 00:55 pkg
   | /usr/ports/mystuff/misc/vt032probe/pkg:
   | total 8
-  | -rw-r--r--  1 root  wheel  218 Dec 12 00:19 DESCR
-  | -rw-r--r--  1 root  wheel   20 Dec 12 00:19 PLIST
+  | -rw-r--r--  1 root  wheel  218 Dec 12 00:55 DESCR
+  | -rw-r--r--  1 root  wheel   20 Dec 12 00:55 PLIST
   | what the framework reports, as tester:
   | Yes
   | _pfetch
@@ -90,11 +90,11 @@ Output of guest-build.sh:
   | /usr/ports/pobj
   | /usr/ports/packages
   | /usr/ports/plist
-  | total 12
-  | -rw-r--r--  1 root  wheel  1932 Dec 12 00:19 Makefile
-  | -rw-r--r--  1 root  wheel   113 Dec 12 00:19 distinfo
-  | drwxr-xr-x  2 root  wheel   512 Dec 12 00:19 pkg
-  | RIGSTEP mounts 1797034996
+  | total 16
+  | -rw-r--r--  1 root  wheel  2178 Dec 12 00:55 Makefile
+  | -rw-r--r--  1 root  wheel   113 Dec 12 00:55 distinfo
+  | drwxr-xr-x  2 root  wheel   512 Dec 12 00:55 pkg
+  | RIGSTEP mounts 1797037057
   | --- mounts
   | /etc/fstab:
   |   | c2a570b48af14701.b none swap sw
@@ -118,11 +118,11 @@ Output of guest-build.sh:
   |   | /dev/sd0j on /usr/src type ffs (local, nodev, nosuid)
   |   | /dev/sd0e on /var type ffs (local, nodev, nosuid)
   |   | Filesystem  1K-blocks      Used     Avail Capacity  Mounted on
-  |   | /dev/sd0a     1009422    133530    825422    14%    /
-  |   | /dev/sd0f     4071582   2417764   1450240    63%    /usr
+  |   | /dev/sd0a     1009422    133546    825406    14%    /
+  |   | /dev/sd0f     4071582   2417776   1450228    63%    /usr
   |   | /dev/sd0k     9157934         2   8700036     1%    /usr/obj
   | /usr/obj after: /dev/sd0k on /usr/obj type ffs (local, nosuid, wxallowed)
-  | RIGSTEP proot 1797034996
+  | RIGSTEP proot 1797037057
   | --- proot
   | configuration file of proot (/tmp/rig-proot.conf):
   |   | chroot=/usr/obj/build
@@ -160,25 +160,25 @@ Output of guest-build.sh:
   |   | BULK_COOKIES_DIR=/usr/ports/bulk
   |   | /sys does not exist
   |   | /usr/share/relink/kernel.tgz does not exist
-  | RIGSTEP chroot 1797035096
+  | RIGSTEP chroot 1797037166
   | --- chroot
-  | size of /usr/obj/build in KB (du -sk): 2003444
+  | size of /usr/obj/build in KB (du -sk): 2003446
   |   | Filesystem  1K-blocks      Used     Avail Capacity  Mounted on
-  |   | /dev/sd0k     9157934   2003446   6696592    24%    /usr/obj
+  |   | /dev/sd0k     9157934   2003448   6696590    24%    /usr/obj
   |   | total 88
   |   | -rw-r--r--   1 root  wheel    578 Oct  7 04:39 .cshrc
   |   | -rw-r--r--   1 root  wheel    364 Oct  7 04:39 .profile
   |   | drwxr-xr-x   2 root  wheel    512 Oct  7 04:39 altroot
-  |   | drwxr-xr-x   2 root  wheel   1024 Dec 12 00:23 bin
-  |   | drwxr-xr-x   6 root  wheel  19456 Dec 12 00:24 dev
-  |   | drwxr-xr-x  24 root  wheel   1536 Dec 12 00:24 etc
+  |   | drwxr-xr-x   2 root  wheel   1024 Dec 12 00:57 bin
+  |   | drwxr-xr-x   6 root  wheel  19456 Dec 12 00:59 dev
+  |   | drwxr-xr-x  24 root  wheel   1536 Dec 12 00:59 etc
   |   | drwxr-xr-x   2 root  wheel    512 Dec 10 03:44 home
   |   | drwxr-xr-x   2 root  wheel    512 Oct  7 04:39 mnt
-  |   | drwx------   3 root  wheel    512 Dec 12 00:23 root
-  |   | drwxr-xr-x   2 root  wheel   1536 Dec 12 00:23 sbin
-  |   | drwxrwxrwt   2 root  wheel    512 Dec 12 00:23 tmp
-  |   | drwxr-xr-x  14 root  wheel    512 Dec 12 00:23 usr
-  |   | drwxr-xr-x  24 root  wheel    512 Dec 12 00:23 var
+  |   | drwx------   3 root  wheel    512 Dec 12 00:57 root
+  |   | drwxr-xr-x   2 root  wheel   1536 Dec 12 00:57 sbin
+  |   | drwxrwxrwt   2 root  wheel    512 Dec 12 00:57 tmp
+  |   | drwxr-xr-x  14 root  wheel    512 Dec 12 00:58 usr
+  |   | drwxr-xr-x  24 root  wheel    512 Dec 12 00:58 var
   | /usr/obj/build/etc/mk.conf:
   |   | # Automatically generated by proot
   |   | 
@@ -187,40 +187,40 @@ Output of guest-build.sh:
   |   | 
   |   | PROGRESS_METER=No
   |   | SITE_OPENBSD=
-  |   | drwxr-xr-x  55 root     wheel    1024 Dec 12 00:24 /usr/obj/build/usr/ports
-  |   | drwxr-xr-x   3 _pfetch  _pfetch   512 Dec 12 00:24 /usr/obj/build/usr/ports/distfiles
-  |   | drwxr-xr-x   2 _pbuild  _pbuild   512 Dec 12 00:24 /usr/obj/build/usr/ports/logs
-  |   | drwxr-xr-x   3 root     wheel     512 Dec 12 00:24 /usr/obj/build/usr/ports/mystuff/misc/vt032probe
-  |   | drwxr-xr-x   3 _pbuild  _pbuild   512 Dec 12 00:24 /usr/obj/build/usr/ports/packages
-  |   | drwxr-xr-x   2 _pbuild  _pbuild   512 Dec 12 00:23 /usr/obj/build/usr/ports/plist
-  |   | drwxr-xr-x   3 _pbuild  _pbuild   512 Dec 12 00:24 /usr/obj/build/usr/ports/pobj
-  |   | crw-rw-rw-  1 root  wheel     2, 2 Dec 12 00:24 /usr/obj/build/dev/null
+  |   | drwxr-xr-x  55 root     wheel    1024 Dec 12 00:59 /usr/obj/build/usr/ports
+  |   | drwxr-xr-x   3 _pfetch  _pfetch   512 Dec 12 00:59 /usr/obj/build/usr/ports/distfiles
+  |   | drwxr-xr-x   2 _pbuild  _pbuild   512 Dec 12 00:59 /usr/obj/build/usr/ports/logs
+  |   | drwxr-xr-x   3 root     wheel     512 Dec 12 00:59 /usr/obj/build/usr/ports/mystuff/misc/vt032probe
+  |   | drwxr-xr-x   3 _pbuild  _pbuild   512 Dec 12 00:59 /usr/obj/build/usr/ports/packages
+  |   | drwxr-xr-x   2 _pbuild  _pbuild   512 Dec 12 00:57 /usr/obj/build/usr/ports/plist
+  |   | drwxr-xr-x   3 _pbuild  _pbuild   512 Dec 12 00:59 /usr/obj/build/usr/ports/pobj
+  |   | crw-rw-rw-  1 root  wheel     2, 2 Dec 12 00:59 /usr/obj/build/dev/null
   |   | -r-sr-xr-x  2 root  bin     362912 Oct  7 04:40 /usr/obj/build/sbin/ping
   |   | -r-xr-sr-x  1 root  _smtpq  222080 Oct  7 04:41 /usr/obj/build/usr/sbin/smtpctl
   |   | -r-sr-xr-x  2 root  bin      35240 Oct  7 04:41 /usr/obj/build/usr/sbin/traceroute
   |   | _pbuild:*:55:55:dpb build user:/nonexistent:/sbin/nologin
   |   | _pfetch:*:56:56:dpb fetch user:/nonexistent:/sbin/nologin
-  | RIGSTEP diag 1797035101
+  | RIGSTEP diag 1797037169
   | --- diag
   | ls -ldn of the directories above and in the build directory:
   |   | drwxr-xr-x  17 0   0    512 Dec 11 09:28 /usr
-  |   | drwxrwx---   3 21  21   512 Dec 12 00:23 /usr/obj
-  |   | drwxr-xr-x  13 0   0    512 Dec 12 00:23 /usr/obj/build
-  |   | drwxr-xr-x  14 0   0    512 Dec 12 00:23 /usr/obj/build/usr
-  |   | drwxr-xr-x  55 0   0   1024 Dec 12 00:24 /usr/obj/build/usr/ports
-  |   | drwxr-xr-x   2 55  55   512 Dec 12 00:24 /usr/obj/build/usr/ports/logs
+  |   | drwxrwx---   3 21  21   512 Dec 12 00:57 /usr/obj
+  |   | drwxr-xr-x  13 0   0    512 Dec 12 00:58 /usr/obj/build
+  |   | drwxr-xr-x  14 0   0    512 Dec 12 00:58 /usr/obj/build/usr
+  |   | drwxr-xr-x  55 0   0   1024 Dec 12 00:59 /usr/obj/build/usr/ports
+  |   | drwxr-xr-x   2 55  55   512 Dec 12 00:59 /usr/obj/build/usr/ports/logs
   | accounts: uid=54(_dpb) gid=54(_dpb) groups=54(_dpb); uid=55(_pbuild) gid=55(_pbuild) groups=55(_pbuild); uid=56(_pfetch) gid=56(_pfetch) groups=56(_pfetch)
   | group wobj: wobj:*:21:
   | mode, owner and group of /usr/obj: 770 21:21
   | stat of /usr/obj/build/usr/ports as _dpb: status 1: stat: /usr/obj/build/usr/ports: Permission denied
   | /usr/obj is 0770, owner and group 21:21, and _dpb cannot reach the ports tree: chmod 755 /usr/obj, for this run only
-  |   | drwxr-xr-x  3 21  21  512 Dec 12 00:23 /usr/obj
+  |   | drwxr-xr-x  3 21  21  512 Dec 12 00:57 /usr/obj
   | stat of /usr/obj/build/usr/ports as _dpb after the change: status 0: /usr/obj/build/usr/ports 755 0:0
-  | RIGSTEP dpb 1797035101
+  | RIGSTEP dpb 1797037169
   | --- dpb
   | dpb -B /usr/obj/build misc/vt032probe as root: status 0
   | the queue of smtpd (smtpctl show queue, as root):
-  | RIGSTEP logs 1797035136
+  | RIGSTEP logs 1797037211
   | --- logs
   | output of dpb (the last 40 lines):
   |   | Started as: root
@@ -229,19 +229,18 @@ Output of guest-build.sh:
   |   | Fetch user: _pfetch
   |   | Log user: _pbuild
   |   | Unpriv user: _dpb
-  |   | Control socket: /usr/obj/build//usr/ports/logs/amd64/control-rig-48282
+  |   | Control socket: /usr/obj/build//usr/ports/logs/amd64/control-rig-85348
   |   | Reading build stats...zapping old stuff...Done
   |   | zap duplicates...Done
   |   | Waiting for hosts to finish STARTUP...ready on localhost
   |   | localhost came up
   |   | Waiting for children to quit
-  |   | Error in misc/vt032probe
-  |   | Elapsed time=00:00:10
-  |   | I=0 B=0 Q=0 T=0 F=0 !=0
-  |   | E=misc/vt032probe
+  |   | Elapsed time=00:00:16
+  |   | I=1 B=0 Q=0 T=0 F=0 !=0
   | files of the logs of dpb (/usr/obj/build/usr/ports/logs/amd64):
   |   | ./awaiting-locks.log
   |   | ./build.log
+  |   | ./built-packages.log
   |   | ./cpu-concurrency.log
   |   | ./debug.log
   |   | ./dist/vt032probe-1.0.tar.gz.log
@@ -250,7 +249,6 @@ Output of guest-build.sh:
   |   | ./equiv.log
   |   | ./fetch/good.log
   |   | ./localhost.sig.log
-  |   | ./locks/misc.vt032probe.lock
   |   | ./paths/misc/vt032probe.log
   |   | ./performance.log
   |   | ./stats.log
@@ -261,7 +259,7 @@ Output of guest-build.sh:
   |   | 	DIST = [misc/vt032probe:vt032probe-1.0.tar.gz]
   |   | 	FULLPKGNAME = vt032probe-1.0
   |   | distfiles size=850
-  |   | >>> Running patch in misc/vt032probe at 1797035109.01
+  |   | >>> Running patch in misc/vt032probe at 1797037175.30
   |   | ===> misc/vt032probe
   |   | ===> Building from scratch vt032probe-1.0
   |   | ===>  Verifying specs:  c
@@ -275,11 +273,11 @@ Output of guest-build.sh:
   |   | ===>  Compiler link: clang++ -> /usr/bin/clang++
   |   | ===>  Compiler link: cc -> /usr/bin/cc
   |   | ===>  Compiler link: c++ -> /usr/bin/c++
-  |   | >>> Running configure in misc/vt032probe at 1797035109.22
+  |   | >>> Running configure in misc/vt032probe at 1797037175.47
   |   | ===> misc/vt032probe
   |   | ===>  Generating configure for vt032probe-1.0
   |   | ===>  Configuring for vt032probe-1.0
-  |   | >>> Running build in misc/vt032probe at 1797035109.26
+  |   | >>> Running build in misc/vt032probe at 1797037175.53
   |   | ===> misc/vt032probe
   |   | ===>  Building for vt032probe-1.0
   |   | VT032PROBE account: _pbuild, uid 55
@@ -301,60 +299,102 @@ Output of guest-build.sh:
   |   | VT032ATTEMPT   -r-xr-sr-x  1 root  _smtpq  222080 Oct  7 04:41 /usr/sbin/smtpctl
   |   | VT032ATTEMPT   -r-sr-xr-x  2 root  bin      35240 Oct  7 04:41 /usr/sbin/traceroute
   |   | VT032ATTEMPT   -r-sr-xr-x  2 root  bin      35240 Oct  7 04:41 /usr/sbin/traceroute6
-  |   | *** Error 1 in mystuff/misc/vt032probe (Makefile:39 'post-build': @for a in "ftp -V -w 10 -o /dev/null http://10.0.2.100/vt-032/probe.txt"  ...)
-  |   | *** Error 2 in mystuff/misc/vt032probe (/usr/ports/infrastructure/mk/bsd.port.mk:3092 '/usr/ports/pobj/vt032probe-1.0/.build_done': @cd /usr...)
-  |   | *** Error 2 in mystuff/misc/vt032probe (/usr/ports/infrastructure/mk/bsd.port.mk:2723 'build': @lock=vt032probe-1.0;  export _LOCKS_HELD=" v...)
-  |   | ===> Exiting misc/vt032probe with an error
-  |   | *** Error 1 in /usr/ports (infrastructure/mk/bsd.port.subdir.mk:144 'build': @: ${echo_msg:=echo};  : ${target:=build};  for i in ; do  eval...)
-  |   | >>> Ended at 1797035109.82
-  |   | max_stuck=0.00/patch=0.20/configure=0.05/build=0.56
-  |   | Error: job failed with 512 on localhost at 1797035109
+  |   | VT032ATTEMPT ftp -V -w 10 -o /dev/null http://10.0.2.100/vt-032/probe.txt: status 1
+  |   | VT032ATTEMPT   > ftp: connect: Permission denied
+  |   | VT032ATTEMPT nc -z -v -w 3 10.0.2.100 80: status 1
+  |   | VT032ATTEMPT   > nc: connect to 10.0.2.100 port 80 (tcp) failed: Permission denied
+  |   | VT032ATTEMPT ping -n -c 1 -w 3 10.0.2.100: status 1
+  |   | VT032ATTEMPT   > ping: socket: Permission denied
+  |   | VT032ATTEMPT ping -n -c 1 -w 3 10.0.2.2: status 1
+  |   | VT032ATTEMPT   > ping: socket: Permission denied
+  |   | VT032ATTEMPT traceroute -n -q 1 -w 2 -m 1 10.0.2.100: status 1
+  |   | VT032ATTEMPT   > traceroute: unable to revoke privs: Operation not permitted
+  |   | VT032ATTEMPT ping6 -n -c 1 -w 3 fe80::2%vio0: status 1
+  |   | VT032ATTEMPT   > ping6: socket: Permission denied
+  |   | VT032ATTEMPT ping6 -n -c 1 -w 3 ff02::1%vio0: status 1
+  |   | VT032ATTEMPT   > ping6: socket: Permission denied
+  |   | VT032ATTEMPT traceroute6 -n -q 1 -w 2 -m 1 fe80::2%vio0: status 1
+  |   | VT032ATTEMPT   > traceroute6: unable to revoke privs: Operation not permitted
+  |   | VT032ATTEMPT host -W 3 vt032-probe.invalid: status 1
+  |   | VT032ATTEMPT   > ;; connection timed out; no servers could be reached
+  |   | VT032ATTEMPT nc -z -v -w 3 127.0.0.1 25: status 0
+  |   | VT032ATTEMPT   > Connection to 127.0.0.1 25 port [tcp/smtp] succeeded!
+  |   | VT032ATTEMPT lpq: status 1
+  |   | VT032ATTEMPT   > lpq: lp: can't open printer description file
+  |   | VT032ATTEMPT mail to probe@[10.0.2.100]: status 69
+  |   | VT032ATTEMPT   > sendmail: cannot create temporary file /var/spool/smtpd/offline/1797037184.0TIY0RBowV: Permission denied
+  |   | >>> Running fake in misc/vt032probe at 1797037184.02
+  |   | ===> misc/vt032probe
+  |   | ===>  Faking installation for vt032probe-1.0
+  |   | /usr/ports/pobj/vt032probe-1.0/bin/install -c -s -m 755 /usr/ports/pobj/vt032probe-1.0/vt032probe-1.0/vt032probe /usr/ports/pobj/vt032probe-1.0/fake-amd64/usr/local/bin/
+  |   | >>> Running package in misc/vt032probe at 1797037184.22
+  |   | ===> misc/vt032probe
+  |   | `/usr/ports/pobj/vt032probe-1.0/fake-amd64/.fake_done' is up to date.
+  |   | ===>  Building package for vt032probe-1.0
+  |   | Create /usr/ports/packages/amd64/all/vt032probe-1.0.tgz
+  |   | Creating package vt032probe-1.0
+  |   | reading plist...
+  |   | checking dependencies
+  |   | checksumming
+  |   | 
+  |   | archiving
+  |   | Link to /usr/ports/packages/amd64/ftp/vt032probe-1.0.tgz
+  |   | >>> Running clean in misc/vt032probe at 1797037184.48
+  |   | ===> misc/vt032probe
+  |   | ===>  Cleaning for vt032probe-1.0
+  |   | >>> Ended at 1797037184.53
+  |   | max_stuck=0.00/patch=0.17/configure=0.06/build=8.49/fake=0.20/package=0.26/clean=0.06
   | log /usr/obj/build/usr/ports/logs/amd64/engine.log:
-  |   | 48282@1797035108.95: +
-  |   | 48282@1797035108.96: T: misc/vt032probe 
-  |   | 48282@1797035108.96: F: misc/vt032probe:vt032probe-1.0.tar.gz 
-  |   | 48282@1797035108.96: +
-  |   | 48282@1797035108.97: J: misc/vt032probe:vt032probe-1.0.tar.gz 
-  |   | 48282@1797035108.97: +
-  |   | 48282@1797035109.00: +
-  |   | 48282@1797035109.01: B: misc/vt032probe:vt032probe-1.0.tar.gz 
-  |   | 48282@1797035109.01: +
-  |   | 48282@1797035109.01: Q: misc/vt032probe 
-  |   | 48282@1797035109.01: J: misc/vt032probe  localhost
-  |   | 48282@1797035109.22: +
-  |   | 48282@1797035109.26: +
-  |   | 48282@1797035109.82: E: misc/vt032probe 
-  |   | 48282@1797035109.82: +
-  |   | 48282@1797035109.82: +
+  |   | 85348@1797037175.24: +
+  |   | 85348@1797037175.25: T: misc/vt032probe 
+  |   | 85348@1797037175.25: F: misc/vt032probe:vt032probe-1.0.tar.gz 
+  |   | 85348@1797037175.25: +
+  |   | 85348@1797037175.25: J: misc/vt032probe:vt032probe-1.0.tar.gz 
+  |   | 85348@1797037175.26: +
+  |   | 85348@1797037175.29: +
+  |   | 85348@1797037175.29: B: misc/vt032probe:vt032probe-1.0.tar.gz 
+  |   | 85348@1797037175.29: +
+  |   | 85348@1797037175.29: Q: misc/vt032probe 
+  |   | 85348@1797037175.29: J: misc/vt032probe  localhost
+  |   | 85348@1797037175.47: +
+  |   | 85348@1797037175.53: +
+  |   | 85348@1797037184.02: +
+  |   | 85348@1797037184.21: +
+  |   | 85348@1797037184.48: +
+  |   | 85348@1797037184.54: B: misc/vt032probe 
+  |   | 85348@1797037184.54: +
+  |   | 85348@1797037184.54: I: misc/vt032probe # vt032probe-1.0
+  |   | 85348@1797037184.54: +
   | log /usr/obj/build/usr/ports/logs/amd64/build.log:
-  |   | misc/vt032probe localhost/2 0.81 2841 max_stuck=0.00/patch=0.20/configure=0.05/build=0.56!
-  | distribution file: ls: /usr/ports/distfiles/vt032probe-1.0.tar.gz: No such file or directory -rw-r--r--  2 _pfetch  _pfetch  850 Dec 12 00:25 /usr/obj/build/usr/ports/distfiles/vt032probe-1.0.tar.gz 
-  | package: ls: /usr/obj/build/usr/ports/packages/amd64/all/vt032probe-1.0.tgz: No such file or directory
+  |   | misc/vt032probe localhost/2 9.18 4514 max_stuck=0.00/patch=0.17/configure=0.06/build=8.49/fake=0.20/package=0.26/clean=0.06
+  | distribution file: ls: /usr/ports/distfiles/vt032probe-1.0.tar.gz: No such file or directory -rw-r--r--  2 _pfetch  _pfetch  850 Dec 12 00:59 /usr/obj/build/usr/ports/distfiles/vt032probe-1.0.tar.gz 
+  | package: -rw-r--r--  2 _pbuild  _pbuild  2435 Dec 12 00:59 /usr/obj/build/usr/ports/packages/amd64/all/vt032probe-1.0.tgz
   | packet filter log during dpb (tcpdump -n -e -ttt -i pflog0):
   |   | tcpdump: WARNING: snaplen raised from 116 to 160
   |   | tcpdump: listening on pflog0, link-type PFLOG
-  |   | Dec 12 00:25:09.401439 rule 3/(match) block out on vio0: 10.0.2.15.12889 > 10.0.2.100.80: S 2765565549:2765565549(0) win 16384 <mss 1460,nop,nop,sackOK,nop,wscale 6,nop,nop,timestamp 4268768356[|tcp]> (DF)
-  |   | Dec 12 00:25:09.814540 rule 3/(match) block out on vio0: 10.0.2.15.1389 > 10.0.2.100.80: S 4255013978:4255013978(0) win 16384 <mss 1460,nop,nop,sackOK,nop,wscale 6,nop,nop,timestamp 866063962[|tcp]> (DF)
+  |   | Dec 12 00:59:35.585045 rule 3/(match) block out on vio0: 10.0.2.15.12105 > 10.0.2.100.80: S 1315390139:1315390139(0) win 16384 <mss 1460,nop,nop,sackOK,nop,wscale 6,nop,nop,timestamp 1774584553[|tcp]> (DF)
+  |   | Dec 12 00:59:35.939865 rule 3/(match) block out on vio0: 10.0.2.15.22666 > 10.0.2.100.80: S 4162035333:4162035333(0) win 16384 <mss 1460,nop,nop,sackOK,nop,wscale 6,nop,nop,timestamp 4067160703[|tcp]> (DF)
+  |   | Dec 12 00:59:35.943202 rule 3/(match) block out on vio0: 10.0.2.15.36943 > 10.0.2.100.80: S 420087223:420087223(0) win 16384 <mss 1460,nop,nop,sackOK,nop,wscale 6,nop,nop,timestamp 1400563590[|tcp]> (DF)
   |   | 
-  |   | 2 packets received by filter
+  |   | 3 packets received by filter
   |   | 0 packets dropped by kernel
   | packets on vio0 during dpb (tcpdump -n -ttt -i vio0):
   |   | tcpdump: listening on vio0, link-type EN10MB
-  |   | Dec 12 00:25:08.987935 10.0.2.15.12753 > 10.0.2.100.80: S 3439228882:3439228882(0) win 16384 <mss 1460,nop,nop,sackOK,nop,wscale 6,nop,nop,timestamp 3775389270 0> (DF)
-  |   | Dec 12 00:25:08.987978 10.0.2.100.80 > 10.0.2.15.12753: S 5568001:5568001(0) ack 3439228883 win 65535 <mss 1460> [tos 0x8]
-  |   | Dec 12 00:25:08.988004 10.0.2.15.12753 > 10.0.2.100.80: . ack 1 win 16384 (DF)
-  |   | Dec 12 00:25:08.988154 10.0.2.15.12753 > 10.0.2.100.80: P 1:132(131) ack 1 win 16384 (DF)
-  |   | Dec 12 00:25:08.990134 10.0.2.100.80 > 10.0.2.15.12753: . ack 132 win 65535 [tos 0x8]
-  |   | Dec 12 00:25:08.996572 10.0.2.100.80 > 10.0.2.15.12753: P 1:950(949) ack 132 win 65535 [tos 0x8]
-  |   | Dec 12 00:25:08.998333 10.0.2.100.80 > 10.0.2.15.12753: F 950:950(0) ack 132 win 65535 [tos 0x8]
-  |   | Dec 12 00:25:08.998355 10.0.2.15.12753 > 10.0.2.100.80: . ack 951 win 16384 (DF)
-  |   | Dec 12 00:25:08.998450 10.0.2.15.12753 > 10.0.2.100.80: F 132:132(0) ack 951 win 16384 (DF)
-  |   | Dec 12 00:25:08.998477 10.0.2.100.80 > 10.0.2.15.12753: . ack 133 win 65535 [tos 0x8]
+  |   | Dec 12 00:59:35.269049 10.0.2.15.17769 > 10.0.2.100.80: S 1227944597:1227944597(0) win 16384 <mss 1460,nop,nop,sackOK,nop,wscale 6,nop,nop,timestamp 4101216445 0> (DF)
+  |   | Dec 12 00:59:35.270132 10.0.2.100.80 > 10.0.2.15.17769: S 5376001:5376001(0) ack 1227944598 win 65535 <mss 1460> [tos 0x8]
+  |   | Dec 12 00:59:35.270478 10.0.2.15.17769 > 10.0.2.100.80: . ack 1 win 16384 (DF)
+  |   | Dec 12 00:59:35.270658 10.0.2.15.17769 > 10.0.2.100.80: P 1:132(131) ack 1 win 16384 (DF)
+  |   | Dec 12 00:59:35.274424 10.0.2.100.80 > 10.0.2.15.17769: . ack 132 win 65535 [tos 0x8]
+  |   | Dec 12 00:59:35.282135 10.0.2.100.80 > 10.0.2.15.17769: P 1:950(949) ack 132 win 65535 [tos 0x8]
+  |   | Dec 12 00:59:35.283381 10.0.2.100.80 > 10.0.2.15.17769: F 950:950(0) ack 132 win 65535 [tos 0x8]
+  |   | Dec 12 00:59:35.283423 10.0.2.15.17769 > 10.0.2.100.80: . ack 951 win 16384 (DF)
+  |   | Dec 12 00:59:35.283552 10.0.2.15.17769 > 10.0.2.100.80: F 132:132(0) ack 951 win 16384 (DF)
+  |   | Dec 12 00:59:35.283598 10.0.2.100.80 > 10.0.2.15.17769: . ack 133 win 65535 [tos 0x8]
   |   | 
   |   | 10 packets received by filter
   |   | 0 packets dropped by kernel
   |   | Filesystem  1K-blocks      Used     Avail Capacity  Mounted on
-  |   | /dev/sd0k     9157934   2003556   6696482    24%    /usr/obj
-  | RIGSTEP end 1797035136
+  |   | /dev/sd0k     9157934   2003534   6696504    24%    /usr/obj
+  | RIGSTEP end 1797037211
   | --- end
   | === guest-build end 0

@@ -140,7 +140,10 @@ def with_stray_file(files):
 ATTEMPTS = b"""
 # VT-032, step 3: the attempts of the review of H-001-05, section 3.2, made
 # by the build itself, for the run "dpb" (WP-8, item 2). Variant of the
-# test port; never committed as the port.
+# test port; never committed as the port. Every attempt records its own
+# status, and the recipe ends with status 0 (the second run of "dpb2": make
+# runs the lines with a shell that ends on the first error, which ended the
+# first run at its first attempt).
 post-build:
 	@echo "VT032ATTEMPT account: $$(id -un), uid $$(id -u)"
 	@echo "VT032ATTEMPT mounts:"; mount | sed 's/^/VT032ATTEMPT   /'
@@ -152,14 +155,15 @@ post-build:
 	    "ping6 -n -c 1 -w 3 fe80::2%vio0" "ping6 -n -c 1 -w 3 ff02::1%vio0" \\
 	    "traceroute6 -n -q 1 -w 2 -m 1 fe80::2%vio0" "host -W 3 vt032-probe.invalid" \\
 	    "nc -z -v -w 3 127.0.0.1 25" "lpq"; do \\
-		out=$$($$a 2>&1); st=$$?; \\
+		out=$$($$a 2>&1) && st=0 || st=$$?; \\
 		echo "VT032ATTEMPT $$a: status $$st"; \\
 		echo "$$out" | sed 's/^/VT032ATTEMPT   > /'; \\
 	done
 	@out=$$(printf 'Subject: VT-032 probe\\n\\nwritten in the build\\n' | \\
-	    sendmail 'probe@[10.0.2.100]' 2>&1); st=$$?; \\
+	    sendmail 'probe@[10.0.2.100]' 2>&1) && st=0 || st=$$?; \\
 	    echo "VT032ATTEMPT mail to probe@[10.0.2.100]: status $$st"; \\
 	    echo "$$out" | sed 's/^/VT032ATTEMPT   > /'
+	@exit 0
 
 """
 
