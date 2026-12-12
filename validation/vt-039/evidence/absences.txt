@@ -1,0 +1,177 @@
+VT-039, H-001-06, WP-1: the citations of S-SRC-TREE (SRC) and S-PORTS-TREE
+(PORTS) in docs/src outside the register, with their classification
+
+Citations found by the procedure: 68
+Citations counted by grep: 68 (93 occurrences, of which 25 are link definitions)
+
+absence: 34
+both: 10
+presence: 5
+list: 19
+
+Absences:
+  A01  no binary compatibility layer for other operating systems, and no kernel option for one (VT-039: yes; citations: 1)
+  A02  no Capsicum (VT-039: yes; citations: 2)
+  A03  no jails and no comparable containers (VT-039: yes; citations: 2)
+  A04  no mandatory access control framework (VT-039: register; citations: 2)
+  A05  no PAM in the base system (VT-039: yes; citations: 4)
+  A06  no driver for NVIDIA graphics devices (VT-039: no; citations: 3)
+  A07  no driver for the graphics processor of Apple Silicon computers (VT-039: no; citations: 3)
+  A08  no driver for the internal camera of Apple Silicon computers (VT-039: no; citations: 3)
+  A09  no driver for fingerprint readers (VT-039: no; citations: 4)
+  A10  no Bluetooth stack and no Bluetooth drivers (VT-039: no; citations: 1)
+  A11  no support for UEFI Secure Boot, and no signed boot loader (VT-039: no; citations: 5)
+  A12  no screen reader, speech, or braille software in the base system (VT-039: no; citations: 1)
+  A13  no union or overlay filesystem (VT-039: yes; citations: 5)
+  A14  no build target for a medium that starts a desktop (VT-039: no; citations: 2)
+  A15  no Rust compiler and no Python interpreter in the base system (VT-039: no; citations: 2)
+  P01  no Cinnamon port, and ten components of Cinnamon absent (VT-039: yes; citations: 4)
+  P02  no COSMIC port (VT-039: yes; citations: 3)
+  P03  no volume manager for the file manager, no udisks2, and a virtual filesystem layer without storage, camera, and media transfer back ends (VT-039: yes; citations: 3)
+  P04  no NetworkManager, ConnMan, iwd, or wicd, and no graphical network configuration tool or applet (VT-039: yes; citations: 5)
+  P05  no Mozc port (VT-039: yes; citations: 2)
+  P06  no crate of iced, egui, or a Rust binding for Qt in any port (VT-039: no; citations: 3)
+  P07  no on-screen keyboard for Wayland (VT-039: no; citations: 4)
+  P08  no synthesizer with Japanese support beside eSpeak NG (VT-039: no; citations: 2)
+  P09  no graphical installer framework (VT-039: no; citations: 2)
+  P10  no port of the Wayland compositor of the Xfce project (VT-039: no; citations: 4)
+  P11  no display manager in the ports tree beside the GNOME display manager and greetd (and OpenSDDM in the development tree only) (VT-039: no; citations: 2)
+
+Citations:
+
+docs/src/adr/0003-architectures-and-hardware-tiers.md:27:SRC  [absence] A06
+    5. **Graphics on amd64.** The amd64 kernel configuration enables kernel mode setting drivers for Intel, AMD, and ATI Radeon graphics devices and no other mode setting driver ([S-SRC-GENERIC-AMD64]). The source tree co...
+docs/src/adr/0003-architectures-and-hardware-tiers.md:28:SRC#1  [absence] A07
+    6. **Apple Silicon computers.** The arm64 platform page lists models with processors of the M1 and M2 families and no later family. It states: "Apple systems need to have a UEFI environment installed before OpenBSD ca...
+docs/src/adr/0003-architectures-and-hardware-tiers.md:28:SRC#2  [absence] A08 A09
+    6. **Apple Silicon computers.** The arm64 platform page lists models with processors of the M1 and M2 families and no later family. It states: "Apple systems need to have a UEFI environment installed before OpenBSD ca...
+docs/src/adr/0003-architectures-and-hardware-tiers.md:179:SRC  [list] A06 A07 A08 A09
+    - [S-SRC-TREE], [S-SRC-GENERIC-AMD64], [S-SRC-GENERIC-ARM64], [S-SRC-INSTALL-SUB], [S-SRC-INSTALL-MD-AMD64], [S-SRC-INSTALL-MD-ARM64]
+docs/src/adr/0006-programming-language-policy.md:19:SRC  [both] A15
+    1. The OpenBSD base system is written mainly in C. It contains a C compiler (clang 22.1.6), the shell `ksh(1)`, which is also `/bin/sh`, make, and Perl. It contains no Rust compiler and no Python interpreter ([S-SRC-T...
+docs/src/adr/0006-programming-language-policy.md:22:PORTS  [presence]
+    4. The ports tree builds Rust programs through a cargo module that vendors every dependency as a checksummed archive, builds without network access, and sets the release profile, including `overflow-checks = false` an...
+docs/src/adr/0006-programming-language-policy.md:27:PORTS  [presence]
+    9. Python 3.14 and the Python bindings for GTK are in the ports tree, and the packaged screen reader depends on both ([S-PORTS-TREE], [S-PORTS-A11Y]).
+docs/src/adr/0006-programming-language-policy.md:57:PORTS  [presence]
+    Other compiled memory-safe languages are packaged for the baseline release, for example Go, at version 1.27.1 in the ports tree of the release, for five architectures ([S-PORTS-TREE], [S-PORTS-ARCH-DEFINES]). They wer...
+docs/src/adr/0006-programming-language-policy.md:154:PORTS  [list]
+    - [S-RUST-PLATFORM], [S-RUST-OPENBSD], [S-RUST-DIST], [S-RUST-LIBC], [S-PORTS-RUST], [S-PORTS-CARGO-MODULE], [S-MAN-CARGO-MODULE], [S-PORTS-ARCH-DEFINES], [S-PORTS-TREE], [S-PORTS-VERIFICATION], [S-PORTS-LINT-TOOLS], ...
+docs/src/adr/0006-programming-language-policy.md:154:SRC  [list] A15
+    - [S-RUST-PLATFORM], [S-RUST-OPENBSD], [S-RUST-DIST], [S-RUST-LIBC], [S-PORTS-RUST], [S-PORTS-CARGO-MODULE], [S-MAN-CARGO-MODULE], [S-PORTS-ARCH-DEFINES], [S-PORTS-TREE], [S-PORTS-VERIFICATION], [S-PORTS-LINT-TOOLS], ...
+docs/src/adr/0007-gui-toolkit.md:25:PORTS  [both] P06
+    7. No port lists a crate of iced, egui, or a Rust binding for Qt. One port lists the Slint crates ([S-PORTS-TREE], [S-PORTS-QT], [S-PORTS-GTK-RS-APPS]).
+docs/src/adr/0007-gui-toolkit.md:75:PORTS  [list] P06
+    Sources: A [S-PORTS-GTK], [S-PORTS-GTK-RS-APPS], [S-GTK4-RS], [S-GTK-A11Y], [S-GTK-IM], [S-PORTS-INPUTMETHODS], [S-CRATES-INDEX]; B [S-ICED], [S-CRATES-INDEX], [S-PORTS-TREE]; C [S-EGUI], [S-ACCESSKIT], [S-CRATES-INDE...
+docs/src/adr/0007-gui-toolkit.md:167:PORTS  [list] P06
+    - [S-PORTS-GTK], [S-PORTS-GTK-RS-APPS], [S-PORTS-XFCE], [S-PORTS-A11Y], [S-PORTS-INPUTMETHODS], [S-PORTS-QT], [S-PORTS-TREE], [S-XFCE-RELEASES], [S-GTK-A11Y], [S-GTK-IM], [S-GTK4-RS], [S-GTK3-RS], [S-ICED], [S-EGUI], ...
+docs/src/adr/0008-privilege-elevation-model.md:20:SRC  [absence] A05
+    2. **BSD Authentication is usable from a program.** `auth_userokay(3)` verifies a given password without interaction. This mode does not work with challenge-response styles. The authentication program of the password ...
+docs/src/adr/0008-privilege-elevation-model.md:166:SRC  [list] A05
+    - Sources: [S-SRC-DOAS], [S-MAN-DOAS], [S-SRC-ETC], [S-MAN-BSDAUTH], [S-SRC-LIBEXEC-LOGIN], [S-SRC-MTREE], [S-SRC-TREE], [S-MAN-GETPEEREID], [S-MAN-PLEDGE], [S-MAN-UNVEIL], [S-SRC-KERN-EXEC], [S-SRC-SYSPATCH], [S-SRC-...
+docs/src/adr/0009-default-desktop-profile-xfce.md:25:PORTS  [absence] P01 P02
+    1. **Packaged desktops.** The OpenBSD 8.0 package index contains meta-packages for Xfce 4.20, MATE 1.28, LXQt 2.4, GNOME 49, and KDE Plasma 6.7, and the compositor niri 26.04. The ports tree contains no port of Cinnam...
+docs/src/adr/0009-default-desktop-profile-xfce.md:27:PORTS  [both] P10
+    3. **Xfce.** 4.20 is the current stable series, released on 2024-12-15. Pre-releases of 4.22 are scheduled for December 2026 and January 2027, and 4.22 stays on GTK 3. Upstream states the intention to "Keep X11 compat...
+docs/src/adr/0009-default-desktop-profile-xfce.md:31:PORTS  [absence] P04
+    7. **Functions that no candidate provides.** No packaged desktop brings a graphical network configuration tool on OpenBSD ([S-PORTS-TREE]). These functions are kulea OS components with any profile.
+docs/src/adr/0009-default-desktop-profile-xfce.md:170:PORTS  [list] P01 P02 P04 P10
+    - [S-XFCE-RELEASES], [S-XFCE-WAYLAND-ROADMAP], [S-PORTS-XFCE], [S-PORTS-SESSION], [S-PORTS-TREE]
+docs/src/adr/0010-alternative-desktop-profile-niri.md:30:PORTS  [absence] P07
+    10. **Accessibility.** The upstream documentation describes basic support for the Orca screen reader in a full desktop session and states: "There's no built-in zoom yet". The ports tree contains no on-screen keyboard ...
+docs/src/adr/0010-alternative-desktop-profile-niri.md:167:PORTS  [list] P07
+    - [S-NIRI-REPO], [S-NIRI-WIKI], [S-PORTS-NIRI], [S-PORTS-WAYLAND], [S-PORTS-DISPLAY-MANAGERS], [S-PORTS-XFCE], [S-PORTS-TREE]
+docs/src/adr/0011-display-manager-and-sessions.md:30:PORTS  [both] P11
+    10. **Packaged display managers.** The OpenBSD 8.0 package index contains two other display managers. The GNOME display manager is packaged at version 48.0, from a separate source repository that the port pins to one ...
+docs/src/adr/0011-display-manager-and-sessions.md:190:PORTS  [list] P11
+    - [S-PORTS-DISPLAY-MANAGERS], [S-PORTS-GNOME], [S-GNOME-RELEASES], [S-PORTS-NIRI], [S-PORTS-WAYLAND], [S-NIRI-WIKI], [S-OB-PAPERS-WAYLAND-2023], [S-PORTS-TREE], [S-MIR-80-PKG-AMD64]
+docs/src/adr/0012-installation-architecture.md:27:SRC  [absence] A13
+    9. **Standard system on removable media.** The start script of the base system remounts the root filesystem for writing and writes to it at every start: a link to the started kernel, the message of the day, the cache ...
+docs/src/adr/0012-installation-architecture.md:30:PORTS  [absence] P09
+    12. **Other tools.** The ports tree of the baseline contains no graphical installer framework ([S-PORTS-TREE]). `sysupgrade(8)` prepares the unattended upgrade of an installed system. It has no installation function a...
+docs/src/adr/0012-installation-architecture.md:186:SRC  [list] A13
+    - [S-OB-FAQ-INSTALL], [S-SRC-RAMDISK-AMD64], [S-MAN-AUTOINSTALL], [S-SRC-INSTALL-SUB], [S-SRC-INSTALL-MD-AMD64], [S-SRC-IMG-AMD64], [S-SRC-ETC-MAKEFILE], [S-MAN-INSTALL-SITE], [S-MAN-UMOUNT], [S-SRC-RC], [S-SRC-REORDE...
+docs/src/adr/0012-installation-architecture.md:186:PORTS  [list] P09
+    - [S-OB-FAQ-INSTALL], [S-SRC-RAMDISK-AMD64], [S-MAN-AUTOINSTALL], [S-SRC-INSTALL-SUB], [S-SRC-INSTALL-MD-AMD64], [S-SRC-IMG-AMD64], [S-SRC-ETC-MAKEFILE], [S-MAN-INSTALL-SITE], [S-MAN-UMOUNT], [S-SRC-RC], [S-SRC-REORDE...
+docs/src/adr/0013-storage-layout-and-disk-encryption.md:26:SRC  [absence] A11
+    8. **Start of an encrypted system.** The boot loader asks for the passphrase and reads the kernel from the opened volume ([S-MAN-BOOT8], [S-OB-FAQ-DISK]). The boot loader resides outside the volume. A search of the ba...
+docs/src/adr/0013-storage-layout-and-disk-encryption.md:159:SRC  [list] A11
+    - [S-MAN-DISKLABEL], [S-SRC-DISKLABEL], [S-SRC-INSTALL-SUB], [S-MAN-AUTOINSTALL], [S-SRC-SYSUPGRADE], [S-MAN-SYSUPGRADE], [S-OB-80-UPGRADE], [S-SRC-SYSPATCH], [S-OB-FAQ-DISK], [S-MAN-SOFTRAID], [S-MAN-BIOCTL], [S-OB-7...
+docs/src/adr/0014-network-configuration.md:26:PORTS  [both] P04
+    8. **Packages.** The ports tree contains no NetworkManager, no ConnMan, no iwd, and no network applet. It contains `wifind`, a command-line program that connects to known networks, and `wpa_supplicant` ([S-PORTS-TREE]...
+docs/src/adr/0014-network-configuration.md:172:PORTS  [list] P04
+    - [S-PORTS-TREE], [S-PORTS-WIFIND], [S-PORTS-WPA-SUPPLICANT]
+docs/src/adr/0016-audio-and-capture-defaults.md:28:PORTS  [presence]
+    8. **Applications.** The ports of the candidate default applications that play or record sound are built for `sndio(7)`: the Mozilla port module used by Firefox and Thunderbird, Chromium, mpv, and VLC. The same holds ...
+docs/src/adr/0016-audio-and-capture-defaults.md:153:PORTS  [list]
+    - [S-PORTS-XFCE], [S-PORTS-PIPEWIRE], [S-PORTS-BROWSERS], [S-PORTS-APPS], [S-PORTS-A11Y], [S-PORTS-NIRI], [S-PORTS-TREE], [S-XENOCARA-XENODM]
+docs/src/adr/0021-packaging-of-kulea-software.md:22:PORTS  [presence]
+    4. **Rust programs.** The cargo module of the ports tree "Automates download and compilation of dependencies of a Rust project using cargo(1)." It treats every crate as a distribution file with a recorded checksum, bu...
+docs/src/adr/0021-packaging-of-kulea-software.md:153:PORTS  [list]
+    - [S-MAN-PKG-CREATE], [S-MAN-PKG-DELETE], [S-MAN-PKG-SIGN], [S-MAN-PORTS7], [S-MAN-PORTCHECK], [S-MAN-CARGO-MODULE], [S-MAN-PACKAGES-SPECS], [S-MAN-RCSUBR], [S-MAN-INSTALL-SITE], [S-SRC-PKG-ADD], [S-SRC-PKG-CREATE], [...
+docs/src/adr/0023-live-environment-and-workspace-portability.md:23:SRC  [absence] A14
+    1. **Media of the baseline release.** The installation guide of OpenBSD describes the installer as a RAM disk kernel "that spawns a live environment running entirely in memory", which "contains the install script and ...
+docs/src/adr/0023-live-environment-and-workspace-portability.md:25:SRC  [absence] A13
+    3. **No union filesystem.** The standard kernel has the memory filesystem. The source tree contains no union or overlay filesystem, and the `tmpfs` option is disabled in the kernel configuration ([S-SRC-KERNCONF], [S-...
+docs/src/adr/0023-live-environment-and-workspace-portability.md:154:SRC  [list] A13 A14
+    - [S-OB-FAQ-INSTALL], [S-SRC-TREE], [S-SRC-IMG-AMD64], [S-SRC-RC], [S-SRC-REORDER-KERNEL], [S-SRC-KERNCONF], [S-OB-FAQ-DISK], [S-MAN-BIOCTL], [S-MAN-SOFTRAID], [S-MAN-OPENRSYNC], [S-MAN-HOSTNAME-IF]
+docs/src/adr/0024-accessibility-baseline.md:26:PORTS  [absence] P08
+    6. **Languages of speech.** The synthesizer lists Japanese with the note "With Hiragana and Katakana syllabary." The ports tree contains no other synthesizer with Japanese support ([S-ESPEAK-LANGS], [S-PORTS-TREE]).
+docs/src/adr/0024-accessibility-baseline.md:28:PORTS  [both] P07
+    8. **On-screen keyboard.** The ports tree contains one on-screen keyboard for X11, whose latest upstream release dates from 2020-05-04, and none for Wayland ([S-PORTS-A11Y], [S-A11Y-UPSTREAM], [S-PORTS-TREE]).
+docs/src/adr/0024-accessibility-baseline.md:164:PORTS  [list] P07 P08
+    - [S-ORCA-README], [S-SPEECHD-REPO], [S-ESPEAK-LANGS], [S-A11Y-UPSTREAM], [S-PORTS-A11Y], [S-PORTS-ARCH-DEFINES], [S-PORTS-TREE]
+docs/src/adr/0025-localization-and-input-methods.md:36:PORTS  [both] P05
+    5. **Mozc.** The ports tree contains no Mozc port. The upstream project states: "There is no stable version." Its build requires a version of its build tool that is newer than the one in the ports tree ([S-MOZC-README...
+docs/src/adr/0025-localization-and-input-methods.md:182:PORTS  [list] P05
+    - [S-PORTS-INPUTMETHODS], [S-IME-UPSTREAM], [S-MOZC-README], [S-PORTS-BROWSERS], [S-PORTS-XFCE], [S-XFCE-L10N], [S-PORTS-TREE]
+docs/src/adr/0031-removable-media-handling.md:21:PORTS  [absence] P03
+    3. **No volume service.** The ports tree contains no udisks2, and the file manager of the default profile has no volume management of its own on OpenBSD ([S-PORTS-TREE]; [KOS-ARC-04](../architecture/desktop.md), secti...
+docs/src/adr/0031-removable-media-handling.md:203:PORTS  [list] P03
+    - [S-PORTS-TREE], [S-PORTS-TOAD], [S-TOAD-SRC], [S-PORTS-GLIB2], [S-PORTS-FUSE]
+docs/src/architecture/desktop.md:42:PORTS  [absence] P01
+    | Cinnamon | Desktop environment | 6.8.4, tagged 2026-11-20 ([S-CINNAMON-REPO]). | None. The ports tree contains no Cinnamon port ([S-PORTS-TREE]). | Not applicable. |
+docs/src/architecture/desktop.md:43:PORTS  [absence] P02
+    | COSMIC | Desktop environment | Epoch 1.12.0, published 2026-12-01 ([S-COSMIC-REPO]). | None. The ports tree contains no COSMIC port ([S-PORTS-TREE]). | Not applicable. |
+docs/src/architecture/desktop.md:51:PORTS  [absence] P03
+    | Xfce | The session manager is built without systemd support. Upstream build definitions contain an OpenBSD back end for the session manager and the power manager ([S-XFCE-BUILD-FILES]). The mixer is built for `sndio...
+docs/src/architecture/desktop.md:57:PORTS  [absence] P01
+    | Cinnamon | No port. The upstream build definitions require PAM. The native back end of its window manager requires logind and udev. Ten components of the desktop are absent from the ports tree ([S-CINNAMON-REPO], [S...
+docs/src/architecture/desktop.md:83:PORTS  [absence] P04
+    1. No candidate brings a graphical tool for network configuration on OpenBSD. The ports tree contains no NetworkManager, connman, iwd, or wicd port, the GNOME shell is built without NetworkManager support, and the Pla...
+docs/src/architecture/desktop.md:105:PORTS  [both] P10
+    | Xfce | The default configuration, the session script, the power and lock integration of section 5, and the components that no candidate provides (network page, status items). | Upstream states the intention to "Keep...
+docs/src/architecture/desktop.md:506:PORTS  [absence] P10
+    12. **Wayland.** The default profile is an X11 session. The Wayland compositor of the Xfce project has preview releases and no OpenBSD port ([S-XFCE-WAYLAND-ROADMAP], [S-PORTS-TREE]). A change of the display path of t...
+docs/src/architecture/install-boot-storage.md:49:SRC  [absence] A13
+    | Root filesystem | The environment filesystem of the media, used read-only. Directories that must be writable are memory filesystems created at start. The standard kernel has the memory filesystem and no union filesy...
+docs/src/architecture/install-boot-storage.md:285:SRC  [absence] A11
+    Disk encryption protects the data of a computer that is switched off or hibernated. It does not protect a running or suspended system. The boot loader and the EFI system partition are neither encrypted nor verified by...
+docs/src/architecture/openbsd-integration.md:298:SRC  [absence] A01
+    The last exclusion rests on a verified property of the baseline: its kernel source contains no binary compatibility layer for other operating systems, and its kernel configurations contain no option for one ([S-SRC-TR...
+docs/src/requirements/accessibility-localization.md:47:SRC  [absence] A12
+    | Base system and text console | The base system contains no screen reader, speech, or braille software. The standard installer and the text console have no non-visual access path. | [S-SRC-TREE] |
+docs/src/requirements/hardware.md:71:SRC  [absence] A06
+    | amd64 computers whose only graphics device is an NVIDIA device | Tier 3 | The kernel has no driver for NVIDIA graphics devices. The display operates on the firmware frame buffer without acceleration and without kern...
+docs/src/requirements/hardware.md:73:SRC  [absence] A07 A08 A09
+    | arm64 Apple Silicon computers (M1 and M2 families listed by OpenBSD) | Tier 3 | OpenBSD does not provide updated binary packages for arm64 (PC-4). The graphics driver provides kernel mode setting without a driver fo...
+docs/src/requirements/hardware.md:93:SRC  [absence] A10
+    | Bluetooth | The base system contains no Bluetooth stack and no Bluetooth drivers. | [S-SRC-TREE], [S-OB-56] |
+docs/src/requirements/hardware.md:94:SRC  [absence] A11
+    | UEFI Secure Boot | The boot loaders are not signed for Secure Boot, and the source tree contains no Secure Boot support. Secure Boot is turned off in the firmware settings before installation. | [S-SRC-TREE] |
+docs/src/requirements/hardware.md:100:SRC  [absence] A09
+    | Fingerprint readers | The source tree contains no driver. | [S-SRC-TREE] |
+docs/src/security/privilege-trust.md:90:SRC  [absence] A02 A03 A04
+    1. Processes of one account are one principal. OpenBSD provides no mechanism by which one process restricts another process of the same account from outside, and the tree of the baseline release contains no Capsicum, ...
+docs/src/security/privilege-trust.md:276:SRC  [both] A05
+    3. The executor verifies the password of the requesting account with `auth_userokay(3)` in its non-interactive mode. BSD Authentication is the authentication framework of the baseline release, which contains no PAM ([...
+docs/src/security/security-architecture.md:323:SRC  [absence] A02
+    | Capsicum | No implementation in the examined source tree ([S-SRC-TREE]). | Not used. |
+docs/src/security/security-architecture.md:324:SRC  [absence] A03
+    | Jails and comparable containers | No implementation in the examined source tree ([S-SRC-TREE]). `chroot(2)` exists and is used by the request parser as an additional step, not as a boundary of its own. | No isolatio...
+docs/src/security/security-architecture.md:325:SRC  [absence] A04
+    | Mandatory access control frameworks | No implementation in the examined source tree ([S-SRC-TREE]). | Access control is the discretionary model of user IDs, groups, and file modes. |
+docs/src/security/security-architecture.md:326:SRC  [absence] A11
+    | Secure Boot and verification of the boot chain | No support in the examined source tree ([S-SRC-TREE]). | The design makes no statement about the integrity of the boot loader or the kernel at startup (T-22). On comp...
+docs/src/security/security-architecture.md:329:SRC  [both] A05
+    | PAM in the base system | The base system authenticates through BSD Authentication ([S-MAN-BSDAUTH], [S-SRC-TREE]). | Display managers and screen lockers that require PAM bring an additional library into the authenti...

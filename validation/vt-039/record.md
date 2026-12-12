@@ -8,6 +8,7 @@
 | Baseline release | OpenBSD 8.0: the source archives as released, and the 35 source patches of its errata that the mirror offered on 2026-12-09 |
 | Carried out by | The architecture role, in place of the developer role, on the instruction of the project owner of 2026-12-09 |
 | State | Complete |
+| Addition | 2026-12-12: the absences that the documents take from the two entries on whole trees ([H-001-06](../../rfcs/handoffs/001-validation-environment-and-baseline-facts/H-001-06-absences-in-the-trees.md), section 10). Carried out by the developer role. |
 | Result | Partly confirmed. Of 254 entries, 233 hold for the release, 19 have a claim that does not hold, and 2 rest on a program that an erratum added after the release. |
 
 ## 1. Question
@@ -210,7 +211,7 @@ The session of this observation is a sign-in with `login(1)` on the text console
 4. **The search for affected statements can miss one** that words a fact without the value or name that was searched. The review found five that the first search had missed.
 5. **Behavior was not observed**, except in section 6.5. Claims on what a program does at run time were judged on its source text.
 6. **No graphical session.** The console scripts of `xenodm` and the groups of its session were read in the source and not observed. They belong to H-001-04.
-7. **Absences that the documents take from the two entries on whole trees.** The documents cite S-SRC-TREE and S-PORTS-TREE for absences that the claims of these entries do not list. Nine were searched in the release and are absent. The others were not searched, because the entries record no search terms: among them a driver for NVIDIA graphics devices, a Bluetooth stack, support for UEFI Secure Boot, a driver for fingerprint readers, and a graphical installer framework. The two judgements list them. The case of NTFS shows that such a statement can fail.
+7. **Absences that the documents take from the two entries on whole trees.** The documents cite S-SRC-TREE and S-PORTS-TREE for absences that the claims of these entries do not list. Nine were searched in the release and are absent. The others were not searched, because the entries record no search terms: among them a driver for NVIDIA graphics devices, a Bluetooth stack, support for UEFI Secure Boot, a driver for fingerprint readers, and a graphical installer framework. The two judgements list them. The case of NTFS shows that such a statement can fail. Section 10 searches them.
 8. **Package indexes are outside this task.** Whether a package of the 8.0 package set has the version of the release ports tree was not checked here. Several claims that state a version from the index agree with the release ports tree.
 9. **Errata.** The list of patches comes from an index that is not signed. Errata issued after 2026-12-09 are not covered. Binary patches of `syspatch(8)` were not examined.
 10. **Xenocara of the development state was not available**, so the differences of those files between the state that was read and the release are known only where a claim showed them.
@@ -266,3 +267,104 @@ The architecture role decides each after this record. No document is changed by 
 |---|---|
 | C-19 | H-001-04 observes, in a graphical session, the owners of the device nodes that `GiveConsole` sets and the renderer string of `glxinfo`. |
 | C-20 | The comparison of this record is repeated at each baseline adoption with the same procedure files (KOS-REF-02, section 2, rule 3). |
+
+## 10. Absences taken from the entries on whole trees (H-001-06)
+
+This section answers section 8, item 7, and C-16. It was carried out on 2026-12-12.
+
+### 10.1 Result
+
+The documents state 26 absences with S-SRC-TREE or S-PORTS-TREE. **25 hold** for the release and **one does not**: fingerprint readers. None is "not determined". Two hold with a point that a statement has to respect (NVIDIA, the wireless status monitors).
+
+| Count | Value |
+|---|---|
+| Citations of the two entries in `docs/src`, without the register | 68, by the procedure and by `grep` (93 occurrences, of which 25 are link definitions) |
+| of these: an absence / an absence and a presence / a presence / a list of sources | 34 / 10 / 5 / 19 |
+| Absences | 26: 15 on the sources (A01 to A15), 11 on the ports tree (P01 to P11). Nine of them VT-039 had searched, and one is the claim of S-SRC-TREE itself |
+| Terms and controls | 142 and 42; every control found |
+| Files searched | 87,021 of `src`, 29,210 of Xenocara, 71,903 of the ports tree; 13,060 package names |
+
+### 10.2 Procedure
+
+Each step is one command, run from the top directory of the repository.
+
+| Step | Command | What it does |
+|---|---|---|
+| 1 | `python3 -I -B validation/vt-039/60-absences.py check` | Reads the terms and the documents, and no source |
+| 2 | `python3 -I -B validation/vt-039/60-absences.py list` | Writes [`evidence/absences.txt`](./evidence/absences.txt) |
+| 3 | `python3 -I -B validation/vt-027/guard.py LABEL -- python3 -I -B validation/vt-039/60-absences.py search` | Verifies the four archives and the package list, compares `release/src`, `release/xenocara`, and `release/ports` with their archives, searches, and writes [`evidence/absences-results.txt`](./evidence/absences-results.txt) and [`evidence/absences-words.txt`](./evidence/absences-words.txt) |
+
+The terms are in [`absences-terms.txt`](./absences-terms.txt), committed before the first search. Each place has a control, a term that is known to exist there; the procedure fails when a control is not found. A hit was judged by reading its line, and for large sets by the distinct words that contain the text (`absences-words.txt`); all hits are in the work area. Lines of port files were read in `release/ports`.
+
+**Differences from the Handoff.**
+
+1. Xenocara was searched as a third place where "the base system" or a graphics driver is in question, because the base system of OpenBSD contains the X sets.
+2. The first run stopped at a control whose own pattern was wrong (the keyword `file-system`, where the kernel configurations write `option`). No result was written. The control was corrected and committed before the second run.
+3. Three terms were added after the second run, marked "added" in the file and committed before the third: Bluetooth in the ports tree. The fingerprint result had shown that "the baseline release" (KOS-REQ-03, section 5) includes packages. No term was changed or dropped.
+4. `evidence/absences.txt` was written after the commit of the terms. Its classification of the citations is part of that commit.
+5. The term `fprint` also matches `fprintf`: 31,812 lines. It was not dropped. It was judged by its 191 distinct words.
+6. The judgements were made by one session and were not reviewed by a second reader.
+
+The runs kept the resource rules of the team.
+
+### 10.3 Results
+
+"Lines" counts hits of the terms that are not zero. Every term and hit is in `absences-results.txt`.
+
+**Sources**
+
+| ID and statement | Result | Hits, and why they are or are not the thing |
+|---|---|---|
+| A01: no binary compatibility layer, no kernel option for one | Holds | No hit |
+| A02: no Capsicum | Holds | 15 lines: LLVM's sanitizer interceptors, switched on for FreeBSD only (`SI_FREEBSD`, or set to 0), and the word "capsicum" in the word lists of `share/dict` |
+| A03: no jails or comparable containers | Holds | `games/monop/jail.c`: the jail of a board game. 56 lines with "cgroup" in the graphics drivers taken from Linux; the functions of `cgroup_dmem.h` are empty |
+| A04: no mandatory access control framework | Holds | No hit |
+| A05: no PAM in the base system | Holds | No hit, also not in the file sets of `src` and Xenocara |
+| A06: no driver for NVIDIA graphics devices | Holds for the kernel and `src` | 6 comments that name `nouveau` in the drivers for other devices; 6 configuration lines for NVIDIA's I2C and Ethernet devices (`nviic`, `nfe`), which are no graphics devices. **Outside `src`:** Xenocara has `driver/xf86-video-nv`, an X driver for NVIDIA devices, built for amd64 and in the X server set; the 9 other lines in Xenocara are change log entries and comments of other drivers. See C-22 |
+| A07: no driver for the graphics processor of Apple Silicon computers | Holds | "asahi" 58 lines: author names that contain it (Masahiko, Masahide), the makers Asahi Kasei and Asahi Optical, comments, and the Asahi Linux copyright of the display driver `dev/pci/drm/apple`, which drives the display and not the graphics processor. No "agx" |
+| A08: no driver for their internal camera | Holds | No hit |
+| A09: no driver for fingerprint readers | **Does not hold** for the release; holds for the source tree | In `sys`: USB device names of `usbdevs` (no driver uses the identifiers), and the operating system "fingerprints" of `pf`. Of the 191 words that contain `fprint` in `src`, none names a fingerprint library: they are names in print code and compiler options, the words `hoofprint` and `offprint`, and the identifiers `USB_PRODUCT_SYNAPTICS_FPRINT` and `_2` of `usbdevs`. **In the release:** the packages `libfprint-0.8.2` ("library for fingerprint reader devices"), `fprintd-0.8.1p3` (its daemon on D-Bus), and `login_fingerprint-1.2p7` ("provide fingerprint authentication" through libfprint, a method of BSD Authentication in `libexec/auth`). Nothing was built or run |
+| A10: no Bluetooth stack and no Bluetooth drivers | Holds | Constants (`AF_BLUETOOTH` without a protocol domain, interface and keyboard types), coexistence settings of wireless drivers, device names of `usbdevs` and `pcidevs`, the radio switch of ThinkPad computers, two entries of USB keyboard and camera drivers for Apple's Bluetooth devices, and two includes of NetBSD's `netbt` headers in LLVM. In the ports tree: the KDE library `bluez-qt` (packages `bluez-qt`, `kf6-bluez-qt`), a client of a stack that no port provides, patches of browsers, and descriptions; that of `qtconnectivity` says "OpenBSD lacks support for Bluetooth" |
+| A11: no support for UEFI Secure Boot, no signed boot loader | Holds | A comment in `libcrypto` on the signature format that Secure Boot also uses (`pk7_smime.c:285`), and registers of network devices on the secure boot of their own firmware (`bnxt`, `ice`, `iwm`). No tool that signs a boot loader |
+| A12: no screen reader, speech, or braille software in the base system | Holds | "braille": Unicode character data (Perl, libc++, the locale source), the names of USB HID usages, word lists and fortunes. "speech synthesizer": the option `--speech-friendly` of `info(1)`, which its manual limits to MS-DOS and MS-Windows. "screen reader": two HID usage names. "speakup": a web address. In the file sets, the 60 lines are LLVM header names that contain "orca" |
+| A13: no union or overlay filesystem | Holds | No hit. Beside the absence: `option TMPFS` is commented out in `sys/conf/GENERIC`, as the statement says |
+| A14: no build target for a medium that starts a desktop | Holds | Every directory of `distrib` that builds a medium puts a RAM disk kernel on it (`bsd.rd`, or `bsd.gz`, its compressed form; macppc boots `bsd.rd` through `bsd.tbxi`). The lines on `xenodm` are the question and the notes of the installer on the installed system. "live": one service name in `etc/services` |
+| A15: no Rust compiler and no Python interpreter | Holds | Directories of LLVM with Python bindings and plug-ins, a `file(1)` pattern, and the Python support code of LLDB and of the configuration scripts of `unbound`. No file set lists `python`, `rustc`, or `cargo` |
+
+**Ports tree**
+
+| ID and statement | Result | Hits, and why they are or are not the thing |
+|---|---|---|
+| P01: no Cinnamon port; ten components of Cinnamon absent | Holds | A theme patch `x11/yaru/.../patch-cinnamon-shell...`, and the package `cjson`, which the pattern `cjs` also matches. None of twelve components that I took from my knowledge of the desktop is a port or a package. The statement names no component, so the number ten cannot be checked (C-24) |
+| P02: no COSMIC port | Holds | No hit |
+| P03: no volume manager for the file manager, no udisks2; GVFS without storage, camera, and media transfer back ends | Holds | `sysutils/toad` and `sysutils/hotplug-diskmount`, tools for `hotplugd(8)` that ADR-0031 names; the GVFS port configures `-Dudisks2=false`, `-Dgphoto2=false`, `-Dmtp=false`, and `-Dafc=false` |
+| P04: no NetworkManager, ConnMan, iwd, wicd, and no graphical network configuration tool or applet | Holds | Names that contain the letters (`cmst` in two patches, patches on wifi code), `wifind` (a command line tool that the documents name), `tpwireless` (a BIOS setting), books and tools whose descriptions name wireless networks. `sysutils/wmwlmon` and the GkrellM plug-in `wireless` show the state of a wireless interface and configure nothing (C-23) |
+| P05: no Mozc port | Holds | `mozconfig` patches of browsers |
+| P06: no crate of iced, egui, or a Rust binding for Qt | Holds | No hit; the controls show 145 lines that list `libc` |
+| P07: no on-screen keyboard for Wayland | Holds | `x11/xvkbd` (for X11), and Qt Virtual Keyboard (`qtvirtualkeyboard` of Qt 5 and Qt 6), "libraries to be used by apps": an input framework inside Qt programs, not a keyboard of a Wayland session |
+| P08: no other synthesizer with Japanese support beside eSpeak NG | Holds | `audio/espeak` is eSpeak NG (with `ja_dict`). `audio/flite` installs voices for US English and language libraries for Indic and grapheme input, none for Japanese. `speech-dispatcher`, `kmouth`, `qtspeech`, and others are front ends; `py-gTTS` sends text to a service of Google and is no synthesizer |
+| P09: no graphical installer framework | Holds | Installers of single programs and languages (icon themes, Python wheels, Tcl, Ruby, components of Chromium and others); none installs an operating system |
+| P10: no port of the Wayland compositor of Xfce | Holds | No hit |
+| P11: no other display manager beside GDM and greetd | Holds | GDM, greetd, and descriptions of `lxqt/wayland-session` and `consolekit` that mention display or login managers |
+
+**What was found by judging, not by a term.** `login_fingerprint` was found as a user of `libfprint` in the ports tree.
+
+### 10.4 Limits
+
+1. A text search shows that the terms do not occur. A driver, a framework, or a program under another name, code that is present and disabled, and a function inside a larger port are not found. The terms name what I know; no list of them is complete.
+2. The errata patches of the release were not searched.
+3. Nothing was built or run. Whether `libfprint` drives a reader on OpenBSD, and whether the `nv` driver drives a device on a UEFI computer, is not known.
+4. Where a statement mixes an absence with a judgement, the search decides the absence only. "No non-visual access path" (A12) is such a judgement: a serial console was not examined. "No documented path" and "no candidate brings" were not searched as statements.
+5. The absences on the ports tree are those of the release ports tree and of the amd64 package list. The lists of other architectures were not read.
+6. Terms for the ports tree on other functions of KOS-REQ-03, section 5, than Bluetooth and fingerprint readers were not added: Secure Boot and the wireless functions of that table rest on other entries or on kernel and boot code.
+
+### 10.5 Proposed consequences
+
+| No. | Document and statement | Proposed correction | Basis |
+|---|---|---|---|
+| C-21 | KOS-REQ-03, section 5, row "Fingerprint readers": "The source tree contains no driver", under "not provided by the baseline release on any platform" | State that the base system has no driver, and that packages of the release (`libfprint`, `fprintd`, `login_fingerprint`) drive some readers from user space; neither observed nor qualified. Or state that kulea OS does not provide the function, with the packages named | A09 |
+| C-22 | KOS-REQ-03, the NVIDIA row, and ADR-0003, fact 5: no kernel driver; "The display operates on the firmware frame buffer without acceleration and without kernel mode setting" | The absence in the kernel holds. The X sets of amd64 also contain the `nv` X driver. Examine whether it drives devices of the platform in question; until then, the sentence on the frame buffer is not shown | A06 |
+| C-23 | ADR-0014, fact 8, "no network applet" | "no applet that selects or configures a network"; status monitors exist as packages | P04 |
+| C-24 | KOS-ARC-04, "Ten components of the desktop are absent from the ports tree" | Name the components, or drop the number | P01 |
+| C-25 | S-SRC-TREE, the claim | "No binary compatibility layer, Capsicum, jails, mandatory access control framework, PAM, driver for NVIDIA graphics devices, driver for the graphics processor or camera of Apple Silicon computers, fingerprint driver, Bluetooth stack or driver, UEFI Secure Boot support, screen reader, speech, or braille software, union filesystem, build target for a medium with a desktop, Rust compiler, or Python interpreter in the sources of OpenBSD 8.0. Searched terms and places: `validation/vt-039/absences-terms.txt` (A01 to A15); results: record of VT-039, section 10" | 10.3 |
+| C-26 | S-PORTS-TREE, the claim, beside what it has | "No Cinnamon or COSMIC port, volume manager for the file manager, udisks2, NetworkManager, ConnMan, iwd, wicd, or network configuration applet, Mozc, crate of iced, egui, or a Rust binding for Qt, on-screen keyboard for Wayland, second synthesizer with Japanese support, graphical installer framework, Wayland compositor of Xfce, or display manager beside GDM and greetd in the ports tree of OpenBSD 8.0. Terms: `absences-terms.txt` (P01 to P11)" | 10.3 |
