@@ -3,7 +3,7 @@
 | Field | Value |
 |---|---|
 | Handoff | H-001-06 |
-| RFC | [RFC 001](../../accepted/001-validation-environment-and-baseline-facts.md), sections 5.1, 5.2, 5.4, and 12 |
+| RFC | [RFC 001](../../done/001-validation-environment-and-baseline-facts.md), sections 5.1, 5.2, 5.4, and 12 |
 | Validation task | VT-039, addition (`validation/vt-039/record.md`, section 8, item 7, and section 9.3, C-16) |
 | Issued by | Architecture role, 2026-12-12 |
 | For | Implementation and testing role |

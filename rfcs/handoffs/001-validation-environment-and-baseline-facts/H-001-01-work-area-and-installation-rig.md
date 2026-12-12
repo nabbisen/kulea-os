@@ -3,7 +3,7 @@
 | Field | Value |
 |---|---|
 | Handoff | H-001-01 |
-| RFC | [RFC 001](../../accepted/001-validation-environment-and-baseline-facts.md), step 1 of section 5.3, and sections 5.1 and 5.2 |
+| RFC | [RFC 001](../../done/001-validation-environment-and-baseline-facts.md), step 1 of section 5.3, and sections 5.1 and 5.2 |
 | Validation task | VT-032, first part (`docs/src/project/backlog.md`, section 3.7) |
 | Issued by | Architecture role |
 | For | Implementation and testing role |

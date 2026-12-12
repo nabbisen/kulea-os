@@ -3,7 +3,7 @@
 | Item | Value |
 |---|---|
 | Task | VT-039 ([KOS-PMG-04](../../docs/src/project/backlog.md), section 3) |
-| RFC and Handoff | [RFC 001](../../rfcs/accepted/001-validation-environment-and-baseline-facts.md), section 5.4; [H-001-02](../../rfcs/handoffs/001-validation-environment-and-baseline-facts/H-001-02-release-facts.md) |
+| RFC and Handoff | [RFC 001](../../rfcs/done/001-validation-environment-and-baseline-facts.md), section 5.4; [H-001-02](../../rfcs/handoffs/001-validation-environment-and-baseline-facts/H-001-02-release-facts.md) |
 | Date | 2026-12-09 |
 | Baseline release | OpenBSD 8.0: the source archives as released, and the 35 source patches of its errata that the mirror offered on 2026-12-09 |
 | Carried out by | The architecture role, in place of the developer role, on the instruction of the project owner of 2026-12-09 |

@@ -3,7 +3,7 @@
 | Field | Value |
 |---|---|
 | Handoff | H-001-02 |
-| RFC | [RFC 001](../../accepted/001-validation-environment-and-baseline-facts.md), section 5.4, and sections 5.1 and 5.2 |
+| RFC | [RFC 001](../../done/001-validation-environment-and-baseline-facts.md), section 5.4, and sections 5.1 and 5.2 |
 | Validation task | VT-039 (`docs/src/project/backlog.md`, section 3) |
 | Issued by | Architecture role |
 | For | The role that carries out the foundation work. On the instruction of the project owner of 2026-12-09 this is the architecture role, with a review by a reader who did not do the work. |

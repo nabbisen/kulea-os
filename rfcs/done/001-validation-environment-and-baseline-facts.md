@@ -1,6 +1,6 @@
 # RFC 001 — Validation environment, release facts, and base conformance
 
-**Status.** Accepted
+**Status.** Implemented
 **Tracks.** The first group of Phase 1 (KOS-PMG-04, section 4.2): validation tasks VT-032, VT-039, and VT-027, and backlog item BL-012. Related decisions: ADR-0001 (Accepted) and ADR-0019 (Proposed).
 **Touches.** The new directory `validation/`. After the review of the records: KOS-OPS-02, KOS-OPS-03, KOS-ARC-02, KOS-REF-02, and each document in which VT-039 finds a statement to correct (section 14).
 
@@ -223,3 +223,5 @@ No release is affected.
 | 2026-12-08 | Proposed. |
 | 2026-12-09 | Accepted by the project owner, who provided the host of section 4.3. Moved to `accepted/`. Header brought to the form of RFC 000. |
 | 2026-12-09 | Handoffs are kept in `rfcs/handoffs/`, as RFC 000 provides. |
+| 2026-12-12 | Handoff H-001-06 added to the work of section 13: it searched in the release the absences that the documents take from the entries on whole trees, which the record of VT-039 had left open (its C-16). |
+| 2026-12-12 | Implemented. The records of VT-032, VT-039, and VT-027 are complete and reviewed, their consequences are decided with documentation baselines 1.0.1 to 1.0.4, and the supplement of BL-012 is written (section 12). Moved to `done/`. |

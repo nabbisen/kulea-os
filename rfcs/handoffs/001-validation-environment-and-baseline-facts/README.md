@@ -1,6 +1,6 @@
 # Handoffs for RFC 001
 
-Companion documents for [RFC 001 — Validation environment, release facts, and base conformance](../../accepted/001-validation-environment-and-baseline-facts.md). The RFC states what is done and why. Each Handoff states how one unit of it is carried out and verified. The state of these documents is the state of the RFC.
+Companion documents for [RFC 001 — Validation environment, release facts, and base conformance](../../done/001-validation-environment-and-baseline-facts.md). The RFC states what is done and why. Each Handoff states how one unit of it is carried out and verified. The state of these documents is the state of the RFC.
 
 The Handoffs are carried out in the order of the RFC, section 13. A Handoff is added here when the one before it has been reviewed.
 

@@ -2,7 +2,7 @@
 
 This directory holds the records of the validation tasks of kulea OS (`VT-NNN`, [KOS-PMG-04](../docs/src/project/backlog.md), section 3). A record states what was observed on the baseline release, how the observation is repeated, and what follows from it for the documentation.
 
-The form of a record and its rules are defined in [RFC 001](../rfcs/accepted/001-validation-environment-and-baseline-facts.md), section 5.1.
+The form of a record and its rules are defined in [RFC 001](../rfcs/done/001-validation-environment-and-baseline-facts.md), section 5.1.
 
 Nothing in this directory is a component of kulea OS. The files beside a record are the procedure and the evidence of that record.
 

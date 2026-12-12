@@ -3,7 +3,7 @@
 | Item | Value |
 |---|---|
 | Task | VT-044 ([KOS-PMG-04](../../docs/src/project/backlog.md), section 3.6) |
-| RFC and Handoff | [RFC 002](../../rfcs/done/002-objects-outside-the-file-sets.md); of [RFC 001](../../rfcs/accepted/001-validation-environment-and-baseline-facts.md) the sections 5.1, 5.2 and 7; [H-002-01](../../rfcs/handoffs/002-objects-outside-the-file-sets/H-002-01-objects-outside-the-file-sets.md) |
+| RFC and Handoff | [RFC 002](../../rfcs/done/002-objects-outside-the-file-sets.md); of [RFC 001](../../rfcs/done/001-validation-environment-and-baseline-facts.md) the sections 5.1, 5.2 and 7; [H-002-01](../../rfcs/handoffs/002-objects-outside-the-file-sets/H-002-01-objects-outside-the-file-sets.md) |
 | Date | 2026-12-11 (runs and record) |
 | Baseline release | OpenBSD 8.0, amd64. State A: as released, after the first start. State B: with the 35 binary patches of its errata, installed by `syspatch(8)` (the states of VT-027). |
 | Carried out by | The developer role |

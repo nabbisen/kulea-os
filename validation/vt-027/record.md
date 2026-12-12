@@ -3,7 +3,7 @@
 | Item | Value |
 |---|---|
 | Task | VT-027 ([KOS-PMG-04](../../docs/src/project/backlog.md), section 3) |
-| RFC and Handoff | [RFC 001](../../rfcs/accepted/001-validation-environment-and-baseline-facts.md), section 5.5; [H-001-03](../../rfcs/handoffs/001-validation-environment-and-baseline-facts/H-001-03-base-conformance.md) |
+| RFC and Handoff | [RFC 001](../../rfcs/done/001-validation-environment-and-baseline-facts.md), section 5.5; [H-001-03](../../rfcs/handoffs/001-validation-environment-and-baseline-facts/H-001-03-base-conformance.md) |
 | Date | 2026-12-09 (runs), 2026-12-10 (record, and its changes after the review) |
 | Baseline release | OpenBSD 8.0, amd64. State A: as released, after the first start. State B: with the 35 binary patches of its errata that the mirror offered on 2026-12-09, installed by `syspatch(8)` in the guest. |
 | Carried out by | The developer role |
