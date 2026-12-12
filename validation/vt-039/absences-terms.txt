@@ -228,6 +228,13 @@ term: sub :: src :: l2cap :: a protocol of the stack
 term: sub :: src :: rfcomm :: a protocol of the stack
 term: word :: src :: netbt :: the former stack of OpenBSD
 term: regex :: src:sys :: (?i)^[ \t]*(ubt|bcmbt|btmtk|bluetooth)[0-9*]*[ \t]+at[ \t] :: a configured driver
+# added: after the first results. The fingerprint absence showed that the list of
+# the functions that "the baseline release" does not provide (KOS-REQ-03, section 5)
+# can fail by a package while the sources hold, and these terms did not read the
+# ports tree.
+term: name :: ports :: (?i)bluez|bluetooth|blueman|bluedevil :: a stack or a tool in the ports tree
+term: pkg :: packages :: (?i)bluez|bluetooth|blueman|bluedevil :: a package of one
+term: sub :: ports@descr :: bluetooth :: a port that uses Bluetooth
 
 absence: A11 :: no support for UEFI Secure Boot, and no signed boot loader :: src :: no
 term: sub :: src :: secureboot :: code or text on Secure Boot
