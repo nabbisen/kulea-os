@@ -15,7 +15,9 @@ None.
 
 ## Proposed
 
-None.
+| ID | Title | Covers |
+|----|-------|--------|
+| 003 | [Desktop profile, session, toolkit, and privilege](./proposed/003-desktop-session-toolkit-and-privilege.md) | VT-015, VT-013, VT-014, VT-017, VT-012, and the item of VT-032 on `vmd(8)` |
 
 ## Implemented
 
@@ -46,7 +48,6 @@ The work below follows from the roadmap, [KOS-PMG-01](../docs/src/project/roadma
 
 | Phase | Theme | Covers |
 |---|---|---|
-| 1 | Desktop profile, session, toolkit, and privilege | VT-015, VT-013, VT-014, VT-017, VT-012 |
 | 1 | Updates, release upgrade, package repository, and offline packages | VT-007, VT-008, VT-009, VT-010 |
 | 1 | Installation and storage | VT-001, VT-002, VT-003, VT-033, VT-004, VT-005 |
 | 1 | Network, firewall, removable media, and backup | VT-023, VT-024, VT-021, VT-040 |
