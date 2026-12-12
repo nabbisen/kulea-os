@@ -152,6 +152,12 @@ control: regex :: ports:x11/gnome/gvfs@make :: meson
 control: word :: ports:x11/xfce4 :: xfce
 control: sub :: ports:x11/xfce4 :: xfce
 control: pkg :: packages :: ^xfce-
+# added with the terms of the review of H-001-06:
+control: sub :: xenocara :: wsfb
+control: word :: xenocara :: wsfb
+control: name :: xenocara:lib :: ^mesa$
+control: regex :: xenocara:lib/mesa@make :: radeonsi
+control: regex :: src:usr.sbin/amd :: mount
 
 # --- Absences in the sources -------------------------------------------------------
 
@@ -160,6 +166,8 @@ term: regex :: src:sys :: COMPAT_LINUX|COMPAT_FREEBSD|compat_linux :: the layer 
 term: name :: src:sys :: ^compat(_[a-z0-9]+)?$ :: a directory or a file of a compatibility layer
 term: sub :: src:sys :: linux_syscall :: a system call table of another system
 term: word :: src:sys :: linuxulator :: the name of such a layer
+# review of H-001-06, F-3: the statement speaks of the kernel sources and the
+# kernel configurations only; no wider term is added.
 
 absence: A02 :: no Capsicum :: src :: yes
 term: regex :: src:sys :: (?i)capsicum|cap_enter|cap_rights_limit :: Capsicum in the kernel (the term of VT-039)
@@ -179,6 +187,10 @@ term: regex :: src:share/man :: (?i)mandatory access control|mac_policy|TrustedB
 term: name :: src:sys :: ^security$ :: a directory sys/security
 term: word :: src:sys :: selinux :: a framework of Linux
 term: sub :: src:sys :: apparmor :: a framework of Linux
+# added: review of H-001-06, F-3: the statement speaks of the source tree.
+term: sub :: src :: mandatory access control :: a framework, or a mention, anywhere in the sources
+term: sub :: src :: mac_policy :: the same
+term: sub :: src :: trustedbsd :: the same
 
 absence: A05 :: no PAM in the base system :: src :: yes
 term: regex :: src:lib :: pam_start|pam_appl\.h|pam_authenticate :: a PAM library or a user of it (the term of VT-039)
@@ -187,6 +199,9 @@ term: sub :: src :: pam_appl.h :: the header of PAM
 term: name :: src :: ^(lib(open)?pam|pam\.d|pam_[a-z]+\.so.*|openpam)$ :: the library, its modules, or its configuration
 term: sub :: src:distrib/sets :: libpam :: PAM in a file set of the release
 term: regex :: xenocara:distrib/sets :: libpam|security/pam_ :: PAM in an X file set
+# added: review of H-001-06, F-3: the base system contains the X sets.
+term: sub :: xenocara :: pam_appl.h :: a use of PAM in the sources of the X sets
+term: word :: xenocara :: pam_start :: the same
 
 absence: A06 :: no driver for NVIDIA graphics devices :: src :: no
 term: word :: src:sys :: nouveau :: the free driver for NVIDIA devices, or a mention of it
@@ -196,12 +211,25 @@ term: word :: src:sys :: nvkm :: the core of the nouveau driver
 term: regex :: src:sys/arch :: (?i)^[a-z]+[0-9*?]*[ \t]+at[ \t].*nvidia :: a kernel configuration line that names NVIDIA
 term: name :: xenocara :: ^xf86-video-(nv|nouveau)$ :: an X driver for NVIDIA devices
 term: word :: xenocara:driver :: nouveau :: nouveau in an X driver
+# added: review of H-001-06, F-2 and F-3: Mesa in Xenocara holds drivers, and the
+# statement speaks of the source tree.
+term: name :: src :: ^(nouveau|nvidia|nvkm)$ :: a driver directory anywhere in the sources
+term: word :: src :: nouveau :: the driver, or a mention, anywhere in the sources
+term: name :: xenocara:lib :: ^(lib)?(vulkan_)?nouveau(_dri)?$ :: sources of a rendering driver for NVIDIA devices
+term: regex :: xenocara:lib/mesa@make :: (?i)nouveau :: a build file that selects or names the driver
+term: regex :: xenocara:distrib/sets :: modules/dri/|libvulkan_[a-z_]+\.so|nouveau|/nv_drv\.so :: the modules that the file sets install
 
 absence: A07 :: no driver for the graphics processor of Apple Silicon computers :: src :: no
 term: word :: src:sys :: agx :: the name of the graphics processor and of its driver
 term: sub :: src:sys :: asahi :: the driver of the Asahi Linux project, or a mention
 term: sub :: src:sys :: apple,agx :: the device tree name of the processor
 term: name :: src:sys :: ^(agx|asahi)([_.].*)?$ :: a driver file or directory
+# added: review of H-001-06, F-2 and F-3.
+term: word :: src :: agx :: the graphics processor or its driver, anywhere in the sources
+term: word :: src :: asahi :: the driver of the Asahi Linux project, anywhere in the sources
+term: name :: xenocara:lib :: ^(lib)?(vulkan_)?(asahi|agx)(_dri)?$ :: sources of a rendering driver for this processor
+term: regex :: xenocara:lib/mesa@make :: (?i)asahi|\bagx :: a build file that selects or names the driver
+term: regex :: xenocara:distrib/sets :: (?i)asahi|\bagx :: a module in a file set
 
 absence: A08 :: no driver for the internal camera of Apple Silicon computers :: src :: no
 term: sub :: src:sys :: apple,isp :: the device tree name of the camera processor
@@ -209,6 +237,9 @@ term: sub :: src:sys :: apple-isp :: the same name in another form
 term: sub :: src:sys :: facetime :: the name of the camera
 term: regex :: src:sys :: (?i)\bapl(isp|cam)\b|apple_(isp|cam) :: a driver of the usual naming
 term: name :: src:share/man :: ^(apl|apple)[a-z]*(cam|isp)\.4$ :: a manual page of such a driver
+# added: review of H-001-06, F-3: the statement speaks of the source tree.
+term: sub :: src :: apple,isp :: the camera processor, anywhere in the sources
+term: sub :: src :: facetime :: the camera, anywhere in the sources
 
 absence: A09 :: no driver for fingerprint readers :: src :: no
 term: sub :: src:sys :: fingerprint :: a driver or a device that names the function
@@ -235,6 +266,8 @@ term: regex :: src:sys :: (?i)^[ \t]*(ubt|bcmbt|btmtk|bluetooth)[0-9*]*[ \t]+at[
 term: name :: ports :: (?i)bluez|bluetooth|blueman|bluedevil :: a stack or a tool in the ports tree
 term: pkg :: packages :: (?i)bluez|bluetooth|blueman|bluedevil :: a package of one
 term: sub :: ports@descr :: bluetooth :: a port that uses Bluetooth
+# added: review of H-001-06, F-3: the base system contains the X sets.
+term: sub :: xenocara :: bluetooth :: a use of Bluetooth in the sources of the X sets
 
 absence: A11 :: no support for UEFI Secure Boot, and no signed boot loader :: src :: no
 term: sub :: src :: secureboot :: code or text on Secure Boot
@@ -255,6 +288,11 @@ term: sub :: src :: speakup :: a console screen reader
 term: sub :: src :: speech synthes :: speech synthesis
 term: regex :: src:distrib/sets :: (?i)braille|speech|brltty|espeak|speakup|orca|flite|festival :: such software in a file set
 term: regex :: xenocara:distrib/sets :: (?i)braille|speech|brltty|espeak|speakup|orca|flite|festival :: such software in an X file set
+# added: review of H-001-06, F-3: the base system contains the X sets.
+term: sub :: xenocara :: screen reader :: a screen reader, or a mention, in the sources of the X sets
+term: word :: xenocara :: braille :: braille software, or a mention
+term: sub :: xenocara :: brltty :: the braille display daemon
+term: sub :: xenocara :: speech synthes :: speech synthesis
 
 absence: A13 :: no union or overlay filesystem :: src :: yes
 term: regex :: src:sys :: (?i)unionfs|union_mount :: the filesystem (the term of VT-039)
@@ -263,6 +301,13 @@ term: name :: src:sys :: ^(union|unionfs|overlay|overlayfs)$ :: a filesystem dir
 term: name :: src:sbin :: ^mount_(union|overlay)[a-z]*$ :: a mount program
 term: word :: src:sys/sys :: MNT_UNION :: a mount option that unites two directories
 term: regex :: src:sys :: ^#?[ \t]*(option|file-system)[ \t]+TMPFS :: the state of the tmpfs option (the statement beside the absence)
+# added: review of H-001-06, F-1 and F-3: the statement of ADR-0023 speaks of the
+# source tree, and the review names a type "union" of the automounter.
+term: sub :: src :: unionfs :: a union filesystem, or a mention, anywhere in the sources
+term: sub :: src :: union_mount :: the same
+term: sub :: src :: overlayfs :: an overlay filesystem, or a mention
+term: name :: src :: (^|_)(union|unionfs|overlay|overlayfs)(\.[a-z0-9]+)?$ :: a file or a directory of such a filesystem
+term: regex :: src:usr.sbin/amd :: (?i)union(fs|_| filesystem| mount| file system)|type:?=union|"union" :: the type "union" of amd(8)
 
 absence: A14 :: no build target for a medium that starts a desktop :: src :: no
 term: regex :: src:distrib :: (?i)\blive(usb|cd|dvd|image)?\b :: a live medium in the build of the media
@@ -271,6 +316,10 @@ term: word :: src:distrib :: xenodm :: a medium that starts the display manager
 term: word :: src:distrib :: startx :: a medium that starts the X server
 term: sub :: src:distrib :: bsd.rd :: the kernel that each medium starts
 term: name :: src:distrib :: ^(live|desktop)[a-z0-9_.-]*$ :: a directory of such a target
+# added: review of H-001-06, F-3: the statement speaks of the source tree.
+term: sub :: src :: livecd :: a live medium, anywhere in the sources
+term: sub :: src :: liveusb :: the same
+term: sub :: src :: live cd :: the same
 
 absence: A15 :: no Rust compiler and no Python interpreter in the base system :: src :: no
 term: regex :: src:distrib/sets :: (?i)/(rustc|cargo|python[0-9.]*)$ :: a program in a file set
@@ -278,6 +327,10 @@ term: regex :: xenocara:distrib/sets :: (?i)/(rustc|cargo|python[0-9.]*)$ :: a p
 term: name :: src :: ^(rustc|rust|cargo|cpython|[Pp]ython-?[0-9.]*)$ :: sources of a compiler or an interpreter
 term: sub :: src :: rustc_driver :: the Rust compiler
 term: sub :: src :: Py_Initialize :: the Python interpreter, or a program that embeds it
+# added: review of H-001-06, F-3: the base system contains the X sets.
+term: name :: xenocara :: ^(rustc|rust|cargo|cpython|[Pp]ython-?[0-9.]*)$ :: sources of a compiler or an interpreter
+term: sub :: xenocara :: rustc :: the Rust compiler, or a use of it
+term: sub :: xenocara :: Py_Initialize :: the Python interpreter, or a program that embeds it
 
 # --- Absences in the ports tree ----------------------------------------------------
 # For P01 the statement "ten components of the desktop are absent" names no
