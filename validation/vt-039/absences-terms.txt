@@ -112,7 +112,10 @@ control: sub :: src :: wsdisplay
 control: name :: src :: ^ksh$
 control: word :: src:sys :: wsdisplay
 control: sub :: src:sys :: wsdisplay
-control: regex :: src:sys :: ^file-system[ \t]+FFS
+# changed: the first run stopped here, before any result was written, because
+# the control had a keyword that the kernel configurations do not use
+# ("file-system"); no term is changed.
+control: regex :: src:sys :: ^option[ \t]+FFS
 control: name :: src:sys :: ^pci$
 control: regex :: src:sys/kern :: sys_pledge
 control: regex :: src:sys/arch :: ^inteldrm\*[ \t]+at
