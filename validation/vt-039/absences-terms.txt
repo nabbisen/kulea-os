@@ -1,0 +1,350 @@
+# VT-039, addition of Handoff H-001-06: the absences that the documents take
+# from the two entries on whole trees, the search terms, and the places.
+#
+# Written and committed before the first search (H-001-06, section 5, design
+# rule 1). A term that is added later is marked "added:" with the reason.
+#
+# Fields are separated by " :: ".
+#
+#   cite:    FILE:LINE:ENTRY[#N] :: CLASS :: ABSENCES
+#            every citation of S-SRC-TREE (SRC) and S-PORTS-TREE (PORTS) in
+#            docs/src, outside the register. N is the occurrence when a line
+#            cites one entry twice. CLASS is "absence", "presence", "both",
+#            or "list" (a list of the sources of a document; the absences are
+#            those that the document states with this entry).
+#   absence: ID :: title :: place that decides :: searched by VT-039
+#   term:    KIND :: SCOPE :: PATTERN :: what a hit would mean
+#   control: KIND :: SCOPE :: PATTERN
+#            a term that is known to exist; the procedure fails without it.
+#
+# KIND
+#   word   the text, not case-sensitive, not beside a letter or a digit
+#   sub    the text, not case-sensitive, anywhere
+#   regex  a Python regular expression on the content, "^" and "$" for lines
+#   name   a regular expression on the name of a file or a directory
+#   pkg    a regular expression on the name of a package of the release
+#
+# SCOPE is TREE[:PATH][@FILTER]. TREE is "src", "xenocara", "ports", or
+# "packages". PATH limits the search to a directory or a file of the tree.
+# FILTER "descr" reads the files pkg/DESCR* of the ports, and "make" reads
+# the files Makefile*, *.inc, and *.port.mk.
+#
+# "src" is the archives src.tar.gz and sys.tar.gz, "xenocara" is the archive
+# xenocara.tar.gz. Xenocara is searched beside the places of the Handoff
+# where "the base system" or a graphics driver is in question, because the
+# base system of OpenBSD contains the X sets.
+
+# --- The citations ------------------------------------------------------------
+
+cite: docs/src/adr/0003-architectures-and-hardware-tiers.md:27:SRC :: absence :: A06
+cite: docs/src/adr/0003-architectures-and-hardware-tiers.md:28:SRC#1 :: absence :: A07
+cite: docs/src/adr/0003-architectures-and-hardware-tiers.md:28:SRC#2 :: absence :: A08 A09
+cite: docs/src/adr/0003-architectures-and-hardware-tiers.md:179:SRC :: list :: A06 A07 A08 A09
+cite: docs/src/adr/0006-programming-language-policy.md:19:SRC :: both :: A15
+cite: docs/src/adr/0006-programming-language-policy.md:22:PORTS :: presence ::
+cite: docs/src/adr/0006-programming-language-policy.md:27:PORTS :: presence ::
+cite: docs/src/adr/0006-programming-language-policy.md:57:PORTS :: presence ::
+cite: docs/src/adr/0006-programming-language-policy.md:154:PORTS :: list ::
+cite: docs/src/adr/0006-programming-language-policy.md:154:SRC :: list :: A15
+cite: docs/src/adr/0007-gui-toolkit.md:25:PORTS :: both :: P06
+cite: docs/src/adr/0007-gui-toolkit.md:75:PORTS :: list :: P06
+cite: docs/src/adr/0007-gui-toolkit.md:167:PORTS :: list :: P06
+cite: docs/src/adr/0008-privilege-elevation-model.md:20:SRC :: absence :: A05
+cite: docs/src/adr/0008-privilege-elevation-model.md:166:SRC :: list :: A05
+cite: docs/src/adr/0009-default-desktop-profile-xfce.md:25:PORTS :: absence :: P01 P02
+cite: docs/src/adr/0009-default-desktop-profile-xfce.md:27:PORTS :: both :: P10
+cite: docs/src/adr/0009-default-desktop-profile-xfce.md:31:PORTS :: absence :: P04
+cite: docs/src/adr/0009-default-desktop-profile-xfce.md:170:PORTS :: list :: P01 P02 P04 P10
+cite: docs/src/adr/0010-alternative-desktop-profile-niri.md:30:PORTS :: absence :: P07
+cite: docs/src/adr/0010-alternative-desktop-profile-niri.md:167:PORTS :: list :: P07
+cite: docs/src/adr/0011-display-manager-and-sessions.md:30:PORTS :: both :: P11
+cite: docs/src/adr/0011-display-manager-and-sessions.md:190:PORTS :: list :: P11
+cite: docs/src/adr/0012-installation-architecture.md:27:SRC :: absence :: A13
+cite: docs/src/adr/0012-installation-architecture.md:30:PORTS :: absence :: P09
+cite: docs/src/adr/0012-installation-architecture.md:186:SRC :: list :: A13
+cite: docs/src/adr/0012-installation-architecture.md:186:PORTS :: list :: P09
+cite: docs/src/adr/0013-storage-layout-and-disk-encryption.md:26:SRC :: absence :: A11
+cite: docs/src/adr/0013-storage-layout-and-disk-encryption.md:159:SRC :: list :: A11
+cite: docs/src/adr/0014-network-configuration.md:26:PORTS :: both :: P04
+cite: docs/src/adr/0014-network-configuration.md:172:PORTS :: list :: P04
+cite: docs/src/adr/0016-audio-and-capture-defaults.md:28:PORTS :: presence ::
+cite: docs/src/adr/0016-audio-and-capture-defaults.md:153:PORTS :: list ::
+cite: docs/src/adr/0021-packaging-of-kulea-software.md:22:PORTS :: presence ::
+cite: docs/src/adr/0021-packaging-of-kulea-software.md:153:PORTS :: list ::
+cite: docs/src/adr/0023-live-environment-and-workspace-portability.md:23:SRC :: absence :: A14
+cite: docs/src/adr/0023-live-environment-and-workspace-portability.md:25:SRC :: absence :: A13
+cite: docs/src/adr/0023-live-environment-and-workspace-portability.md:154:SRC :: list :: A13 A14
+cite: docs/src/adr/0024-accessibility-baseline.md:26:PORTS :: absence :: P08
+cite: docs/src/adr/0024-accessibility-baseline.md:28:PORTS :: both :: P07
+cite: docs/src/adr/0024-accessibility-baseline.md:164:PORTS :: list :: P07 P08
+cite: docs/src/adr/0025-localization-and-input-methods.md:36:PORTS :: both :: P05
+cite: docs/src/adr/0025-localization-and-input-methods.md:182:PORTS :: list :: P05
+cite: docs/src/adr/0031-removable-media-handling.md:21:PORTS :: absence :: P03
+cite: docs/src/adr/0031-removable-media-handling.md:203:PORTS :: list :: P03
+cite: docs/src/architecture/desktop.md:42:PORTS :: absence :: P01
+cite: docs/src/architecture/desktop.md:43:PORTS :: absence :: P02
+cite: docs/src/architecture/desktop.md:51:PORTS :: absence :: P03
+cite: docs/src/architecture/desktop.md:57:PORTS :: absence :: P01
+cite: docs/src/architecture/desktop.md:83:PORTS :: absence :: P04
+cite: docs/src/architecture/desktop.md:105:PORTS :: both :: P10
+cite: docs/src/architecture/desktop.md:506:PORTS :: absence :: P10
+cite: docs/src/architecture/install-boot-storage.md:49:SRC :: absence :: A13
+cite: docs/src/architecture/install-boot-storage.md:285:SRC :: absence :: A11
+cite: docs/src/architecture/openbsd-integration.md:298:SRC :: absence :: A01
+cite: docs/src/requirements/accessibility-localization.md:47:SRC :: absence :: A12
+cite: docs/src/requirements/hardware.md:71:SRC :: absence :: A06
+cite: docs/src/requirements/hardware.md:73:SRC :: absence :: A07 A08 A09
+cite: docs/src/requirements/hardware.md:93:SRC :: absence :: A10
+cite: docs/src/requirements/hardware.md:94:SRC :: absence :: A11
+cite: docs/src/requirements/hardware.md:100:SRC :: absence :: A09
+cite: docs/src/security/privilege-trust.md:90:SRC :: absence :: A02 A03 A04
+cite: docs/src/security/privilege-trust.md:276:SRC :: both :: A05
+cite: docs/src/security/security-architecture.md:323:SRC :: absence :: A02
+cite: docs/src/security/security-architecture.md:324:SRC :: absence :: A03
+cite: docs/src/security/security-architecture.md:325:SRC :: absence :: A04
+cite: docs/src/security/security-architecture.md:326:SRC :: absence :: A11
+cite: docs/src/security/security-architecture.md:329:SRC :: both :: A05
+
+# --- Controls -------------------------------------------------------------------
+
+control: word :: src :: wsdisplay
+control: sub :: src :: wsdisplay
+control: name :: src :: ^ksh$
+control: word :: src:sys :: wsdisplay
+control: sub :: src:sys :: wsdisplay
+control: regex :: src:sys :: ^file-system[ \t]+FFS
+control: name :: src:sys :: ^pci$
+control: regex :: src:sys/kern :: sys_pledge
+control: regex :: src:sys/arch :: ^inteldrm\*[ \t]+at
+control: word :: src:sys/sys :: MNT_RDONLY
+control: sub :: src:lib :: auth_userokay
+control: word :: src:lib :: pledge
+control: regex :: src:lib :: auth_userokay
+control: regex :: src:libexec :: auth_call|auth_userokay|pledge
+control: regex :: src:share/man :: wsdisplay
+control: sub :: src:share/man :: wsdisplay
+control: name :: src:share/man :: ^wsdisplay\.4$
+control: name :: src:sbin :: ^mount_nfs$
+control: sub :: src:distrib :: bsd.rd
+control: word :: src:distrib :: install
+control: regex :: src:distrib :: bsd\.rd
+control: name :: src:distrib :: ^ramdisk
+control: sub :: src:distrib/sets :: bin/ksh
+control: regex :: src:distrib/sets :: bin/ksh
+control: regex :: src:etc :: rc\.conf
+control: word :: xenocara:driver :: wsfb
+control: name :: xenocara :: ^xf86-video-wsfb$
+control: regex :: xenocara:distrib/sets :: xterm
+control: name :: ports :: ^orca$
+control: sub :: ports@descr :: screen reader
+control: word :: ports@descr :: screen
+control: sub :: ports@make :: MODCARGO_CRATES
+control: word :: ports@make :: slint
+control: regex :: ports@make :: MODCARGO_CRATES[ \t]*\+=[ \t]*libc[ \t]
+control: regex :: ports:x11/Makefile :: SUBDIR[^\n]*xfce4
+control: regex :: ports:sysutils/Makefile :: SUBDIR
+control: regex :: ports:net/Makefile :: SUBDIR
+control: regex :: ports:inputmethods/Makefile :: SUBDIR[^\n]*fcitx
+control: regex :: ports:x11/gnome/gvfs@make :: meson
+control: word :: ports:x11/xfce4 :: xfce
+control: sub :: ports:x11/xfce4 :: xfce
+control: pkg :: packages :: ^xfce-
+
+# --- Absences in the sources -------------------------------------------------------
+
+absence: A01 :: no binary compatibility layer for other operating systems, and no kernel option for one :: src :: yes
+term: regex :: src:sys :: COMPAT_LINUX|COMPAT_FREEBSD|compat_linux :: the layer or its option (the term of VT-039)
+term: name :: src:sys :: ^compat(_[a-z0-9]+)?$ :: a directory or a file of a compatibility layer
+term: sub :: src:sys :: linux_syscall :: a system call table of another system
+term: word :: src:sys :: linuxulator :: the name of such a layer
+
+absence: A02 :: no Capsicum :: src :: yes
+term: regex :: src:sys :: (?i)capsicum|cap_enter|cap_rights_limit :: Capsicum in the kernel (the term of VT-039)
+term: sub :: src :: capsicum :: any mention in the sources, for instance code for another system
+term: word :: src:lib :: cap_enter :: the library call
+
+absence: A03 :: no jails and no comparable containers :: src :: yes
+term: regex :: src:sys/kern :: (?i)\bjail\b|jail_attach|\bprison\b :: jails in the kernel (the term of VT-039)
+term: word :: src:sys :: jail :: jails anywhere in the kernel sources
+term: sub :: src :: jail_attach :: the system call of jails
+term: name :: src :: ^jail(\.[0-9c])?$ :: the program or page of jails
+term: word :: src:sys :: cgroup :: the control groups of Linux containers
+
+absence: A04 :: no mandatory access control framework :: src :: register
+term: regex :: src:sys :: (?i)mandatory access control|mac_policy|TrustedBSD|security/mac :: a framework in the kernel (the term of VT-039)
+term: regex :: src:share/man :: (?i)mandatory access control|mac_policy|TrustedBSD :: a documented framework (the term of VT-039)
+term: name :: src:sys :: ^security$ :: a directory sys/security
+term: word :: src:sys :: selinux :: a framework of Linux
+term: sub :: src:sys :: apparmor :: a framework of Linux
+
+absence: A05 :: no PAM in the base system :: src :: yes
+term: regex :: src:lib :: pam_start|pam_appl\.h|pam_authenticate :: a PAM library or a user of it (the term of VT-039)
+term: regex :: src:libexec :: pam_start|pam_appl\.h|pam_authenticate :: a PAM program (the term of VT-039)
+term: sub :: src :: pam_appl.h :: the header of PAM
+term: name :: src :: ^(lib(open)?pam|pam\.d|pam_[a-z]+\.so.*|openpam)$ :: the library, its modules, or its configuration
+term: sub :: src:distrib/sets :: libpam :: PAM in a file set of the release
+term: regex :: xenocara:distrib/sets :: libpam|security/pam_ :: PAM in an X file set
+
+absence: A06 :: no driver for NVIDIA graphics devices :: src :: no
+term: word :: src:sys :: nouveau :: the free driver for NVIDIA devices, or a mention of it
+term: name :: src:sys :: ^(nouveau|nvidia|nvkm)$ :: a driver directory
+term: name :: src:share/man :: ^(nouveau(drm)?|nvidia(drm)?)\.4$ :: a manual page of a driver
+term: word :: src:sys :: nvkm :: the core of the nouveau driver
+term: regex :: src:sys/arch :: (?i)^[a-z]+[0-9*?]*[ \t]+at[ \t].*nvidia :: a kernel configuration line that names NVIDIA
+term: name :: xenocara :: ^xf86-video-(nv|nouveau)$ :: an X driver for NVIDIA devices
+term: word :: xenocara:driver :: nouveau :: nouveau in an X driver
+
+absence: A07 :: no driver for the graphics processor of Apple Silicon computers :: src :: no
+term: word :: src:sys :: agx :: the name of the graphics processor and of its driver
+term: sub :: src:sys :: asahi :: the driver of the Asahi Linux project, or a mention
+term: sub :: src:sys :: apple,agx :: the device tree name of the processor
+term: name :: src:sys :: ^(agx|asahi)([_.].*)?$ :: a driver file or directory
+
+absence: A08 :: no driver for the internal camera of Apple Silicon computers :: src :: no
+term: sub :: src:sys :: apple,isp :: the device tree name of the camera processor
+term: sub :: src:sys :: apple-isp :: the same name in another form
+term: sub :: src:sys :: facetime :: the name of the camera
+term: regex :: src:sys :: (?i)\bapl(isp|cam)\b|apple_(isp|cam) :: a driver of the usual naming
+term: name :: src:share/man :: ^(apl|apple)[a-z]*(cam|isp)\.4$ :: a manual page of such a driver
+
+absence: A09 :: no driver for fingerprint readers :: src :: no
+term: sub :: src:sys :: fingerprint :: a driver or a device that names the function
+term: sub :: src:share/man :: fingerprint reader :: a documented driver
+term: sub :: src:share/man :: fingerprint sensor :: a documented driver
+term: word :: src:sys :: goodix :: a maker of fingerprint sensors
+term: word :: src:sys :: authentec :: a maker of fingerprint sensors
+term: word :: src:sys :: upek :: a maker of fingerprint sensors
+term: sub :: src :: fprint :: the user-space framework
+term: name :: ports :: ^(lib)?fprint[a-z0-9_-]*$ :: a framework that drives readers from user space
+term: pkg :: packages :: fprint :: a package of that framework
+
+absence: A10 :: no Bluetooth stack and no Bluetooth drivers :: src :: no
+term: word :: src:sys :: bluetooth :: a driver, a stack, or a mention
+term: name :: src :: ^(bluetooth|netbt|bthid[a-z]*|btconfig|bthcid|sdpd|ubt)(\.[0-9ch])?$ :: a part of a stack
+term: sub :: src :: l2cap :: a protocol of the stack
+term: sub :: src :: rfcomm :: a protocol of the stack
+term: word :: src :: netbt :: the former stack of OpenBSD
+term: regex :: src:sys :: (?i)^[ \t]*(ubt|bcmbt|btmtk|bluetooth)[0-9*]*[ \t]+at[ \t] :: a configured driver
+
+absence: A11 :: no support for UEFI Secure Boot, and no signed boot loader :: src :: no
+term: sub :: src :: secureboot :: code or text on Secure Boot
+term: sub :: src :: secure boot :: the same
+term: sub :: src :: secure_boot :: the same
+term: sub :: src:sys :: EFI_IMAGE_SECURITY :: the signature databases of UEFI
+term: sub :: src :: sbsign :: a tool that signs boot loaders
+term: sub :: src:distrib :: sbsign :: signing in the build of the media
+term: name :: src:sys :: ^(shim|mokmanager)[a-z0-9_.]*$ :: the loader that other systems use
+
+absence: A12 :: no screen reader, speech, or braille software in the base system :: src :: no
+term: sub :: src :: screen reader :: a screen reader, or a mention
+term: sub :: src :: screenreader :: the same
+term: word :: src :: braille :: braille software, or a mention
+term: sub :: src :: brltty :: the braille display daemon
+term: word :: src :: espeak :: a speech synthesizer
+term: sub :: src :: speakup :: a console screen reader
+term: sub :: src :: speech synthes :: speech synthesis
+term: regex :: src:distrib/sets :: (?i)braille|speech|brltty|espeak|speakup|orca|flite|festival :: such software in a file set
+term: regex :: xenocara:distrib/sets :: (?i)braille|speech|brltty|espeak|speakup|orca|flite|festival :: such software in an X file set
+
+absence: A13 :: no union or overlay filesystem :: src :: yes
+term: regex :: src:sys :: (?i)unionfs|union_mount :: the filesystem (the term of VT-039)
+term: sub :: src:sys :: overlayfs :: an overlay filesystem
+term: name :: src:sys :: ^(union|unionfs|overlay|overlayfs)$ :: a filesystem directory
+term: name :: src:sbin :: ^mount_(union|overlay)[a-z]*$ :: a mount program
+term: word :: src:sys/sys :: MNT_UNION :: a mount option that unites two directories
+term: regex :: src:sys :: ^#?[ \t]*(option|file-system)[ \t]+TMPFS :: the state of the tmpfs option (the statement beside the absence)
+
+absence: A14 :: no build target for a medium that starts a desktop :: src :: no
+term: regex :: src:distrib :: (?i)\blive(usb|cd|dvd|image)?\b :: a live medium in the build of the media
+term: regex :: src:etc :: (?i)\blive(usb|cd|dvd|image)?\b :: the same in the build of the release
+term: word :: src:distrib :: xenodm :: a medium that starts the display manager
+term: word :: src:distrib :: startx :: a medium that starts the X server
+term: sub :: src:distrib :: bsd.rd :: the kernel that each medium starts
+term: name :: src:distrib :: ^(live|desktop)[a-z0-9_.-]*$ :: a directory of such a target
+
+absence: A15 :: no Rust compiler and no Python interpreter in the base system :: src :: no
+term: regex :: src:distrib/sets :: (?i)/(rustc|cargo|python[0-9.]*)$ :: a program in a file set
+term: regex :: xenocara:distrib/sets :: (?i)/(rustc|cargo|python[0-9.]*)$ :: a program in an X file set
+term: name :: src :: ^(rustc|rust|cargo|cpython|[Pp]ython-?[0-9.]*)$ :: sources of a compiler or an interpreter
+term: sub :: src :: rustc_driver :: the Rust compiler
+term: sub :: src :: Py_Initialize :: the Python interpreter, or a program that embeds it
+
+# --- Absences in the ports tree ----------------------------------------------------
+# For P01 the statement "ten components of the desktop are absent" names no
+# component, and no entry of the register does. The candidates below are the
+# twelve components that I take from the general knowledge of the desktop; the
+# result of that part can only be judged against this list.
+
+absence: P01 :: no Cinnamon port, and ten components of Cinnamon absent :: ports :: yes
+term: regex :: ports:x11/Makefile :: (?i)SUBDIR.*(cinnamon|cosmic) :: the port in its category (the term of VT-039)
+term: name :: ports :: (?i)cinnamon :: a port or a file of the desktop
+term: name :: ports :: ^(muffin|nemo|cjs|xapps?|python-xapps?)$ :: a component under its own name
+term: pkg :: packages :: ^(cinnamon|muffin|nemo|cjs|xapps?)[a-z-]*- :: a package of a component
+
+absence: P02 :: no COSMIC port :: ports :: yes
+term: name :: ports :: (?i)^cosmic :: a port of the desktop or of a component
+term: pkg :: packages :: ^cosmic :: a package
+
+absence: P03 :: no volume manager for the file manager, no udisks2, and a virtual filesystem layer without storage, camera, and media transfer back ends :: ports :: yes
+term: regex :: ports:sysutils/Makefile :: (?i)SUBDIR.*udisks :: udisks in its category (the term of VT-039)
+term: name :: ports :: (?i)udisks|udiskie|volman|hotplug-diskmount|^toad$ :: a volume service or manager
+term: pkg :: packages :: udisks|udiskie|volman|hotplug-diskmount|^toad- :: a package of one
+term: regex :: ports:x11/gnome/gvfs@make :: (?i)udisks|gphoto|mtp|afc|goa :: the back ends in the build of the virtual filesystem layer
+term: sub :: ports@descr :: automount :: a program that mounts media by itself
+
+absence: P04 :: no NetworkManager, ConnMan, iwd, or wicd, and no graphical network configuration tool or applet :: ports :: yes
+term: regex :: ports:net/Makefile :: (?i)SUBDIR.*(networkmanager|network-manager|connman|iwd|wicd) :: a port in its category (the term of VT-039)
+term: name :: ports :: (?i)networkmanager|network-manager|nm-applet|connman|wicd|cmst|^iwd$ :: a port of these services or their tools
+term: pkg :: packages :: (?i)networkmanager|connman|^iwd-|wicd|nm-applet :: a package
+term: name :: ports :: (?i)wifi|wlan|netmgr|wireless :: a tool for wireless networks
+term: sub :: ports@descr :: wireless network :: a port that handles wireless networks
+term: word :: ports@descr :: wifi :: the same
+term: sub :: ports@descr :: wi-fi :: the same
+term: sub :: ports@descr :: network manager :: a tool that manages the network
+
+absence: P05 :: no Mozc port :: ports :: yes
+term: regex :: ports:inputmethods/Makefile :: (?i)SUBDIR.*mozc :: the port in its category (the term of VT-039)
+term: name :: ports :: (?i)mozc :: a port or a file of Mozc
+term: pkg :: packages :: (?i)mozc :: a package
+term: sub :: ports@descr :: mozc :: a port that contains Mozc
+
+absence: P06 :: no crate of iced, egui, or a Rust binding for Qt in any port :: ports :: no
+term: regex :: ports@make :: MODCARGO_CRATES[ \t]*\+=[ \t]*(iced(_[a-z0-9_-]+)?|egui([_-][a-z0-9_-]+)?|eframe|cxx-qt[a-z0-9_-]*|qmetaobject|qttypes|qt_core|qt_widgets)[ \t] :: a crate in the list of a port
+term: word :: ports@make :: egui :: the toolkit named in a port
+term: word :: ports@make :: iced :: the toolkit named in a port
+term: sub :: ports@make :: cxx-qt :: a binding for Qt
+term: sub :: ports@make :: qmetaobject :: a binding for Qt
+
+absence: P07 :: no on-screen keyboard for Wayland :: ports :: no
+term: name :: ports :: (?i)wvkbd|squeekboard|maliit|onboard|svkbd|xvkbd|florence|kvkbd|plasma-keyboard|virtualkeyboard|virtual-keyboard|onscreen|^xkbd$|matchbox-keyboard :: an on-screen keyboard
+term: pkg :: packages :: (?i)wvkbd|squeekboard|maliit|onboard|svkbd|xvkbd|florence|kvkbd|virtualkeyboard|virtual-keyboard|onscreen|^xkbd- :: a package of one
+term: sub :: ports@descr :: on-screen keyboard :: a port that is or has one
+term: sub :: ports@descr :: onscreen keyboard :: the same
+term: sub :: ports@descr :: on screen keyboard :: the same
+term: sub :: ports@descr :: virtual keyboard :: the same
+
+absence: P08 :: no synthesizer with Japanese support beside eSpeak NG :: ports :: no
+term: name :: ports :: (?i)jtalk|hts[_-]?engine|festival|flite|mimic|rhvoice|^piper|aquestalk|svox|picotts|voicevox|espeak :: a speech synthesizer
+term: pkg :: packages :: (?i)jtalk|festival|flite|mimic|rhvoice|^piper|picotts|espeak :: a package of one
+term: sub :: ports@descr :: speech synthes :: a synthesizer
+term: sub :: ports@descr :: text-to-speech :: a synthesizer
+term: sub :: ports@descr :: text to speech :: a synthesizer
+
+absence: P09 :: no graphical installer framework :: ports :: no
+term: name :: ports :: (?i)calamares|anaconda|yast|ubiquity|debian-installer|installer :: an installer or a framework
+term: pkg :: packages :: (?i)calamares|anaconda|installer :: a package of one
+term: sub :: ports@descr :: installer framework :: a framework
+term: sub :: ports@descr :: system installer :: an installer of operating systems
+term: sub :: ports@descr :: graphical installer :: a graphical installer
+
+absence: P10 :: no port of the Wayland compositor of the Xfce project :: ports :: no
+term: name :: ports :: (?i)^xfwl :: the compositor under its name
+term: word :: ports:x11/xfce4 :: xfwl4 :: the compositor in an Xfce port
+term: sub :: ports:x11/xfce4 :: wayland compositor :: another mention of a compositor
+term: pkg :: packages :: ^xfwl :: a package
+
+absence: P11 :: no display manager in the ports tree beside the GNOME display manager and greetd (and OpenSDDM in the development tree only) :: ports :: no
+term: name :: ports :: (?i)lightdm|sddm|lxdm|^nodm$|^emptty$|^lemurs$|^slim$|^ly$|^cdm$|^xdm$|^gdm$|greetd :: a display manager
+term: pkg :: packages :: (?i)lightdm|sddm|lxdm|^slim-|^ly-|^gdm-|greetd|emptty :: a package of one
+term: sub :: ports@descr :: display manager :: a display manager under another name
+term: sub :: ports@descr :: login manager :: the same
