@@ -382,3 +382,16 @@ No switch names `nouveau` or `asahi`, and the only line of a build file that nam
 | C-25 | S-SRC-TREE, the claim | "In the sources of OpenBSD 8.0: no binary compatibility layer, Capsicum, jails, or mandatory access control framework; no PAM library or header in the base system; no kernel driver for NVIDIA graphics devices, for the graphics processor or camera of Apple Silicon computers, or for fingerprint readers; no Bluetooth stack or driver; no UEFI Secure Boot support; no screen reader, speech, or braille software; no union or overlay filesystem in the kernel (`amd(8)` has a type "union"); no build target for a medium with a desktop; no Rust compiler and no Python interpreter. Searched terms and places: `validation/vt-039/absences-terms.txt` (A01 to A15); results: record of VT-039, section 10" | 10.3 |
 | C-26 | S-PORTS-TREE, the claim, beside what it has | "No Cinnamon or COSMIC port, volume manager for the file manager, udisks2, NetworkManager, ConnMan, iwd, wicd, or network configuration applet, Mozc, crate of iced, egui, or a Rust binding for Qt, on-screen keyboard for Wayland, second synthesizer with Japanese support, graphical installer framework, Wayland compositor of Xfce, or display manager beside GDM and greetd in the ports tree of OpenBSD 8.0. Terms: `absences-terms.txt` (P01 to P11)" | 10.3 |
 | C-27 | ADR-0023, fact 3, "The source tree contains no union or overlay filesystem" (the statements of ADR-0012, KOS-ARC-05 speak of the standard kernel and hold) | "The standard kernel has no union or overlay filesystem. The automounter `amd(8)` of the base system has a type union that shows several directories in one by links; it is no writable layer over a read-only filesystem." The conclusion of the fact, that such a layer cannot be placed over a read-only root, is not affected | A13 |
+
+### 10.6 Decisions
+
+Decided by the architecture role and approved by the project owner with documentation baseline 1.0.4 (`CHANGELOG.md`). They close C-16 of section 9.3.
+
+| Consequence | Decision |
+|---|---|
+| C-21 | KOS-REQ-03, section 5: the row states that the base system has no driver, that the package set has the library and the sign-in method, that their operation is not observed, and that kulea OS does not provide sign-in with a fingerprint. |
+| C-22 | KOS-REQ-03, section 4: the row states the missing kernel mode setting and the X driver `nv`. ADR-0003 is Accepted, so its header has the result. |
+| C-23 | ADR-0014, fact 8, as proposed. |
+| C-24 | KOS-ARC-04, section 2: the number is dropped, and the statement names what was searched. |
+| C-25, C-26 | KOS-REF-02: the two entries state the absences, the terms, and what was found beside them. |
+| C-27 | ADR-0023 is Accepted, so its header has the result. KOS-ARC-05 and ADR-0012 speak of the standard kernel and are not changed. |

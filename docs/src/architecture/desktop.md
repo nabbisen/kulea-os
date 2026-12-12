@@ -3,7 +3,7 @@
 | Field | Value |
 |---|---|
 | Document ID | KOS-ARC-04 |
-| Version | 1.0.2 |
+| Version | 1.0.3 |
 | Status | Approved by the project owner on 2026-12-08 |
 | Date | 2026-12-12 |
 
@@ -54,7 +54,7 @@ Package names are those of the 8.0 package index for amd64 ([S-MIR-80-PKG-AMD64]
 | LXQt | The session component is built without udev support. Power management requires the system message bus ([S-PORTS-LXQT]). | `startlxqt` from `.xsession`. The Wayland session is started from a text console or by a Wayland login manager ([S-PORTS-LXQT]). |
 | GNOME | The window manager is built without udev, without logind, and without the native back end. The shell is built without NetworkManager and without systemd. The session manager and the display manager are held at earlier versions, and the port records that they cannot be updated because of the dependencies of later upstream versions ([S-PORTS-GNOME]). | The GNOME display manager is required. Without it, the port documentation states that screen locking and session tracking do not work properly ([S-PORTS-GNOME]). |
 | KDE Plasma | The X11 window manager and the Wayland window manager are separate ports, and the Plasma meta-package depends on the X11 window manager. The port documentation lists the network applet among the components that are not ported and recommends a login class with raised resource limits ([S-PORTS-KDE]). | `ck-launch-session startplasma-x11` from `.xsession` ([S-PORTS-KDE]). |
-| Cinnamon | No port. The upstream build definitions require PAM. The native back end of its window manager requires logind and udev. Ten components of the desktop are absent from the ports tree ([S-CINNAMON-REPO], [S-PORTS-TREE]). | Not applicable. |
+| Cinnamon | No port. The upstream build definitions require PAM. The native back end of its window manager requires logind and udev. The components of the desktop are absent from the ports tree: none of the twelve that were searched is a port (record of VT-039, section 10; [S-CINNAMON-REPO], [S-PORTS-TREE]). | Not applicable. |
 | COSMIC | No port. The desktop consists of about 30 component repositories and operates on Wayland only. The default features of its compositor, session, and greeter name systemd and logind, and the greeter requires PAM ([S-COSMIC-REPO]). | Not applicable. |
 
 ### 2.4 Memory and processor requirements

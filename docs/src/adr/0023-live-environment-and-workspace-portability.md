@@ -11,6 +11,7 @@
 | Decision gate | G0 |
 | Decision date | 2026-12-08 |
 | Conditions | None. |
+| Result of VT-039 | 2026-12-12: the standard kernel of OpenBSD 8.0 has no union or overlay filesystem. The sentence of fact 3 that the source tree contains none is too wide: the automounter `amd(8)` of the base system has a filesystem type "union", which shows several directories in one through links. It is not a writable layer over a read-only filesystem, so the conclusion of fact 3 is not affected. The type was not run (record of VT-039, section 10). |
 
 ## 1. Context
 

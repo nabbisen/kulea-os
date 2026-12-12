@@ -11,6 +11,7 @@
 | Decision gate | G0 |
 | Decision date | 2026-12-08 |
 | Conditions | None. VT-034 and VT-035 follow the decision (section 8). |
+| Result of VT-039 | 2026-12-12: the kernel of OpenBSD 8.0 has no driver for NVIDIA graphics devices, as fact 5 states. The X sets contain the X driver `nv` for NVIDIA devices, so the last sentence of fact 5 is not shown for such a computer: whether its display operates on the firmware frame buffer has not been observed. The limit to Tier 3 rests on the absence of kernel mode setting and is not affected (record of VT-039, section 10). |
 
 ## 1. Context
 

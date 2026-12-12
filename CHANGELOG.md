@@ -6,6 +6,16 @@ No kulea OS software has been released.
 
 ## Documentation baseline
 
+### 1.0.4 (2026-12-12)
+
+Corrections after an addition to validation task VT-039, which searched in OpenBSD 8.0 the 26 absences that the documents take from searches of whole trees (`validation/vt-039/record.md`, section 10). 24 hold, and 2 do not. They are made under RFC 001, section 14, with the approval of the project owner. No requirement and no decision is changed.
+
+- KOS-REQ-03 (1.0.2): the package set of OpenBSD 8.0 contains a library and a sign-in method for fingerprint readers; kulea OS does not provide sign-in with a fingerprint. For a computer whose only graphics device is an NVIDIA device, the X sets contain the X driver `nv`, and what the X server uses there has not been observed.
+- ADR-0003 and ADR-0023: the headers record the results. The base system has a union type in the automounter `amd(8)`, which is not a writable layer over a read-only filesystem.
+- ADR-0014: no applet in the ports tree selects or configures a network; two packages show the state of a wireless interface.
+- KOS-ARC-04 (1.0.3): the number of Cinnamon components that are absent from the ports tree is dropped, because no source names them.
+- KOS-REF-02 (1.0.2): the entries S-SRC-TREE and S-PORTS-TREE state the absences that were searched, with the terms.
+
 ### 1.0.3 (2026-12-12)
 
 Changes after validation tasks VT-032, which established the test rig and a build host on OpenBSD 8.0, and VT-044, which completed the base conformance test (`validation/vt-032/record.md`, sections 9 and 10; `validation/vt-044/record.md`, section 9). They are made under RFC 001, section 14, and RFC 002, section 14, with the approval of the project owner. The statement of no requirement is changed. Six acceptance items change, and one rule for the hosts that build is made stricter.

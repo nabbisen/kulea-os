@@ -3,9 +3,9 @@
 | Field | Value |
 |---|---|
 | Document ID | KOS-REQ-03 |
-| Version | 1.0.1 |
+| Version | 1.0.2 |
 | Status | Approved by the project owner on 2026-12-08 |
-| Date | 2026-12-09 |
+| Date | 2026-12-12 |
 
 ## 1. Purpose
 
@@ -68,7 +68,7 @@ The table states the highest tier for which each proposed platform is eligible a
 | Platform | Highest eligible tier | Determining facts at OpenBSD 8.0 | Source |
 |---|---|---|---|
 | amd64 computers with UEFI firmware and Intel or AMD integrated or discrete graphics | Tier 1 | Kernel mode setting drivers for Intel and AMD graphics are part of the kernel. OpenBSD provides base patches and updated binary packages for amd64. | [S-SRC-GENERIC-AMD64], [S-MAN-SYSPATCH], [S-MIR-STABLE-80] |
-| amd64 computers whose only graphics device is an NVIDIA device | Tier 3 | The kernel has no driver for NVIDIA graphics devices. The display operates on the firmware frame buffer without acceleration and without kernel mode setting. | [S-SRC-TREE], [S-MAN-EFIFB] |
+| amd64 computers whose only graphics device is an NVIDIA device | Tier 3 | The kernel has no driver for NVIDIA graphics devices, so the display has no kernel mode setting. The X sets contain the X driver `nv` for NVIDIA devices. Whether the X server uses it or the firmware frame buffer on such a computer, and with what acceleration, has not been observed (record of VT-039, section 10). | [S-SRC-TREE], [S-MAN-EFIFB] |
 | amd64 virtual machines | Tier 2 | The requirements for wireless networking, suspend, and battery do not apply to a virtual machine. `vmd(8)` guests have no graphical console (PC-14), so qualification uses hypervisors that provide one. | [S-OB-FAQ-VMM] |
 | arm64 Apple Silicon computers (M1 and M2 families listed by OpenBSD) | Tier 3 | OpenBSD does not provide updated binary packages for arm64 (PC-4). The graphics driver provides kernel mode setting without a driver for the graphics processor. A UEFI environment installed by a separate installer is a prerequisite (PC-15). The source tree contains no driver for the internal camera or the fingerprint sensor. The wireless driver's manual states that its firmware is outdated and contains known vulnerabilities. | [S-MIR-STABLE-80], [S-MAN-APLDRM], [S-SRC-TREE], [S-OB-ARM64], [S-MAN-BWFM] |
 | arm64 Raspberry Pi 4 Model B, Raspberry Pi 400, Compute Module 4 | Tier 3 | OpenBSD does not provide updated binary packages for arm64 (PC-4). The kernel configuration contains no graphics driver for these boards other than the firmware frame buffer, and no driver for onboard or HDMI audio. The onboard wireless adapter uses the driver whose manual states that its firmware is outdated and contains known vulnerabilities. | [S-MIR-STABLE-80], [S-SRC-GENERIC-ARM64], [S-MAN-SIMPLEFB], [S-MAN-BWFM] |
@@ -97,7 +97,7 @@ The following functions are not provided by the baseline release on any platform
 | Wireless networks with enterprise authentication (802.1X) | Not provided by the base system. A packaged supplicant is required. | [S-MAN-IFCONFIG], [S-PORTS-WPA-SUPPLICANT] |
 | 802.11ax operation | Basic 802.11ax support was added to the wireless stack in OpenBSD 7.9. The driver for current Intel adapters states that it supports none of the 802.11ax capabilities of the adapters, which therefore operate in 802.11ac mode or lower. | [S-OB-79], [S-MAN-IWX] |
 | USB4 and Thunderbolt device tunnelling | The host interface driver does not implement a connection manager. | [S-MAN-NHI] |
-| Fingerprint readers | The source tree contains no driver. | [S-SRC-TREE] |
+| Fingerprint readers | The base system contains no driver. The packages of OpenBSD 8.0 contain a library that drives fingerprint readers from user space and a sign-in method that uses it (`libfprint`, `fprintd`, `login_fingerprint`). Their operation has not been observed. kulea OS does not provide sign-in with a fingerprint: no requirement and no decision of the project uses these packages. | [S-SRC-TREE], [S-PORTS-TREE] |
 | NTFS with write access and exFAT in the kernel | Not part of the kernel of the baseline release. Its amd64 kernel contains read-only NTFS code, and its arm64 kernel contains none. NTFS is accessed with a packaged FUSE driver. exFAT is not supported in the default configuration (FR-FIL-004, ADR-0031). | [S-SRC-KERNCONF], [S-PORTS-FUSE] |
 
 ## 6. Reference machines
@@ -312,6 +312,7 @@ The table maps the qualification areas that the project evaluates to the require
 [S-OB-ARM64]: ../reference/sources.md#s-ob-arm64
 [S-OB-FAQ-VMM]: ../reference/sources.md#s-ob-faq-vmm
 [S-PORTS-FUSE]: ../reference/sources.md#s-ports-fuse
+[S-PORTS-TREE]: ../reference/sources.md#s-ports-tree
 [S-PORTS-WPA-SUPPLICANT]: ../reference/sources.md#s-ports-wpa-supplicant
 [S-SRC-GENERIC-AMD64]: ../reference/sources.md#s-src-generic-amd64
 [S-SRC-GENERIC-ARM64]: ../reference/sources.md#s-src-generic-arm64
