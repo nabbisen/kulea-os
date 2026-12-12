@@ -26,6 +26,9 @@
 #              without WANTLIB
 #   nomad      WP-10, item 4: the trial of Nomad, with the files of
 #              /tmp/rig-nomad.tar (review of H-001-05, section 7)
+#   dpb2       WP-8, second attempt (review of H-001-05, section 10.3): as dpb,
+#              with a diagnostic before dpb(1) and, when it shows the
+#              mode 0770 of /usr/obj, chmod 755 for this run
 #   dpb        WP-8: one attempt of a build directory made by proot(1) and a
 #              build of the variant "attempts" of the port in it by dpb(1),
 #              started as root, as dpb(1) prefers; the build repeats the
@@ -53,7 +56,7 @@ WRK=/usr/ports/pobj/vt032probe-1.0
 PKG=/usr/ports/packages/amd64/all/vt032probe-1.0.tgz
 MODE=$(cat /tmp/rig-mode 2>/dev/null)
 case $MODE in
-privsep | changed | missing | noprivsep | defects | escape | strict | checklib | dpb | nomad) echo "mode: $MODE" ;;
+privsep | changed | missing | noprivsep | defects | escape | strict | checklib | dpb | dpb2 | nomad) echo "mode: $MODE" ;;
 *)
 	echo "unknown mode"
 	echo "=== guest-build end 2"
@@ -321,6 +324,39 @@ dpb_attempt() {
 	ls -l $CHROOT/sbin/ping $CHROOT/usr/sbin/traceroute $CHROOT/usr/sbin/smtpctl \
 	    $CHROOT/dev/null 2>&1 | sed 's/^/  | /'
 	grep -E '^_p(build|fetch):' $CHROOT/etc/passwd | sed 's/^/  | /'
+	if [ -n "$DIAG" ]; then
+		# Review of H-001-05, section 10.3: the second attempt. Before dpb(1):
+		# the modes of the directories above the build directory, and a stat
+		# of the ports tree in it as _dpb, the account that dpb(1) works as.
+		step diag
+		echo "ls -ldn of the directories above and in the build directory:"
+		ls -ldn /usr /usr/obj $CHROOT $CHROOT/usr $CHROOT/usr/ports $CHROOT/usr/ports/logs 2>&1 | sed 's/^/  | /'
+		echo "accounts: $(id _dpb 2>&1); $(id _pbuild 2>&1); $(id _pfetch 2>&1)"
+		echo "group wobj: $(grep '^wobj:' /etc/group)"
+		om="$(stat -f '%Lp %u:%g' /usr/obj)"
+		echo "mode, owner and group of /usr/obj: $om"
+		if su -s /bin/sh _dpb -c "stat -f '%N %Lp %u:%g' $CHROOT/usr/ports" >/tmp/rig-stat.out 2>&1; then
+			ds=0
+		else
+			ds=$?
+		fi
+		echo "stat of $CHROOT/usr/ports as _dpb: status $ds: $(cat /tmp/rig-stat.out)"
+		if [ "$om" = "770 21:21" ] && [ $ds != 0 ]; then
+			echo "/usr/obj is 0770, owner and group 21:21, and _dpb cannot reach the ports tree: chmod 755 /usr/obj, for this run only"
+			chmod 755 /usr/obj
+			ls -ldn /usr/obj | sed 's/^/  | /'
+			if su -s /bin/sh _dpb -c "stat -f '%N %Lp %u:%g' $CHROOT/usr/ports" >/tmp/rig-stat.out 2>&1; then
+				ds=0
+			else
+				ds=$?
+			fi
+			echo "stat of $CHROOT/usr/ports as _dpb after the change: status $ds: $(cat /tmp/rig-stat.out)"
+			[ $ds = 0 ] || { echo "the change did not help: dpb is not run"; return 1; }
+		else
+			echo "the lines are not those that the review names: dpb is not run"
+			return 1
+		fi
+	fi
 	step dpb
 	tcpdump -l -n -e -ttt -i pflog0 >/tmp/rig-pflog.txt 2>&1 &
 	d1=$!
@@ -523,7 +559,8 @@ escape)
 nomad)
 	nomad_trial || status=1
 	;;
-dpb)
+dpb | dpb2)
+	[ "$MODE" = dpb2 ] && DIAG=1
 	setup privsep || status=1
 	if [ $status = 0 ]; then
 		rm -rf $PORT

@@ -8,7 +8,7 @@ usage: python3 validation/vt-032/96-build.py NAME MODE
          from its recorded disk state, which must be unchanged before and
          after the run (guests/NAME.state)
   MODE   privsep, changed, missing, noprivsep, defects, escape, strict,
-         checklib, dpb, or nomad (the trial of WP-10, item 4)
+         checklib, dpb, dpb2, or nomad (the trial of WP-10, item 4)
          (guest-build.sh)
 
 What the service of the rig offers for the run:
@@ -20,7 +20,7 @@ What the service of the rig offers for the run:
   - The port as a tar archive; for "defects" also two variants, each with
     one defect: "libs" without the line WANTLIB, and "extra" with a stray
     file Makefile.orig in the port directory; for "checklib" the variant
-    "libs"; for "dpb" the variant "attempts", whose build repeats the
+    "libs"; for "dpb" and "dpb2" the variant "attempts", whose build repeats the
     attempts of the review of H-001-05, section 3.2 (ATTEMPTS).
   - For "strict", the rule set of the task, pf-strict.conf.
   - For "nomad", the files of the directory nomad/ as nomad.tar; the
@@ -52,7 +52,7 @@ import rig  # noqa: E402  (procedure file beside this one)
 
 ROOT_PASSWORD = "rig-root-password"     # test account, as in install.conf
 MODES = ("privsep", "changed", "missing", "noprivsep", "defects", "escape", "strict",
-         "checklib", "dpb", "nomad")
+         "checklib", "dpb", "dpb2", "nomad")
 PORT = os.path.join(rig.HERE, "testport", "vt032probe")
 SERVED = os.path.join(rig.WORK, "served", "vt-032")
 DISTFILE = os.path.join(SERVED, "distfiles", "vt032probe-1.0.tar.gz")
@@ -275,7 +275,7 @@ def main():
             archives += [("port-libs.tar", without_wantlib), ("port-extra.tar", with_stray_file)]
         if mode == "checklib":
             archives += [("port-libs.tar", without_wantlib)]
-        if mode == "dpb":
+        if mode in ("dpb", "dpb2"):
             archives += [("port-attempts.tar", with_attempts)]
         for file, change in archives:
             port_archive(os.path.join(run, file), change)
@@ -304,7 +304,7 @@ def main():
                             "/tmp/rig-pf-strict.conf")
             stem = rig.deliver(g, os.path.join(rig.HERE, "guest-build.sh"))
             offset = rig.start_delivered(g, stem)
-            status, seen = follow(g, offset, 10800 if mode == "dpb" else 5400)
+            status, seen = follow(g, offset, 10800 if mode in ("dpb", "dpb2") else 5400)
             g.log(f"guest-build.sh ended with status {status}")
             for line in write_steps(run, seen):
                 g.log(line.replace("\t", "  "))
