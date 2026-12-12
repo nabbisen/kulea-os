@@ -1,6 +1,6 @@
 # RFC 003 — Desktop profile, session, toolkit, and privilege
 
-**Status.** Proposed
+**Status.** Accepted
 **Tracks.** The second group of Phase 1 (KOS-PMG-04, section 4.2): validation tasks VT-015, VT-013, VT-014, VT-017, and VT-012. The item that VT-032 left open: ADR-0019, section 8, item 2 (`vmd(8)`), in its functional part. Related decisions: ADR-0009 (Accepted); ADR-0006, ADR-0007, ADR-0008, ADR-0011, ADR-0016, ADR-0019, ADR-0024, ADR-0025, ADR-0028, ADR-0030, and ADR-0031 (Proposed).
 **Touches.** New directories under `validation/`, one for each task, and an addition to the record of VT-032. After the review of the records: the documents of section 14.
 
@@ -18,7 +18,7 @@ The decisions on the desktop at gate G1 wait for these tasks: the toolkit, the p
 
 The rig of VT-032 can install a guest, run an Xfce session in it, and operate a program through the accessibility interface. That is the base for this group.
 
-The record of VT-032 states that a `vmd(8)` guest is not shown to be adequate as a build host (O-68). On 2026-12-12 the architecture role found, with one start of a guest outside the rig, that `vmm(4)` attaches with a mode in a guest of this host when the virtualization extension and nested paging are passed to it. So the functional part of the question can be answered now.
+The record of VT-032 states that a `vmd(8)` guest is not shown to be adequate as a build host (O-68). On 2026-12-12 the architecture role found, with one start of a guest outside the rig, that `vmm(4)` attaches with a mode in a guest of this host when the virtualization extension and the paging feature that `vmm(4)` needs are passed to it. So the functional part of the question can be answered now.
 
 ## 3. Goals and non-goals
 
@@ -142,7 +142,7 @@ The Handoff H-003-04 defines a workload for the task: the programs that run, the
 
 ### 5.8 `vmd(8)` in a guest
 
-1. The guest definition of the rig gets one variant that passes the virtualization extension of the host and nested paging to the guest. The processor stays a model that QEMU defines. No other guest uses the variant.
+1. The guest definition of the rig gets one variant that passes the virtualization extension of the host, with its paging feature, to the guest. The processor stays a model that QEMU defines. No other guest uses the variant.
 2. In that guest, the build host of VT-032 is started, `vmd(8)` is enabled, and an inner guest with OpenBSD 8.0 is installed from the local copy.
 3. The rows of the addition are the needs of the table of O-68 in the record of VT-032, each observed in place of read, and one more: the inner guest builds the test port of VT-032 under the separate accounts with the network blocked.
 4. The inner guest reaches only the outer guest. The outer guest reaches only the service of the rig, as before.
@@ -226,3 +226,4 @@ A change to an Approved document is shown to the project owner before it is made
 | Date | Change |
 |---|---|
 | 2026-12-12 | Proposed. |
+| 2026-12-12 | Accepted by the project owner. Moved to `accepted/`. Sections 2 and 5.8: wording of the paging feature that `vmm(4)` needs. |

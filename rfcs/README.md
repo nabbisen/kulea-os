@@ -11,13 +11,13 @@ An RFC plans one unit of work of the kulea OS project. The lifecycle of RFCs, th
 
 ## Accepted
 
-None.
+| ID | Title | Covers | Handoffs |
+|----|-------|--------|----------|
+| 003 | [Desktop profile, session, toolkit, and privilege](./accepted/003-desktop-session-toolkit-and-privilege.md) | VT-015, VT-013, VT-014, VT-017, VT-012, and the item of VT-032 on `vmd(8)` | [handoffs](./handoffs/003-desktop-session-toolkit-and-privilege/README.md) |
 
 ## Proposed
 
-| ID | Title | Covers |
-|----|-------|--------|
-| 003 | [Desktop profile, session, toolkit, and privilege](./proposed/003-desktop-session-toolkit-and-privilege.md) | VT-015, VT-013, VT-014, VT-017, VT-012, and the item of VT-032 on `vmd(8)` |
+None.
 
 ## Implemented
 
