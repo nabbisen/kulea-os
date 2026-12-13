@@ -1,0 +1,18 @@
+# VT-032, H-003-01: /etc/rc.local of the inner guest, a setting of a test
+# guest, as the agent of the rig in the other guests. It retrieves the job of
+# this boot from the service and runs it. Nothing is run when the service
+# does not answer.
+n=0
+while [ $n -lt 60 ]; do
+	route -n show -inet | grep -q '^default' && break
+	sleep 1
+	n=$((n + 1))
+done
+if ftp -V -o /tmp/vmd-job-mode http://10.0.2.100/vmd/job-mode &&
+    ftp -V -o /tmp/vmd-job.sh http://10.0.2.100/vmd/job.sh; then
+	sh /tmp/vmd-job.sh
+else
+	echo "=== inner-job begin"
+	echo "no job retrieved"
+	echo "=== inner-job end 3"
+fi

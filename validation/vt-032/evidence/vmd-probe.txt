@@ -1,0 +1,45 @@
+The outer guest, stage probe (VT-032, H-003-01)
+
+Run vt032-build-vmd-probe-2: guest vt032-build.
+What the run checked:
+  base vt032-build.qcow2 d3124cf3576da284c9a186f30e5319272120023aa5b9fab84bc6a193b6a08e0e
+  disk state before the run: recorded vt032-build.qcow2 d3124cf3576da284c9a186f30e5319272120023aa5b9fab84bc6a193b6a08e0e
+  disk state before the run: recorded vt032-build.vars.fd 1ac493e4a3ec170062b069195f0910f3dbbab8e3dbfaec7df29d94c3ad2e2a74
+  base vt032-build.qcow2 d3124cf3576da284c9a186f30e5319272120023aa5b9fab84bc6a193b6a08e0e
+  disk state after the run: recorded vt032-build.qcow2 d3124cf3576da284c9a186f30e5319272120023aa5b9fab84bc6a193b6a08e0e
+  disk state after the run: recorded vt032-build.vars.fd 1ac493e4a3ec170062b069195f0910f3dbbab8e3dbfaec7df29d94c3ad2e2a74
+
+Durations of the steps in seconds (guest clock; rig clock without the
+pauses of the guard; pauses). They are figures of the guest under the rig.
+  step	guest seconds	rig seconds	pauses of the guard during the step
+  vmm	0	0	0
+  vmd	2	3	0
+
+Requests of the guest to the service of the rig (status, request):
+  200 GET /rig/vmd-mode HTTP/1.1
+  200 GET /rig/guest-vmd.sh HTTP/1.1
+
+Output of guest-vmd.sh (lines that show the processor are withheld):
+  | === guest-vmd begin
+  | mode: probe
+  | RIGSTEP vmm 1797080443
+  | --- vmm
+  | vmm(4) attached: yes
+  | mode reported by vmm(4): yes
+  | crw-------  1 root  wheel  10, 0 Dec 10 03:44 /dev/vmm
+  | RIGSTEP vmd 1797080443
+  | --- vmd
+  | vmd(ok)
+  | rcctl start vmd: status 0
+  | vmd(ok)
+  | rcctl check vmd: status 0
+  |    ID   PID VCPUS  MAXMEM  CURMEM     TTY        OWNER    STATE NAME
+  | vmctl status: status 1
+  | root     64169 /usr/sbin/vmd
+  | root     69597 vmd: priv (vmd)
+  | _vmd     62149 vmd: control (vmd)
+  | _vmd     93873 vmd: vmm (vmd)
+  | _vmd     74944 vmd: agentx (vmd)
+  | RIGSTEP end 1797080445
+  | --- end
+  | === guest-vmd end 0

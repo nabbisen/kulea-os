@@ -1,0 +1,160 @@
+The outer guest, stage firmware (VT-032, H-003-01)
+
+Run vt032-vmd-vmd-firmware-1: guest vt032-vmd.
+What the run checked:
+  base vt032-build.qcow2 d3124cf3576da284c9a186f30e5319272120023aa5b9fab84bc6a193b6a08e0e
+  disk state before the run: recorded vt032-vmd.qcow2 78ee150ba8c3a9f2745be6de57e0584e5aae5b25ddcc4dcd6306c7109597a0bd
+  disk state before the run: recorded vt032-vmd.vars.fd 7722fa3cffd615e6c3bf72f0b5569ec33f97fc83e39f33b12789f0454a90fd8a
+  disk state before the run: recorded vt032-vmd-second.qcow2 3f48e0b2ddd297dc11e113060653efc93a9b73869823690ab393ba81a7ce4683
+  base vt032-build.qcow2 d3124cf3576da284c9a186f30e5319272120023aa5b9fab84bc6a193b6a08e0e
+  disk state after the run: recorded vt032-vmd.qcow2 78ee150ba8c3a9f2745be6de57e0584e5aae5b25ddcc4dcd6306c7109597a0bd
+  disk state after the run: recorded vt032-vmd.vars.fd 7722fa3cffd615e6c3bf72f0b5569ec33f97fc83e39f33b12789f0454a90fd8a
+  disk state after the run: recorded vt032-vmd-second.qcow2 3f48e0b2ddd297dc11e113060653efc93a9b73869823690ab393ba81a7ce4683
+
+Durations of the steps in seconds (guest clock; rig clock without the
+pauses of the guard; pauses). They are figures of the guest under the rig.
+  step	guest seconds	rig seconds	pauses of the guard during the step
+
+Requests of the guest to the service of the rig (status, request):
+  200 GET /rig/vmd-mode HTTP/1.1
+  200 GET /rig/vmd-files.tar HTTP/1.1
+  200 GET /rig/guest-vmd.sh HTTP/1.1
+
+Output of guest-vmd.sh (lines that show the processor are withheld):
+  | === guest-vmd begin
+  | mode: firmware
+  | RIGSTEP rules of the packet filter 1797115098
+  | --- rules of the packet filter
+  | RIGSTEP the package and the key 1797115098
+  | --- the package and the key
+  | total 4424
+  | -rw-r--r--  1 root  wheel     2885 Dec 12 22:14 SHA256.sig
+  | -rw-r--r--  1 root  wheel  2238590 Dec 12 22:14 vmm-firmware-1.16.3p12.tgz
+  | -rw-r--r--  1 root  wheel  108 Oct  7 04:39 /etc/signify/openbsd-80-fw.pub
+  | total 5140
+  | -rw-r--r--  1 root  bin   50732 Oct  7 04:42 3c990
+  | -rw-r--r--  1 root  bin    1982 Oct  7 04:42 3c990-license
+  | -rw-r--r--  1 root  bin    5864 Oct  7 04:42 atu-at76c503-i3863-ext
+  | -rw-r--r--  1 root  bin   22072 Oct  7 04:42 atu-at76c503-i3863-int
+  | RIGSTEP start from the disk without the BIOS image 1797115098
+  | --- start from the disk without the BIOS image
+  | vmctl: vmm bios firmware file not found.
+  | vmctl start: status 1
+  |    ID   PID VCPUS  MAXMEM  CURMEM     TTY        OWNER    STATE NAME
+  |     1     -     2    1.0G       -       -         root  stopped inner
+  | stopping vm inner-disk: vm not found
+  | RIGSTEP refusal: a copy with one changed byte 1797115103
+  | --- refusal: a copy with one changed byte
+  | /vmd/fw-bad/vmm-firmware-1.16.3p12.tgz /vmd/fw/vmm-firmware-1.16.3p12.tgz differ: char 1001, line 19
+  | fw_update: add none; update none
+  | Checksum test for vmm-firmware-1.16.3p12.tgz failed.
+  | fw_update with the changed copy: status 0
+  | total 5140
+  | -rw-r--r--  1 root  bin   50732 Oct  7 04:42 3c990
+  | -rw-r--r--  1 root  bin    1982 Oct  7 04:42 3c990-license
+  | -rw-r--r--  1 root  bin    5864 Oct  7 04:42 atu-at76c503-i3863-ext
+  | -rw-r--r--  1 root  bin   22072 Oct  7 04:42 atu-at76c503-i3863-int
+  | RIGSTEP installation from the verified package 1797115104
+  | --- installation from the verified package
+  | fw_update: add vmm; update none
+  | fw_update: status 0
+  | total 21984
+  | -rw-r--r--  1 root  bin    50732 Oct  7 04:42 3c990
+  | -rw-r--r--  1 root  bin     1982 Oct  7 04:42 3c990-license
+  | -rw-r--r--  1 root  bin     5864 Oct  7 04:42 atu-at76c503-i3863-ext
+  | -rw-r--r--  1 root  bin    22072 Oct  7 04:42 atu-at76c503-i3863-int
+  | RIGSTEP start from the disk with the BIOS image 1797115104
+  | --- start from the disk with the BIOS image
+  | vmctl: started vm 2 successfully, tty /dev/ttyp0
+  | vmctl start: status 0
+  |    ID   PID VCPUS  MAXMEM  CURMEM     TTY        OWNER    STATE NAME
+  |     2 94499     2    1.0G    4.3M   ttyp0         root  running inner-disk
+  |     1     -     2    1.0G       -       -         root  stopped inner
+  | line '=== inner-job end' found after about 55 s
+  | stopping vm inner-disk: terminated vm 2
+  | vmctl stop -f -w: status 0
+  | RIGSTEP console of the inner guest 1797115162
+  | --- console of the inner guest
+  |     | openssl: generating iked ECDSA keys... done.
+  |     | ssh-keygen: generating new host keys: RSA ECDSA ED25519 MLDSA44-ED25519 
+  | [a value of the processor was withheld]
+  |     | starting early daemons: syslogd pflogd ntpd.
+  |     | starting RPC daemons:.
+  |     | savecore: no core dump
+  |     | checking quotas: done.
+  |     | kern.securelevel: 0 -> 1
+  |     | creating runtime link editor directory cache.
+  |     | preserving editor files.
+  |     | starting network daemons: smtpd sndiod.
+  |     | running rc.firsttime
+  |     | fw_update: add none; update none
+  |     | Checking for available binary patches...
+  |     | syspatch: Error retrieving http://10.0.2.100/pub/OpenBSD/syspatch/8.0/amd64/SHA256.sig: 404 Not Found
+  |     | === inner-job begin
+  |     | mode: info
+  |     | RIGSTEP processors and memory 1797115159
+  |     | --- processors and memory
+  |     | hw.ncpu=1
+  |     | hw.ncpuonline=1
+  |     | hw.physmem=1056952320
+  |     | hw.usermem=1056948224
+  |     | kern.version=(first line only)
+  |     | hw.ncpufound=2
+  |     | hw.smt=0
+  |     | kernel: GENERIC#82
+  |     | bios0 at mainbus0: SMBIOS rev. 2.4 @ 0xf1d10 (11 entries)
+  |     | bios0: vendor SeaBIOS version "1.16.3p12-OpenBSD-vmm" date 01/01/2011
+  |     | bios0: OpenBSD VMM
+  |     | acpi0 at bios0: ACPI 6.5
+  |     | acpi0: sleep states S5
+  |     | acpi0: tables DSDT FACP APIC
+  |     | acpi0: wakeup devices
+  |     | ioapic0 at mainbus0: apid 3 pa 0xfec00000, version 11, 24 pins
+  |     | cpu0 at mainbus0: apid 0 (boot processor)
+  | [a value of the processor was withheld]
+  |     | RIGSTEP disks 1797115159
+  |     | --- disks
+  |     | hw.disknames=sd0:e60d425ed3ba282b
+  |     | # /dev/rsd0c:
+  |     | type: SCSI
+  |     | disk: SCSI disk
+  |     | label: Block Device    
+  |     | duid: e60d425ed3ba282b
+  |     | flags:
+  |     | bytes/sector: 512
+  |     | sectors/track: 63
+  |     | tracks/cylinder: 255
+  |     | sectors/cylinder: 16065
+  |     | cylinders: 2610
+  |     | total sectors: 41943040
+  |     | RIGSTEP network 1797115159
+  |     | --- network
+  |     | vio0: flags=4808b43<UP,BROADCAST,RUNNING,PROMISC,ALLMULTI,SIMPLEX,MULTICAST,AUTOCONF4> mtu 1500
+  |     | 	index 1 priority 0 llprio 3
+  |     | 	groups: egress
+  |     | 	media: Ethernet autoselect
+  |     | 	status: active
+  |     | 	inet 100.64.2.3 netmask 0xfffffffe
+  |     | Routing tables
+  |     | Internet:
+  |     | Destination        Gateway            Flags   Refs      Use   Mtu  Prio Iface
+  |     | default            100.64.2.2         UGS        1        4     -     8 vio0 
+  |     | 224/4              127.0.0.1          URS        0        0 32768     8 lo0  
+  |     | 100.64.2.2/31      100.64.2.3         UCn        1        0     -     4 vio0 
+  |     | 100.64.2.2         fe:e1:ba:d0:0b:ab  UHLch      2        9     -     3 vio0 
+  |     | nameserver 100.64.2.2 # resolvd: vio0
+  |     | lookup file bind
+  |     | RIGSTEP console 1797115159
+  |     | --- console
+  |     | console	"/usr/libexec/getty std.9600"	vt220	off secure
+  |     | tty00	"/usr/libexec/getty std.115200"	vt220	 on secure
+  |     | stty com0 115200
+  |     | set tty com0
+  |     | RIGSTEP end 1797115159
+  |     | --- end
+  |     | === inner-job end 0
+  |     | starting local daemons: cron.
+  |     | Sat Dec 12 22:39:19 UTC 2026
+  | RIGSTEP end 1797115162
+  | --- end
+  | === guest-vmd end 0

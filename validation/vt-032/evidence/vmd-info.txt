@@ -1,0 +1,142 @@
+The outer guest, stage info (VT-032, H-003-01)
+
+Run vt032-vmd-vmd-info-3: guest vt032-vmd.
+What the run checked:
+  base vt032-build.qcow2 d3124cf3576da284c9a186f30e5319272120023aa5b9fab84bc6a193b6a08e0e
+  disk state before the run: recorded vt032-vmd.qcow2 78ee150ba8c3a9f2745be6de57e0584e5aae5b25ddcc4dcd6306c7109597a0bd
+  disk state before the run: recorded vt032-vmd.vars.fd 7722fa3cffd615e6c3bf72f0b5569ec33f97fc83e39f33b12789f0454a90fd8a
+  disk state before the run: recorded vt032-vmd-second.qcow2 3f48e0b2ddd297dc11e113060653efc93a9b73869823690ab393ba81a7ce4683
+  base vt032-build.qcow2 d3124cf3576da284c9a186f30e5319272120023aa5b9fab84bc6a193b6a08e0e
+  disk state after the run: recorded vt032-vmd.qcow2 78ee150ba8c3a9f2745be6de57e0584e5aae5b25ddcc4dcd6306c7109597a0bd
+  disk state after the run: recorded vt032-vmd.vars.fd 7722fa3cffd615e6c3bf72f0b5569ec33f97fc83e39f33b12789f0454a90fd8a
+  disk state after the run: recorded vt032-vmd-second.qcow2 3f48e0b2ddd297dc11e113060653efc93a9b73869823690ab393ba81a7ce4683
+
+Durations of the steps in seconds (guest clock; rig clock without the
+pauses of the guard; pauses). They are figures of the guest under the rig.
+  step	guest seconds	rig seconds	pauses of the guard during the step
+  start	2	2	0
+  job	73	73	0
+
+Requests of the guest to the service of the rig (status, request):
+  200 GET /rig/vmd-mode HTTP/1.1
+  200 GET /rig/vmd-files.tar HTTP/1.1
+  200 GET /rig/guest-vmd.sh HTTP/1.1
+
+Output of guest-vmd.sh (lines that show the processor are withheld):
+  | === guest-vmd begin
+  | mode: info
+  | RIGSTEP rules of the packet filter 1797114865
+  | --- rules of the packet filter
+  | RIGSTEP start 1797114865
+  | --- start
+  | vmctl: started vm 1 successfully, tty /dev/ttyp0
+  | vmctl start: status 0
+  |    ID   PID VCPUS  MAXMEM  CURMEM     TTY        OWNER    STATE NAME
+  |     1 10222     2    1.0G   72.1M   ttyp0         root  running inner
+  | console of inner: /dev/ttyp0, stored in /vmd/console-info.log by cat, pid 52728
+  | RIGSTEP job 1797114867
+  | --- job
+  | stopping vm inner: terminated vm 1
+  | vmctl stop -f -w: status 0
+  | RIGSTEP console of the inner guest 1797114940
+  | --- console of the inner guest
+  |     | com0 at isa0 port 0x3f8/8 irq 4: ns8250, no fifo
+  |     | com0: console
+  |     | enable mbufs in high memory
+  |     | vscsi0 at root
+  |     | scsibus2 at vscsi0: 256 targets
+  |     | softraid0 at root
+  |     | scsibus3 at softraid0: 256 targets
+  |     | root on sd0a (e60d425ed3ba282b.a) swap on sd0b dump on sd0b
+  |     | Automatic boot in progress: starting file system checks.
+  |     | /dev/sd0a (e60d425ed3ba282b.a): file system is clean; not checking
+  |     | /dev/sd0k (e60d425ed3ba282b.k): file system is clean; not checking
+  |     | /dev/sd0d (e60d425ed3ba282b.d): file system is clean; not checking
+  |     | /dev/sd0f (e60d425ed3ba282b.f): file system is clean; not checking
+  |     | /dev/sd0g (e60d425ed3ba282b.g): file system is clean; not checking
+  |     | /dev/sd0h (e60d425ed3ba282b.h): file system is clean; not checking
+  |     | /dev/sd0j (e60d425ed3ba282b.j): file system is clean; not checking
+  |     | /dev/sd0i (e60d425ed3ba282b.i): file system is clean; not checking
+  |     | /dev/sd0e (e60d425ed3ba282b.e): file system is clean; not checking
+  |     | pf enabled
+  |     | clearing /tmp
+  |     | starting network
+  |     | reordering: ld.so libc libcrypto ssh-agent smtpd-ca smtpd-control smtpd-dispatcher smtpd-lka smtpd-queue smtpd-scheduler sshd-auth sshd-session httpd smtpd sshd.
+  |     | openssl: generating isakmpd RSA keys... done.
+  |     | openssl: generating iked ECDSA keys... done.
+  |     | ssh-keygen: generating new host keys: RSA ECDSA ED25519 MLDSA44-ED25519 
+  | [a value of the processor was withheld]
+  |     | starting early daemons: syslogd pflogd ntpd.
+  |     | starting RPC daemons:.
+  |     | savecore: no core dump
+  |     | checking quotas: done.
+  |     | kern.securelevel: 0 -> 1
+  |     | creating runtime link editor directory cache.
+  |     | preserving editor files.
+  |     | starting network daemons: smtpd sndiod.
+  |     | running rc.firsttime
+  |     | fw_update: add none; update none
+  |     | Checking for available binary patches...
+  |     | syspatch: Error retrieving http://10.0.2.100/pub/OpenBSD/syspatch/8.0/amd64/SHA256.sig: 404 Not Found
+  |     | === inner-job begin
+  |     | mode: info
+  |     | RIGSTEP processors and memory 1797114921
+  |     | --- processors and memory
+  |     | hw.ncpu=1
+  |     | hw.ncpuonline=1
+  |     | hw.physmem=1056964608
+  |     | hw.usermem=1056960512
+  |     | kern.version=(first line only)
+  |     | hw.ncpufound=1
+  |     | hw.smt=0
+  |     | kernel: GENERIC.MP#84
+  |     | bios0 at mainbus0
+  |     | acpi0 at bios0: no FADT
+  |     | cpu0 at mainbus0: (uniprocessor)
+  | [a value of the processor was withheld]
+  |     | RIGSTEP disks 1797114921
+  |     | --- disks
+  |     | hw.disknames=sd0:e60d425ed3ba282b
+  |     | # /dev/rsd0c:
+  |     | type: SCSI
+  |     | disk: SCSI disk
+  |     | label: Block Device    
+  |     | duid: e60d425ed3ba282b
+  |     | flags:
+  |     | bytes/sector: 512
+  |     | sectors/track: 63
+  |     | tracks/cylinder: 255
+  |     | sectors/cylinder: 16065
+  |     | cylinders: 2610
+  |     | total sectors: 41943040
+  |     | RIGSTEP network 1797114922
+  |     | --- network
+  |     | vio0: flags=4808b43<UP,BROADCAST,RUNNING,PROMISC,ALLMULTI,SIMPLEX,MULTICAST,AUTOCONF4> mtu 1500
+  |     | 	index 1 priority 0 llprio 3
+  |     | 	groups: egress
+  |     | 	media: Ethernet autoselect
+  |     | 	status: active
+  |     | 	inet 100.64.1.3 netmask 0xfffffffe
+  |     | Routing tables
+  |     | Internet:
+  |     | Destination        Gateway            Flags   Refs      Use   Mtu  Prio Iface
+  |     | default            100.64.1.2         UGS        1        4     -     8 vio0 
+  |     | 224/4              127.0.0.1          URS        0        0 32768     8 lo0  
+  |     | 100.64.1.2/31      100.64.1.3         UCn        1        0     -     4 vio0 
+  |     | 100.64.1.2         fe:e1:ba:d0:22:2a  UHLch      2        9     -     3 vio0 
+  |     | nameserver 100.64.1.2 # resolvd: vio0
+  |     | lookup file bind
+  |     | RIGSTEP console 1797114922
+  |     | --- console
+  |     | console	"/usr/libexec/getty std.9600"	vt220	off secure
+  |     | tty00	"/usr/libexec/getty std.115200"	vt220	 on secure
+  |     | stty com0 115200
+  |     | set tty com0
+  |     | RIGSTEP end 1797114922
+  |     | --- end
+  |     | === inner-job end 0
+  |     | starting local daemons: cron.
+  |     | S
+  | RIGSTEP end 1797114940
+  | --- end
+  | === guest-vmd end 0

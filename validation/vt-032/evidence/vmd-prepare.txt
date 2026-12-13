@@ -1,0 +1,112 @@
+The outer guest, stage prepare (VT-032, H-003-01)
+
+Run vt032-vmd-vmd-prepare-3: guest vt032-vmd.
+What the run checked:
+  base vt032-build.qcow2 d3124cf3576da284c9a186f30e5319272120023aa5b9fab84bc6a193b6a08e0e
+  disk state before the run: recorded vt032-vmd.qcow2 27c0066e0b98aa166ffc3c1f0ed8183881a5a816f41e78c2910c1d90e892570a
+  disk state before the run: recorded vt032-vmd.vars.fd 1ac493e4a3ec170062b069195f0910f3dbbab8e3dbfaec7df29d94c3ad2e2a74
+  disk state before the run: recorded vt032-vmd-second.qcow2 04082b5e0bf83aa59cde7b5bb9328d9707bb1e6389bbf5bc824ed23111cb225e
+  offered: the verified files of the release, the firmware package, the test port
+  base vt032-build.qcow2 d3124cf3576da284c9a186f30e5319272120023aa5b9fab84bc6a193b6a08e0e
+  disk state after the run, recorded: recorded vt032-vmd.qcow2 4a03c67ef6ccebfe7955f772680d36dfa4f06359dabc3de9138f27477a062594
+  disk state after the run, recorded: recorded vt032-vmd.vars.fd f8afd47b55e1e07f5d6848072126dacae5122ac75608514a7aa547f995b3cfce
+  disk state after the run, recorded: recorded vt032-vmd-second.qcow2 558558bb52f7c0f554d5e00676c32086e6d41d7463ec526a85c971b18a0d3c5c
+
+Durations of the steps in seconds (guest clock; rig clock without the
+pauses of the guard; pauses). They are figures of the guest under the rig.
+  step	guest seconds	rig seconds	pauses of the guard during the step
+  verification	3	2	0
+  configuration	2	3	0
+
+Requests of the guest to the service of the rig (status, request):
+  200 GET /rig/vmd-mode HTTP/1.1
+  200 GET /rig/vmd-files.tar HTTP/1.1
+  200 GET /rig/guest-vmd.sh HTTP/1.1
+  200 GET /pub/OpenBSD/8.0/amd64/bsd HTTP/1.1
+  200 GET /pub/OpenBSD/8.0/amd64/bsd.mp HTTP/1.1
+  200 GET /pub/OpenBSD/8.0/amd64/bsd.rd HTTP/1.1
+  200 GET /pub/OpenBSD/8.0/amd64/base80.tgz HTTP/1.1
+  200 GET /pub/OpenBSD/8.0/amd64/comp80.tgz HTTP/1.1
+  200 GET /pub/OpenBSD/8.0/amd64/man80.tgz HTTP/1.1
+  200 GET /pub/OpenBSD/8.0/amd64/BUILDINFO HTTP/1.1
+  200 GET /pub/OpenBSD/8.0/amd64/SHA256.sig HTTP/1.1
+  200 GET /pub/OpenBSD/8.0/SHA256.sig HTTP/1.1
+  200 GET /pub/OpenBSD/8.0/ports.tar.gz HTTP/1.1
+  200 GET /vt-032/probe.txt HTTP/1.1
+  200 GET /vt-032/distfiles/vt032probe-1.0.tar.gz HTTP/1.1
+  200 GET /rig/port.tar HTTP/1.1
+  200 GET /rig/guest-build.sh HTTP/1.1
+  200 GET /rig/guest-ports.sh HTTP/1.1
+  200 GET /rig/build-mode HTTP/1.1
+  200 GET /firmware/8.0/SHA256.sig HTTP/1.1
+  200 GET /firmware/8.0/vmm-firmware-1.16.3p12.tgz HTTP/1.1
+
+Output of guest-vmd.sh (lines that show the processor are withheld):
+  | === guest-vmd begin
+  | mode: prepare
+  | RIGSTEP second disk 1797113677
+  | --- second disk
+  | hw.disknames=sd0:c2a570b48af14701,sd1:
+  | # /dev/rsd1c:
+  | type: SCSI
+  | disk: SCSI disk
+  | label: Block Device    
+  | duid: db63957ddff66a15
+  | flags:
+  | bytes/sector: 512
+  | sectors/track: 63
+  | tracks/cylinder: 255
+  | sectors/cylinder: 16065
+  | cylinders: 5221
+  | total sectors: 83886080
+  |   a:         83886016               64  4.2BSD   2048 16384     1 
+  | /dev/rsd1a: 40960.0MB in 83886016 sectors of 512 bytes
+  | 203 cylinder groups of 202.50MB, 12960 blocks, 25920 inodes each
+  | Filesystem  1K-blocks      Used     Avail Capacity  Mounted on
+  | /dev/sd1a    40620988         2  38589938     1%    /vmd
+  | RIGSTEP files of the inner guests 1797113677
+  | --- files of the inner guests
+  | RIGSTEP verification 1797113679
+  | --- verification
+  | key: /etc/signify/openbsd-80-base.pub, RWSMSt0erHTctUxq2JDAgQRo64ztikp8JvQeiSPte3NZ0Geou0TkTEiE
+  | Signature Verified
+  | BUILDINFO: OK
+  | base80.tgz: OK
+  | bsd: OK
+  | bsd.mp: OK
+  | bsd.rd: OK
+  | comp80.tgz: OK
+  | man80.tgz: OK
+  | Signature Verified
+  | ports.tar.gz: OK
+  | RIGSTEP files of the build 1797113682
+  | --- files of the build
+  | RIGSTEP firmware package 1797113682
+  | --- firmware package
+  | total 4424
+  | -rw-r--r--  1 root  wheel     2885 Dec 12 22:14 SHA256.sig
+  | -rw-r--r--  1 root  wheel  2238590 Dec 12 22:14 vmm-firmware-1.16.3p12.tgz
+  | 783250	/vmd
+  | RIGSTEP disk of the inner guest 1797113682
+  | --- disk of the inner guest
+  | vmctl: raw imagefile created
+  | vmctl create: status 0
+  | 96 -rw-------  1 root  wheel  21474836480 Dec 12 22:14 /vmd/inner.raw
+  | RIGSTEP configuration 1797113682
+  | --- configuration
+  | configuration OK
+  | vm.conf checked
+  | configuration OK
+  | pf rules checked
+  | httpd(ok)
+  | rcctl start httpd: status 0
+  | vmd(ok)
+  | rcctl restart vmd: status 0
+  | System hostname = inner
+  | Password for root = rig-root-password
+  | Change the default console to com0 = yes
+  |    ID   PID VCPUS  MAXMEM  CURMEM     TTY        OWNER    STATE NAME
+  |     1     -     2    1.0G       -       -         root  stopped inner
+  | RIGSTEP end 1797113684
+  | --- end
+  | === guest-vmd end 0
