@@ -5,7 +5,7 @@
 # line of the guest is written. It prints the complete command line before
 # it starts QEMU.
 #
-# usage: sh validation/vt-032/30-guest.sh RUNDIR DISK [install] [snapshot] [transfer] [audio-out] [second-disk] [writethrough] [raw]
+# usage: sh validation/vt-032/30-guest.sh RUNDIR DISK [install] [snapshot] [transfer] [audio-out] [second-disk] [writethrough] [raw] [nested]
 #
 #   RUNDIR    directory for the control socket and the logs of this run
 #   DISK      image of the target disk (qcow2, or raw with the option raw)
@@ -26,6 +26,15 @@
 #             inference of the review, QEMU takes the write cache from the
 #             flush feature that vioblk(4) accepts, so the option has no
 #             effect with this guest
+#   nested    the guest may run guests of its own (H-003-01, WP-1). Only the
+#             processor argument differs: the guest receives the
+#             virtualization extension that the host offers and its paging
+#             feature, which the guest needs for vmm(4) of OpenBSD: "vmx" and
+#             "ept" of one kind of processor, or "svm" and "npt" of the
+#             other. The printed command line does not say which: it shows a
+#             marker instead. The argument is written to nested-cpu.private
+#             in RUNDIR, which stays in the work area. The processor of the
+#             host is not passed on as it is.
 #   raw       the target disk is a raw image (format=raw). A removal of
 #             power by the end of the QEMU process keeps every write that
 #             the guest completed only with a raw image (record, O-46)
@@ -55,7 +64,7 @@
 
 . validation/vt-032/lib.sh
 
-[ $# -ge 2 ] || die "usage: 30-guest.sh RUNDIR DISK [install] [snapshot] [transfer] [audio-out] [second-disk] [writethrough] [raw]"
+[ $# -ge 2 ] || die "usage: 30-guest.sh RUNDIR DISK [install] [snapshot] [transfer] [audio-out] [second-disk] [writethrough] [raw] [nested]"
 run=$1
 disk=$2
 shift 2
@@ -98,6 +107,7 @@ second=no
 cache=
 format=qcow2
 audiodev=none,id=audio
+nested=no
 for opt in "$@"; do
 	case $opt in
 	install) install=yes ;;
@@ -107,9 +117,36 @@ for opt in "$@"; do
 	second-disk) second=yes ;;
 	writethrough) cache=,cache=writethrough ;;
 	raw) format=raw ;;
+	nested) nested=yes ;;
 	*) die "unknown option $opt" ;;
 	esac
 done
+
+# The processor. With "nested", the model stays qemu64 and gets the
+# virtualization extension that the host offers, with its paging feature.
+# The feature flags of the host are read here and are not printed.
+cpu=qemu64,svm=off
+cpu_shown=$cpu
+if [ "$nested" = yes ]; then
+	flags=$(sed -n 's/^flags[[:space:]]*: //p' /proc/cpuinfo | sed -n 1p)
+	# What the guest kernel needs to set its mode (identcpu.c,
+	# cpu_check_vmm_cap): of one kind of host, the paging feature and the
+	# unrestricted guest with the secondary controls; of the other, the
+	# nested paging and the saving of the next instruction pointer.
+	case " $flags " in
+	*" vmx "*) cpu=qemu64,vmx=on,vmx-secondary-ctls=on,vmx-ept=on,vmx-unrestricted-guest=on
+		need=" ept " ;;
+	*" svm "*) cpu=qemu64,svm=on,npt=on,nrip-save=on
+		need=" npt " ;;
+	*) die "the host offers no virtualization extension to pass on" ;;
+	esac
+	case " $flags " in
+	*"$need"*) ;;
+	*) die "the host offers no paging feature to pass on" ;;
+	esac
+	cpu_shown="qemu64,<virtualization extension and paging feature withheld>"
+	printf '%s\n' "$cpu" > "$run/nested-cpu.private"
+fi
 
 # The guest reaches one address only: 10.0.2.100, port 80, which is answered
 # by serve.py with the files of $SERVED. "restrict=on" blocks every other
@@ -122,7 +159,7 @@ set -- \
     -name kulea-vt032 \
     -nodefaults -no-user-config \
     -machine q35,accel=kvm,i8042=off \
-    -cpu qemu64,svm=off -smp 2 -m "$MEMORY" \
+    -cpu "$cpu" -smp 2 -m "$MEMORY" \
     -rtc base=utc \
     -drive "if=pflash,unit=0,format=raw,readonly=on,file=$FW_CODE" \
     -drive "if=pflash,unit=1,format=raw,file=$FW_VARS" \
@@ -208,7 +245,7 @@ if [ "$snapshot" = yes ]; then
 fi
 
 echo "command line, one argument on each line:"
-printf '  %s\n' qemu-system-x86_64 "$@"
+printf '  %s\n' qemu-system-x86_64 "$@" | sed "s|^  $cpu\$|  $cpu_shown|"
 
 # The temporary files of "snapshot" stay in the directory of the run.
 TMPDIR=$run exec qemu-system-x86_64 "$@"

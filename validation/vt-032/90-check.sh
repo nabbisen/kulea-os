@@ -73,6 +73,27 @@ if [ -n "$hits" ]; then
 	found=1
 fi
 
+# Evidence of the addition H-003-01 (vmd(8) in a guest): no name of a
+# virtualization extension, of a paging mode, or of the mode that vmm(4)
+# reports, and no line of the kernel messages that lists the features of a
+# processor, and no fingerprint of a key (RFC 003, section 7, item 6, and
+# RFC 002, section 7; H-003-01, WP-7). The procedure that
+# copies the evidence out of the work area replaces such a line by a marker.
+# The text of the record and of the procedure files may name the
+# alternatives side by side; only the evidence files vmd-*.txt are searched.
+status=0
+hits=$(grep -rIilE --include='vmd-*' -e '(^|[^[:alpha:]])(vmx|svm|ept|npt|rvi|vt-x|amd-v)([^[:alpha:]]|$)|nested paging|extended page|rapid virtuali[sz]ation|hardware-assisted|^[[:space:]|]*cpu[0-9]+[[:space:]]*:|vmm0 at|SHA256:[A-Za-z0-9+/]{20,}' \
+    -- validation/vt-032/evidence) || status=$?
+if [ "$status" -gt 1 ]; then
+	echo "error: a file under validation/ could not be read"
+	exit 2
+fi
+if [ -n "$hits" ]; then
+	echo "a name of a virtualization feature, or a line of processor features, occurs in:"
+	printf '%s\n' "$hits" | sed 's/^/  /'
+	found=1
+fi
+
 # Large files and artifacts.
 large=$(find validation -type f -size +1024k)
 foreign=$(find validation \( -name '*.img' -o -name '*.iso' -o -name '*.tgz' \
