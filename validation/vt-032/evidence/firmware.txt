@@ -1,0 +1,12 @@
+The firmware package of vmd(8) (VT-032, H-003-01, WP-3)
+
+Retrieved on 2026-12-12 by the host over HTTPS from the firmware server that
+fw_update(8) of the release names, with the agreement of the project owner of
+2026-12-12. Two files of the directory of OpenBSD 8.0; no other file. Both are in the
+local copy, in a directory of their own, and not in the repository.
+The signed list verifies with the firmware key of the release sources, and the
+package matches it (signify -V, signify -C).
+
+file	size in bytes	SHA-256
+SHA256.sig	2885	e9034388445eba183e598e79298cb8cf2497c74e0ec69e690f03a07059bc810b
+vmm-firmware-1.16.3p12.tgz	2238590	a99d495eb7d0b556397bea8a60406254c5c8fbfd41015d790ad0130093808d73
