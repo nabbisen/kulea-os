@@ -5,7 +5,7 @@
 # line of the guest is written. It prints the complete command line before
 # it starts QEMU.
 #
-# usage: sh validation/vt-032/30-guest.sh RUNDIR DISK [install] [snapshot] [transfer] [audio-out] [second-disk] [writethrough] [raw] [nested]
+# usage: sh validation/vt-032/30-guest.sh RUNDIR DISK [install] [snapshot] [transfer] [audio-out] [second-disk] [writethrough] [raw] [nested] [keep]
 #
 #   RUNDIR    directory for the control socket and the logs of this run
 #   DISK      image of the target disk (qcow2, or raw with the option raw)
@@ -38,6 +38,10 @@
 #   raw       the target disk is a raw image (format=raw). A removal of
 #             power by the end of the QEMU process keeps every write that
 #             the guest completed only with a raw image (record, O-46)
+#   keep      QEMU stays when the guest powers off (-no-shutdown): the
+#             process is stopped with the event SHUTDOWN, and a reset over
+#             the control socket starts the guest again, with the same disk
+#             state, also with "snapshot" (H-003-03, WP-1: hibernation)
 #
 # environment:
 #   KULEA_FW_CODE     firmware image, when it is not at the path below
@@ -64,7 +68,7 @@
 
 . validation/vt-032/lib.sh
 
-[ $# -ge 2 ] || die "usage: 30-guest.sh RUNDIR DISK [install] [snapshot] [transfer] [audio-out] [second-disk] [writethrough] [raw] [nested]"
+[ $# -ge 2 ] || die "usage: 30-guest.sh RUNDIR DISK [install] [snapshot] [transfer] [audio-out] [second-disk] [writethrough] [raw] [nested] [keep]"
 run=$1
 disk=$2
 shift 2
@@ -108,6 +112,7 @@ cache=
 format=qcow2
 audiodev=none,id=audio
 nested=no
+keep=no
 for opt in "$@"; do
 	case $opt in
 	install) install=yes ;;
@@ -118,6 +123,7 @@ for opt in "$@"; do
 	writethrough) cache=,cache=writethrough ;;
 	raw) format=raw ;;
 	nested) nested=yes ;;
+	keep) keep=yes ;;
 	*) die "unknown option $opt" ;;
 	esac
 done
@@ -242,6 +248,9 @@ fi
 
 if [ "$snapshot" = yes ]; then
 	set -- "$@" -snapshot
+fi
+if [ "$keep" = yes ]; then
+	set -- "$@" -no-shutdown
 fi
 
 echo "command line, one argument on each line:"
