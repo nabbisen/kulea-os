@@ -1,0 +1,97 @@
+#!/bin/sh
+# VT-013, row N-1: test in the session. usage: sh test.sh OUTDIR
+# The host chooses the entry of the list "Log notifications" in the settings
+# dialog with the pointer. Then one notification with the default period of
+# the popup; the log is read 6 s after it and 15 s after the popup has closed.
+out=$1
+R=$out/n1.txt
+py=$(command -v python3 || command -v python3.14)
+say() { echo "$@" >>"$R"; }
+hostcall() {
+	touch "$out/signal-$1"
+	n=0
+	while [ ! -f "$out/ack-$1" ] && [ "$n" -lt 100 ]; do sleep 1; n=$((n + 1)); done
+}
+rows() {
+	"$py" - "$HOME/.cache/xfce4/notifyd/log.sqlite" <<'PY'
+import sqlite3, sys
+c = sqlite3.connect(sys.argv[1])
+print(c.execute("select count(*) from notifications").fetchone()[0])
+for row in c.execute("select * from notifications"):
+    print("  row", [str(v)[:50] for v in row])
+PY
+}
+logcalls() {
+	for m in "HasUnread" "GetAppIdCounts" "List '' 10 false"; do
+		say "org.xfce.Notifyd.Log.$m:"
+		eval "gdbus call --session --dest org.freedesktop.Notifications --object-path /org/xfce/Notifyd --method org.xfce.Notifyd.Log.$m" 2>&1 | cut -c1-400 >>"$R"
+	done
+}
+windows() { xwininfo -root -tree | awk '/0x[0-9a-f]+/{print $1}' | sort; }
+
+n=0
+until pgrep -x xfce4-notifyd >/dev/null && pgrep -x xfce4-panel >/dev/null || [ "$n" -ge 120 ]; do sleep 1; n=$((n + 1)); done
+sleep 15
+say "$(date '+%T') the settings of the service before:"
+xfconf-query -c xfce4-notifyd -l -v >>"$R" 2>&1
+xfce4-notifyd-config >/dev/null 2>&1 &
+dialog=$!
+sleep 8
+hostcall click-logtab
+sleep 2
+hostcall capture-n1-logtab
+hostcall click-logcombo
+sleep 2
+hostcall capture-n1-list
+hostcall click-always
+sleep 2
+hostcall capture-n1-chosen
+hostcall click-close
+sleep 2
+kill "$dialog" 2>/dev/null
+say "$(date '+%T') the settings of the service after the choice:"
+xfconf-query -c xfce4-notifyd -l -v >>"$R" 2>&1
+say "the file of the user:"
+grep -E "log" "$HOME/.config/xfce4/xfconf/xfce-perchannel-xml/xfce4-notifyd.xml" >>"$R" 2>&1
+say "rows in the log before the notification: $(rows)"
+
+windows >"$out/w0"
+say "$(date '+%T') notify-send (default period of the popup)"
+notify-send "VT-013 N-1" "a displayed notification" >>"$R" 2>&1
+say "status $?"
+sleep 1
+windows >"$out/w1"
+popup=
+for w in $(comm -13 "$out/w0" "$out/w1"); do
+	s=$(xwininfo -id "$w" 2>/dev/null)
+	case $s in *"IsViewable"*) ;; *) continue ;; esac
+	case $s in *"Width: 1
+"*) continue ;; esac
+	popup="$popup $w"
+done
+say "windows of the popup:$popup"
+sleep 3
+hostcall capture-n1-popup
+sleep 2
+say "$(date '+%T') rows 6 s after the notification: $(rows)"
+logcalls
+n=0
+while [ "$n" -lt 240 ]; do
+	left=
+	for w in $popup; do xwininfo -id "$w" >/dev/null 2>&1 && left="$left $w"; done
+	[ -z "$left" ] && break
+	sleep 0.5
+	n=$((n + 1))
+done
+say "$(date '+%T') the windows of the popup are gone (after $n further readings of 0.5 s; left:$left)"
+sleep 15
+say "$(date '+%T') rows 15 s after the popup closed: $(rows)"
+logcalls
+say "the plugin of the panel (a click on the bell), what it shows:"
+hostcall panel-click-bell
+sleep 2
+hostcall capture-n1-bell
+"$py" "$HOME/.rig/in/t-dialog.py" "$out/bell.txt" >>"$R" 2>&1
+hostcall close-menu-bell
+rm -f "$out/w0" "$out/w1"
+say "$(date '+%T') the end of the test"
