@@ -212,3 +212,13 @@ Write the question at the top of the review request, with: what you were doing, 
 3. **Do not push.** The architecture role reviews the local commits and pushes after it has accepted them.
 4. Write the review request at the path in the header: a summary, the files, the decisions you took and why, every difference from this Handoff, the commands with their results, and what you want the review to look at.
 5. The review is answered in `.git-exclude/reviewed/H-003-02-review.md`.
+
+## 14. Corrections after the review
+
+Three instructions of this Handoff were wrong. The review of 2026-12-14 corrected them, and the text above is left as it was issued.
+
+1. **Design rule 2** (section 5). The changes outside the assigned directories are the service settings of the default service set ([KOS-ARC-07](../../../docs/src/architecture/network-services.md), sections 2.2 and 2.3), each written through `rcctl(8)`: the flags of `xenodm`, `messagebus` on, `apmd` on. The rows that depend on these services were run again in a guest that has them.
+2. **Row A-7** said that capture is "refused before" an administrator turns recording on. ADR-0016, section 1, fact 6, states silence and no error, and that was observed.
+3. **Row V-1** named the indicator of the network state as an element of the panel. The Session Agent supplies it (KOS-ARC-04, section 5.8), and it does not exist yet.
+
+The record of VT-015 holds the addition that followed, in its section 6.6.
