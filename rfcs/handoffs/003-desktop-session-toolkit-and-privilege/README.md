@@ -7,3 +7,4 @@ The Handoffs are carried out in the order of the RFC, section 5.1. A Handoff is 
 | Handoff | Content |
 |---|---|
 | [H-003-01](./H-003-01-vmd-in-a-guest.md) | `vmd(8)` on the build host, functional part (VT-032, addition) |
+| [H-003-02](./H-003-02-xfce-profile.md) | Xfce profile integration (VT-015) |
