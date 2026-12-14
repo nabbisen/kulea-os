@@ -1,0 +1,2 @@
+requests that the rig service answered: 141
+requests for a path other than /rig/ (the polls of the test): 0

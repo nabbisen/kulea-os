@@ -1,0 +1,31 @@
+     0.0s  QEMU started: 30-guest.sh RUNDIR DISK snapshot transfer
+    25.2s  signal of the guest: start-complete
+    25.2s  signal of the guest: job-received
+    25.2s  the checksums of all files of the job agree
+    27.2s  signal of the guest: job-start
+    27.2s  signal of the job: login-shown
+    27.2s  event RTC_CHANGE {"offset": 0, "qom-path": "/machine/unattached/device[4]/rtc"}
+    27.2s  event NIC_RX_FILTER_CHANGED {"path": "/machine/peripheral-anon/device[3]/virtio-backend"}
+    91.9s  the interval of an unchanged display starts again: login window of xenodm
+   168.8s  the interval of an unchanged display starts again: login window of xenodm
+   220.4s  the interval of an unchanged display starts again: login window of xenodm
+   230.4s  display unchanged since 220.4s: login window of xenodm
+   230.4s  display captured: login-window.png
+   230.4s  keys: 'tester\n'
+   233.0s  keys: '(password of tester)'
+   239.4s  answer to the job: login-shown
+   239.4s  signal of the guest: signed-in tester
+   271.4s  signal of the job: capture-p1-before
+   271.4s  display captured: p1-before.png
+   271.4s  answer to the job: capture-p1-before
+   272.4s  signal of the job: zzz-p1
+   272.4s  answer to the job: zzz-p1
+   392.4s  MOMENT zzz-p1: no event SUSPEND within 120 s; state running
+   392.4s  answer to the job: zzz-p1
+   393.4s  signal of the job: capture-p1-after
+   393.5s  display captured: p1-after.png
+   393.5s  answer to the job: capture-p1-after
+   393.5s  event POWERDOWN {}
+   406.3s  event RTC_CHANGE {"offset": -169, "qom-path": "/machine/unattached/device[4]/rtc"}
+   406.8s  event SHUTDOWN {"guest": true, "reason": "guest-shutdown"}
+   406.9s  QEMU ended

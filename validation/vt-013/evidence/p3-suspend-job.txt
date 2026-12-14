@@ -1,0 +1,40 @@
+=== run p3 begin (2)
+--- hook scripts present before the run (there must be none): ls: /etc/apm: No such file or directory 
+--- before
+machdep.pwraction=1
+machdep.lidaction=1
+apmd
+cron
+dhcpleased
+messagebus
+ntpd
+pflogd
+resolvd
+slaacd
+smtpd
+sndiod
+syslogd
+xenodm
+root         1 init
+root     87459 apmd
+srw-rw----  1 root  wheel  0 Dec 14 22:45 /var/run/apmdev
+acpi0: wakeup devices
+machdep.pwraction: 1 -> 2
+machdep.pwraction=2
+button: 1797288352
+RIGSIGNAL test button-p3
+ack of the host: button-p3 (after 1 s): 1
+the job runs on after the button: 1797288353
+--- what apmd did (kdump)
+ 87459 apmd     CALL  ioctl(3,_IOR('A',3,0x20),0x7dcc7a8531e8)
+ 87459 apmd     RET   ioctl 0
+--- dmesg: lines added since before the button
+--- log lines
+Dec 14 22:45:52 rig vt013: before the power button
+Dec 14 22:45:53 rig vt013: after the power button
+machdep.pwraction: 2 -> 1
+=== run p3 end
+RIGFILE out 9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa job-status
+archive of the results written to /dev/rsd1c
+=== job end 0
+RIGSIGNAL job-end 0

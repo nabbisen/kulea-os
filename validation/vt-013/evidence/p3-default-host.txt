@@ -1,0 +1,13 @@
+     0.0s  QEMU started: 30-guest.sh RUNDIR DISK snapshot keep transfer
+    38.1s  signal of the guest: start-complete
+    38.1s  signal of the guest: job-received
+    38.1s  the checksums of all files of the job agree
+    39.1s  signal of the guest: job-start
+    60.1s  event RTC_CHANGE {"offset": 0, "qom-path": "/machine/unattached/device[4]/rtc"}
+    60.1s  event NIC_RX_FILTER_CHANGED {"path": "/machine/peripheral-anon/device[3]/virtio-backend"}
+    60.1s  event POWERDOWN {}
+    72.4s  event RTC_CHANGE {"offset": -14, "qom-path": "/machine/unattached/device[4]/rtc"}
+    72.9s  event SHUTDOWN {"guest": true, "reason": "guest-shutdown"}
+    72.9s  event STOP {}
+    72.9s  event SHUTDOWN {"guest": false, "reason": "host-qmp-quit"}
+    72.9s  QEMU ended
