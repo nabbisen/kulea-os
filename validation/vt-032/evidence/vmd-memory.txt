@@ -1,0 +1,78 @@
+The outer guest, stage memory (VT-032, H-003-01)
+
+Run vt032-vmd-vmd-memory-1: guest vt032-vmd.
+What the run checked:
+  base vt032-build.qcow2 d3124cf3576da284c9a186f30e5319272120023aa5b9fab84bc6a193b6a08e0e
+  disk state before the run: recorded vt032-vmd.qcow2 78ee150ba8c3a9f2745be6de57e0584e5aae5b25ddcc4dcd6306c7109597a0bd
+  disk state before the run: recorded vt032-vmd.vars.fd 7722fa3cffd615e6c3bf72f0b5569ec33f97fc83e39f33b12789f0454a90fd8a
+  disk state before the run: recorded vt032-vmd-second.qcow2 3f48e0b2ddd297dc11e113060653efc93a9b73869823690ab393ba81a7ce4683
+  base vt032-build.qcow2 d3124cf3576da284c9a186f30e5319272120023aa5b9fab84bc6a193b6a08e0e
+  disk state after the run: recorded vt032-vmd.qcow2 78ee150ba8c3a9f2745be6de57e0584e5aae5b25ddcc4dcd6306c7109597a0bd
+  disk state after the run: recorded vt032-vmd.vars.fd 7722fa3cffd615e6c3bf72f0b5569ec33f97fc83e39f33b12789f0454a90fd8a
+  disk state after the run: recorded vt032-vmd-second.qcow2 3f48e0b2ddd297dc11e113060653efc93a9b73869823690ab393ba81a7ce4683
+
+Durations of the steps in seconds (guest clock; rig clock without the
+pauses of the guard; pauses). They are figures of the guest under the rig.
+  step	guest seconds	rig seconds	pauses of the guard during the step
+
+Requests of the guest to the service of the rig (status, request):
+  200 GET /rig/vmd-mode HTTP/1.1
+  200 GET /rig/vmd-files.tar HTTP/1.1
+  200 GET /rig/guest-vmd.sh HTTP/1.1
+
+Output of guest-vmd.sh (lines that show the processor are withheld):
+  | === guest-vmd begin
+  | mode: memory
+  | RIGSTEP the limit of the class of vmd(8) 1797179062
+  | --- the limit of the class of vmd(8)
+  | login	_vmd
+  | class	
+  | vmd:\
+  | 	:datasize=16384M:\
+  | 	:tc=daemon:
+  | xenodm:\
+  | 	:openfiles=512:\
+  | 	:tc=daemon:
+  | memory of the outer guest: 4252233728
+  | RIGSTEP rules of the packet filter 1797179062
+  | --- rules of the packet filter
+  | RIGSTEP a size above the memory of the outer guest and below the limit 1797179062
+  | --- a size above the memory of the outer guest and below the limit
+  | vmctl: started vm 2 successfully, tty /dev/ttyp0
+  | vmctl start big6: status 0
+  |    ID   PID VCPUS  MAXMEM  CURMEM     TTY        OWNER    STATE NAME
+  |     2 63728     1    6.0G    119M   ttyp0         root  running big6
+  |     1     -     2    1.0G       -       -         root  stopped inner
+  | console of big6: /dev/ttyp0, stored in /vmd/console-big6.log by cat, pid 25302
+  | grep: /vmd/console-big6.log: No such file or directory
+  | line 'real mem' found after about 5 s
+  | wait for the line: status 0
+  |     | real mem = 6425673728 (6128MB)
+  |     | avail mem = 6230253568 (5941MB)
+  | stopping vm big6: terminated vm 2
+  | vmctl stop -f -w big6: status 0
+  | RIGSTEP sizes above the limit of the class 1797179069
+  | --- sizes above the limit of the class
+  | --- size 20G
+  | vmctl: started vm 3 successfully, tty /dev/ttyp0
+  | vmctl start -m 20G: status 0
+  |     3 36331     1   20.0G    305M   ttyp0         root  running big
+  |     daemon: Dec 13 16:24:29 rig vmd[8114]: started big (vm 3) successfully, tty /dev/ttyp0
+  |     daemon: Dec 13 16:24:29 rig vmd[36331]: acpi_init: DSDT not loaded (optional)
+  | stopping vm big: terminated vm 3
+  | --- size 64G
+  | vmctl: started vm 3 successfully, tty /dev/ttyp0
+  | vmctl start -m 64G: status 0
+  |     3 65078     1   64.0G    275M   ttyp0         root  running big
+  |     daemon: Dec 13 16:24:35 rig vmd[8114]: started big (vm 3) successfully, tty /dev/ttyp0
+  |     daemon: Dec 13 16:24:35 rig vmd[65078]: acpi_init: DSDT not loaded (optional)
+  | stopping vm big: terminated vm 3
+  | --- size 1000G
+  | vmctl: memory size too large (limit is 128G)
+  | vmctl start -m 1000G: status 1
+  |     daemon: Dec 13 16:24:35 rig vmd[8114]: started big (vm 3) successfully, tty /dev/ttyp0
+  |     daemon: Dec 13 16:24:35 rig vmd[65078]: acpi_init: DSDT not loaded (optional)
+  | stopping vm big: vm not found
+  | RIGSTEP end 1797179085
+  | --- end
+  | === guest-vmd end 0

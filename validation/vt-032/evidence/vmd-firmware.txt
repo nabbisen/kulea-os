@@ -23,57 +23,46 @@ Requests of the guest to the service of the rig (status, request):
 Output of guest-vmd.sh (lines that show the processor are withheld):
   | === guest-vmd begin
   | mode: firmware
-  | RIGSTEP rules of the packet filter 1797115098
+  | RIGSTEP rules of the packet filter 1797179913
   | --- rules of the packet filter
-  | RIGSTEP the package and the key 1797115098
+  | RIGSTEP the package and the key 1797179913
   | --- the package and the key
   | total 4424
   | -rw-r--r--  1 root  wheel     2885 Dec 12 22:14 SHA256.sig
   | -rw-r--r--  1 root  wheel  2238590 Dec 12 22:14 vmm-firmware-1.16.3p12.tgz
   | -rw-r--r--  1 root  wheel  108 Oct  7 04:39 /etc/signify/openbsd-80-fw.pub
-  | total 5140
-  | -rw-r--r--  1 root  bin   50732 Oct  7 04:42 3c990
-  | -rw-r--r--  1 root  bin    1982 Oct  7 04:42 3c990-license
-  | -rw-r--r--  1 root  bin    5864 Oct  7 04:42 atu-at76c503-i3863-ext
-  | -rw-r--r--  1 root  bin   22072 Oct  7 04:42 atu-at76c503-i3863-int
-  | RIGSTEP start from the disk without the BIOS image 1797115098
+  | ls: /etc/firmware/vmm-bios*: No such file or directory
+  | RIGSTEP start from the disk without the BIOS image 1797179913
   | --- start from the disk without the BIOS image
   | vmctl: vmm bios firmware file not found.
   | vmctl start: status 1
   |    ID   PID VCPUS  MAXMEM  CURMEM     TTY        OWNER    STATE NAME
   |     1     -     2    1.0G       -       -         root  stopped inner
   | stopping vm inner-disk: vm not found
-  | RIGSTEP refusal: a copy with one changed byte 1797115103
+  | RIGSTEP refusal: a copy with one changed byte 1797179918
   | --- refusal: a copy with one changed byte
   | /vmd/fw-bad/vmm-firmware-1.16.3p12.tgz /vmd/fw/vmm-firmware-1.16.3p12.tgz differ: char 1001, line 19
   | fw_update: add none; update none
   | Checksum test for vmm-firmware-1.16.3p12.tgz failed.
   | fw_update with the changed copy: status 0
-  | total 5140
-  | -rw-r--r--  1 root  bin   50732 Oct  7 04:42 3c990
-  | -rw-r--r--  1 root  bin    1982 Oct  7 04:42 3c990-license
-  | -rw-r--r--  1 root  bin    5864 Oct  7 04:42 atu-at76c503-i3863-ext
-  | -rw-r--r--  1 root  bin   22072 Oct  7 04:42 atu-at76c503-i3863-int
-  | RIGSTEP installation from the verified package 1797115104
+  | ls: /etc/firmware/vmm-bios*: No such file or directory
+  | RIGSTEP installation from the verified package 1797179918
   | --- installation from the verified package
   | fw_update: add vmm; update none
   | fw_update: status 0
-  | total 21984
-  | -rw-r--r--  1 root  bin    50732 Oct  7 04:42 3c990
-  | -rw-r--r--  1 root  bin     1982 Oct  7 04:42 3c990-license
-  | -rw-r--r--  1 root  bin     5864 Oct  7 04:42 atu-at76c503-i3863-ext
-  | -rw-r--r--  1 root  bin    22072 Oct  7 04:42 atu-at76c503-i3863-int
-  | RIGSTEP start from the disk with the BIOS image 1797115104
+  | -rw-r--r--  1 root  bin  266240 Dec  2 16:59 /etc/firmware/vmm-bios
+  | -rw-r--r--  1 root  bin   19086 Dec  2 16:59 /etc/firmware/vmm-bios-license
+  | RIGSTEP start from the disk with the BIOS image 1797179918
   | --- start from the disk with the BIOS image
   | vmctl: started vm 2 successfully, tty /dev/ttyp0
   | vmctl start: status 0
   |    ID   PID VCPUS  MAXMEM  CURMEM     TTY        OWNER    STATE NAME
-  |     2 94499     2    1.0G    4.3M   ttyp0         root  running inner-disk
+  |     2 76641     2    1.0G    4.2M   ttyp0         root  running inner-disk
   |     1     -     2    1.0G       -       -         root  stopped inner
   | line '=== inner-job end' found after about 55 s
   | stopping vm inner-disk: terminated vm 2
   | vmctl stop -f -w: status 0
-  | RIGSTEP console of the inner guest 1797115162
+  | RIGSTEP console of the inner guest 1797179976
   | --- console of the inner guest
   |     | openssl: generating iked ECDSA keys... done.
   |     | ssh-keygen: generating new host keys: RSA ECDSA ED25519 MLDSA44-ED25519 
@@ -92,7 +81,7 @@ Output of guest-vmd.sh (lines that show the processor are withheld):
   |     | syspatch: Error retrieving http://10.0.2.100/pub/OpenBSD/syspatch/8.0/amd64/SHA256.sig: 404 Not Found
   |     | === inner-job begin
   |     | mode: info
-  |     | RIGSTEP processors and memory 1797115159
+  |     | RIGSTEP processors and memory 1797179973
   |     | --- processors and memory
   |     | hw.ncpu=1
   |     | hw.ncpuonline=1
@@ -112,7 +101,7 @@ Output of guest-vmd.sh (lines that show the processor are withheld):
   |     | ioapic0 at mainbus0: apid 3 pa 0xfec00000, version 11, 24 pins
   |     | cpu0 at mainbus0: apid 0 (boot processor)
   | [a value of the processor was withheld]
-  |     | RIGSTEP disks 1797115159
+  |     | RIGSTEP disks 1797179973
   |     | --- disks
   |     | hw.disknames=sd0:e60d425ed3ba282b
   |     | # /dev/rsd0c:
@@ -127,7 +116,7 @@ Output of guest-vmd.sh (lines that show the processor are withheld):
   |     | sectors/cylinder: 16065
   |     | cylinders: 2610
   |     | total sectors: 41943040
-  |     | RIGSTEP network 1797115159
+  |     | RIGSTEP network 1797179973
   |     | --- network
   |     | vio0: flags=4808b43<UP,BROADCAST,RUNNING,PROMISC,ALLMULTI,SIMPLEX,MULTICAST,AUTOCONF4> mtu 1500
   |     | 	index 1 priority 0 llprio 3
@@ -141,20 +130,20 @@ Output of guest-vmd.sh (lines that show the processor are withheld):
   |     | default            100.64.2.2         UGS        1        4     -     8 vio0 
   |     | 224/4              127.0.0.1          URS        0        0 32768     8 lo0  
   |     | 100.64.2.2/31      100.64.2.3         UCn        1        0     -     4 vio0 
-  |     | 100.64.2.2         fe:e1:ba:d0:0b:ab  UHLch      2        9     -     3 vio0 
+  |     | 100.64.2.2         fe:e1:ba:d0:7e:6a  UHLch      2        9     -     3 vio0 
   |     | nameserver 100.64.2.2 # resolvd: vio0
   |     | lookup file bind
-  |     | RIGSTEP console 1797115159
+  |     | RIGSTEP console 1797179973
   |     | --- console
   |     | console	"/usr/libexec/getty std.9600"	vt220	off secure
   |     | tty00	"/usr/libexec/getty std.115200"	vt220	 on secure
   |     | stty com0 115200
   |     | set tty com0
-  |     | RIGSTEP end 1797115159
+  |     | RIGSTEP end 1797179973
   |     | --- end
   |     | === inner-job end 0
   |     | starting local daemons: cron.
-  |     | Sat Dec 12 22:39:19 UTC 2026
-  | RIGSTEP end 1797115162
+  |     | Sun Dec 13 16:39:33 UTC 2026
+  | RIGSTEP end 1797179976
   | --- end
   | === guest-vmd end 0

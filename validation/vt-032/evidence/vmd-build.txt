@@ -1,0 +1,363 @@
+The outer guest, stage build (VT-032, H-003-01)
+
+Run vt032-vmd-vmd-build-1: guest vt032-vmd.
+What the run checked:
+  base vt032-build.qcow2 d3124cf3576da284c9a186f30e5319272120023aa5b9fab84bc6a193b6a08e0e
+  disk state before the run: recorded vt032-vmd.qcow2 de5b098b60de5e06be5f40baf15ab61ed5bdc1091395a488cf512cf4c9eac87e
+  disk state before the run: recorded vt032-vmd.vars.fd fbd5669a85f1d3a27cbfa22085b33bce94f82e2fef5f901d632fad1dd75c30c0
+  disk state before the run: recorded vt032-vmd-second.qcow2 183d80393272e179bbed03e9be2b9df65eb48d4b638a8bff3afd8e8f0c6cdce2
+  base vt032-build.qcow2 d3124cf3576da284c9a186f30e5319272120023aa5b9fab84bc6a193b6a08e0e
+  disk state after the run: recorded vt032-vmd.qcow2 de5b098b60de5e06be5f40baf15ab61ed5bdc1091395a488cf512cf4c9eac87e
+  disk state after the run: recorded vt032-vmd.vars.fd fbd5669a85f1d3a27cbfa22085b33bce94f82e2fef5f901d632fad1dd75c30c0
+  disk state after the run: recorded vt032-vmd-second.qcow2 183d80393272e179bbed03e9be2b9df65eb48d4b638a8bff3afd8e8f0c6cdce2
+
+Durations of the steps in seconds (guest clock; rig clock without the
+pauses of the guard; pauses). They are figures of the guest under the rig.
+  step	guest seconds	rig seconds	pauses of the guard during the step
+
+Requests of the guest to the service of the rig (status, request):
+  200 GET /rig/vmd-mode HTTP/1.1
+  200 GET /rig/vmd-files.tar HTTP/1.1
+  200 GET /rig/guest-vmd.sh HTTP/1.1
+
+Output of guest-vmd.sh (lines that show the processor are withheld):
+  | === guest-vmd begin
+  | mode: build
+  | RIGSTEP rules of the packet filter 1797205031
+  | --- rules of the packet filter
+  | RIGSTEP the disk for the ports tree 1797205031
+  | --- the disk for the ports tree
+  | vmctl: raw imagefile created
+  | vmctl create: status 0
+  | RIGSTEP the inner guest 1797205031
+  | --- the inner guest
+  | vmctl: started vm 2 successfully, tty /dev/ttyp0
+  | vmctl start inner-b: status 0
+  |    ID   PID VCPUS  MAXMEM  CURMEM     TTY        OWNER    STATE NAME
+  |     2  9607     1    1.0G   72.0M   ttyp0         root  running inner-b
+  |     1     -     2    1.0G       -       -         root  stopped inner
+  | console of inner-b: /dev/ttyp0, stored in /vmd/console-build.log by cat, pid 71829
+  | after 300 s: console log 3261 bytes; last lines:
+  |     | progress 1797205155
+  |     | progress 1797205215
+  |     | progress 1797205275
+  | after 600 s: console log 3457 bytes; last lines:
+  |     | place: /usr/ports
+  |     | size in KB (du -sk): 741948
+  |     | progress 1797205578
+  | line '=== inner-job end' found after about 825 s
+  | wait for the job: status 0
+  | stopping vm inner-b: terminated vm 2
+  | vmctl stop -f -w inner-b: status 0
+  | RIGSTEP console of the inner guest 1797205864
+  | --- console of the inner guest
+  |     | === inner-job begin
+  |     | mode: build
+  |     | RIGSTEP the second disk for the ports tree 1797205095
+  |     | --- the second disk for the ports tree
+  |     | hw.disknames=sd0:e60d425ed3ba282b,sd1:
+  |     | /dev/rsd1a: 6144.0MB in 12582848 sectors of 512 bytes
+  |     | 31 cylinder groups of 202.50MB, 12960 blocks, 25920 inodes each
+  |     | Filesystem  1K-blocks      Used     Avail Capacity  Mounted on
+  |     | /dev/sd0f     2066174   1665544    297322    85%    /usr
+  |     | /dev/sd1a     6089470         2   5784996     1%    /usr/ports
+  |     | RIGSTEP the ports tree of the release 1797205096
+  |     | --- the ports tree of the release
+  |     | 33c33
+  |     | < if [ -e /usr/ports ]; then
+  |     | ---
+  |     | > if false; then
+  |     | /tmp/guest-ports-here.sh[14]: cannot create /dev/cua00: Device busy
+  |     | === guest-ports begin
+  |     | --- free space before
+  |     | RIGSTEP free space before 1797205096
+  |     | Filesystem  1K-blocks      Used     Avail Capacity  Mounted on
+  |     | /dev/sd0f     2066174   1665544    297322    85%    /usr
+  |     | /dev/sd0d      580702        28    551640     1%    /tmp
+  |     | --- retrieval
+  |     | RIGSTEP retrieval 1797205096
+  |     | total 115300
+  |     | -rw-r--r--  1 root  wheel       861 Dec 12 22:14 SHA256.sig
+  |     | -rw-r--r--  1 root  wheel  58966256 Dec 12 22:14 ports.tar.gz
+  |     | --- verification
+  |     | RIGSTEP verification 1797205101
+  |     | key: /etc/signify/openbsd-80-base.pub, RWSMSt0erHTctUxq2JDAgQRo64ztikp8JvQeiSPte3NZ0Geou0TkTEiE
+  |     | Signature Verified
+  |     | ports.tar.gz: OK
+  |     | --- unpacking
+  |     | RIGSTEP unpacking 1797205101
+  |     | progress 1797205155
+  |     | progress 1797205215
+  |     | progress 1797205275
+  |     | progress 1797205336
+  |     | progress 1797205396
+  |     | progress 1797205456
+  |     | progress 1797205516
+  |     | --- the tree
+  |     | RIGSTEP the tree 1797205531
+  |     | place: /usr/ports
+  |     | size in KB (du -sk): 741948
+  |     | progress 1797205578
+  |     | files: 175403, directories: 51750, other objects: 0
+  |     | owners and groups (count, owner:group):
+  |     | progress 1797205660
+  |     | 227153 root:wheel
+  |     | objects that others cannot read: 0
+  |     | directories that others cannot search: 0
+  |     | progress 1797205747
+  |     | objects that others can write: 0
+  |     | drwxr-xr-x  47 root  wheel  1024 Oct  7 03:09 /usr/ports
+  |     | drwxr-xr-x  10 root  wheel   512 Oct  7 03:08 /usr/ports/infrastructure
+  |     | drwxr-xr-x   3 root  wheel   512 Sep 28 15:25 /usr/ports/infrastructure/mk
+  |     | -rwxr-xr-x  1 root  wheel   8840 Aug 14  2023 /usr/ports/infrastructure/bin/dpb
+  |     | -rwxr-xr-x  1 root  wheel  48339 Apr 16  2026 /usr/ports/infrastructure/bin/portcheck
+  |     | -rwxr-xr-x  1 root  wheel  28570 Aug 27  2025 /usr/ports/infrastructure/bin/proot
+  |     | mystuff: ls: /usr/ports/mystuff: No such file or directory
+  |     | --- free space after
+  |     | RIGSTEP free space after 1797205777
+  |     | Filesystem  1K-blocks      Used     Avail Capacity  Mounted on
+  |     | /dev/sd0f     2066174   1665544    297322    85%    /usr
+  |     | /dev/sd0d      580702     57678    493990    11%    /tmp
+  |     | === guest-ports end 0
+  |     | guest-ports: status 0
+  |     | RIGSTEP the sets xbase and xshare of the release 1797205777
+  |     | --- the sets xbase and xshare of the release
+  |     | Signature Verified
+  |     | xbase80.tgz: OK
+  |     | xshare80.tgz: OK
+  |     | -rw-r--r--  1 root  wheel  144608 Oct  7 05:51 /usr/X11R6/man/mandoc.db
+  |     | lrwxr-xr-x  1 root  wheel  21 Oct  7 05:51 /usr/local/lib/X11/app-defaults -> /etc/X11/app-defaults
+  |     | RIGSTEP the build 1797205796
+  |     | --- the build
+  |     | mode of the build: privsep
+  |     | /tmp/guest-build.sh[49]: cannot create /dev/cua00: Device busy
+  |     | === guest-build begin
+  |     | mode: privsep
+  |     | RIGSTEP setup 1797205796
+  |     | --- setup
+  |     | before the change:
+  |     | ls: /etc/doas.conf: No such file or directory
+  |     | ls: /etc/mk.conf: No such file or directory
+  |     | ls: /usr/ports/distfiles: No such file or directory
+  |     | ls: /usr/ports/mystuff: No such file or directory
+  |     | ls: /usr/ports/packages: No such file or directory
+  |     | ls: /usr/ports/plist: No such file or directory
+  |     | ls: /usr/ports/pobj: No such file or directory
+  |     | give /usr/ports/distfiles to _pfetch:_pfetch (but not build-stats)
+  |     | give /usr/ports/pobj/locks to _pbuild:_pbuild
+  |     | give /usr/ports/packages to _pbuild:_pbuild
+  |     | give /usr/ports/packages/amd64 to _pbuild:_pbuild
+  |     | give /usr/ports/bulk/amd64 to _pbuild:_pbuild
+  |     | give /usr/ports/update/amd64 to _pbuild:_pbuild
+  |     | give /usr/ports/plist to _pbuild:_pbuild
+  |     | give /usr/ports/pobj to _pbuild:_pbuild
+  |     | give /usr/ports/packages/amd64/cache/ to _pfetch:_pfetch
+  |     | after the change:
+  |     | -rw-r--r--  1 root  wheel  50 Dec 13 23:49 /etc/mk.conf
+  |     |   | PORTS_PRIVSEP=Yes
+  |     |   | PROGRESS_METER=No
+  |     |   | SITE_OPENBSD=
+  |     | -rw-r--r--  1 root  wheel  213 Dec 13 23:49 /etc/doas.conf
+  |     |   | permit nopass keepenv tester as _pbuild
+  |     |   | permit nopass keepenv tester as _pfetch
+  |     |   | permit nopass setenv { TRUSTED_PKG_PATH } tester as root cmd /usr/sbin/pkg_add
+  |     |   | permit nopass tester as root cmd /usr/sbin/pkg_delete
+  |     | drwxr-xr-x  3 root     wheel    512 Dec 13 23:49 /usr/ports/bulk
+  |     | drwxr-xr-x  2 _pfetch  _pfetch  512 Dec 13 23:49 /usr/ports/distfiles
+  |     | drwxr-xr-x  3 root     wheel    512 Dec 13 23:49 /usr/ports/mystuff
+  |     | drwxr-xr-x  3 root     wheel    512 Dec 13 23:49 /usr/ports/mystuff/misc
+  |     | drwxr-xr-x  3 _pbuild  _pbuild  512 Dec 13 23:49 /usr/ports/packages
+  |     | drwxr-xr-x  3 _pbuild  _pbuild  512 Dec 13 23:49 /usr/ports/packages/amd64
+  |     | drwxr-xr-x  2 _pbuild  _pbuild  512 Dec 13 23:49 /usr/ports/plist
+  |     | drwxr-xr-x  3 _pbuild  _pbuild  512 Dec 13 23:49 /usr/ports/pobj
+  |     | drwxr-xr-x  2 _pbuild  _pbuild  512 Dec 13 23:49 /usr/ports/pobj/locks
+  |     | drwxr-xr-x  3 root     wheel    512 Dec 13 23:49 /usr/ports/update
+  |     | /usr/ports/mystuff/misc:
+  |     | total 4
+  |     | drwxr-xr-x  3 root  wheel  512 Dec 12 22:13 vt032probe
+  |     | /usr/ports/mystuff/misc/vt032probe:
+  |     | total 12
+  |     | -rw-r--r--  1 root  wheel  680 Dec 12 22:13 Makefile
+  |     | -rw-r--r--  1 root  wheel  113 Dec 12 22:13 distinfo
+  |     | drwxr-xr-x  2 root  wheel  512 Dec 12 22:13 pkg
+  |     | /usr/ports/mystuff/misc/vt032probe/pkg:
+  |     | total 8
+  |     | -rw-r--r--  1 root  wheel  218 Dec 12 22:13 DESCR
+  |     | -rw-r--r--  1 root  wheel   20 Dec 12 22:13 PLIST
+  |     | what the framework reports, as tester:
+  |     | Yes
+  |     | _pfetch
+  |     | _pbuild
+  |     | doas
+  |     | /usr/ports/distfiles
+  |     | /usr/ports/pobj
+  |     | /usr/ports/packages
+  |     | /usr/ports/plist
+  |     | RIGSTEP network 1797205797
+  |     | --- network
+  |     | pf: Status: Enabled for 0 days 00:12:36              Debug: err
+  |     | SHA-256 of /etc/pf.conf: 479bf4f96743322aa7aa914ca0fcaa993347da9fc7bb210c87a8cd7272a3cbaf
+  |     | the loaded rules (pfctl -s rules):
+  |     |   | block return all
+  |     |   | pass all flags S/SA
+  |     |   | block return in on ! lo0 proto tcp from any to any port 6000:6010
+  |     |   | block return out log proto tcp all user = 55
+  |     |   | block return out log proto udp all user = 55
+  |     | pflogd: 82530 pflogd 70352 pflogd 
+  |     | retrieval of http://10.0.2.100/vt-032/probe.txt as root (uid 0): status 0 
+  |     | retrieval of http://10.0.2.100/vt-032/probe.txt as _pfetch (uid 56): status 0 
+  |     | retrieval of http://10.0.2.100/vt-032/probe.txt as _pbuild (uid 55): status 1, ftp: connect: Permission denied 
+  |     | packet filter log during the retrievals (tcpdump -n -e -ttt -i pflog0):
+  |     |   | tcpdump: WARNING: snaplen raised from 116 to 160
+  |     |   | tcpdump: listening on pflog0, link-type PFLOG
+  |     |   | Dec 13 23:50:00.180197 rule 3/(match) block out on vio0: 100.64.2.3.43431 > 10.0.2.100.80: S 2428257409:2428257409(0) win 16384 <mss 1460,nop,nop,sackOK,nop,wscale 6,nop,nop,timestamp 1157560372[|tcp]> (DF)
+  |     |   | 
+  |     |   | 1 packets received by filter
+  |     |   | 0 packets dropped by kernel
+  |     | RIGSTEP fetch 1797205803
+  |     | --- fetch
+  |     | ===>  Checking files for vt032probe-1.0
+  |     | >> Fetch http://10.0.2.100/vt-032/distfiles/vt032probe-1.0.tar.gz
+  |     | make fetch as tester: status 0
+  |     | -rw-r--r--  1 56  56  850 Dec 12 22:14 /usr/ports/distfiles/vt032probe-1.0.tar.gz
+  |     | owner of the distribution file: _pfetch:_pfetch
+  |     | RIGSTEP checksum 1797205803
+  |     | --- checksum
+  |     | ===>  Checking files for vt032probe-1.0
+  |     | `/usr/ports/distfiles/vt032probe-1.0.tar.gz' is up to date.
+  |     | >> (SHA256) all files: OK
+  |     | make checksum as tester: status 0
+  |     | RIGSTEP extract 1797205803
+  |     | --- extract
+  |     | ===> Building from scratch vt032probe-1.0
+  |     | ===>  Checking files for vt032probe-1.0
+  |     | `/usr/ports/distfiles/vt032probe-1.0.tar.gz' is up to date.
+  |     | >> (SHA256) all files: OK
+  |     | ===>  Verifying specs:  c
+  |     | ===>  found c.104.0
+  |     | ===>  Extracting for vt032probe-1.0
+  |     | make extract as tester: status 0
+  |     | owners in /usr/ports/pobj/vt032probe-1.0 (count, owner:group):
+  |     |   27 _pbuild:_pbuild
+  |     | RIGSTEP build 1797205803
+  |     | --- build
+  |     | ===>  Patching for vt032probe-1.0
+  |     | ===>  Compiler link: clang -> /usr/bin/clang
+  |     | ===>  Compiler link: clang++ -> /usr/bin/clang++
+  |     | ===>  Compiler link: cc -> /usr/bin/cc
+  |     | ===>  Compiler link: c++ -> /usr/bin/c++
+  |     | ===>  Generating configure for vt032probe-1.0
+  |     | ===>  Configuring for vt032probe-1.0
+  |     | ===>  Building for vt032probe-1.0
+  |     | VT032PROBE account: _pbuild, uid 55
+  |     | VT032PROBE retrieval: failed with status 1: ftp: connect: Permission denied 
+  |     | cc -O2 -pipe -o vt032probe vt032probe.c
+  |     | make build as tester: status 0
+  |     | owners in /usr/ports/pobj/vt032probe-1.0 (count, owner:group):
+  |     |   37 _pbuild:_pbuild
+  |     | RIGSTEP test 1797205806
+  |     | --- test
+  |     | ===>  Regression tests for vt032probe-1.0
+  |     | VT032PROBE test: passed
+  |     | make test as tester: status 0
+  |     | RIGSTEP fake 1797205806
+  |     | --- fake
+  |     | ===>  Faking installation for vt032probe-1.0
+  |     | /usr/ports/pobj/vt032probe-1.0/bin/install -c -s -m 755 /usr/ports/pobj/vt032probe-1.0/vt032probe-1.0/vt032probe /usr/ports/pobj/vt032probe-1.0/fake-amd64/usr/local/bin/
+  |     | make fake as tester: status 0
+  |     | owners in /usr/ports/pobj/vt032probe-1.0 (count, owner:group):
+  |     |  129 _pbuild:_pbuild
+  |     | RIGSTEP package 1797205808
+  |     | --- package
+  |     | `/usr/ports/pobj/vt032probe-1.0/fake-amd64/.fake_done' is up to date.
+  |     | ===>  Building package for vt032probe-1.0
+  |     | Create /usr/ports/packages/amd64/all/vt032probe-1.0.tgz
+  |     | Creating package vt032probe-1.0
+  |     | reading plist|                                                                 
+  |     | checking dependencies|                                                         
+  |     | checksumming|                                                                  
+  |     | checksumming|                                                             | 0% 
+  |     | archiving|                                                                     
+  |     | archiving|                                                                | 0% 
+  |     | Link to /usr/ports/packages/amd64/ftp/vt032probe-1.0.tgz
+  |     | make package as tester: status 0
+  |     | owners in /usr/ports/pobj/vt032probe-1.0 (count, owner:group):
+  |     |  129 _pbuild:_pbuild
+  |     | -rw-r--r--  2 _pbuild  _pbuild  2437 Dec 13 23:50 /usr/ports/packages/amd64/all/vt032probe-1.0.tgz
+  |     | owner of the package file: _pbuild:_pbuild
+  |     | RIGSTEP install 1797205809
+  |     | --- install
+  |     | ===>  Verifying specs: c
+  |     | ===>  found c.104.0
+  |     | ===>  Installing vt032probe-1.0 from /usr/ports/packages/amd64/all/
+  |     | vt032probe-1.0 (processing)|...                                                
+  |     | vt032probe-1.0 (extracting)|                                              | 0% 
+  |     | vt032probe-1.0 (installing)|                                              | 0% 
+  |     | vt032probe-1.0 (installing)|***                                           | 6% 
+  |     | vt032probe-1.0: ok
+  |     | doas: Operation not permitted
+  |     | *** Error 1 in target '/var/db/pkg/vt032probe-1.0/+CONTENTS' (ignored)
+  |     | make install as tester: status 0
+  |     | RIGSTEP program 1797205809
+  |     | --- program
+  |     | vt032probe 1.0: test program of VT-032
+  |     | status of the program: 0
+  |     | files of the installed package (pkg_info -L):
+  |     |   | Information for inst:vt032probe-1.0
+  |     |   | 
+  |     |   | Files:
+  |     |   | /usr/local/bin/vt032probe
+  |     |   | 
+  |     |   | 
+  |     | packing list in the package (+CONTENTS):
+  |     |   | @name vt032probe-1.0
+  |     |   | @version 18
+  |     |   | @comment pkgpath=misc/vt032probe ftp=yes
+  |     |   | @arch amd64
+  |     |   | +DESC
+  |     |   | @sha +ivg3BP7jk4pjZDpSirPbIaDYoJ0KrMwpmLzuJ+r9ho=
+  |     |   | @size 325
+  |     |   | @wantlib c.104.0
+  |     |   | @cwd /usr/local
+  |     |   | @bin bin/vt032probe
+  |     |   | @sha HvJoCzA5vQMayMYpwE85C4WY4NATuJEgOO/z0+7bSzc=
+  |     |   | @size 5240
+  |     |   | @ts 1797205808
+  |     | lines @digital-signature in +CONTENTS: 0
+  |     | pkg_info -I of the package file: file:/usr/ports/packages/amd64/all/vt032probe-1.0.tgz: unsigned package
+  |     | Can't find /usr/ports/packages/amd64/all/vt032probe-1.0.tgz
+  |     | members of the package file:
+  |     |   | -r--r--r--  1 root     wheel          281 Dec 13 23:50 +CONTENTS
+  |     |   | -r--r--r--  1 root     wheel          325 Dec 13 23:50 +DESC
+  |     |   | -rwxr-xr-x  1 root     bin           5240 Jan  1  1970 bin/vt032probe
+  |     | RIGSTEP uninstall 1797205810
+  |     | --- uninstall
+  |     | ===> Deinstalling for vt032probe-1.0
+  |     | vt032probe-1.0|                                                           | 0% 
+  |     | vt032probe-1.0|***                                                        | 6% 
+  |     | vt032probe-1.0: ok
+  |     | make uninstall as tester: status 0
+  |     | after the removal: ls: /usr/local/bin/vt032probe: No such file or directory; pkg_info: none
+  |     | RIGSTEP portcheck 1797205810
+  |     | --- portcheck
+  |     | misc/vt032probe
+  |     | portcheck: status 0
+  |     | RIGSTEP port-lib-depends-check 1797205810
+  |     | --- port-lib-depends-check
+  |     | make port-lib-depends-check as tester: status 0
+  |     | RIGSTEP lib-depends-check 1797205810
+  |     | --- lib-depends-check
+  |     | Scanning: ok
+  |     | make lib-depends-check as tester: status 0
+  |     | RIGSTEP end 1797205810
+  |     | --- end
+  |     | === guest-build end 0
+  |     | guest-build: status 0
+  |     | RIGSTEP end 1797205811
+  |     | --- end
+  |     | === inner-job end 0
+  |     | starting local daemons: cron.
+  |     | Sun Dec 13 23:50:11 UTC 2026
+  | RIGSTEP end 1797205864
+  | --- end
+  | === guest-vmd end 0

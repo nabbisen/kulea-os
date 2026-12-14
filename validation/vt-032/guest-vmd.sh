@@ -13,6 +13,19 @@
 #            Changes the guest: the state is recorded afterwards.
 #   info     rows V-2, V-3 (start), V-6, V-9 (the console), V-11 (kernel
 #            started directly): the installed inner guest runs a job.
+#   firmware row V-11: the BIOS image, fw_update -p with a changed copy and with
+#            the verified package, a start from the disk.
+#   netcut   row V-7: what the rules of the packet filter let the inner guest
+#            reach, and the log of the refused packets.
+#   control  row V-10: vmctl start, wait, stop -f -w, with the status of each.
+#   shutdown row V-10: the outer guest shuts down while an inner guest runs.
+#   memory   row V-3: a start with a stated size above the memory of the outer
+#            guest and below the limit, and one above the limit of the class.
+#   disks    row V-4: a disk in format qcow2 and one in format raw.
+#   derived  row V-5: a disk made with vmctl create -b; the base is unchanged.
+#   build    row V-12: the inner guest builds the test port.
+# Every wait of a stage has its own limit in seconds, named at the call, and
+# a stage has the limit of 98-vmd.py (LIMITS).
 #
 # All output goes to the serial port, between "=== guest-vmd begin" and
 # "=== guest-vmd end STATUS". A line "RIGSTEP NAME SECONDS" marks the start
@@ -135,8 +148,36 @@ typeto() {
 	printf '%s' "$2" >"/dev/$(vm_tty "$1")"
 }
 
+# pf: the rules of the packet filter of the stage
+pf() {
+	pfctl -f $VMD/pf-vmd.conf
+	pfctl -e 2>/dev/null
+}
+
+# runjob MODE LOG LIMIT NAME ARGS...: set the job, start the VM NAME with the
+# arguments of vmctl start, store the console, wait for the end of the job
+runjob() {
+	_mode=$1 _log=$2 _limit=$3 _name=$4
+	shift 4
+	echo "$_mode" >$HT/vmd/job-mode
+	vmctl start "$@" $_name
+	echo "vmctl start $_name: status $?"
+	sleep 2
+	vmctl status
+	relay $_name $_log
+	waitlog $_log '=== inner-job end' $_limit
+	echo "wait for the job: status $?"
+}
+
+# stopvm NAME: vmctl stop -f -w, with its status; the relay ends
+stopvm() {
+	vmctl stop -f -w "$1"
+	echo "vmctl stop -f -w $1: status $?"
+	kill $RELAY 2>/dev/null
+}
+
 case $MODE in
-probe | prepare | install | info | debug | firmware) echo "mode: $MODE" ;;
+probe | prepare | install | info | debug | firmware | netcut | control | shutdown | memory | disks | derived | xsets | build) echo "mode: $MODE" ;;
 *)
 	echo "unknown mode"
 	finish 2 ;;
@@ -328,7 +369,7 @@ if [ "$MODE" = firmware ]; then
 	step "the package and the key"
 	ls -l $VMD/fw
 	ls -l /etc/signify/openbsd-80-fw.pub
-	ls -l /etc/firmware 2>&1 | head -5
+	ls -l /etc/firmware/vmm-bios* 2>&1
 	step "start from the disk without the BIOS image"
 	vmctl start -m 1G -p 2 -L -d $VMD/inner.raw inner-disk
 	echo "vmctl start: status $?"
@@ -344,11 +385,11 @@ if [ "$MODE" = firmware ]; then
 	cmp $_bad $VMD/fw/${_bad##*/} | head -1
 	fw_update -p $VMD/fw-bad vmm
 	echo "fw_update with the changed copy: status $?"
-	ls -l /etc/firmware 2>&1 | head -5
+	ls -l /etc/firmware/vmm-bios* 2>&1
 	step "installation from the verified package"
 	fw_update -p $VMD/fw vmm
 	echo "fw_update: status $?"
-	ls -l /etc/firmware 2>&1 | head -5
+	ls -l /etc/firmware/vmm-bios* 2>&1
 	step "start from the disk with the BIOS image"
 	vmctl start -m 1G -p 2 -L -d $VMD/inner.raw inner-disk
 	echo "vmctl start: status $?"
@@ -363,6 +404,203 @@ if [ "$MODE" = firmware ]; then
 	kill $RELAY 2>/dev/null
 	step "console of the inner guest"
 	printlog $VMD/console-fw.log | tail -n 80
+	step "end"
+fi
+
+if [ "$MODE" = netcut ]; then
+	# limits: the job of the inner guest 300 s; the stage 900 s
+	step "rules of the packet filter"
+	pf
+	pfctl -sr
+	tcpdump -n -e -l -i pflog0 >$VMD/pflog-live.txt 2>&1 &
+	PFLOG=$!
+	step "the inner guest"
+	runjob netcut $VMD/console-netcut.log 300 inner
+	stopvm inner
+	sleep 2
+	kill $PFLOG 2>/dev/null
+	step "console of the inner guest"
+	printlog $VMD/console-netcut.log | sed -n '/=== inner-job begin/,$p'
+	step "log of the packet filter"
+	echo "lines of the log: $(grep -c . $VMD/pflog-live.txt)"
+	grep ' block ' $VMD/pflog-live.txt | head -n 12
+	step "counters of the rules"
+	pfctl -vsr
+	step "end"
+fi
+
+if [ "$MODE" = control ]; then
+	# limits: the job 300 s; the stop 60 s of vmctl (it returns when the VM is gone)
+	step "rules of the packet filter"
+	pf
+	step "start"
+	echo info >$HT/vmd/job-mode
+	vmctl start inner
+	echo "vmctl start inner: status $?"
+	vmctl status
+	step "wait"
+	vmctl wait inner >$VMD/wait.out 2>&1 &
+	WAITP=$!
+	sleep 1
+	relay inner $VMD/console-control.log
+	waitlog $VMD/console-control.log '=== inner-job end' 300
+	echo "wait for the job: status $?"
+	echo "vmctl wait is still running: $(kill -0 $WAITP 2>/dev/null && echo yes || echo no)"
+	step "stop"
+	stopvm inner
+	wait $WAITP
+	echo "vmctl wait inner: status $?"
+	sed 's/^/    wait.out: /' $VMD/wait.out
+	vmctl status
+	step "stop of a VM that is stopped"
+	vmctl stop -f -w inner
+	echo "vmctl stop -f -w inner: status $?"
+	step "start of a VM that does not exist"
+	vmctl start nothere
+	echo "vmctl start nothere: status $?"
+	step "end"
+fi
+
+if [ "$MODE" = shutdown ]; then
+	# limits: the job 300 s; then the rig ends the guest by the power button
+	# and the serial port shows what the inner guest writes until it is gone
+	step "rules of the packet filter"
+	pf
+	echo info >$HT/vmd/job-mode
+	step "start"
+	vmctl start inner
+	echo "vmctl start inner: status $?"
+	sleep 2
+	vmctl status
+	_tty=$(vm_tty inner)
+	# the output of this script is the serial port, and tee writes to it too
+	{ stty raw -echo; cat; } <"/dev/$_tty" | tee $VMD/console-shutdown.log &
+	sleep 1
+	n=0
+	until grep -q '=== inner-job end' $VMD/console-shutdown.log; do
+		sleep 3
+		n=$((n + 3))
+		[ $n -lt 300 ] || { echo "no end of the job after 300 s"; break; }
+	done
+	step "the inner guest runs, the outer guest is shut down by the rig"
+	vmctl status
+	finish 0
+fi
+
+if [ "$MODE" = memory ]; then
+	# limits: each start 120 s for the line of the memory in the console
+	step "the limit of the class of vmd(8)"
+	userinfo _vmd | grep -E '^(login|class)'
+	grep -A6 '^vmd:' /etc/login.conf
+	echo "memory of the outer guest: $(sysctl -n hw.physmem)"
+	step "rules of the packet filter"
+	pf
+	step "a size above the memory of the outer guest and below the limit"
+	vmctl start -b $AMD/bsd.rd -m 6G -L big6
+	echo "vmctl start big6: status $?"
+	sleep 2
+	vmctl status
+	relay big6 $VMD/console-big6.log
+	waitlog $VMD/console-big6.log 'real mem' 120
+	echo "wait for the line: status $?"
+	printlog $VMD/console-big6.log | grep -E 'real mem|avail mem'
+	stopvm big6
+	step "sizes above the limit of the class"
+	for size in 20G 64G 1000G; do
+		echo "--- size $size"
+		vmctl start -b $AMD/bsd.rd -m $size -L big
+		echo "vmctl start -m $size: status $?"
+		sleep 5
+		vmctl status | grep ' big$'
+		tail -n 2 /var/log/daemon | sed 's/^/    daemon: /'
+		vmctl stop -f -w big 2>&1 | head -n 2
+	done
+	step "end"
+fi
+
+if [ "$MODE" = disks ]; then
+	# limits: the job 300 s
+	step "the disks"
+	vmctl create -s 1G qcow2:$VMD/extra.qcow2
+	echo "vmctl create qcow2: status $?"
+	vmctl create -s 1G raw:$VMD/extra.raw
+	echo "vmctl create raw: status $?"
+	ls -l $VMD/extra.qcow2 $VMD/extra.raw
+	echo "first bytes of the qcow2 file: $(dd if=$VMD/extra.qcow2 bs=4 count=1 2>/dev/null | od -An -c | tr -s ' ')"
+	step "rules of the packet filter"
+	pf
+	step "the inner guest with three disks"
+	runjob disks $VMD/console-disks.log 300 inner-d -b $AMD/bsd.mp -m 1G -L \
+		-d $VMD/inner.raw -d $VMD/extra.qcow2 -d $VMD/extra.raw
+	stopvm inner-d
+	step "console of the inner guest"
+	printlog $VMD/console-disks.log | sed -n '/=== inner-job begin/,$p'
+	step "the disks after the run"
+	ls -l $VMD/extra.qcow2 $VMD/extra.raw
+	step "end"
+fi
+
+if [ "$MODE" = derived ]; then
+	# limits: the import of the disk, 600 s; each job 300 s
+	step "rules of the packet filter"
+	pf
+	step "the base image"
+	vmctl create -i $VMD/inner.raw qcow2:$VMD/base.qcow2
+	echo "vmctl create -i: status $?"
+	ls -l $VMD/base.qcow2
+	sha256 -q $VMD/base.qcow2 >$VMD/base.sha256
+	echo "base before: $(cat $VMD/base.sha256)"
+	step "the derived image"
+	vmctl create -b $VMD/base.qcow2 qcow2:$VMD/derived.qcow2
+	echo "vmctl create -b: status $?"
+	ls -l $VMD/derived.qcow2
+	step "first start: the guest writes a file"
+	runjob derived-write $VMD/console-derived-1.log 300 inner-q -b $AMD/bsd.mp -m 1G -L -d $VMD/derived.qcow2
+	stopvm inner-q
+	printlog $VMD/console-derived-1.log | sed -n '/=== inner-job begin/,$p'
+	ls -l $VMD/derived.qcow2
+	step "second start: the file is there"
+	runjob derived-read $VMD/console-derived-2.log 300 inner-q -b $AMD/bsd.mp -m 1G -L -d $VMD/derived.qcow2
+	stopvm inner-q
+	printlog $VMD/console-derived-2.log | sed -n '/=== inner-job begin/,$p'
+	step "the base after the runs"
+	echo "base after:  $(sha256 -q $VMD/base.qcow2)"
+	[ "$(sha256 -q $VMD/base.qcow2)" = "$(cat $VMD/base.sha256)" ] && echo "base unchanged: yes" || echo "base unchanged: no"
+	step "end"
+fi
+
+if [ "$MODE" = xsets ]; then
+	# limit: two retrievals of 53 MB together; the stage 900 s. Changes the
+	# guest: the state is recorded afterwards.
+	step "the sets xbase and xshare"
+	for f in xbase80.tgz xshare80.tgz; do
+		fetch $RIG/pub/OpenBSD/8.0/amd64/$f $AMD/$f
+	done
+	(cd $AMD && signify -C -p $KEY -x SHA256.sig xbase80.tgz xshare80.tgz) || finish 1
+	ls -l $AMD/xbase80.tgz $AMD/xshare80.tgz
+	sync
+	step "end"
+fi
+
+if [ "$MODE" = build ]; then
+	# limits (stated before the run, review 3, item 4): the wait for the job
+	# 4500 s, the stage 5400 s (98-vmd.py). They rest on this: the installation
+	# of the sets in this addition (a unpacked size of the order of 500 MB)
+	# took 418 s in the guest, the tree of the ports is 742 MB, and the
+	# build of the test port in the outer build host showed steps of seconds.
+	# What does not end inside them is "Not determined"; the limits are not
+	# raised for a second try.
+	step "rules of the packet filter"
+	pf
+	step "the disk for the ports tree"
+	vmctl create -s 6G raw:$VMD/ports.raw
+	echo "vmctl create: status $?"
+	step "the inner guest"
+	runjob build $VMD/console-build.log 4500 inner-b -b $AMD/bsd.mp -m 1G -L \
+		-d $VMD/inner.raw -d $VMD/ports.raw
+	stopvm inner-b
+	step "console of the inner guest"
+	printlog $VMD/console-build.log | sed -n '/=== inner-job begin/,$p'
 	step "end"
 fi
 

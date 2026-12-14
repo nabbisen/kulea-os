@@ -1,0 +1,61 @@
+The outer guest, stage control (VT-032, H-003-01)
+
+Run vt032-vmd-vmd-control-1: guest vt032-vmd.
+What the run checked:
+  base vt032-build.qcow2 d3124cf3576da284c9a186f30e5319272120023aa5b9fab84bc6a193b6a08e0e
+  disk state before the run: recorded vt032-vmd.qcow2 78ee150ba8c3a9f2745be6de57e0584e5aae5b25ddcc4dcd6306c7109597a0bd
+  disk state before the run: recorded vt032-vmd.vars.fd 7722fa3cffd615e6c3bf72f0b5569ec33f97fc83e39f33b12789f0454a90fd8a
+  disk state before the run: recorded vt032-vmd-second.qcow2 3f48e0b2ddd297dc11e113060653efc93a9b73869823690ab393ba81a7ce4683
+  base vt032-build.qcow2 d3124cf3576da284c9a186f30e5319272120023aa5b9fab84bc6a193b6a08e0e
+  disk state after the run: recorded vt032-vmd.qcow2 78ee150ba8c3a9f2745be6de57e0584e5aae5b25ddcc4dcd6306c7109597a0bd
+  disk state after the run: recorded vt032-vmd.vars.fd 7722fa3cffd615e6c3bf72f0b5569ec33f97fc83e39f33b12789f0454a90fd8a
+  disk state after the run: recorded vt032-vmd-second.qcow2 3f48e0b2ddd297dc11e113060653efc93a9b73869823690ab393ba81a7ce4683
+
+Durations of the steps in seconds (guest clock; rig clock without the
+pauses of the guard; pauses). They are figures of the guest under the rig.
+  step	guest seconds	rig seconds	pauses of the guard during the step
+  start	0	0	0
+  wait	82	78	2
+  stop	1	0	0
+
+Requests of the guest to the service of the rig (status, request):
+  200 GET /rig/vmd-mode HTTP/1.1
+  200 GET /rig/vmd-files.tar HTTP/1.1
+  200 GET /rig/guest-vmd.sh HTTP/1.1
+
+Output of guest-vmd.sh (lines that show the processor are withheld):
+  | === guest-vmd begin
+  | mode: control
+  | RIGSTEP rules of the packet filter 1797177313
+  | --- rules of the packet filter
+  | RIGSTEP start 1797177313
+  | --- start
+  | vmctl: started vm 1 successfully, tty /dev/ttyp0
+  | vmctl start inner: status 0
+  |    ID   PID VCPUS  MAXMEM  CURMEM     TTY        OWNER    STATE NAME
+  |     1 23679     2    1.0G    2.7M   ttyp0         root  running inner
+  | RIGSTEP wait 1797177313
+  | --- wait
+  | console of inner: /dev/ttyp0, stored in /vmd/console-control.log by cat, pid 82512
+  | line '=== inner-job end' found after about 80 s
+  | wait for the job: status 0
+  | vmctl wait is still running: yes
+  | RIGSTEP stop 1797177395
+  | --- stop
+  | stopping vm inner: terminated vm 1
+  | vmctl stop -f -w inner: status 0
+  | vmctl wait inner: status 0
+  |     wait.out: waiting for vm inner: terminated vm 1
+  |    ID   PID VCPUS  MAXMEM  CURMEM     TTY        OWNER    STATE NAME
+  |     1     -     2    1.0G       -       -         root  stopped inner
+  | RIGSTEP stop of a VM that is stopped 1797177396
+  | --- stop of a VM that is stopped
+  | stopping vm inner: failed: Invalid argument
+  | vmctl stop -f -w inner: status 1
+  | RIGSTEP start of a VM that does not exist 1797177396
+  | --- start of a VM that does not exist
+  | vmctl: could not open disk image(s)
+  | vmctl start nothere: status 1
+  | RIGSTEP end 1797177396
+  | --- end
+  | === guest-vmd end 0

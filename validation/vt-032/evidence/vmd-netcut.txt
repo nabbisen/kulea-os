@@ -1,0 +1,89 @@
+The outer guest, stage netcut (VT-032, H-003-01)
+
+Run vt032-vmd-vmd-netcut-1: guest vt032-vmd.
+What the run checked:
+  base vt032-build.qcow2 d3124cf3576da284c9a186f30e5319272120023aa5b9fab84bc6a193b6a08e0e
+  disk state before the run: recorded vt032-vmd.qcow2 78ee150ba8c3a9f2745be6de57e0584e5aae5b25ddcc4dcd6306c7109597a0bd
+  disk state before the run: recorded vt032-vmd.vars.fd 7722fa3cffd615e6c3bf72f0b5569ec33f97fc83e39f33b12789f0454a90fd8a
+  disk state before the run: recorded vt032-vmd-second.qcow2 3f48e0b2ddd297dc11e113060653efc93a9b73869823690ab393ba81a7ce4683
+  base vt032-build.qcow2 d3124cf3576da284c9a186f30e5319272120023aa5b9fab84bc6a193b6a08e0e
+  disk state after the run: recorded vt032-vmd.qcow2 78ee150ba8c3a9f2745be6de57e0584e5aae5b25ddcc4dcd6306c7109597a0bd
+  disk state after the run: recorded vt032-vmd.vars.fd 7722fa3cffd615e6c3bf72f0b5569ec33f97fc83e39f33b12789f0454a90fd8a
+  disk state after the run: recorded vt032-vmd-second.qcow2 3f48e0b2ddd297dc11e113060653efc93a9b73869823690ab393ba81a7ce4683
+
+Durations of the steps in seconds (guest clock; rig clock without the
+pauses of the guard; pauses). They are figures of the guest under the rig.
+  step	guest seconds	rig seconds	pauses of the guard during the step
+
+Requests of the guest to the service of the rig (status, request):
+  200 GET /rig/vmd-mode HTTP/1.1
+  200 GET /rig/vmd-files.tar HTTP/1.1
+  200 GET /rig/guest-vmd.sh HTTP/1.1
+
+Output of guest-vmd.sh (lines that show the processor are withheld):
+  | === guest-vmd begin
+  | mode: netcut
+  | RIGSTEP rules of the packet filter 1797175501
+  | --- rules of the packet filter
+  | block drop log all
+  | pass in log on tap proto tcp from any to (tap) port = 80 flags S/SA
+  | pass in log on tap inet proto tcp from any to 10.0.2.100 port = 80 flags S/SA rdr-to 127.0.0.1 port 80
+  | RIGSTEP the inner guest 1797175501
+  | --- the inner guest
+  | vmctl: started vm 1 successfully, tty /dev/ttyp0
+  | vmctl start inner: status 0
+  |    ID   PID VCPUS  MAXMEM  CURMEM     TTY        OWNER    STATE NAME
+  |     1 35883     2    1.0G   72.1M   ttyp0         root  running inner
+  | console of inner: /dev/ttyp0, stored in /vmd/console-netcut.log by cat, pid 55251
+  | line '=== inner-job end' found after about 130 s
+  | wait for the job: status 0
+  | stopping vm inner: terminated vm 1
+  | vmctl stop -f -w inner: status 0
+  | RIGSTEP console of the inner guest 1797175636
+  | --- console of the inner guest
+  |     | === inner-job begin
+  |     | mode: netcut
+  |     | RIGSTEP reach 1797175561
+  |     | --- reach
+  |     | the other address of the pair: 100.64.1.2
+  |     | service 10.0.2.100 port 80: status 0
+  |     | address of the pair, port 80: status 0
+  |     | nc -z -w 5 10.0.2.100 22: status 1
+  |     | nc -z -w 5 100.64.1.2 22: status 1
+  |     | nc -z -w 5 10.0.2.2 80: status 1
+  |     | nc -z -w 5 10.0.2.3 80: status 1
+  |     | RIGSTEP end 1797175581
+  |     | --- end
+  |     | === inner-job end 0
+  |     | starting local daemons: cron.
+  |     | Sun Dec 13 15:26:21 UTC 2026
+  |     | reorder_kernel: failed -- see /usr/share/relink/kernel/GENERIC.MP/relink.log
+  | RIGSTEP log of the packet filter 1797175636
+  | --- log of the packet filter
+  | lines of the log: 26
+  | 15:26:14.999220 rule 0/(match) block in on tap0: 100.64.1.3.2438 > 100.64.1.2.53: 20896+% NS? .(17)
+  | 15:26:15.011859 rule 0/(match) block in on tap0: 100.64.1.3.28773 > 9.9.9.9.443: S 1936813308:1936813308(0) win 16384 <mss 1460,nop,nop,sackOK,nop,wscale 6,nop,nop,timestamp 3344524228[|tcp]> (DF)
+  | 15:26:17.017547 rule 0/(match) block in on tap0: 100.64.1.3.24427 > 100.64.1.2.53: 16339+% NS? .(17)
+  | 15:26:19.036932 rule 0/(match) block in on tap0: 100.64.1.3.11779 > 100.64.1.2.53: 11709+% NS? .(17)
+  | 15:26:21.056935 rule 0/(match) block in on tap0: 100.64.1.3.19031 > 100.64.1.2.53: 63738+% NS? .(17)
+  | 15:26:23.076949 rule 0/(match) block in on tap0: 100.64.1.3.7521 > 100.64.1.2.53: 60809+% NS? .(17)
+  | 15:26:25.096941 rule 0/(match) block in on tap0: 100.64.1.3.18284 > 100.64.1.2.53: 61117+% NS? .(17)
+  | 15:26:26.959373 rule 0/(match) block in on tap0: 100.64.1.3.28773 > 9.9.9.9.443: S 1936813308:1936813308(0) win 16384 <mss 1460,nop,nop,sackOK,nop,wscale 6,nop,nop,timestamp 3344530237[|tcp]> (DF)
+  | 15:26:27.123960 rule 0/(match) block in on tap0: 100.64.1.3.1237 > 100.64.1.2.53: 461+ A? www.google.com.(32)
+  | 15:26:29.333614 rule 0/(match) block in on tap0: 100.64.1.3.25519 > 10.0.2.100.22: S 3407787796:3407787796(0) win 16384 <mss 1460,nop,nop,sackOK,nop,wscale 6,nop,nop,timestamp 2938401745[|tcp]> (DF)
+  | 15:26:35.017049 rule 0/(match) block in on tap0: 100.64.1.3.36864 > 100.64.1.2.53: 461+ A? www.google.com.(32)
+  | 15:26:39.165350 rule 0/(match) block in on tap0: 100.64.1.3.42519 > 100.64.1.2.22: S 1379174062:1379174062(0) win 16384 <mss 1460,nop,nop,sackOK,nop,wscale 6,nop,nop,timestamp 3448556988[|tcp]> (DF)
+  | RIGSTEP counters of the rules 1797175636
+  | --- counters of the rules
+  | block drop log all
+  |   [ Evaluations: 22        Packets: 17        Bytes: 994         States: 0     ]
+  |   [ Inserted: uid 0 pid 35863 State Creations: 0     ]
+  | pass in log on tap proto tcp from any to (tap) port = 80 flags S/SA
+  |   [ Evaluations: 22        Packets: 9         Bytes: 832         States: 1     ]
+  |   [ Inserted: uid 0 pid 35863 State Creations: 1     ]
+  | pass in log on tap inet proto tcp from any to 10.0.2.100 port = 80 flags S/SA rdr-to 127.0.0.1 port 80
+  |   [ Evaluations: 11        Packets: 38        Bytes: 6130        States: 4     ]
+  |   [ Inserted: uid 0 pid 35863 State Creations: 4     ]
+  | RIGSTEP end 1797175636
+  | --- end
+  | === guest-vmd end 0

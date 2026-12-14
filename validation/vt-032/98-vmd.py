@@ -40,8 +40,19 @@ sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import rig  # noqa: E402  (procedure file beside this one)
 
 ROOT_PASSWORD = "rig-root-password"     # test account, as in install.conf
-STAGES = ("probe", "prepare", "install", "info", "debug", "firmware")
-PERSIST = ("prepare", "install")         # stages that change the guest
+STAGES = ("probe", "prepare", "install", "info", "debug", "firmware", "netcut", "control",
+          "shutdown", "memory", "disks", "derived", "xsets", "build")
+PERSIST = ("prepare", "install", "xsets")         # stages that change the guest
+# The limit of each stage in seconds of the rig clock (review 2.6 and 3, item 3;
+# stated before the runs). A stage that passes its limit is stopped by the rig,
+# the recorded disk state is put back, and the row is "Not determined" with what
+# was seen. The guest script has its own, shorter limits for each wait.
+LIMITS = {"probe": 600, "prepare": 1800, "install": 2400, "info": 900, "debug": 600,
+          "firmware": 900, "netcut": 900, "control": 900, "shutdown": 900,
+          "memory": 900, "disks": 900, "derived": 1500, "xsets": 900, "build": 5400}
+# Stages whose evidence includes what the serial port shows after the end line
+# (the outer guest shuts down while an inner guest runs).
+AFTER_END = ("shutdown",)
 GUESTS = os.path.join(rig.WORK, "guests")
 BASE = "vt032-build"
 RELEASE = os.path.join(rig.WORK, "mirror", "pub", "OpenBSD", "8.0")
@@ -152,6 +163,20 @@ def link(source, target):
 def offer_files(stage):
     """What the service of the rig offers for the stage; the checks of the host."""
     lines = []
+    if stage == "xsets":
+        # xbase holds /usr/X11R6/man/mandoc.db, which the framework of the ports
+        # checks (bsd.port.mk, line 135); xshare holds /usr/local/lib/X11/app-defaults,
+        # which it checks too (line 2778). The installation of the inner guest did
+        # not select the sets x*.
+        directory = os.path.join(RELEASE, "amd64")
+        names = ("xbase80.tgz", "xshare80.tgz")
+        done = subprocess.run(["signify", "-C", "-p", os.path.abspath(KEY), "-x", "SHA256.sig", *names],
+                              cwd=directory, capture_output=True, text=True)
+        if done.returncode != 0:
+            rig.fail("the sets x do not verify: " + done.stderr.strip())
+        for n in names:
+            link(os.path.join(directory, n), os.path.join(SERVED, "pub", "OpenBSD", "8.0", "amd64", n))
+        lines.append("offered: xbase80.tgz and xshare80.tgz of the verified list")
     if stage == "prepare":
         for directory, names in ((os.path.join(RELEASE, "amd64"), [n for n in ARCH_FILES if n != "SHA256.sig"]),
                                  (RELEASE, ["ports.tar.gz"])):
@@ -296,7 +321,7 @@ def evidence(name, stage):
         rig.fail(f"no output of guest-vmd.sh in {run}")
     part = text[text.rindex("=== guest-vmd begin"):].split("\n")
     for i, line in enumerate(part):
-        if line.startswith("=== guest-vmd end"):
+        if line.startswith("=== guest-vmd end") and stage not in AFTER_END:
             part = part[:i + 1]
             break
     with open(os.path.join(run, "http.log"), encoding="utf-8") as f:
@@ -351,7 +376,7 @@ def main():
         rig.deliver(g, files, "vmd-files.tar", "/tmp/rig-files.tar")
         stem = rig.deliver(g, os.path.join(rig.HERE, "guest-vmd.sh"))
         offset = rig.start_delivered(g, stem)
-        status, seen = follow(g, offset, 10800)
+        status, seen = follow(g, offset, LIMITS[stage])
         g.log(f"guest-vmd.sh ended with status {status}")
         for line in write_steps(run, seen):
             g.log(line.replace("\t", "  "))

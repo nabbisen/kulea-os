@@ -1,0 +1,92 @@
+The outer guest, stage derived (VT-032, H-003-01)
+
+Run vt032-vmd-vmd-derived-1: guest vt032-vmd.
+What the run checked:
+  base vt032-build.qcow2 d3124cf3576da284c9a186f30e5319272120023aa5b9fab84bc6a193b6a08e0e
+  disk state before the run: recorded vt032-vmd.qcow2 78ee150ba8c3a9f2745be6de57e0584e5aae5b25ddcc4dcd6306c7109597a0bd
+  disk state before the run: recorded vt032-vmd.vars.fd 7722fa3cffd615e6c3bf72f0b5569ec33f97fc83e39f33b12789f0454a90fd8a
+  disk state before the run: recorded vt032-vmd-second.qcow2 3f48e0b2ddd297dc11e113060653efc93a9b73869823690ab393ba81a7ce4683
+  base vt032-build.qcow2 d3124cf3576da284c9a186f30e5319272120023aa5b9fab84bc6a193b6a08e0e
+  disk state after the run: recorded vt032-vmd.qcow2 78ee150ba8c3a9f2745be6de57e0584e5aae5b25ddcc4dcd6306c7109597a0bd
+  disk state after the run: recorded vt032-vmd.vars.fd 7722fa3cffd615e6c3bf72f0b5569ec33f97fc83e39f33b12789f0454a90fd8a
+  disk state after the run: recorded vt032-vmd-second.qcow2 3f48e0b2ddd297dc11e113060653efc93a9b73869823690ab393ba81a7ce4683
+
+Durations of the steps in seconds (guest clock; rig clock without the
+pauses of the guard; pauses). They are figures of the guest under the rig.
+  step	guest seconds	rig seconds	pauses of the guard during the step
+
+Requests of the guest to the service of the rig (status, request):
+  200 GET /rig/vmd-mode HTTP/1.1
+  200 GET /rig/vmd-files.tar HTTP/1.1
+  200 GET /rig/guest-vmd.sh HTTP/1.1
+
+Output of guest-vmd.sh (lines that show the processor are withheld):
+  | === guest-vmd begin
+  | mode: derived
+  | RIGSTEP rules of the packet filter 1797179588
+  | --- rules of the packet filter
+  | RIGSTEP the base image 1797179588
+  | --- the base image
+  | vmctl: qcow2 imagefile created
+  | vmctl create -i: status 0
+  | -rw-------  1 root  wheel  3108503552 Dec 13 16:33 /vmd/base.qcow2
+  | base before: 12699105e9cf053101158396a99a5543c844eff50b5e22f4ad9070c37ed3854a
+  | RIGSTEP the derived image 1797179625
+  | --- the derived image
+  | vmctl: qcow2 imagefile created
+  | vmctl create -b: status 0
+  | -rw-------  1 root  wheel  262144 Dec 13 16:33 /vmd/derived.qcow2
+  | RIGSTEP first start: the guest writes a file 1797179625
+  | --- first start: the guest writes a file
+  | vmctl: started vm 2 successfully, tty /dev/ttyp0
+  | vmctl start inner-q: status 0
+  |    ID   PID VCPUS  MAXMEM  CURMEM     TTY        OWNER    STATE NAME
+  |     2  6933     1    1.0G   72.1M   ttyp0         root  running inner-q
+  |     1     -     2    1.0G       -       -         root  stopped inner
+  | console of inner-q: /dev/ttyp0, stored in /vmd/console-derived-1.log by cat, pid 74200
+  | line '=== inner-job end' found after about 75 s
+  | wait for the job: status 0
+  | stopping vm inner-q: terminated vm 2
+  | vmctl stop -f -w inner-q: status 0
+  |     | === inner-job begin
+  |     | mode: derived-write
+  |     | RIGSTEP the file 1797179681
+  |     | --- the file
+  |     | marker of the derived disk
+  |     | RIGSTEP end 1797179681
+  |     | --- end
+  |     | === inner-job end 0
+  |     | starting local daemons: cron.
+  |     | Sun Dec 13 16:34:42 UTC 2026
+  |     | reorder_kernel: failed -- see /usr/share/relink/kernel/GENERIC.MP/relink.log
+  | -rw-------  1 root  wheel  98041856 Dec 13 16:35 /vmd/derived.qcow2
+  | RIGSTEP second start: the file is there 1797179703
+  | --- second start: the file is there
+  | vmctl: started vm 2 successfully, tty /dev/ttyp0
+  | vmctl start inner-q: status 0
+  |    ID   PID VCPUS  MAXMEM  CURMEM     TTY        OWNER    STATE NAME
+  |     2 36649     1    1.0G   72.0M   ttyp0         root  running inner-q
+  |     1     -     2    1.0G       -       -         root  stopped inner
+  | console of inner-q: /dev/ttyp0, stored in /vmd/console-derived-2.log by cat, pid 56227
+  | line '=== inner-job end' found after about 75 s
+  | wait for the job: status 0
+  | stopping vm inner-q: terminated vm 2
+  | vmctl stop -f -w inner-q: status 0
+  |     | === inner-job begin
+  |     | mode: derived-read
+  |     | RIGSTEP the file 1797179758
+  |     | --- the file
+  |     | marker of the derived disk
+  |     | RIGSTEP end 1797179758
+  |     | --- end
+  |     | === inner-job end 0
+  |     | starting local daemons: cron.
+  |     | Sun Dec 13 16:35:59 UTC 2026
+  |     | reorder_kernel: failed -- see /usr/share/relink/kernel/GENERIC.MP/relink.log
+  | RIGSTEP the base after the runs 1797179781
+  | --- the base after the runs
+  | base after:  12699105e9cf053101158396a99a5543c844eff50b5e22f4ad9070c37ed3854a
+  | base unchanged: yes
+  | RIGSTEP end 1797179796
+  | --- end
+  | === guest-vmd end 0

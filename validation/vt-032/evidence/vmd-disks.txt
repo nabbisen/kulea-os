@@ -1,0 +1,74 @@
+The outer guest, stage disks (VT-032, H-003-01)
+
+Run vt032-vmd-vmd-disks-1: guest vt032-vmd.
+What the run checked:
+  base vt032-build.qcow2 d3124cf3576da284c9a186f30e5319272120023aa5b9fab84bc6a193b6a08e0e
+  disk state before the run: recorded vt032-vmd.qcow2 78ee150ba8c3a9f2745be6de57e0584e5aae5b25ddcc4dcd6306c7109597a0bd
+  disk state before the run: recorded vt032-vmd.vars.fd 7722fa3cffd615e6c3bf72f0b5569ec33f97fc83e39f33b12789f0454a90fd8a
+  disk state before the run: recorded vt032-vmd-second.qcow2 3f48e0b2ddd297dc11e113060653efc93a9b73869823690ab393ba81a7ce4683
+  base vt032-build.qcow2 d3124cf3576da284c9a186f30e5319272120023aa5b9fab84bc6a193b6a08e0e
+  disk state after the run: recorded vt032-vmd.qcow2 78ee150ba8c3a9f2745be6de57e0584e5aae5b25ddcc4dcd6306c7109597a0bd
+  disk state after the run: recorded vt032-vmd.vars.fd 7722fa3cffd615e6c3bf72f0b5569ec33f97fc83e39f33b12789f0454a90fd8a
+  disk state after the run: recorded vt032-vmd-second.qcow2 3f48e0b2ddd297dc11e113060653efc93a9b73869823690ab393ba81a7ce4683
+
+Durations of the steps in seconds (guest clock; rig clock without the
+pauses of the guard; pauses). They are figures of the guest under the rig.
+  step	guest seconds	rig seconds	pauses of the guard during the step
+
+Requests of the guest to the service of the rig (status, request):
+  200 GET /rig/vmd-mode HTTP/1.1
+  200 GET /rig/vmd-files.tar HTTP/1.1
+  200 GET /rig/guest-vmd.sh HTTP/1.1
+
+Output of guest-vmd.sh (lines that show the processor are withheld):
+  | === guest-vmd begin
+  | mode: disks
+  | RIGSTEP the disks 1797179397
+  | --- the disks
+  | vmctl: qcow2 imagefile created
+  | vmctl create qcow2: status 0
+  | vmctl: raw imagefile created
+  | vmctl create raw: status 0
+  | -rw-------  1 root  wheel      262144 Dec 13 16:29 /vmd/extra.qcow2
+  | -rw-------  1 root  wheel  1073741824 Dec 13 16:29 /vmd/extra.raw
+  | first bytes of the qcow2 file:  Q F I 373 
+  | RIGSTEP rules of the packet filter 1797179397
+  | --- rules of the packet filter
+  | RIGSTEP the inner guest with three disks 1797179397
+  | --- the inner guest with three disks
+  | vmctl: started vm 2 successfully, tty /dev/ttyp0
+  | vmctl start inner-d: status 0
+  |    ID   PID VCPUS  MAXMEM  CURMEM     TTY        OWNER    STATE NAME
+  |     2 19296     1    1.0G   72.2M   ttyp0         root  running inner-d
+  |     1     -     2    1.0G       -       -         root  stopped inner
+  | console of inner-d: /dev/ttyp0, stored in /vmd/console-disks.log by cat, pid 5050
+  | line '=== inner-job end' found after about 75 s
+  | wait for the job: status 0
+  | stopping vm inner-d: terminated vm 2
+  | vmctl stop -f -w inner-d: status 0
+  | RIGSTEP console of the inner guest 1797179475
+  | --- console of the inner guest
+  |     | === inner-job begin
+  |     | mode: disks
+  |     | RIGSTEP disks 1797179452
+  |     | --- disks
+  |     | hw.disknames=sd0:e60d425ed3ba282b,sd1:,sd2:
+  |     | total sectors: 2097152
+  |     | 512 bytes transferred in 0.000 secs (659016 bytes/sec)
+  |     | read back from sd1: VT032 disk sd1
+  |     | total sectors: 2097152
+  |     | 512 bytes transferred in 0.000 secs (953056 bytes/sec)
+  |     | read back from sd2: VT032 disk sd2
+  |     | RIGSTEP end 1797179452
+  |     | --- end
+  |     | === inner-job end 0
+  |     | starting local daemons: cron.
+  |     | Sun Dec 13 16:30:52 UTC 2026
+  |     | reorder_kernel: failed -- see /usr/share/relink/kernel/GENERIC.MP/relink.log
+  | RIGSTEP the disks after the run 1797179475
+  | --- the disks after the run
+  | -rw-------  1 root  wheel      393216 Dec 13 16:31 /vmd/extra.qcow2
+  | -rw-------  1 root  wheel  1073741824 Dec 13 16:31 /vmd/extra.raw
+  | RIGSTEP end 1797179475
+  | --- end
+  | === guest-vmd end 0

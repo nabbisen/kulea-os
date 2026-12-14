@@ -1,0 +1,38 @@
+The outer guest, stage xsets (VT-032, H-003-01)
+
+Run vt032-vmd-vmd-xsets-1: guest vt032-vmd.
+What the run checked:
+  base vt032-build.qcow2 d3124cf3576da284c9a186f30e5319272120023aa5b9fab84bc6a193b6a08e0e
+  disk state before the run: recorded vt032-vmd.qcow2 f226b518ee68d89fbec454cc055d206e3229e355dd19e1dace2c8b5b52420c97
+  disk state before the run: recorded vt032-vmd.vars.fd 194a936fbf5e36c5a3188c9c4183b845a654f3e028f14399d7cc334884e1572f
+  disk state before the run: recorded vt032-vmd-second.qcow2 518b6f448c09147521ae57fa1b5ca76c5afbbf75a4fdf034b0a11f7ecef5fab5
+  offered: xbase80.tgz and xshare80.tgz of the verified list
+  base vt032-build.qcow2 d3124cf3576da284c9a186f30e5319272120023aa5b9fab84bc6a193b6a08e0e
+  disk state after the run, recorded: recorded vt032-vmd.qcow2 de5b098b60de5e06be5f40baf15ab61ed5bdc1091395a488cf512cf4c9eac87e
+  disk state after the run, recorded: recorded vt032-vmd.vars.fd fbd5669a85f1d3a27cbfa22085b33bce94f82e2fef5f901d632fad1dd75c30c0
+  disk state after the run, recorded: recorded vt032-vmd-second.qcow2 183d80393272e179bbed03e9be2b9df65eb48d4b638a8bff3afd8e8f0c6cdce2
+
+Durations of the steps in seconds (guest clock; rig clock without the
+pauses of the guard; pauses). They are figures of the guest under the rig.
+  step	guest seconds	rig seconds	pauses of the guard during the step
+
+Requests of the guest to the service of the rig (status, request):
+  200 GET /rig/vmd-mode HTTP/1.1
+  200 GET /rig/vmd-files.tar HTTP/1.1
+  200 GET /rig/guest-vmd.sh HTTP/1.1
+  200 GET /pub/OpenBSD/8.0/amd64/xbase80.tgz HTTP/1.1
+  200 GET /pub/OpenBSD/8.0/amd64/xshare80.tgz HTTP/1.1
+
+Output of guest-vmd.sh (lines that show the processor are withheld):
+  | === guest-vmd begin
+  | mode: xsets
+  | RIGSTEP the sets xbase and xshare 1797204717
+  | --- the sets xbase and xshare
+  | Signature Verified
+  | xbase80.tgz: OK
+  | xshare80.tgz: OK
+  | -rw-r--r--  1 root  wheel  48710086 Dec 13 23:31 /vmd/www/htdocs/pub/OpenBSD/8.0/amd64/xbase80.tgz
+  | -rw-r--r--  1 root  wheel   4677743 Dec 13 23:31 /vmd/www/htdocs/pub/OpenBSD/8.0/amd64/xshare80.tgz
+  | RIGSTEP end 1797204717
+  | --- end
+  | === guest-vmd end 0
