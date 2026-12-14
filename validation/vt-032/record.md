@@ -1499,3 +1499,19 @@ Decided by the architecture role and approved by the project owner with document
 | C-40 | KOS-OPS-02, section 2.2, item 5; KOS-OPS-01, section 4.2; the header of ADR-0019. The measurement on a physical OpenBSD host is open. |
 | C-41, C-42, C-43 | KOS-OPS-02, section 2.6. The selection stays with BL-020, which reads sections 6.21 and 6.23 of this record. |
 | C-44 | KOS-OPS-02, section 2.4, and the header of ADR-0019: the host operating system of the rig is Linux with KVM. |
+
+### 10.1 Decisions on the consequences of section 6.24
+
+Decided by the architecture role and approved by the project owner with documentation baseline 1.0.5 (`CHANGELOG.md`). The numbers are those of the proposed consequences at the end of section 6.24.
+
+| Consequence | Decision |
+|---|---|
+| 1 | KOS-OPS-01, section 4.2; KOS-OPS-02, section 2.2, item 5; the header of ADR-0019. Whether a `vmd(8)` guest is adequate as a build host stays not established: build times and a physical OpenBSD host are open. |
+| 2, 3, 5, 6 | KOS-OPS-01, section 4.2, as observations that a plan for such a host takes into account. |
+| 4, 7 | No change of a document. The installation method and the test of the rules from inside a guest belong to the plan of a build host, which reads this record. |
+| The sets `xbase` and `xshare` (D-9) | KOS-OPS-01, section 4.2, row "System": the ports framework refuses to build without them. |
+
+Two statements of the review, which the rows of section 6.24 do not carry:
+
+1. *V-3b* is "Shown not to hold" in the words of RFC 003, section 5.2: `vmctl(8)` of the release and O-68 say that the `datasize` of the class governs the memory of a guest, and the starts of O-84 say otherwise. The evidence does not show that the daemon ran with the limit of the class.
+2. *V-12* took four runs of its stage. None passed its limit, and the limit was not raised: two ended at a check of the ports framework and were corrections of the setup (D-9), and one was cut off by the rig.

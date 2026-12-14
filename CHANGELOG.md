@@ -6,6 +6,14 @@ No kulea OS software has been released.
 
 ## Documentation baseline
 
+### 1.0.5 (2026-12-14)
+
+Changes after an addition to validation task VT-032, which observed a `vmd(8)` guest of OpenBSD 8.0 inside a guest of the test rig (`validation/vt-032/record.md`, section 6.24). They are made under RFC 003, section 14, with the approval of the project owner. No requirement and no decision is changed.
+
+- KOS-OPS-01 (1.0.2), section 4.2: a release build host has the file sets `xbase` and `xshare`. The statement on `vmd(8)` rests on observations in place of sources, with four of them that a plan for a build host takes into account. Whether a `vmd(8)` guest is adequate stays not established: no build time was measured, and no physical OpenBSD host was used.
+- KOS-OPS-02 (1.0.2), section 2.2: the same statement for the job environment of the lane.
+- ADR-0019: the header records the addition.
+
 ### 1.0.4 (2026-12-12)
 
 Corrections after an addition to validation task VT-039, which searched in OpenBSD 8.0 the 26 absences that the documents take from searches of whole trees (`validation/vt-039/record.md`, section 10). 24 hold, and 2 do not. They are made under RFC 001, section 14, with the approval of the project owner. No requirement and no decision is changed.

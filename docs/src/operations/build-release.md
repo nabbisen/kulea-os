@@ -3,9 +3,9 @@
 | Field | Value |
 |---|---|
 | Document ID | KOS-OPS-01 |
-| Version | 1.0.1 |
+| Version | 1.0.2 |
 | Status | Approved by the project owner on 2026-12-08 |
-| Date | 2026-12-12 |
+| Date | 2026-12-14 |
 
 ## 1. Purpose
 
@@ -126,7 +126,7 @@ Every deliverable is built natively on the baseline release that it targets, fro
 
 | Property | Specification |
 |---|---|
-| System | A dedicated installation of the baseline release for the architecture of the build, installed from file sets that were verified against the checksum list signed by OpenBSD. Every base patch published at the time of the build is installed with `syspatch(8)`. |
+| System | A dedicated installation of the baseline release for the architecture of the build, installed from file sets that were verified against the checksum list signed by OpenBSD. The installation includes the file sets `xbase` and `xshare`: the ports framework refuses to build without files of both (record of VT-032, section 6.24). Every base patch published at the time of the build is installed with `syspatch(8)`. |
 | Tools of the base system | The base system provides the C compiler, the linker, `make(1)`, and the package tools. For OpenBSD 8.0 the compiler is LLVM/Clang 22.1.6 ([S-OB-80]). |
 | Official packages | The Rust toolchain of the baseline release, which is Rust 1.98.1 for OpenBSD 8.0 ([S-PORTS-RUST], [S-MIR-80-PKG-AMD64]), and the libraries that the ports of the project name as dependencies. They are installed with `pkg_add(1)`, which verifies their signatures ([S-MAN-PKG-ADD]). The project builds no dependency from the ports tree. |
 | Ports framework | The ports tree archive of the baseline release, verified against the signed checksum list of the release directory ([S-MIR-80-TOP]). The ports directory of the project is added through `PORTSDIR_PATH` ([S-MAN-PORTS7]). `/etc/mk.conf` sets `SITE_OPENBSD` to an empty value or to the location of the distribution files of the project. Without this setting the framework tries mirrors on the internet when a site fails (record of VT-032). |
@@ -136,7 +136,14 @@ Every deliverable is built natively on the baseline release that it targets, fro
 | Use | Release builds of tagged revisions only. No job for a proposed change runs on a release build host (KOS-OPS-02, section 6). |
 | Life | The host is installed anew for each release series. Its installation record names the person, the date, and the checksums of the file sets. |
 
-Whether a `vmd(8)` guest is adequate as a release build host is not established. VT-032 gives a provisional statement from the sources of the release, without build times (KOS-OPS-02, section 2.2). A build for arm64 takes place on an arm64 host with the same properties and only by the decision of section 2, rule 5.
+Whether a `vmd(8)` guest is adequate as a release build host is not established. VT-032 observed a `vmd(8)` guest of OpenBSD 8.0 inside a guest of the test rig: it was installed without manual input, started and stopped by a program, cut off by the packet filter of its host from everything but one service, and it built a test port under the accounts and the packet filter rule of this section (record of VT-032, section 6.24). No build time was measured, and no physical OpenBSD host was used. A plan for such a host takes four observations of these runs into account:
+
+1. A kernel that `vmd(8)` started directly found one processor in a guest with two. The guest found both when it started with the BIOS image of `vmd(8)`. The image is a firmware package that `fw_update(8)` retrieves from the firmware server of OpenBSD. It is not a file of the release, so the plan states where the package comes from and how it is verified.
+2. The `datasize` limit of the login class `vmd` did not limit the memory of a guest. Whether the daemon ran with the limit of the class was not shown.
+3. `fw_update(8)` ended with status 0 when it refused a package with a wrong checksum. A program reads its output or looks for the installed file.
+4. A disk state from which guests start is a `qcow2` image. A raw image is not accepted as the base of a derived image.
+
+A build for arm64 takes place on an arm64 host with the same properties and only by the decision of section 2, rule 5.
 
 ### 4.3 Inputs
 

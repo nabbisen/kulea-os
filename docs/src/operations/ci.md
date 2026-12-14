@@ -3,9 +3,9 @@
 | Field | Value |
 |---|---|
 | Document ID | KOS-OPS-02 |
-| Version | 1.0.1 |
+| Version | 1.0.2 |
 | Status | Approved by the project owner on 2026-12-08 |
-| Date | 2026-12-12 |
+| Date | 2026-12-14 |
 
 ## 1. Purpose
 
@@ -36,7 +36,7 @@ The four lanes and the statements that a result of each lane supports are decide
 2. The tools of the lane are those of the baseline release: the compiler, Clippy, and rustfmt of the official Rust packages, the shell and `make(1)` of the base system, and the advisory tool `cargo-audit`, which is an official package ([S-PORTS-VERIFICATION]). The result of this lane is the authoritative result of the static checks (KOS-ARC-03, section 6.3).
 3. The model checker of the workflow models needs a Java runtime, which the lane takes from the official packages. That the checker runs on the baseline release is established by VT-028 ([S-TLA-TOOLS]).
 4. The lane has no display. A job that needs a graphical session belongs to the VM graphical lane.
-5. Whether a `vmd(8)` guest is adequate as a job environment of this lane is not established. VT-032 gives a provisional statement from the sources of the release, without a guest and without build times, and lists what a physical OpenBSD host has to measure (record of VT-032).
+5. Whether a `vmd(8)` guest is adequate as a job environment of this lane is not established. VT-032 observed the functions that the lane needs in a `vmd(8)` guest inside a guest of the test rig: installation without manual input, start and stop by a program, a console that a program records, a start from a derived disk image, and the build of a test port with the network cut off. It measured no build time, and it lists what a physical OpenBSD host has to show (record of VT-032, section 6.24; KOS-OPS-01, section 4.2).
 
 ### 2.3 Linux verification lane
 
