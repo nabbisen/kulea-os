@@ -3,9 +3,9 @@
 | Field | Value |
 |---|---|
 | Document ID | KOS-SEC-03 |
-| Version | 1.0.1 |
+| Version | 1.0.2 |
 | Status | Approved by the project owner on 2026-12-08 |
-| Date | 2026-12-09 |
+| Date | 2026-12-15 |
 
 ## 1. Purpose
 
@@ -65,10 +65,10 @@ The distribution layer adds no other path. In particular:
 Software that the project did not write provides further privileged paths, which are part of the installed system and outside the control of the Privileged Helper.
 
 1. **Set-user-ID and set-group-ID programs of the base system**, for example `passwd(1)`, `su(1)`, and `doas(1)`. They are used as released.
-2. **Privileged programs of packages in the default installation.** The Xfce session manager depends on the polkit package, so that package is installed with the default desktop profile whether or not the session uses it (KOS-ARC-04, section 3.2). It contains two set-user-ID root programs, `pkexec` and an authentication helper, and a daemon that runs as a dedicated account ([S-PORTS-SESSION]). `pkexec` executes a program as root for an authorized user, requires administrator authentication by default, and uses a textual authentication agent when the session provides none ([S-POLKIT-DOCS]). The D-Bus package contains a set-user-ID launch helper, executable by the account of the message bus, that starts system services on demand ([S-PORTS-SESSION]).
+2. **Privileged programs of packages in the default installation.** The Xfce session manager depends on the polkit package, so that package is installed with the default desktop profile whether or not the session uses it (KOS-ARC-04, section 3.2). It contains two set-user-ID root programs, `pkexec` and an authentication helper, and a daemon that runs as a dedicated account ([S-PORTS-SESSION]). `pkexec` executes a program as root for an authorized user, requires administrator authentication by default, and uses a textual authentication agent when the session provides none ([S-POLKIT-DOCS]). The D-Bus package contains a set-user-ID launch helper, executable by the account of the message bus, that starts system services on demand ([S-PORTS-SESSION]). In the guest of VT-015 the packages add these three programs and two set-group-ID programs to those of the base system: `libgtop_server2` (group `kmem`, package `libgtop2`) and `xfce4-screensaver-ask-pass` (group `auth`, package `xfce4-screensaver`). The package set of that guest is not the final default installation (record of VT-015, row R-5).
 3. **System services of packages** that perform operations for session programs according to the authorization rules that their packages install, for example the ConsoleKit2 and UPower daemons.
 
-The design does not use the paths of items 2 and 3 for the operations of the catalog. VT-013 and VT-015 record which of these services run in a default session and which authorization rules the default installation contains, and the inspection required by NFR-SEC-011 covers those rules. The threat that arises from privileged software outside the helper is T-05 ([KOS-SEC-01](threat-model.md)).
+The design does not use the paths of items 2 and 3 for the operations of the catalog. VT-013 and VT-015 record which of these services run in a default session and which authorization rules the default installation contains, and the inspection required by NFR-SEC-011 covers those rules. VT-015 shows that the daemons of ConsoleKit2, polkit, and UPower run in a default session of the Xfce profile that is started without session tracking, and lists the policy and rule files of the installed packages (record of VT-015, section 6.6 and row R-6). In these files the general action of `pkexec` requires the authentication of an administrator. Several files grant a named action without authentication, to an active local session or to the members of a group: power actions of ConsoleKit2, one setting of UPower, and helper programs of the session manager and of the power manager. The helper programs have not been examined, and what polkit answers in each variant of the session is recorded by VT-013. The threat that arises from privileged software outside the helper is T-05 ([KOS-SEC-01](threat-model.md)).
 
 ## 3. Trust boundaries
 

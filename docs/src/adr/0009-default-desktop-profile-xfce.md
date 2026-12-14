@@ -11,6 +11,7 @@
 | Decision gate | G0 |
 | Decision date | 2026-12-08 |
 | Conditions | Accepted on condition of VT-015. A result of VT-013 or VT-015 that contradicts a fact of section 1 reopens this ADR (section 8). The session power design follows section 6, rule 5, on the result of VT-013, which is recorded in this header before gate G1. |
+| Result of VT-015 | 2026-12-15, on OpenBSD 8.0 in a guest of the test rig (record of VT-015). Section 8, item 1: shown, with three exceptions. A displayed notification is not logged with the log enabled and the other settings at their defaults; the setting that logs it is examined with VT-013. The indicator of the network state is supplied by a component that does not exist yet. The battery indicator is not observable in the rig. Item 2: recorded, as figures of one guest and no budget. The daemons of ConsoleKit2, polkit, and UPower run in a default session without session tracking. No result contradicts a fact of section 1. The condition of acceptance stays open for the log of notifications. |
 
 ## 1. Context
 

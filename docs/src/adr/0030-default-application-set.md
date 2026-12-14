@@ -9,6 +9,7 @@
 | Decision owner | Project owner |
 | Evidence class | Validation pending |
 | Decision gate | G2 |
+| Result of VT-015 | 2026-12-15, on OpenBSD 8.0 in a guest of the test rig (record of VT-015). Section 8, item 6: shown. Firefox ESR and the three candidate players mpv, VLC, and Parole play through `sndio(7)` with no sound server. |
 
 ## 1. Context
 

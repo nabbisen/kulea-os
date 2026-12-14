@@ -9,6 +9,7 @@
 | Decision owner | Project owner |
 | Evidence class | Validation pending |
 | Decision gate | G1 |
+| Result of VT-015 | 2026-12-15, on OpenBSD 8.0 in a guest of the test rig (record of VT-015). Section 8, item 1: shown for the browser and for three candidate players, with no sound server. Item 2: volume and mute from the panel are shown; the mixer presents no device control; playback reaches the USB audio device, and the selection of another device was not exercised. Item 3: the volume keys change the level with the USB audio device; the mute key had no effect, which is not determined; the internal device is not observable in the rig. Item 6: with recording off the browser receives silence and no error (fact 6); capture with recording on, and the camera, are not observable in the rig. No result contradicts a fact of section 1. |
 
 ## 1. Context
 

@@ -3,9 +3,9 @@
 | Field | Value |
 |---|---|
 | Document ID | KOS-ARC-07 |
-| Version | 1.0.1 |
+| Version | 1.0.2 |
 | Status | Approved by the project owner on 2026-12-08 |
-| Date | 2026-12-09 |
+| Date | 2026-12-15 |
 
 ## 1. Purpose
 
@@ -66,7 +66,7 @@ The baseline lists `spamlogd(8)` with empty flags. The startup framework turns i
 | `kulea_helperd` | kulea package, Privileged Helper (KC-08) | On | AR-4, NFR-SEC-005, NFR-SEC-011: every privileged operation of the installed system is a request to the helper ([KOS-SEC-03](../security/privilege-trust.md), sections 4 and 5). | Local socket `/var/run/kulea/helper.sock`. The helper opens no network socket (KOS-SEC-03, section 5.2). |
 
 1. The service name of the helper contains an underscore, because the startup framework accepts only letters, digits, and underscores in a service name ([S-SRC-RC-SUBR]).
-2. The daemons of UPower, polkit, and ConsoleKit2 are not services of the startup framework. The system message bus starts them on demand. Which of them run in a default session depends on the variant of KOS-ARC-04, section 5.1, and is recorded by VT-015.
+2. The daemons of UPower, polkit, and ConsoleKit2 are not services of the startup framework. The system message bus starts them on demand. In a default session of variant A of KOS-ARC-04, section 5.1, all three run: the session manager and the power manager of Xfce ask for them (record of VT-015, section 6.6). VT-013 records the same for variant B.
 3. The package tools install the service script of a package and report it. They do not enable or start the service ([S-SRC-PKG-RCSCRIPT]). Package services are enabled by the default configuration component (KC-12), as [KOS-ARC-08](configuration.md), section 6, specifies.
 4. No other package service is enabled. In particular, no multicast name service and no print service is enabled by default.
 

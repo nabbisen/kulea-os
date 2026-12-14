@@ -6,6 +6,16 @@ No kulea OS software has been released.
 
 ## Documentation baseline
 
+### 1.0.6 (2026-12-15)
+
+Changes after validation task VT-015, which ran the Xfce profile of the documents in a guest of the test rig (`validation/vt-015/record.md`). They are made under RFC 003, section 14, with the approval of the project owner. No requirement and no decision is changed. The statements on the session menu and on the log of notifications are not changed yet: they wait for VT-013.
+
+- KOS-ARC-04 (1.0.4): the defaults of the profile are read through the search path, and the settings store merges the files of a channel property by property (section 3.3). The daemons of ConsoleKit2, polkit, and UPower run in a default session that is started without session tracking (section 5.1). The mixer presents no device control, so Settings presents it (section 5.4). Sections 2.4 and 10 name the measured figures as those of one guest, and section 10 states what is observed and what is not.
+- KOS-ARC-07 (1.0.2), section 2.3: the same statement on the three daemons.
+- KOS-ARC-08 (1.0.1), section 8.1: how the settings store applies the search path.
+- KOS-SEC-03 (1.0.2), section 2.3: the programs with the set-user-ID or set-group-ID bit that the packages add, and what the policy and rule files of the packages grant without authentication.
+- ADR-0008, ADR-0009, ADR-0011, ADR-0016, ADR-0030: the header records the result. The condition of ADR-0009 stays open for the log of notifications.
+
 ### 1.0.5 (2026-12-14)
 
 Changes after an addition to validation task VT-032, which observed a `vmd(8)` guest of OpenBSD 8.0 inside a guest of the test rig (`validation/vt-032/record.md`, section 6.24). They are made under RFC 003, section 14, with the approval of the project owner. No requirement and no decision is changed.

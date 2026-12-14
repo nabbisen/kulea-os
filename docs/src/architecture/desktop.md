@@ -3,9 +3,9 @@
 | Field | Value |
 |---|---|
 | Document ID | KOS-ARC-04 |
-| Version | 1.0.3 |
+| Version | 1.0.4 |
 | Status | Approved by the project owner on 2026-12-08 |
-| Date | 2026-12-12 |
+| Date | 2026-12-15 |
 
 ## 1. Purpose
 
@@ -61,7 +61,7 @@ Package names are those of the 8.0 package index for amd64 ([S-MIR-80-PKG-AMD64]
 
 None of the reviewed sources contains a measurement of a candidate on OpenBSD. This document therefore gives no figure and no comparative description of the memory or processor use of any candidate.
 
-Memory in use after sign-in and processor time of an idle session are measured for the Xfce profile in VT-015 and, for every release, as indicators of NFR-PRF-002 (VT-041). A candidate that is reconsidered is measured by the same procedure before a comparison is made.
+Memory in use after sign-in and processor time of an idle session are measured for the Xfce profile in VT-015 and, for every release, as indicators of NFR-PRF-002 (VT-041). VT-015 measured both in one guest of the test rig (record of VT-015, section 6.6). The figures are those of that guest and are no budget. A candidate that is reconsidered is measured by the same procedure before a comparison is made.
 
 One verified fact concerns the kind of hardware and not a quantity: the niri documentation states "Working hardware acceleration is required for running niri." ([S-NIRI-WIKI]). The consequence for platforms whose display is a firmware frame buffer is recorded in [KOS-REQ-03](../requirements/hardware.md), section 5.
 
@@ -200,7 +200,8 @@ Delivery follows constraint 9 of section 2.8.
 1. The defaults are files in a directory that the profile package owns. The session start file of the profile places this directory ahead of `/etc/xdg` in the configuration search path of the session. The location of the directory is assigned in [KOS-ARC-08](configuration.md), section 3.
 2. Files that official packages install under `/etc/xdg` are not replaced and not edited.
 3. The start entries of the kulea OS components that belong to the distribution layer (Session Agent, Setup Assistant) are installed by the packages of those components, with file names that begin with `kulea-`, in the start entry location that KOS-ARC-08, section 8, assigns. They are not part of a profile.
-4. VT-015 establishes that each Xfce component reads its defaults through the search path, and records the components for which another mechanism is needed.
+4. VT-015 shows that the defaults of the profile are read through the search path: the panel layout, the start entries, the settings store, a file type association, a preferred application, and a keyboard shortcut each took effect from a file in the directory of the profile, and none needed another mechanism (record of VT-015, sections 6.2 and 6.6). The file manager and the thumbnail service have no default in the table above and were not examined.
+5. The settings store merges the files of one channel from the directories of the search path, property by property (KOS-ARC-08, section 8.1). The profile therefore delivers, for a channel, only the properties that it sets.
 
 A user changes any of these defaults with the settings programs of Xfce. The change is stored in the user's home directory by Xfce and takes precedence over the defaults of the profile.
 
@@ -296,7 +297,7 @@ The base system provides four facts on which the design rests.
 
 The packages polkit and ConsoleKit2 are installed in both variants, because they are dependencies of Xfce packages (section 3.2). The variants differ in whether session actions depend on them. In variant A the authorization of power actions lies in two places that the project specifies and tests: group membership for shutdown, and the operation catalog of the helper for suspend ([KOS-SEC-03](../security/privilege-trust.md), section 4). This is independent of the desktop environment and therefore also serves a later profile (AR-7). In variant B the authorization lies in the rules that the official packages ship for polkit.
 
-The system message bus is part of the default service set of the Xfce profile in both variants, because the power manager requires it together with the UPower daemon (section 2.8, constraint 2). With the system message bus running, the daemons of polkit and ConsoleKit2 are startable on demand in both variants. VT-015 records which of them run in a default session.
+The system message bus is part of the default service set of the Xfce profile in both variants, because the power manager requires it together with the UPower daemon (section 2.8, constraint 2). With the system message bus running, the daemons of polkit and ConsoleKit2 are startable on demand in both variants. VT-015 shows that they run in a default session of variant A: the session manager asks the system message bus for ConsoleKit2 although the session is started without the ConsoleKit option, ConsoleKit2 asks for polkit, and the power manager asks for the UPower daemon, each within seconds of the start of the session (record of VT-015, section 6.6). Whether ConsoleKit2 then tracks the session of the user, and what polkit answers in that state, is examined by VT-013.
 
 The session menu of FR-DSK-003 offers Lock, Sign out, Suspend, Restart, and Shut down. It offers Hibernate on a computer whose installation is prepared for hibernation. In variant A the profile supplies the entries for Suspend and Hibernate as desktop entries that run the session action command. VT-015 fixes their place in the panel layout, which presents them together with the entries of Xfce as one session menu. In variant B all entries are those of Xfce.
 
@@ -351,7 +352,7 @@ The notification service is `xfce4-notifyd`, started with the session. Its packa
 
 ### 5.4 Audio
 
-Audio is provided by `sndio(7)` of the base system (ADR-0016). The panel shows the volume control of `xfce4-mixer`, which the port builds for `sndio(7)` ([S-PORTS-XFCE]). The output device is selected with the device control of the audio server. The server does not switch to a device that is attached while it runs ([S-MAN-SNDIO]). If VT-015 shows that the mixer does not present the device control, Settings presents it, as a setting that the desktop environment does not provide on OpenBSD (KOS-ARC-01, section 5.4). The control needs no privilege. Recording of audio and video is off in the default configuration and is turned on by an administrator in Settings (operation OP-35).
+Audio is provided by `sndio(7)` of the base system (ADR-0016). The panel shows the volume control of `xfce4-mixer`, which the port builds for `sndio(7)` ([S-PORTS-XFCE]). The output device is selected with the device control of the audio server. The server does not switch to a device that is attached while it runs ([S-MAN-SNDIO]). VT-015 shows that the mixer does not present the device control: it lists the audio server as its only sound card (record of VT-015, row A-4). Settings therefore presents the control, as a setting that the desktop environment does not provide on OpenBSD (KOS-ARC-01, section 5.4). The control needs no privilege. Recording of audio and video is off in the default configuration and is turned on by an administrator in Settings (operation OP-35).
 
 ### 5.5 Removable storage
 
@@ -499,8 +500,8 @@ The following limitations belong to the specified design. They are published in 
 5. **Installed and unused authorization software.** The polkit and ConsoleKit2 packages, with two set-user-ID root programs, are present on the system in both variants of section 5.1 because Xfce packages depend on them ([S-PORTS-XFCE], [S-PORTS-SESSION]).
 6. **Dependencies of the lock before suspend.** The lock before suspend requires `apmd(8)`, the lock request receiver, the screen locker, and the session message bus to be running. `apmd(8)` is part of the default service set. A session started from an own `.xsession` file, and a system on which an administrator has turned `apmd(8)` off, do not have this lock. If the lock is not confirmed within five seconds, the computer suspends, the event is logged, and the lock is requested again on resume (section 5.2).
 7. **Battery settings.** The critical battery level and its action have no graphical control in the first general release (section 5.1).
-8. **Unverified integration.** The operation of the session services of section 5 on OpenBSD has not been observed. Each is the subject of VT-013, VT-015, VT-018, or VT-019, and none is described as supported before its evidence exists (DP-10).
-9. **Resource figures.** No memory or processor figure exists for the profile. The budgets of NFR-PRF-004 are set from the measurements of VT-015 and VT-041.
+8. **Integration verified in part.** VT-015 observed the sign-in, the start of the session, the defaults of the profile, the panel, the screen lock on request, and audio output in a guest of the test rig (record of VT-015). It also shows that a displayed notification is not logged with the settings of section 3.3, so the statement of section 5.3 on the log is not established. The power actions, the lock before suspend, the log of notifications, accessibility, and input are the subject of VT-013, VT-018, or VT-019. No service is described as supported before its evidence exists (DP-10).
+9. **Resource figures.** The only memory and processor figures for the profile are those of one guest of the test rig (record of VT-015, section 6.6). They are no budget. The budgets of NFR-PRF-004 are set from the measurements of VT-015 and VT-041.
 10. **Devices that present themselves as media devices.** The virtual filesystem layer of the file manager is built without its back ends for media transfer devices and cameras ([S-PORTS-GNOME]). Access to telephones and cameras that use these protocols is not provided by the profile.
 11. **Graphics requirement of the alternative profile.** The niri profile does not operate on a display without kernel mode setting and hardware acceleration ([S-NIRI-WIKI]).
 12. **Wayland.** The default profile is an X11 session. The Wayland compositor of the Xfce project has preview releases and no OpenBSD port ([S-XFCE-WAYLAND-ROADMAP], [S-PORTS-TREE]). A change of the display path of the default profile is a new decision that replaces ADR-0009.

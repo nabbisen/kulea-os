@@ -3,9 +3,9 @@
 | Field | Value |
 |---|---|
 | Document ID | KOS-ARC-08 |
-| Version | 1.0.0 |
+| Version | 1.0.1 |
 | Status | Approved by the project owner on 2026-12-08 |
-| Date | 2026-12-08 |
+| Date | 2026-12-15 |
 
 ## 1. Purpose
 
@@ -321,7 +321,7 @@ Applications that follow the base directory specification read a configuration f
 1. The defaults of the profile precede `/etc/xdg`, because the first directory that contains a file decides, and official packages install files of the same names there. No file of an official package below `/etc/xdg` is replaced or edited (NFR-CMP-004).
 2. The directory of the administrator precedes the defaults of the profile. Without it, a system-wide setting that an administrator places in `/etc/xdg` would be hidden by a default of the profile for the same file.
 3. A user returns a setting to the default by removing the file from the directory of order 1.
-4. The application of defaults from a directory that precedes `/etc/xdg`, for the settings store of the desktop environment, is established by VT-015.
+4. VT-015 shows that the settings store of the desktop environment applies defaults from a directory that precedes `/etc/xdg` (record of VT-015, sections 6.2 and 6.6). The settings store does not follow item 1 file by file. It reads the file of a channel from every directory of the search path and merges them property by property, and the directory that comes first decides a property that several of them name. A default of the profile therefore replaces a default of a package only for the properties that it names.
 
 ### 8.2 New accounts and home directories
 

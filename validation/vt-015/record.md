@@ -7,7 +7,7 @@
 | Date | 2026-12-14 and 2026-12-15 (prototype, runs and record; the addition of the review ran on 2026-12-14 and 2026-12-15). The clock of the guest reads 2026-12-14 UTC. |
 | Baseline release | OpenBSD 8.0, amd64, as released. No patch is applied. |
 | Carried out by | The developer role |
-| State | Complete, with the addition of the review of 2026-12-14 (section 6.6), for review |
+| State | Complete, with the addition of the review of 2026-12-14 (section 6.6). Reviewed and accepted on 2026-12-15; the decisions are in section 10 |
 | Result | Partly confirmed. Of the 37 rows of H-003-02, 28 are Shown, 1 is Shown not to hold (V-3, the log of notifications), and 5 are Not observable in the rig (S-3, V-2, V-5, A-6, A-8). Three rows have two parts with different results: V-1 and A-5 (Shown, and Not determined) and A-7 (Shown, and Not observable in the rig). No result contradicts a fact of section 1 of ADR-0009, ADR-0011 or ADR-0016. |
 
 ## 1. Question
@@ -462,3 +462,29 @@ Each item names the statement of a document, what was observed, and the proposed
 15. **R-1 and R-2** are measurements of one guest of the rig, with the default service set in section 6.6 and without the two services in section 6.5. For NFR-PRF-004 and VT-041 the method is stated (the moment of the reading, the period, the tools); the figures are not budgets.
 16. **R-4 and variant A: ConsoleKit2 runs.** Section 5.1 names the first variant as the one in which session actions do not depend on ConsoleKit2 and polkit. In the default service set `xfce4-session` asks the system bus for ConsoleKit2 although the session script has no option for it, and ConsoleKit2 starts polkit (section 6.6). Correction: state that the daemons run in variant A (they are installed and started on demand; the first variant does not depend on them for its actions), and leave the question whether the session of the user is registered with ConsoleKit2 to VT-013.
 17. **D-1: merge of a channel file.** KOS-ARC-08, section 8.1 (the search path), and section 3.3 of KOS-ARC-04: a channel file of the profile merges with the file of `/etc/xdg` property by property (section 6.6, trial 4). The profile package may therefore ship files with the changed properties only.
+
+## 10. Decisions
+
+Decided by the architecture role and approved by the project owner with documentation baseline 1.0.6 (`CHANGELOG.md`). The numbers are those of section 9.
+
+| Consequence | Decision |
+|---|---|
+| 1 (V-3, the log of notifications) | No change of a document yet. The setting with which a displayed notification is logged is row N-1 of Handoff H-003-03, an addition to this record. KOS-ARC-04, section 10, states that the statement on the log is not established, and the header of ADR-0009 keeps its condition open for it. |
+| 2, 3 (V-7, the session menu) | No change of a document yet. The layout of the session menu is decided with the result of VT-013, which also examines the entry Switch User, the entries that the profile can remove, and one launcher with several items. The two buttons of the prototype are not the layout. |
+| 4 (A-4) | KOS-ARC-04, section 5.4: Settings presents the control for the output device. The header of ADR-0016. The track of the mixer plugin is a matter of the profile package. |
+| 5 (A-7) | No change. ADR-0016, section 4, already states that a program receives silence and no error, and that the user guide and Settings say so. |
+| 6, 16 (R-4, ConsoleKit2 in variant A) | KOS-ARC-04, section 5.1; KOS-ARC-07, section 2.3; KOS-SEC-03, section 2.3; the header of ADR-0009. Whether ConsoleKit2 tracks the session, and what polkit answers, are rows of H-003-03. |
+| 7 (R-5) | KOS-SEC-03, section 2.3, as the list of this guest, whose package set is not the final default installation. |
+| 8 (R-6) | KOS-SEC-03, section 2.3; the header of ADR-0008. The statement of KOS-ARC-04, section 5.1, on variant B is not changed yet: what polkit answers is row C-2 of H-003-03. |
+| 9 (artwork of Xfce on the lock screen) | No change. KOS-OPS-06, section 8.3, item 3: artwork that an official package contains is displayed as the package provides it. Whether the Artwork component replaces it is a matter of that component. |
+| 10, 17 (D-1, the merge of a channel file) | KOS-ARC-04, section 3.3; KOS-ARC-08, section 8.1. The profile delivers, for a channel, only the properties that it sets. |
+| 11 (V-1 b) | No change. |
+| 12 (S-10) | No change. The record states the setting of the release, which the profile does not change. |
+| 13 (the name of the session start file) | Not fixed now. The name is assigned when the profile package is specified. |
+| 14 (A-5 b, the mute key) | No change. It stays a check on hardware (HW-006). The header of ADR-0016 records it as not determined. |
+| 15 (R-1, R-2) | KOS-ARC-04, sections 2.4 and 10: the figures are named as those of one guest of the rig, and no budget. |
+
+Two statements of the review, which the rows above do not carry:
+
+1. **Trial 1 of section 6.6, part B, does not exclude a level.** The log was read 6 s after the notification, and the level was removed before the popup had closed. A service that writes a displayed notification when its popup closes would not have been seen. The meaning of `/log-level` is therefore open, and not shown to be without effect.
+2. **Two instructions of the Handoff were wrong** and were corrected in the review: the service settings that a guest may change, and the wording of row A-7 (Handoff H-003-02, section 14).

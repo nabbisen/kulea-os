@@ -9,6 +9,7 @@
 | Decision owner | Project owner |
 | Evidence class | Validation pending |
 | Decision gate | G1 |
+| Result of VT-015 | 2026-12-15, on OpenBSD 8.0 in a guest of the test rig (record of VT-015). Section 8, item 10: the policy and rule files of the packages that the guest holds are listed (row R-6). The inspection itself is not made. |
 
 ## 1. Context
 
