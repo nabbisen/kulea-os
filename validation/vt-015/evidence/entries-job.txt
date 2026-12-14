@@ -1,0 +1,41 @@
+=== run entries begin
+fresh_home tester: autostart 
+--- the line of syslog.conf that takes user.notice
+*.notice;auth,authpriv,cron,ftp,kern,lpr,mail,user.none	/var/log/messages
+kern.debug;syslog,user.info				/var/log/messages
+#*.notice;auth,authpriv,cron,ftp,kern,lpr,mail,user.none	@tls://loghost
+#auth,daemon,syslog,user.info;authpriv,kern.debug		@tls://loghost
+--- the last line of the log before the test
+Dec 14 11:12:12 rig savecore: no core dump
+RIGSIGNAL test login-shown
+RIGSIGNAL signed-in tester
+ack of the host: login-shown (after 19 s): 1
+session ready after 0 s (the launcher of the session wrote ~/.rig/ready)
+test t-entries.sh started through the launcher of the session
+RIGSIGNAL test capture-entries-before
+ack of the host: capture-entries-before (after 1 s): 1
+RIGSIGNAL test entry-suspend
+ack of the host: entry-suspend (after 3 s): 1
+RIGSIGNAL test capture-entries-after-suspend
+ack of the host: capture-entries-after-suspend (after 1 s): 1
+RIGSIGNAL test entry-hibernate
+ack of the host: entry-hibernate (after 3 s): 1
+RIGSIGNAL test capture-entries-after-hibernate
+ack of the host: capture-entries-after-hibernate (after 1 s): 1
+status of the test: 0 after 29 s
+--- log of the test
+--- the lines of kulea-session-action in /var/log/messages after the test
+Dec 14 11:12:55 rig kulea-session-action: requested: suspend
+Dec 14 11:13:05 rig kulea-session-action: requested: hibernate
+--- the last lines of the log
+Dec 14 11:12:35 rig wrapper-2.0: vfprintf %s NULL in "[../xfce4-mixer-4.20.0/panel-plugin/xfce-mixer-plugin.c:429 xfce_mixer_plugin_set_property]: could not set track to '%s', trying the default track instead"
+Dec 14 11:12:35 rig wrapper-2.0: vfprintf %s NULL in "%s: muted"
+Dec 14 11:12:55 rig kulea-session-action: requested: suspend
+Dec 14 11:13:05 rig kulea-session-action: requested: hibernate
+=== run entries end
+RIGFILE out 80ab6de2f4f369334e65f2b48e40c8ee87fa273bc90c983abd7b91307c859611 entries.txt
+RIGFILE out 9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa job-status
+RIGFILE out e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855 test.log
+archive of the results written to /dev/rsd1c
+=== job end 0
+RIGSIGNAL job-end 0

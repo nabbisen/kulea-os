@@ -1,0 +1,10 @@
+firefox-esr--
+mousepad--
+mpv--
+parole--
+py3-atspi--
+quirks--
+vlc--
+xfce--
+xfce4-power-manager--
+xfce4-xkb--

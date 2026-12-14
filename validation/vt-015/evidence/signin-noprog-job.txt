@@ -1,0 +1,32 @@
+=== run signin begin: noprog
+fresh_home tester: autostart 
+total 20
+-rw-r--r--  1 root  wheel  2385 Dec 14 03:43 Xresources
+-rwxr-xr-x  1 root  wheel  1208 Dec 14 03:43 Xsession.away
+-rwxr-xr-x  1 root  wheel   371 Dec 14 03:43 Xsetup_0
+-rw-r--r--  1 root  wheel  1272 Dec 14 03:43 xenodm-config
+RIGSIGNAL test login-shown
+ack of the host: login-shown (after 11 s): 1
+RIGSIGNAL test signin-tester
+ack of the host: signin-tester (after 11 s): 1
+xterm of tester found
+--- processes of tester (S-6, the session script absent)
+  PID  PPID COMMAND
+79728  7515 /usr/X11R6/bin/xterm
+ 5862 79728 -ksh (ksh)
+--- a desktop process of tester?
+none: no desktop process of tester
+1:xenodm info (pid 24011): Starting
+2:xenodm info (pid 24011): Starting X server on :0
+16:xenodm info (pid 7515): consolePath: ttyC4
+17:xenodm info (pid 7515): sourcing /etc/kulea/xenodm/Xsetup_0
+18:xenodm info (pid 7515): sourcing /etc/X11/xenodm/GiveConsole
+19:xenodm info (pid 79728): executing session /etc/kulea/xenodm/Xsession
+20:xenodm error (pid 79728): Session "/etc/kulea/xenodm/Xsession" execution failed (err 2)
+RIGSIGNAL test capture-failsafe-client
+ack of the host: capture-failsafe-client (after 1 s): 1
+=== run signin end
+RIGFILE out 9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa job-status
+archive of the results written to /dev/rsd1c
+=== job end 0
+RIGSIGNAL job-end 0

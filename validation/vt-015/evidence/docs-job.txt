@@ -1,0 +1,668 @@
+=== guest-docs begin
+--- the files below /etc/xdg
+/etc/xdg/Thunar/uca.xml
+/etc/xdg/Xwayland-session.d/00-at-spi
+/etc/xdg/autostart/at-spi-dbus-bus.desktop
+/etc/xdg/autostart/xfce4-notifyd.desktop
+/etc/xdg/autostart/xfce4-power-manager.desktop
+/etc/xdg/autostart/xfce4-screensaver.desktop
+/etc/xdg/autostart/xfsettingsd.desktop
+/etc/xdg/menus/xfce-applications.menu
+/etc/xdg/menus/xfce-settings-manager.menu
+/etc/xdg/menus/xfce4-screensavers.menu
+/etc/xdg/tumbler/tumbler.rc
+/etc/xdg/xfce4/helpers.rc
+/etc/xdg/xfce4/panel/default.xml
+/etc/xdg/xfce4/xfconf/xfce-perchannel-xml/xfce4-keyboard-shortcuts.xml
+/etc/xdg/xfce4/xfconf/xfce-perchannel-xml/xfce4-session.xml
+/etc/xdg/xfce4/xfconf/xfce-perchannel-xml/xsettings.xml
+/etc/xdg/xfce4/xinitrc
+--- the readme files of the packages
+consolekit2  firefox-esr  gtk+3        sdl2         xfce
+dbus         glib2        gtk+4        upower
+ffmpeg       gnupg        libgtop2     vte3-common
+--- readme: xfce
++-----------------------------------------------------------------------
+| Running xfce on OpenBSD
++-----------------------------------------------------------------------
+The Xfce desktop is composed of 2 meta-packages:
+    * xfce, for a base Xfce installation
+    * xfce-extras, for a full Xfce installation.
+Startup
+=======
+Xfce desktop environment is launched through the 'startxfce4' script.
+Simply add '/usr/local/bin/startxfce4' to your .xinitrc .xsession
+script if you use startx(1) or xenodm(1), respectively.
+Logging out and shutting down the computer
+==========================================
+If your installation supports complete shutdown, clicking on the logout button
+on panel will permit you to either logout, suspend, hibernate, reboot or halt
+the computer.
+If your user is part of the _shutdown group and thus can execute shutdown(8),
+you should be able to shutdown/logout without further configuration.
+Otherwise, halting and rebooting from xfce4-session require consolekit2 and
+polkit: you'll need to run a systemwide D-BUS service (# rcctl enable
+messagebus) and pass --with-ck-launch argument to startxfce4.
+If you dont want to use messagebus/polkit, you can still configure doas to
+allow your user to run shutdown/halt -p without having to enter a password, and
+create a launcher executing 'doas shutdown -p' (or halt -p)
+Screen compositor
+=================
+If you're using the modesetting X driver and experience window flickering when
+the compositor is enabled, you should force the window manager to use the
+XPresent method for vblank:
+    $ xfwm4 --vblank=xpresent --replace &
+This is documented upstream at https://git.xfce.org/xfce/xfwm4/tree/COMPOSITOR#n114
+Power management
+================
+If you use Xfce on a laptop, you can install the xfce4-power-manager
+package, which will provide battery levels/information, and will allow
+to configure actions upon low battery level or AC plugging. For proper
+function, it requires messagebus and upowerd running. If using consolekit2 and
+polkit, it will also allow you to suspend the laptop from the logout dialog.
+Screensaver management
+======================
+xflock4 can make use of xfce4-screensaver, xscreensaver or gnome-screensaver.
+If installed, a 'Screensaver' icon will appear in settings manager/menu.
+Otherwise, xflock4 defaults to call xlock(1).
+Thunar file manager tips
+========================
+If you want to browse samba shares using GVfs, you'll need to install the
+gvfs-smb package. You can also try the gigolo package, which is a GUI to
+configure GVfs mounts.
+Terminal, special characters and localized applications
+=======================================================
+If you use a particular non-ascii encoding and have problems seeing special
+characters in terminal (like accentued characters in french), you should
+properly configure the default encoding in terminal properties.
+Similarly, if you want localized graphical applications, add this line
+to your .xinitrc/.xsession before startxfce4:
+    export LC_MESSAGES=fr_FR.UTF-8
+where 'fr_FR' is your language tag.
+See https://www.openbsd.org/faq/faq10.html#locales for more information
+on that topic.
+More generally, https://docs.xfce.org and https://docs.xfce.org/faq
+are the best resources for user-level documentation.
+Wayland
+=======
+Xfce 4.20 has initial wayland support, even if the xfwm4 window manager
+doesn't support wayland yet. It is advised to use labwc or wayfire as
+the compositor.
+the 'startxfce4' script now has a --wayland option.
+see https://wiki.xfce.org/releng/wayland_roadmap#testing for more details.
+--- readme: polkit
+cat: /usr/local/share/doc/pkg-readmes/polkit: No such file or directory
+--- readme: consolekit2
++-----------------------------------------------------------------------
+| Running consolekit2 on OpenBSD
++-----------------------------------------------------------------------
+To enable ConsoleKit in a graphical session, prepend ck-launch-session
+to the session script (note: gdm(1) does this automatically). e.g.
+    /usr/local/bin/ck-launch-session /usr/local/bin/openbox-session
+Note that you need a system-wide DBus daemon running.
+--- readme: upower
++-----------------------------------------------------------------------
+| Running upower on OpenBSD
++-----------------------------------------------------------------------
+To get all upower(1) functionalities, apmd(8) and the system-wide D-Bus
+daemon needs to be running.
+# rcctl enable apmd messagebus
+--- readme: dbus
++-----------------------------------------------------------------------
+| Running dbus on OpenBSD
++-----------------------------------------------------------------------
+To start a session bus instance of dbus-daemon (needed by applications
+installing /usr/local/share/dbus-1/services/*.service files), add the
+following lines to your Xsession script before starting the window manager
+(see dbus-launch(1) for more info) -- note that some session/login managers,
+like gnome-session(1) already handle this automatically.
+e.g. console login: ~/.xinitrc
+if [ -x /usr/local/bin/dbus-launch -a -z "${DBUS_SESSION_BUS_ADDRESS}" ]; then
+	eval `dbus-launch --sh-syntax --exit-with-session`
+fi
+e.g. graphical display manager: ~/.xsession
+if [ -x /usr/local/bin/dbus-launch -a -z "${DBUS_SESSION_BUS_ADDRESS}" ]; then
+	eval `dbus-launch --sh-syntax --exit-with-x11`
+fi
+--- readme: firefox-esr
++-----------------------------------------------------------------------
+| Running firefox-esr on OpenBSD
++-----------------------------------------------------------------------
+If you encounter strange problems relating to bookmarks, downloads,
+window placement, toolbars, history, or other settings, it is
+recommended that you create a new profile and attempt to
+reproduce the problem before filing bugs.  To create a new profile,
+start Firefox with the -ProfileManager switch, e.g.
+firefox-esr -ProfileManager, and click "Create Profile".
+If Firefox doesn't start at all, try starting it with the -safe-mode
+switch, which temporarily disables extensions and themes.
+pledge(2) and unveil(2) Support
+===============================
+Firefox on OpenBSD is secured with pledge(2) and unveil(2) to limit
+the system calls and filesystem access that each of Firefox's process types
+(main, content, remote data decoder, audio decoder, socket and GPU) is
+permitted.  By default, only ~/Downloads and /tmp can be written to when
+downloading files, or when viewing local files as file:// URLs.  You can edit
+the following files to change the pledge promises, unveil paths, and associated
+permissions:
+/etc/firefox-esr/{unveil,pledge}.{content,gpu,main,rdd,socket,utility}
+As unveil() can't show non-existing dirs, it is recommended to manually
+create ~/Downloads for files to be properly saved in this directory.
+Starting firefox-esr should create this directory, but it won't be available
+for downloads until it's restarted.
+3rd-Party MIME Handlers
+=======================
+Due to unveil(2) limiting filesystem access, special care has to be
+taken to unveil MIME handlers. For example, to use the mupdf package
+to read PDFs, it must be registered as the default with XDG:
+$ xdg-mime default mupdf.desktop application/pdf
+And the corresponding binary must be unveiled for it to appear as an
+option in the "Open With" drop-down for example adding the following
+line to /etc/firefox-esr/unveil.main:
+/usr/local/bin/mupdf rx
+The current default for a given type can be viewed with xdg-mime's
+query command:
+$ xdg-mime query default application/pdf
+Alternatively, you can use mailcap, for example a ~/.mailcap file of:
+application/pdf; /usr/local/bin/xpdf %s
+As with the XDG approach, the application(s) will need to be included in
+/etc/firefox-esr/unveil.main.
+Using mailto: links
+===================
+In order for mailto: links in Firefox to open your mail program,
+you may have to set a mailto protocol handler. Type "about:config"
+in Firefox's URL text field.  Type "mailto" in the filter.  If there
+is a string called "network.protocol-handler.app.mailto", its value
+names the application for mailto URLs. If present, right click,
+choose Modify, and enter the path to your mail program, e.g.,
+"/usr/local/bin/thunderbird" or "/usr/local/bin/kmail" (other
+programs may work, but these two have been tested).  If absent,
+right click, choose New String. Set the name to
+"network.protocol-handler.app.mailto" and the value to the path to
+your mailer.
+Debugging
+=========
+If you encounter crashes, you might want to install the debug-firefox-esr
+package, and run firefox-esr inside egdb, so that you can gather debugging
+logs and traces (for all threads!).
+If this is a pledge violation, please try to find out which codepath
+in which process leads to calling a forbidden syscall, and which pledge
+is missing from the sets configured according to the section above.
+Setting MOZ_LOG=OpenBSDSandbox:5 should help.  Bug reports without
+enough information will be ignored.
+To disable pledge and/or unveil support when troubleshooting, set the
+corresponding pledge or unveil file in
+/etc/firefox-esr/{unveil,pledge}.{main,content,gpu} to contain
+just "disable".
+D-BUS
+=====
+For proper integration with various desktop-oriented components, firefox-esr
+needs a session bus instance running.
+If you're not running a desktop environment that takes care of it,
+refer to /usr/local/share/doc/pkg-readmes/dbus to configure your
+session startup script to start one.
+If a session bus is not running, this port fakes the existence of one
+(see https://bugzilla.mozilla.org/show_bug.cgi?id=1466593). However,
+GLIB can still try to spawn a session bus which can then lead to a 'proc'
+pledge violation in the content process.
+WebRTC support
+==============
+For WebRTC to work properly, you need to enable audio and video recording:
+# sysctl kern.audio.record=1
+# sysctl kern.video.record=1
+You will also need to change the ownership and/or permissions of the
+relevant video(4) device so that your user can access the webcam
+device e.g.:
+# chown youruser /dev/video?
+Screen sharing needs shmget() which isn't available when pledge() is active, so
+you will have to disable pledge for the main process.
+KerberosV support
+=================
+To use Kerberized Firefox, first manually install the "heimdal" package
+and configure the Kerberos client.
+Firefox will load the libraries at runtime if required. On OpenBSD, they
+are installed in a non-standard location; to allow Firefox to find them,
+either set LD_LIBRARY_PATH=/usr/local/heimdal/lib in your environment
+(possibly via a shell alias or wrapper script if you only want to
+set this for Firefox), or modify 'shlib_dirs' in /etc/rc.conf.local.
+To instruct Firefox to use Kerberos for specific domains, open
+'about:config' and modify the following key:
+network.negotiate-auth.trusted-uris: .example.com
+Graphic Acceleration
+====================
+By default, OpenGL acceleration is disabled.  One can enable it by
+setting MOZ_ACCELERATED=1 in the environment, or by switching the about:config
+layers.acceleration.force-enable knob to true.  Check the 'Decision log'
+section in about:support to see whether HW_COMPOSITING and OPENGL_COMPOSITING
+are enabled.
+Similarly, the rust-based WebRender compositor can be enabled by setting
+MOZ_WEBRENDER=1 in the environment, or by switching the about:config
+gfx.webrender.enabled knob to true. Check that it's enabled in the 'Features'
+section of about:support. For this feature, WebGL2 is necessary, so your
+hardware must support at least OpenGL 4.
+See https://wiki.mozilla.org/Platform/GFX/Quantum_Render for more details.
+Fonts in PDF viewer
+===================
+If using the builtin PDF viewer and you get garbled fonts, bitmap fonts
+should be rejected to fix rendering. A known workaround:
+# ln -s /etc/fonts/conf.avail/70-no-bitmaps.conf /etc/fonts/conf.d
+--- the panel default of the package
+<?xml version="1.0" encoding="UTF-8"?>
+<channel name="xfce4-panel" version="1.0">
+  <property name="configver" type="int" value="2"/>
+  <property name="panels" type="array">
+    <value type="int" value="1"/>
+    <value type="int" value="2"/>
+    <property name="dark-mode" type="bool" value="true"/>
+    <property name="panel-1" type="empty">
+      <property name="position" type="string" value="p=6;x=0;y=0"/>
+      <property name="length" type="uint" value="100"/>
+      <property name="position-locked" type="bool" value="true"/>
+      <property name="icon-size" type="uint" value="16"/>
+      <property name="size" type="uint" value="26"/>
+      <property name="plugin-ids" type="array">
+        <value type="int" value="1"/>
+        <value type="int" value="2"/>
+        <value type="int" value="3"/>
+        <value type="int" value="4"/>
+        <value type="int" value="5"/>
+        <value type="int" value="6"/>
+        <value type="int" value="7"/>
+        <value type="int" value="8"/>
+        <value type="int" value="9"/>
+        <value type="int" value="10"/>
+      </property>
+    </property>
+    <property name="panel-2" type="empty">
+      <property name="autohide-behavior" type="uint" value="1"/>
+      <property name="position" type="string" value="p=10;x=0;y=0"/>
+      <property name="length" type="uint" value="1"/>
+      <property name="position-locked" type="bool" value="true"/>
+      <property name="size" type="uint" value="48"/>
+      <property name="plugin-ids" type="array">
+        <value type="int" value="11"/>
+        <value type="int" value="12"/>
+        <value type="int" value="13"/>
+        <value type="int" value="14"/>
+        <value type="int" value="15"/>
+        <value type="int" value="16"/>
+        <value type="int" value="17"/>
+        <value type="int" value="18"/>
+      </property>
+    </property>
+  </property>
+  <property name="plugins" type="empty">
+    <property name="plugin-1" type="string" value="applicationsmenu"/>
+    <property name="plugin-2" type="string" value="tasklist">
+      <property name="grouping" type="uint" value="1"/>
+    </property>
+    <property name="plugin-3" type="string" value="separator">
+      <property name="expand" type="bool" value="true"/>
+      <property name="style" type="uint" value="0"/>
+    </property>
+    <property name="plugin-4" type="string" value="pager"/>
+    <property name="plugin-5" type="string" value="separator">
+        <property name="style" type="uint" value="0"/>
+    </property>
+    <property name="plugin-6" type="string" value="systray">
+        <property name="square-icons" type="bool" value="true"/>
+    </property>
+    <property name="plugin-7" type="string" value="separator">
+      <property name="style" type="uint" value="0"/>
+    </property>
+    <property name="plugin-8" type="string" value="clock"/>
+    <property name="plugin-9" type="string" value="separator">
+      <property name="style" type="uint" value="0"/>
+    </property>
+    <property name="plugin-10" type="string" value="actions"/>
+    <property name="plugin-11" type="string" value="showdesktop"/>
+    <property name="plugin-12" type="string" value="separator"/>
+    <property name="plugin-13" type="string" value="launcher">
+      <property name="items" type="array">
+        <value type="string" value="xfce4-terminal-emulator.desktop"/>
+      </property>
+    </property>
+    <property name="plugin-14" type="string" value="launcher">
+      <property name="items" type="array">
+        <value type="string" value="xfce4-file-manager.desktop"/>
+      </property>
+    </property>
+    <property name="plugin-15" type="string" value="launcher">
+      <property name="items" type="array">
+        <value type="string" value="xfce4-web-browser.desktop"/>
+      </property>
+    </property>
+    <property name="plugin-16" type="string" value="launcher">
+      <property name="items" type="array">
+        <value type="string" value="xfce4-appfinder.desktop"/>
+      </property>
+    </property>
+    <property name="plugin-17" type="string" value="separator"/>
+    <property name="plugin-18" type="string" value="directorymenu"/>
+  </property>
+</channel>
+--- /etc/xdg/xfce4/xfconf/xfce-perchannel-xml/xfce4-keyboard-shortcuts.xml
+<?xml version="1.0" encoding="UTF-8"?>
+<channel name="xfce4-keyboard-shortcuts" version="1.0">
+  <property name="commands" type="empty">
+    <property name="default" type="empty">
+      <property name="&lt;Alt&gt;F1" type="string" value="xfce4-popup-applicationsmenu"/>
+      <property name="&lt;Alt&gt;F2" type="string" value="xfce4-appfinder --collapsed">
+        <property name="startup-notify" type="bool" value="true"/>
+      </property>
+      <property name="&lt;Alt&gt;F3" type="string" value="xfce4-appfinder">
+        <property name="startup-notify" type="bool" value="true"/>
+      </property>
+      <property name="&lt;Primary&gt;&lt;Alt&gt;Delete" type="string" value="xfce4-session-logout"/>
+      <property name="&lt;Primary&gt;&lt;Alt&gt;l" type="string" value="xflock4"/>
+      <property name="&lt;Primary&gt;&lt;Alt&gt;t" type="string" value="exo-open --launch TerminalEmulator"/>
+      <property name="XF86Display" type="string" value="xfce4-display-settings --minimal"/>
+      <property name="&lt;Super&gt;p" type="string" value="xfce4-display-settings --minimal"/>
+      <property name="&lt;Primary&gt;Escape" type="string" value="xfdesktop --menu"/>
+      <property name="XF86WWW" type="string" value="exo-open --launch WebBrowser"/>
+      <property name="HomePage" type="string" value="exo-open --launch WebBrowser"/>
+      <property name="XF86Mail" type="string" value="exo-open --launch MailReader"/>
+      <property name="Print" type="string" value="xfce4-screenshooter"/>
+      <property name="&lt;Alt&gt;Print" type="string" value="xfce4-screenshooter -w"/>
+      <property name="&lt;Shift&gt;Print" type="string" value="xfce4-screenshooter -r"/>
+      <property name="&lt;Super&gt;e" type="string" value="thunar"/>
+      <property name="&lt;Primary&gt;&lt;Alt&gt;f" type="string" value="thunar"/>
+      <property name="&lt;Primary&gt;&lt;Alt&gt;Escape" type="string" value="xkill"/>
+      <property name="&lt;Primary&gt;&lt;Shift&gt;Escape" type="string" value="xfce4-taskmanager"/>
+      <property name="&lt;Super&gt;r" type="string" value="xfce4-appfinder -c">
+        <property name="startup-notify" type="bool" value="true"/>
+      </property>
+      <property name="&lt;Alt&gt;&lt;Super&gt;s" type="string" value="orca"/>
+    </property>
+  </property>
+  <property name="xfwm4" type="empty">
+    <property name="default" type="empty">
+      <property name="&lt;Alt&gt;Insert" type="string" value="add_workspace_key"/>
+      <property name="Escape" type="string" value="cancel_key"/>
+      <property name="Left" type="string" value="left_key"/>
+      <property name="Right" type="string" value="right_key"/>
+      <property name="Up" type="string" value="up_key"/>
+      <property name="Down" type="string" value="down_key"/>
+      <property name="&lt;Alt&gt;Tab" type="string" value="cycle_windows_key"/>
+      <property name="&lt;Alt&gt;&lt;Shift&gt;Tab" type="string" value="cycle_reverse_windows_key"/>
+      <property name="&lt;Alt&gt;Delete" type="string" value="del_workspace_key"/>
+      <property name="&lt;Primary&gt;&lt;Alt&gt;Down" type="string" value="down_workspace_key"/>
+      <property name="&lt;Primary&gt;&lt;Alt&gt;Left" type="string" value="left_workspace_key"/>
+      <property name="&lt;Shift&gt;&lt;Alt&gt;Page_Down" type="string" value="lower_window_key"/>
+      <property name="&lt;Alt&gt;F4" type="string" value="close_window_key"/>
+      <property name="&lt;Alt&gt;F6" type="string" value="stick_window_key"/>
+      <property name="&lt;Alt&gt;F7" type="string" value="move_window_key"/>
+      <property name="&lt;Alt&gt;F8" type="string" value="resize_window_key"/>
+      <property name="&lt;Alt&gt;F9" type="string" value="hide_window_key"/>
+      <property name="&lt;Alt&gt;F10" type="string" value="maximize_window_key"/>
+      <property name="&lt;Alt&gt;F11" type="string" value="fullscreen_key"/>
+      <property name="&lt;Alt&gt;F12" type="string" value="above_key"/>
+      <property name="&lt;Primary&gt;&lt;Shift&gt;&lt;Alt&gt;Left" type="string" value="move_window_left_key"/>
+      <property name="&lt;Primary&gt;&lt;Alt&gt;End" type="string" value="move_window_next_workspace_key"/>
+      <property name="&lt;Primary&gt;&lt;Alt&gt;Home" type="string" value="move_window_prev_workspace_key"/>
+      <property name="&lt;Primary&gt;&lt;Shift&gt;&lt;Alt&gt;Right" type="string" value="move_window_right_key"/>
+      <property name="&lt;Primary&gt;&lt;Shift&gt;&lt;Alt&gt;Up" type="string" value="move_window_up_key"/>
+      <property name="&lt;Primary&gt;&lt;Alt&gt;KP_1" type="string" value="move_window_workspace_1_key"/>
+      <property name="&lt;Primary&gt;&lt;Alt&gt;KP_2" type="string" value="move_window_workspace_2_key"/>
+      <property name="&lt;Primary&gt;&lt;Alt&gt;KP_3" type="string" value="move_window_workspace_3_key"/>
+      <property name="&lt;Primary&gt;&lt;Alt&gt;KP_4" type="string" value="move_window_workspace_4_key"/>
+      <property name="&lt;Primary&gt;&lt;Alt&gt;KP_5" type="string" value="move_window_workspace_5_key"/>
+      <property name="&lt;Primary&gt;&lt;Alt&gt;KP_6" type="string" value="move_window_workspace_6_key"/>
+      <property name="&lt;Primary&gt;&lt;Alt&gt;KP_7" type="string" value="move_window_workspace_7_key"/>
+      <property name="&lt;Primary&gt;&lt;Alt&gt;KP_8" type="string" value="move_window_workspace_8_key"/>
+      <property name="&lt;Primary&gt;&lt;Alt&gt;KP_9" type="string" value="move_window_workspace_9_key"/>
+      <property name="&lt;Alt&gt;space" type="string" value="popup_menu_key"/>
+      <property name="&lt;Shift&gt;&lt;Alt&gt;Page_Up" type="string" value="raise_window_key"/>
+      <property name="&lt;Primary&gt;&lt;Alt&gt;Right" type="string" value="right_workspace_key"/>
+      <property name="&lt;Primary&gt;&lt;Alt&gt;d" type="string" value="show_desktop_key"/>
+      <property name="&lt;Primary&gt;&lt;Alt&gt;Up" type="string" value="up_workspace_key"/>
+      <property name="&lt;Super&gt;Tab" type="string" value="switch_window_key"/>
+      <property name="&lt;Primary&gt;F1" type="string" value="workspace_1_key"/>
+      <property name="&lt;Primary&gt;F2" type="string" value="workspace_2_key"/>
+      <property name="&lt;Primary&gt;F3" type="string" value="workspace_3_key"/>
+      <property name="&lt;Primary&gt;F4" type="string" value="workspace_4_key"/>
+      <property name="&lt;Primary&gt;F5" type="string" value="workspace_5_key"/>
+      <property name="&lt;Primary&gt;F6" type="string" value="workspace_6_key"/>
+      <property name="&lt;Primary&gt;F7" type="string" value="workspace_7_key"/>
+      <property name="&lt;Primary&gt;F8" type="string" value="workspace_8_key"/>
+      <property name="&lt;Primary&gt;F9" type="string" value="workspace_9_key"/>
+      <property name="&lt;Primary&gt;F10" type="string" value="workspace_10_key"/>
+      <property name="&lt;Primary&gt;F11" type="string" value="workspace_11_key"/>
+      <property name="&lt;Primary&gt;F12" type="string" value="workspace_12_key"/>
+      <property name="&lt;Super&gt;KP_Left" type="string" value="tile_left_key"/>
+      <property name="&lt;Super&gt;KP_Right" type="string" value="tile_right_key"/>
+      <property name="&lt;Super&gt;KP_Down" type="string" value="tile_down_key"/>
+      <property name="&lt;Super&gt;KP_Up" type="string" value="tile_up_key"/>
+      <property name="&lt;Super&gt;KP_Page_Up" type="string" value="tile_up_right_key"/>
+      <property name="&lt;Super&gt;KP_Home" type="string" value="tile_up_left_key"/>
+      <property name="&lt;Super&gt;KP_End" type="string" value="tile_down_left_key"/>
+      <property name="&lt;Super&gt;KP_Next" type="string" value="tile_down_right_key"/>
+    </property>
+  </property>
+</channel>
+--- /etc/xdg/xfce4/xfconf/xfce-perchannel-xml/xfce4-session.xml
+<?xml version="1.0" encoding="UTF-8"?>
+<channel name="xfce4-session" version="1.0">
+  <property name="general" type="empty">
+    <property name="FailsafeSessionName" type="string" value="Failsafe"/>
+    <property name="LockCommand" type="string" value=""/>
+  </property>
+  <property name="sessions" type="empty">
+    <property name="Failsafe" type="empty">
+      <property name="IsFailsafe" type="bool" value="true"/>
+      <property name="Count" type="int" value="5"/>
+      <property name="Client0_Command" type="array">
+        <value type="string" value="xfwm4"/>
+      </property>
+      <property name="Client0_Priority" type="int" value="15"/>
+      <property name="Client0_PerScreen" type="bool" value="false"/>
+      <property name="Client1_Command" type="array">
+        <value type="string" value="xfsettingsd"/>
+      </property>
+      <property name="Client1_Priority" type="int" value="20"/>
+      <property name="Client1_PerScreen" type="bool" value="false"/>
+      <property name="Client2_Command" type="array">
+        <value type="string" value="xfce4-panel"/>
+      </property>
+      <property name="Client2_Priority" type="int" value="25"/>
+      <property name="Client2_PerScreen" type="bool" value="false"/>
+      <property name="Client3_Command" type="array">
+        <value type="string" value="Thunar"/>
+        <value type="string" value="--daemon"/>
+      </property>
+      <property name="Client3_Priority" type="int" value="30"/>
+      <property name="Client3_PerScreen" type="bool" value="false"/>
+      <property name="Client4_Command" type="array">
+        <value type="string" value="xfdesktop"/>
+      </property>
+      <property name="Client4_Priority" type="int" value="35"/>
+      <property name="Client4_PerScreen" type="bool" value="false"/>
+    </property>
+  </property>
+  <property name="sessions" type="empty">
+    <property name="FailsafeWayland" type="empty">
+      <property name="IsFailsafe" type="bool" value="true"/>
+      <property name="Count" type="int" value="4"/>
+      <property name="Client0_Command" type="array">
+        <value type="string" value="xfsettingsd"/>
+      </property>
+      <property name="Client0_Priority" type="int" value="15"/>
+      <property name="Client0_PerScreen" type="bool" value="false"/>
+      <property name="Client1_Command" type="array">
+        <value type="string" value="xfce4-panel"/>
+      </property>
+      <property name="Client1_Priority" type="int" value="15"/>
+      <property name="Client1_PerScreen" type="bool" value="false"/>
+      <property name="Client2_Command" type="array">
+        <value type="string" value="Thunar"/>
+        <value type="string" value="--daemon"/>
+      </property>
+      <property name="Client2_Priority" type="int" value="15"/>
+      <property name="Client2_PerScreen" type="bool" value="false"/>
+      <property name="Client3_Command" type="array">
+        <value type="string" value="xfdesktop"/>
+      </property>
+      <property name="Client3_Priority" type="int" value="15"/>
+      <property name="Client3_PerScreen" type="bool" value="false"/>
+    </property>
+  </property>
+</channel>
+--- /etc/xdg/xfce4/xfconf/xfce-perchannel-xml/xsettings.xml
+<?xml version="1.0" encoding="UTF-8"?>
+<!--
+  Default values for the X settings registry as described in
+  http://www.freedesktop.org/wiki/Specifications/XSettingsRegistry
+-->
+<channel name="xsettings" version="1.0">
+  <property name="Net" type="empty">
+    <property name="ThemeName" type="string" value="Adwaita"/>
+    <property name="IconThemeName" type="string" value="Adwaita"/>
+    <property name="DoubleClickTime" type="int" value="400"/>
+    <property name="DoubleClickDistance" type="int" value="5"/>
+    <property name="DndDragThreshold" type="int" value="8"/>
+    <property name="CursorBlink" type="bool" value="true"/>
+    <property name="CursorBlinkTime" type="int" value="1200"/>
+    <property name="SoundThemeName" type="string" value="default"/>
+    <property name="EnableEventSounds" type="bool" value="false"/>
+    <property name="EnableInputFeedbackSounds" type="bool" value="false"/>
+  </property>
+  <property name="Xft" type="empty">
+    <property name="DPI" type="int" value="96"/>
+    <property name="Antialias" type="int" value="-1"/>
+    <property name="Hinting" type="int" value="-1"/>
+    <property name="HintStyle" type="string" value="hintnone"/>
+    <property name="RGBA" type="string" value="none"/>
+  </property>
+  <property name="Gtk" type="empty">
+    <property name="CanChangeAccels" type="bool" value="false"/>
+    <property name="ColorPalette" type="string" value="black:white:gray50:red:purple:blue:light blue:green:yellow:orange:lavender:brown:goldenrod4:dodger blue:pink:light green:gray10:gray30:gray75:gray90"/>
+    <property name="FontName" type="string" value="Sans 10"/>
+    <property name="MonospaceFontName" type="string" value="Monospace 10"/>
+    <property name="IconSizes" type="string" value=""/>
+    <property name="KeyThemeName" type="string" value=""/>
+    <property name="MenuImages" type="bool" value="true"/>
+    <property name="ButtonImages" type="bool" value="true"/>
+    <property name="MenuBarAccel" type="string" value="F10"/>
+    <property name="CursorThemeName" type="string" value=""/>
+    <property name="CursorThemeSize" type="int" value="0"/>
+    <property name="DecorationLayout" type="string" value="menu:minimize,maximize,close"/>
+    <property name="DialogsUseHeader" type="bool" value="false"/>
+    <property name="TitlebarMiddleClick" type="string" value="lower"/>
+  </property>
+  <property name="Gdk" type="empty">
+    <property name="WindowScalingFactor" type="int" value="1"/>
+  </property>
+</channel>
+--- the panel plugins that are installed
+actions.desktop: Name=Action Buttons X-XFCE-Module=actions X-XFCE-Internal=FALSE 
+applicationsmenu.desktop: Name=Applications Menu X-XFCE-Module=applicationsmenu X-XFCE-Internal=TRUE 
+clock.desktop: Name=Clock X-XFCE-Module=clock X-XFCE-Internal=TRUE 
+directorymenu.desktop: Name=Directory Menu X-XFCE-Module=directorymenu X-XFCE-Internal=TRUE 
+launcher.desktop: Name=Launcher X-XFCE-Module=launcher X-XFCE-Internal=TRUE 
+mixer.desktop: Name=Audio Mixer X-XFCE-Internal=false X-XFCE-Module=mixer 
+notification-plugin.desktop: Name=Notification Plugin X-XFCE-Module=notification-plugin X-XFCE-Internal=false 
+pager.desktop: Name=Workspace Switcher X-XFCE-Module=pager X-XFCE-Internal=TRUE 
+power-manager-plugin.desktop: Name=Power Manager Plugin X-XFCE-Module=xfce4powermanager X-XFCE-Internal=false 
+separator.desktop: Name=Separator X-XFCE-Module=separator X-XFCE-Internal=TRUE 
+showdesktop.desktop: Name=Show Desktop X-XFCE-Module=showdesktop X-XFCE-Internal=TRUE 
+systray.desktop: Name=Status Tray Plugin X-XFCE-Module=systray X-XFCE-Internal=FALSE 
+tasklist.desktop: Name=Window Buttons X-XFCE-Module=tasklist X-XFCE-Internal=TRUE 
+thunar-tpa.desktop: Name=Trash Applet X-XFCE-Module=thunar-tpa X-XFCE-Internal=FALSE 
+windowmenu.desktop: Name=Window Menu X-XFCE-Module=windowmenu X-XFCE-Internal=TRUE 
+xkb.desktop: Name=Keyboard Layouts X-XFCE-Module=xkb X-XFCE-Internal=FALSE 
+--- the settings paths that the programs name (strings of the binaries)
+- /usr/local/bin/xfce4-screensaver
+/etc /lock/embedded-keyboard/command /lock/embedded-keyboard/displayed /lock/embedded-keyboard/enabled /lock/enabled /lock/logout/command /lock/logout/delay /lock/logout/enabled /lock/saver-activation/delay /lock/saver-activation/enabled /lock/sleep-activation /lock/status-messages/enabled /lock/user-switching/enabled /org/freedesktop/ConsoleKit/Manager /org/freedesktop/DBus/Local /org/xfce/ScreenSaver /saver/enabled /saver/fullscreen-inhibit /saver/idle-activation/delay /saver/idle-activation/enabled /saver/mode /saver/themes/cycle-delay /saver/themes/list /usr/lib/xscreensaver /usr/libexec/xscreensaver /usr/local/lib/xscreensaver /usr/local/libexec /usr/local/libexec/xfce4-screensaver /usr/local/libexec/xfce4-screensaver/floaters /usr/local/libexec/xfce4-screensaver/popsquares /usr/local/libexec/xfce4-screensaver/slideshow /usr/local/libexec/xscreensaver /usr/local/libexec/xscreensaver/ /usr/local/share/locale 
+- /usr/local/bin/xfce4-power-manager
+/net/hadess/PowerProfiles /org/freedesktop/DBus /org/freedesktop/PolicyKit1/Authority /org/freedesktop/PowerManagement /org/freedesktop/PowerManagement/Inhibit /org/freedesktop/UPower/KbdBacklight /org/freedesktop/login1 /org/xfce/PowerManager /org/xfce/SessionManager /run/systemd/seats/ /usr/local/share/locale /xfce4-power-manager/ /xfce4-power-manager/brightness-exponential /xfce4-power-manager/brightness-slider-min-level /xfce4-power-manager/brightness-step-count /xfce4-power-manager/brightness-switch /xfce4-power-manager/brightness-switch-restore-on-exit /xfce4-power-manager/handle-brightness-keys /xfce4-power-manager/presentation-mode /xfce4-power-manager/profile-on-ac /xfce4-power-manager/profile-on-battery /xfce4-power-manager/show-tray-icon 
+- /usr/local/bin/xfwm4
+/general/ /generalI3 /usr/local/lib/xfce4/xfwm4/helper-dialog /usr/local/share /usr/local/share/locale /usr/local/share/themes /usr/local/share/xfwm4 
+- /usr/local/bin/xfsettingsd
+/AccessXKeys /ActiveProfile /AutoEnableProfiles /BounceKeys /BounceKeys/Delay /Default /Default/KeyRepeat /Default/KeyRepeat/Delay /Default/KeyRepeat/Rate /Default/Numlock /Default/RestoreNumlock /Default/XkbDisable /Default/XkbLayout /Default/XkbModel /Default/XkbOptions/Compose /Default/XkbOptions/Group /Default/XkbVariant /DisableTouchpadDuration /DisableTouchpadWhileTyping /Fontconfig/Timestamp /Gdk/ /GdkA3 /Gtk/ /Gtk/CursorTheme /Gtk/CursorThemeName /Gtk/CursorThemeSize /Gtk/DecorationLayout /GtkA3 /MouseKeys /MouseKeys/Curve /MouseKeys/Delay /MouseKeys/Interval /MouseKeys/MaxSpeed /MouseKeys/TimeToMax /Net/ /NetA3 /Notify /Schemes/Apply /SlowKeys /SlowKeys/Delay /StickyKeys /StickyKeys/LatchToLock /StickyKeys/TwoKeysDisable /Xft/ /Xft/Antialias /Xft/DPI /Xft/HintStyle /Xft/Hinting /Xft/Lcdfilter /Xft/RGBA /XftA3 /general/button_layout /general/workspace_count /general/workspace_names /org/freedesktop/DBus /org/gtk/Settings /usr/local/share/locale 
+- /usr/local/bin/xfce4-session
+/chooser/AlwaysDisplay /compat/LaunchGNOME /compat/LaunchKDE /etc /general/FailsafeSessionName /general/PromptOnLogout /general/SaveOnExit /general/SessionName /general/ShowScreenshots /general/StartAssistiveTechnologies /general/WaylandLogoutCommand /org/freedesktop/DBus /org/freedesktop/PackageKit /org/xfce/SessionClients/ /org/xfce/SessionManager /run/systemd/seats/ /security/EnableTcp /shutdown/LockScreen /shutdown/ShowHibernate /shutdown/ShowHybridSleep /shutdown/ShowSuspend /shutdown/ShowSwitchUser /startup/gpg-agent/enabled /startup/ssh-agent/enabled /startup/ssh-agent/type /usr/X11R6/bin/iceauth /usr/local/share/locale /usr/sbin/ZZZ /usr/sbin/zzz /var/run/apmdev 
+- /usr/local/lib/xfce4/notifyd/xfce4-notifyd
+/applications/denied-critical-notifications /applications/excluded-from-log /applications/known_applications /applications/muted_applications /backlog /compat/use-override-redirect-windows /date-time-format /do-fadeout /do-not-disturb /do-slideout /expire-timeout /expire-timeout-allow-override /expire-timeout-enabled /gauge-ignores-dnd /initial-opacity /log-level /log-level-apps /log-max-size /log-max-size-enabled /min-width /min-width-enabled /notification-display-fields /notification-log /notify-location /org/freedesktop/Notifications /org/xfce/Notifyd /primary-monitor /show-notifications-on /show-text-with-gauge /theme /tmp /usr/local/share/locale 
+- /usr/local/bin/xfdesktop
+/backdrop /backdrop/single-workspace-mode /backdrop/single-workspace-number /color-style /desktop-icons/confirm-sorting /desktop-icons/file-icons/show-device-fixed /desktop-icons/file-icons/show-device-removable /desktop-icons/file-icons/show-filesystem /desktop-icons/file-icons/show-home /desktop-icons/file-icons/show-network-removable /desktop-icons/file-icons/show-removable /desktop-icons/file-icons/show-trash /desktop-icons/file-icons/show-unknown-removable /desktop-icons/font-size /desktop-icons/gravity /desktop-icons/icon-size /desktop-icons/label-background-color /desktop-icons/label-text-color /desktop-icons/primary /desktop-icons/show-hidden-files /desktop-icons/show-thumbnails /desktop-icons/show-tooltips /desktop-icons/single-click /desktop-icons/single-click-underline-hover /desktop-icons/sort-folders-before-files /desktop-icons/style /desktop-icons/tooltip-size /desktop-icons/use-custom-font-size /desktop-icons/use-custom-label-background-color /desktop-icons/use-custom-label-text-color /desktop-menu/show /desktop-menu/show-delete /desktop-menu/show-icons /image-style /io/ /last-imH1 /last-image /last-settings-migration-version /org/freedesktop/Accounts /org/freedesktop/FileManager1 /org/freedesktop/thumbnails/Cache1 /org/freedesktop/thumbnails/Thumbnailer1 /org/xfce/FileManager /rgba1 /rgba2 /usr/local/bin/xfdesktop-settings /usr/local/share/locale /windowlist-menu/show /windowlist-menu/show-add-remove-workspaces /windowlist-menu/show-all-workspaces /windowlist-menu/show-icons /windowlist-menu/show-sticky-once /windowlist-menu/show-submenus /windowlist-menu/show-urgent-windows-section /windowlist-menu/show-workspace-names /workspace 
+--- the notification plugin and the mixer plugin libraries
+libactions.so              libnotification-plugin.so  libthunar-tpa.so
+libapplicationsmenu.so     libpager.so                libwindowmenu.so
+libclock.so                libseparator.so            libxfce4powermanager.so
+libdirectorymenu.so        libshowdesktop.so          libxkb.so
+liblauncher.so             libsystray.so
+libmixer.so                libtasklist.so
+--- themes and icon themes
+/usr/local/share/icons:
+Adwaita         AdwaitaLegacy   hicolor
+/usr/local/share/themes:
+Adept                                   Koynacity
+Agua                                    LineArt
+Agualemon                               Linea
+Alternate                               Meenee
+Atlanta                                 Metabox
+Atlanta2                                Microcurve
+B5                                      Microdeck
+B6                                      Microdeck2
+BBS                                     Microdeck3
+Basix                                   Microgui
+Beastie                                 Mofit
+Biz                                     Moheli
+Blackwall                               Next
+Bright                                  Ops
+Buzz                                    Opta
+Coldsteel                               Oroborus
+Coolclean                               Perl
+Crux                                    Pills
+Cruxish                                 Piranha
+Curve                                   Platinum
+Daloa                                   Prune
+Default                                 Quiet-purple
+Default-4.0                             Quinx
+Default-4.2                             R9X
+Default-4.4                             Redmond
+Default-4.6                             RedmondXP
+Default-4.8                             Retro
+Default-hdpi                            Sassandra
+Default-xhdpi                           Silverado
+Defcon-IV                               Slick
+Eazel-blue                              Slimline
+Elberg                                  Smallscreen
+Emacs                                   Smoke
+Exocet                                  Smoothwall
+Fbx                                     Stoneage
+G2                                      Symphony
+Galaxy                                  Synthetic
+Gaudy                                   TUX
+Gelly                                   Tabs
+Gnububble                               Tgc
+Gorilla                                 Tgc-large
+Greybird                                Therapy
+Greybird-accessibility                  Today
+Greybird-bright                         Totem
+Greybird-compact                        Trench
+Greybird-dark                           Triviality
+Greybird-dark-accessibility             Tubular
+Gtk                                     Tyrex
+Iceg                                    Variation
+Kde                                     Wallis
+Kde1                                    Waza
+Keramik                                 Wildbush
+Kindaker                                XP-Balloon
+Kleanux                                 Xfce
+Kokodi                                  ZOMG-PONIES!
+--- programs of the desktop packages
+ck-history ck-launch-session ck-list-sessions cvlc dbus-binding-tool dbus-cleanup-sockets dbus-daemon dbus-launch dbus-monitor dbus-run-session dbus-send dbus-test-tool dbus-update-activation-environment dbus-uuidgen firefox-esr gdbus gdbus-codegen mpv nvlc parole pkexec qvlc rvlc startxfce4 svlc thunar thunar-settings upower vlc vlc-wrapper wnck-urgency-monitor xfce4-about xfce4-accessibility-settings xfce4-appearance-settings xfce4-appfinder xfce4-display-settings xfce4-find-cursor xfce4-keyboard-settings xfce4-mime-helper xfce4-mime-settings xfce4-mixer xfce4-mouse-settings xfce4-notifyd-config xfce4-panel xfce4-popup-applicationsmenu xfce4-popup-directorymenu xfce4-popup-windowmenu xfce4-power-manager xfce4-power-manager-settings xfce4-screensaver xfce4-screensaver-command xfce4-screensaver-preferences xfce4-session xfce4-session-logout xfce4-session-settings xfce4-settings-editor xfce4-settings-manager xfce4-taskmanager xfce4-terminal xfconf-query xflock4 xfwm4 xfwm4-settings xfwm4-tweaks-settings xfwm4-workspace-settings 
+--- python and its modules for the tests
+/tmp/job.hN6hhC0r/job.sh[47]: python3: not found
+/tmp/job.hN6hhC0r/job.sh[48]: python3: not found
+--- accessibility setting of the session: strings
+--- the actions plugin: names it knows
+-restart lock-screen restart +separator -separator -hibernate shutdown logout-dialog shutdown --reboot +shutdown -hybrid-sleep suspend switch-user +lock-screen logout +switch-user shutdown --poweroff hibernate +logout +suspend 
+--- the files of the packages that name the defaults directory
+none
+=== guest-docs end 0
+RIGFILE out 9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa job-status
+archive of the results written to /dev/rsd1c
+=== job end 0
+RIGSIGNAL job-end 0

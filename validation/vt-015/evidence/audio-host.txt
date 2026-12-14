@@ -1,0 +1,115 @@
+     0.0s  QEMU started: 30-guest.sh RUNDIR DISK snapshot audio-out transfer
+    25.2s  signal of the guest: start-complete
+    25.2s  signal of the guest: job-received
+    25.2s  the checksums of all files of the job agree
+    27.2s  signal of the guest: job-start
+    27.2s  signal of the job: login-shown
+    27.2s  event RTC_CHANGE {"offset": 0, "qom-path": "/machine/unattached/device[4]/rtc"}
+    27.2s  event NIC_RX_FILTER_CHANGED {"path": "/machine/peripheral-anon/device[3]/virtio-backend"}
+    37.3s  display unchanged since 27.2s: login window of xenodm
+    37.3s  display captured: login-window.png
+    37.3s  keys: 'tester\n'
+    39.8s  keys: '(password of tester)'
+    46.3s  answer to the job: login-shown
+    46.3s  signal of the guest: signed-in tester
+   111.3s  signal of the job: capture-firefox
+   111.3s  display captured: firefox.png
+   111.3s  answer to the job: capture-firefox
+   151.3s  signal of the job: panel-click-volume
+   151.3s  pointer: 1044,14 button left x1
+   152.7s  answer to the job: panel-click-volume
+   156.7s  signal of the job: capture-volume-popup
+   156.7s  display captured: volume-popup.png
+   156.7s  answer to the job: capture-volume-popup
+   158.7s  signal of the job: close-menu-volume
+   158.7s  keys: esc
+   161.2s  answer to the job: close-menu-volume
+   164.2s  signal of the job: panel-wheel-down
+   164.2s  pointer: 1044,14 button wheel-down x3
+   166.3s  answer to the job: panel-wheel-down
+   170.3s  signal of the job: panel-wheel-up
+   170.3s  pointer: 1044,14 button wheel-up x3
+   172.5s  answer to the job: panel-wheel-up
+   176.5s  signal of the job: panel-middle-1
+   176.5s  pointer: 1044,14 button middle x1
+   177.9s  answer to the job: panel-middle-1
+   181.9s  signal of the job: panel-middle-2
+   181.9s  pointer: 1044,14 button middle x1
+   183.2s  answer to the job: panel-middle-2
+   187.2s  signal of the job: panel-right-click
+   187.2s  pointer: 1044,14 button right x1
+   188.6s  answer to the job: panel-right-click
+   192.6s  signal of the job: capture-volume-menu
+   192.6s  display captured: volume-menu.png
+   192.6s  answer to the job: capture-volume-menu
+   194.6s  signal of the job: close-menu-volume-menu
+   194.6s  keys: esc
+   197.1s  answer to the job: close-menu-volume-menu
+   200.1s  signal of the job: panel-right-click-2
+   200.1s  pointer: 1044,14 button right x1
+   201.5s  answer to the job: panel-right-click-2
+   205.5s  signal of the job: panel-menu-properties
+   205.5s  pointer: 1113,128 button left x1
+   206.9s  answer to the job: panel-menu-properties
+   212.9s  signal of the job: capture-properties
+   212.9s  display captured: properties.png
+   212.9s  answer to the job: capture-properties
+   214.9s  signal of the job: close-menu-properties
+   214.9s  keys: esc
+   217.4s  answer to the job: close-menu-properties
+   221.4s  signal of the job: panel-right-click-3
+   221.4s  pointer: 1044,14 button right x1
+   222.8s  answer to the job: panel-right-click-3
+   226.8s  signal of the job: panel-menu-run-mixer
+   226.8s  pointer: 1138,100 button left x1
+   228.2s  answer to the job: panel-menu-run-mixer
+   236.2s  signal of the job: capture-run-mixer
+   236.2s  display captured: run-mixer.png
+   236.2s  answer to the job: capture-run-mixer
+   238.2s  signal of the job: mixer-card-combo
+   238.2s  pointer: 738,249 button left x1
+   239.6s  answer to the job: mixer-card-combo
+   243.6s  signal of the job: capture-card-combo
+   243.6s  display captured: card-combo.png
+   243.6s  answer to the job: capture-card-combo
+   245.6s  signal of the job: close-menu-card-combo
+   245.6s  keys: esc
+   248.1s  answer to the job: close-menu-card-combo
+   251.1s  signal of the job: mixer-select-controls
+   251.1s  pointer: 730,599 button left x1
+   252.5s  answer to the job: mixer-select-controls
+   257.5s  signal of the job: capture-select-controls
+   257.5s  display captured: select-controls.png
+   257.5s  answer to the job: capture-select-controls
+   259.5s  signal of the job: close-menu-select-controls
+   259.5s  keys: esc
+   262.0s  answer to the job: close-menu-select-controls
+   266.0s  signal of the job: mixer-quit
+   266.0s  pointer: 948,599 button left x1
+   267.4s  answer to the job: mixer-quit
+   285.4s  signal of the job: volume-keys-down
+   285.4s  keys: volumedown
+   286.7s  keys: volumedown
+   295.7s  keys: volumedown
+   295.7s  pause detected (SIGCONT): 9.1 s since the poll before, not counted
+   297.0s  keys: volumedown
+   300.3s  answer to the job: volume-keys-down
+   306.3s  signal of the job: volume-keys-up
+   306.3s  keys: volumeup
+   307.6s  keys: volumeup
+   310.9s  answer to the job: volume-keys-up
+   316.9s  signal of the job: volume-key-mute
+   316.9s  keys: audiomute
+   320.2s  answer to the job: volume-key-mute
+   328.2s  signal of the job: capture-mic-before
+   328.2s  display captured: mic-before.png
+   328.2s  answer to the job: capture-mic-before
+   339.3s  signal of the job: record-on
+   339.3s  answer to the job: record-on
+   343.3s  signal of the job: capture-mic-after
+   343.3s  display captured: mic-after.png
+   343.3s  answer to the job: capture-mic-after
+   354.3s  event POWERDOWN {}
+   366.7s  event RTC_CHANGE {"offset": -5, "qom-path": "/machine/unattached/device[4]/rtc"}
+   367.2s  event SHUTDOWN {"guest": true, "reason": "guest-shutdown"}
+   367.2s  QEMU ended

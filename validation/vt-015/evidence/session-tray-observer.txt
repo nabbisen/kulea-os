@@ -1,0 +1,10 @@
+  3.0 s: embedded=True visible=True size=22
+  6.0 s: embedded=True visible=True size=22
+  9.0 s: embedded=True visible=True size=22
+ 12.0 s: embedded=True visible=True size=22
+ 15.1 s: embedded=True visible=True size=22
+ 18.1 s: embedded=True visible=True size=22
+ 21.1 s: embedded=True visible=True size=22
+ 24.1 s: embedded=True visible=True size=22
+ 27.1 s: embedded=True visible=True size=22
+ 30.0 s: embedded=True visible=True size=22

@@ -1,0 +1,34 @@
+audio.wav: 5313822 frames, 44100 Hz, 2 channels, 120.5 s
+   0 s  level    9986  unknown
+   1 s  level   10897  firefox
+  10 s  level   10897  firefox
+  12 s  level    9922  firefox
+  13 s  level   10896  mpv
+  18 s  level   10335  mpv
+  19 s  level   10894  vlc
+  20 s  level   10894  vlc
+  24 s  level    4503  vlc
+  25 s  level     152  parole
+  30 s  level     152  parole
+  32 s  level    6263  unknown
+  33 s  level   10888  panel test
+  40 s  level   10888  panel test
+  50 s  level   10888  panel test
+  53 s  level    9913  panel test
+  54 s  level    9119  panel test
+  59 s  level    9860  panel test
+  60 s  level   10888  panel test
+  65 s  level    6388  panel test
+  66 s  level       0  silence
+  70 s  level    5646  unknown
+  71 s  level   10888  panel test
+  77 s  level    9811  panel test
+  78 s  level   10885  volume keys
+  80 s  level   10885  volume keys
+  85 s  level    9947  volume keys
+  90 s  level    9434  volume keys
+  96 s  level    9790  volume keys
+ 100 s  level   10159  volume keys
+ 107 s  level    9406  volume keys
+ 108 s  level       0  silence
+ 110 s  level       0  silence

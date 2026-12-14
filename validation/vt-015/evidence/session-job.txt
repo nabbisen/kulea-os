@@ -1,0 +1,419 @@
+=== run session begin
+fresh_home tester: autostart 
+--- before: the files under /etc/xdg and the defaults of the profile
+      25 /tmp/xdg-before
+RIGSIGNAL test login-shown
+RIGSIGNAL signed-in tester
+ack of the host: login-shown (after 19 s): 1
+session ready after 0 s (the launcher of the session wrote ~/.rig/ready)
+test t-session.sh started through the launcher of the session
+RIGSIGNAL test capture-panel
+ack of the host: capture-panel (after 1 s): 1
+RIGSIGNAL test capture-before-change
+ack of the host: capture-before-change (after 1 s): 1
+RIGSIGNAL test capture-after-change
+ack of the host: capture-after-change (after 1 s): 1
+RIGSIGNAL test capture-notification
+ack of the host: capture-notification (after 1 s): 1
+RIGSIGNAL test capture-after-expiry
+ack of the host: capture-after-expiry (after 1 s): 1
+RIGSIGNAL test capture-persistent
+ack of the host: capture-persistent (after 1 s): 1
+RIGSIGNAL test capture-mixer-1
+ack of the host: capture-mixer-1 (after 1 s): 1
+RIGSIGNAL test close-menu-mixer-1
+ack of the host: close-menu-mixer-1 (after 4 s): 1
+RIGSIGNAL test capture-mixer-2
+ack of the host: capture-mixer-2 (after 1 s): 1
+RIGSIGNAL test close-menu-mixer-2
+ack of the host: close-menu-mixer-2 (after 3 s): 1
+RIGSIGNAL test capture-mixer-3
+ack of the host: capture-mixer-3 (after 1 s): 1
+RIGSIGNAL test close-menu-mixer-3
+ack of the host: close-menu-mixer-3 (after 4 s): 1
+RIGSIGNAL test capture-mixer-6
+ack of the host: capture-mixer-6 (after 1 s): 1
+RIGSIGNAL test close-menu-mixer-6
+ack of the host: close-menu-mixer-6 (after 3 s): 1
+RIGSIGNAL test wake-lock
+ack of the host: wake-lock (after 4 s): 1
+RIGSIGNAL test capture-locked
+ack of the host: capture-locked (after 1 s): 1
+RIGSIGNAL test unlock-wrong
+ack of the host: unlock-wrong (after 7 s): 1
+RIGSIGNAL test capture-still-locked
+ack of the host: capture-still-locked (after 1 s): 1
+RIGSIGNAL test unlock-right
+ack of the host: unlock-right (after 7 s): 1
+RIGSIGNAL test capture-unlocked
+ack of the host: capture-unlocked (after 1 s): 1
+RIGSIGNAL test capture-tray
+ack of the host: capture-tray (after 1 s): 1
+RIGSIGNAL test capture-menu-1
+ack of the host: capture-menu-1 (after 1 s): 1
+RIGSIGNAL test close-menu-1
+ack of the host: close-menu-1 (after 3 s): 1
+RIGSIGNAL test capture-menu-2
+ack of the host: capture-menu-2 (after 1 s): 1
+RIGSIGNAL test close-menu-2
+ack of the host: close-menu-2 (after 4 s): 1
+RIGSIGNAL test capture-menu-3
+ack of the host: capture-menu-3 (after 1 s): 1
+RIGSIGNAL test close-menu-3
+ack of the host: close-menu-3 (after 4 s): 1
+status of the test: 0 after 287 s
+--- log of the test
+/home/tester/.rig/in/t-tray.py:22: DeprecationWarning: Gtk.StatusIcon.new_from_icon_name is deprecated
+  icon = Gtk.StatusIcon.new_from_icon_name("dialog-information")
+/home/tester/.rig/in/t-tray.py:23: DeprecationWarning: Gtk.StatusIcon.set_tooltip_text is deprecated
+  icon.set_tooltip_text("VT-015 test status item")
+/home/tester/.rig/in/t-tray.py:24: DeprecationWarning: Gtk.StatusIcon.set_visible is deprecated
+  icon.set_visible(True)
+/home/tester/.rig/in/t-tray.py:30: DeprecationWarning: Gtk.StatusIcon.is_embedded is deprecated
+  f.write(f"{time.monotonic() - started:5.1f} s: embedded={icon.is_embedded()} "
+/home/tester/.rig/in/t-tray.py:31: DeprecationWarning: Gtk.StatusIcon.get_visible is deprecated
+  f"visible={icon.get_visible()} size={icon.get_size()}\n")
+/home/tester/.rig/in/t-tray.py:31: DeprecationWarning: Gtk.StatusIcon.get_size is deprecated
+  f"visible={icon.get_visible()} size={icon.get_size()}\n")
+=== V-7: what the entries of variant A ran (the session action command writes to the system log)
+=== D-3: the files under /etc/xdg and the defaults of the profile after the changes of the user
+no file under /etc/xdg and no default of the profile changed: yes
+=== R-3: the processes of the session and the services of the system, 30 s after the session test
+  PID  PPID USER     COMMAND
+    1     0 root     /sbin/init
+16850     1 root     /sbin/slaacd
+52728 16850 _slaacd  slaacd: engine (slaacd)
+50307 16850 _slaacd  slaacd: frontend (slaacd)
+93659     1 root     /sbin/dhcpleased
+80079 93659 _dhcp    dhcpleased: engine (dhcpleased)
+12281 93659 _dhcp    dhcpleased: frontend (dhcpleased)
+24401     1 root     /sbin/resolvd
+68273     1 root     syslogd-parent: [priv] (syslogd-parent)
+57114 68273 _syslogd /usr/sbin/syslogd
+37149     1 root     pflogd: [priv] (pflogd)
+54029 37149 _pflogd  pflogd: [running] -s 160 -i pflog0 -f /var/log/pflog (pflo
+ 3273     1 _ntp     ntpd: ntp engine (ntpd)
+43397  3273 _ntp     ntpd: dns engine (ntpd)
+31016     1 root     /usr/sbin/ntpd
+23622     1 root     /usr/sbin/smtpd
+10365 23622 _smtpd   smtpd: crypto (smtpd-ca)
+40664 23622 _smtpd   smtpd: control (smtpd-control)
+72857 23622 _smtpd   smtpd: lookup (smtpd-lka)
+32160 23622 _smtpd   smtpd: dispatcher (smtpd-dispatcher)
+43732 23622 _smtpq   smtpd: queue (smtpd-queue)
+90483 23622 _smtpd   smtpd: scheduler (smtpd-scheduler)
+86475     1 _sndio   /usr/bin/sndiod
+35152     1 _sndiop  sndiod: helper (sndiod)
+76025     1 root     /usr/sbin/cron
+46980     1 root     /usr/X11R6/bin/xenodm -config /etc/kulea/xenodm/xenodm-con
+92363 46980 _x11     /usr/X11R6/bin/X :0 vt05 -auth /etc/X11/xenodm/authdir/aut
+54725 92363 root     X: [priv] (Xorg)
+38709 46980 root     xenodm: :0 (xenodm)
+25464 18363 root     sh /root/rig/agent15.sh
+78282 18363 root     sh /tmp/job.xmSQtRIk/job.sh /tmp/job.xmSQtRIk /dev/rsd1c
+46501 38709 tester   xfce4-session
+85585     1 tester   /usr/local/bin/dbus-launch --sh-syntax --exit-with-x11
+92557     1 tester   /usr/local/bin/dbus-daemon --syslog --fork --print-pid 5 -
+78478     1 tester   /usr/local/libexec/at-spi-bus-launcher
+15916 78478 tester   /usr/local/bin/dbus-daemon --config-file=/usr/local/share/
+45352     1 tester   /usr/local/lib/xfce4/xfconf/xfconfd
+21130     1 tester   /usr/local/libexec/at-spi2-registryd
+63189     1 tester   /usr/bin/ssh-agent -s
+ 9806     1 tester   /usr/local/bin/gpg-agent --sh --daemon
+24903 46501 tester   xfwm4
+70153     1 tester   /usr/local/libexec/gvfsd
+19871 46501 tester   xfsettingsd
+12605     1 tester   /usr/local/libexec/dconf-service
+ 3308 46501 tester   xfce4-panel
+17763 46501 tester   Thunar --daemon (thunar)
+91850 46501 tester   xfdesktop
+13860  3308 tester   /usr/local/lib/xfce4/panel/wrapper-2.0 /usr/local/lib/xfce
+86205  3308 tester   /usr/local/lib/xfce4/panel/wrapper-2.0 /usr/local/lib/xfce
+32810  3308 tester   /usr/local/lib/xfce4/panel/wrapper-2.0 /usr/local/lib/xfce
+68423  3308 tester   /usr/local/lib/xfce4/panel/wrapper-2.0 /usr/local/lib/xfce
+89839  3308 tester   /usr/local/lib/xfce4/panel/wrapper-2.0 /usr/local/lib/xfce
+14313  3308 tester   /usr/local/lib/xfce4/panel/wrapper-2.0 /usr/local/lib/xfce
+64170 46501 tester   /usr/X11R6/bin/xidle
+63385 46501 tester   xfce4-screensaver
+19777 46501 tester   xfce4-power-manager
+96073     1 tester   /usr/local/lib/xfce4/notifyd/xfce4-notifyd
+32416     1 tester   /usr/local/libexec/gvfsd-metadata
+ 5925 70153 tester   /usr/local/libexec/gvfsd-trash --spawner :1.9 /org/gtk/gvf
+80241     1 tester   /usr/X11R6/bin/xterm -e sleep 600
+57735 25464 root     sleep 1
+74424 78282 root     ps -axo pid
+28259 78282 root     cut -c1-140
+  473 80241 tester   sleep 600
+18363     1 root     sh /root/rig/agent15.sh
+68208     1 root     /usr/libexec/getty std.9600 ttyC0
+ 8982     1 root     /usr/libexec/getty std.9600 ttyC1
+20647     1 root     /usr/libexec/getty std.9600 ttyC2
+54017     1 root     /usr/libexec/getty std.9600 ttyC3
+99401     1 root     /usr/libexec/getty std.9600 ttyC5
+--- services that rc.d started
+cron
+dhcpleased
+ntpd
+pflogd
+resolvd
+slaacd
+smtpd
+sndiod
+syslogd
+xenodm
+--- services enabled by flags
+check_quotas
+cron
+dhcpleased
+library_aslr
+ntpd
+pf
+pflogd
+resolvd
+slaacd
+smtpd
+sndiod
+syslogd
+xenodm
+=== R-4: polkit, ConsoleKit2, UPower
+--- polkitd
+--- polkit-agent-helper
+--- console-kit-daemon
+--- upowerd
+--- messagebus
+--- dbus-daemon
+92557     1 tester   /usr/local/bin/dbus-daemon --syslog --fork --print-pid 5 -
+15916 78478 tester   /usr/local/bin/dbus-daemon --config-file=/usr/local/share/
+--- apmd
+--- how each is started: the rc.d scripts and the service files of the system bus
+apmd
+messagebus
+org.freedesktop.ConsoleKit.service      org.freedesktop.UPower.service
+org.freedesktop.PolicyKit1.service
+--- packages
+consolekit2-1.2.7p0 framework for defining and tracking users, sessions & seats
+dbus-1.16.2p1v0     message bus system
+dbus-daemon-launch-helper-1.16.2 DBus setuid helper for starting system services
+dbus-glib-0.114v0   glib bindings for dbus message system
+libdbusmenu-16.04.0p5 D-Bus menu implementation for Gtk
+polkit-127p0        framework for granting privileged operations to users
+upower-1.91.3       userland power management interface
+=== R-5: files with the set-user-ID or set-group-ID bit that a package owns
+-r-sr-xr-x root bin /sbin/ping base
+-r-sr-xr-x root bin /sbin/ping6 base
+-r-sr-x--- root _shutdown /sbin/shutdown base
+-rwxr-sr-x root auth /usr/X11R6/bin/xlock base
+-rwxr-sr-x root utmp /usr/X11R6/bin/xterm base
+-r-xr-sr-x root crontab /usr/bin/at base
+-r-xr-sr-x root crontab /usr/bin/atq base
+-r-xr-sr-x root crontab /usr/bin/atrm base
+-r-xr-sr-x root crontab /usr/bin/batch base
+-r-sr-xr-x root bin /usr/bin/chfn base
+-r-sr-xr-x root bin /usr/bin/chpass base
+-r-sr-xr-x root bin /usr/bin/chsh base
+-r-xr-sr-x root crontab /usr/bin/crontab base
+-r-sr-xr-x root bin /usr/bin/doas base
+-r-xr-sr-x root auth /usr/bin/lock base
+-r-xr-sr-x root daemon /usr/bin/lpq base
+-r-sr-sr-x root daemon /usr/bin/lpr base
+-r-sr-sr-x root daemon /usr/bin/lprm base
+-r-sr-xr-x root bin /usr/bin/passwd base
+-r-xr-sr-x root auth /usr/bin/skeyaudit base
+-r-xr-sr-x root auth /usr/bin/skeyinfo base
+-r-xr-sr-x root auth /usr/bin/skeyinit base
+-r-x--s--x root _sshagnt /usr/bin/ssh-agent base
+-r-sr-xr-x root bin /usr/bin/su base
+-r-xr-sr-x root tty /usr/bin/wall base
+-r-xr-sr-x root tty /usr/bin/write base
+-r-xr-sr-x root _token /usr/libexec/auth/login_activ base
+-r-xr-sr-x root _token /usr/libexec/auth/login_crypto base
+-r-sr-xr-x root auth /usr/libexec/auth/login_lchpass base
+-r-sr-xr-x root auth /usr/libexec/auth/login_passwd base
+-r-xr-sr-x root _radius /usr/libexec/auth/login_radius base
+-r-xr-sr-x root auth /usr/libexec/auth/login_skey base
+-r-xr-sr-x root _token /usr/libexec/auth/login_snk base
+-r-xr-sr-x root _token /usr/libexec/auth/login_token base
+-r-xr-sr-x root auth /usr/libexec/auth/login_yubikey base
+-r-sr-xr-x root bin /usr/libexec/lockspool base
+-r-sr-xr-x root bin /usr/libexec/ssh-keysign base
+-rwsr-xr-x root bin /usr/local/bin/pkexec package polkit-127p0polkit-127p0
+-rwsr-xr-x root bin /usr/local/lib/polkit-1/polkit-agent-helper-1 package polkit-127p0polkit-127p0
+-rwsr-x--- root _dbus /usr/local/libexec/dbus-daemon-launch-helper package dbus-daemon-launch-helper-1.16.2dbus-daemon-launch-helper-1.16.2
+-r-xr-sr-x root kmem /usr/local/libexec/libgtop_server2 package libgtop2-2.41.3p5libgtop2-2.41.3p5
+-rwxr-sr-x root auth /usr/local/libexec/xfce4-screensaver-ask-pass package xfce4-screensaver-4.20.2p0xfce4-screensaver-4.20.2p0
+-r-sr-sr-x root authpf /usr/sbin/authpf base
+-r-sr-sr-x root authpf /usr/sbin/authpf-noip base
+-r-xr-sr-x root daemon /usr/sbin/lpc base
+-r-xr-s--- root daemon /usr/sbin/lpd base
+-r-sr-x--- root network /usr/sbin/pppd base
+-r-xr-sr-x root _smtpq /usr/sbin/smtpctl base
+-r-sr-xr-x root bin /usr/sbin/traceroute base
+-r-sr-xr-x root bin /usr/sbin/traceroute6 base
+=== R-6: the authorization rules of installed packages (polkit)
+ls: /usr/local/etc/polkit-1/rules.d: No such file or directory
+/etc/polkit-1/rules.d:
+total 0
+/usr/local/share/polkit-1/actions:
+total 140
+-rw-r--r--  1 root  bin   3811 Oct  5 23:05 org.freedesktop.consolekit.policy
+-rw-r--r--  1 root  bin   6510 Oct  5 22:49 org.freedesktop.policykit.policy
+-rw-r--r--  1 root  bin   1028 Oct  6 00:14 org.freedesktop.upower.policy
+-rw-r--r--  1 root  bin  11775 Oct  6 15:04 org.xfce.mousepad.policy
+-rw-r--r--  1 root  bin  18054 Oct  6 15:55 org.xfce.power.policy
+-rw-r--r--  1 root  bin  11639 Oct  6 15:01 org.xfce.session.policy
+-rw-r--r--  1 root  bin  12572 Oct  6 14:04 org.xfce.thunar.policy
+/usr/local/share/polkit-1/rules.d:
+total 12
+-rw-r--r--  1 root  bin  1719 Oct  5 23:05 10-openbsd-consolekit.rules
+-rw-r--r--  1 root  bin   326 Oct  5 22:49 50-default.rules
+-rw-r--r--  1 root  bin  1268 Jul  2 07:39 org.freedesktop.upower.rules
+--- /usr/local/share/polkit-1/actions/org.freedesktop.consolekit.policy (/usr/local/share/polkit-1/actions/org.freedesktop.consolekit.policy: consolekit2-1.2.7p0
+consolekit2-1.2.7p0 framework for defining and tracking users, sessions & seats)
+  <action id="org.freedesktop.consolekit.system.stop">       <allow_inactive>no</allow_inactive>
+  <action id="org.freedesktop.consolekit.system.stop">       <allow_active>yes</allow_active>
+  <action id="org.freedesktop.consolekit.system.stop-multiple-users">       <allow_inactive>no</allow_inactive>
+  <action id="org.freedesktop.consolekit.system.stop-multiple-users">       <allow_active>auth_admin_keep</allow_active>
+  <action id="org.freedesktop.consolekit.system.restart">       <allow_inactive>no</allow_inactive>
+  <action id="org.freedesktop.consolekit.system.restart">       <allow_active>yes</allow_active>
+  <action id="org.freedesktop.consolekit.system.restart-multiple-users">       <allow_inactive>no</allow_inactive>
+  <action id="org.freedesktop.consolekit.system.restart-multiple-users">       <allow_active>auth_admin_keep</allow_active>
+  <action id="org.freedesktop.consolekit.system.suspend">       <allow_inactive>no</allow_inactive>
+  <action id="org.freedesktop.consolekit.system.suspend">       <allow_active>yes</allow_active>
+  <action id="org.freedesktop.consolekit.system.suspend-multiple-users">       <allow_inactive>no</allow_inactive>
+  <action id="org.freedesktop.consolekit.system.suspend-multiple-users">       <allow_active>auth_admin_keep</allow_active>
+  <action id="org.freedesktop.consolekit.system.hibernate">       <allow_inactive>no</allow_inactive>
+  <action id="org.freedesktop.consolekit.system.hibernate">       <allow_active>yes</allow_active>
+  <action id="org.freedesktop.consolekit.system.hibernate-multiple-users">       <allow_inactive>no</allow_inactive>
+  <action id="org.freedesktop.consolekit.system.hibernate-multiple-users">       <allow_active>auth_admin_keep</allow_active>
+  <action id="org.freedesktop.consolekit.system.hybridsleep">       <allow_inactive>no</allow_inactive>
+  <action id="org.freedesktop.consolekit.system.hybridsleep">       <allow_active>yes</allow_active>
+  <action id="org.freedesktop.consolekit.system.hybridsleep-multiple-users">       <allow_inactive>no</allow_inactive>
+  <action id="org.freedesktop.consolekit.system.hybridsleep-multiple-users">       <allow_active>auth_admin_keep</allow_active>
+--- /usr/local/share/polkit-1/actions/org.freedesktop.policykit.policy (/usr/local/share/polkit-1/actions/org.freedesktop.policykit.policy: polkit-127p0
+polkit-127p0        framework for granting privileged operations to users)
+  <action id="org.freedesktop.policykit.exec">       <allow_any>auth_admin</allow_any>
+  <action id="org.freedesktop.policykit.exec">       <allow_inactive>auth_admin</allow_inactive>
+  <action id="org.freedesktop.policykit.exec">       <allow_active>auth_admin</allow_active>
+--- /usr/local/share/polkit-1/actions/org.freedesktop.upower.policy (/usr/local/share/polkit-1/actions/org.freedesktop.upower.policy: upower-1.91.3
+upower-1.91.3       userland power management interface)
+  <action id="org.freedesktop.UPower.enable-charging-limit">       <allow_inactive>no</allow_inactive>
+  <action id="org.freedesktop.UPower.enable-charging-limit">       <allow_active>yes</allow_active>
+--- /usr/local/share/polkit-1/actions/org.xfce.mousepad.policy (/usr/local/share/polkit-1/actions/org.xfce.mousepad.policy: mousepad-0.7.0
+mousepad-0.7.0      Xfce4 simple text editor)
+  <action id="org.xfce.mousepad">       <allow_any>no</allow_any>
+  <action id="org.xfce.mousepad">       <allow_inactive>auth_admin</allow_inactive>
+  <action id="org.xfce.mousepad">       <allow_active>auth_admin</allow_active>
+--- /usr/local/share/polkit-1/actions/org.xfce.power.policy (/usr/local/share/polkit-1/actions/org.xfce.power.policy: xfce4-power-manager-4.20.1
+xfce4-power-manager-4.20.1 Xfce4 power manager)
+  <action id="org.xfce.power.backlight-helper">       <allow_any>no</allow_any>
+  <action id="org.xfce.power.backlight-helper">       <allow_inactive>no</allow_inactive>
+  <action id="org.xfce.power.backlight-helper">       <allow_active>yes</allow_active>
+  <action id="org.xfce.power.xfce4-pm-helper">       <allow_any>auth_admin</allow_any>
+  <action id="org.xfce.power.xfce4-pm-helper">       <allow_inactive>auth_admin</allow_inactive>
+  <action id="org.xfce.power.xfce4-pm-helper">       <allow_active>yes</allow_active>
+--- /usr/local/share/polkit-1/actions/org.xfce.session.policy (/usr/local/share/polkit-1/actions/org.xfce.session.policy: xfce4-session-4.20.4
+xfce4-session-4.20.4 Xfce4 session manager)
+  <action id="org.xfce.session.xfsm-shutdown-helper">       <allow_any>auth_admin</allow_any>
+  <action id="org.xfce.session.xfsm-shutdown-helper">       <allow_inactive>auth_admin</allow_inactive>
+  <action id="org.xfce.session.xfsm-shutdown-helper">       <allow_active>yes</allow_active>
+--- /usr/local/share/polkit-1/actions/org.xfce.thunar.policy (/usr/local/share/polkit-1/actions/org.xfce.thunar.policy: thunar-4.20.10
+thunar-4.20.10      Xfce4 file manager)
+  <action id="org.xfce.thunar">       <allow_any>no</allow_any>
+  <action id="org.xfce.thunar">       <allow_inactive>auth_admin</allow_inactive>
+  <action id="org.xfce.thunar">       <allow_active>auth_admin</allow_active>
+--- /usr/local/share/polkit-1/rules.d/10-openbsd-consolekit.rules (/usr/local/share/polkit-1/rules.d/10-openbsd-consolekit.rules: consolekit2-1.2.7p0
+consolekit2-1.2.7p0 framework for defining and tracking users, sessions & seats)
+/*
+ * These rules try to match OpenBSD default behavior.
+ * We enforce "local" and "active" because the same actions can be done with
+ * regular UNIX commands, so we assume this is for Desktop users only.
+ */
+/*
+ * Allow members of the _shutdown group to shutdown and reboot without
+ * password authentication"
+ */
+polkit.addRule(function(action, subject) {
+    if (action.id == "org.freedesktop.consolekit.system.stop" ||
+        action.id == "org.freedesktop.consolekit.system.stop-multiple-users" ||
+        action.id == "org.freedesktop.consolekit.system.restart" ||
+        action.id == "org.freedesktop.consolekit.system.restart-multiple-users") {
+            if (subject.local && subject.active && subject.isInGroup("_shutdown")) {
+                return polkit.Result.YES;
+            } else {
+                return polkit.Result.AUTH_ADMIN;
+            }
+        }
+});
+/*
+ * Allow members of the wheel group to suspend and hibernate without
+ * password authentication"
+ */
+polkit.addRule(function(action, subject) {
+    if (action.id == "org.freedesktop.consolekit.system.hibernate" ||
+        action.id == "org.freedesktop.consolekit.system.hibernate-multiple-users" ||
+        action.id == "org.freedesktop.consolekit.system.hybridsleep" ||
+        action.id == "org.freedesktop.consolekit.system.hybridsleep-multiple-users" ||
+        action.id == "org.freedesktop.consolekit.system.suspend" ||
+        action.id == "org.freedesktop.consolekit.system.suspend-multiple-users") {
+            if (subject.local && subject.active && subject.isInGroup("wheel")) {
+                return polkit.Result.YES;
+            } else {
+                return polkit.Result.AUTH_ADMIN_KEEP;
+            }
+        }
+});
+--- /usr/local/share/polkit-1/rules.d/50-default.rules (/usr/local/share/polkit-1/rules.d/50-default.rules: polkit-127p0
+polkit-127p0        framework for granting privileged operations to users)
+/* -*- mode: js; js-indent-level: 4; indent-tabs-mode: nil -*- */
+// DO NOT EDIT THIS FILE, it will be overwritten on update
+//
+// Default rules for polkit
+//
+// See the polkit(8) man page for more information
+// about configuring polkit.
+polkit.addAdminRule(function(action, subject) {
+    return ["unix-group:wheel"];
+});
+--- /usr/local/share/polkit-1/rules.d/org.freedesktop.upower.rules (/usr/local/share/polkit-1/rules.d/org.freedesktop.upower.rules: upower-1.91.3
+upower-1.91.3       userland power management interface)
+/* 
+ * Copyright (C) 2026 Kate Hsuan <hpa@redhat.com>
+ *
+ * This program is free software; you can redistribute it and/or modify
+ * it under the terms of the GNU General Public License as published by
+ * the Free Software Foundation; either version 2 of the License, or
+ * (at your option) any later version.
+ *
+ * This program is distributed in the hope that it will be useful,
+ * but WITHOUT ANY WARRANTY; without even the implied warranty of
+ * MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
+ * GNU General Public License for more details.
+ *
+ * You should have received a copy of the GNU General Public License
+ * along with this program; if not, write to the Free Software
+ * Foundation, Inc., 51 Franklin St, Fifth Floor, Boston, MA  02110-1301  USA
+ *
+ */
+polkit.addRule(function(action, subject) {
+    if ((action.id == "org.freedesktop.login1.power-off-ignore-inhibit" ||
+         action.id == "org.freedesktop.login1.reboot-ignore-inhibit" ||
+         action.id == "org.freedesktop.login1.halt-ignore-inhibit" ||
+         action.id == "org.freedesktop.login1.suspend-ignore-inhibit" ||
+         action.id == "org.freedesktop.login1.hibernate-ignore-inhibit") &&
+        subject.user == "root") {
+        return polkit.Result.YES;
+    }
+});
+=== run session end
+RIGFILE out 9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa job-status
+RIGFILE out 35619b4f2a2a08017cffa332a0c16be5c26ceb69dfc1e5f8e12706777c144eb1 menu-1.txt
+RIGFILE out 72c6b6fa821527c24595cadb64901bd46105119e31ac3ca50b04ecd929a1775c menu-2.txt
+RIGFILE out f998ff949e816d548bed29ee14819a57f61507fc298f7c85c7eb1449631a870c menu-3.txt
+RIGFILE out ec639fae12d78ab4299759d2525c906dc754464df4e75817eeba983fdafef894 mixer.txt
+RIGFILE out 6b8bb879dc9aab419f2a7db2ee20c80112fe20abc10e0d743792d9a0ba491832 panel-tree.txt
+RIGFILE out 3ca67c67415327c0e03208888ca9f04723cbf11a6d0d8a8e4e00282d4f410a58 session.txt
+RIGFILE out 4aa9405562ddda62dca6f5d603724797fe47d576f89eea4ab0764317dad5684a test.log
+RIGFILE out dad02816fda000a87161a594a856cc8a3091820b12cab5641447e116144b3655 tray-observer.txt
+archive of the results written to /dev/rsd1c
+=== job end 0
+RIGSIGNAL job-end 0

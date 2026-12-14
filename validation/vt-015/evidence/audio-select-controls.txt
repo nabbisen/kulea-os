@@ -1,0 +1,24 @@
+xfce4-panel: frame ''
+xfce4-panel: frame ''
+xfce4-panel: frame ''
+xfce4-mixer: dialog 'Audio Mixer - Sndio Volume Control'
+xfce4-mixer: label 'Sound card:'
+xfce4-mixer: combo box 'Sndio Volume Control'
+xfce4-mixer: menu item 'Sndio Volume Control' (not showing)
+xfce4-mixer: page tab 'Playback'
+xfce4-mixer: label 'server'
+xfce4-mixer: label 'output'
+xfce4-mixer: label 'firefoxesr'
+xfce4-mixer: label 'mpv' (not showing)
+xfce4-mixer: label 'vlc' (not showing)
+xfce4-mixer: label 'parole' (not showing)
+xfce4-mixer: page tab 'Capture' (not showing)
+xfce4-mixer: page tab 'Switches' (not showing)
+xfce4-mixer: page tab 'Options' (not showing)
+xfce4-mixer: dialog 'Select Controls'
+xfce4-mixer: table cell 'server'
+xfce4-mixer: table cell 'output'
+xfce4-mixer: table cell 'firefoxesr'
+xfce4-mixer: table cell 'mpv'
+xfce4-mixer: table cell 'vlc'
+xfce4-mixer: table cell 'parole'

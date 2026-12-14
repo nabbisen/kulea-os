@@ -1,0 +1,95 @@
+=== the audio device and the sound server
+crw-rw----  1 root  _sndiop  42,   0 Dec 10 03:44 /dev/audio0
+crw-rw----  1 root  _sndiop  42, 192 Dec 10 03:44 /dev/audioctl0
+output.level=0.941
+output.mute=0
+server.mode=play,rec
+server.device=0(USB Audio)
+_sndiop  85128 sndiod: helper (sndiod)
+_sndio   46272 /usr/bin/sndiod
+tones: firefox 440 Hz, mpv 523 Hz, vlc 659 Hz, parole 784 Hz, panel test 880 Hz, volume keys 988 Hz
+=== A-1: a page with sound in the browser
+MARK 1797242717 ff-start
+browser window after 2 s: "Mozilla Firefox" 
+sound streams during the playback (sndioctl):
+output.level=0.941
+output.mute=0
+server.mode=play,rec
+server.device=0(USB Audio)
+app/firefoxesr.level=1.000
+88267 firefox-esr file:///home/tester/Downloads/tone-ff.html
+24407 /usr/local/lib/firefox-esr/firefox-esr -contentproc -appDir /usr/local/li
+71375 /usr/local/lib/firefox-esr/firefox-esr -contentproc -initialChannelId {6c
+MARK 1797242733 ff-end
+=== A-2: mpv, vlc, parole
+MARK 1797242741 mpv-start
+output.level=0.941
+output.mute=0
+server.mode=play,rec
+server.device=0(USB Audio)
+app/firefoxesr.level=1.000
+app/mpv.level=1.000
+mpv status 0
+MARK 1797242747 mpv-end
+MARK 1797242747 vlc-start
+vlc ran 6 s; audio output module lines:
+[0000029835daa7e0] main audio output debug: using audio output module "sndio"
+[0000029835daa7e0] main audio output debug: removing module "sndio"
+MARK 1797242753 vlc-end
+MARK 1797242753 parole-start
+output.level=0.941
+output.mute=0
+server.mode=play,rec
+server.device=0(USB Audio)
+app/firefoxesr.level=1.000
+app/mpv.level=1.000
+app/parole.level=0.126
+app/vlc.level=1.000
+parole processes: 52748 parole 
+MARK 1797242764 parole-end
+=== A-3: volume and mute of the panel
+sndioctl before: output.level=0.941 output.mute=0 
+MARK 1797242766 panel-start
+MARK 1797242772 panel-mixer-start
+sndioctl with the popup open: output.level=0.941 output.mute=0 
+sndioctl after the wheel down (3 steps): output.level=0.788 output.mute=0 
+sndioctl after the wheel up (3 steps): output.level=0.941 output.mute=0 
+sndioctl after the middle button: output.level=0.941 output.mute=1 
+sndioctl after the middle button again: output.level=0.941 output.mute=0 
+elements of the dialog of Properties: 8 lines in properties-dialog.txt
+after Run Audio Mixer, programs of the user with mixer in the name: 12737 xfce4-mixer 
+after Run Audio Mixer, the titles of the windows: "xfce4-panel" "Desktop" "Audio Mixer - Sndio Volume Control" 
+elements after Run Audio Mixer: 17 lines in run-mixer-dialog.txt
+all controls of the audio server (sndioctl), to compare with the tracks of the mixer:
+output.level
+output.mute
+server.mode
+server.device
+app/firefoxesr.level
+app/mpv.level
+app/parole.level
+app/vlc.level
+after Quit, programs of the user with mixer in the name: 
+MARK 1797242894 panel-mixer-end
+sndioctl after the panel: output.level=0.941 output.mute=0 
+MARK 1797242900 panel-end
+=== A-4: what the mixer presents; the device that receives the playback
+sndiod: /usr/bin/sndiod ; flags in rc.conf.local: 
+audio devices: /dev/audio0 /dev/audio1 /dev/audio2 /dev/audio3 
+=== A-5: the volume keys with the USB audio device
+sndioctl before: output.level=0.941 output.mute=0 
+MARK 1797242902 keys-start
+sndioctl after the keys down: output.level=0.816 output.mute=0 
+sndioctl after the keys up: output.level=0.878 output.mute=0 
+sndioctl after the key mute: output.level=0.878 output.mute=0 
+MARK 1797242943 keys-end
+=== A-7: microphone capture in the browser
+kern.audio.record: 0
+mic before: "mic-result: stream with 1 track \342\200\224 Mozilla Firefox" 
+aucat recording, before the administrator, kern.audio.record 0: file 817988 bytes; messages: 
+aucat recording, before the administrator, kern.audio.record 0: bytes that are not zero after the first 100 bytes (the header): 0
+kern.audio.record after the administrator: 1
+mic after: "mic-result: stream with 1 track \342\200\224 Mozilla Firefox" 
+aucat recording, after the administrator, kern.audio.record 1: file 817988 bytes; messages: 
+aucat recording, after the administrator, kern.audio.record 1: bytes that are not zero after the first 100 bytes (the header): 0
+--- the end of the test

@@ -1,0 +1,8 @@
+xfce4-panel: frame ''
+xfce4-panel: frame ''
+xfce4-panel: frame ''
+wrapper-2.0: dialog 'Audio Mixer Plugin'
+wrapper-2.0: combo box 'output'
+wrapper-2.0: label 'Mixer track:'
+wrapper-2.0: combo box 'Sndio Volume Control'
+wrapper-2.0: label 'Sound card:'

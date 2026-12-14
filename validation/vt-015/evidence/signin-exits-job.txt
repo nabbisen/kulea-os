@@ -1,0 +1,33 @@
+=== run signin begin: exits
+fresh_home tester: autostart 
+-rwxr-xr-x  1 tester  tester  7 Dec 14 09:26 /home/tester/.xsession
+RIGSIGNAL test login-shown
+ack of the host: login-shown (after 10 s): 1
+--- before: the greeter
+58303 xenodm: :0 (xenodm)
+RIGSIGNAL test signin-tester
+ack of the host: signin-tester (after 11 s): 1
+--- after the sign-in whose session ends at once
+45286 xenodm: :0 (xenodm)
+  PID COMMAND
+16:xenodm info (pid 58303): consolePath: ttyC4
+17:xenodm info (pid 58303): sourcing /etc/kulea/xenodm/Xsetup_0
+18:xenodm info (pid 58303): sourcing /etc/X11/xenodm/GiveConsole
+19:xenodm info (pid 75355): executing session /etc/kulea/xenodm/Xsession
+20:xenodm info (pid 58303): sourcing /etc/X11/xenodm/TakeConsole
+21:xenodm info (pid 73960): Starting X server on :0
+22:xenodm info (pid 45286): consolePath: ttyC4
+23:xenodm info (pid 45286): sourcing /etc/kulea/xenodm/Xsetup_0
+RIGSIGNAL test login-shown-again
+ack of the host: login-shown-again (after 11 s): 1
+xwininfo: Window id: 0x220 (the root window) (has no name)
+  Root window id: 0x220 (the root window) (has no name)
+  Parent window id: 0x0 (none)
+     1 child:
+     0x400006 "xlogin": ("xlogin" "Xlogin")  1219x336+70+144  +70+144
+        1 child:
+=== run signin end
+RIGFILE out 9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa job-status
+archive of the results written to /dev/rsd1c
+=== job end 0
+RIGSIGNAL job-end 0

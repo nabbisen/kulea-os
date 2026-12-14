@@ -1,0 +1,45 @@
+=== run signin begin: failsafe
+fresh_home tester: autostart 
+RIGSIGNAL test login-shown-f1
+ack of the host: login-shown-f1 (after 10 s): 1
+--- S-4: after the password, the key f1
+RIGSIGNAL test signin-f1
+ack of the host: signin-f1 (after 11 s): 1
+xterm of tester found
+--- processes of tester (S-4, key f1)
+  PID  PPID COMMAND
+51184 92645 /bin/sh /etc/kulea/xenodm/Xsession failsafe
+44418 51184 /usr/X11R6/bin/xterm
+66096 44418 -ksh (ksh)
+--- a desktop process of tester?
+none: no desktop process of tester
+--- windows
+     0x40000c "xterm": ("xterm" "XTerm")  499x316+859+450  +859+450
+RIGSIGNAL test capture-failsafe-f1
+ack of the host: capture-failsafe-f1 (after 1 s): 1
+--- the host ends the terminal: the session ends and the sign-in screen returns
+RIGSIGNAL test login-shown-ctrl-return
+ack of the host: login-shown-ctrl-return (after 11 s): 1
+--- S-4: after the password, the key ctrl-return
+RIGSIGNAL test signin-ctrl-return
+ack of the host: signin-ctrl-return (after 11 s): 1
+xterm of tester found
+--- processes of tester (S-4, key ctrl-return)
+  PID  PPID COMMAND
+74348 76819 /bin/sh /etc/kulea/xenodm/Xsession failsafe
+93760 74348 /usr/X11R6/bin/xterm
+89414 93760 -ksh (ksh)
+--- a desktop process of tester?
+none: no desktop process of tester
+--- windows
+     0x40000c "xterm": ("xterm" "XTerm")  499x316+859+450  +859+450
+RIGSIGNAL test capture-failsafe-ctrl-return
+ack of the host: capture-failsafe-ctrl-return (after 1 s): 1
+--- the host ends the terminal: the session ends and the sign-in screen returns
+RIGSIGNAL test login-shown-end
+ack of the host: login-shown-end (after 10 s): 1
+=== run signin end
+RIGFILE out 9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa job-status
+archive of the results written to /dev/rsd1c
+=== job end 0
+RIGSIGNAL job-end 0

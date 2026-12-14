@@ -1,0 +1,95 @@
+=== run defaults begin
+fresh_home tester: autostart 
+RIGSIGNAL test login-shown
+RIGSIGNAL signed-in tester
+ack of the host: login-shown (after 19 s): 1
+session ready after 0 s (the launcher of the session wrote ~/.rig/ready)
+test t-defaults.sh started through the launcher of the session
+RIGSIGNAL test capture-desktop
+ack of the host: capture-desktop (after 1 s): 1
+status of the test: 0 after 12 s
+--- log of the test
+components of the session found after 0 s
+--- environment of the test
+XDG_CONFIG_DIRS=/etc/kulea/xdg:/usr/local/share/kulea/xdg:/etc/xdg
+XDG_DATA_DIRS=/usr/local/share:/usr/share
+DBUS_SESSION_BUS_ADDRESS=unix:path=/tmp/dbus-tG78Ir2yI4,guid=6650378646bc5162f12e2f7f6b1fb6eb
+--- values from xfconf (the user has changed nothing)
+xfwm4 /general/workspace_count = 2 
+xfwm4 /general/zoom_desktop = true 
+xfce4-notifyd /notification-log = true 
+xfce4-screensaver /saver/enabled = true 
+xfce4-screensaver /saver/idle-activation/enabled = true 
+xfce4-screensaver /saver/idle-activation/delay = 10 
+xfce4-screensaver /lock/enabled = true 
+xfce4-screensaver /lock/saver-activation/enabled = true 
+xfce4-screensaver /lock/saver-activation/delay = 0 
+xsettings /Net/ThemeName = Greybird 
+xsettings /Gtk/FontName = Sans 12 
+xsettings /Xft/DPI = 96 
+xfce4-session /general/StartAssistiveTechnologies = true 
+xfce4-panel /panels = Value is an array with 1 items:  1 
+--- panel plugins as xfconf sees them
+/plugins/plugin-1                applicationsmenu
+/plugins/plugin-2                tasklist
+/plugins/plugin-3                separator
+/plugins/plugin-4                pager
+/plugins/plugin-5                systray
+/plugins/plugin-6                notification-plugin
+/plugins/plugin-7                mixer
+/plugins/plugin-8                xkb
+/plugins/plugin-9                power-manager-plugin
+/plugins/plugin-10               clock
+/plugins/plugin-11               launcher
+/plugins/plugin-12               launcher
+/plugins/plugin-13               actions
+--- desktop (background) properties as xfconf sees them
+/backdrop/screen0/monitordefault/workspace0/color-style  0
+/backdrop/screen0/monitordefault/workspace0/image-style  0
+/backdrop/screen0/monitordefault/workspace0/rgba1        [0.062700,0.125500,0.180400,1.000000]
+/backdrop/single-workspace-mode                          true
+/last-settings-migration-version                         1
+--- the display
+Screen 0: minimum 1360 x 768, current 1360 x 768, maximum 1360 x 768
+default connected
+   1360x768       0.00  
+--- start entries of the session read through the search path
+/etc/xdg/autostart:
+total 56
+-rw-r--r--  1 root  wheel   322 Dec 10 04:00 at-spi-dbus-bus.desktop
+-rw-r--r--  1 root  wheel  1761 Dec 10 04:00 xfce4-notifyd.desktop
+-rw-r--r--  1 root  wheel  6018 Dec 14 04:12 xfce4-power-manager.desktop
+-rw-r--r--  1 root  wheel  6929 Dec 10 04:00 xfce4-screensaver.desktop
+-rw-r--r--  1 root  wheel  9878 Dec 10 04:00 xfsettingsd.desktop
+/usr/local/share/kulea/xdg/autostart:
+total 4
+-rw-r--r--  1 root  wheel  285 Dec 14 04:20 kulea-xidle.desktop
+ 6815 xfwm4
+29253 xfsettingsd
+47598 xfce4-panel
+ 3114 xfdesktop
+ 1969 /usr/X11R6/bin/xidle
+ 9313 xfce4-screensaver
+93154 /usr/local/lib/xfce4/notifyd/xfce4-notifyd
+ 3501 xfce4-power-manager
+--- files in the home directory that the session wrote (names only)
+.config/xfce4/desktop/accels.scm
+.config/xfce4/desktop/icons.screen0.yaml
+.config/xfce4/panel/launcher-11/17972405591.desktop
+.config/xfce4/panel/launcher-12/17972405592.desktop
+.config/xfce4/xfconf/xfce-perchannel-xml/displays.xml
+.config/xfce4/xfconf/xfce-perchannel-xml/thunar.xml
+.config/xfce4/xfconf/xfce-perchannel-xml/xfce4-desktop.xml
+.config/xfce4/xfconf/xfce-perchannel-xml/xfce4-keyboard-shortcuts.xml
+.config/xfce4/xfconf/xfce-perchannel-xml/xfce4-notifyd.xml
+.config/xfce4/xfconf/xfce-perchannel-xml/xfce4-panel.xml
+.config/xfce4/xfconf/xfce-perchannel-xml/xfce4-power-manager.xml
+.config/xfce4/xfconf/xfce-perchannel-xml/xfwm4.xml
+.config/xfce4/xfconf/xfce-perchannel-xml/xsettings.xml
+--- end
+=== run defaults end
+RIGFILE out 9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa job-status
+RIGFILE out 6920fa840849726c452936b1763ecba592b5b9f1c91ada757624b7eb2e7ff2f2 test.log
+archive of the results written to /dev/rsd1c
+=== job end 0
+RIGSIGNAL job-end 0

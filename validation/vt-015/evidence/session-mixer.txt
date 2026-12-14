@@ -1,0 +1,15 @@
+the tree of the panel holds 8 buttons that are showing
+buttons of the panel that are showing: 8
+--- button 1: 'sleep' actions ['click']
+    sliders: []; mute switches: []
+    elements showing with a name: [('toggle button', 'sleep'), ('toggle button', '2026-12-14'), ('label', 'VT-015 persistent'), ('label', 'does not expire'), ('label', 'VT-015 gdbus'), ('label', 'body')]
+--- button 2: '(no name)' actions ['click']
+    sliders: []; mute switches: []
+    elements showing with a name: [('toggle button', 'sleep'), ('toggle button', '2026-12-14'), ('label', 'VT-015 persistent'), ('label', 'does not expire'), ('label', 'VT-015 gdbus'), ('label', 'body')]
+--- button 3: '(no name)' actions ['click']
+    sliders: []; mute switches: []
+    elements showing with a name: [('toggle button', 'sleep'), ('toggle button', '2026-12-14'), ('label', 'VT-015 persistent'), ('label', 'does not expire'), ('label', 'VT-015 gdbus'), ('label', 'body')]
+--- button 6: 'Hibernate' actions ['click']
+    sliders: []; mute switches: []
+    elements showing with a name: [('toggle button', 'sleep'), ('toggle button', '2026-12-14'), ('label', 'VT-015 persistent'), ('label', 'does not expire'), ('label', 'VT-015 gdbus'), ('label', 'body')]
+sliders set: 0

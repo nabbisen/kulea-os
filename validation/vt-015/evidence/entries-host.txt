@@ -1,0 +1,33 @@
+     0.0s  QEMU started: 30-guest.sh RUNDIR DISK snapshot transfer
+    25.2s  signal of the guest: start-complete
+    25.2s  signal of the guest: job-received
+    25.2s  the checksums of all files of the job agree
+    27.2s  signal of the guest: job-start
+    27.2s  signal of the job: login-shown
+    27.2s  event RTC_CHANGE {"offset": 0, "qom-path": "/machine/unattached/device[4]/rtc"}
+    27.2s  event NIC_RX_FILTER_CHANGED {"path": "/machine/peripheral-anon/device[3]/virtio-backend"}
+    37.3s  display unchanged since 27.2s: login window of xenodm
+    37.3s  display captured: login-window.png
+    37.3s  keys: 'tester\n'
+    39.8s  keys: '(password of tester)'
+    46.3s  answer to the job: login-shown
+    46.3s  signal of the guest: signed-in tester
+    63.3s  signal of the job: capture-entries-before
+    63.3s  display captured: entries-before.png
+    63.3s  answer to the job: capture-entries-before
+    65.3s  signal of the job: entry-suspend
+    65.3s  pointer: 1211,14 button left x1
+    66.7s  answer to the job: entry-suspend
+    73.7s  signal of the job: capture-entries-after-suspend
+    73.7s  display captured: entries-after-suspend.png
+    73.7s  answer to the job: capture-entries-after-suspend
+    75.7s  signal of the job: entry-hibernate
+    75.7s  pointer: 1241,14 button left x1
+    77.1s  answer to the job: entry-hibernate
+    83.1s  signal of the job: capture-entries-after-hibernate
+    83.1s  display captured: entries-after-hibernate.png
+    83.1s  answer to the job: capture-entries-after-hibernate
+    85.1s  event POWERDOWN {}
+    97.5s  event RTC_CHANGE {"offset": 0, "qom-path": "/machine/unattached/device[4]/rtc"}
+    98.0s  event SHUTDOWN {"guest": true, "reason": "guest-shutdown"}
+    98.1s  QEMU ended

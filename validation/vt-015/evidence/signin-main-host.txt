@@ -1,0 +1,53 @@
+     0.0s  QEMU started: 30-guest.sh RUNDIR DISK snapshot transfer
+    25.2s  signal of the guest: start-complete
+    25.2s  signal of the guest: job-received
+    25.2s  the checksums of all files of the job agree
+    27.2s  signal of the guest: job-start
+    27.2s  signal of the job: login-shown
+    27.2s  event RTC_CHANGE {"offset": 0, "qom-path": "/machine/unattached/device[4]/rtc"}
+    27.2s  event NIC_RX_FILTER_CHANGED {"path": "/machine/peripheral-anon/device[3]/virtio-backend"}
+    37.3s  display unchanged since 27.2s: sign-in screen
+    37.3s  display captured: login-shown.png
+    37.3s  answer to the job: login-shown
+    39.3s  signal of the job: key-ctrl-shift-plus
+    39.3s  keys: ctrl+shift+equal
+    42.8s  answer to the job: key-ctrl-shift-plus
+    43.8s  signal of the job: capture-after-key
+    43.8s  display captured: after-key.png
+    43.8s  answer to the job: capture-after-key
+    44.8s  signal of the job: root-signin
+    44.8s  keys: ctrl+u
+    45.3s  keys: 'root\n'
+    47.7s  keys: '(password of root)'
+    54.1s  answer to the job: root-signin
+    55.1s  pause detected (gap between polls): 6.1 s since the poll before, not counted
+    60.1s  signal of the job: capture-root-refused
+    60.1s  display captured: root-refused.png
+    60.1s  answer to the job: capture-root-refused
+    61.1s  signal of the job: signin-tester
+    61.1s  keys: ctrl+u
+    61.6s  keys: 'tester\n'
+    64.2s  keys: '(password of tester)'
+    70.7s  answer to the job: signin-tester
+    71.7s  pause detected (gap between polls): 6.1 s since the poll before, not counted
+   116.0s  pause detected (SIGCONT): 36.4 s since the poll before, not counted
+   127.0s  signal of the job: login-shown-control
+   137.1s  display unchanged since 127.0s: sign-in screen
+   137.1s  display captured: login-shown-control.png
+   137.1s  answer to the job: login-shown-control
+   138.1s  signal of the job: key-ctrl-shift-plus-control
+   138.1s  keys: ctrl+shift+equal
+   141.6s  answer to the job: key-ctrl-shift-plus-control
+   142.6s  signal of the job: capture-after-key-control
+   142.6s  display captured: after-key-control.png
+   142.6s  answer to the job: capture-after-key-control
+   143.6s  signal of the job: signin-tester-control
+   143.6s  keys: ctrl+u
+   144.1s  keys: 'tester\n'
+   146.7s  keys: '(password of tester)'
+   153.1s  answer to the job: signin-tester-control
+   154.1s  pause detected (gap between polls): 6.1 s since the poll before, not counted
+   174.1s  event POWERDOWN {}
+   186.4s  event RTC_CHANGE {"offset": -35, "qom-path": "/machine/unattached/device[4]/rtc"}
+   186.9s  event SHUTDOWN {"guest": true, "reason": "guest-shutdown"}
+   187.0s  QEMU ended

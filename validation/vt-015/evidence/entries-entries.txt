@@ -1,0 +1,9 @@
+panel found after 0 s; time 1797246771
+/plugins/plugin-10               clock
+/plugins/plugin-11               launcher
+/plugins/plugin-12               launcher
+/plugins/plugin-13               actions
+click on the entry Suspend at 1797246773
+click on the entry Hibernate at 1797246783
+processes of the user with the name of the command: 
+--- the end of the test

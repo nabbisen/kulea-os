@@ -1,0 +1,116 @@
+=== run audio begin
+fresh_home tester: autostart 
+--- A-6, A-8: the devices of the guest
+uaudio0 at uhub0 port 7 configuration 1 interface 1 "QEMU QEMU USB Audio" rev 1.00/0.00 addr 4
+uaudio0: class v1, full-speed, sync, channels: 2 play, 0 rec, 3 ctls
+audio0 at uaudio0
+ls: /dev/mixer*: No such file or directory
+crw-rw----  1 root  _sndiop  42,   0 Dec 10 03:44 /dev/audio0
+crw-rw----  1 root  _sndiop  42,   1 Dec 10 03:44 /dev/audio1
+crw-rw----  1 root  _sndiop  42,   2 Dec 10 03:44 /dev/audio2
+crw-rw----  1 root  _sndiop  42,   3 Dec 10 03:44 /dev/audio3
+crw-rw----  1 root  _sndiop  42, 192 Dec 10 03:44 /dev/audioctl0
+crw-rw----  1 root  _sndiop  42, 192 Dec 10 03:44 /dev/audioctl0
+crw-rw----  1 root  _sndiop  42, 193 Dec 10 03:44 /dev/audioctl1
+crw-rw----  1 root  _sndiop  42, 193 Dec 10 03:44 /dev/audioctl1
+crw-rw----  1 root  _sndiop  42, 194 Dec 10 03:44 /dev/audioctl2
+crw-rw----  1 root  _sndiop  42, 194 Dec 10 03:44 /dev/audioctl2
+crw-rw----  1 root  _sndiop  42, 195 Dec 10 03:44 /dev/audioctl3
+crw-rw----  1 root  _sndiop  42, 195 Dec 10 03:44 /dev/audioctl3
+lrwxr-xr-x  1 root  wheel          6 Dec 10 03:44 /dev/video -> video0
+crw-------  1 root  wheel    44,   0 Dec 10 03:44 /dev/video0
+crw-------  1 root  wheel    44,   1 Dec 10 03:44 /dev/video1
+crw-------  1 root  wheel    44,   2 Dec 10 03:44 /dev/video2
+crw-------  1 root  wheel    44,   3 Dec 10 03:44 /dev/video3
+kern.audio.record=0
+kern.audio.kbdcontrol=1
+RIGSIGNAL test login-shown
+RIGSIGNAL signed-in tester
+ack of the host: login-shown (after 19 s): 1
+session ready after 0 s (the launcher of the session wrote ~/.rig/ready)
+test t-audio.sh started through the launcher of the session
+RIGSIGNAL test capture-firefox
+ack of the host: capture-firefox (after 1 s): 1
+RIGSIGNAL test panel-click-volume
+ack of the host: panel-click-volume (after 3 s): 1
+RIGSIGNAL test capture-volume-popup
+ack of the host: capture-volume-popup (after 1 s): 1
+RIGSIGNAL test close-menu-volume
+ack of the host: close-menu-volume (after 3 s): 1
+RIGSIGNAL test panel-wheel-down
+ack of the host: panel-wheel-down (after 3 s): 1
+RIGSIGNAL test panel-wheel-up
+ack of the host: panel-wheel-up (after 3 s): 1
+RIGSIGNAL test panel-middle-1
+ack of the host: panel-middle-1 (after 2 s): 1
+RIGSIGNAL test panel-middle-2
+ack of the host: panel-middle-2 (after 3 s): 1
+RIGSIGNAL test panel-right-click
+ack of the host: panel-right-click (after 2 s): 1
+RIGSIGNAL test capture-volume-menu
+ack of the host: capture-volume-menu (after 1 s): 1
+RIGSIGNAL test close-menu-volume-menu
+ack of the host: close-menu-volume-menu (after 3 s): 1
+RIGSIGNAL test panel-right-click-2
+ack of the host: panel-right-click-2 (after 3 s): 1
+RIGSIGNAL test panel-menu-properties
+ack of the host: panel-menu-properties (after 2 s): 1
+RIGSIGNAL test capture-properties
+ack of the host: capture-properties (after 1 s): 1
+RIGSIGNAL test close-menu-properties
+ack of the host: close-menu-properties (after 3 s): 1
+RIGSIGNAL test panel-right-click-3
+ack of the host: panel-right-click-3 (after 3 s): 1
+RIGSIGNAL test panel-menu-run-mixer
+ack of the host: panel-menu-run-mixer (after 2 s): 1
+RIGSIGNAL test capture-run-mixer
+ack of the host: capture-run-mixer (after 1 s): 1
+RIGSIGNAL test mixer-card-combo
+ack of the host: mixer-card-combo (after 2 s): 1
+RIGSIGNAL test capture-card-combo
+ack of the host: capture-card-combo (after 1 s): 1
+RIGSIGNAL test close-menu-card-combo
+ack of the host: close-menu-card-combo (after 4 s): 1
+RIGSIGNAL test mixer-select-controls
+ack of the host: mixer-select-controls (after 2 s): 1
+RIGSIGNAL test capture-select-controls
+ack of the host: capture-select-controls (after 1 s): 1
+RIGSIGNAL test close-menu-select-controls
+ack of the host: close-menu-select-controls (after 3 s): 1
+RIGSIGNAL test mixer-quit
+ack of the host: mixer-quit (after 3 s): 1
+RIGSIGNAL test volume-keys-down
+ack of the host: volume-keys-down (after 9 s): 1
+RIGSIGNAL test volume-keys-up
+ack of the host: volume-keys-up (after 5 s): 1
+RIGSIGNAL test volume-key-mute
+ack of the host: volume-key-mute (after 4 s): 1
+RIGSIGNAL test capture-mic-before
+ack of the host: capture-mic-before (after 1 s): 1
+kern.audio.record: 0 -> 1
+RIGSIGNAL test record-on
+ack of the host: record-on (after 1 s): 1
+RIGSIGNAL test capture-mic-after
+ack of the host: capture-mic-after (after 1 s): 1
+status of the test: 0 after 219 s
+--- log of the test
+audioctl: /dev/audioctl0: Permission denied
+=== run audio end
+RIGFILE out e05cbbb069b0653ea41c0c7112a5642147cc0fba49d60afe900d599d89bfb47a audio.txt
+RIGFILE out 753362ecfab58f01cd5c67391d125f98528c46d967778c75b9450e194fa9eee3 card-combo.txt
+RIGFILE out 45bfc9db0325dc965778900c8f621d36053a056814a3e9cbe30f17829f99ebc1 firefox-a1.log
+RIGFILE out 45bfc9db0325dc965778900c8f621d36053a056814a3e9cbe30f17829f99ebc1 firefox-mic-after.log
+RIGFILE out 45bfc9db0325dc965778900c8f621d36053a056814a3e9cbe30f17829f99ebc1 firefox-mic-before.log
+RIGFILE out 9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa job-status
+RIGFILE out e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855 mpv-keys.log
+RIGFILE out e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855 mpv-panel.log
+RIGFILE out e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855 mpv.log
+RIGFILE out 5dc927baf3e0f56da35d8c70f70bc595b6beeaa420bfa2519eac9518ef72a4cd parole.log
+RIGFILE out 986c430dddc6483bb70e034243fe66bd9c231692dbc18ac628444e63122a3ade properties-dialog.txt
+RIGFILE out b01aa21d6b83fcaa545177538164a9f33d16626c4b5371ae8bf19825e1d622e7 run-mixer-dialog.txt
+RIGFILE out feb6afe09be25f216099771e1bb957179a83727f739dd37b090b0b52b0e10928 select-controls.txt
+RIGFILE out 49b273702c7c3a1774082733d1cbe15d9a1fe77508f35faa7f0fb5a7682cc9c9 test.log
+RIGFILE out 4516b6509de712209eefaade3b42c71b369a1d73d055e0a933e280645de7194d vlc.log
+archive of the results written to /dev/rsd1c
+=== job end 0
+RIGSIGNAL job-end 0

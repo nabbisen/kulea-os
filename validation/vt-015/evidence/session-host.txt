@@ -1,0 +1,101 @@
+     0.0s  QEMU started: 30-guest.sh RUNDIR DISK snapshot transfer
+    25.2s  signal of the guest: start-complete
+    25.2s  signal of the guest: job-received
+    25.2s  the checksums of all files of the job agree
+    27.2s  signal of the guest: job-start
+    27.2s  signal of the job: login-shown
+    27.2s  event RTC_CHANGE {"offset": 0, "qom-path": "/machine/unattached/device[4]/rtc"}
+    27.2s  event NIC_RX_FILTER_CHANGED {"path": "/machine/peripheral-anon/device[3]/virtio-backend"}
+    37.3s  display unchanged since 27.2s: login window of xenodm
+    37.3s  display captured: login-window.png
+    37.3s  keys: 'tester\n'
+    39.8s  keys: '(password of tester)'
+    46.3s  answer to the job: login-shown
+    46.3s  signal of the guest: signed-in tester
+    62.3s  signal of the job: capture-panel
+    62.3s  display captured: panel.png
+    62.3s  answer to the job: capture-panel
+    64.3s  signal of the job: capture-before-change
+    64.3s  display captured: before-change.png
+    64.3s  answer to the job: capture-before-change
+    72.3s  signal of the job: capture-after-change
+    72.3s  display captured: after-change.png
+    72.3s  answer to the job: capture-after-change
+    77.3s  signal of the job: capture-notification
+    77.3s  display captured: notification.png
+    77.3s  answer to the job: capture-notification
+    94.3s  signal of the job: capture-after-expiry
+    94.3s  display captured: after-expiry.png
+    94.3s  answer to the job: capture-after-expiry
+   134.3s  signal of the job: capture-persistent
+   134.4s  display captured: persistent.png
+   134.4s  answer to the job: capture-persistent
+   229.4s  signal of the job: capture-mixer-1
+   229.4s  display captured: mixer-1.png
+   229.4s  answer to the job: capture-mixer-1
+   231.4s  signal of the job: close-menu-mixer-1
+   231.4s  keys: esc
+   233.9s  answer to the job: close-menu-mixer-1
+   237.9s  signal of the job: capture-mixer-2
+   237.9s  display captured: mixer-2.png
+   237.9s  answer to the job: capture-mixer-2
+   239.9s  signal of the job: close-menu-mixer-2
+   239.9s  keys: esc
+   242.4s  answer to the job: close-menu-mixer-2
+   246.4s  signal of the job: capture-mixer-3
+   246.4s  display captured: mixer-3.png
+   246.4s  answer to the job: capture-mixer-3
+   248.4s  signal of the job: close-menu-mixer-3
+   248.4s  keys: esc
+   250.9s  answer to the job: close-menu-mixer-3
+   254.9s  signal of the job: capture-mixer-6
+   254.9s  display captured: mixer-6.png
+   254.9s  answer to the job: capture-mixer-6
+   256.9s  signal of the job: close-menu-mixer-6
+   256.9s  keys: esc
+   259.4s  answer to the job: close-menu-mixer-6
+   266.4s  signal of the job: wake-lock
+   266.4s  keys: shift
+   269.9s  answer to the job: wake-lock
+   271.9s  signal of the job: capture-locked
+   271.9s  display captured: locked.png
+   271.9s  answer to the job: capture-locked
+   273.9s  signal of the job: unlock-wrong
+   273.9s  keys: '(password at the screen lock)'
+   280.1s  answer to the job: unlock-wrong
+   281.1s  pause detected (gap between polls): 5.1 s since the poll before, not counted
+   287.1s  signal of the job: capture-still-locked
+   287.1s  display captured: still-locked.png
+   287.1s  answer to the job: capture-still-locked
+   289.1s  signal of the job: unlock-right
+   289.1s  keys: '(password at the screen lock)'
+   294.6s  answer to the job: unlock-right
+   295.6s  pause detected (gap between polls): 5.1 s since the poll before, not counted
+   302.6s  signal of the job: capture-unlocked
+   302.6s  display captured: unlocked.png
+   302.6s  answer to the job: capture-unlocked
+   312.6s  signal of the job: capture-tray
+   312.6s  display captured: tray.png
+   312.6s  answer to the job: capture-tray
+   338.6s  signal of the job: capture-menu-1
+   338.6s  display captured: menu-1.png
+   338.6s  answer to the job: capture-menu-1
+   340.6s  signal of the job: close-menu-1
+   340.6s  keys: esc
+   343.1s  answer to the job: close-menu-1
+   363.1s  signal of the job: capture-menu-2
+   363.1s  display captured: menu-2.png
+   363.1s  answer to the job: capture-menu-2
+   365.1s  signal of the job: close-menu-2
+   365.1s  keys: esc
+   367.6s  answer to the job: close-menu-2
+   387.7s  signal of the job: capture-menu-3
+   387.7s  display captured: menu-3.png
+   387.7s  answer to the job: capture-menu-3
+   390.7s  signal of the job: close-menu-3
+   390.7s  keys: esc
+   393.2s  answer to the job: close-menu-3
+   438.2s  event POWERDOWN {}
+   450.8s  event RTC_CHANGE {"offset": -1, "qom-path": "/machine/unattached/device[4]/rtc"}
+   451.4s  event SHUTDOWN {"guest": true, "reason": "guest-shutdown"}
+   451.4s  QEMU ended

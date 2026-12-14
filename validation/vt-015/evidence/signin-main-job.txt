@@ -1,0 +1,195 @@
+=== run signin begin: main
+fresh_home tester: autostart 
+RIGSIGNAL test login-shown
+ack of the host: login-shown (after 11 s): 1
+--- S-1: xenodm, its flags, the X server
+-config /etc/kulea/xenodm/xenodm-config
+sshd_flags=NO
+xenodm_flags=-config /etc/kulea/xenodm/xenodm-config
+60993     1 root     /usr/X11R6/bin/xenodm -config /etc/kulea/xenodm/xenodm-con
+ 6483 60993 _x11     /usr/X11R6/bin/X :0 vt05 -auth /etc/X11/xenodm/authdir/aut
+10915  6483 root     X: [priv] (Xorg)
+54026 60993 root     xenodm: :0 (xenodm)
+--- S-2: the nine default files of xenodm, checksums now
+SHA256 (GiveConsole) = 67e439f719d537a2a79f75a0550767960847861882b18b8f0ad2d192979d36e5
+SHA256 (TakeConsole) = 09db9a6020e279429d0e4d54a6e4e9a7e1ec79dc6303d26c8da369d5a1f73db9
+SHA256 (Xreset) = 1508370ae2099c42f4f466dd47e562d88a056f6d2513c3fcaf1a96b8a4b47223
+SHA256 (Xresources) = 4a77f3a895c3568bb53a6f1072a8f316ceb519170d214a82123f3aedcc23dd1c
+SHA256 (Xservers) = fdd930f0778c0dbfca1b88b54c6c11a46d2e4286a0fe6169a4ec6ee6caa4b88f
+SHA256 (Xsession) = 6372d31c9e930ac3e732861b43673dd1a42f32ea41879cbfaa6cde97bf989133
+SHA256 (Xsetup_0) = c642a3a5efb5550cc7a8d644689fc33cbbc0232f37f0b50cd7634cc24bbd667d
+SHA256 (Xstartup) = 87f01e0deb3c532ec2785f7c3f4caf5edbed194631e49520547614cc4a7d746f
+SHA256 (xenodm-config) = cc95ebd0573074b75d1f2e1128d1cb6eef75d2dc1e17df679b4699e482709bf1
+--- S-9: windows on the display at the sign-in screen
+xwininfo: Window id: 0x220 (the root window) (has no name)
+  Root window id: 0x220 (the root window) (has no name)
+  Parent window id: 0x0 (none)
+     1 child:
+     0x400006 "xlogin": ("xlogin" "Xlogin")  1219x336+70+144  +70+144
+        1 child:
+        0x400007 (has no name): ()  1219x336+0+0  +72+146
+--- S-10: the X server and the frame buffer
+	Check that you have set 'machdep.allowaperture=1'
+[    12.987] 	linear framebuffer access unavailable
+[    12.995] Current Operating System: OpenBSD rig.my.domain 8.0 GENERIC.MP#84 amd64
+[    13.025] (==) Matched wsfb as autoconfigured driver 0
+[    13.025] (II) LoadModule: "wsfb"
+[    13.025] (II) Loading /usr/X11R6/lib/modules/drivers/wsfb_drv.so
+[    13.025] (II) Module wsfb: vendor="X.Org Foundation"
+[    13.025] (II) wsfb: driver for wsdisplay framebuffer: wsfb
+[    13.025] (WW) Falling back to old probe method for wsfb
+[    13.025] (II) wsfb(0): using default device
+[    13.026] (II) wsfb(0): Creating default Display subsection in Screen section
+[    13.026] (==) wsfb(0): Depth 24, (--) framebuffer bpp 32
+[    13.026] (==) wsfb(0): RGB weight 888
+[    13.026] (==) wsfb(0): Default visual is TrueColor
+[    13.026] (==) wsfb(0): Using gamma correction (1.0, 1.0, 1.0)
+[    13.026] (II) wsfb(0): Vidmem: 4080k
+[    13.026] (==) wsfb(0): DPI set to (96, 96)
+[    13.026] (**) wsfb(0): Using "Shadow Framebuffer"
+[    13.028] (==) wsfb(0): Backing store enabled
+[    13.033] (II) AIGLX: Screen 0 is not DRI2 capable
+[    13.038] (II) GLX: Initialized DRISWRAST GL provider for screen 0
+[    13.069] (EE) wsfb(0): error in WSDISPLAY_SVIDEO Operation not supported
+machdep.allowaperture=0
+kern.securelevel=1
+no aperture setting in /etc/sysctl.conf and /etc/rc.conf.local
+"Bochs VGA" rev 0x02 at pci0 dev 5 function 0 not configured
+efifb0 at mainbus0: 1360x768, 32bpp
+wsdisplay0 at efifb0 mux 1: console (std, vt100 emulation)
+wsdisplay0: screen 1-5 added (std, vt100 emulation)
+wskbd0 at ukbd0: console keyboard, using wsdisplay0
+--- S-7: access control before the key combination
+xhost:  unable to open display ""
+access control enabled, only authorized clients can connect
+RIGSIGNAL test key-ctrl-shift-plus
+ack of the host: key-ctrl-shift-plus (after 5 s): 1
+--- S-7: access control after Ctrl+Shift+= at the sign-in screen (the widget sets the state, the server follows at the end of the sign-in)
+xhost:  unable to open display ""
+access control enabled, only authorized clients can connect
+RIGSIGNAL test capture-after-key
+ack of the host: capture-after-key (after 1 s): 1
+--- S-8: sign-in as root at the sign-in screen
+no session process of root before
+RIGSIGNAL test root-signin
+ack of the host: root-signin (after 10 s): 1
+--- after the attempt: processes of the session of root
+no session process of root after
+--- the window tree after the attempt
+xwininfo: Window id: 0x220 (the root window) (has no name)
+  Root window id: 0x220 (the root window) (has no name)
+  Parent window id: 0x0 (none)
+     1 child:
+     0x400006 "xlogin": ("xlogin" "Xlogin")  1219x336+70+144  +70+144
+        1 child:
+        0x400007 (has no name): ()  1219x336+0+0  +72+146
+--- the log of xenodm (lines after the start of the X server)
+1:xenodm info (pid 60993): Starting
+2:xenodm info (pid 60993): Starting X server on :0
+16:xenodm info (pid 54026): consolePath: ttyC4
+17:xenodm info (pid 54026): sourcing /etc/kulea/xenodm/Xsetup_0
+--- S-8: the authentication log
+Dec 10 03:59:49 rig login: ROOT LOGIN (root) ON ttyC0
+Dec 10 04:01:59 rig login: ROOT LOGIN (root) ON ttyC0
+Dec 10 04:03:23 rig login: ROOT LOGIN (root) ON ttyC0
+Dec 14 04:12:52 rig ssh-agent[42595]: exiting on signal 1
+Dec 14 04:22:33 rig ssh-agent[5465]: exiting on signal 1
+RIGSIGNAL test capture-root-refused
+ack of the host: capture-root-refused (after 1 s): 1
+--- S-1: sign-in of tester
+RIGSIGNAL test signin-tester
+RIGSIGNAL signed-in tester
+ack of the host: signin-tester (after 10 s): 1
+xfce4-session of tester found
+--- processes of tester (S-1, after the sign-in)
+  PID  PPID COMMAND
+16600 54026 xfce4-session
+57721     1 /usr/local/bin/dbus-launch --sh-syntax --exit-with-x11
+57895     1 /usr/local/bin/dbus-daemon --syslog --fork --print-pid 5 --print-ad
+ 9836     1 /usr/local/libexec/at-spi-bus-launcher
+11101  9836 /usr/local/bin/dbus-daemon --config-file=/usr/local/share/defaults/
+14209     1 /usr/local/lib/xfce4/xfconf/xfconfd
+94437     1 /usr/local/libexec/at-spi2-registryd
+64035     1 /usr/bin/ssh-agent -s
+11774     1 /usr/local/bin/gpg-agent --sh --daemon
+79719 16600 xfwm4
+82578     1 /usr/local/libexec/gvfsd
+ 4139 16600 xfsettingsd
+17254     1 /usr/local/libexec/dconf-service
+56735 16600 xfce4-panel
+67436 16600 Thunar --daemon (thunar)
+95826 16600 xfdesktop
+62627 56735 /usr/local/lib/xfce4/panel/wrapper-2.0 /usr/local/lib/xfce4/panel/p
+10266 56735 /usr/local/lib/xfce4/panel/wrapper-2.0 /usr/local/lib/xfce4/panel/p
+ 1213 56735 /usr/local/lib/xfce4/panel/wrapper-2.0 /usr/local/lib/xfce4/panel/p
+67746 56735 /usr/local/lib/xfce4/panel/wrapper-2.0 /usr/local/lib/xfce4/panel/p
+68107 56735 /usr/local/lib/xfce4/panel/wrapper-2.0 /usr/local/lib/xfce4/panel/p
+77210 56735 /usr/local/lib/xfce4/panel/wrapper-2.0 /usr/local/lib/xfce4/panel/p
+73544 16600 /bin/sh /home/tester/.rig/launcher.sh
+47009 16600 /usr/X11R6/bin/xidle
+43271 16600 xfce4-screensaver
+ 5114 16600 xfce4-power-manager
+70867     1 /usr/local/lib/xfce4/notifyd/xfce4-notifyd
+80579     1 /usr/local/lib/tumbler-1/tumblerd
+74505     1 /usr/local/libexec/gvfsd-metadata
+65297 82578 /usr/local/libexec/gvfsd-trash --spawner :1.9 /org/gtk/gvfs/exec_sp
+44010 73544 sleep 1
+--- S-1: the log of xenodm
+	(++) from command line, (!!) notice, (II) informational,
+	(WW) warning, (EE) error, (NI) not implemented, (??) unknown.
+(==) Log file: "/var/log/Xorg.0.log", Time: Mon Dec 14 09:20:53 2026
+(==) Using system config directory "/usr/X11R6/share/X11/xorg.conf.d"
+xenodm info (pid 54026): consolePath: ttyC4
+xenodm info (pid 54026): sourcing /etc/kulea/xenodm/Xsetup_0
+xenodm info (pid 54026): sourcing /etc/X11/xenodm/GiveConsole
+xenodm info (pid 16600): executing session /etc/kulea/xenodm/Xsession
+--- S-7: access control in the session, after Ctrl+Shift+= at the sign-in screen
+xhost:  unable to open display ""
+access control enabled, only authorized clients can connect
+--- S-2: the nine default files after a session ran
+SHA256 (GiveConsole) = 67e439f719d537a2a79f75a0550767960847861882b18b8f0ad2d192979d36e5
+SHA256 (TakeConsole) = 09db9a6020e279429d0e4d54a6e4e9a7e1ec79dc6303d26c8da369d5a1f73db9
+SHA256 (Xreset) = 1508370ae2099c42f4f466dd47e562d88a056f6d2513c3fcaf1a96b8a4b47223
+SHA256 (Xresources) = 4a77f3a895c3568bb53a6f1072a8f316ceb519170d214a82123f3aedcc23dd1c
+SHA256 (Xservers) = fdd930f0778c0dbfca1b88b54c6c11a46d2e4286a0fe6169a4ec6ee6caa4b88f
+SHA256 (Xsession) = 6372d31c9e930ac3e732861b43673dd1a42f32ea41879cbfaa6cde97bf989133
+SHA256 (Xsetup_0) = c642a3a5efb5550cc7a8d644689fc33cbbc0232f37f0b50cd7634cc24bbd667d
+SHA256 (Xstartup) = 87f01e0deb3c532ec2785f7c3f4caf5edbed194631e49520547614cc4a7d746f
+SHA256 (xenodm-config) = cc95ebd0573074b75d1f2e1128d1cb6eef75d2dc1e17df679b4699e482709bf1
+--- S-2: the files of the file set (xetc.tgz)
+S-2: equal to the file set: yes
+--- control for S-7: the release default configuration, in this snapshot only
+ xenodm
+ xenodm
+RIGSIGNAL test login-shown-control
+ack of the host: login-shown-control (after 11 s): 1
+--- control: access control before the key combination
+xhost:  unable to open display ""
+access control enabled, only authorized clients can connect
+RIGSIGNAL test key-ctrl-shift-plus-control
+ack of the host: key-ctrl-shift-plus-control (after 5 s): 1
+RIGSIGNAL test capture-after-key-control
+ack of the host: capture-after-key-control (after 1 s): 1
+--- control: sign-in of tester with the default configuration
+RIGSIGNAL test signin-tester-control
+ack of the host: signin-tester-control (after 10 s): 1
+a process of tester found
+--- processes of tester (control)
+  PID  PPID COMMAND
+64035     1 /usr/bin/ssh-agent -s
+11774     1 /usr/local/bin/gpg-agent --sh --daemon
+73544     1 /bin/sh /home/tester/.rig/launcher.sh
+69265 44171 /bin/sh /etc/X11/xenodm/Xsession
+31585 69265 /usr/X11R6/bin/xterm
+64870 69265 /usr/X11R6/bin/fvwm
+86385 64870 /usr/X11R6/lib/X11/fvwm/FvwmPager 8 5 /usr/X11R6/lib/X11/fvwm/.fvwm
+52042 73544 sleep 1
+39208 31585 -ksh (ksh)
+--- control: access control in the session, after Ctrl+Shift+= with the default configuration
+xhost:  unable to open display ""
+access control disabled, clients can connect from any host
+=== run signin end
+RIGFILE out 9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa job-status
+archive of the results written to /dev/rsd1c
+=== job end 0
+RIGSIGNAL job-end 0

@@ -1,0 +1,149 @@
+=== guest-install begin
+--- files delivered with this job
+SHA256 (/tmp/job.eXkKLJyA/agent.sh) = 0233a9a365eb91c2e5032c3633b436db00e7eba19ea64d52f1e761e5b1bd59b1
+SHA256 (/tmp/job.eXkKLJyA/install.sh) = e461b63677bd7266e8f82f2dabe6729f37e4d8ac67c1bc36acde3ea3670b364d
+SHA256 (/tmp/job.eXkKLJyA/job-lib.sh) = 53d3e2ae1609a45c0866704705fe807c7c414680452f44371c222b83e45d787b
+SHA256 (/tmp/job.eXkKLJyA/job.sh) = 828b1192ab95a96b860fde1b7d27c0be25fb6c8edb4296f5931c4a42e8738725
+SHA256 (/tmp/job.eXkKLJyA/profile.tar) = 35ea718a9755b3cea288b4b204ef69d72528aa07db63960645d55fe83328c669
+--- the nine default files of xenodm against the set (before)
+equal to the file set: yes
+=== I-1 and I-2 the prototype and the flags of xenodm
+drwxr-xr-x  2 root     wheel            0 Dec 14 03:43 etc/kulea
+drwxr-xr-x  2 root     wheel            0 Dec 14 03:43 etc/kulea/xenodm
+-rw-r--r--  1 root     wheel         2385 Dec 14 03:43 etc/kulea/xenodm/Xresources
+-rwxr-xr-x  1 root     wheel         1208 Dec 14 03:43 etc/kulea/xenodm/Xsession
+-rwxr-xr-x  1 root     wheel          371 Dec 14 03:43 etc/kulea/xenodm/Xsetup_0
+-rw-r--r--  1 root     wheel         1272 Dec 14 03:43 etc/kulea/xenodm/xenodm-config
+drwxr-xr-x  2 root     wheel            0 Dec 14 04:20 usr/local/bin
+-rwxr-xr-x  1 root     wheel          270 Dec 14 04:20 usr/local/bin/kulea-session-action
+drwxr-xr-x  2 root     wheel            0 Dec 14 03:43 usr/local/libexec/kulea
+-rwxr-xr-x  1 root     wheel          929 Dec 14 03:43 usr/local/libexec/kulea/xfce-session
+drwxr-xr-x  2 root     wheel            0 Dec 14 04:20 usr/local/share/applications
+-rw-r--r--  1 root     wheel          274 Dec 14 04:20 usr/local/share/applications/kulea-session-hibernate.desktop
+-rw-r--r--  1 root     wheel          268 Dec 14 04:20 usr/local/share/applications/kulea-session-suspend.desktop
+drwxr-xr-x  2 root     wheel            0 Dec 14 04:20 usr/local/share/kulea
+drwxr-xr-x  2 root     wheel            0 Dec 14 04:20 usr/local/share/kulea/xdg
+drwxr-xr-x  2 root     wheel            0 Dec 14 04:20 usr/local/share/kulea/xdg/autostart
+-rw-r--r--  1 root     wheel          285 Dec 14 04:20 usr/local/share/kulea/xdg/autostart/kulea-xidle.desktop
+drwxr-xr-x  2 root     wheel            0 Dec 14 04:20 usr/local/share/kulea/xdg/xfce4
+drwxr-xr-x  2 root     wheel            0 Dec 14 04:20 usr/local/share/kulea/xdg/xfce4/panel
+-rw-r--r--  1 root     wheel         3275 Dec 14 07:31 usr/local/share/kulea/xdg/xfce4/panel/default.xml
+drwxr-xr-x  2 root     wheel            0 Dec 14 04:20 usr/local/share/kulea/xdg/xfce4/xfconf
+drwxr-xr-x  2 root     wheel            0 Dec 14 05:22 usr/local/share/kulea/xdg/xfce4/xfconf/xfce-perchannel-xml
+-rw-r--r--  1 root     wheel         1069 Dec 14 05:22 usr/local/share/kulea/xdg/xfce4/xfconf/xfce-perchannel-xml/xfce4-desktop.xml
+-rw-r--r--  1 root     wheel          289 Dec 14 04:20 usr/local/share/kulea/xdg/xfce4/xfconf/xfce-perchannel-xml/xfce4-notifyd.xml
+-rw-r--r--  1 root     wheel          853 Dec 14 04:20 usr/local/share/kulea/xdg/xfce4/xfconf/xfce-perchannel-xml/xfce4-screensaver.xml
+-rw-r--r--  1 root     wheel          361 Dec 14 04:20 usr/local/share/kulea/xdg/xfce4/xfconf/xfce-perchannel-xml/xfce4-session.xml
+-rw-r--r--  1 root     wheel          354 Dec 14 04:20 usr/local/share/kulea/xdg/xfce4/xfconf/xfce-perchannel-xml/xfwm4.xml
+-rw-r--r--  1 root     wheel          576 Dec 14 04:20 usr/local/share/kulea/xdg/xfce4/xfconf/xfce-perchannel-xml/xsettings.xml
+--- /etc/rc.conf.local before
+sshd_flags=NO
+xenodm_flags=-config /etc/kulea/xenodm/xenodm-config
+--- rcctl get xenodm, before
+xenodm_class=xenodm
+xenodm_execdir=
+xenodm_flags=-config /etc/kulea/xenodm/xenodm-config
+xenodm_logger=
+xenodm_rtable=0
+xenodm_timeout=30
+xenodm_user=root
+--- /etc/rc.conf.local after
+sshd_flags=NO
+xenodm_flags=-config /etc/kulea/xenodm/xenodm-config
+--- rcctl get xenodm, after
+xenodm_class=xenodm
+xenodm_execdir=
+xenodm_flags=-config /etc/kulea/xenodm/xenodm-config
+xenodm_logger=
+xenodm_rtable=0
+xenodm_timeout=30
+xenodm_user=root
+/etc/kulea:
+total 4
+drwxr-xr-x  2 root  wheel  512 Dec 14 03:43 xenodm
+/etc/kulea/xenodm:
+total 20
+-rw-r--r--  1 root  wheel  2385 Dec 14 03:43 Xresources
+-rwxr-xr-x  1 root  wheel  1208 Dec 14 03:43 Xsession
+-rwxr-xr-x  1 root  wheel   371 Dec 14 03:43 Xsetup_0
+-rw-r--r--  1 root  wheel  1272 Dec 14 03:43 xenodm-config
+/usr/local/libexec/kulea:
+total 4
+-rwxr-xr-x  1 root  wheel  929 Dec 14 03:43 xfce-session
+/usr/local/share/kulea:
+total 4
+drwxr-xr-x  4 root  wheel  512 Dec 14 04:20 xdg
+/usr/local/share/kulea/xdg:
+total 8
+drwxr-xr-x  2 root  wheel  512 Dec 14 04:20 autostart
+drwxr-xr-x  4 root  wheel  512 Dec 14 04:20 xfce4
+/usr/local/share/kulea/xdg/autostart:
+total 4
+-rw-r--r--  1 root  wheel  285 Dec 14 04:20 kulea-xidle.desktop
+/usr/local/share/kulea/xdg/xfce4:
+total 8
+drwxr-xr-x  2 root  wheel  512 Dec 14 04:20 panel
+drwxr-xr-x  3 root  wheel  512 Dec 14 04:20 xfconf
+/usr/local/share/kulea/xdg/xfce4/panel:
+total 8
+-rw-r--r--  1 root  wheel  3275 Dec 14 07:31 default.xml
+/usr/local/share/kulea/xdg/xfce4/xfconf:
+total 4
+drwxr-xr-x  2 root  wheel  512 Dec 14 05:22 xfce-perchannel-xml
+/usr/local/share/kulea/xdg/xfce4/xfconf/xfce-perchannel-xml:
+total 24
+-rw-r--r--  1 root  wheel  1069 Dec 14 05:22 xfce4-desktop.xml
+-rw-r--r--  1 root  wheel   289 Dec 14 04:20 xfce4-notifyd.xml
+-rw-r--r--  1 root  wheel   853 Dec 14 04:20 xfce4-screensaver.xml
+-rw-r--r--  1 root  wheel   361 Dec 14 04:20 xfce4-session.xml
+-rw-r--r--  1 root  wheel   354 Dec 14 04:20 xfwm4.xml
+-rw-r--r--  1 root  wheel   576 Dec 14 04:20 xsettings.xml
+SHA256 (etc/kulea/xenodm/Xresources) = 3473211ff8e9b06b979e8e7bfce87c0659f6056a2787bd37dd3c94a34e8b232f
+SHA256 (etc/kulea/xenodm/Xsession) = 0a2751ac7dc71fde9b1ee260fcdea849216ccd19c8ef3471cc2414aa8b88d706
+SHA256 (etc/kulea/xenodm/Xsetup_0) = 865d8b89aa02be4580c40e1a9d13c276e38c2192d59f4ef220dc5eda7f3ef61e
+SHA256 (etc/kulea/xenodm/xenodm-config) = 2679405061aaec89c5db949a5be8022d8294fee496736dcfe2460d2a796e6801
+SHA256 (usr/local/bin/kulea-session-action) = 48c96e72e0dd96063e4bad2dfba7da12a87e6d084da7f330b99357cdffe76f3d
+SHA256 (usr/local/libexec/kulea/xfce-session) = c68f6ed043b6972c80a7dbbe632421b2e8f11e4fdb610c61ddc42843fee707a7
+SHA256 (usr/local/share/applications/kulea-session-hibernate.desktop) = 10a7949d169bd2d8fefcac62a392d39b24b840bb4be9d5d8c6c918246f873fd5
+SHA256 (usr/local/share/applications/kulea-session-suspend.desktop) = e6ffb486282e119613091e16e9ee88d89a4fc26a3b4c61ce02ce34134c5eb8e2
+SHA256 (usr/local/share/kulea/xdg/autostart/kulea-xidle.desktop) = 9deb8e307fb69b824918f7a12b4767df6dc46c8deffdeee74fe69c9134ad0f54
+SHA256 (usr/local/share/kulea/xdg/xfce4/panel/default.xml) = fc83d68dcc0b0cb3a0caa653c766965a472c5a03c767b2205c9507f9dea54320
+SHA256 (usr/local/share/kulea/xdg/xfce4/xfconf/xfce-perchannel-xml/xfce4-desktop.xml) = 73bc3ca5fffb21a30c7ccd3c48175f5b6db8696bf4d8a1dc5f6cdda80b51484b
+SHA256 (usr/local/share/kulea/xdg/xfce4/xfconf/xfce-perchannel-xml/xfce4-notifyd.xml) = 8cb37e7e1154fa85f4269e18b0622b6adfd2a427bf4f800e625900171971c9be
+SHA256 (usr/local/share/kulea/xdg/xfce4/xfconf/xfce-perchannel-xml/xfce4-screensaver.xml) = ed0823e77dd163eec5cdd80482e7f3adf543fbdbc9139a32c0d3b6cd70426ad2
+SHA256 (usr/local/share/kulea/xdg/xfce4/xfconf/xfce-perchannel-xml/xfce4-session.xml) = 4cb87bf475823117adbb66e2d4d964da6720cfc6c83277ea6c4d92aca0943819
+SHA256 (usr/local/share/kulea/xdg/xfce4/xfconf/xfce-perchannel-xml/xfwm4.xml) = b1c68f9b53ed50a963e688db22ae8865d2eb1023936a8a314eacde705a6ac17a
+SHA256 (usr/local/share/kulea/xdg/xfce4/xfconf/xfce-perchannel-xml/xsettings.xml) = 38b59b68a2b27d2733c089b578d8ce81af789b8639411c2c4da7d026eb10c2ba
+=== I-3 the .xsession of the test user
+no /home/tester/.xsession: moved by an earlier run of this stage
+ls: /home/tester/.xsession: No such file or directory
+-rwxr-xr-x  1 tester  tester  166 Dec 10 04:04 /root/rig/tester.xsession.saved
+=== I-4 the agent
+--- /etc/rc.local before
+sh /root/rig/agent15.sh &
+--- /etc/rc.local after
+sh /root/rig/agent15.sh &
+-rw-r--r--  1 root  wheel  26 Dec 14 09:20 /etc/rc.local
+/root/rig:
+total 20
+-rw-------  1 root    wheel   2167 Dec 10 04:04 agent.sh
+-rw-------  1 root    wheel   2320 Dec 14 09:20 agent15.sh
+-rwxr-xr-x  1 tester  tester   166 Dec 10 04:04 tester.xsession.saved
+=== I-5 the second account
+tester2 exists: made by an earlier run of this stage
+usage: id [user]
+       id -c [user]
+       id -G [-n] [user]
+       id -g [-nr] [user]
+       id -p [user]
+       id -R
+       id -u [-nr] [user]
+tester:1000:1000:Test Account:/home/tester:/bin/ksh
+tester2:1001:1001:second test account:/home/tester2:/bin/ksh
+--- /etc/X11/xenodm after the installation: the files are the files of the set
+equal to the file set: yes
+=== guest-install end 0
+RIGFILE out 9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa job-status
+archive of the results written to /dev/rsd1c
+=== job end 0
+RIGSIGNAL job-end 0
