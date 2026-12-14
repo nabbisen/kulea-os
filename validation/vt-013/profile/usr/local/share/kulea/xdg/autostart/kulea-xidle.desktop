@@ -1,0 +1,6 @@
+[Desktop Entry]
+Type=Application
+Name=Lock request receiver
+Comment=kulea OS: xidle(1) runs the lock command on the signal SIGUSR1 (KOS-ARC-04, section 5.2). Prototype of VT-013.
+Exec=/usr/X11R6/bin/xidle -no -program "/usr/local/bin/kulea-lock --record"
+OnlyShowIn=XFCE;

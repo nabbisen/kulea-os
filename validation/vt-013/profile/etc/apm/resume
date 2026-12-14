@@ -1,0 +1,15 @@
+#!/bin/sh
+# kulea OS: hook script of apmd(8) after resume (KOS-ARC-04, section 5.2;
+# deviation DEV-06). Prototype of VT-013: a file of evidence, not a product.
+# It repeats the lock request.
+
+PATH=/bin:/sbin:/usr/bin:/usr/sbin
+record=/var/run/kulea/session
+
+[ -f "$record" ] || exit 0
+read -r uid rest <"$record"
+case $uid in
+'' | *[!0-9]*) exit 0 ;;
+esac
+pkill -USR1 -U "$uid" -x xidle
+exit 0

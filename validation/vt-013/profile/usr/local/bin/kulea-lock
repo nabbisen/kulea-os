@@ -1,0 +1,28 @@
+#!/bin/sh
+# kulea OS: lock command of the Xfce profile (KOS-ARC-04, section 9, first
+# refinement; section 5.2, step 3). Prototype of VT-013.
+#
+# usage: kulea-lock [--record]
+#   It locks the session, returns when the locker reports that it is active,
+#   and reports failure otherwise. With --record (the lock request receiver),
+#   it then writes the time of the completed lock into the lock state file in
+#   the run-time directory of the session. The documents set no limit for the
+#   report of the locker: this prototype waits ten seconds.
+
+saver=/usr/local/bin/xfce4-screensaver-command
+"$saver" --lock >/dev/null 2>&1
+
+n=0
+while [ "$n" -lt 100 ]; do
+	if "$saver" --query 2>/dev/null | grep -q "is active"; then
+		if [ "${1:-}" = --record ]; then
+			date +%s >"${XDG_RUNTIME_DIR:?}/kulea-lock-state"
+		fi
+		exit 0
+	fi
+	sleep 0.1
+	n=$((n + 1))
+done
+logger -t kulea-lock "the screen locker did not report that it is active"
+echo "kulea-lock: the screen locker did not report that it is active" >&2
+exit 1

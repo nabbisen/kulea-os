@@ -1,0 +1,11 @@
+#!/bin/sh
+# kulea OS: session action command (KOS-ARC-04, section 7). Prototype of
+# VT-013 with the stand-in of H-003-03, design rule 5: the product requests
+# operation OP-05 of the Privileged Helper (VT-012); this stand-in asks
+# apmd(8) with zzz(8) or ZZZ(8) as the session user, a member of wheel.
+logger -t kulea-session-action "requested: $1"
+case $1 in
+suspend) /usr/sbin/zzz ;;
+hibernate) /usr/sbin/ZZZ ;;
+*) echo "usage: kulea-session-action suspend|hibernate" >&2; exit 1 ;;
+esac

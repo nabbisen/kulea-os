@@ -1,0 +1,14 @@
+#!/bin/sh
+# kulea OS: session start file of the Xfce profile, variant B (KOS-ARC-04,
+# sections 3.3, 4.4, and 5.1). Prototype of VT-013. It differs from the file
+# of variant A (VT-015) in the last line alone: startxfce4 with its option
+# for ConsoleKit.
+XDG_CONFIG_DIRS=/etc/kulea/xdg:/usr/local/share/kulea/xdg:/etc/xdg
+export XDG_CONFIG_DIRS
+
+if [ -x /usr/local/bin/dbus-launch ] && [ -z "${DBUS_SESSION_BUS_ADDRESS:-}" ]
+then
+	eval `/usr/local/bin/dbus-launch --sh-syntax --exit-with-x11`
+fi
+
+exec /usr/local/bin/startxfce4 --with-ck-launch

@@ -1,0 +1,41 @@
+#!/bin/sh
+# kulea OS: hook script of apmd(8) before suspend (KOS-ARC-04, section 5.2;
+# deviation DEV-06). Prototype of VT-013: a file of evidence, not a product.
+# The script for hibernation is the same file under another name.
+#
+# Step 2: read the session record (KOS-SEC-03, section 6.2) and send SIGUSR1
+# to the xidle(1) of the recorded account.
+# Step 4: wait until the lock state file is newer than the signal, for at most
+# five seconds.
+# Step 5: with no session record, end at once.
+#
+# The documents give the content of the record and not its syntax: this
+# prototype reads one line, "UID DISPLAY TIME". The run-time directory of a
+# session on OpenBSD is /tmp/run/user/UID.
+
+PATH=/bin:/sbin:/usr/bin:/usr/sbin
+record=/var/run/kulea/session
+mark=/var/run/kulea/lock-request
+
+[ -f "$record" ] || exit 0
+read -r uid rest <"$record"
+case $uid in
+'' | *[!0-9]*)
+	logger -p daemon.warning -t kulea-lock-hook "the session record holds no user ID"
+	exit 0 ;;
+esac
+state=/tmp/run/user/$uid/kulea-lock-state
+
+# the time of the signal: a file of root
+: >"$mark"
+pkill -USR1 -U "$uid" -x xidle ||
+	logger -p daemon.warning -t kulea-lock-hook "no lock request receiver of user $uid"
+
+n=0
+while [ "$n" -lt 50 ]; do
+	[ "$state" -nt "$mark" ] && exit 0
+	sleep 0.1
+	n=$((n + 1))
+done
+logger -p daemon.warning -t kulea-lock-hook "session of user $uid not locked within five seconds"
+exit 0
