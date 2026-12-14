@@ -1,0 +1,20 @@
+#!/bin/sh
+# kulea OS: session start file of the Xfce profile, variant A (KOS-ARC-04,
+# sections 3.3, 4.4, and 5.1). Prototype of VT-015. KOS-ARC-08, section 3.1,
+# assigns /usr/local/libexec/kulea/ to the session programs of the profiles;
+# the name of the file is a choice of this prototype.
+#
+# 1. The search path of the configuration (KOS-ARC-08, section 8.1): the
+#    directory of an administrator, then the defaults of the profile, then
+#    /etc/xdg. The directory of the user precedes the list by itself.
+XDG_CONFIG_DIRS=/etc/kulea/xdg:/usr/local/share/kulea/xdg:/etc/xdg
+export XDG_CONFIG_DIRS
+
+# 2. The session bus, as the readme files of the packages dbus and xfce say.
+if [ -x /usr/local/bin/dbus-launch ] && [ -z "${DBUS_SESSION_BUS_ADDRESS:-}" ]
+then
+	eval `/usr/local/bin/dbus-launch --sh-syntax --exit-with-x11`
+fi
+
+# 3. Variant A: no session tracking, so no option for ConsoleKit.
+exec /usr/local/bin/startxfce4

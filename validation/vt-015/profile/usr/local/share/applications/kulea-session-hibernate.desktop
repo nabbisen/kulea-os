@@ -1,0 +1,7 @@
+[Desktop Entry]
+Type=Application
+Name=Hibernate
+Comment=kulea OS variant A (KOS-ARC-04, section 5.1): runs the session action command. Prototype of VT-015; the action belongs to VT-013.
+Exec=/usr/local/bin/kulea-session-action hibernate
+Icon=system-hibernate
+Terminal=false

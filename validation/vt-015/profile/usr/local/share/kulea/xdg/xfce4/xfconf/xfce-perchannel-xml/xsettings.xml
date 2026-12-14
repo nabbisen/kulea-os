@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- kulea OS: appearance defaults (KOS-ARC-04, section 3.3): one theme, with
+     the variant of increased contrast (Greybird-accessibility) a setting
+     away, and the interface font and size from which text scaling starts.
+     Prototype of VT-015. -->
+<channel name="xsettings" version="1.0">
+  <property name="Net" type="empty">
+    <property name="ThemeName" type="string" value="Greybird"/>
+  </property>
+  <property name="Gtk" type="empty">
+    <property name="FontName" type="string" value="Sans 12"/>
+  </property>
+</channel>

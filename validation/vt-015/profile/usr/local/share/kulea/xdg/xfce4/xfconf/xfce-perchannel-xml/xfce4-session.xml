@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- kulea OS: session defaults (KOS-ARC-04, section 3.3): the Assistive
+     Technologies setting is enabled. Prototype of VT-015. -->
+<channel name="xfce4-session" version="1.0">
+  <property name="general" type="empty">
+    <property name="StartAssistiveTechnologies" type="bool" value="true"/>
+  </property>
+</channel>

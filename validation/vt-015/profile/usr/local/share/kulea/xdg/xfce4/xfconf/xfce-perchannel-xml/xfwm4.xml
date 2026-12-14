@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- kulea OS: window manager defaults (KOS-ARC-04, section 3.3). Prototype of VT-015. -->
+<channel name="xfwm4" version="1.0">
+  <property name="general" type="empty">
+    <property name="workspace_count" type="int" value="2"/>
+    <property name="zoom_desktop" type="bool" value="true"/>
+  </property>
+</channel>

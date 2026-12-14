@@ -1,0 +1,44 @@
+#!/bin/sh
+# kulea OS: session script (KOS-ARC-04, section 4.4). Prototype of VT-015.
+# It runs with the privileges of the signed-in user, in the order of the
+# section. Steps 4 to 6 (language, keyboard layout, input method) belong to
+# other tasks and are not part of this prototype.
+
+# 1. Output to the error file in the home directory, as the session script
+#    of the release does.
+errfile="$HOME/.xsession-errors"
+if ( umask 077 && cp /dev/null "$errfile" 2> /dev/null )
+then
+	exec > "$errfile" 2>&1
+else
+	for errfile in "${TMPDIR-/tmp}/xses-$USER" "/tmp/xses-$USER"
+	do
+		if ef="$( umask 077 && mktemp "$errfile.XXXXXX" 2> /dev/null)"
+		then
+			exec > "$ef" 2>&1
+			mv "$ef" "$errfile" 2> /dev/null
+			break
+		fi
+	done
+fi
+
+# 2. The argument "failsafe": the fallback session, one terminal (4.6).
+if [ "$#" = 1 ] && [ "$1" = failsafe ]
+then
+	/usr/X11R6/bin/xterm -geometry 80x24-0-0
+	exit
+fi
+
+# 3. A file .xsession of the user takes the place of the default session.
+if [ -s "$HOME/.xsession" ]
+then
+	if [ -x "$HOME/.xsession" ]
+	then
+		exec "$HOME/.xsession"
+	else
+		exec /bin/sh "$HOME/.xsession"
+	fi
+fi
+
+# 7. The session start file of the installed profile.
+exec /usr/local/libexec/kulea/xfce-session

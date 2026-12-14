@@ -1,0 +1,62 @@
+! kulea OS: resources of the sign-in widget (KOS-ARC-04, sections 4.2 and 4.5).
+! Prototype of VT-015.
+!
+! The table of the widget is defined in full (#replace): it does not extend
+! the built-in table, which binds Ctrl+plus to the action that disables the
+! access control of the X server. This table holds the editing keys, the keys
+! that complete a field, and the keys of the fallback session (F1 and
+! Ctrl+Return).
+xlogin*login.translations: #replace \
+	Ctrl<Key>H:	delete-previous-character()\n\
+	Ctrl<Key>D:	delete-character()\n\
+	Ctrl<Key>B:	move-backward-character()\n\
+	Ctrl<Key>F:	move-forward-character()\n\
+	Ctrl<Key>A:	move-to-begining()\n\
+	Ctrl<Key>E:	move-to-end()\n\
+	Ctrl<Key>K:	erase-to-end-of-line()\n\
+	Ctrl<Key>U:	erase-line()\n\
+	Ctrl<Key>X:	erase-line()\n\
+	<Key>BackSpace:	delete-previous-character()\n\
+	<Key>Delete:	delete-previous-character()\n\
+	<Key>Left:	move-backward-character()\n\
+	<Key>Right:	move-forward-character()\n\
+	<Key>Home:	move-to-begining()\n\
+	<Key>End:	move-to-end()\n\
+	<Key>Tab:	tab-field()\n\
+	<Key>Escape:	erase-line()\n\
+	<Key>F1:	set-session-argument(failsafe) finish-field()\n\
+	Ctrl<Key>Return:	set-session-argument(failsafe) finish-field()\n\
+	Ctrl<Key>KP_Enter:	set-session-argument(failsafe) finish-field()\n\
+	<Key>Return:	set-session-argument() finish-field()\n\
+	<Key>KP_Enter:	set-session-argument() finish-field()\n\
+	<KeyPress>:	insert-char()
+
+! No root sign-in at the widget.
+xlogin.Login.allowRootLogin:	false
+
+! Text in English, with the keys of the fallback session named (KOS-ARC-04, 4.6).
+xlogin*greeting:	kulea OS   (Return: desktop, F1 or Ctrl+Return: terminal only)
+xlogin*namePrompt:	Account:
+xlogin*passwdPrompt:	Password:
+xlogin*fail:	Sign-in failed
+
+! Faces of at least 18 points, in the fonts of the X sets of the base system.
+xlogin*greetFace:	DejaVu Sans Condensed-22:bold
+xlogin*face:		DejaVu Sans Condensed-18
+xlogin*promptFace:	DejaVu Sans Condensed-18:bold
+xlogin*failFace:	DejaVu Sans Condensed-18:bold
+
+! Colors with a contrast ratio of at least 4.5 to 1 on the background.
+xlogin*background:	#10202e
+xlogin*inpColor:	#10202e
+xlogin*greetColor:	#ffffff
+xlogin*promptColor:	#ffffff
+xlogin*failColor:	#ffc2b8
+xlogin*hiColor:		#ffffff
+xlogin*shdColor:	#ffffff
+*Foreground:		#ffffff
+*Background:		#10202e
+xlogin*borderWidth:	2
+xlogin*frameWidth:	2
+xlogin*innerFramesWidth: 0
+xlogin.Login.sepWidth:	0

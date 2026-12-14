@@ -1,0 +1,5 @@
+#!/bin/sh
+# kulea OS: session action command (KOS-ARC-04, section 7). Prototype of
+# VT-015: it records the request in the system log and does nothing else. The
+# action of Suspend and Hibernate belongs to VT-013.
+/usr/bin/logger -t kulea-session-action "requested: $1"
