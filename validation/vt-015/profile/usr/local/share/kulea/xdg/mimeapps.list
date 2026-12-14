@@ -1,0 +1,6 @@
+# kulea OS: file type associations of the profile (KOS-ARC-04, section 3.3).
+# Prototype of VT-015: the value is a test value that differs from the default
+# of the guest (firefox-esr.desktop), so that the effect of the file can be
+# read; the associations of FR-APP-003 are not part of this task.
+[Default Applications]
+text/html=org.xfce.mousepad.desktop

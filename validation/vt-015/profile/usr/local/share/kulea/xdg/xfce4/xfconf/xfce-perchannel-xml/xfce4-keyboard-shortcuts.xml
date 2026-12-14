@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- kulea OS: one keyboard shortcut of the profile (KOS-ARC-04, section 3.3).
+     Prototype of VT-015: the command writes a mark to the system log, so that
+     a key press can be observed; the shortcut of the screen reader (ADR-0024)
+     is not part of this task. Everything else that /etc/xdg holds for this
+     channel is left to it. -->
+<channel name="xfce4-keyboard-shortcuts" version="1.0">
+  <property name="commands" type="empty">
+    <property name="default" type="empty">
+      <property name="&lt;Primary&gt;&lt;Alt&gt;k" type="string" value="logger -t kulea-shortcut pressed"/>
+    </property>
+  </property>
+</channel>
