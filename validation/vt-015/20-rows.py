@@ -200,6 +200,19 @@ AUDIO_ACTIONS = {
 }
 
 
+# Part C of the addition of the review of 2026-12-14 (run "more"): the host
+# presses the key of the shortcut that the revised profile defines.
+MORE_ACTIONS = {
+    "login-shown*": login_shown,
+    "close-menu*": close_menu,
+    "press-shortcut": lambda c: press(c.guest, "ctrl", "alt", "k"),
+}
+
+# runs that always unpack the profile of the working tree in their snapshot
+# (the added files of the profile are not in the recorded state): the label
+# is not changed, and the record states it
+OVERLAY_RUNS = ("more",)
+
 # run: (job file, extra files, flow, actions, limit in seconds of the rig clock)
 RUNS = {
     "signin-main": ("job-signin.sh", [("scenario", "main")], None, SIGNIN_ACTIONS, 900),
@@ -218,6 +231,14 @@ RUNS = {
     # rows R-1 and R-2: the limit is stated before the runs, 1500 s of the rig clock
     # (the sign-in, 60 s to the first reading, 600 s of idle session, the end)
     "measure": ("job-measure.sh", [], flow_session, {}, 1500),
+    # the addition of the review of 2026-12-14, on the guest with the default service set
+    # part A: the session test and the root readings (limit as "session", 1500 s, with the lock)
+    "bus": ("job-bus.sh", ["t-session.sh", "t-atspi.py", "t-tray.py", "t-mixer.py", "t-bus.sh"], flow_session, SESSION_ACTIONS, 1800),
+    # part B: the three trials of the log of notifications
+    "notify": ("job-notify.sh", ["t-notify.sh"], flow_session, {}, 900),
+    # part C: the added defaults of the profile (overlay of the working tree)
+    "more": ("job-more.sh", ["t-more.sh"], flow_session, MORE_ACTIONS, 900),
+    "peek": ("job-peek.sh", [], None, {}, 600),
     "probe": ("job-probe.sh", [], flow_probe, {}, 900),
     "panel": ("job-panel.sh", ["t-panel.sh", "t-atspi.py"], flow_session, {}, 900),
     "defaults": ("job-defaults.sh", ["t-defaults.sh"], flow_session, {}, 900),
@@ -234,10 +255,11 @@ def main():
     state = load_guest_module()
     before = state.check_state(name)
     files = [("job.sh", read(job)), ("job-lib.sh", read("job-lib.sh"))] + [(n, read(n)) if isinstance(n, str) else (n[0], n[1].encode() + b"\n") for n in extra]
-    if os.environ.get("VT015_OVERLAY") == "1":
+    if os.environ.get("VT015_OVERLAY") == "1" or run in OVERLAY_RUNS:
         # exploratory: the profile of the working tree, in the snapshot only
         files.append(("overlay.tar", state.make_archive()))
-        label += "x"
+        if run not in OVERLAY_RUNS:
+            label += "x"
     result = flows.run_job(name, label, files, mode="agent", flow=flow, actions=actions, limit=limit,
                            options=options)
     after = state.check_state(name)

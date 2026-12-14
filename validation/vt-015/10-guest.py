@@ -54,7 +54,7 @@ import rig  # noqa: E402  (procedure file of the rig, imported unchanged)
 ROOT_PASSWORD = "rig-root-password"     # test account of the guest, as in install.conf
 GUESTS = os.path.join(rig.WORK, "guests")
 BASE = "vt032-g"                        # the session guest of VT-032
-PERSIST = ("packages", "install")
+PERSIST = ("packages", "install", "services")
 # stage: file run in the guest, limit of one round in seconds (time of the rig,
 # which does not count a pause of the guard). The limits are stated before the
 # runs. A round that passes its limit is stopped by the rig and put back.
@@ -66,6 +66,8 @@ STAGES = {
     "packages": ("job-packages.sh", 9000),
     "docs": ("job-docs.sh", 600),
     "install": ("job-install.sh", 900), "tools": ("job-tools.sh", 600),
+    # the addition of the review of 2026-12-14: messagebus and apmd on (rcctl)
+    "services": ("job-services.sh", 600),
 }
 EVIDENCE = os.path.join(HERE, "evidence")
 ESCAPE = re.compile(r"\x1b\[[0-9;=?]*[A-Za-z]")
@@ -137,6 +139,22 @@ def make(name):
     subprocess.run(["qemu-img", "create", "-q", "-f", "qcow2", "-b", BASE + ".qcow2", "-F", "qcow2", target],
                    check=True)
     shutil.copyfile(os.path.join(GUESTS, BASE + ".vars.fd"), os.path.join(GUESTS, name + ".vars.fd"))
+    print("\n".join(record(name)))
+    return 0
+
+
+def copy_guest(source, name):
+    """A new guest from the recorded state of SOURCE (the addition of the
+    review of 2026-12-14): the image and the variable store are copied, the
+    base stays the one of both (the image refers to it by its name in the
+    same directory), and the state of the new guest is recorded."""
+    target = os.path.join(GUESTS, name + ".qcow2")
+    if os.path.exists(target) or os.path.exists(state_path(name)):
+        rig.fail(f"{name} exists already")
+    check_state(source)
+    for n in state_files(source):
+        subprocess.run(["cp", "--sparse=always", os.path.join(GUESTS, n),
+                        os.path.join(GUESTS, name + n[len(source):])], check=True)
     print("\n".join(record(name)))
     return 0
 
@@ -251,6 +269,8 @@ def evidence(name, stage):
 def main():
     if len(sys.argv) == 3 and sys.argv[1] == "--make":
         return make(sys.argv[2])
+    if len(sys.argv) == 4 and sys.argv[1] == "--copy":
+        return copy_guest(sys.argv[2], sys.argv[3])
     if len(sys.argv) == 4 and sys.argv[1] == "--evidence":
         return evidence(sys.argv[2], sys.argv[3])
     mode = "agent"

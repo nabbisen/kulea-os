@@ -31,6 +31,11 @@ sys.path.insert(0, os.path.join(os.path.dirname(HERE), "vt-032"))
 import rig  # noqa: E402
 
 EVIDENCE = os.path.join(HERE, "evidence")
+# The evidence of the runs of the guest with the default service set (the
+# addition of the review of 2026-12-14) has the prefix "ds-" in its names, so
+# that it does not replace the evidence of the guest without the two services:
+# VT015_EVIDENCE_PREFIX=ds-
+PREFIX = os.environ.get("VT015_EVIDENCE_PREFIX", "")
 ESCAPE = re.compile(r"\x1b\[[0-9;=?]*[A-Za-z]")
 CONTROL = re.compile(r"[\x00-\x08\x0b-\x1f\x7f]")
 OUT = re.compile(r"^RIGFILE out ([0-9a-f]{64}) (\S+)\s*$", re.M)
@@ -126,9 +131,9 @@ def main():
             # (the number is the number of the run in the work area)
             count = int(os.environ.get("VT015_MEASURE_RUNS", "5"))
             for directory in directories[-count:]:
-                copy_run(directory, f"measure-{directory.rsplit('-', 1)[1]}")
+                copy_run(directory, f"{PREFIX}measure-{directory.rsplit('-', 1)[1]}")
         else:
-            copy_run(directories[-1], run)
+            copy_run(directories[-1], PREFIX + run)
     return 0
 
 
