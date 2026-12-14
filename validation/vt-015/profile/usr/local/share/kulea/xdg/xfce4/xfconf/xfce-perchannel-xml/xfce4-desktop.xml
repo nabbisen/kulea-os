@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- kulea OS: background defaults (KOS-ARC-04, section 3.3). Prototype of
+     VT-015: a plain background without artwork. The artwork of the project
+     (KC-15) is not part of the prototype. The monitor is named by the X
+     server of the test guest. -->
+<channel name="xfce4-desktop" version="1.0">
+  <property name="backdrop" type="empty">
+    <property name="single-workspace-mode" type="bool" value="true"/>
+    <property name="screen0" type="empty">
+      <property name="monitordefault" type="empty">
+        <property name="workspace0" type="empty">
+          <property name="color-style" type="int" value="0"/>
+          <property name="image-style" type="int" value="0"/>
+          <property name="rgba1" type="array">
+            <value type="double" value="0.0627"/>
+            <value type="double" value="0.1255"/>
+            <value type="double" value="0.1804"/>
+            <value type="double" value="1.0"/>
+          </property>
+        </property>
+      </property>
+    </property>
+  </property>
+</channel>

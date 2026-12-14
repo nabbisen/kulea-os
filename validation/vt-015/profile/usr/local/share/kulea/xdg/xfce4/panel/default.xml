@@ -54,8 +54,8 @@
     <property name="plugin-10" type="string" value="clock"/>
     <property name="plugin-11" type="string" value="launcher">
       <property name="items" type="array">
-        <value type="string" value="kulea-session-suspend.desktop"/>
-        <value type="string" value="kulea-session-hibernate.desktop"/>
+        <value type="string" value="/usr/local/share/applications/kulea-session-suspend.desktop"/>
+        <value type="string" value="/usr/local/share/applications/kulea-session-hibernate.desktop"/>
       </property>
     </property>
     <property name="plugin-12" type="string" value="actions"/>
