@@ -1,0 +1,376 @@
+=== run bus begin
+fresh_home tester: autostart 
+--- the moment: boot time and now (seconds since the epoch; the job starts after the services of rc.d)
+kern.boottime=Mon Dec 14 12:13:19 2026
+1797250416
+--- services started by rc.d at this moment
+apmd
+cron
+dhcpleased
+messagebus
+ntpd
+pflogd
+resolvd
+slaacd
+smtpd
+sndiod
+syslogd
+xenodm
+--- the daemons at this moment: pid, parent, start time
+22116     1 _sndiop  Mon Dec 14 12:13:32 2026     sndiod: helper (sndiod)
+11381     1 _sndio   Mon Dec 14 12:13:32 2026     /usr/bin/sndiod
+17440     1 _dbus    Mon Dec 14 12:13:32 2026     /usr/local/bin/dbus-daemon --
+37396     1 root     Mon Dec 14 12:13:32 2026     /usr/sbin/apmd
+18372     1 root     Mon Dec 14 12:13:32 2026     /usr/X11R6/bin/xenodm -config
+49250 18372 root     Mon Dec 14 12:13:32 2026     xenodm: :0 (xenodm)
+--- /etc/rc.conf.local
+apmd_flags=
+pkg_scripts=messagebus
+sshd_flags=NO
+xenodm_flags=-config /etc/kulea/xenodm/xenodm-config
+--- the files under /etc/xdg and the defaults of the profile before the test
+      25 /tmp/xdg-before
+RIGSIGNAL test login-shown
+RIGSIGNAL signed-in tester
+ack of the host: login-shown (after 18 s): 1
+session ready after 0 s (the launcher of the session wrote ~/.rig/ready)
+test t-bus.sh started through the launcher of the session
+RIGSIGNAL test capture-panel
+ack of the host: capture-panel (after 1 s): 1
+RIGSIGNAL test capture-before-change
+ack of the host: capture-before-change (after 1 s): 1
+RIGSIGNAL test capture-after-change
+ack of the host: capture-after-change (after 1 s): 1
+RIGSIGNAL test capture-notification
+ack of the host: capture-notification (after 1 s): 1
+RIGSIGNAL test capture-after-expiry
+ack of the host: capture-after-expiry (after 1 s): 1
+RIGSIGNAL test capture-persistent
+ack of the host: capture-persistent (after 1 s): 1
+RIGSIGNAL test capture-mixer-1
+ack of the host: capture-mixer-1 (after 1 s): 1
+RIGSIGNAL test close-menu-mixer-1
+ack of the host: close-menu-mixer-1 (after 4 s): 1
+RIGSIGNAL test capture-mixer-2
+ack of the host: capture-mixer-2 (after 1 s): 1
+RIGSIGNAL test close-menu-mixer-2
+ack of the host: close-menu-mixer-2 (after 3 s): 1
+RIGSIGNAL test capture-mixer-3
+ack of the host: capture-mixer-3 (after 1 s): 1
+RIGSIGNAL test close-menu-mixer-3
+ack of the host: close-menu-mixer-3 (after 3 s): 1
+RIGSIGNAL test capture-mixer-4
+ack of the host: capture-mixer-4 (after 1 s): 1
+RIGSIGNAL test close-menu-mixer-4
+ack of the host: close-menu-mixer-4 (after 4 s): 1
+RIGSIGNAL test capture-mixer-7
+ack of the host: capture-mixer-7 (after 1 s): 1
+RIGSIGNAL test close-menu-mixer-7
+ack of the host: close-menu-mixer-7 (after 3 s): 1
+RIGSIGNAL test wake-lock
+ack of the host: wake-lock (after 4 s): 1
+RIGSIGNAL test capture-locked
+ack of the host: capture-locked (after 1 s): 1
+RIGSIGNAL test unlock-wrong
+ack of the host: unlock-wrong (after 8 s): 1
+RIGSIGNAL test capture-still-locked
+ack of the host: capture-still-locked (after 1 s): 1
+RIGSIGNAL test unlock-right
+ack of the host: unlock-right (after 3 s): 1
+RIGSIGNAL test capture-unlocked
+ack of the host: capture-unlocked (after 1 s): 1
+RIGSIGNAL test capture-tray
+ack of the host: capture-tray (after 1 s): 1
+RIGSIGNAL test capture-menu-1
+ack of the host: capture-menu-1 (after 1 s): 1
+RIGSIGNAL test close-menu-1
+ack of the host: close-menu-1 (after 4 s): 1
+RIGSIGNAL test capture-menu-2
+ack of the host: capture-menu-2 (after 1 s): 1
+RIGSIGNAL test close-menu-2
+ack of the host: close-menu-2 (after 4 s): 1
+RIGSIGNAL test capture-menu-3
+ack of the host: capture-menu-3 (after 1 s): 1
+RIGSIGNAL test close-menu-3
+ack of the host: close-menu-3 (after 2 s): 1
+status of the test: 0 after 195 s
+--- log of the test
+/home/tester/.rig/in/t-tray.py:22: DeprecationWarning: Gtk.StatusIcon.new_from_icon_name is deprecated
+  icon = Gtk.StatusIcon.new_from_icon_name("dialog-information")
+/home/tester/.rig/in/t-tray.py:23: DeprecationWarning: Gtk.StatusIcon.set_tooltip_text is deprecated
+  icon.set_tooltip_text("VT-015 test status item")
+/home/tester/.rig/in/t-tray.py:24: DeprecationWarning: Gtk.StatusIcon.set_visible is deprecated
+  icon.set_visible(True)
+/home/tester/.rig/in/t-tray.py:30: DeprecationWarning: Gtk.StatusIcon.is_embedded is deprecated
+  f.write(f"{time.monotonic() - started:5.1f} s: embedded={icon.is_embedded()} "
+/home/tester/.rig/in/t-tray.py:31: DeprecationWarning: Gtk.StatusIcon.get_visible is deprecated
+  f"visible={icon.get_visible()} size={icon.get_size()}\n")
+/home/tester/.rig/in/t-tray.py:31: DeprecationWarning: Gtk.StatusIcon.get_size is deprecated
+  f"visible={icon.get_visible()} size={icon.get_size()}\n")
+=== R-3: the processes of the session and the services of the system, 30 s after the session test
+1797250751
+  PID  PPID USER     STARTED                      COMMAND
+    1     0 root     Mon Dec 14 12:13:22 2026     /sbin/init
+86045     1 root     Mon Dec 14 12:13:24 2026     /sbin/slaacd
+53979 86045 _slaacd  Mon Dec 14 12:13:24 2026     slaacd: engine (slaacd)
+97653 86045 _slaacd  Mon Dec 14 12:13:24 2026     slaacd: frontend (slaacd)
+13034     1 root     Mon Dec 14 12:13:24 2026     /sbin/dhcpleased
+68045 13034 _dhcp    Mon Dec 14 12:13:24 2026     dhcpleased: engine (dhcplease
+66987 13034 _dhcp    Mon Dec 14 12:13:24 2026     dhcpleased: frontend (dhcplea
+ 4244     1 root     Mon Dec 14 12:13:24 2026     /sbin/resolvd
+78223     1 root     Mon Dec 14 12:13:26 2026     syslogd-parent: [priv] (syslo
+47855 78223 _syslogd Mon Dec 14 12:13:26 2026     /usr/sbin/syslogd
+ 9103     1 root     Mon Dec 14 12:13:26 2026     pflogd: [priv] (pflogd)
+75353  9103 _pflogd  Mon Dec 14 12:13:26 2026     pflogd: [running] -s 160 -i p
+86745     1 _ntp     Mon Dec 14 12:13:26 2026     ntpd: ntp engine (ntpd)
+16424 86745 _ntp     Mon Dec 14 12:13:26 2026     ntpd: dns engine (ntpd)
+43790     1 root     Mon Dec 14 12:13:32 2026     /usr/sbin/ntpd
+65407     1 root     Mon Dec 14 12:13:32 2026     /usr/sbin/smtpd
+68518 65407 _smtpd   Mon Dec 14 12:13:32 2026     smtpd: crypto (smtpd-ca)
+40703 65407 _smtpd   Mon Dec 14 12:13:32 2026     smtpd: control (smtpd-control
+98241 65407 _smtpd   Mon Dec 14 12:13:32 2026     smtpd: lookup (smtpd-lka)
+83069 65407 _smtpd   Mon Dec 14 12:13:32 2026     smtpd: dispatcher (smtpd-disp
+31390 65407 _smtpq   Mon Dec 14 12:13:32 2026     smtpd: queue (smtpd-queue)
+53768 65407 _smtpd   Mon Dec 14 12:13:32 2026     smtpd: scheduler (smtpd-sched
+22116     1 _sndiop  Mon Dec 14 12:13:32 2026     sndiod: helper (sndiod)
+11381     1 _sndio   Mon Dec 14 12:13:32 2026     /usr/bin/sndiod
+17440     1 _dbus    Mon Dec 14 12:13:32 2026     /usr/local/bin/dbus-daemon --
+37396     1 root     Mon Dec 14 12:13:32 2026     /usr/sbin/apmd
+33742     1 root     Mon Dec 14 12:13:32 2026     /usr/sbin/cron
+18372     1 root     Mon Dec 14 12:13:32 2026     /usr/X11R6/bin/xenodm -config
+55378 18372 _x11     Mon Dec 14 12:13:32 2026     /usr/X11R6/bin/X :0 vt05 -aut
+31492 55378 root     Mon Dec 14 12:13:32 2026     X: [priv] (Xorg)
+49250 18372 root     Mon Dec 14 12:13:32 2026     xenodm: :0 (xenodm)
+76139 55865 root     Mon Dec 14 12:13:34 2026     sh /root/rig/agent15.sh
+82231 55865 root     Mon Dec 14 12:13:36 2026     sh /tmp/job.zEw84hip/job.sh /
+93265 49250 tester   Mon Dec 14 12:13:53 2026     xfce4-session
+36298     1 tester   Mon Dec 14 12:13:53 2026     /usr/local/bin/dbus-launch --
+91033     1 tester   Mon Dec 14 12:13:53 2026     /usr/local/bin/dbus-daemon --
+44090     1 tester   Mon Dec 14 12:13:54 2026     /usr/local/libexec/at-spi-bus
+86250 44090 tester   Mon Dec 14 12:13:54 2026     /usr/local/bin/dbus-daemon --
+96354     1 tester   Mon Dec 14 12:13:54 2026     /usr/local/lib/xfce4/xfconf/x
+47946     1 tester   Mon Dec 14 12:13:54 2026     /usr/local/libexec/at-spi2-re
+20767     1 root     Mon Dec 14 12:13:54 2026     /usr/local/sbin/console-kit-d
+22980     1 _polkitd Mon Dec 14 12:13:54 2026     /usr/local/lib/polkit-1/polki
+97925     1 tester   Mon Dec 14 12:13:54 2026     /usr/bin/ssh-agent -s
+25334     1 tester   Mon Dec 14 12:13:54 2026     /usr/local/bin/gpg-agent --sh
+15680 93265 tester   Mon Dec 14 12:13:56 2026     xfwm4
+88343     1 tester   Mon Dec 14 12:13:56 2026     /usr/local/libexec/gvfsd
+80108 93265 tester   Mon Dec 14 12:13:57 2026     xfsettingsd
+41767     1 tester   Mon Dec 14 12:13:57 2026     /usr/local/libexec/dconf-serv
+18981 93265 tester   Mon Dec 14 12:13:57 2026     xfce4-panel
+84781 93265 tester   Mon Dec 14 12:13:57 2026     Thunar --daemon (thunar)
+64720 93265 tester   Mon Dec 14 12:13:57 2026     xfdesktop
+25297 18981 tester   Mon Dec 14 12:13:57 2026     /usr/local/lib/xfce4/panel/wr
+53950 18981 tester   Mon Dec 14 12:13:57 2026     /usr/local/lib/xfce4/panel/wr
+46299 18981 tester   Mon Dec 14 12:13:57 2026     /usr/local/lib/xfce4/panel/wr
+19135 18981 tester   Mon Dec 14 12:13:57 2026     /usr/local/lib/xfce4/panel/wr
+59471 18981 tester   Mon Dec 14 12:13:57 2026     /usr/local/lib/xfce4/panel/wr
+98249 93265 tester   Mon Dec 14 12:13:57 2026     /usr/X11R6/bin/xidle
+51616 93265 tester   Mon Dec 14 12:13:57 2026     xfce4-screensaver
+24602 93265 tester   Mon Dec 14 12:13:57 2026     /usr/local/lib/xfce4/notifyd/
+ 9290 93265 tester   Mon Dec 14 12:13:57 2026     xfce4-power-manager
+30324 18981 tester   Mon Dec 14 12:13:58 2026     /usr/local/lib/xfce4/panel/wr
+74109     1 root     Mon Dec 14 12:13:58 2026     /usr/local/libexec/upowerd
+93844     1 tester   Mon Dec 14 12:13:58 2026     /usr/local/libexec/gvfsd-meta
+95715 88343 tester   Mon Dec 14 12:13:58 2026     /usr/local/libexec/gvfsd-tras
+74076     1 tester   Mon Dec 14 12:14:09 2026     /usr/X11R6/bin/xterm -e sleep
+85686 76139 root     Mon Dec 14 12:19:11 2026     sleep 1
+28643 82231 root     Mon Dec 14 12:19:11 2026     ps -axo pid
+13826 82231 root     Mon Dec 14 12:19:11 2026     cut -c1-150
+92766 74076 tester   Mon Dec 14 12:14:09 2026     sleep 600
+55865     1 root     Mon Dec 14 12:13:32 2026     sh /root/rig/agent15.sh
+31561     1 root     Mon Dec 14 12:13:32 2026     /usr/libexec/getty std.9600 t
+55003     1 root     Mon Dec 14 12:13:32 2026     /usr/libexec/getty std.9600 t
+44794     1 root     Mon Dec 14 12:13:32 2026     /usr/libexec/getty std.9600 t
+15471     1 root     Mon Dec 14 12:13:32 2026     /usr/libexec/getty std.9600 t
+37729     1 root     Mon Dec 14 12:13:32 2026     /usr/libexec/getty std.9600 t
+--- services that rc.d started
+apmd
+cron
+dhcpleased
+messagebus
+ntpd
+pflogd
+resolvd
+slaacd
+smtpd
+sndiod
+syslogd
+xenodm
+--- services enabled by flags
+apmd
+check_quotas
+cron
+dhcpleased
+library_aslr
+messagebus
+ntpd
+pf
+pflogd
+resolvd
+slaacd
+smtpd
+sndiod
+syslogd
+xenodm
+=== R-4: polkit, ConsoleKit2, UPower, the system bus, apmd: at what moment each appeared, and what started it
+--- polkitd
+22980     1 _polkitd Mon Dec 14 12:13:54 2026     /usr/local/lib/polkit-1/polki
+--- polkit-agent-helper
+--- console-kit-daemon
+--- upowerd
+74109     1 root     Mon Dec 14 12:13:58 2026     /usr/local/libexec/upowerd
+--- messagebus
+--- dbus-daemon
+17440     1 _dbus    Mon Dec 14 12:13:32 2026     /usr/local/bin/dbus-daemon --
+91033     1 tester   Mon Dec 14 12:13:53 2026     /usr/local/bin/dbus-daemon --
+86250 44090 tester   Mon Dec 14 12:13:54 2026     /usr/local/bin/dbus-daemon --
+--- apmd
+37396     1 root     Mon Dec 14 12:13:32 2026     /usr/sbin/apmd
+--- the processes that xfce4-session and the session started, with their start times
+93265 49250 tester   Mon Dec 14 12:13:53 2026     xfce4-session
+36298     1 tester   Mon Dec 14 12:13:53 2026     /usr/local/bin/dbus-launch --
+80108 93265 tester   Mon Dec 14 12:13:57 2026     xfsettingsd
+ 9290 93265 tester   Mon Dec 14 12:13:57 2026     xfce4-power-manager
+--- the log lines about the system bus, the daemons and apmd (daemon log and messages)
+/var/log/daemon:Dec 14 04:12:18 rig dbus-daemon[36091]: [session uid=1000 pid=77382] Activating service name='org.a11y.Bus' requested by ':1.1' (uid=1000 pid=5597 comm="xfce4-session")
+/var/log/daemon:Dec 14 04:12:18 rig dbus-daemon[36091]: [session uid=1000 pid=77382] Successfully activated service 'org.a11y.Bus'
+/var/log/daemon:Dec 14 04:12:18 rig dbus-daemon[36091]: [session uid=1000 pid=77382] Activating service name='org.xfce.Xfconf' requested by ':1.3' (uid=1000 pid=5597 comm="xfce4-session")
+/var/log/daemon:Dec 14 04:12:18 rig dbus-daemon[36091]: [session uid=1000 pid=77382] Successfully activated service 'org.xfce.Xfconf'
+/var/log/daemon:Dec 14 04:12:19 rig dbus-daemon[36091]: [session uid=1000 pid=77382] Activating service name='org.gtk.vfs.Daemon' requested by ':1.7' (uid=1000 pid=65809 comm="xfwm4")
+/var/log/daemon:Dec 14 04:12:19 rig dbus-daemon[36091]: [session uid=1000 pid=77382] Successfully activated service 'org.gtk.vfs.Daemon'
+/var/log/daemon:Dec 14 04:12:19 rig dbus-daemon[36091]: [session uid=1000 pid=77382] Activating service name='ca.desrt.dconf' requested by ':1.9' (uid=1000 pid=60624 comm="xfsettingsd")
+/var/log/daemon:Dec 14 04:12:19 rig dbus-daemon[36091]: [session uid=1000 pid=77382] Successfully activated service 'ca.desrt.dconf'
+/var/log/daemon:Dec 14 04:12:20 rig dbus-daemon[36091]: [session uid=1000 pid=77382] Activating service name='org.freedesktop.thumbnails.Thumbnailer1' requested by ':1.14' (uid=1000 pid=96949 comm="xfdesktop")
+/var/log/daemon:Dec 14 04:12:20 rig dbus-daemon[36091]: [session uid=1000 pid=77382] Successfully activated service 'org.freedesktop.thumbnails.Thumbnailer1'
+/var/log/daemon:Dec 14 04:12:20 rig dbus-daemon[36091]: [session uid=1000 pid=77382] Activating service name='org.gtk.vfs.Metadata' requested by ':1.14' (uid=1000 pid=96949 comm="xfdesktop")
+/var/log/daemon:Dec 14 04:12:20 rig dbus-daemon[36091]: [session uid=1000 pid=77382] Successfully activated service 'org.gtk.vfs.Metadata'
+/var/log/daemon:Dec 14 04:12:52 rig dbus-daemon[36091]: [session uid=1000 pid=77382] Reloaded configuration
+/var/log/daemon:Dec 14 04:22:24 rig dbus-daemon[67341]: [session uid=1000 pid=18687] Activating service name='org.a11y.Bus' requested by ':1.1' (uid=1000 pid=54527 comm="xfce4-session")
+/var/log/daemon:Dec 14 04:22:24 rig dbus-daemon[67341]: [session uid=1000 pid=18687] Successfully activated service 'org.a11y.Bus'
+/var/log/daemon:Dec 14 04:22:24 rig dbus-daemon[67341]: [session uid=1000 pid=18687] Activating service name='org.xfce.Xfconf' requested by ':1.3' (uid=1000 pid=54527 comm="xfce4-session")
+/var/log/daemon:Dec 14 04:22:24 rig dbus-daemon[67341]: [session uid=1000 pid=18687] Successfully activated service 'org.xfce.Xfconf'
+/var/log/daemon:Dec 14 04:22:24 rig dbus-daemon[67341]: [session uid=1000 pid=18687] Activating service name='org.gtk.vfs.Daemon' requested by ':1.7' (uid=1000 pid=8702 comm="xfwm4")
+/var/log/daemon:Dec 14 04:22:24 rig dbus-daemon[67341]: [session uid=1000 pid=18687] Successfully activated service 'org.gtk.vfs.Daemon'
+/var/log/daemon:Dec 14 04:22:24 rig dbus-daemon[67341]: [session uid=1000 pid=18687] Activating service name='ca.desrt.dconf' requested by ':1.9' (uid=1000 pid=18075 comm="xfsettingsd")
+/var/log/daemon:Dec 14 04:22:24 rig dbus-daemon[67341]: [session uid=1000 pid=18687] Successfully activated service 'ca.desrt.dconf'
+/var/log/daemon:Dec 14 04:22:25 rig dbus-daemon[67341]: [session uid=1000 pid=18687] Activating service name='org.freedesktop.Notifications' requested by ':1.15' (uid=1000 pid=32106 comm="xfce4-power-manager")
+/var/log/daemon:Dec 14 04:22:25 rig dbus-daemon[67341]: [session uid=1000 pid=18687] Successfully activated service 'org.freedesktop.Notifications'
+/var/log/daemon:Dec 14 04:22:25 rig dbus-daemon[67341]: [session uid=1000 pid=18687] Activating service name='org.freedesktop.thumbnails.Thumbnailer1' requested by ':1.13' (uid=1000 pid=14834 comm="xfdesktop")
+/var/log/daemon:Dec 14 04:22:25 rig dbus-daemon[67341]: [session uid=1000 pid=18687] Successfully activated service 'org.freedesktop.thumbnails.Thumbnailer1'
+/var/log/daemon:Dec 14 04:22:25 rig dbus-daemon[67341]: [session uid=1000 pid=18687] Activating service name='org.gtk.vfs.Metadata' requested by ':1.13' (uid=1000 pid=14834 comm="xfdesktop")
+/var/log/daemon:Dec 14 04:22:25 rig dbus-daemon[67341]: [session uid=1000 pid=18687] Successfully activated service 'org.gtk.vfs.Metadata'
+/var/log/daemon:Dec 14 12:13:32 rig apmd: battery status: absent. external power status: not known. estimated battery life 0%
+/var/log/daemon:Dec 14 12:13:54 rig dbus-daemon[91033]: [session uid=1000 pid=26013] Activating service name='org.a11y.Bus' requested by ':1.1' (uid=1000 pid=93265 comm="xfce4-session")
+/var/log/daemon:Dec 14 12:13:54 rig dbus-daemon[91033]: [session uid=1000 pid=26013] Successfully activated service 'org.a11y.Bus'
+/var/log/daemon:Dec 14 12:13:54 rig dbus-daemon[91033]: [session uid=1000 pid=26013] Activating service name='org.xfce.Xfconf' requested by ':1.3' (uid=1000 pid=93265 comm="xfce4-session")
+/var/log/daemon:Dec 14 12:13:54 rig dbus-daemon[91033]: [session uid=1000 pid=26013] Successfully activated service 'org.xfce.Xfconf'
+/var/log/daemon:Dec 14 12:13:54 rig dbus-daemon[17440]: [system] Activating service name='org.freedesktop.ConsoleKit' requested by ':1.0' (uid=1000 pid=93265 comm="xfce4-session") (using servicehelper)
+/var/log/daemon:Dec 14 12:13:54 rig dbus-daemon[17440]: [system] Activating service name='org.freedesktop.PolicyKit1' requested by ':1.1' (uid=0 pid=20767 comm="/usr/local/sbin/console-kit-daemon") (using servicehelper)
+/var/log/daemon:Dec 14 12:13:54 rig dbus-daemon[17440]: [system] Successfully activated service 'org.freedesktop.ConsoleKit'
+/var/log/daemon:Dec 14 12:13:54 rig polkitd[22980]: Started polkitd version 127
+/var/log/daemon:Dec 14 12:13:54 rig dbus-daemon[17440]: [system] Successfully activated service 'org.freedesktop.PolicyKit1'
+/var/log/daemon:Dec 14 12:13:56 rig dbus-daemon[91033]: [session uid=1000 pid=26013] Activating service name='org.gtk.vfs.Daemon' requested by ':1.8' (uid=1000 pid=15680 comm="xfwm4")
+/var/log/daemon:Dec 14 12:13:56 rig dbus-daemon[91033]: [session uid=1000 pid=26013] Successfully activated service 'org.gtk.vfs.Daemon'
+/var/log/daemon:Dec 14 12:13:57 rig dbus-daemon[91033]: [session uid=1000 pid=26013] Activating service name='ca.desrt.dconf' requested by ':1.10' (uid=1000 pid=80108 comm="xfsettingsd")
+/var/log/daemon:Dec 14 12:13:57 rig dbus-daemon[91033]: [session uid=1000 pid=26013] Successfully activated service 'ca.desrt.dconf'
+/var/log/daemon:Dec 14 12:13:58 rig dbus-daemon[91033]: [session uid=1000 pid=26013] Activating service name='org.freedesktop.Notifications' requested by ':1.19' (uid=1000 pid=9290 comm="xfce4-power-manager")
+/var/log/daemon:Dec 14 12:13:58 rig dbus-daemon[91033]: [session uid=1000 pid=26013] Successfully activated service 'org.freedesktop.Notifications'
+/var/log/daemon:Dec 14 12:13:58 rig dbus-daemon[91033]: [session uid=1000 pid=26013] Activating service name='org.freedesktop.thumbnails.Thumbnailer1' requested by ':1.15' (uid=1000 pid=64720 comm="xfdesktop")
+/var/log/daemon:Dec 14 12:13:58 rig dbus-daemon[17440]: [system] Activating service name='org.freedesktop.UPower' requested by ':1.4' (uid=1000 pid=9290 comm="xfce4-power-manager") (using servicehelper)
+/var/log/daemon:Dec 14 12:13:58 rig dbus-daemon[17440]: [system] Successfully activated service 'org.freedesktop.UPower'
+/var/log/daemon:Dec 14 12:13:58 rig dbus-daemon[91033]: [session uid=1000 pid=26013] Successfully activated service 'org.freedesktop.thumbnails.Thumbnailer1'
+/var/log/daemon:Dec 14 12:13:58 rig dbus-daemon[91033]: [session uid=1000 pid=26013] Activating service name='org.gtk.vfs.Metadata' requested by ':1.15' (uid=1000 pid=64720 comm="xfdesktop")
+/var/log/daemon:Dec 14 12:13:58 rig dbus-daemon[91033]: [session uid=1000 pid=26013] Successfully activated service 'org.gtk.vfs.Metadata'
+/var/log/messages:Dec 10 04:00:13 rig groupadd[911]: new group added: name=_dbus, gid=572
+/var/log/messages:Dec 10 04:00:13 rig useradd[13463]: new user added: name=_dbus, uid=572, gid=572, home=/nonexistent, shell=/sbin/nologin
+/var/log/messages:Dec 10 04:00:13 rig pkg_add: Added dbus-1.16.2p1v0
+/var/log/messages:Dec 10 04:00:15 rig pkg_add: Added libdbusmenu-16.04.0p5
+/var/log/messages:Dec 10 04:00:16 rig pkg_add: Added dbus-glib-0.114v0
+/var/log/messages:Dec 10 04:00:16 rig pkg_add: Added dbus-daemon-launch-helper-1.16.2
+/var/log/messages:Dec 10 04:00:16 rig groupadd[42709]: new group added: name=_polkitd, gid=701
+/var/log/messages:Dec 10 04:00:16 rig useradd[87748]: new user added: name=_polkitd, uid=701, gid=701, home=/var/empty, shell=/sbin/nologin
+/var/log/messages:Dec 10 04:00:16 rig pkg_add: Added polkit-127p0
+/var/log/messages:Dec 14 04:12:26 rig pkg_add: Added consolekit2-1.2.7p0
+/var/log/messages:Dec 14 04:12:26 rig pkg_add: Added upower-1.91.3
+--- the service files of the system bus
+--- the rc.d scripts and the system bus socket
+-r-xr-xr-x  1 root  wheel  137 Oct  7 04:39 /etc/rc.d/apmd
+-rwxr-xr-x  1 root  bin    172 Oct  5 22:07 /etc/rc.d/messagebus
+/var/run/dbus:
+total 4
+-rw-r--r--  1 root  _dbus  6 Dec 14 12:13 pid
+srwxrwxrwx  1 root  _dbus  0 Dec 14 12:13 system_bus_socket
+/dev/apm     /dev/apmctl
+--- apmd, if it runs: its state
+Battery state: absent, 0% remaining, unknown life estimate
+AC adapter state: not known
+(line not copied: it holds a clock rate of the host)
+=== D-3: the files under /etc/xdg and the defaults of the profile after the test
+no file under /etc/xdg and no default of the profile changed: yes
+=== R-5: files with the set-user-ID or set-group-ID bit that a package owns
+-r-sr-xr-x root bin /sbin/ping base
+-r-sr-xr-x root bin /sbin/ping6 base
+-r-sr-x--- root _shutdown /sbin/shutdown base
+-rwxr-sr-x root auth /usr/X11R6/bin/xlock base
+-rwxr-sr-x root utmp /usr/X11R6/bin/xterm base
+-r-xr-sr-x root crontab /usr/bin/at base
+-r-xr-sr-x root crontab /usr/bin/atq base
+-r-xr-sr-x root crontab /usr/bin/atrm base
+-r-xr-sr-x root crontab /usr/bin/batch base
+-r-sr-xr-x root bin /usr/bin/chfn base
+-r-sr-xr-x root bin /usr/bin/chpass base
+-r-sr-xr-x root bin /usr/bin/chsh base
+-r-xr-sr-x root crontab /usr/bin/crontab base
+-r-sr-xr-x root bin /usr/bin/doas base
+-r-xr-sr-x root auth /usr/bin/lock base
+-r-xr-sr-x root daemon /usr/bin/lpq base
+-r-sr-sr-x root daemon /usr/bin/lpr base
+-r-sr-sr-x root daemon /usr/bin/lprm base
+-r-sr-xr-x root bin /usr/bin/passwd base
+-r-xr-sr-x root auth /usr/bin/skeyaudit base
+-r-xr-sr-x root auth /usr/bin/skeyinfo base
+-r-xr-sr-x root auth /usr/bin/skeyinit base
+-r-x--s--x root _sshagnt /usr/bin/ssh-agent base
+-r-sr-xr-x root bin /usr/bin/su base
+-r-xr-sr-x root tty /usr/bin/wall base
+-r-xr-sr-x root tty /usr/bin/write base
+-r-xr-sr-x root _token /usr/libexec/auth/login_activ base
+-r-xr-sr-x root _token /usr/libexec/auth/login_crypto base
+-r-sr-xr-x root auth /usr/libexec/auth/login_lchpass base
+-r-sr-xr-x root auth /usr/libexec/auth/login_passwd base
+-r-xr-sr-x root _radius /usr/libexec/auth/login_radius base
+-r-xr-sr-x root auth /usr/libexec/auth/login_skey base
+-r-xr-sr-x root _token /usr/libexec/auth/login_snk base
+-r-xr-sr-x root _token /usr/libexec/auth/login_token base
+-r-xr-sr-x root auth /usr/libexec/auth/login_yubikey base
+-r-sr-xr-x root bin /usr/libexec/lockspool base
+-r-sr-xr-x root bin /usr/libexec/ssh-keysign base
+-rwsr-xr-x root bin /usr/local/bin/pkexec package polkit-127p0polkit-127p0
+-rwsr-xr-x root bin /usr/local/lib/polkit-1/polkit-agent-helper-1 package polkit-127p0polkit-127p0
+-rwsr-x--- root _dbus /usr/local/libexec/dbus-daemon-launch-helper package dbus-daemon-launch-helper-1.16.2dbus-daemon-launch-helper-1.16.2
+-r-xr-sr-x root kmem /usr/local/libexec/libgtop_server2 package libgtop2-2.41.3p5libgtop2-2.41.3p5
+-rwxr-sr-x root auth /usr/local/libexec/xfce4-screensaver-ask-pass package xfce4-screensaver-4.20.2p0xfce4-screensaver-4.20.2p0
+-r-sr-sr-x root authpf /usr/sbin/authpf base
+-r-sr-sr-x root authpf /usr/sbin/authpf-noip base
+-r-xr-sr-x root daemon /usr/sbin/lpc base
+-r-xr-s--- root daemon /usr/sbin/lpd base
+-r-sr-x--- root network /usr/sbin/pppd base
+-r-xr-sr-x root _smtpq /usr/sbin/smtpctl base
+-r-sr-xr-x root bin /usr/sbin/traceroute base
+-r-sr-xr-x root bin /usr/sbin/traceroute6 base
+=== run bus end
+RIGFILE out 134ba48b18ed8c1159d6d590fc47951e0c362eeec284e2e47c28ee6de8b88f7a bus.txt
+RIGFILE out 9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa job-status
+RIGFILE out 657cd6eb528cc59ad8f0ecdf4a1133cb281a1e3f6c228da0e3ec0dc4c9f08e02 menu-1.txt
+RIGFILE out cf5242e8df7b08c00dc676d8c7d278bd95dfe46bdd24d103d093b146a8ca6aa0 menu-2.txt
+RIGFILE out 81012d898ddf0fdb1d8dfd7aaf230e7e5cb1b1a176885fcb59b5dd0e9fa3b15d menu-3.txt
+RIGFILE out 812b735cf52a0f5dc98532bb2210d90e08087377c5e57040c062b2265558a3ad mixer.txt
+RIGFILE out 5c79b5ba9c1f7cb16fe8f1f48b6c7858d62a149f3067b1148231d03b61214284 panel-tree.txt
+RIGFILE out a9488e66d62861a500ed6bb2623327d67af6149fb7aaa1c0bc9018d50af822f6 session.txt
+RIGFILE out 4aa9405562ddda62dca6f5d603724797fe47d576f89eea4ab0764317dad5684a test.log
+RIGFILE out 081fe6825306db6883b34761d34c089aac21d8baad5cd72275e05d9ccbc5079d tray-observer.txt
+archive of the results written to /dev/rsd1c
+=== job end 0
+RIGSIGNAL job-end 0

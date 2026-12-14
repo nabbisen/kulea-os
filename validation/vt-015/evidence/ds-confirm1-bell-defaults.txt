@@ -1,0 +1,7 @@
+xfce4-panel: frame ''
+xfce4-panel: frame ''
+xfce4-panel: frame ''
+xfce4-panel: frame ''
+xfce4-panel: frame ''
+xfce4-panel: frame ''
+xfce4-panel: frame ''

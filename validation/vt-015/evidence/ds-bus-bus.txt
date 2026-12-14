@@ -1,0 +1,59 @@
+=== V-4 and R-4 with the system bus, as seen by the session user
+processes of the daemons, with the start time and the parent:
+17440     1 _dbus    Mon Dec 14 12:13:32 2026     /usr/local/bin/dbus-daemon --
+37396     1 root     Mon Dec 14 12:13:32 2026     /usr/sbin/apmd
+93265 49250 tester   Mon Dec 14 12:13:53 2026     xfce4-session
+91033     1 tester   Mon Dec 14 12:13:53 2026     /usr/local/bin/dbus-daemon --
+86250 44090 tester   Mon Dec 14 12:13:54 2026     /usr/local/bin/dbus-daemon --
+22980     1 _polkitd Mon Dec 14 12:13:54 2026     /usr/local/lib/polkit-1/polki
+ 9290 93265 tester   Mon Dec 14 12:13:57 2026     xfce4-power-manager
+74109     1 root     Mon Dec 14 12:13:58 2026     /usr/local/libexec/upowerd
+names on the system bus:
+method return time=1797250720.813704 sender=org.freedesktop.DBus -> destination=:1.11 serial=3 reply_serial=2
+   array [
+      string "org.freedesktop.DBus"
+      string ":1.7"
+      string "org.freedesktop.PolicyKit1"
+      string ":1.11"
+      string "org.freedesktop.ConsoleKit"
+      string "org.freedesktop.UPower"
+      string ":1.0"
+      string ":1.1"
+      string ":1.2"
+      string ":1.3"
+      string ":1.4"
+      string ":1.5"
+      string ":1.6"
+   ]
+upower -e:
+/org/freedesktop/UPower/devices/DisplayDevice
+upower -d (the first 40 lines):
+Device: /org/freedesktop/UPower/devices/DisplayDevice
+  power supply:         no
+  updated:              Mon Dec 14 12:13:58 2026 (282 seconds ago)
+  has history:          no
+  has statistics:       no
+  unknown
+    warning-level:       none
+    percentage:          0%
+    icon-name:          'battery-missing-symbolic'
+
+Daemon:
+  daemon-version:  1.91.3
+  on-battery:      no
+  lid-is-closed:   no
+  lid-is-present:  no
+  critical-action: Hibernate
+the settings of the power manager:
+/xfce4-power-manager/show-tray-icon  false
+xfce4-power-manager /xfce4-power-manager/show-tray-icon = false 
+the name of the power manager on the session bus:    string ":1.19"
+=== V-7: the property items of the plugin actions (read, not changed)
+/plugins/plugin-13                    actions
+Property "/plugins/plugin-13/items" does not exist on channel "xfce4-panel".
+status of the read of items: 1
+the user file of the panel, the element of the plugin:
+67:    <property name="plugin-13" type="string" value="actions"/>
+68-  </property>
+69-</channel>
+--- the end of the test

@@ -1,0 +1,62 @@
+=== run measure begin
+fresh_home tester: autostart 
+RIGSIGNAL test login-shown
+RIGSIGNAL signed-in tester
+ack of the host: login-shown (after 20 s): 1
+ready file found 0 s after the end of the sign-in screen wait (uptime 1797257541 boot time; now 1797257580)
+R-ready: 1797257580
+R-1 reading at 1797257640, 60 s after the ready file
+--- top
+load averages:  0.08,  0.05,  0.01    rig.my.domain 14:14:00
+76 processes: 75 idle, 1 on processor  up 0 days 00:01:38
+CPU0 states:  2.1% user,  0.0% nice,  3.5% sys,  0.7% spin,  0.4% intr, 93.3% idle
+CPU1 states:  6.2% user,  0.0% nice,  4.3% sys,  0.3% spin,  0.0% intr, 89.1% idle
+Memory: Real: 272M/1765M act/tot Free: 2149M Cache: 664M Swap: 0K/2690M
+  PID USERNAME PRI NICE  SIZE   RES STATE     WAIT      TIME    CPU COMMAND
+35080 tester     2    0   10M   27M sleep/1   kqread    0:00  0.00% xfwm4
+--- vmstat
+ r   s   avm     fre  flt  re  pi  po  fr  sr sd0 sd1  int   sys   cs us sy id
+ 0 203  271M   2148M 11672   0   0   0   0   0 946   0  674 12963 2050  4  5 91
+--- memory by sysctl (pages and page size)
+4252233728 4096 
+--- processes of the session and their resident size (kB, sum counts shared pages more than once)
+tester processes: 31 resident sum kB: 476832
+all processes: 76 resident sum kB: 623500
+R-2 begin at 1797257640
+cpu seconds before: tester 3.33, all processes 3.97
+ procs    memory       page                    disks    traps          cpu
+ r   s   avm     fre  flt  re  pi  po  fr  sr sd0 sd1  int   sys   cs us sy id
+ 0 203  271M   2147M 11711   0   0   0   0   0 946   0  674 12991 2053  4  5 91
+ 0 203  271M   2147M  421   0   0   0   0   0   0   0    0   267   45  0  0 100
+ 4 200  271M   2147M  413   0   0   0   0   0   0   0    0   260   43  0  0 100
+ 0 203  271M   2147M  414   0   0   0   0   0   0   0    0   270   41  0  0 100
+ 0 191  255M   2157M  424   0   0   0   0   0   0   0    0   289   44  0  0 100
+ 0 191  255M   2157M  406   0   0   0   0   0   0   0    0   259   38  0  0 100
+ 0 191  255M   2157M  421   0   0   0   0   0   0   0    0   267   39  0  0 100
+ 0 191  255M   2157M  405   0   0   0   0   0   0   0    0   259   38  0  0 100
+ 0 191  255M   2157M  420   0   0   0   0   0   0   0    0   264   39  0  0 100
+ 0 191  255M   2156M 1023   0   0   0   0   0   0   0    0   335   48  0  0 100
+ 0 191  255M   2156M  412   0   0   0   0   0   0   0    1   265   41  0  0 100
+cpu seconds after: tester 3.46, all processes 4.59
+R-2 end at 1797258242
+--- the processes with the most processor time since their start, at the end
+  0:00.60  0.0 /usr/X11R6/bin/X :0 vt05 -auth /etc/X11/xenodm/authdir/authfiles
+  0:00.51  0.0 xfwm4
+  0:00.34  0.0 xfdesktop
+  0:00.30  0.0 xfce4-session
+  0:00.29  0.0 xfce4-panel
+  0:00.28  0.0 sh /root/rig/agent15.sh
+  0:00.20  0.0 xfsettingsd
+  0:00.19  0.0 /bin/sh /home/tester/.rig/launcher.sh
+  0:00.18  0.0 /usr/local/lib/xfce4/panel/wrapper-2.0 /usr/local/lib/xfce4/pane
+  0:00.17  0.0 xfce4-screensaver
+  0:00.15  0.0 /usr/local/lib/xfce4/panel/wrapper-2.0 /usr/local/lib/xfce4/pane
+  0:00.14  0.0 /usr/local/lib/xfce4/panel/wrapper-2.0 /usr/local/lib/xfce4/pane
+--- the screen lock at the end
+The screensaver is active
+The screensaver is not inhibited
+=== run measure end
+RIGFILE out 9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa job-status
+archive of the results written to /dev/rsd1c
+=== job end 0
+RIGSIGNAL job-end 0

@@ -1,0 +1,68 @@
+components found after 0 s
+owner of the name:    string ":1.20"
+=== trial 0: no setting changed
+settings of the service now:
+/log-max-size-enabled  true
+/notification-log      true
+the type of each property in the user file:
+4:  <property name="notification-log" type="empty"/>
+5:  <property name="log-max-size-enabled" type="bool" value="true"/>
+notify-send status: 0
+rows in the log: 0
+=== trial 1: /log-level and /log-level-apps created with the type uint (values 1 and 0)
+create /log-level uint 1: status 0
+create /log-level-apps uint 0: status 0
+settings of the service now:
+/applications/known_applications  [notify-send]
+/log-level                        1
+/log-level-apps                   0
+/log-max-size-enabled             true
+/notification-log                 true
+the type of each property in the user file:
+4:  <property name="notification-log" type="empty"/>
+5:  <property name="log-max-size-enabled" type="bool" value="true"/>
+notify-send status: 0
+rows in the log after trial 1: 0
+=== trial 2: /do-not-disturb true, the log level removed (its default)
+remove /log-level: status 0
+remove /log-level-apps: status 0
+create /do-not-disturb bool true: status 0
+settings of the service now:
+/applications/known_applications  [notify-send]
+/do-not-disturb                   true
+/log-max-size-enabled             true
+/notification-log                 true
+the type of each property in the user file:
+4:  <property name="notification-log" type="empty"/>
+5:  <property name="log-max-size-enabled" type="bool" value="true"/>
+11:  <property name="log-level" type="uint" value="1"/>
+12:  <property name="log-level-apps" type="uint" value="0"/>
+notify-send status: 0
+rows in the log after trial 2: 1
+do-not-disturb false again: status 0
+=== trial 3: a second observer, the interface of the service on the session bus
+--- gdbus introspect of the name org.freedesktop.Notifications (recursive)
+status 0; lines:      130
+--- methods, signals and properties named in it
+node / {
+  node /org {
+    node /org/freedesktop {
+      node /org/freedesktop/Notifications {
+        interface org.freedesktop.DBus.Properties {
+        interface org.freedesktop.DBus.Introspectable {
+        interface org.freedesktop.DBus.Peer {
+        interface org.xfce.Notifyd {
+        interface org.freedesktop.Notifications {
+    node /org/xfce {
+      node /org/xfce/Notifyd {
+        interface org.freedesktop.DBus.Properties {
+        interface org.freedesktop.DBus.Introspectable {
+        interface org.freedesktop.DBus.Peer {
+        interface org.xfce.Notifyd {
+        interface org.xfce.Notifyd.Log {
+--- the methods without arguments that get, list or count (called as they are)
+--- the directory of the log, with any -wal file
+total 40
+-rw-r--r--  1 tester  tester  20480 Dec 14 15:45 log.sqlite
+rows in the log at the end of trial 3: 1
+--- the end of the test

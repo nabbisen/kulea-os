@@ -1,0 +1,12 @@
+/home/tester/.rig/in/t-tray.py:22: DeprecationWarning: Gtk.StatusIcon.new_from_icon_name is deprecated
+  icon = Gtk.StatusIcon.new_from_icon_name("dialog-information")
+/home/tester/.rig/in/t-tray.py:23: DeprecationWarning: Gtk.StatusIcon.set_tooltip_text is deprecated
+  icon.set_tooltip_text("VT-015 test status item")
+/home/tester/.rig/in/t-tray.py:24: DeprecationWarning: Gtk.StatusIcon.set_visible is deprecated
+  icon.set_visible(True)
+/home/tester/.rig/in/t-tray.py:30: DeprecationWarning: Gtk.StatusIcon.is_embedded is deprecated
+  f.write(f"{time.monotonic() - started:5.1f} s: embedded={icon.is_embedded()} "
+/home/tester/.rig/in/t-tray.py:31: DeprecationWarning: Gtk.StatusIcon.get_visible is deprecated
+  f"visible={icon.get_visible()} size={icon.get_size()}\n")
+/home/tester/.rig/in/t-tray.py:31: DeprecationWarning: Gtk.StatusIcon.get_size is deprecated
+  f"visible={icon.get_visible()} size={icon.get_size()}\n")

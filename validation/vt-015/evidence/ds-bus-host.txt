@@ -1,0 +1,118 @@
+     0.0s  QEMU started: 30-guest.sh RUNDIR DISK snapshot transfer
+    25.2s  signal of the guest: start-complete
+    25.2s  signal of the guest: job-received
+    25.2s  the checksums of all files of the job agree
+    27.2s  signal of the guest: job-start
+    28.2s  signal of the job: login-shown
+    28.2s  event RTC_CHANGE {"offset": 0, "qom-path": "/machine/unattached/device[4]/rtc"}
+    28.2s  event NIC_RX_FILTER_CHANGED {"path": "/machine/peripheral-anon/device[3]/virtio-backend"}
+    38.3s  display unchanged since 28.2s: login window of xenodm
+    38.3s  display captured: login-window.png
+    38.3s  keys: 'tester\n'
+    55.4s  keys: '(password of tester)'
+    55.4s  pause detected (SIGCONT): 0.0 s since the poll before, not counted
+    61.9s  answer to the job: login-shown
+    61.9s  signal of the guest: signed-in tester
+    78.0s  signal of the job: capture-panel
+    78.0s  display captured: panel.png
+    78.0s  answer to the job: capture-panel
+    82.0s  signal of the job: capture-before-change
+    82.0s  display captured: before-change.png
+    82.0s  answer to the job: capture-before-change
+    89.0s  signal of the job: capture-after-change
+    89.0s  display captured: after-change.png
+    89.0s  answer to the job: capture-after-change
+    93.0s  signal of the job: capture-notification
+    93.0s  display captured: notification.png
+    93.0s  answer to the job: capture-notification
+   272.9s  pause detected (SIGCONT): 171.9 s since the poll before, not counted
+   277.9s  signal of the job: capture-after-expiry
+   277.9s  display captured: after-expiry.png
+   277.9s  answer to the job: capture-after-expiry
+   298.2s  pause detected (SIGCONT): 17.3 s since the poll before, not counted
+   328.5s  pause detected (SIGCONT): 22.3 s since the poll before, not counted
+   350.8s  pause detected (SIGCONT): 15.2 s since the poll before, not counted
+   368.8s  signal of the job: capture-persistent
+   368.8s  display captured: persistent.png
+   368.8s  answer to the job: capture-persistent
+   372.8s  signal of the job: capture-mixer-1
+   372.8s  display captured: mixer-1.png
+   372.8s  answer to the job: capture-mixer-1
+   374.8s  signal of the job: close-menu-mixer-1
+   374.8s  keys: esc
+   377.3s  answer to the job: close-menu-mixer-1
+   381.3s  signal of the job: capture-mixer-2
+   381.3s  display captured: mixer-2.png
+   381.3s  answer to the job: capture-mixer-2
+   383.3s  signal of the job: close-menu-mixer-2
+   383.3s  keys: esc
+   385.8s  answer to the job: close-menu-mixer-2
+   389.8s  signal of the job: capture-mixer-3
+   389.8s  display captured: mixer-3.png
+   389.8s  answer to the job: capture-mixer-3
+   391.8s  signal of the job: close-menu-mixer-3
+   391.8s  keys: esc
+   394.3s  answer to the job: close-menu-mixer-3
+   398.3s  signal of the job: capture-mixer-4
+   398.3s  display captured: mixer-4.png
+   398.3s  answer to the job: capture-mixer-4
+   400.3s  signal of the job: close-menu-mixer-4
+   400.3s  keys: esc
+   402.8s  answer to the job: close-menu-mixer-4
+   406.8s  signal of the job: capture-mixer-7
+   406.8s  display captured: mixer-7.png
+   406.8s  answer to the job: capture-mixer-7
+   408.8s  signal of the job: close-menu-mixer-7
+   408.8s  keys: esc
+   411.3s  answer to the job: close-menu-mixer-7
+   418.3s  signal of the job: wake-lock
+   418.3s  keys: shift
+   421.8s  answer to the job: wake-lock
+   689.4s  pause detected (SIGCONT): 266.6 s since the poll before, not counted
+   689.4s  signal of the job: capture-locked
+   689.5s  display captured: locked.png
+   689.5s  answer to the job: capture-locked
+   691.5s  signal of the job: unlock-wrong
+   691.5s  keys: '(password at the screen lock)'
+   697.6s  answer to the job: unlock-wrong
+   698.6s  pause detected (gap between polls): 5.1 s since the poll before, not counted
+   705.6s  signal of the job: capture-still-locked
+   705.7s  display captured: still-locked.png
+   705.7s  answer to the job: capture-still-locked
+   707.7s  signal of the job: unlock-right
+   707.7s  keys: '(password at the screen lock)'
+  1323.5s  answer to the job: unlock-right
+  1324.5s  pause detected (SIGCONT): 615.4 s since the poll before, not counted
+  1330.5s  signal of the job: capture-unlocked
+  1330.5s  display captured: unlocked.png
+  1330.5s  answer to the job: capture-unlocked
+  1340.5s  signal of the job: capture-tray
+  1340.5s  display captured: tray.png
+  1340.5s  answer to the job: capture-tray
+  6918.2s  pause detected (SIGCONT): 5557.7 s since the poll before, not counted
+  6924.2s  signal of the job: capture-menu-1
+  6924.3s  display captured: menu-1.png
+  6924.3s  answer to the job: capture-menu-1
+  6926.3s  signal of the job: close-menu-1
+  6926.3s  keys: esc
+  6928.8s  answer to the job: close-menu-1
+  6941.5s  pause detected (SIGCONT): 5.7 s since the poll before, not counted
+  6954.5s  signal of the job: capture-menu-2
+  6954.5s  display captured: menu-2.png
+  6954.5s  answer to the job: capture-menu-2
+  6956.5s  signal of the job: close-menu-2
+  6956.5s  keys: esc
+  6959.0s  answer to the job: close-menu-2
+  6986.0s  pause detected (SIGCONT): 12.0 s since the poll before, not counted
+  6991.0s  signal of the job: capture-menu-3
+  6991.0s  display captured: menu-3.png
+  6991.0s  answer to the job: capture-menu-3
+  6993.0s  signal of the job: close-menu-3
+  6993.0s  keys: esc
+  6998.2s  answer to the job: close-menu-3
+  6999.2s  pause detected (SIGCONT): 6.1 s since the poll before, not counted
+  7044.2s  event POWERDOWN {}
+  7069.0s  pause detected (SIGCONT): 15.7 s since the poll before, not counted
+  7070.2s  event RTC_CHANGE {"offset": -6684, "qom-path": "/machine/unattached/device[4]/rtc"}
+  7070.7s  event SHUTDOWN {"guest": true, "reason": "guest-shutdown"}
+  7070.9s  QEMU ended

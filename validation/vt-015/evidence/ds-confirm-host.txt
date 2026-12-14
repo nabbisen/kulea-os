@@ -1,0 +1,45 @@
+     0.0s  QEMU started: 30-guest.sh RUNDIR DISK snapshot transfer
+    25.2s  signal of the guest: start-complete
+    25.2s  signal of the guest: job-received
+    25.2s  the checksums of all files of the job agree
+    27.2s  signal of the guest: job-start
+    27.2s  signal of the job: login-shown
+    27.2s  event RTC_CHANGE {"offset": 0, "qom-path": "/machine/unattached/device[4]/rtc"}
+    27.2s  event NIC_RX_FILTER_CHANGED {"path": "/machine/peripheral-anon/device[3]/virtio-backend"}
+    37.3s  display unchanged since 27.2s: login window of xenodm
+    37.3s  display captured: login-window.png
+    37.3s  keys: 'tester\n'
+    39.8s  keys: '(password of tester)'
+    46.3s  answer to the job: login-shown
+    46.3s  signal of the guest: signed-in tester
+    64.3s  signal of the job: panel-click-bell-1
+    64.3s  pointer: 1015,14 button left x1
+    65.7s  answer to the job: panel-click-bell-1
+    67.7s  signal of the job: capture-bell-defaults
+    67.7s  display captured: bell-defaults.png
+    67.7s  answer to the job: capture-bell-defaults
+    69.7s  signal of the job: close-menu-bell-1
+    69.7s  keys: esc
+    72.2s  answer to the job: close-menu-bell-1
+    83.2s  signal of the job: panel-click-bell-2
+    83.2s  pointer: 1015,14 button left x1
+    84.6s  answer to the job: panel-click-bell-2
+    88.6s  signal of the job: capture-bell-dnd-a
+    88.6s  display captured: bell-dnd-a.png
+    88.6s  answer to the job: capture-bell-dnd-a
+    90.6s  signal of the job: close-menu-bell-2
+    90.6s  keys: esc
+    93.1s  answer to the job: close-menu-bell-2
+    97.1s  signal of the job: panel-click-bell-3
+    97.1s  pointer: 1015,14 button left x1
+    98.5s  answer to the job: panel-click-bell-3
+   102.5s  signal of the job: capture-bell-dnd-b
+   102.5s  display captured: bell-dnd-b.png
+   102.5s  answer to the job: capture-bell-dnd-b
+   104.5s  signal of the job: close-menu-bell-3
+   104.5s  keys: esc
+   107.0s  answer to the job: close-menu-bell-3
+   118.0s  event POWERDOWN {}
+   130.9s  event RTC_CHANGE {"offset": -2, "qom-path": "/machine/unattached/device[4]/rtc"}
+   131.4s  event SHUTDOWN {"guest": true, "reason": "guest-shutdown"}
+   131.5s  QEMU ended

@@ -1,0 +1,28 @@
+=== run confirm begin
+fresh_home tester: autostart 
+RIGSIGNAL test login-shown
+RIGSIGNAL signed-in tester
+ack of the host: login-shown (after 20 s): 1
+session ready after 0 s (the launcher of the session wrote ~/.rig/ready)
+test t-confirm.sh started through the launcher of the session
+RIGSIGNAL test panel-click-bell
+ack of the host: panel-click-bell (after 3 s): 1
+RIGSIGNAL test capture-bell-defaults
+ack of the host: capture-bell-defaults (after 1 s): 1
+RIGSIGNAL test close-menu-bell-1
+ack of the host: close-menu-bell-1 (after 3 s): 1
+RIGSIGNAL test capture-bell-dnd
+ack of the host: capture-bell-dnd (after 1 s): 1
+RIGSIGNAL test close-menu-bell-2
+ack of the host: close-menu-bell-2 (after 3 s): 1
+status of the test: 0 after 42 s
+--- log of the test
+=== run confirm end
+RIGFILE out 59b653620477d5ddfb02d450d27e1257689584d8938f757cddfcc089edd1dff7 bell-defaults.txt
+RIGFILE out 59b653620477d5ddfb02d450d27e1257689584d8938f757cddfcc089edd1dff7 bell-dnd.txt
+RIGFILE out f9be591862c91d9be0520243b8cd3581971bf544428dbeee49654b4d167b1696 confirm.txt
+RIGFILE out 9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa job-status
+RIGFILE out e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855 test.log
+archive of the results written to /dev/rsd1c
+=== job end 0
+RIGSIGNAL job-end 0

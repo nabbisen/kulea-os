@@ -1,0 +1,31 @@
+components found after 0 s
+=== step 1: a notification with the defaults
+rows in the log: 0
+org.xfce.Notifyd.Log.HasUnread:
+(false,)
+org.xfce.Notifyd.Log.GetAppIdCounts:
+(@a{su} {},)
+org.xfce.Notifyd.Log.List '' 10 false:
+(@a(sxssssssa(ss)ib) [],)
+the plugin of the panel (a click of the pointer on the bell), what it shows:
+=== step 2: /do-not-disturb true, nothing else set
+create /do-not-disturb bool true: status 0
+/applications/known_applications  [notify-send]
+/do-not-disturb                   true
+/log-max-size-enabled             true
+/notification-log                 true
+notify-send status: 0
+rows in the log: 1
+  row ['b753362e-ea78-4d1f-9b17-6d3c129d0aa6', '1797263457290503', 'UTC', 'notify-send', 'None', 'None', 'VT-015 confirm 2', 'do-not-disturb true', 'None', '10000', '0']
+org.xfce.Notifyd.Log.HasUnread:
+(true,)
+org.xfce.Notifyd.Log.GetAppIdCounts:
+({'notify-send': uint32 1},)
+org.xfce.Notifyd.Log.List '' 10 false:
+([('b753362e-ea78-4d1f-9b17-6d3c129d0aa6', int64 1797263457290503, 'UTC', 'notify-send', '', '', 'VT-015 confirm 2', 'do-not-disturb true', @a(ss) [], 10000, false)],)
+the plugin of the panel (a click of the pointer on the bell), what it shows; two attempts, because in the first run of this test the second click was not made: the job answers a signal name once per run, and both clicks had the same name; each click has its own name now:
+=== step 3: /do-not-disturb false
+do-not-disturb false: status 0
+rows in the log: 1
+  row ['b753362e-ea78-4d1f-9b17-6d3c129d0aa6', '1797263457290503', 'UTC', 'notify-send', 'None', 'None', 'VT-015 confirm 2', 'do-not-disturb true', 'None', '10000', '1']
+--- the end of the test

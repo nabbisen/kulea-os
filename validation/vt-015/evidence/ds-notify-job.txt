@@ -1,0 +1,22 @@
+=== run notify begin
+fresh_home tester: autostart 
+--- the package of the service
+xfce4-notifyd-0.9.7p0 Xfce4 notification daemon
+RIGSIGNAL test login-shown
+RIGSIGNAL signed-in tester
+ack of the host: login-shown (after 19 s): 1
+session ready after 0 s (the launcher of the session wrote ~/.rig/ready)
+test t-notify.sh started through the launcher of the session
+status of the test: 0 after 35 s
+--- log of the test
+--- the log file after the test, as root reads it
+total 40
+-rw-r--r--  1 tester  tester  20480 Dec 14 15:45 log.sqlite
+=== run notify end
+RIGFILE out 9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa job-status
+RIGFILE out 12123c20b4c2207717fd6cf1e2e7cd9da5bcf907fd4fc5e2be31b8023b797a1b notify-introspect.txt
+RIGFILE out fe5bf1414a6b137e424f63c7e2daf691b2b70d1f0aa144a7b3d53c5f27654997 notify.txt
+RIGFILE out e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855 test.log
+archive of the results written to /dev/rsd1c
+=== job end 0
+RIGSIGNAL job-end 0

@@ -1,0 +1,44 @@
+components found after 0 s
+XDG_CONFIG_DIRS=/etc/kulea/xdg:/usr/local/share/kulea/xdg:/etc/xdg
+=== trial 1: file type association (mimeapps.list)
+with the profile:
+Default application for “text/html”: org.xfce.mousepad.desktop
+Registered applications:
+	firefox-esr.desktop
+control (XDG_CONFIG_DIRS=/etc/xdg):
+Default application for “text/html”: firefox-esr.desktop
+Registered applications:
+	firefox-esr.desktop
+another type that the file does not name (text/plain), with the profile:
+Default application for “text/plain”: org.xfce.mousepad.desktop
+=== trial 2: preferred application (helpers.rc)
+control first (XDG_CONFIG_DIRS=/etc/xdg): exo-open --launch TerminalEmulator
+PCRE2 library was built without JIT support
+
+processes after the control: 40868 xfce4-terminal  (before:        0)
+with the profile: exo-open --launch TerminalEmulator
+processes after the trial:  3443 xterm 
+=== trial 3: keyboard shortcut (the channel xfce4-keyboard-shortcuts)
+logger -t kulea-shortcut pressed
+the key is pressed by the host (Ctrl+Alt+K) at 1797263609
+the mark is read from the system log by the job of root, after the test
+=== trial 4: merge or replace
+properties of xsettings that only /etc/xdg holds (the profile's file names Net/ThemeName and Gtk/FontName only):
+xsettings /Net/IconThemeName = Adwaita 
+xsettings /Net/DoubleClickTime = 400 
+xsettings /Net/CursorBlink = true 
+xsettings /Xft/DPI = 96 
+xsettings /Gtk/MenuImages = true 
+xsettings /Net/ThemeName = Greybird 
+xsettings /Gtk/FontName = Sans 12 
+properties of xfce4-keyboard-shortcuts that only /etc/xdg holds (the profile's file names one key):
+xfce4-keyboard-shortcuts /commands/default/<Alt>F1 = xfce4-popup-applicationsmenu 
+xfce4-keyboard-shortcuts /commands/default/<Primary><Alt>t = exo-open --launch TerminalEmulator 
+xfce4-keyboard-shortcuts /commands/default/<Primary><Alt>l = xflock4 
+xfce4-keyboard-shortcuts /xfwm4/default/<Alt>Insert = add_workspace_key 
+xfce4-keyboard-shortcuts /commands/default/<Primary><Alt>k = logger -t kulea-shortcut pressed 
+what a GTK 3 program sees (gtk-query-settings): the icon theme that only /etc/xdg names, the theme that the profile names:
+                gtk-icon-theme-name: "Adwaita"
+                     gtk-theme-name: "Greybird"
+                        gtk-xft-dpi: 98304
+--- the end of the test

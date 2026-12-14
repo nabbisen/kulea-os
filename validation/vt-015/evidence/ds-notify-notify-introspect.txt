@@ -1,0 +1,130 @@
+node / {
+  node /org {
+    node /org/freedesktop {
+      node /org/freedesktop/Notifications {
+        interface org.freedesktop.DBus.Properties {
+          methods:
+            Get(in  s interface_name,
+                in  s property_name,
+                out v value);
+            GetAll(in  s interface_name,
+                   out a{sv} properties);
+            Set(in  s interface_name,
+                in  s property_name,
+                in  v value);
+          signals:
+            PropertiesChanged(s interface_name,
+                              a{sv} changed_properties,
+                              as invalidated_properties);
+          properties:
+        };
+        interface org.freedesktop.DBus.Introspectable {
+          methods:
+            Introspect(out s xml_data);
+          signals:
+          properties:
+        };
+        interface org.freedesktop.DBus.Peer {
+          methods:
+            Ping();
+            GetMachineId(out s machine_uuid);
+          signals:
+          properties:
+        };
+        interface org.xfce.Notifyd {
+          methods:
+            @org.freedesktop.DBus.Deprecated("true")
+            Quit();
+          signals:
+          properties:
+        };
+        interface org.freedesktop.Notifications {
+          methods:
+            GetCapabilities(out as capabilities);
+            Notify(in  s app_name,
+                   in  u replaces_id,
+                   in  s app_icon,
+                   in  s summary,
+                   in  s body,
+                   in  as actions,
+                   in  a{sv} hints,
+                   in  i expire_timeout,
+                   out u id);
+            CloseNotification(in  u id);
+            GetServerInformation(out s name,
+                                 out s vendor,
+                                 out s version,
+                                 out s spec_version);
+          signals:
+            NotificationClosed(u id,
+                               u reason);
+            ActionInvoked(u id,
+                          s action_key);
+          properties:
+        };
+      };
+    };
+    node /org/xfce {
+      node /org/xfce/Notifyd {
+        interface org.freedesktop.DBus.Properties {
+          methods:
+            Get(in  s interface_name,
+                in  s property_name,
+                out v value);
+            GetAll(in  s interface_name,
+                   out a{sv} properties);
+            Set(in  s interface_name,
+                in  s property_name,
+                in  v value);
+          signals:
+            PropertiesChanged(s interface_name,
+                              a{sv} changed_properties,
+                              as invalidated_properties);
+          properties:
+        };
+        interface org.freedesktop.DBus.Introspectable {
+          methods:
+            Introspect(out s xml_data);
+          signals:
+          properties:
+        };
+        interface org.freedesktop.DBus.Peer {
+          methods:
+            Ping();
+            GetMachineId(out s machine_uuid);
+          signals:
+          properties:
+        };
+        interface org.xfce.Notifyd {
+          methods:
+            Quit();
+          signals:
+          properties:
+        };
+        interface org.xfce.Notifyd.Log {
+          methods:
+            Get(in  s id,
+                out (sxssssssa(ss)ib) entry);
+            List(in  s start_after_id,
+                 in  u count,
+                 in  b only_unread,
+                 out a(sxssssssa(ss)ib) entries);
+            HasUnread(out b has_unread);
+            GetAppIdCounts(out a{su} app_id_counts);
+            MarkRead(in  as ids);
+            MarkAllRead();
+            Delete(in  as ids);
+            Truncate(in  u entries_to_keep);
+            Clear();
+          signals:
+            RowAdded(s id);
+            RowChanged(s id);
+            RowDeleted(s id);
+            Truncated(u n_entries_kept);
+            Cleared();
+          properties:
+        };
+      };
+    };
+  };
+};

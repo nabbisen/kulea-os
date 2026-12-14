@@ -1,0 +1,78 @@
+=== guest-services begin
+--- /etc/rc.conf.local before
+sshd_flags=NO
+xenodm_flags=-config /etc/kulea/xenodm/xenodm-config
+--- rcctl ls on, before
+check_quotas
+cron
+dhcpleased
+library_aslr
+ntpd
+pf
+pflogd
+resolvd
+slaacd
+smtpd
+sndiod
+syslogd
+xenodm
+--- rcctl get messagebus apmd, before
+messagebus_class=daemon
+messagebus_execdir=
+messagebus_flags=NO
+messagebus_logger=
+messagebus_rtable=0
+messagebus_timeout=30
+messagebus_user=root
+apmd_class=daemon
+apmd_execdir=
+apmd_flags=NO
+apmd_logger=
+apmd_rtable=0
+apmd_timeout=30
+apmd_user=root
+--- the rc.d scripts that start them
+ls: /usr/local/etc/rc.d: No such file or directory
+-r-xr-xr-x  1 root  wheel  137 Oct  7 04:39 /etc/rc.d/apmd
+-rwxr-xr-x  1 root  bin    172 Oct  5 22:07 /etc/rc.d/messagebus
+--- /etc/rc.conf.local after
+apmd_flags=
+pkg_scripts=messagebus
+sshd_flags=NO
+xenodm_flags=-config /etc/kulea/xenodm/xenodm-config
+--- rcctl get messagebus apmd, after
+messagebus_class=daemon
+messagebus_execdir=
+messagebus_flags=
+messagebus_logger=
+messagebus_rtable=0
+messagebus_timeout=30
+messagebus_user=root
+apmd_class=daemon
+apmd_execdir=
+apmd_flags=
+apmd_logger=
+apmd_rtable=0
+apmd_timeout=30
+apmd_user=root
+--- rcctl ls on, after
+apmd
+check_quotas
+cron
+dhcpleased
+library_aslr
+messagebus
+ntpd
+pf
+pflogd
+resolvd
+slaacd
+smtpd
+sndiod
+syslogd
+xenodm
+=== guest-services end 0
+RIGFILE out 9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa job-status
+archive of the results written to /dev/rsd1c
+=== job end 0
+RIGSIGNAL job-end 0
