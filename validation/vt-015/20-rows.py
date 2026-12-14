@@ -214,7 +214,7 @@ MORE_ACTIONS = {
 CONFIRM_ACTIONS = {
     "login-shown*": login_shown,
     "close-menu*": close_menu,
-    "panel-click-bell": pointer((1015, 14, "left", 1)),
+    "panel-click-bell*": pointer((1015, 14, "left", 1)),
 }
 
 # runs that always unpack the profile of the working tree in their snapshot

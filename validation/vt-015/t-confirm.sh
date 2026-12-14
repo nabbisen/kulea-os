@@ -50,7 +50,7 @@ sleep 6
 say "rows in the log: $(rows)"
 logcalls
 say "the plugin of the panel (a click of the pointer on the bell), what it shows:"
-hostcall panel-click-bell
+hostcall panel-click-bell-1
 hostcall capture-bell-defaults
 "$py" "$HOME/.rig/in/t-dialog.py" "$out/bell-defaults.txt" >>"$R" 2>&1
 hostcall close-menu-bell-1
@@ -65,11 +65,18 @@ say "notify-send status: $?"
 sleep 6
 say "rows in the log: $(rows)"
 logcalls
-say "the plugin of the panel (a click of the pointer on the bell), what it shows:"
-hostcall panel-click-bell
-hostcall capture-bell-dnd
-"$py" "$HOME/.rig/in/t-dialog.py" "$out/bell-dnd.txt" >>"$R" 2>&1
+say "the plugin of the panel (a click of the pointer on the bell), what it shows; two attempts, because in the first run of this test the second click was not made: the job answers a signal name once per run, and both clicks had the same name; each click has its own name now:"
+hostcall panel-click-bell-2
+sleep 2
+hostcall capture-bell-dnd-a
+"$py" "$HOME/.rig/in/t-dialog.py" "$out/bell-dnd-a.txt" >>"$R" 2>&1
 hostcall close-menu-bell-2
+sleep 2
+hostcall panel-click-bell-3
+sleep 2
+hostcall capture-bell-dnd-b
+"$py" "$HOME/.rig/in/t-dialog.py" "$out/bell-dnd-b.txt" >>"$R" 2>&1
+hostcall close-menu-bell-3
 
 say "=== step 3: /do-not-disturb false"
 xfconf-query -c xfce4-notifyd -p /do-not-disturb -s false >>"$R" 2>&1
