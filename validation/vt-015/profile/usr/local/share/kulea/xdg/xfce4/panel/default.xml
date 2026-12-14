@@ -4,8 +4,9 @@
      Prototype of VT-015. One panel: application menu, window list, workspace
      switcher, status tray, notification plugin, volume control, keyboard
      layout indicator, power indicator, clock, and the session menu. The
-     entries of variant A for Suspend and Hibernate are the launcher before
-     the session menu (KOS-ARC-04, section 5.1). -->
+     entries of variant A for Suspend and Hibernate are two launcher buttons
+     before the session menu: the Xfce menu of the session cannot take entries
+     of another program (KOS-ARC-04, section 5.1; finding of VT-015). -->
 <channel name="xfce4-panel" version="1.0">
   <property name="configver" type="int" value="2"/>
   <property name="panels" type="array">
@@ -29,6 +30,7 @@
         <value type="int" value="10"/>
         <value type="int" value="11"/>
         <value type="int" value="12"/>
+        <value type="int" value="13"/>
       </property>
     </property>
   </property>
@@ -55,9 +57,13 @@
     <property name="plugin-11" type="string" value="launcher">
       <property name="items" type="array">
         <value type="string" value="/usr/local/share/applications/kulea-session-suspend.desktop"/>
+      </property>
+    </property>
+    <property name="plugin-12" type="string" value="launcher">
+      <property name="items" type="array">
         <value type="string" value="/usr/local/share/applications/kulea-session-hibernate.desktop"/>
       </property>
     </property>
-    <property name="plugin-12" type="string" value="actions"/>
+    <property name="plugin-13" type="string" value="actions"/>
   </property>
 </channel>
