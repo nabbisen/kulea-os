@@ -46,9 +46,16 @@ OUT = re.compile(r"^RIGFILE out ([0-9a-f]{64}) (\S+)\s*$", re.M)
 SKIP_CAPTURES = ("after-key-control.png", "login-shown-control.png")
 
 
+# a line that holds a clock rate of the processor is the clock rate of the
+# host (apm(8) prints it as the performance adjustment mode): not copied
+CLOCK = re.compile(r"[0-9.]+ ?[MG]Hz", re.I)
+
+
 def clean(data):
     text = data.decode("utf-8", errors="replace").replace("\r", "")
-    return CONTROL.sub("", ESCAPE.sub("", text))
+    text = CONTROL.sub("", ESCAPE.sub("", text))
+    return "\n".join("(line not copied: it holds a clock rate of the host)" if CLOCK.search(l) else l
+                     for l in text.split("\n"))
 
 
 def write(path, text):

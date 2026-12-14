@@ -208,6 +208,15 @@ MORE_ACTIONS = {
     "press-shortcut": lambda c: press(c.guest, "ctrl", "alt", "k"),
 }
 
+# Part B, the repeat of V-3 (run "confirm"): the bell of the notification plugin
+# in the panel (position seen in the capture audio-volume-popup.png: the bell is
+# left of the volume control)
+CONFIRM_ACTIONS = {
+    "login-shown*": login_shown,
+    "close-menu*": close_menu,
+    "panel-click-bell": pointer((1015, 14, "left", 1)),
+}
+
 # runs that always unpack the profile of the working tree in their snapshot
 # (the added files of the profile are not in the recorded state): the label
 # is not changed, and the record states it
@@ -236,6 +245,8 @@ RUNS = {
     "bus": ("job-bus.sh", ["t-session.sh", "t-atspi.py", "t-tray.py", "t-mixer.py", "t-bus.sh"], flow_session, SESSION_ACTIONS, 1800),
     # part B: the three trials of the log of notifications
     "notify": ("job-notify.sh", ["t-notify.sh"], flow_session, {}, 900),
+    # part B: the repeat of V-3 with the setting of trial 2, the plugin as the observer
+    "confirm": ("job-confirm.sh", ["t-confirm.sh", "t-dialog.py"], flow_session, CONFIRM_ACTIONS, 900),
     # part C: the added defaults of the profile (overlay of the working tree)
     "more": ("job-more.sh", ["t-more.sh"], flow_session, MORE_ACTIONS, 900),
     "peek": ("job-peek.sh", [], None, {}, 600),
