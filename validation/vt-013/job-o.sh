@@ -3,7 +3,9 @@
 # "Log Out". Root job (agent). The file case names the run:
 #   member-shutdown   tester a member of _shutdown: the entry Shut Down
 #   member-restart    the same: Restart of the dialog "Log Out"
-#   nonmember         tester not a member: both, one after the other
+#   nonmember         tester not a member: Shut Down, then Restart if the
+#                     guest is still up and the session is still there
+#   nonmember-restart the same account: Restart of the dialog "Log Out" alone
 # The snapshot records what carries each request: the monitor of the system
 # bus, a list of the processes every 0.2 s, process accounting, and the logs.
 # When the guest powers off or restarts, the host starts it again in the same
@@ -37,7 +39,7 @@ if [ -f $D/stage2 ]; then
 fi
 
 echo "=== run o begin ($case_)"
-if [ "$case_" != nonmember ]; then
+if [ "${case_#nonmember}" = "$case_" ]; then
 	usermod -G wheel,_shutdown tester
 	echo "usermod: tester added to _shutdown (snapshot only), status $?"
 fi

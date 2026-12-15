@@ -283,6 +283,16 @@ def flow_account(user):
 ALWAYS_AT = (724, 202)
 CLOSE_AT = (1043, 661)
 BELL_AT = (1015, 14)
+# the arrow of the one launcher of row M-3 (capture of the run m23x)
+LAUNCHER_ARROW_AT = (1247, 14)
+
+
+def move(g, x, y):
+    """The pointer is moved to (x, y); no button."""
+    g.log(f"pointer: {x},{y} moved")
+    g.command("input-send-event", events=[
+        {"type": "abs", "data": {"axis": "x", "value": round(x * 32767 / 1359)}},
+        {"type": "abs", "data": {"axis": "y", "value": round(y * 32767 / 767)}}])
 
 
 def switch_user(c):
@@ -291,6 +301,9 @@ def switch_user(c):
     g = c.guest
     click(*ACTIONS_AT)(c)
     time.sleep(1)
+    move(g, *MENU_SWITCH_AT)
+    time.sleep(1)
+    g.capture(c.current + "-menu.png")
     click(*MENU_SWITCH_AT)(c)
     g.log(f"MOMENT {c.current}: Switch User clicked")
     for seconds in (2, 8, 20):
@@ -316,10 +329,11 @@ RUNS = {
        for case in ("wheel", "shutdown", "tester2")},
     **{f"o-{case}": ("job-o.sh", [("case", case), ("t-case", case), "t-o.sh", "t-buttons.py"], flow_session,
                      O_ACTIONS, 1500, ["snapshot", "keep"])
-       for case in ("member-shutdown", "member-restart", "nonmember")},
+       for case in ("member-shutdown", "member-restart", "nonmember", "nonmember-restart")},
     "m1": ("job-m1.sh", ["t-m1.sh"], flow_session, dict(COMMON, **{"try-switch": switch_user}), 900, ["snapshot"]),
     "m23": ("job-m23.sh", ["t-m23.sh", "test-m23/default.xml"], flow_session, dict(COMMON, **{
-        "open-actions": click(*ACTIONS_AT), "close-menu*": escape}), 900, ["snapshot"]),
+        "open-actions": click(*ACTIONS_AT), "open-launcher": click(*LAUNCHER_ARROW_AT),
+        "close-menu*": escape}), 900, ["snapshot"]),
     "n1": ("job-n1.sh", ["t-n1.sh", ("../vt-015/t-dialog.py", "t-dialog.py")], flow_session, dict(COMMON, **{
         "click-logtab": click(*LOGTAB_AT), "click-logcombo": click(*LOGCOMBO_AT), "click-always": click(*ALWAYS_AT),
         "click-close": click(*CLOSE_AT), "panel-click-bell": click(*BELL_AT), "close-menu*": escape}),

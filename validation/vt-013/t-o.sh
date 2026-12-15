@@ -29,7 +29,7 @@ case $case_ in
 member-shutdown)
 	sync
 	hostcall go-shutdown ;;
-member-restart)
+member-restart | nonmember-restart)
 	sync
 	hostcall go-restart ;;
 nonmember)
