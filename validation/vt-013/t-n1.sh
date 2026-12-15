@@ -55,8 +55,14 @@ say "the file of the user:"
 grep -E "log" "$HOME/.config/xfce4/xfconf/xfce-perchannel-xml/xfce4-notifyd.xml" >>"$R" 2>&1
 say "rows in the log before the notification: $(rows)"
 
+# the time in seconds with a fraction, and a wait until a time after t0
+now() { "$py" -c 'import time; print("%.1f" % time.time())'; }
+until_t0() { "$py" -c "import time; time.sleep(max(0, $t0 + $1 - time.time()))"; }
+since_t0() { "$py" -c "import time; print('%.1f' % (time.time() - $t0))"; }
+
 windows >"$out/w0"
 say "$(date '+%T') notify-send (default period of the popup)"
+t0=$(now)
 notify-send "VT-013 N-1" "a displayed notification" >>"$R" 2>&1
 say "status $?"
 sleep 1
@@ -70,10 +76,11 @@ for w in $(comm -13 "$out/w0" "$out/w1"); do
 	popup="$popup $w"
 done
 say "windows of the popup:$popup"
-sleep 3
-hostcall capture-n1-popup
-sleep 2
-say "$(date '+%T') rows 6 s after the notification: $(rows)"
+until_t0 3
+# the capture is asked for and not waited for: the reading keeps its time
+touch "$out/signal-capture-n1-popup"
+until_t0 6
+say "$(date '+%T') rows $(since_t0) s after the notification: $(rows)"
 logcalls
 n=0
 while [ "$n" -lt 240 ]; do
@@ -84,6 +91,7 @@ while [ "$n" -lt 240 ]; do
 	n=$((n + 1))
 done
 say "$(date '+%T') the windows of the popup are gone (after $n further readings of 0.5 s; left:$left)"
+say "the popup was gone $(since_t0) s after the notification"
 sleep 15
 say "$(date '+%T') rows 15 s after the popup closed: $(rows)"
 logcalls
