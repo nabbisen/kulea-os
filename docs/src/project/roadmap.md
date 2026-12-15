@@ -3,9 +3,9 @@
 | Field | Value |
 |---|---|
 | Document ID | KOS-PMG-01 |
-| Version | 1.0.0 |
+| Version | 1.0.1 |
 | Status | Approved by the project owner on 2026-12-08 |
-| Date | 2026-12-08 |
+| Date | 2026-12-15 |
 
 ## 1. Purpose
 
@@ -15,7 +15,7 @@ The roadmap is a proposal. The project owner decides the roadmap, the milestones
 
 ## 2. Planning rules
 
-1. **Order and evidence, not dates.** The roadmap fixes the order of phases and the evidence that ends each phase. It contains no calendar dates. The project owner sets dates after Phase 1, when the validation results and the size of the team are known.
+1. **Order and evidence, not dates.** The roadmap fixes the order of phases and the evidence that ends each phase. It contains no calendar dates. The schedule is kept in `ROADMAP.md` at the top of the repository: the target windows, the release units, and the release cycle, each authorized by the project owner. A target window is a plan and ends no phase (rule 2). Target windows for the phases after Phase 1 are set when the validation results and the size of the team are known.
 2. **A phase ends on evidence.** A phase is complete when its exit evidence exists and the decisions of its gate are made. Elapsed time does not end a phase.
 3. **The external clock is the OpenBSD release cycle.** OpenBSD publishes a release approximately every six months (PC-16). Application security updates for a release end when the next release is published (PC-4). The roadmap is therefore planned around release adoptions, not around a fixed feature schedule.
 4. **Development follows the newest OpenBSD release.** From Phase 2, every OpenBSD release that is published during development is adopted by the development line under the baseline adoption procedure ([KOS-ARC-02](../architecture/openbsd-integration.md), section 5). The time each adoption takes is recorded. These adoptions are the rehearsals for the release alignment objective ([KOS-OPS-01](../operations/build-release.md), section 3).

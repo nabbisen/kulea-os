@@ -3,9 +3,9 @@
 | Field | Value |
 |---|---|
 | Document ID | KOS-REF-03 |
-| Version | 1.0.0 |
+| Version | 1.0.1 |
 | Status | Approved by the project owner on 2026-12-08 |
-| Date | 2026-12-08 |
+| Date | 2026-12-15 |
 
 ## 1. Purpose
 
@@ -36,6 +36,8 @@ Documents use a three-part version, `MAJOR.MINOR.PATCH`.
 - `0.y.z` identifies a proposed baseline that the project owner has not yet approved.
 - `1.0.0` identifies the first approved baseline of a document.
 - A change to a requirement statement, a decision, or a specified interface increments MINOR. An editorial correction increments PATCH. The project owner decides MAJOR increments.
+
+The version of a document is not the version of the project. The project has one version, which identifies a published state of the documents, of the validation records and, later, of the software. `ROADMAP.md` at the top of the repository defines it, together with [ADR-0026](../adr/0026-versioning-and-release-identification.md) for releases. `CHANGELOG.md` lists the versions of the project with the documents that each changed.
 
 ### 2.3 Status values
 

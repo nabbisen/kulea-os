@@ -1,12 +1,26 @@
 # Changelog
 
-This file records the changes of the kulea OS project: releases, once they exist, and changes of the documentation baseline in `docs/src`.
+This file records the changes of the kulea OS project, version by version. A version identifies one published state of the project: the documents in `docs/src`, the validation records and, later, the software. [`ROADMAP.md`](ROADMAP.md), section 2, defines the versions.
 
 No kulea OS software has been released.
 
-## Documentation baseline
+The versions 0.2.0 to 0.8.0 were published under the numbers 1.0.0 to 1.0.6 of the documentation baseline. Their headings name both numbers. A number in parentheses after the identifier of a document, as in "KOS-ARC-04 (1.0.4)", is the version of that document and not a version of the project.
 
-### 1.0.6 (2026-12-15)
+## Versions
+
+### 0.9.0 (2026-12-15)
+
+The schedule of the project and its version scheme, authorized by the project owner on 2026-12-15. No requirement is changed. The text of one proposed decision, ADR-0026, is changed, and its status stays Proposed.
+
+- [`ROADMAP.md`](ROADMAP.md) is added: the position of the project, the versions and the release units, the release cycle, and target windows for the themes of Phase 1. A target window is a plan and ends no phase.
+- The project has one version, with MAJOR 0 during development. The versions that were published as 1.0.0 to 1.0.6 of the documentation baseline are the versions 0.2.0 to 0.8.0. The versions of the single documents are not changed.
+- ADR-0026, section 6, rule 6, and section 7, item 6: until the first development preview, a version of MAJOR 0 identifies a published state of the project without software, and MINOR increases by one with each. The first development preview takes the next MINOR number and no longer starts at 0.1.0. From then on the rules of the ADR apply as before.
+- KOS-PMG-01 (1.0.1), section 2, rule 1: the schedule is kept in `ROADMAP.md`. The rule no longer states that dates are set only after Phase 1.
+- KOS-REF-03 (1.0.1), section 2.2: the version of a document is not the version of the project.
+- `docs/src/index.md`: the row of the documentation baseline names the version of the project.
+- `README.md` and `rfcs/README.md` point to `ROADMAP.md`.
+
+### 0.8.0 (2026-12-15), published as 1.0.6
 
 Changes after validation task VT-015, which ran the Xfce profile of the documents in a guest of the test rig (`validation/vt-015/record.md`). They are made under RFC 003, section 14, with the approval of the project owner. No requirement and no decision is changed. The statements on the session menu and on the log of notifications are not changed yet: they wait for VT-013.
 
@@ -16,7 +30,7 @@ Changes after validation task VT-015, which ran the Xfce profile of the document
 - KOS-SEC-03 (1.0.2), section 2.3: the programs with the set-user-ID or set-group-ID bit that the packages add, and what the policy and rule files of the packages grant without authentication.
 - ADR-0008, ADR-0009, ADR-0011, ADR-0016, ADR-0030: the header records the result. The condition of ADR-0009 stays open for the log of notifications.
 
-### 1.0.5 (2026-12-14)
+### 0.7.0 (2026-12-14), published as 1.0.5
 
 Changes after an addition to validation task VT-032, which observed a `vmd(8)` guest of OpenBSD 8.0 inside a guest of the test rig (`validation/vt-032/record.md`, section 6.24). They are made under RFC 003, section 14, with the approval of the project owner. No requirement and no decision is changed.
 
@@ -24,7 +38,7 @@ Changes after an addition to validation task VT-032, which observed a `vmd(8)` g
 - KOS-OPS-02 (1.0.2), section 2.2: the same statement for the job environment of the lane.
 - ADR-0019: the header records the addition.
 
-### 1.0.4 (2026-12-12)
+### 0.6.0 (2026-12-12), published as 1.0.4
 
 Corrections after an addition to validation task VT-039, which searched in OpenBSD 8.0 the 26 absences that the documents take from searches of whole trees (`validation/vt-039/record.md`, section 10). 24 hold, and 2 do not. They are made under RFC 001, section 14, with the approval of the project owner. No requirement and no decision is changed.
 
@@ -34,7 +48,7 @@ Corrections after an addition to validation task VT-039, which searched in OpenB
 - KOS-ARC-04 (1.0.3): the number of Cinnamon components that are absent from the ports tree is dropped, because no source names them.
 - KOS-REF-02 (1.0.2): the entries S-SRC-TREE and S-PORTS-TREE state the absences that were searched, with the terms.
 
-### 1.0.3 (2026-12-12)
+### 0.5.0 (2026-12-12), published as 1.0.3
 
 Changes after validation tasks VT-032, which established the test rig and a build host on OpenBSD 8.0, and VT-044, which completed the base conformance test (`validation/vt-032/record.md`, sections 9 and 10; `validation/vt-044/record.md`, section 9). They are made under RFC 001, section 14, and RFC 002, section 14, with the approval of the project owner. The statement of no requirement is changed. Six acceptance items change, and one rule for the hosts that build is made stricter.
 
@@ -50,7 +64,7 @@ Changes after validation tasks VT-032, which established the test rig and a buil
 - KOS-PMG-04 (1.0.2): the exit evidence of VT-044 names both parts of the test.
 - ADR-0001 and ADR-0019: the headers record the results of VT-044 and VT-032.
 
-### 1.0.2 (2026-12-10)
+### 0.4.0 (2026-12-10), published as 1.0.2
 
 Changes after validation task VT-027, which established the base conformance test on OpenBSD 8.0 (`validation/vt-027/record.md`, section 9). They are made under RFC 001, section 14, with the approval of the project owner. The text of no requirement and no decision is changed. The table that NFR-CMP-001 refers to for its exception has two more rows.
 
@@ -58,7 +72,7 @@ Changes after validation task VT-027, which established the base conformance tes
 - KOS-PMG-04 (1.0.1): validation task VT-044 is added, the classification of the installed objects that no file set contains. It joins the first group of Phase 1.
 - ADR-0001: the header records the result of VT-027.
 
-### 1.0.1 (2026-12-09)
+### 0.3.0 (2026-12-09), published as 1.0.1
 
 Corrections of facts after validation task VT-039, which checked the facts taken from OpenBSD development trees against the OpenBSD 8.0 release (`validation/vt-039/record.md`, section 9). They are made under RFC 001, section 14. No requirement and no decision is changed.
 
@@ -72,7 +86,7 @@ Corrections of facts after validation task VT-039, which checked the facts taken
 - ADR-0010, ADR-0011: one packaged greeter is described as listing X11 and Wayland sessions; no port documents the configuration.
 - ADR-0016, KOS-SEC-03 (1.0.1): the sound servers in the ports tree of OpenBSD 8.0, and the result of VT-039 for the video device nodes: only root can open them.
 
-### 1.0.0 (2026-12-08)
+### 0.2.0 (2026-12-08), published as 1.0.0
 
 - The project owner approved the documentation baseline: 37 documents and 32 Architecture Decision Records.
 - The project owner accepted the eight decisions of gate G0: ADR-0001, ADR-0002, ADR-0003, ADR-0004, ADR-0009 (on condition of validation task VT-015), ADR-0022, ADR-0023, and ADR-0027. The other 24 decisions have the status Proposed. KOS-PMG-02, section 5.5, lists the decisions with their conditions.

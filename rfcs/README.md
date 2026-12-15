@@ -44,7 +44,7 @@ RFC 000 leaves the content of an RFC to each project. These are the conventions 
 
 ## Planned work
 
-The work below follows from the roadmap, [KOS-PMG-01](../docs/src/project/roadmap.md), and has no RFC yet. A number is assigned when an RFC is created. The order is the order of KOS-PMG-04, section 4.
+The work below follows from the roadmap, [KOS-PMG-01](../docs/src/project/roadmap.md), and has no RFC yet. Its target windows are in [`ROADMAP.md`](../ROADMAP.md), section 4. A number is assigned when an RFC is created. The order is the order of KOS-PMG-04, section 4.
 
 | Phase | Theme | Covers |
 |---|---|---|

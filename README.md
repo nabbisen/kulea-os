@@ -7,7 +7,7 @@ kulea OS is a general-purpose desktop operating system distribution built on Ope
 | | |
 |---|---|
 | Documentation | [`docs/src/index.md`](docs/src/index.md), built as a book with [mdBook](https://rust-lang.github.io/mdBook/): `mdbook build docs` |
-| Roadmap | [`docs/src/project/roadmap.md`](docs/src/project/roadmap.md) |
+| Roadmap | [`ROADMAP.md`](ROADMAP.md): the schedule, the versions, and the release cycle. The phases and the milestones: [`docs/src/project/roadmap.md`](docs/src/project/roadmap.md) |
 | Decisions | [`docs/src/project/decisions.md`](docs/src/project/decisions.md) |
 | Planned work | [`rfcs/`](rfcs/README.md) |
 | Changes | [`CHANGELOG.md`](CHANGELOG.md) |

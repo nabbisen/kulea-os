@@ -8,7 +8,7 @@ This book is the documentation baseline of the project. It specifies the product
 
 | Item | State |
 |---|---|
-| Documentation baseline | Version 1.0.6. The project owner approved version 1.0.0 on 2026-12-08. Version 1.0.1 corrects facts after validation task VT-039. Version 1.0.2 completes the mechanisms of the base conformance test after validation task VT-027 and adds validation task VT-044. Version 1.0.3 records the results of validation tasks VT-032 and VT-044. Version 1.0.4 corrects statements on absences after an addition to VT-039. Version 1.0.5 records the observations of `vmd(8)` that were added to VT-032. Version 1.0.6 records the results of validation task VT-015. |
+| Documentation baseline | Version 0.9.0 of the project. The project owner approved the baseline on 2026-12-08, as version 0.2.0. The versions 0.3.0 to 0.8.0 record the results of the validation tasks VT-039, VT-027, VT-044, VT-032, and VT-015. Version 0.9.0 adds the schedule of the project and its version scheme. `ROADMAP.md` at the top of the repository defines the versions, and `CHANGELOG.md` lists the changes of each. |
 | Date | 2026-12-12 |
 | Baseline OpenBSD release | OpenBSD 8.0 |
 | Architecture decisions | 32 Architecture Decision Records: 8 Accepted, 24 Proposed |
