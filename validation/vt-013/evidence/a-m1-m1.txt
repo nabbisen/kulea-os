@@ -1,0 +1,4 @@
+00:44:06 before: locker: The screensaver is inactive
+tester   /usr/local/lib/xfce4/panel/wrapper-2.0 /usr/local/lib/xfce4/panel/plugins/libxkb.so 8 18874379 xkb Keyboard Layouts Keyboard layouts setup an
+tester   xfce4-screensaver
+00:44:32 after the click on Switch User: locker: xfce4-screensaver-Message: 00:44:32.675: Failed to get session bus: Could not connect: No such file or directory

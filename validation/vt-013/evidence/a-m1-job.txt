@@ -1,0 +1,24 @@
+=== run m1 begin
+fresh_home tester: autostart 
+RIGSIGNAL test login-shown
+RIGSIGNAL signed-in tester
+ack of the host: login-shown (after 19 s): 1
+session ready after 0 s (the launcher of the session wrote ~/.rig/ready)
+test t-m1.sh started through the launcher of the session
+RIGSIGNAL test try-switch
+ack of the host: try-switch (after 22 s): 1
+status of the test: 0 after 34 s
+--- log of the test
+--- after: the session processes, the X servers, and ConsoleKit2 (Tue Dec 15 00:44:32 UTC 2026)
+20348     1 root     Tue Dec 15 00:43:12 2026     /usr/X11R6/bin/xenodm -config /etc/kulea/xenodm/xenodm-config
+ 4399 20348 _x11     Tue Dec 15 00:43:12 2026     /usr/X11R6/bin/X :0 vt05 -auth /etc/X11/xenodm/authdir/authfiles/A:0-jw3BBO (Xorg)
+87205  4399 root     Tue Dec 15 00:43:12 2026     X: [priv] (Xorg)
+67223 20348 root     Tue Dec 15 00:44:12 2026     xenodm: :0 (xenodm)
+--- the log of the session and of the display manager
+=== run m1 end
+RIGFILE out 9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa job-status
+RIGFILE out 4ae5cb59fff5de0768a086a2b4b985cbf82225600cf066332002456ba30e1685 m1.txt
+RIGFILE out e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855 test.log
+archive of the results written to /dev/rsd1c
+=== job end 0
+RIGSIGNAL job-end 0

@@ -1,0 +1,6 @@
+the panel channel, the two plugins:
+/plugins/plugin-11               launcher
+/plugins/plugin-11/items         [17972955381.desktop,17972955382.desktop]
+/plugins/plugin-11/show-label    true
+/plugins/plugin-13               actions
+/plugins/plugin-13/items         [+lock-screen,-switch-user,+separator,-suspend,-hibernate,-hybrid-sleep,-separator,+shutdown,+restart,+separator,+logout,-logout-dialog]

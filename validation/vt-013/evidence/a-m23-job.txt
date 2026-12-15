@@ -1,0 +1,44 @@
+=== run m23 begin
+installed in the snapshot: SHA256 (/usr/local/share/kulea/xdg/xfce4/panel/default.xml) = 10611e779a1b751fb84eef17ba326c925c7b7134920445fdbfa58464516b095a
+--- the icons that the two entries name, and the themes that hold them
+/usr/local/share/applications/kulea-session-hibernate.desktop:Name=Hibernate
+/usr/local/share/applications/kulea-session-hibernate.desktop:Icon=system-hibernate
+/usr/local/share/applications/kulea-session-suspend.desktop:Name=Suspend
+/usr/local/share/applications/kulea-session-suspend.desktop:Icon=system-suspend
+system-hibernate: 
+system-suspend: 
+--- the icon theme of the profile
+--- icons of the installed themes whose names say suspend or hibernate
+hicolor xfsm-hibernate
+hicolor xfsm-suspend
+/usr/local/share/applications/kulea-session-suspend.desktop:Icon=xfsm-suspend
+/usr/local/share/applications/kulea-session-hibernate.desktop:Icon=xfsm-hibernate
+fresh_home tester: autostart 
+RIGSIGNAL test login-shown
+RIGSIGNAL signed-in tester
+ack of the host: login-shown (after 20 s): 1
+session ready after 0 s (the launcher of the session wrote ~/.rig/ready)
+test t-m23.sh started through the launcher of the session
+RIGSIGNAL test capture-m23-panel
+ack of the host: capture-m23-panel (after 1 s): 1
+RIGSIGNAL test open-actions
+ack of the host: open-actions (after 3 s): 1
+RIGSIGNAL test capture-m23-actions
+ack of the host: capture-m23-actions (after 1 s): 1
+RIGSIGNAL test close-menu-actions
+ack of the host: close-menu-actions (after 3 s): 1
+RIGSIGNAL test open-launcher
+ack of the host: open-launcher (after 3 s): 1
+RIGSIGNAL test capture-m23-launcher
+ack of the host: capture-m23-launcher (after 1 s): 1
+RIGSIGNAL test close-menu-launcher
+ack of the host: close-menu-launcher (after 3 s): 1
+status of the test: 0 after 40 s
+--- log of the test
+=== run m23 end
+RIGFILE out 9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa job-status
+RIGFILE out 15efbd1a3311c2ad4bfbcb2447ace6cc78981763b0776c18fa7487254ecd56c2 m23.txt
+RIGFILE out e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855 test.log
+archive of the results written to /dev/rsd1c
+=== job end 0
+RIGSIGNAL job-end 0

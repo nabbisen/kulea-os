@@ -1,0 +1,39 @@
+     0.0s  QEMU started: 30-guest.sh RUNDIR DISK snapshot keep transfer
+    25.2s  signal of the guest: start-complete
+    25.2s  signal of the guest: job-received
+    25.2s  the checksums of all files of the job agree
+    27.2s  signal of the guest: job-start
+    27.2s  signal of the job: login-shown
+    27.2s  event RTC_CHANGE {"offset": 0, "qom-path": "/machine/unattached/device[4]/rtc"}
+    27.2s  event NIC_RX_FILTER_CHANGED {"path": "/machine/peripheral-anon/device[3]/virtio-backend"}
+    37.3s  display unchanged since 27.2s: login window of xenodm
+    37.3s  display captured: login-window.png
+    37.3s  keys: 'tester\n'
+    39.8s  keys: '(password of tester)'
+    46.3s  answer to the job: login-shown
+    46.3s  signal of the guest: signed-in tester
+   126.7s  signal of the job: open-logout
+   126.7s  pointer: 1310,14 left click
+   129.4s  pointer: 1272,156 left click
+   136.1s  answer to the job: open-logout
+   140.1s  signal of the job: capture-o3-dialog
+   140.2s  display captured: o3-dialog.png
+   140.2s  answer to the job: capture-o3-dialog
+   142.2s  signal of the job: close-menu-logout
+   142.2s  keys: esc
+   144.7s  answer to the job: close-menu-logout
+   167.2s  signal of the job: go-restart
+   167.2s  pointer: 1310,14 left click
+   169.9s  pointer: 1272,156 left click
+   175.7s  display captured: go-restart-shown.png
+   175.7s  pointer: 678,348 left click
+   177.4s  MOMENT go-restart: the choice is clicked
+   531.1s  display captured: go-restart-after.png
+   531.1s  MOMENT go-restart: after 300 s the guest is still up (state running)
+   531.1s  answer to the job: go-restart
+   532.1s  event POWERDOWN {}
+   545.0s  event RTC_CHANGE {"offset": -108, "qom-path": "/machine/unattached/device[4]/rtc"}
+   545.6s  event SHUTDOWN {"guest": true, "reason": "guest-shutdown"}
+   545.6s  event STOP {}
+   545.6s  event SHUTDOWN {"guest": false, "reason": "host-qmp-quit"}
+   545.8s  QEMU ended
