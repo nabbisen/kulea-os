@@ -1,0 +1,36 @@
+00:52:35 the settings of the service before:
+/log-max-size-enabled  true
+/notification-log      true
+00:53:14 the settings of the service after the choice:
+/date-time-custom-format  %a %H:%M:%S
+/log-level                always
+/log-max-size-enabled     true
+/notification-log         true
+the file of the user:
+  <property name="notification-log" type="empty"/>
+  <property name="log-max-size-enabled" type="bool" value="true"/>
+  <property name="log-level" type="string" value="always"/>
+rows in the log before the notification: 0
+00:53:14 notify-send (default period of the popup)
+status 0
+windows of the popup: 0x2800003 0xc01f72
+00:53:20 rows 6.0 s after the notification: 1
+  row ['57fc9f43-232a-4684-b2b8-c2b4f8bf8917', '1797295994131661', 'UTC', 'notify-send', 'None', 'None', 'VT-013 N-1', 'a displayed notification', 'None', '10000', '0']
+org.xfce.Notifyd.Log.HasUnread:
+(true,)
+org.xfce.Notifyd.Log.GetAppIdCounts:
+({'notify-send': uint32 1},)
+org.xfce.Notifyd.Log.List '' 10 false:
+([('57fc9f43-232a-4684-b2b8-c2b4f8bf8917', int64 1797295994131661, 'UTC', 'notify-send', '', '', 'VT-013 N-1', 'a displayed notification', @a(ss) [], 10000, false)],)
+00:53:24 the windows of the popup are gone (after 9 further readings of 0.5 s; left:)
+the popup was gone 10.7 s after the notification
+00:53:39 rows 15 s after the popup closed: 1
+  row ['57fc9f43-232a-4684-b2b8-c2b4f8bf8917', '1797295994131661', 'UTC', 'notify-send', 'None', 'None', 'VT-013 N-1', 'a displayed notification', 'None', '10000', '0']
+org.xfce.Notifyd.Log.HasUnread:
+(true,)
+org.xfce.Notifyd.Log.GetAppIdCounts:
+({'notify-send': uint32 1},)
+org.xfce.Notifyd.Log.List '' 10 false:
+([('57fc9f43-232a-4684-b2b8-c2b4f8bf8917', int64 1797295994131661, 'UTC', 'notify-send', '', '', 'VT-013 N-1', 'a displayed notification', @a(ss) [], 10000, false)],)
+the plugin of the panel (a click on the bell), what it shows:
+00:53:52 the end of the test

@@ -89,6 +89,9 @@ def main():
     name = sys.argv[1]
     prefix = name.removeprefix("vt013-") + "-" if name.startswith("vt013-") else ""
     for run in sys.argv[2:]:
+        # row N-1 is an addition to VT-015: its evidence goes there
+        if run == "n1":
+            copier.EVIDENCE = os.path.join(os.path.dirname(HERE), "vt-015", "evidence")
         copier.copy_run(copier.runs_of(name, run)[-1], prefix + run)
     return 0
 
