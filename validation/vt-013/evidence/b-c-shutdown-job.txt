@@ -1,0 +1,81 @@
+=== run c begin (shutdown)
+usermod: tester added to _shutdown (snapshot only), status 0
+uid=1000(tester) gid=1000(tester) groups=1000(tester), 0(wheel), 118(_shutdown)
+--- the session start file of this guest
+XDG_CONFIG_DIRS=/etc/kulea/xdg:/usr/local/share/kulea/xdg:/etc/xdg
+export XDG_CONFIG_DIRS
+if [ -x /usr/local/bin/dbus-launch ] && [ -z "${DBUS_SESSION_BUS_ADDRESS:-}" ]
+then
+	eval `/usr/local/bin/dbus-launch --sh-syntax --exit-with-x11`
+fi
+exec /usr/local/bin/startxfce4 --with-ck-launch
+fresh_home tester: autostart 
+RIGSIGNAL test login-shown
+RIGSIGNAL signed-in tester
+ack of the host: login-shown (after 19 s): 1
+panel of the session of tester after 0 s
+=== C-1: the processes of the services, 30 s after the panel appeared (Mon Dec 14 23:38:25 UTC 2026)
+apmd cron dhcpleased messagebus ntpd pflogd resolvd slaacd smtpd sndiod syslogd xenodm 
+64241     1 _dbus    Mon Dec 14 23:37:31 2026     /usr/local/bin/dbus-daemon --system
+95210     1 root     Mon Dec 14 23:37:31 2026     /usr/sbin/apmd
+39368 63295 tester   Mon Dec 14 23:37:50 2026     ck-launch-session xfce4-session
+92279     1 tester   Mon Dec 14 23:37:50 2026     /usr/local/bin/dbus-daemon --syslog --fork --print-pid 5 --print-address 7 --session
+15070     1 root     Mon Dec 14 23:37:50 2026     /usr/local/sbin/console-kit-daemon
+92991     1 _polkitd Mon Dec 14 23:37:50 2026     /usr/local/lib/polkit-1/polkitd
+45878 39368 tester   Mon Dec 14 23:37:50 2026     xfce4-session
+19913 86148 tester   Mon Dec 14 23:37:50 2026     /usr/local/bin/dbus-daemon --config-file=/usr/local/share/defaults/at-spi2/accessibility.conf --nofork --print-address 1
+58067 45878 tester   Mon Dec 14 23:37:53 2026     /usr/X11R6/bin/xidle
+95240 45878 tester   Mon Dec 14 23:37:53 2026     xfce4-power-manager
+99627     1 root     Mon Dec 14 23:37:53 2026     /usr/local/libexec/upowerd
+--- ck-list-sessions (root)
+status 0,       18 lines
+Session1:
+	unix-user = '1000'
+	realname = 'Test Account'
+	seat = 'seat0'
+	session-type = 'unspecified'
+	session-class = 'user'
+	session-state = 'active'
+	session-service = 'unspecified'
+	active = TRUE
+	x11-display = ':0'
+	x11-display-device = '/dev/ttyC4'
+	display-device = ''
+	remote-host-name = ''
+	is-local = TRUE
+	on-since = '2026-12-14T23:37:50.180029Z'
+	login-session-id = ''
+	XDG_RUNTIME_DIR = '/tmp/run/user/1000'
+	VTNr = '5'
+--- XDG_SESSION_COOKIE in the environment of xfce4-session
+pid of xfce4-session of tester: 45878
+XDG_RUNTIME_DIR=/tmp/run/user/1000
+XDG_SESSION_COOKIE=(set)
+=== C-2: pkcheck of each action for the process of the session (Mon Dec 14 23:38:26 UTC 2026)
+shutdown org.freedesktop.consolekit.system.stop exit=0 polkit\56result=yes 
+shutdown org.freedesktop.consolekit.system.stop-multiple-users exit=0 polkit\56result=yes 
+shutdown org.freedesktop.consolekit.system.restart exit=0 polkit\56result=yes 
+shutdown org.freedesktop.consolekit.system.restart-multiple-users exit=0 polkit\56result=yes 
+shutdown org.freedesktop.consolekit.system.suspend exit=0 polkit\56result=yes 
+shutdown org.freedesktop.consolekit.system.suspend-multiple-users exit=0 polkit\56result=yes 
+shutdown org.freedesktop.consolekit.system.hibernate exit=0 polkit\56result=yes 
+shutdown org.freedesktop.consolekit.system.hibernate-multiple-users exit=0 polkit\56result=yes 
+shutdown org.freedesktop.consolekit.system.hybridsleep exit=0 polkit\56result=yes 
+shutdown org.freedesktop.consolekit.system.hybridsleep-multiple-users exit=0 polkit\56result=yes 
+shutdown org.xfce.session.xfsm-shutdown-helper exit=0  
+shutdown org.xfce.power.xfce4-pm-helper exit=0  
+shutdown org.xfce.power.backlight-helper exit=0  
+=== C-3: an authentication agent, and a request that needs authentication (Mon Dec 14 23:38:26 UTC 2026)
+--- processes whose line names an agent or polkit:
+root     sh /root/rig/agent15.sh
+_polkitd /usr/local/lib/polkit-1/polkitd
+tester   /usr/bin/ssh-agent -s
+tester   /usr/local/bin/gpg-agent --sh --daemon
+root     sh /root/rig/agent15.sh
+no action of this account answers that authentication is needed (exit 2)
+=== run c end
+RIGFILE out 9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa job-status
+RIGFILE out c1cece33834aeb45ae542fe1b1e300d41c07d9cd9247aac604eb898f32038c5c pkcheck-shutdown.txt
+archive of the results written to /dev/rsd1c
+=== job end 0
+RIGSIGNAL job-end 0

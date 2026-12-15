@@ -1,0 +1,13 @@
+wheel org.freedesktop.consolekit.system.stop exit=2 polkit\56result=auth_admin Authorization requires authentication and -u wasn't passed. 
+wheel org.freedesktop.consolekit.system.stop-multiple-users exit=2 polkit\56result=auth_admin Authorization requires authentication and -u wasn't passed. 
+wheel org.freedesktop.consolekit.system.restart exit=2 polkit\56result=auth_admin Authorization requires authentication and -u wasn't passed. 
+wheel org.freedesktop.consolekit.system.restart-multiple-users exit=2 polkit\56result=auth_admin Authorization requires authentication and -u wasn't passed. 
+wheel org.freedesktop.consolekit.system.suspend exit=0 polkit\56result=yes 
+wheel org.freedesktop.consolekit.system.suspend-multiple-users exit=0 polkit\56result=yes 
+wheel org.freedesktop.consolekit.system.hibernate exit=0 polkit\56result=yes 
+wheel org.freedesktop.consolekit.system.hibernate-multiple-users exit=0 polkit\56result=yes 
+wheel org.freedesktop.consolekit.system.hybridsleep exit=0 polkit\56result=yes 
+wheel org.freedesktop.consolekit.system.hybridsleep-multiple-users exit=0 polkit\56result=yes 
+wheel org.xfce.session.xfsm-shutdown-helper exit=0  
+wheel org.xfce.power.xfce4-pm-helper exit=0  
+wheel org.xfce.power.backlight-helper exit=0  

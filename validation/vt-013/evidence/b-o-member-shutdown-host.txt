@@ -1,0 +1,46 @@
+     0.0s  QEMU started: 30-guest.sh RUNDIR DISK snapshot keep transfer
+    25.2s  signal of the guest: start-complete
+    25.2s  signal of the guest: job-received
+    25.2s  the checksums of all files of the job agree
+    27.2s  signal of the guest: job-start
+    27.2s  signal of the job: login-shown
+    27.2s  event RTC_CHANGE {"offset": 0, "qom-path": "/machine/unattached/device[4]/rtc"}
+    27.2s  event NIC_RX_FILTER_CHANGED {"path": "/machine/peripheral-anon/device[3]/virtio-backend"}
+    37.4s  display unchanged since 27.2s: login window of xenodm
+    37.4s  display captured: login-window.png
+    37.4s  keys: 'tester\n'
+    40.0s  keys: '(password of tester)'
+    46.4s  answer to the job: login-shown
+    46.4s  signal of the guest: signed-in tester
+   151.3s  signal of the job: open-logout
+   151.3s  pointer: 1310,14 left click
+   215.1s  pointer: 1272,156 left click
+   221.8s  answer to the job: open-logout
+   226.8s  signal of the job: capture-o3-dialog
+   226.8s  display captured: o3-dialog.png
+   226.8s  answer to the job: capture-o3-dialog
+   229.8s  signal of the job: close-menu-logout
+   229.8s  keys: esc
+   325.3s  answer to the job: close-menu-logout
+   330.3s  signal of the job: go-shutdown
+   330.3s  pointer: 1310,14 left click
+   333.0s  pointer: 1278,128 left click
+   338.7s  display captured: go-shutdown-shown.png
+   338.7s  pointer: 808,466 left click
+   340.4s  MOMENT go-shutdown: the choice is clicked
+   345.4s  event RTC_CHANGE {"offset": -224, "qom-path": "/machine/unattached/device[4]/rtc"}
+   345.9s  event SHUTDOWN {"guest": true, "reason": "guest-shutdown"}
+   345.9s  MOMENT go-shutdown: the guest powered off: {'guest': True, 'reason': 'guest-shutdown'}
+   345.9s  event STOP {}
+   345.9s  display captured: go-shutdown-off.png
+   423.4s  event RESET {"guest": false, "reason": "host-qmp-system-reset"}
+   423.4s  event RESUME {}
+   423.4s  MOMENT go-shutdown: reset and cont sent: the host starts the guest again
+   423.4s  answer to the job: go-shutdown
+   466.7s  event RTC_CHANGE {"offset": -225, "qom-path": "/machine/unattached/device[4]/rtc"}
+   466.7s  event POWERDOWN {}
+   479.9s  event RTC_CHANGE {"offset": -225, "qom-path": "/machine/unattached/device[4]/rtc"}
+   480.4s  event SHUTDOWN {"guest": true, "reason": "guest-shutdown"}
+   480.4s  event STOP {}
+   480.4s  event SHUTDOWN {"guest": false, "reason": "host-qmp-quit"}
+   480.5s  QEMU ended

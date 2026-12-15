@@ -1,0 +1,7 @@
+23:42:19 the session is up (case nonmember)
+O-3: the buttons of the dialog Log Out:
+23:42:43 Shut Down of the session menu
+23:43:27 after it: shutdown processes: 
+23:43:27 Restart of the dialog Log Out
+23:44:12 after it
+23:44:12 the end of the test

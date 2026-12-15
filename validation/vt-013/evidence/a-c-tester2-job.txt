@@ -1,0 +1,64 @@
+=== run c begin (tester2)
+uid=1001(tester2) gid=1001(tester2) groups=1001(tester2)
+--- the session start file of this guest
+XDG_CONFIG_DIRS=/etc/kulea/xdg:/usr/local/share/kulea/xdg:/etc/xdg
+export XDG_CONFIG_DIRS
+if [ -x /usr/local/bin/dbus-launch ] && [ -z "${DBUS_SESSION_BUS_ADDRESS:-}" ]
+then
+	eval `/usr/local/bin/dbus-launch --sh-syntax --exit-with-x11`
+fi
+exec /usr/local/bin/startxfce4
+RIGSIGNAL test login-shown
+RIGSIGNAL signed-in tester2
+ack of the host: login-shown (after 19 s): 1
+panel of the session of tester2 after 0 s
+=== C-1: the processes of the services, 30 s after the panel appeared (Mon Dec 14 23:34:26 UTC 2026)
+apmd cron dhcpleased messagebus ntpd pflogd resolvd slaacd smtpd sndiod syslogd xenodm 
+16073     1 _dbus    Mon Dec 14 23:33:32 2026     /usr/local/bin/dbus-daemon --system
+26161     1 root     Mon Dec 14 23:33:32 2026     /usr/sbin/apmd
+85072  5447 tester2  Mon Dec 14 23:33:51 2026     xfce4-session
+88756     1 tester2  Mon Dec 14 23:33:51 2026     /usr/local/bin/dbus-daemon --syslog --fork --print-pid 5 --print-address 7 --session
+68904  7340 tester2  Mon Dec 14 23:33:51 2026     /usr/local/bin/dbus-daemon --config-file=/usr/local/share/defaults/at-spi2/accessibility.conf --nofork --print-address 1
+ 1931     1 root     Mon Dec 14 23:33:51 2026     /usr/local/sbin/console-kit-daemon
+67348     1 _polkitd Mon Dec 14 23:33:51 2026     /usr/local/lib/polkit-1/polkitd
+85810 85072 tester2  Mon Dec 14 23:33:54 2026     /usr/X11R6/bin/xidle
+99556 85072 tester2  Mon Dec 14 23:33:54 2026     xfce4-power-manager
+82563     1 root     Mon Dec 14 23:33:54 2026     /usr/local/libexec/upowerd
+--- ck-list-sessions (root)
+status 0,        0 lines
+--- XDG_SESSION_COOKIE in the environment of xfce4-session
+pid of xfce4-session of tester2: 85072
+XDG_RUNTIME_DIR=/tmp/run/user/1001
+=== C-2: pkcheck of each action for the process of the session (Mon Dec 14 23:34:27 UTC 2026)
+tester2 org.freedesktop.consolekit.system.stop exit=2 polkit\56result=auth_admin Authorization requires authentication and -u wasn't passed. 
+tester2 org.freedesktop.consolekit.system.stop-multiple-users exit=2 polkit\56result=auth_admin Authorization requires authentication and -u wasn't passed. 
+tester2 org.freedesktop.consolekit.system.restart exit=2 polkit\56result=auth_admin Authorization requires authentication and -u wasn't passed. 
+tester2 org.freedesktop.consolekit.system.restart-multiple-users exit=2 polkit\56result=auth_admin Authorization requires authentication and -u wasn't passed. 
+tester2 org.freedesktop.consolekit.system.suspend exit=2 polkit\56result=auth_admin_keep polkit\56retains_authorization_after_challenge=1 Authorization requires authentication and -u wasn't passed. 
+tester2 org.freedesktop.consolekit.system.suspend-multiple-users exit=2 polkit\56result=auth_admin_keep polkit\56retains_authorization_after_challenge=1 Authorization requires authentication and -u wasn't passed. 
+tester2 org.freedesktop.consolekit.system.hibernate exit=2 polkit\56result=auth_admin_keep polkit\56retains_authorization_after_challenge=1 Authorization requires authentication and -u wasn't passed. 
+tester2 org.freedesktop.consolekit.system.hibernate-multiple-users exit=2 polkit\56result=auth_admin_keep polkit\56retains_authorization_after_challenge=1 Authorization requires authentication and -u wasn't passed. 
+tester2 org.freedesktop.consolekit.system.hybridsleep exit=2 polkit\56result=auth_admin_keep polkit\56retains_authorization_after_challenge=1 Authorization requires authentication and -u wasn't passed. 
+tester2 org.freedesktop.consolekit.system.hybridsleep-multiple-users exit=2 polkit\56result=auth_admin_keep polkit\56retains_authorization_after_challenge=1 Authorization requires authentication and -u wasn't passed. 
+tester2 org.xfce.session.xfsm-shutdown-helper exit=2 polkit\56result=auth_admin Authorization requires authentication and -u wasn't passed. 
+tester2 org.xfce.power.xfce4-pm-helper exit=2 polkit\56result=auth_admin Authorization requires authentication and -u wasn't passed. 
+tester2 org.xfce.power.backlight-helper exit=1 Not authorized. 
+=== C-3: an authentication agent, and a request that needs authentication (Mon Dec 14 23:34:27 UTC 2026)
+--- processes whose line names an agent or polkit:
+root     sh /root/rig/agent15.sh
+_polkitd /usr/local/lib/polkit-1/polkitd
+tester2  /usr/bin/ssh-agent -s
+tester2  /usr/local/bin/gpg-agent --sh --daemon
+root     sh /root/rig/agent15.sh
+--- pkcheck with the request for an agent (-u), action org.freedesktop.consolekit.system.stop, at most 20 s
+RIGSIGNAL test capture-c3
+ack of the host: capture-c3 (after 1 s): 1
+exit of pkcheck -u: 2
+polkit\56result=auth_admin
+Authorization requires authentication but no agent is available.
+=== run c end
+RIGFILE out 9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa job-status
+RIGFILE out 847276587eccd4263cb397389aba73771a8e06fa18f2864c34e1dbff7862403d pkcheck-tester2.txt
+archive of the results written to /dev/rsd1c
+=== job end 0
+RIGSIGNAL job-end 0

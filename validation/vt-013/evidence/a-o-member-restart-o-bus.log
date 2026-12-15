@@ -1,0 +1,537 @@
+(65 of 682 messages of the bus monitor kept: see 40-evidence.py)
+error time=1797292083.257779 sender=org.freedesktop.DBus -> destination=:1.1 error_name=org.freedesktop.DBus.Error.NameHasNoOwner reply_serial=3
+   string "Could not get owner of name 'org.freedesktop.ConsoleKit': no such name"
+error time=1797292083.294269 sender=org.freedesktop.DBus -> destination=:1.2 error_name=org.freedesktop.DBus.Error.NameHasNoOwner reply_serial=3
+   string "Could not get owner of name 'org.freedesktop.PolicyKit1': no such name"
+error time=1797292083.295069 sender=org.freedesktop.DBus -> destination=:1.2 error_name=org.freedesktop.DBus.Error.ServiceUnknown reply_serial=7
+   string "The name org.freedesktop.DBus was not provided by any .service files"
+error time=1797292086.879305 sender=:1.2 -> destination=:1.6 error_name=org.freedesktop.ConsoleKit.Manager.Error.General reply_serial=2
+   string "Unable to lookup session information for process '67917'"
+error time=1797292087.063972 sender=org.freedesktop.DBus -> destination=:1.5 error_name=org.freedesktop.DBus.Error.NameHasNoOwner reply_serial=4
+   string "Could not get owner of name 'org.freedesktop.UPower': no such name"
+error time=1797292087.146087 sender=org.freedesktop.DBus -> destination=:1.5 error_name=org.freedesktop.DBus.Error.NameHasNoOwner reply_serial=24
+   string "Could not get owner of name 'net.hadess.PowerProfiles': no such name"
+error time=1797292087.146395 sender=org.freedesktop.DBus -> destination=:1.5 error_name=org.freedesktop.DBus.Error.ServiceUnknown reply_serial=27
+   string "The name net.hadess.PowerProfiles was not provided by any .service files"
+error time=1797292087.146585 sender=org.freedesktop.DBus -> destination=:1.5 error_name=org.freedesktop.DBus.Error.NameHasNoOwner reply_serial=28
+   string "Could not get owner of name 'net.hadess.PowerProfiles': no such name"
+error time=1797292087.151966 sender=:1.7 -> destination=:1.5 error_name=org.freedesktop.DBus.Error.UnknownMethod reply_serial=31
+   string "Object does not exist at path “/org/freedesktop/UPower/KbdBacklight”"
+method call time=1797292087.313842 sender=:1.2 -> destination=:1.3 serial=29 path=/org/freedesktop/PolicyKit1/Authority; interface=org.freedesktop.PolicyKit1.Authority; member=CheckAuthorization
+   struct {
+      string "system-bus-name"
+      array [
+         dict entry(
+            string "name"
+            variant                string ":1.1"
+         )
+      ]
+   }
+   string "org.freedesktop.consolekit.system.stop"
+   array [
+   ]
+   uint32 0
+   string ""
+error time=1797292087.320931 sender=:1.2 -> destination=:1.3 error_name=org.freedesktop.ConsoleKit.Manager.Error.General reply_serial=11
+   string "Unable to lookup session information for process '57949'"
+method return time=1797292087.323663 sender=:1.3 -> destination=:1.2 serial=14 reply_serial=29
+   struct {
+      boolean false
+      boolean true
+      array [
+         dict entry(
+            string "polkit.result"
+            string "auth_admin"
+         )
+      ]
+   }
+method call time=1797292087.325285 sender=:1.2 -> destination=:1.3 serial=34 path=/org/freedesktop/PolicyKit1/Authority; interface=org.freedesktop.PolicyKit1.Authority; member=CheckAuthorization
+   struct {
+      string "system-bus-name"
+      array [
+         dict entry(
+            string "name"
+            variant                string ":1.1"
+         )
+      ]
+   }
+   string "org.freedesktop.consolekit.system.restart"
+   array [
+   ]
+   uint32 0
+   string ""
+error time=1797292087.328071 sender=:1.2 -> destination=:1.3 error_name=org.freedesktop.ConsoleKit.Manager.Error.General reply_serial=19
+   string "Unable to lookup session information for process '57949'"
+method return time=1797292087.329310 sender=:1.3 -> destination=:1.2 serial=22 reply_serial=34
+   struct {
+      boolean false
+      boolean true
+      array [
+         dict entry(
+            string "polkit.result"
+            string "auth_admin"
+         )
+      ]
+   }
+method call time=1797292087.330483 sender=:1.2 -> destination=:1.3 serial=39 path=/org/freedesktop/PolicyKit1/Authority; interface=org.freedesktop.PolicyKit1.Authority; member=CheckAuthorization
+   struct {
+      string "system-bus-name"
+      array [
+         dict entry(
+            string "name"
+            variant                string ":1.1"
+         )
+      ]
+   }
+   string "org.freedesktop.consolekit.system.suspend"
+   array [
+   ]
+   uint32 0
+   string ""
+error time=1797292087.333430 sender=:1.2 -> destination=:1.3 error_name=org.freedesktop.ConsoleKit.Manager.Error.General reply_serial=27
+   string "Unable to lookup session information for process '57949'"
+method return time=1797292087.334773 sender=:1.3 -> destination=:1.2 serial=30 reply_serial=39
+   struct {
+      boolean false
+      boolean true
+      array [
+         dict entry(
+            string "polkit.retains_authorization_after_challenge"
+            string "1"
+         )
+         dict entry(
+            string "polkit.result"
+            string "auth_admin_keep"
+         )
+      ]
+   }
+method call time=1797292087.335681 sender=:1.2 -> destination=:1.3 serial=44 path=/org/freedesktop/PolicyKit1/Authority; interface=org.freedesktop.PolicyKit1.Authority; member=CheckAuthorization
+   struct {
+      string "system-bus-name"
+      array [
+         dict entry(
+            string "name"
+            variant                string ":1.1"
+         )
+      ]
+   }
+   string "org.freedesktop.consolekit.system.hibernate"
+   array [
+   ]
+   uint32 0
+   string ""
+error time=1797292087.338463 sender=:1.2 -> destination=:1.3 error_name=org.freedesktop.ConsoleKit.Manager.Error.General reply_serial=35
+   string "Unable to lookup session information for process '57949'"
+method return time=1797292087.339865 sender=:1.3 -> destination=:1.2 serial=38 reply_serial=44
+   struct {
+      boolean false
+      boolean true
+      array [
+         dict entry(
+            string "polkit.retains_authorization_after_challenge"
+            string "1"
+         )
+         dict entry(
+            string "polkit.result"
+            string "auth_admin_keep"
+         )
+      ]
+   }
+error time=1797292087.638340 sender=org.freedesktop.DBus -> destination=:1.9 error_name=org.freedesktop.DBus.Error.ServiceUnknown reply_serial=2
+   string "The name org.freedesktop.Accounts was not provided by any .service files"
+method call time=1797292120.589971 sender=:1.2 -> destination=:1.3 serial=50 path=/org/freedesktop/PolicyKit1/Authority; interface=org.freedesktop.PolicyKit1.Authority; member=CheckAuthorization
+   struct {
+      string "system-bus-name"
+      array [
+         dict entry(
+            string "name"
+            variant                string ":1.1"
+         )
+      ]
+   }
+   string "org.freedesktop.consolekit.system.stop"
+   array [
+   ]
+   uint32 0
+   string ""
+error time=1797292120.592847 sender=:1.2 -> destination=:1.3 error_name=org.freedesktop.ConsoleKit.Manager.Error.General reply_serial=43
+   string "Unable to lookup session information for process '57949'"
+method return time=1797292120.594021 sender=:1.3 -> destination=:1.2 serial=46 reply_serial=50
+   struct {
+      boolean false
+      boolean true
+      array [
+         dict entry(
+            string "polkit.result"
+            string "auth_admin"
+         )
+      ]
+   }
+method call time=1797292120.595121 sender=:1.2 -> destination=:1.3 serial=55 path=/org/freedesktop/PolicyKit1/Authority; interface=org.freedesktop.PolicyKit1.Authority; member=CheckAuthorization
+   struct {
+      string "system-bus-name"
+      array [
+         dict entry(
+            string "name"
+            variant                string ":1.1"
+         )
+      ]
+   }
+   string "org.freedesktop.consolekit.system.restart"
+   array [
+   ]
+   uint32 0
+   string ""
+error time=1797292120.597825 sender=:1.2 -> destination=:1.3 error_name=org.freedesktop.ConsoleKit.Manager.Error.General reply_serial=51
+   string "Unable to lookup session information for process '57949'"
+method return time=1797292120.598930 sender=:1.3 -> destination=:1.2 serial=54 reply_serial=55
+   struct {
+      boolean false
+      boolean true
+      array [
+         dict entry(
+            string "polkit.result"
+            string "auth_admin"
+         )
+      ]
+   }
+method call time=1797292120.600101 sender=:1.2 -> destination=:1.3 serial=60 path=/org/freedesktop/PolicyKit1/Authority; interface=org.freedesktop.PolicyKit1.Authority; member=CheckAuthorization
+   struct {
+      string "system-bus-name"
+      array [
+         dict entry(
+            string "name"
+            variant                string ":1.1"
+         )
+      ]
+   }
+   string "org.freedesktop.consolekit.system.suspend"
+   array [
+   ]
+   uint32 0
+   string ""
+error time=1797292120.602813 sender=:1.2 -> destination=:1.3 error_name=org.freedesktop.ConsoleKit.Manager.Error.General reply_serial=59
+   string "Unable to lookup session information for process '57949'"
+method return time=1797292120.603979 sender=:1.3 -> destination=:1.2 serial=62 reply_serial=60
+   struct {
+      boolean false
+      boolean true
+      array [
+         dict entry(
+            string "polkit.retains_authorization_after_challenge"
+            string "1"
+         )
+         dict entry(
+            string "polkit.result"
+            string "auth_admin_keep"
+         )
+      ]
+   }
+method call time=1797292120.605184 sender=:1.2 -> destination=:1.3 serial=65 path=/org/freedesktop/PolicyKit1/Authority; interface=org.freedesktop.PolicyKit1.Authority; member=CheckAuthorization
+   struct {
+      string "system-bus-name"
+      array [
+         dict entry(
+            string "name"
+            variant                string ":1.1"
+         )
+      ]
+   }
+   string "org.freedesktop.consolekit.system.hibernate"
+   array [
+   ]
+   uint32 0
+   string ""
+error time=1797292120.607956 sender=:1.2 -> destination=:1.3 error_name=org.freedesktop.ConsoleKit.Manager.Error.General reply_serial=67
+   string "Unable to lookup session information for process '57949'"
+method return time=1797292120.609080 sender=:1.3 -> destination=:1.2 serial=70 reply_serial=65
+   struct {
+      boolean false
+      boolean true
+      array [
+         dict entry(
+            string "polkit.retains_authorization_after_challenge"
+            string "1"
+         )
+         dict entry(
+            string "polkit.result"
+            string "auth_admin_keep"
+         )
+      ]
+   }
+method call time=1797292123.305667 sender=:1.2 -> destination=:1.3 serial=71 path=/org/freedesktop/PolicyKit1/Authority; interface=org.freedesktop.PolicyKit1.Authority; member=CheckAuthorization
+   struct {
+      string "system-bus-name"
+      array [
+         dict entry(
+            string "name"
+            variant                string ":1.1"
+         )
+      ]
+   }
+   string "org.freedesktop.consolekit.system.restart"
+   array [
+   ]
+   uint32 0
+   string ""
+error time=1797292123.308554 sender=:1.2 -> destination=:1.3 error_name=org.freedesktop.ConsoleKit.Manager.Error.General reply_serial=75
+   string "Unable to lookup session information for process '57949'"
+method return time=1797292123.309820 sender=:1.3 -> destination=:1.2 serial=78 reply_serial=71
+   struct {
+      boolean false
+      boolean true
+      array [
+         dict entry(
+            string "polkit.result"
+            string "auth_admin"
+         )
+      ]
+   }
+method call time=1797292123.310623 sender=:1.2 -> destination=:1.3 serial=76 path=/org/freedesktop/PolicyKit1/Authority; interface=org.freedesktop.PolicyKit1.Authority; member=CheckAuthorization
+   struct {
+      string "system-bus-name"
+      array [
+         dict entry(
+            string "name"
+            variant                string ":1.1"
+         )
+      ]
+   }
+   string "org.freedesktop.consolekit.system.stop"
+   array [
+   ]
+   uint32 0
+   string ""
+error time=1797292123.313392 sender=:1.2 -> destination=:1.3 error_name=org.freedesktop.ConsoleKit.Manager.Error.General reply_serial=83
+   string "Unable to lookup session information for process '57949'"
+method return time=1797292123.314533 sender=:1.3 -> destination=:1.2 serial=86 reply_serial=76
+   struct {
+      boolean false
+      boolean true
+      array [
+         dict entry(
+            string "polkit.result"
+            string "auth_admin"
+         )
+      ]
+   }
+method call time=1797292123.315784 sender=:1.2 -> destination=:1.3 serial=81 path=/org/freedesktop/PolicyKit1/Authority; interface=org.freedesktop.PolicyKit1.Authority; member=CheckAuthorization
+   struct {
+      string "system-bus-name"
+      array [
+         dict entry(
+            string "name"
+            variant                string ":1.1"
+         )
+      ]
+   }
+   string "org.freedesktop.consolekit.system.suspend"
+   array [
+   ]
+   uint32 0
+   string ""
+error time=1797292123.318525 sender=:1.2 -> destination=:1.3 error_name=org.freedesktop.ConsoleKit.Manager.Error.General reply_serial=91
+   string "Unable to lookup session information for process '57949'"
+method return time=1797292123.319643 sender=:1.3 -> destination=:1.2 serial=94 reply_serial=81
+   struct {
+      boolean false
+      boolean true
+      array [
+         dict entry(
+            string "polkit.retains_authorization_after_challenge"
+            string "1"
+         )
+         dict entry(
+            string "polkit.result"
+            string "auth_admin_keep"
+         )
+      ]
+   }
+method call time=1797292123.320833 sender=:1.2 -> destination=:1.3 serial=86 path=/org/freedesktop/PolicyKit1/Authority; interface=org.freedesktop.PolicyKit1.Authority; member=CheckAuthorization
+   struct {
+      string "system-bus-name"
+      array [
+         dict entry(
+            string "name"
+            variant                string ":1.1"
+         )
+      ]
+   }
+   string "org.freedesktop.consolekit.system.hibernate"
+   array [
+   ]
+   uint32 0
+   string ""
+error time=1797292123.323502 sender=:1.2 -> destination=:1.3 error_name=org.freedesktop.ConsoleKit.Manager.Error.General reply_serial=99
+   string "Unable to lookup session information for process '57949'"
+method return time=1797292123.324603 sender=:1.3 -> destination=:1.2 serial=102 reply_serial=86
+   struct {
+      boolean false
+      boolean true
+      array [
+         dict entry(
+            string "polkit.retains_authorization_after_challenge"
+            string "1"
+         )
+         dict entry(
+            string "polkit.result"
+            string "auth_admin_keep"
+         )
+      ]
+   }
+method call time=1797292146.218288 sender=:1.2 -> destination=:1.3 serial=92 path=/org/freedesktop/PolicyKit1/Authority; interface=org.freedesktop.PolicyKit1.Authority; member=CheckAuthorization
+   struct {
+      string "system-bus-name"
+      array [
+         dict entry(
+            string "name"
+            variant                string ":1.1"
+         )
+      ]
+   }
+   string "org.freedesktop.consolekit.system.restart"
+   array [
+   ]
+   uint32 0
+   string ""
+error time=1797292146.221563 sender=:1.2 -> destination=:1.3 error_name=org.freedesktop.ConsoleKit.Manager.Error.General reply_serial=107
+   string "Unable to lookup session information for process '57949'"
+method return time=1797292146.222837 sender=:1.3 -> destination=:1.2 serial=110 reply_serial=92
+   struct {
+      boolean false
+      boolean true
+      array [
+         dict entry(
+            string "polkit.result"
+            string "auth_admin"
+         )
+      ]
+   }
+method call time=1797292146.223745 sender=:1.2 -> destination=:1.3 serial=97 path=/org/freedesktop/PolicyKit1/Authority; interface=org.freedesktop.PolicyKit1.Authority; member=CheckAuthorization
+   struct {
+      string "system-bus-name"
+      array [
+         dict entry(
+            string "name"
+            variant                string ":1.1"
+         )
+      ]
+   }
+   string "org.freedesktop.consolekit.system.stop"
+   array [
+   ]
+   uint32 0
+   string ""
+error time=1797292146.226912 sender=:1.2 -> destination=:1.3 error_name=org.freedesktop.ConsoleKit.Manager.Error.General reply_serial=115
+   string "Unable to lookup session information for process '57949'"
+method return time=1797292146.228191 sender=:1.3 -> destination=:1.2 serial=118 reply_serial=97
+   struct {
+      boolean false
+      boolean true
+      array [
+         dict entry(
+            string "polkit.result"
+            string "auth_admin"
+         )
+      ]
+   }
+method call time=1797292146.229013 sender=:1.2 -> destination=:1.3 serial=102 path=/org/freedesktop/PolicyKit1/Authority; interface=org.freedesktop.PolicyKit1.Authority; member=CheckAuthorization
+   struct {
+      string "system-bus-name"
+      array [
+         dict entry(
+            string "name"
+            variant                string ":1.1"
+         )
+      ]
+   }
+   string "org.freedesktop.consolekit.system.suspend"
+   array [
+   ]
+   uint32 0
+   string ""
+error time=1797292146.231884 sender=:1.2 -> destination=:1.3 error_name=org.freedesktop.ConsoleKit.Manager.Error.General reply_serial=123
+   string "Unable to lookup session information for process '57949'"
+method return time=1797292146.233161 sender=:1.3 -> destination=:1.2 serial=126 reply_serial=102
+   struct {
+      boolean false
+      boolean true
+      array [
+         dict entry(
+            string "polkit.retains_authorization_after_challenge"
+            string "1"
+         )
+         dict entry(
+            string "polkit.result"
+            string "auth_admin_keep"
+         )
+      ]
+   }
+method call time=1797292146.233991 sender=:1.2 -> destination=:1.3 serial=107 path=/org/freedesktop/PolicyKit1/Authority; interface=org.freedesktop.PolicyKit1.Authority; member=CheckAuthorization
+   struct {
+      string "system-bus-name"
+      array [
+         dict entry(
+            string "name"
+            variant                string ":1.1"
+         )
+      ]
+   }
+   string "org.freedesktop.consolekit.system.hibernate"
+   array [
+   ]
+   uint32 0
+   string ""
+error time=1797292146.236983 sender=:1.2 -> destination=:1.3 error_name=org.freedesktop.ConsoleKit.Manager.Error.General reply_serial=131
+   string "Unable to lookup session information for process '57949'"
+method return time=1797292146.238241 sender=:1.3 -> destination=:1.2 serial=134 reply_serial=107
+   struct {
+      boolean false
+      boolean true
+      array [
+         dict entry(
+            string "polkit.retains_authorization_after_challenge"
+            string "1"
+         )
+         dict entry(
+            string "polkit.result"
+            string "auth_admin_keep"
+         )
+      ]
+   }
+error time=1797292151.946344 sender=org.freedesktop.DBus -> destination=:1.10 error_name=org.freedesktop.DBus.Error.ServiceUnknown reply_serial=2
+   string "The name org.freedesktop.Accounts was not provided by any .service files"
+method call time=1797292151.977199 sender=:1.1 -> destination=:1.2 serial=29 path=/org/freedesktop/ConsoleKit/Manager; interface=org.freedesktop.ConsoleKit.Manager; member=Reboot
+   boolean true
+method call time=1797292151.977440 sender=:1.2 -> destination=:1.3 serial=113 path=/org/freedesktop/PolicyKit1/Authority; interface=org.freedesktop.PolicyKit1.Authority; member=CheckAuthorization
+   struct {
+      string "system-bus-name"
+      array [
+         dict entry(
+            string "name"
+            variant                string ":1.1"
+         )
+      ]
+   }
+   string "org.freedesktop.consolekit.system.restart"
+   array [
+   ]
+   uint32 1
+   string ""
+error time=1797292151.983438 sender=:1.2 -> destination=:1.3 error_name=org.freedesktop.ConsoleKit.Manager.Error.General reply_serial=139
+   string "Unable to lookup session information for process '57949'"
+error time=1797292152.021568 sender=:1.2 -> destination=:1.3 error_name=org.freedesktop.ConsoleKit.Manager.Error.General reply_serial=144
+   string "Unable to lookup session information for process '57949'"
+method return time=1797292152.022189 sender=:1.3 -> destination=:1.2 serial=145 reply_serial=113
+   struct {
+      boolean false
+      boolean true
+      array [
+         dict entry(
+            string "polkit.result"
+            string "auth_admin"
+         )
+      ]
+   }
+error time=1797292152.023032 sender=:1.2 -> destination=:1.1 error_name=org.freedesktop.ConsoleKit.Manager.Error.AuthorizationRequired reply_serial=29
+   string "Authorization is required"

@@ -1,0 +1,48 @@
+     0.0s  QEMU started: 30-guest.sh RUNDIR DISK snapshot keep transfer
+    25.2s  signal of the guest: start-complete
+    25.2s  signal of the guest: job-received
+    25.2s  the checksums of all files of the job agree
+    27.2s  signal of the guest: job-start
+    27.2s  signal of the job: login-shown
+    27.2s  event RTC_CHANGE {"offset": 0, "qom-path": "/machine/unattached/device[4]/rtc"}
+    27.2s  event NIC_RX_FILTER_CHANGED {"path": "/machine/peripheral-anon/device[3]/virtio-backend"}
+    37.3s  display unchanged since 27.2s: login window of xenodm
+    37.3s  display captured: login-window.png
+    37.3s  keys: 'tester\n'
+    39.9s  keys: '(password of tester)'
+    46.3s  answer to the job: login-shown
+    46.3s  signal of the guest: signed-in tester
+    79.3s  signal of the job: open-logout
+    79.3s  pointer: 1310,14 left click
+    82.0s  pointer: 1272,156 left click
+    88.7s  answer to the job: open-logout
+    92.7s  signal of the job: capture-o3-dialog
+    92.7s  display captured: o3-dialog.png
+    92.7s  answer to the job: capture-o3-dialog
+    94.7s  signal of the job: close-menu-logout
+    94.7s  keys: esc
+    97.2s  answer to the job: close-menu-logout
+   102.2s  signal of the job: try-shutdown
+   102.2s  pointer: 1310,14 left click
+   104.9s  pointer: 1278,128 left click
+   110.7s  display captured: try-shutdown-shown.png
+   110.7s  pointer: 808,466 left click
+   112.4s  MOMENT try-shutdown: the choice is clicked
+   144.4s  display captured: try-shutdown-after.png
+   144.4s  MOMENT try-shutdown: after 30 s the guest is still up (state running)
+   144.4s  answer to the job: try-shutdown
+   147.4s  signal of the job: try-restart
+   147.4s  pointer: 1310,14 left click
+   150.1s  pointer: 1272,156 left click
+   155.9s  display captured: try-restart-shown.png
+   155.9s  pointer: 678,348 left click
+   157.6s  MOMENT try-restart: the choice is clicked
+   189.7s  display captured: try-restart-after.png
+   189.7s  MOMENT try-restart: after 30 s the guest is still up (state running)
+   189.7s  answer to the job: try-restart
+   196.7s  event POWERDOWN {}
+   209.1s  event RTC_CHANGE {"offset": -2, "qom-path": "/machine/unattached/device[4]/rtc"}
+   209.6s  event SHUTDOWN {"guest": true, "reason": "guest-shutdown"}
+   209.6s  event STOP {}
+   209.6s  event SHUTDOWN {"guest": false, "reason": "host-qmp-quit"}
+   209.6s  QEMU ended

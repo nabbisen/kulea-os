@@ -1,0 +1,13 @@
+shutdown org.freedesktop.consolekit.system.stop exit=2 polkit\56result=auth_admin Authorization requires authentication and -u wasn't passed. 
+shutdown org.freedesktop.consolekit.system.stop-multiple-users exit=2 polkit\56result=auth_admin Authorization requires authentication and -u wasn't passed. 
+shutdown org.freedesktop.consolekit.system.restart exit=2 polkit\56result=auth_admin Authorization requires authentication and -u wasn't passed. 
+shutdown org.freedesktop.consolekit.system.restart-multiple-users exit=2 polkit\56result=auth_admin Authorization requires authentication and -u wasn't passed. 
+shutdown org.freedesktop.consolekit.system.suspend exit=2 polkit\56result=auth_admin_keep polkit\56retains_authorization_after_challenge=1 Authorization requires authentication and -u wasn't passed. 
+shutdown org.freedesktop.consolekit.system.suspend-multiple-users exit=2 polkit\56result=auth_admin_keep polkit\56retains_authorization_after_challenge=1 Authorization requires authentication and -u wasn't passed. 
+shutdown org.freedesktop.consolekit.system.hibernate exit=2 polkit\56result=auth_admin_keep polkit\56retains_authorization_after_challenge=1 Authorization requires authentication and -u wasn't passed. 
+shutdown org.freedesktop.consolekit.system.hibernate-multiple-users exit=2 polkit\56result=auth_admin_keep polkit\56retains_authorization_after_challenge=1 Authorization requires authentication and -u wasn't passed. 
+shutdown org.freedesktop.consolekit.system.hybridsleep exit=2 polkit\56result=auth_admin_keep polkit\56retains_authorization_after_challenge=1 Authorization requires authentication and -u wasn't passed. 
+shutdown org.freedesktop.consolekit.system.hybridsleep-multiple-users exit=2 polkit\56result=auth_admin_keep polkit\56retains_authorization_after_challenge=1 Authorization requires authentication and -u wasn't passed. 
+shutdown org.xfce.session.xfsm-shutdown-helper exit=2 polkit\56result=auth_admin Authorization requires authentication and -u wasn't passed. 
+shutdown org.xfce.power.xfce4-pm-helper exit=2 polkit\56result=auth_admin Authorization requires authentication and -u wasn't passed. 
+shutdown org.xfce.power.backlight-helper exit=1 Not authorized. 
