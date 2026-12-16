@@ -5,7 +5,7 @@
 # line of the guest is written. It prints the complete command line before
 # it starts QEMU.
 #
-# usage: sh validation/vt-032/30-guest.sh RUNDIR DISK [install] [snapshot] [transfer] [audio-out] [second-disk] [writethrough] [raw] [nested] [keep]
+# usage: sh validation/vt-032/30-guest.sh RUNDIR DISK [install] [snapshot] [transfer] [audio-out] [second-disk] [writethrough] [raw] [nested] [keep] [ahci] [acpi-wake]
 #
 #   RUNDIR    directory for the control socket and the logs of this run
 #   DISK      image of the target disk (qcow2, or raw with the option raw)
@@ -42,6 +42,22 @@
 #             process is stopped with the event SHUTDOWN, and a reset over
 #             the control socket starts the guest again, with the same disk
 #             state, also with "snapshot" (H-003-03, WP-1: hibernation)
+#   ahci      the target disk on the AHCI controller of the machine (an
+#             ide-hd device on its bus) instead of a virtio block device:
+#             the guest attaches it as sd on ahci, for which the kernel of
+#             OpenBSD has a hibernation I/O function (H-003-03, answer 1.2 to
+#             question Q1). The device of the target disk differs; with
+#             "transfer", the disk of the transfer goes to the second port of
+#             the same controller, so that the target disk stays sd0 (the
+#             agent of the rig takes the disk that is not sd0 for the
+#             transfer, validation/vt-015/agent.sh)
+#   acpi-wake an ACPI table of the task is passed to the guest (-acpitable):
+#             one device with a wake-up event, so that acpi0 of the guest
+#             registers as a wake-up device and the guest can suspend
+#             (H-003-03, answer 1.2 to question Q2). The compiled table is
+#             $WORK/acpi/kulea-wake.aml; its source is
+#             validation/vt-013/acpi/kulea-wake.asl. Only an added argument
+#             differs
 #
 # environment:
 #   KULEA_FW_CODE     firmware image, when it is not at the path below
@@ -68,7 +84,7 @@
 
 . validation/vt-032/lib.sh
 
-[ $# -ge 2 ] || die "usage: 30-guest.sh RUNDIR DISK [install] [snapshot] [transfer] [audio-out] [second-disk] [writethrough] [raw] [nested] [keep]"
+[ $# -ge 2 ] || die "usage: 30-guest.sh RUNDIR DISK [install] [snapshot] [transfer] [audio-out] [second-disk] [writethrough] [raw] [nested] [keep] [ahci] [acpi-wake]"
 run=$1
 disk=$2
 shift 2
@@ -113,6 +129,8 @@ format=qcow2
 audiodev=none,id=audio
 nested=no
 keep=no
+ahci=no
+acpi_wake=no
 for opt in "$@"; do
 	case $opt in
 	install) install=yes ;;
@@ -124,6 +142,8 @@ for opt in "$@"; do
 	raw) format=raw ;;
 	nested) nested=yes ;;
 	keep) keep=yes ;;
+	ahci) ahci=yes ;;
+	acpi-wake) acpi_wake=yes ;;
 	*) die "unknown option $opt" ;;
 	esac
 done
@@ -154,6 +174,13 @@ if [ "$nested" = yes ]; then
 	printf '%s\n' "$cpu" > "$run/nested-cpu.private"
 fi
 
+# The target disk: a virtio block device, or with "ahci" the disk on the AHCI
+# controller of the machine.
+target_dev=virtio-blk-pci,drive=target,bootindex=1
+if [ "$ahci" = yes ]; then
+	target_dev=ide-hd,drive=target,bus=ide.0,bootindex=1
+fi
+
 # The guest reaches one address only: 10.0.2.100, port 80, which is answered
 # by serve.py with the files of $SERVED. "restrict=on" blocks every other
 # destination, the host included (65-reach.py).
@@ -170,7 +197,7 @@ set -- \
     -drive "if=pflash,unit=0,format=raw,readonly=on,file=$FW_CODE" \
     -drive "if=pflash,unit=1,format=raw,file=$FW_VARS" \
     -drive "if=none,id=target,format=$format,file=$disk$cache" \
-    -device virtio-blk-pci,drive=target,bootindex=1 \
+    -device "$target_dev" \
     -device qemu-xhci,id=usb \
     -device usb-kbd,bus=usb.0 \
     -device usb-tablet,bus=usb.0 \
@@ -217,9 +244,15 @@ if [ "$second" = yes ]; then
 fi
 if [ "$transfer" = yes ]; then
 	[ -f "$run/transfer.img" ] || die "missing $run/transfer.img"
+	transfer_dev=virtio-blk-pci,drive=transfer
+	if [ "$ahci" = yes ]; then
+		# the agent of the rig takes the disk that is not sd0 for the
+		# transfer: both disks on the controller keep that order
+		transfer_dev=ide-hd,drive=transfer,bus=ide.1
+	fi
 	set -- "$@" \
 	    -drive "if=none,id=transfer,format=raw,snapshot=off,file=$run/transfer.img" \
-	    -device virtio-blk-pci,drive=transfer
+	    -device "$transfer_dev"
 fi
 
 # Further devices: a list of options, split at spaces on purpose, without
@@ -251,6 +284,10 @@ if [ "$snapshot" = yes ]; then
 fi
 if [ "$keep" = yes ]; then
 	set -- "$@" -no-shutdown
+fi
+if [ "$acpi_wake" = yes ]; then
+	[ -f "$WORK/acpi/kulea-wake.aml" ] || die "missing $WORK/acpi/kulea-wake.aml"
+	set -- "$@" -acpitable "file=$WORK/acpi/kulea-wake.aml"
 fi
 
 echo "command line, one argument on each line:"
