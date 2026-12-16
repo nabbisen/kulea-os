@@ -17,6 +17,7 @@ hostcall() {
 snap() {
 	say "--- state $1 ($(date '+%T'), epoch $(date +%s))"
 	ps -axww -o pid,user,etime,args | grep -E '[ /](Xorg|xfce4-session|xfce4-panel|xfce4-screensaver|xidle|xfce4-power-manager|xterm|dbus-daemon)( |$)' | grep -v grep | cut -c1-110 >>"$R"
+	say "X server: $(ps -axww -o pid,user,etime,args | grep -F '/usr/X11R6/bin/X :0' | grep -v grep | cut -c1-90 | tr '\n' ';')"
 	say "screensaver: $(xfce4-screensaver-command --query 2>&1 | head -2 | tr '\n' ' ')"
 	say "lock state file: mtime $(stat -f '%Fm' "$XDG_RUNTIME_DIR/kulea-lock-state" 2>&1) content $(cat "$XDG_RUNTIME_DIR/kulea-lock-state" 2>&1)"
 	say "typed.txt: $(cat "$HOME/typed.txt" 2>&1 | tr '\n' '|')"

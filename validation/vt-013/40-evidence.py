@@ -96,19 +96,30 @@ def main():
     # last after typing are copied (the others show the same)
     class Skip:
         base = copier.SKIP_CAPTURES
+        everything = False      # the runs "k-": all the captures of the wake and of typing are copied
 
         def __contains__(self, entry):
             if entry in self.base:
                 return True
+            # the sign-in screen carries the artwork of the system: its captures
+            # stay in the work area (the key check of the PS/2 keyboard shows it too)
+            if entry in ("login-window.png", "keys-typed.png"):
+                return True
+            if self.everything:
+                return False
             return bool(re.match(r"(sleep|hib)-.*-(wake-(3|6)|typed-(1|2))\.png$", entry)
                         or re.match(r"(sleep|hib)-.*-after-(3|6)\.png$", entry))
 
-    copier.SKIP_CAPTURES = Skip()
+    skip = Skip()
+    copier.SKIP_CAPTURES = skip
     # the two guests of the rows have the same run labels: the files of vt013-a
     # begin with "a-", of vt013-b with "b-"
     name = sys.argv[1]
     prefix = name.removeprefix("vt013-") + "-" if name.startswith("vt013-") else ""
     for run in sys.argv[2:]:
+        # review of Part 3, section 3.3 (observer 2): of the runs with a PS/2 keyboard
+        # all four captures after the wake and all three after typing are copied
+        skip.everything = run.startswith("k-")
         # rows N-1 and N-2 are additions to VT-015: their evidence goes there
         if run in ("n1", "n2"):
             copier.EVIDENCE = os.path.join(os.path.dirname(HERE), "vt-015", "evidence")

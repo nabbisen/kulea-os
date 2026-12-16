@@ -432,6 +432,18 @@ def clicks(*positions):
     return trigger
 
 
+def clicks_shot(*positions):
+    """Clicks, then a capture 3 s and one 15 s after the last click: what the
+    user is shown (row Z-8)."""
+    def trigger(c):
+        clicks(*positions)(c)
+        time.sleep(3)
+        c.guest.capture(f"{c.current}-clicked-3.png")
+        time.sleep(12)
+        c.guest.capture(f"{c.current}-clicked-15.png")
+    return trigger
+
+
 def press_power_button(c):
     c.guest.command("system_powerdown")
     c.guest.log(f"MOMENT {c.current}: power button event sent")
@@ -443,6 +455,18 @@ def idle_wait(c):
 
 SUSPEND_OPTIONS = ["snapshot", "acpi-wake", "ahci"]
 HIBERNATE_OPTIONS = ["snapshot", "keep", "ahci"]
+# review of Part 3, section 3.3: the same with a PS/2 keyboard and no USB keyboard
+PS2_SUSPEND_OPTIONS = SUSPEND_OPTIONS + ["ps2-kbd"]
+PS2_HIBERNATE_OPTIONS = HIBERNATE_OPTIONS + ["ps2-kbd"]
+
+
+def type_keys(c):
+    """The key check of section 3.3: a word typed at the sign-in screen."""
+    g = c.guest
+    g.type("kbdcheck")
+    time.sleep(2)
+    g.capture("keys-typed.png")
+    c.ack(c.current)
 S_ACTIONS = {
     "z1": dict(COMMON, **{"sleep-z1": sleep_path()}),
     "z2": dict(COMMON, **{"sleep-z2": sleep_path(clicks(LAUNCH_SUSPEND_AT))}),
@@ -503,6 +527,17 @@ RUNS = {
     **{f"s-l5-{case}": ("job-s.sh", [("case", f"l5-{case}"), ("t-case", case), "t-s.sh"],
                         flow_session, S_ACTIONS[case], 1500 if case != "z4" else 2400, SUSPEND_OPTIONS)
        for case in ("z1", "z2", "z3m", "z3d", "z4", "z5")},
+    # row Z-8 (section 3.4 of the review): the Suspend entry of the Xfce menu for tester2, with a PS/2 keyboard
+    "k-z8": ("job-z8.sh", [], flow_account("tester2"), dict(COMMON, **{"sleep-z8": sleep_path(clicks_shot(ACTIONS_AT, MENU_SUSPEND_AT))}),
+             1500, PS2_SUSPEND_OPTIONS),
+    # section 3.3 of the review: the same paths with a PS/2 keyboard (k-), and the key check
+    "k-keys": ("job-keys.sh", [], flow_signin_screen, dict(COMMON, **{"keys-ps2": type_keys}), 600, PS2_SUSPEND_OPTIONS),
+    **{f"k-{case}": ("job-s.sh", [("case", case), ("t-case", case), "t-s.sh"],
+                     flow_session, S_ACTIONS[case], 1500 if case != "z4" else 2400, PS2_SUSPEND_OPTIONS)
+       for case in ("z1", "z2", "z3m", "z3d", "z4", "z5", "l4")},
+    **{f"k-{case}": ("job-s.sh", [("case", case), ("t-case", case), "t-s.sh"],
+                     flow_session, S_ACTIONS[case], 3000, PS2_HIBERNATE_OPTIONS)
+       for case in ("h1", "h2")},
     "s-l3": ("job-s.sh", [("case", "l3"), ("t-case", "l3"), "t-s.sh"], flow_signin_screen, S_ACTIONS["l3"], 900, SUSPEND_OPTIONS),
     "z67": ("job-z67.sh", [], flow_none, COMMON, 600, SUSPEND_OPTIONS),
     "acpi-build": ("job-acpi-build.sh", [("acpi/kulea-wake.asl", "kulea-wake.asl")], flow_none, COMMON, 900, ["snapshot"]),

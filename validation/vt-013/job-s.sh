@@ -28,6 +28,7 @@ echo "=== run s begin ($case_; apmd stopped by this run: $apm_off)"
 echo "--- kern.boottime $(sysctl -n kern.boottime); hw.physmem $(sysctl -n hw.physmem); disks $(sysctl -n hw.disknames)"
 echo "--- apmd: $(ps -axww -o pid,args | grep 'apmd' | grep -v grep)"
 echo "--- /etc/apm: $(ls -l /etc/apm | tr '\n' ';')"
+echo "--- keyboards that the kernel names: $(dmesg | grep -E '^(pckbc|pckbd|pms|wskbd|ukbd|uhidev)[0-9]+ ' | tr '\n' ';')"
 echo "--- sleep-related settings: $(sysctl machdep.pwraction machdep.lidaction | tr '\n' ' ')"
 echo "--- the session start file of this guest (variant)"
 grep -v "^#" /usr/local/libexec/kulea/xfce-session | tail -2
@@ -117,7 +118,7 @@ echo "--- the lock state file"
 stat -f "%N mtime %Fm" /tmp/run/user/*/kulea-lock-state 2>&1
 cat /tmp/run/user/*/kulea-lock-state 2>&1
 echo "--- trace of apmd and its children (kdump): the calls that name the order"
-[ "$apm_off" = yes ] || kdump -T -f /tmp/apmd.kt 2>&1 | grep -E "NAMI|execve|CALL +(ioctl|nanosleep|kill|fork|vfork|sync)|PSIG" | grep -v -E "nanosleep|execve\(0x|RET execve|PSIG SIGCHLD|CALL fork\(\)|ld\.so|/usr/lib/lib" | sed 's/  */ /g' | cut -c1-170 | head -150
+[ "$apm_off" = yes ] || kdump -T -f /tmp/apmd.kt 2>&1 | grep -E "NAMI|execve|CALL +(ioctl|nanosleep|kill|fork|vfork|sync)|PSIG" | grep -v -E "nanosleep|execve\(0x|RET execve|PSIG SIGCHLD|CALL fork\(\)|ld\.so|/usr/lib/lib" | sed 's/  */ /g' | cut -c1-170 | awk '/kulea-lock-state/ { n++; if (n == 1) print; else last = $0; next } { if (last != "") { print last " (the last of " n " looks)"; last = "" } print }' | head -220
 [ "$apm_off" = yes ] || kdump -T -f /tmp/apmd.kt 2>&1 | grep -E "CALL +ioctl\(3,_IO\('A'" | head -5
 cp /tmp/apmd.kt "$OUT/apmd.kt" 2>/dev/null
 # the end of the run presses the power button; with pwraction 2 that would suspend again
