@@ -1,0 +1,33 @@
+08:55:50 the session is up (case l4); resumes so far: 0
+--- state before (08:55:50, epoch 1797411350)
+53264 _dbus           00:50 /usr/local/bin/dbus-daemon --system
+75841 tester          00:31 xfce4-session
+87271 tester          00:31 /usr/local/bin/dbus-daemon --syslog --fork --print-pid 5 --print-address 7 --sessi
+17150 tester          00:30 /usr/local/bin/dbus-daemon --config-file=/usr/local/share/defaults/at-spi2/accessi
+  767 tester          00:27 xfce4-panel
+ 6094 tester          00:27 /usr/X11R6/bin/xidle
+70755 tester          00:27 xfce4-screensaver
+94195 tester          00:27 xfce4-power-manager
+ 8532 tester          00:04 /usr/X11R6/bin/xterm -e sh -c cat >>"$HOME/typed.txt"
+screensaver: The screensaver is inactive The screensaver is not inhibited 
+lock state file: mtime stat: /tmp/run/user/1000/kulea-lock-state: No such file or directory content cat: /tmp/run/user/1000/kulea-lock-state: No such file or directory
+typed.txt: 
+LockScreen of channel xfce4-session (/shutdown/LockScreen): Property "/shutdown/LockScreen" does not exist on channel "xfce4-session".
+08:55:52 the path starts
+Suspending system...
+08:56:03 zzz returned
+08:56:17 resume line of apmd seen after 5 s (limit 600 s)
+08:56:17 after the wake
+--- state after the wake, first reading (08:56:17, epoch 1797411377)
+53264 _dbus           01:17 /usr/local/bin/dbus-daemon --system
+ 6094 tester          00:54 /usr/X11R6/bin/xidle
+screensaver: xfce4-screensaver-Message: 08:56:17.279: Failed to get session bus: Could not connect: No such file or directory 
+lock state file: mtime stat: /tmp/run/user/1000/kulea-lock-state: No such file or directory content cat: /tmp/run/user/1000/kulea-lock-state: No such file or directory
+typed.txt: 
+--- state 75 s later (the host has typed and captured by now) (08:57:32, epoch 1797411452)
+53264 _dbus           02:32 /usr/local/bin/dbus-daemon --system
+ 6094 tester          02:09 /usr/X11R6/bin/xidle
+screensaver: xfce4-screensaver-Message: 08:57:32.304: Failed to get session bus: Could not connect: No such file or directory 
+lock state file: mtime stat: /tmp/run/user/1000/kulea-lock-state: No such file or directory content cat: /tmp/run/user/1000/kulea-lock-state: No such file or directory
+typed.txt: 
+08:57:32 the end of the test

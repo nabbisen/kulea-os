@@ -1,0 +1,178 @@
+(23 of 447 messages of the bus monitor kept: see 40-evidence.py)
+error time=1797410160.074132 sender=org.freedesktop.DBus -> destination=:1.2 error_name=org.freedesktop.DBus.Error.NameHasNoOwner reply_serial=3
+   string "Could not get owner of name 'org.freedesktop.PolicyKit1': no such name"
+error time=1797410160.074819 sender=org.freedesktop.DBus -> destination=:1.2 error_name=org.freedesktop.DBus.Error.ServiceUnknown reply_serial=8
+   string "The name org.freedesktop.DBus was not provided by any .service files"
+error time=1797410160.113798 sender=org.freedesktop.DBus -> destination=:1.2 error_name=org.freedesktop.DBus.Error.ServiceUnknown reply_serial=19
+   string "The name org.freedesktop.DBus was not provided by any .service files"
+error time=1797410163.906256 sender=org.freedesktop.DBus -> destination=:1.6 error_name=org.freedesktop.DBus.Error.NameHasNoOwner reply_serial=4
+   string "Could not get owner of name 'org.freedesktop.UPower': no such name"
+error time=1797410163.947886 sender=org.freedesktop.DBus -> destination=:1.6 error_name=org.freedesktop.DBus.Error.NameHasNoOwner reply_serial=24
+   string "Could not get owner of name 'net.hadess.PowerProfiles': no such name"
+error time=1797410163.948092 sender=org.freedesktop.DBus -> destination=:1.6 error_name=org.freedesktop.DBus.Error.ServiceUnknown reply_serial=27
+   string "The name net.hadess.PowerProfiles was not provided by any .service files"
+error time=1797410163.948310 sender=org.freedesktop.DBus -> destination=:1.6 error_name=org.freedesktop.DBus.Error.NameHasNoOwner reply_serial=28
+   string "Could not get owner of name 'net.hadess.PowerProfiles': no such name"
+error time=1797410163.953343 sender=:1.8 -> destination=:1.6 error_name=org.freedesktop.DBus.Error.UnknownMethod reply_serial=31
+   string "Object does not exist at path “/org/freedesktop/UPower/KbdBacklight”"
+method call time=1797410165.847013 sender=:1.2 -> destination=:1.3 serial=46 path=/org/freedesktop/PolicyKit1/Authority; interface=org.freedesktop.PolicyKit1.Authority; member=CheckAuthorization
+   struct {
+      string "system-bus-name"
+      array [
+         dict entry(
+            string "name"
+            variant                string ":1.4"
+         )
+      ]
+   }
+   string "org.freedesktop.consolekit.system.stop"
+   array [
+   ]
+   uint32 0
+   string ""
+method return time=1797410165.862345 sender=:1.3 -> destination=:1.2 serial=20 reply_serial=46
+   struct {
+      boolean false
+      boolean true
+      array [
+         dict entry(
+            string "polkit.result"
+            string "auth_admin"
+         )
+      ]
+   }
+method call time=1797410165.865200 sender=:1.2 -> destination=:1.3 serial=53 path=/org/freedesktop/PolicyKit1/Authority; interface=org.freedesktop.PolicyKit1.Authority; member=CheckAuthorization
+   struct {
+      string "system-bus-name"
+      array [
+         dict entry(
+            string "name"
+            variant                string ":1.4"
+         )
+      ]
+   }
+   string "org.freedesktop.consolekit.system.restart"
+   array [
+   ]
+   uint32 0
+   string ""
+method return time=1797410165.872622 sender=:1.3 -> destination=:1.2 serial=28 reply_serial=53
+   struct {
+      boolean false
+      boolean true
+      array [
+         dict entry(
+            string "polkit.result"
+            string "auth_admin"
+         )
+      ]
+   }
+method call time=1797410165.874562 sender=:1.2 -> destination=:1.3 serial=60 path=/org/freedesktop/PolicyKit1/Authority; interface=org.freedesktop.PolicyKit1.Authority; member=CheckAuthorization
+   struct {
+      string "system-bus-name"
+      array [
+         dict entry(
+            string "name"
+            variant                string ":1.4"
+         )
+      ]
+   }
+   string "org.freedesktop.consolekit.system.suspend"
+   array [
+   ]
+   uint32 0
+   string ""
+method return time=1797410165.880586 sender=:1.3 -> destination=:1.2 serial=35 reply_serial=60
+   struct {
+      boolean true
+      boolean false
+      array [
+         dict entry(
+            string "polkit.result"
+            string "yes"
+         )
+      ]
+   }
+method call time=1797410165.882499 sender=:1.2 -> destination=:1.3 serial=67 path=/org/freedesktop/PolicyKit1/Authority; interface=org.freedesktop.PolicyKit1.Authority; member=CheckAuthorization
+   struct {
+      string "system-bus-name"
+      array [
+         dict entry(
+            string "name"
+            variant                string ":1.4"
+         )
+      ]
+   }
+   string "org.freedesktop.consolekit.system.hibernate"
+   array [
+   ]
+   uint32 0
+   string ""
+method return time=1797410165.887309 sender=:1.3 -> destination=:1.2 serial=42 reply_serial=67
+   struct {
+      boolean true
+      boolean false
+      array [
+         dict entry(
+            string "polkit.result"
+            string "yes"
+         )
+      ]
+   }
+error time=1797410166.094866 sender=org.freedesktop.DBus -> destination=:1.10 error_name=org.freedesktop.DBus.Error.ServiceUnknown reply_serial=2
+   string "The name org.freedesktop.Accounts was not provided by any .service files"
+method call time=1797410220.159184 sender=:1.2 -> destination=:1.3 serial=75 path=/org/freedesktop/PolicyKit1/Authority; interface=org.freedesktop.PolicyKit1.Authority; member=CheckAuthorization
+   struct {
+      string "system-bus-name"
+      array [
+         dict entry(
+            string "name"
+            variant                string ":1.6"
+         )
+      ]
+   }
+   string "org.freedesktop.consolekit.system.suspend"
+   array [
+   ]
+   uint32 0
+   string ""
+method return time=1797410220.164382 sender=:1.3 -> destination=:1.2 serial=49 reply_serial=75
+   struct {
+      boolean true
+      boolean false
+      array [
+         dict entry(
+            string "polkit.result"
+            string "yes"
+         )
+      ]
+   }
+method call time=1797410220.165129 sender=:1.6 -> destination=:1.2 serial=33 path=/org/freedesktop/ConsoleKit/Manager; interface=org.freedesktop.ConsoleKit.Manager; member=Suspend
+   boolean true
+method call time=1797410220.165388 sender=:1.2 -> destination=:1.3 serial=82 path=/org/freedesktop/PolicyKit1/Authority; interface=org.freedesktop.PolicyKit1.Authority; member=CheckAuthorization
+   struct {
+      string "system-bus-name"
+      array [
+         dict entry(
+            string "name"
+            variant                string ":1.6"
+         )
+      ]
+   }
+   string "org.freedesktop.consolekit.system.suspend"
+   array [
+   ]
+   uint32 1
+   string ""
+method return time=1797410220.170380 sender=:1.3 -> destination=:1.2 serial=56 reply_serial=82
+   struct {
+      boolean true
+      boolean false
+      array [
+         dict entry(
+            string "polkit.result"
+            string "yes"
+         )
+      ]
+   }
+method return time=1797410228.191345 sender=:1.2 -> destination=:1.6 serial=89 reply_serial=33

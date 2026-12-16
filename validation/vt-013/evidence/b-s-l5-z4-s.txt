@@ -1,0 +1,57 @@
+08:36:30 the session is up (case z4); resumes so far: 0
+--- state before (08:36:30, epoch 1797410190)
+99964 _dbus           00:51 /usr/local/bin/dbus-daemon --system
+   27 tester          00:31 ck-launch-session xfce4-session
+ 5561 tester          00:30 /usr/local/bin/dbus-daemon --syslog --fork --print-pid 5 --print-address 7 --sessi
+69471 tester          00:30 xfce4-session
+30712 tester          00:30 /usr/local/bin/dbus-daemon --config-file=/usr/local/share/defaults/at-spi2/accessi
+ 6167 tester          00:27 xfce4-panel
+25871 tester          00:27 /usr/X11R6/bin/xidle
+ 5820 tester          00:27 xfce4-screensaver
+58327 tester          00:27 xfce4-power-manager
+29444 tester          00:04 /usr/X11R6/bin/xterm -e sh -c cat >>"$HOME/typed.txt"
+screensaver: The screensaver is inactive The screensaver is not inhibited 
+lock state file: mtime stat: /tmp/run/user/1000/kulea-lock-state: No such file or directory content cat: /tmp/run/user/1000/kulea-lock-state: No such file or directory
+typed.txt: 
+LockScreen of channel xfce4-session (/shutdown/LockScreen): Property "/shutdown/LockScreen" does not exist on channel "xfce4-session".
+inactivity-on-ac before: Property "/xfce4-power-manager/inactivity-on-ac" does not exist on channel "xfce4-power-manager".
+inactivity-sleep-mode-on-ac before: Property "/xfce4-power-manager/inactivity-sleep-mode-on-ac" does not exist on channel "xfce4-power-manager".
+inactivity-on-battery before: Property "/xfce4-power-manager/inactivity-on-battery" does not exist on channel "xfce4-power-manager".
+inactivity-sleep-mode-on-battery before: Property "/xfce4-power-manager/inactivity-sleep-mode-on-battery" does not exist on channel "xfce4-power-manager".
+properties of the channel after the change:
+/xfce4-power-manager/inactivity-on-ac             1
+/xfce4-power-manager/inactivity-sleep-mode-on-ac  1
+/xfce4-power-manager/show-tray-icon               false
+08:36:32 waiting for the idle suspend (no input; limit 600 s)
+08:36:32 the path starts
+08:46:50 resume line of apmd seen after 600 s (limit 600 s)
+08:46:50 after the wake
+--- state after the wake, first reading (08:46:50, epoch 1797410810)
+99964 _dbus           11:11 /usr/local/bin/dbus-daemon --system
+   27 tester          10:51 ck-launch-session xfce4-session
+ 5561 tester          10:50 /usr/local/bin/dbus-daemon --syslog --fork --print-pid 5 --print-address 7 --sessi
+69471 tester          10:50 xfce4-session
+30712 tester          10:50 /usr/local/bin/dbus-daemon --config-file=/usr/local/share/defaults/at-spi2/accessi
+ 6167 tester          10:47 xfce4-panel
+25871 tester          10:47 /usr/X11R6/bin/xidle
+ 5820 tester          10:47 xfce4-screensaver
+58327 tester          10:47 xfce4-power-manager
+29444 tester          10:24 /usr/X11R6/bin/xterm -e sh -c cat >>"$HOME/typed.txt"
+screensaver: The screensaver is active The screensaver is not inhibited 
+lock state file: mtime stat: /tmp/run/user/1000/kulea-lock-state: No such file or directory content cat: /tmp/run/user/1000/kulea-lock-state: No such file or directory
+typed.txt: 
+--- state 75 s later (the host has typed and captured by now) (08:48:05, epoch 1797410885)
+99964 _dbus           12:26 /usr/local/bin/dbus-daemon --system
+   27 tester          12:06 ck-launch-session xfce4-session
+ 5561 tester          12:05 /usr/local/bin/dbus-daemon --syslog --fork --print-pid 5 --print-address 7 --sessi
+69471 tester          12:05 xfce4-session
+30712 tester          12:05 /usr/local/bin/dbus-daemon --config-file=/usr/local/share/defaults/at-spi2/accessi
+ 6167 tester          12:02 xfce4-panel
+25871 tester          12:02 /usr/X11R6/bin/xidle
+ 5820 tester          12:02 xfce4-screensaver
+58327 tester          12:02 xfce4-power-manager
+29444 tester          11:39 /usr/X11R6/bin/xterm -e sh -c cat >>"$HOME/typed.txt"
+screensaver: The screensaver is active The screensaver is not inhibited 
+lock state file: mtime stat: /tmp/run/user/1000/kulea-lock-state: No such file or directory content cat: /tmp/run/user/1000/kulea-lock-state: No such file or directory
+typed.txt: 
+08:48:05 the end of the test

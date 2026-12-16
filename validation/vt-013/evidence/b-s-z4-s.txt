@@ -1,0 +1,39 @@
+23:55:10 the session is up (case z4); resumes so far: 0
+--- state before (23:55:10, epoch 1797378910)
+29360 _dbus           00:47 /usr/local/bin/dbus-daemon --system
+85174 tester          00:30 ck-launch-session xfce4-session
+92345 tester          00:30 /usr/local/bin/dbus-daemon --syslog --fork --print-pid 5 --print-address 7 --sessi
+51065 tester          00:30 xfce4-session
+ 2229 tester          00:30 /usr/local/bin/dbus-daemon --config-file=/usr/local/share/defaults/at-spi2/accessi
+84059 tester          00:27 xfce4-panel
+52507 tester          00:26 /usr/X11R6/bin/xidle
+68258 tester          00:26 xfce4-screensaver
+ 9980 tester          00:26 xfce4-power-manager
+56954 tester          00:04 /usr/X11R6/bin/xterm -e sh -c cat >>"$HOME/typed.txt"
+screensaver: The screensaver is inactive The screensaver is not inhibited 
+lock state file: mtime stat: /tmp/run/user/1000/kulea-lock-state: No such file or directory content cat: /tmp/run/user/1000/kulea-lock-state: No such file or directory
+typed.txt: 
+LockScreen of channel xfce4-session (/shutdown/LockScreen): Property "/shutdown/LockScreen" does not exist on channel "xfce4-session".
+inactivity-on-ac before: Property "/xfce4-power-manager/inactivity-on-ac" does not exist on channel "xfce4-power-manager".
+inactivity-sleep-mode-on-ac before: Property "/xfce4-power-manager/inactivity-sleep-mode-on-ac" does not exist on channel "xfce4-power-manager".
+inactivity-on-battery before: Property "/xfce4-power-manager/inactivity-on-battery" does not exist on channel "xfce4-power-manager".
+inactivity-sleep-mode-on-battery before: Property "/xfce4-power-manager/inactivity-sleep-mode-on-battery" does not exist on channel "xfce4-power-manager".
+properties of the channel after the change:
+/xfce4-power-manager/inactivity-on-ac             1
+/xfce4-power-manager/inactivity-sleep-mode-on-ac  1
+/xfce4-power-manager/show-tray-icon               false
+23:55:12 waiting for the idle suspend (no input; limit 600 s)
+23:55:12 the path starts
+23:56:04 resume line of apmd seen after 40 s (limit 600 s)
+23:56:04 after the wake
+--- state after the wake, first reading (23:56:04, epoch 1797378964)
+29360 _dbus           01:41 /usr/local/bin/dbus-daemon --system
+screensaver: xfce4-screensaver-Message: 23:56:04.276: Failed to get session bus: Could not connect: No such file or directory 
+lock state file: mtime 1797378948.337090292 content 1797378948
+typed.txt: 
+--- state 75 s later (the host has typed and captured by now) (23:57:19, epoch 1797379039)
+29360 _dbus           02:56 /usr/local/bin/dbus-daemon --system
+screensaver: xfce4-screensaver-Message: 23:57:19.301: Failed to get session bus: Could not connect: No such file or directory 
+lock state file: mtime 1797378948.337090292 content 1797378948
+typed.txt: 
+23:57:19 the end of the test

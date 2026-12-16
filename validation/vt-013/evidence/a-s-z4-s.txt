@@ -1,0 +1,54 @@
+14:48:55 the session is up (case z4); resumes so far: 0
+--- state before (14:48:55, epoch 1797346135)
+34738 _dbus           00:49 /usr/local/bin/dbus-daemon --system
+44283 tester          00:30 xfce4-session
+28078 tester          00:30 /usr/local/bin/dbus-daemon --syslog --fork --print-pid 5 --print-address 7 --sessi
+71278 tester          00:30 /usr/local/bin/dbus-daemon --config-file=/usr/local/share/defaults/at-spi2/accessi
+76209 tester          00:27 xfce4-panel
+52513 tester          00:26 /usr/X11R6/bin/xidle
+21466 tester          00:26 xfce4-screensaver
+ 2950 tester          00:26 xfce4-power-manager
+23322 tester          00:04 /usr/X11R6/bin/xterm -e sh -c cat >>"$HOME/typed.txt"
+screensaver: The screensaver is inactive The screensaver is not inhibited 
+lock state file: mtime stat: /tmp/run/user/1000/kulea-lock-state: No such file or directory content cat: /tmp/run/user/1000/kulea-lock-state: No such file or directory
+typed.txt: 
+LockScreen of channel xfce4-session (/shutdown/LockScreen): Property "/shutdown/LockScreen" does not exist on channel "xfce4-session".
+inactivity-on-ac before: Property "/xfce4-power-manager/inactivity-on-ac" does not exist on channel "xfce4-power-manager".
+inactivity-sleep-mode-on-ac before: Property "/xfce4-power-manager/inactivity-sleep-mode-on-ac" does not exist on channel "xfce4-power-manager".
+inactivity-on-battery before: Property "/xfce4-power-manager/inactivity-on-battery" does not exist on channel "xfce4-power-manager".
+inactivity-sleep-mode-on-battery before: Property "/xfce4-power-manager/inactivity-sleep-mode-on-battery" does not exist on channel "xfce4-power-manager".
+properties of the channel after the change:
+/xfce4-power-manager/inactivity-on-ac             1
+/xfce4-power-manager/inactivity-sleep-mode-on-ac  1
+/xfce4-power-manager/show-tray-icon               false
+14:48:57 waiting for the idle suspend (no input; limit 600 s)
+14:48:57 the path starts
+14:59:05 resume line of apmd seen after 600 s (limit 600 s)
+14:59:05 after the wake
+--- state after the wake, first reading (14:59:05, epoch 1797346745)
+34738 _dbus           10:59 /usr/local/bin/dbus-daemon --system
+44283 tester          10:40 xfce4-session
+28078 tester          10:40 /usr/local/bin/dbus-daemon --syslog --fork --print-pid 5 --print-address 7 --sessi
+71278 tester          10:40 /usr/local/bin/dbus-daemon --config-file=/usr/local/share/defaults/at-spi2/accessi
+76209 tester          10:37 xfce4-panel
+52513 tester          10:36 /usr/X11R6/bin/xidle
+21466 tester          10:36 xfce4-screensaver
+ 2950 tester          10:36 xfce4-power-manager
+23322 tester          10:14 /usr/X11R6/bin/xterm -e sh -c cat >>"$HOME/typed.txt"
+screensaver: The screensaver is active The screensaver is not inhibited 
+lock state file: mtime stat: /tmp/run/user/1000/kulea-lock-state: No such file or directory content cat: /tmp/run/user/1000/kulea-lock-state: No such file or directory
+typed.txt: 
+--- state 75 s later (the host has typed and captured by now) (15:00:20, epoch 1797346820)
+34738 _dbus           12:14 /usr/local/bin/dbus-daemon --system
+44283 tester          11:55 xfce4-session
+28078 tester          11:55 /usr/local/bin/dbus-daemon --syslog --fork --print-pid 5 --print-address 7 --sessi
+71278 tester          11:55 /usr/local/bin/dbus-daemon --config-file=/usr/local/share/defaults/at-spi2/accessi
+76209 tester          11:52 xfce4-panel
+52513 tester          11:51 /usr/X11R6/bin/xidle
+21466 tester          11:51 xfce4-screensaver
+ 2950 tester          11:51 xfce4-power-manager
+23322 tester          11:29 /usr/X11R6/bin/xterm -e sh -c cat >>"$HOME/typed.txt"
+screensaver: The screensaver is active The screensaver is not inhibited 
+lock state file: mtime stat: /tmp/run/user/1000/kulea-lock-state: No such file or directory content cat: /tmp/run/user/1000/kulea-lock-state: No such file or directory
+typed.txt: 
+15:00:20 the end of the test

@@ -1,0 +1,44 @@
+     0.0s  QEMU started: 30-guest.sh RUNDIR DISK snapshot acpi-wake ahci transfer
+    27.2s  signal of the guest: start-complete
+    27.2s  signal of the guest: job-received
+    27.2s  the checksums of all files of the job agree
+    29.2s  signal of the guest: job-start
+    30.2s  signal of the job: login-shown
+    30.2s  event RTC_CHANGE {"offset": 0, "qom-path": "/machine/unattached/device[4]/rtc"}
+    30.2s  event NIC_RX_FILTER_CHANGED {"path": "/machine/peripheral-anon/device[3]/virtio-backend"}
+    40.3s  display unchanged since 30.2s: login window of xenodm
+    40.3s  display captured: login-window.png
+    40.3s  keys: 'tester\n'
+    42.8s  keys: '(password of tester)'
+    49.3s  answer to the job: login-shown
+    49.3s  signal of the guest: signed-in tester
+    75.3s  signal of the job: capture-s-before
+    75.3s  display captured: s-before.png
+    75.3s  answer to the job: capture-s-before
+    77.3s  signal of the job: sleep-z3m
+    77.3s  answer to the job: sleep-z3m
+    79.3s  pointer: 1310,14 left click
+    82.0s  pointer: 1268,100 left click
+(line not copied: the run was paused here by the host; the times of this file step by the length of the pause)
+(line not copied: the run was paused here by the host; the times of this file step by the length of the pause)
+   457.8s  MOMENT sleep-z3m: no event SUSPEND within 120 s; state running
+   457.8s  display captured: sleep-z3m-nosuspend.png
+   457.8s  answer to the job: sleep-z3m
+(line not copied: the run was paused here by the host; the times of this file step by the length of the pause)
+(line not copied: the run was paused here by the host; the times of this file step by the length of the pause)
+(line not copied: the run was paused here by the host; the times of this file step by the length of the pause)
+(line not copied: the run was paused here by the host; the times of this file step by the length of the pause)
+(line not copied: the run was paused here by the host; the times of this file step by the length of the pause)
+(line not copied: the run was paused here by the host; the times of this file step by the length of the pause)
+(line not copied: the run was paused here by the host; the times of this file step by the length of the pause)
+(line not copied: the run was paused here by the host; the times of this file step by the length of the pause)
+(line not copied: the run was paused here by the host; the times of this file step by the length of the pause)
+(line not copied: the run was paused here by the host; the times of this file step by the length of the pause)
+(line not copied: the run was paused here by the host; the times of this file step by the length of the pause)
+(line not copied: the run was paused here by the host; the times of this file step by the length of the pause)
+  1212.1s  event POWERDOWN {}
+(line not copied: the run was paused here by the host; the times of this file step by the length of the pause)
+(line not copied: the run was paused here by the host; the times of this file step by the length of the pause)
+  1275.3s  event RTC_CHANGE {"offset": -482, "qom-path": "/machine/unattached/device[4]/rtc"}
+  1275.9s  event SHUTDOWN {"guest": true, "reason": "guest-shutdown"}
+  1275.9s  QEMU ended

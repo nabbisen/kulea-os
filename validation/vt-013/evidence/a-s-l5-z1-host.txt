@@ -1,0 +1,28 @@
+     0.0s  QEMU started: 30-guest.sh RUNDIR DISK snapshot acpi-wake ahci transfer
+    26.2s  signal of the guest: start-complete
+    26.2s  signal of the guest: job-received
+    26.2s  the checksums of all files of the job agree
+    28.2s  signal of the guest: job-start
+    29.2s  signal of the job: login-shown
+    29.2s  event RTC_CHANGE {"offset": 0, "qom-path": "/machine/unattached/device[4]/rtc"}
+    29.2s  event NIC_RX_FILTER_CHANGED {"path": "/machine/peripheral-anon/device[3]/virtio-backend"}
+    39.3s  display unchanged since 29.2s: login window of xenodm
+    39.3s  display captured: login-window.png
+    39.3s  keys: 'tester\n'
+    41.8s  keys: '(password of tester)'
+    48.3s  answer to the job: login-shown
+    48.3s  signal of the guest: signed-in tester
+(line not copied: the run was paused here by the host; the times of this file step by the length of the pause)
+   138.2s  signal of the job: capture-s-before
+   138.2s  display captured: s-before.png
+   138.2s  answer to the job: capture-s-before
+   140.2s  signal of the job: sleep-z1
+   140.2s  answer to the job: sleep-z1
+(line not copied: the run was paused here by the host; the times of this file step by the length of the pause)
+   271.6s  MOMENT sleep-z1: no event SUSPEND within 120 s; state running
+   271.6s  display captured: sleep-z1-nosuspend.png
+   271.6s  answer to the job: sleep-z1
+   832.8s  event POWERDOWN {}
+   845.7s  event RTC_CHANGE {"offset": -74, "qom-path": "/machine/unattached/device[4]/rtc"}
+   846.2s  event SHUTDOWN {"guest": true, "reason": "guest-shutdown"}
+   846.2s  QEMU ended

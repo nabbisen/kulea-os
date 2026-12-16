@@ -1,0 +1,48 @@
+00:24:26 the session is up (case z2); resumes so far: 0
+--- state before (00:24:26, epoch 1797380666)
+17556 _dbus           00:49 /usr/local/bin/dbus-daemon --system
+24042 tester          00:30 ck-launch-session xfce4-session
+59069 tester          00:30 /usr/local/bin/dbus-daemon --syslog --fork --print-pid 5 --print-address 7 --sessi
+64929 tester          00:30 xfce4-session
+96289 tester          00:30 /usr/local/bin/dbus-daemon --config-file=/usr/local/share/defaults/at-spi2/accessi
+47728 tester          00:27 xfce4-panel
+69217 tester          00:26 /usr/X11R6/bin/xidle
+14966 tester          00:26 xfce4-screensaver
+86612 tester          00:26 xfce4-power-manager
+26652 tester          00:04 /usr/X11R6/bin/xterm -e sh -c cat >>"$HOME/typed.txt"
+screensaver: The screensaver is inactive The screensaver is not inhibited 
+lock state file: mtime stat: /tmp/run/user/1000/kulea-lock-state: No such file or directory content cat: /tmp/run/user/1000/kulea-lock-state: No such file or directory
+typed.txt: 
+LockScreen of channel xfce4-session (/shutdown/LockScreen): Property "/shutdown/LockScreen" does not exist on channel "xfce4-session".
+00:24:28 the path starts
+00:34:40 resume line of apmd seen after 600 s (limit 600 s)
+00:34:40 after the wake
+--- state after the wake, first reading (00:34:40, epoch 1797381280)
+17556 _dbus           11:03 /usr/local/bin/dbus-daemon --system
+24042 tester          10:44 ck-launch-session xfce4-session
+59069 tester          10:44 /usr/local/bin/dbus-daemon --syslog --fork --print-pid 5 --print-address 7 --sessi
+64929 tester          10:44 xfce4-session
+96289 tester          10:44 /usr/local/bin/dbus-daemon --config-file=/usr/local/share/defaults/at-spi2/accessi
+47728 tester          10:41 xfce4-panel
+69217 tester          10:40 /usr/X11R6/bin/xidle
+14966 tester          10:40 xfce4-screensaver
+86612 tester          10:40 xfce4-power-manager
+26652 tester          10:18 /usr/X11R6/bin/xterm -e sh -c cat >>"$HOME/typed.txt"
+screensaver: The screensaver is active The screensaver is not inhibited 
+lock state file: mtime stat: /tmp/run/user/1000/kulea-lock-state: No such file or directory content cat: /tmp/run/user/1000/kulea-lock-state: No such file or directory
+typed.txt: 
+--- state 75 s later (the host has typed and captured by now) (00:35:55, epoch 1797381355)
+17556 _dbus           12:18 /usr/local/bin/dbus-daemon --system
+24042 tester          11:59 ck-launch-session xfce4-session
+59069 tester          11:59 /usr/local/bin/dbus-daemon --syslog --fork --print-pid 5 --print-address 7 --sessi
+64929 tester          11:59 xfce4-session
+96289 tester          11:59 /usr/local/bin/dbus-daemon --config-file=/usr/local/share/defaults/at-spi2/accessi
+47728 tester          11:56 xfce4-panel
+69217 tester          11:55 /usr/X11R6/bin/xidle
+14966 tester          11:55 xfce4-screensaver
+86612 tester          11:55 xfce4-power-manager
+26652 tester          11:33 /usr/X11R6/bin/xterm -e sh -c cat >>"$HOME/typed.txt"
+screensaver: The screensaver is active The screensaver is not inhibited 
+lock state file: mtime stat: /tmp/run/user/1000/kulea-lock-state: No such file or directory content cat: /tmp/run/user/1000/kulea-lock-state: No such file or directory
+typed.txt: 
+00:35:55 the end of the test

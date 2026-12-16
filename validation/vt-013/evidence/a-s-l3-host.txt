@@ -1,0 +1,34 @@
+     0.0s  QEMU started: 30-guest.sh RUNDIR DISK snapshot acpi-wake ahci transfer
+    26.2s  signal of the guest: start-complete
+    26.2s  signal of the guest: job-received
+    26.2s  the checksums of all files of the job agree
+    29.2s  signal of the guest: job-start
+    29.2s  signal of the job: login-shown
+    29.2s  event RTC_CHANGE {"offset": 0, "qom-path": "/machine/unattached/device[4]/rtc"}
+    29.2s  event NIC_RX_FILTER_CHANGED {"path": "/machine/peripheral-anon/device[3]/virtio-backend"}
+    39.3s  display unchanged since 29.2s: login window of xenodm
+    39.3s  display captured: login-window.png
+    39.3s  answer to the job: login-shown
+    40.3s  signal of the job: sleep-l3
+    40.3s  answer to the job: sleep-l3
+(line not copied: the run was paused here by the host; the times of this file step by the length of the pause)
+   308.6s  event RTC_CHANGE {"offset": -259, "qom-path": "/machine/unattached/device[4]/rtc"}
+   308.6s  event SUSPEND {}
+   308.6s  MOMENT sleep-l3: the guest is suspended (state suspended)
+   308.6s  display captured: sleep-l3-suspended.png
+(line not copied: the run was paused here by the host; the times of this file step by the length of the pause)
+   318.6s  event WAKEUP {}
+   318.6s  MOMENT sleep-l3: wake event sent
+   318.6s  MOMENT sleep-l3: event WAKEUP seen; state running
+   318.6s  display captured: sleep-l3-wake-0.png
+   321.6s  display captured: sleep-l3-wake-3.png
+   324.7s  display captured: sleep-l3-wake-6.png
+(line not copied: the run was paused here by the host; the times of this file step by the length of the pause)
+   330.7s  display captured: sleep-l3-wake-12.png
+   330.7s  answer to the job: sleep-l3
+   331.7s  signal of the job: resumed-l3
+   331.7s  answer to the job: resumed-l3
+   347.7s  event POWERDOWN {}
+   360.5s  event RTC_CHANGE {"offset": -260, "qom-path": "/machine/unattached/device[4]/rtc"}
+   361.0s  event SHUTDOWN {"guest": true, "reason": "guest-shutdown"}
+   361.0s  QEMU ended

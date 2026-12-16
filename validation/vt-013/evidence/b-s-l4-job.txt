@@ -1,0 +1,328 @@
+=== run s begin (l4; apmd stopped by this run: no)
+--- kern.boottime 1797411493; hw.physmem 4252233728; disks sd0:c2a570b48af14701,sd1:
+--- apmd: 59523 /usr/sbin/apmd
+--- /etc/apm: total 12;-rwxr-xr-x  1 root  wheel  1384 Dec 14 22:51 hibernate;-rwxr-xr-x  1 root  wheel   395 Dec 14 22:51 resume;-rwxr-xr-x  1 root  wheel  1384 Dec 14 22:51 suspend;
+--- sleep-related settings: machdep.pwraction=1 machdep.lidaction=1 
+--- the session start file of this guest (variant)
+exec /usr/local/bin/startxfce4 --with-ck-launch
+fresh_home tester: autostart 
+process accounting on
+RIGSIGNAL test login-shown
+RIGSIGNAL signed-in tester
+ack of the host: login-shown (after 20 s): 1
+session record (stand-in, as root): -rw-r--r-- 1 root wheel 19 Dec 16 08:58 /var/run/kulea/session :: 1000 :0 1797411531
+session ready after 0 s (the launcher of the session wrote ~/.rig/ready)
+test t-s.sh started through the launcher of the session
+RIGSIGNAL test capture-s-before
+ack of the host: capture-s-before (after 1 s): 1
+receiver stopped: 63730 Tp     /usr/X11R6/bin/xidle
+RIGSIGNAL test stop-receiver
+ack of the host: stop-receiver (after 1 s): 1
+RIGSIGNAL test sleep-l4
+ack of the host: sleep-l4 (after 1 s): 1
+RIGSIGNAL test resumed-l4
+status of the test: 0 after 112 s
+--- log of the test
+--- the monitor of the system bus: calls to ConsoleKit, logind, polkit, UPower (of     1736 lines)
+method call time=1797411526.470674 sender=:1.1 -> destination=org.freedesktop.ConsoleKit path=/org/freedesktop/ConsoleKit/Manager; interface=org.freedesktop.ConsoleKit.Manager; member=OpenSession
+method call time=1797411526.556015 sender=:1.2 -> destination=:1.3 path=/org/freedesktop/PolicyKit1/Authority; interface=org.freedesktop.DBus.Properties; member=GetAll
+method call time=1797411526.559649 sender=:1.1 -> destination=org.freedesktop.ConsoleKit path=/org/freedesktop/ConsoleKit/Manager; interface=org.freedesktop.ConsoleKit.Manager; member=GetSessionForCoo
+method call time=1797411526.560360 sender=:1.1 -> destination=org.freedesktop.ConsoleKit path=/org/freedesktop/ConsoleKit/Session1; interface=org.freedesktop.ConsoleKit.Session; member=GetXDGRuntimeDi
+method call time=1797411526.692566 sender=:1.4 -> destination=:1.2 path=/org/freedesktop/ConsoleKit/Manager; interface=org.freedesktop.DBus.Properties; member=GetAll
+method call time=1797411530.231038 sender=:1.7 -> destination=org.freedesktop.ConsoleKit path=/org/freedesktop/ConsoleKit/Manager; interface=org.freedesktop.ConsoleKit.Manager; member=GetCurrentSessio
+method call time=1797411530.235040 sender=:1.7 -> destination=org.freedesktop.ConsoleKit path=/org/freedesktop/ConsoleKit/Manager; interface=org.freedesktop.ConsoleKit.Manager; member=Inhibit
+method call time=1797411530.311371 sender=:1.8 -> destination=:1.3 path=/org/freedesktop/PolicyKit1/Authority; interface=org.freedesktop.DBus.Properties; member=GetAll
+method call time=1797411530.316499 sender=:1.8 -> destination=:1.2 path=/org/freedesktop/ConsoleKit/Manager; interface=org.freedesktop.DBus.Properties; member=GetAll
+method call time=1797411530.321510 sender=:1.6 -> destination=:1.8 path=/org/freedesktop/UPower; interface=org.freedesktop.DBus.Properties; member=GetAll
+method call time=1797411530.332333 sender=:1.6 -> destination=:1.2 path=/org/freedesktop/ConsoleKit/Manager; interface=org.freedesktop.DBus.Properties; member=GetAll
+method call time=1797411530.334018 sender=:1.6 -> destination=:1.8 path=/org/freedesktop/UPower; interface=org.freedesktop.UPower; member=EnumerateDevices
+method call time=1797411530.344254 sender=:1.6 -> destination=:1.8 path=/org/freedesktop/UPower/KbdBacklight; interface=org.freedesktop.UPower.KbdBacklight; member=GetMaxBrightness
+method call time=1797411530.432882 sender=:1.5 -> destination=:1.2 path=/org/freedesktop/ConsoleKit/Manager; interface=org.freedesktop.DBus.Properties; member=GetAll
+method call time=1797411530.584143 sender=:1.9 -> destination=:1.8 path=/org/freedesktop/UPower; interface=org.freedesktop.DBus.Properties; member=GetAll
+method call time=1797411530.636986 sender=:1.9 -> destination=:1.8 path=/org/freedesktop/UPower/devices/DisplayDevice; interface=org.freedesktop.DBus.Properties; member=GetAll
+method call time=1797411530.638207 sender=:1.9 -> destination=:1.8 path=/org/freedesktop/UPower/devices/DisplayDevice; interface=org.freedesktop.DBus.Properties; member=GetAll
+method call time=1797411530.639316 sender=:1.9 -> destination=:1.8 path=/org/freedesktop/UPower/devices/DisplayDevice; interface=org.freedesktop.DBus.Properties; member=GetAll
+method call time=1797411530.648433 sender=:1.9 -> destination=:1.8 path=/org/freedesktop/UPower; interface=org.freedesktop.UPower; member=EnumerateDevices
+method call time=1797411530.780174 sender=:1.4 -> destination=:1.2 path=/org/freedesktop/ConsoleKit/Manager; interface=org.freedesktop.ConsoleKit.Manager; member=CanPowerOff
+method call time=1797411530.781417 sender=:1.2 -> destination=:1.3 path=/org/freedesktop/PolicyKit1/Authority; interface=org.freedesktop.PolicyKit1.Authority; member=CheckAuthorization
+method call time=1797411530.788359 sender=:1.3 -> destination=org.freedesktop.ConsoleKit path=/org/freedesktop/ConsoleKit/Manager; interface=org.freedesktop.ConsoleKit.Manager; member=GetSessionForUni
+method call time=1797411530.794483 sender=:1.4 -> destination=:1.2 path=/org/freedesktop/ConsoleKit/Manager; interface=org.freedesktop.ConsoleKit.Manager; member=CanReboot
+method call time=1797411530.794628 sender=:1.2 -> destination=:1.3 path=/org/freedesktop/PolicyKit1/Authority; interface=org.freedesktop.PolicyKit1.Authority; member=CheckAuthorization
+method call time=1797411530.796216 sender=:1.3 -> destination=org.freedesktop.ConsoleKit path=/org/freedesktop/ConsoleKit/Manager; interface=org.freedesktop.ConsoleKit.Manager; member=GetSessionForUni
+method call time=1797411530.800149 sender=:1.4 -> destination=:1.2 path=/org/freedesktop/ConsoleKit/Manager; interface=org.freedesktop.ConsoleKit.Manager; member=CanSuspend
+method call time=1797411530.800478 sender=:1.2 -> destination=:1.3 path=/org/freedesktop/PolicyKit1/Authority; interface=org.freedesktop.PolicyKit1.Authority; member=CheckAuthorization
+method call time=1797411530.805771 sender=:1.3 -> destination=org.freedesktop.ConsoleKit path=/org/freedesktop/ConsoleKit/Manager; interface=org.freedesktop.ConsoleKit.Manager; member=GetSessionForUni
+method call time=1797411530.810565 sender=:1.4 -> destination=:1.2 path=/org/freedesktop/ConsoleKit/Manager; interface=org.freedesktop.ConsoleKit.Manager; member=CanHibernate
+method call time=1797411530.810782 sender=:1.2 -> destination=:1.3 path=/org/freedesktop/PolicyKit1/Authority; interface=org.freedesktop.PolicyKit1.Authority; member=CheckAuthorization
+method call time=1797411530.813787 sender=:1.3 -> destination=org.freedesktop.ConsoleKit path=/org/freedesktop/ConsoleKit/Manager; interface=org.freedesktop.ConsoleKit.Manager; member=GetSessionForUni
+method call time=1797411530.818413 sender=:1.4 -> destination=:1.2 path=/org/freedesktop/ConsoleKit/Manager; interface=org.freedesktop.ConsoleKit.Manager; member=CanHybridSleep
+--- processes seen in the list taken every 0.2 s (without the time)
+ 12706 1 root /usr/local/libexec/upowerd
+ 28391 8135 tester zzz
+ 50900 46305 root ftp -Vo /tmp/rig-ack http://10.0.2.100/rig/ack-login-shown (sh)
+ 53982 43270 tester ck-launch-session xfce4-session
+ 58555 70300 tester /usr/local/libexec/ck-get-x11-server-pid
+ 59523 1 root /usr/sbin/apmd
+ 70300 8811 root /usr/local/libexec/ck-collect-session-info
+ 9116 59523 root /bin/sh /etc/apm/suspend
+--- process accounting (lastcomm): the commands of the paths
+ck-launch-session[53982]              -       tester                           __         0.00 secs Wed Dec 16 08:58 (0:01:56.91)
+zzz[28391]                            -       tester                           __         0.00 secs Wed Dec 16 08:59 (0:00:06.50)
+ck-collect-session-info[70300]        -       root                             __         0.00 secs Wed Dec 16 08:58 (0:00:00.03)
+ck-get-x11-display-devi[45140]        -       tester                           __         0.00 secs Wed Dec 16 08:58 (0:00:00.00)
+ck-get-x11-server-pid[58555]          -       tester                           __         0.00 secs Wed Dec 16 08:58 (0:00:00.02)
+--- system log: apmd, hook scripts, and marks of this run (with the time of the line)
+messages:Dec 16 08:59:18 rig vt013: path l4 starts
+messages:Dec 16 08:59:22 rig apmd: system suspending
+messages:Dec 16 08:59:27 rig kulea-lock-hook: session of user 1000 not locked within five seconds
+messages:Dec 16 08:59:43 rig apmd: system resumed from sleep
+daemon:Dec 16 08:59:22 rig apmd: system suspending
+daemon:Dec 16 08:59:27 rig kulea-lock-hook: session of user 1000 not locked within five seconds
+daemon:Dec 16 08:59:43 rig apmd: system resumed from sleep
+--- processes of the display (after the resume): 54508        02:33 root     /usr/X11R6/bin/xenodm -config /etc/kulea/xenodm/xenodm-config;
+--- logs of the display server
+-rw-r--r--  1 root  wheel    7709 Dec 16 09:00 Xorg.0.log
+-rw-r--r--  1 root  wheel   10624 Dec 16 08:59 Xorg.0.log.old
+-rw-r--r--  1 root  wheel    2355 Dec 16 09:00 xenodm.log
+--- /var/log/Xorg.0.log.old: lines with (EE), (WW), exit, signals, and the last 8 lines
+[    13.139] (WW) checkDevMem: failed to open /dev/mem and /dev/xf86
+	(WW) warning, (EE) error, (NI) not implemented, (??) unknown.
+[    13.190] (WW) Falling back to old probe method for wsfb
+[    13.259] (EE) wsfb(0): error in WSDISPLAY_SVIDEO Operation not supported
+[    89.694] (EE) wsfb(0): error in WSDISPLAY_SVIDEO Operation not supported
+[    89.694] (EE) 
+[    89.694] (EE) can't switch keyboard to raw mode. Enable support for it in the kernel
+[    89.694] (EE) 
+[    89.694] (EE) 
+[    89.694] (EE) Please also check the log file at "/var/log/Xorg.0.log" for additional information.
+[    89.694] (EE) 
+[    89.694] (EE) ws: /dev/wsmouse: unknown command 4
+[    89.694] (EE) ws: /dev/wsmouse0: unknown command 4
+[    89.695] (EE) Server terminated with error (1). Closing log file.
+Please consult the The X.Org Foundation support 
+	 at http://wiki.x.org
+ for help. 
+[    89.694] (EE) Please also check the log file at "/var/log/Xorg.0.log" for additional information.
+[    89.694] (EE) 
+[    89.694] (EE) ws: /dev/wsmouse: unknown command 4
+[    89.694] (EE) ws: /dev/wsmouse0: unknown command 4
+[    89.695] (EE) Server terminated with error (1). Closing log file.
+--- /var/log/Xorg.0.log: lines with (EE), (WW), exit, signals, and the last 8 lines
+[    89.780] (WW) checkDevMem: failed to open /dev/mem and /dev/xf86
+	(WW) warning, (EE) error, (NI) not implemented, (??) unknown.
+[    89.804] (WW) Falling back to old probe method for wsfb
+[    89.831] (WW) wskbd: ioctl(WSKBDIO_GETENCODING) failed: Inappropriate ioctl for device
+[    89.833] (EE) wsfb(0): error in WSDISPLAY_SVIDEO Operation not supported
+[    89.832] (==) ws: /dev/wsmouse: Buttons: 7
+[    89.832] (**) ws: /dev/wsmouse: YAxisMapping: buttons 4 and 5
+[    89.832] (II) XINPUT: Adding extended input device "/dev/wsmouse" (type: MOUSE, id 6)
+[    89.833] (**) /dev/wsmouse: (accel) keeping acceleration scheme 1
+[    89.833] (**) /dev/wsmouse: (accel) acceleration profile 0
+[    89.833] (**) /dev/wsmouse: (accel) acceleration factor: 2.000
+[    89.833] (**) /dev/wsmouse: (accel) acceleration threshold: 4
+[    89.833] (EE) wsfb(0): error in WSDISPLAY_SVIDEO Operation not supported
+--- dmesg after the resume (the last 40 lines)
+ukbd0 at uhidev0: 8 variable keys, 6 key codes
+usbd_free_xfer: xfer=0xfffffd017ff68690 not free
+usbd_free_xfer: xfer=0xfffffd017ff68690 not free
+wskbd0 at ukbd0: console keyboard, using wsdisplay0
+uhidev1 at uhub0 port 6 configuration 1 interface 0 "QEMU QEMU USB Tablet" rev 2.00/0.00 addr 3
+uhidev1: iclass 3/0
+ums0 at uhidev1: 5 buttons, Z dir
+wsmouse0 at ums0 mux 0
+uaudio0 at uhub0 port 7 configuration 1 interface 1 "QEMU QEMU USB Audio" rev 1.00/0.00 addr 4
+uaudio0: class v1, full-speed, sync, channels: 2 play, 0 rec, 3 ctls
+audio0 at uaudio0
+vscsi0 at root
+scsibus2 at vscsi0: 256 targets
+softraid0 at root
+scsibus3 at softraid0: 256 targets
+root on sd0a (c2a570b48af14701.a) swap on sd0b dump on sd0b
+ukbd0: was console keyboard
+wskbd0 detached
+ukbd0 detached
+uhidev0 detached
+wsmouse0 detached
+ums0 detached
+uhidev1 detached
+audio0 detached
+uaudio0 detached
+uhub0 detached
+uhub0 at usb0 configuration 1 interface 0 "Red Hat xHCI root hub" rev 3.00/1.00 addr 1
+wakeups: 0 1
+wakeup event: GPE 0xffffffff
+uhidev0 at uhub0 port 5 configuration 1 interface 0 "QEMU QEMU USB Keyboard" rev 2.00/0.00 addr 2
+uhidev0: iclass 3/1
+ukbd0 at uhidev0: 8 variable keys, 6 key codes
+wskbd0 at ukbd0: console keyboard, using wsdisplay0
+uhidev1 at uhub0 port 6 configuration 1 interface 0 "QEMU QEMU USB Tablet" rev 2.00/0.00 addr 3
+uhidev1: iclass 3/0
+ums0 at uhidev1: 5 buttons, Z dir
+wsmouse0 at ums0 mux 0
+uaudio0 at uhub0 port 7 configuration 1 interface 1 "QEMU QEMU USB Audio" rev 1.00/0.00 addr 4
+uaudio0: class v1, full-speed, sync, channels: 2 play, 0 rec, 3 ctls
+audio0 at uaudio0
+--- the lock state file
+stat: /tmp/run/user/*/kulea-lock-state: No such file or directory
+cat: /tmp/run/user/*/kulea-lock-state: No such file or directory
+--- trace of apmd and its children (kdump): the calls that name the order
+ 59523 apmd 1797411562.197460 CALL ioctl(3,_IOR('A',3,0x20),0x79e1a634c388)
+ 59523 apmd 1797411562.197479 CALL ioctl(3,_IOR('A',3,0x20),0x79e1a634c148)
+ 59523 apmd 1797411562.197489 NAMI "/etc/random.seed"
+ 59523 apmd 1797411562.197611 NAMI "/etc/apm/suspend"
+ 59523 apmd 1797411562.197647 CALL fork()
+ 9116 apmd 1797411562.197784 NAMI "/etc/apm/suspend"
+ 9116 apmd 1797411562.197898 NAMI "/bin/sh"
+ 9116 sh 1797411562.198003 RET execve JUSTRETURN
+ 9116 sh 1797411562.198195 NAMI "/root"
+ 9116 sh 1797411562.198199 NAMI "."
+ 9116 sh 1797411562.198204 NAMI "/"
+ 9116 sh 1797411562.198301 NAMI "/etc/apm/suspend"
+ 9116 sh 1797411562.198392 NAMI "/var/run/kulea/session"
+ 9116 sh 1797411562.198402 NAMI "/var/run/kulea/session"
+ 9116 sh 1797411562.198437 NAMI "/var/run/kulea/lock-request"
+ 9116 sh 1797411562.198667 NAMI "/bin/pkill"
+ 9116 sh 1797411562.198670 NAMI "/sbin/pkill"
+ 9116 sh 1797411562.198673 NAMI "/usr/bin/pkill"
+ 9116 sh 1797411562.198677 NAMI "/usr/bin/pkill"
+ 9116 sh 1797411562.198681 CALL fork()
+ 17247 sh 1797411562.198800 NAMI "/usr/bin/pkill"
+ 17247 pkill 1797411562.198917 RET execve JUSTRETURN
+ 17247 pkill 1797411562.199853 CALL kill(63730,SIGUSR1)
+ 9116 sh 1797411562.200031 PSIG SIGCHLD caught handler=0x1a32ab3a9e0 mask=0x80000<SIGCHLD> status=SIG 0 pid=0 uid=0<"root">
+ 9116 sh 1797411562.200101 NAMI "/tmp/run/user/1000/kulea-lock-state"
+ 9116 sh 1797411562.200109 NAMI "/bin/sleep"
+ 9116 sh 1797411562.200111 NAMI "/bin/sleep"
+ 9116 sh 1797411562.200114 CALL fork()
+ 58529 sh 1797411562.200229 NAMI "/bin/sleep"
+ 58529 sleep 1797411562.200398 RET execve JUSTRETURN
+ 9116 sh 1797411562.306650 PSIG SIGCHLD caught handler=0x1a32ab3a9e0 mask=0x80000<SIGCHLD> status=SIG 0 pid=0 uid=0<"root">
+ 9116 sh 1797411562.306756 NAMI "/tmp/run/user/1000/kulea-lock-state"
+ 9116 sh 1797411562.306768 NAMI "/bin/sleep"
+ 9116 sh 1797411562.306774 CALL fork()
+ 40736 sh 1797411562.307032 NAMI "/bin/sleep"
+ 40736 sleep 1797411562.307136 RET execve JUSTRETURN
+ 9116 sh 1797411562.416643 PSIG SIGCHLD caught handler=0x1a32ab3a9e0 mask=0x80000<SIGCHLD> status=SIG 0 pid=0 uid=0<"root">
+ 9116 sh 1797411562.416746 NAMI "/tmp/run/user/1000/kulea-lock-state"
+ 9116 sh 1797411562.416763 NAMI "/bin/sleep"
+ 9116 sh 1797411562.416769 CALL fork()
+ 61840 sh 1797411562.417057 NAMI "/bin/sleep"
+ 61840 sleep 1797411562.417208 RET execve JUSTRETURN
+ 9116 sh 1797411562.526643 PSIG SIGCHLD caught handler=0x1a32ab3a9e0 mask=0x80000<SIGCHLD> status=SIG 0 pid=0 uid=0<"root">
+ 9116 sh 1797411562.526749 NAMI "/tmp/run/user/1000/kulea-lock-state"
+ 9116 sh 1797411562.526763 NAMI "/bin/sleep"
+ 9116 sh 1797411562.526770 CALL fork()
+ 98693 sh 1797411562.527022 NAMI "/bin/sleep"
+ 98693 sleep 1797411562.527215 RET execve JUSTRETURN
+ 9116 sh 1797411562.636634 PSIG SIGCHLD caught handler=0x1a32ab3a9e0 mask=0x80000<SIGCHLD> status=SIG 0 pid=0 uid=0<"root">
+ 9116 sh 1797411562.636734 NAMI "/tmp/run/user/1000/kulea-lock-state"
+ 9116 sh 1797411562.636750 NAMI "/bin/sleep"
+ 9116 sh 1797411562.636756 CALL fork()
+ 42857 sh 1797411562.637011 NAMI "/bin/sleep"
+ 42857 sleep 1797411562.637201 RET execve JUSTRETURN
+ 9116 sh 1797411562.746644 PSIG SIGCHLD caught handler=0x1a32ab3a9e0 mask=0x80000<SIGCHLD> status=SIG 0 pid=0 uid=0<"root">
+ 9116 sh 1797411562.746742 NAMI "/tmp/run/user/1000/kulea-lock-state"
+ 9116 sh 1797411562.746758 NAMI "/bin/sleep"
+ 9116 sh 1797411562.746764 CALL fork()
+ 227 sh 1797411562.747031 NAMI "/bin/sleep"
+ 227 sleep 1797411562.747134 RET execve JUSTRETURN
+ 9116 sh 1797411562.856637 PSIG SIGCHLD caught handler=0x1a32ab3a9e0 mask=0x80000<SIGCHLD> status=SIG 0 pid=0 uid=0<"root">
+ 9116 sh 1797411562.856743 NAMI "/tmp/run/user/1000/kulea-lock-state"
+ 9116 sh 1797411562.856757 NAMI "/bin/sleep"
+ 9116 sh 1797411562.856763 CALL fork()
+ 63489 sh 1797411562.857035 NAMI "/bin/sleep"
+ 63489 sleep 1797411562.857225 RET execve JUSTRETURN
+ 9116 sh 1797411562.966648 PSIG SIGCHLD caught handler=0x1a32ab3a9e0 mask=0x80000<SIGCHLD> status=SIG 0 pid=0 uid=0<"root">
+ 9116 sh 1797411562.966753 NAMI "/tmp/run/user/1000/kulea-lock-state"
+ 9116 sh 1797411562.966767 NAMI "/bin/sleep"
+ 9116 sh 1797411562.966773 CALL fork()
+ 50946 sh 1797411562.967034 NAMI "/bin/sleep"
+ 50946 sleep 1797411562.967223 RET execve JUSTRETURN
+ 9116 sh 1797411563.076659 PSIG SIGCHLD caught handler=0x1a32ab3a9e0 mask=0x80000<SIGCHLD> status=SIG 0 pid=0 uid=0<"root">
+ 9116 sh 1797411563.076770 NAMI "/tmp/run/user/1000/kulea-lock-state"
+ 9116 sh 1797411563.076785 NAMI "/bin/sleep"
+ 9116 sh 1797411563.076792 CALL fork()
+ 8923 sh 1797411563.076968 NAMI "/bin/sleep"
+ 8923 sleep 1797411563.077090 RET execve JUSTRETURN
+ 9116 sh 1797411563.186650 PSIG SIGCHLD caught handler=0x1a32ab3a9e0 mask=0x80000<SIGCHLD> status=SIG 0 pid=0 uid=0<"root">
+ 9116 sh 1797411563.186753 NAMI "/tmp/run/user/1000/kulea-lock-state"
+ 9116 sh 1797411563.186767 NAMI "/bin/sleep"
+ 9116 sh 1797411563.186773 CALL fork()
+ 76853 sh 1797411563.187031 NAMI "/bin/sleep"
+ 76853 sleep 1797411563.187169 RET execve JUSTRETURN
+ 9116 sh 1797411563.296621 PSIG SIGCHLD caught handler=0x1a32ab3a9e0 mask=0x80000<SIGCHLD> status=SIG 0 pid=0 uid=0<"root">
+ 9116 sh 1797411563.296678 NAMI "/tmp/run/user/1000/kulea-lock-state"
+ 9116 sh 1797411563.296686 NAMI "/bin/sleep"
+ 9116 sh 1797411563.296690 CALL fork()
+ 53406 sh 1797411563.296887 NAMI "/bin/sleep"
+ 53406 sleep 1797411563.297073 RET execve JUSTRETURN
+ 9116 sh 1797411563.406706 PSIG SIGCHLD caught handler=0x1a32ab3a9e0 mask=0x80000<SIGCHLD> status=SIG 0 pid=0 uid=0<"root">
+ 9116 sh 1797411563.406838 NAMI "/tmp/run/user/1000/kulea-lock-state"
+ 9116 sh 1797411563.406855 NAMI "/bin/sleep"
+ 9116 sh 1797411563.406861 CALL fork()
+ 96959 sh 1797411563.407020 NAMI "/bin/sleep"
+ 96959 sleep 1797411563.407137 RET execve JUSTRETURN
+ 9116 sh 1797411563.516645 PSIG SIGCHLD caught handler=0x1a32ab3a9e0 mask=0x80000<SIGCHLD> status=SIG 0 pid=0 uid=0<"root">
+ 9116 sh 1797411563.516756 NAMI "/tmp/run/user/1000/kulea-lock-state"
+ 9116 sh 1797411563.516771 NAMI "/bin/sleep"
+ 9116 sh 1797411563.516778 CALL fork()
+ 71339 sh 1797411563.517060 NAMI "/bin/sleep"
+ 71339 sleep 1797411563.517177 RET execve JUSTRETURN
+ 9116 sh 1797411563.626645 PSIG SIGCHLD caught handler=0x1a32ab3a9e0 mask=0x80000<SIGCHLD> status=SIG 0 pid=0 uid=0<"root">
+ 9116 sh 1797411563.626752 NAMI "/tmp/run/user/1000/kulea-lock-state"
+ 9116 sh 1797411563.626765 NAMI "/bin/sleep"
+ 9116 sh 1797411563.626772 CALL fork()
+ 60096 sh 1797411563.627034 NAMI "/bin/sleep"
+ 60096 sleep 1797411563.627219 RET execve JUSTRETURN
+ 9116 sh 1797411563.736645 PSIG SIGCHLD caught handler=0x1a32ab3a9e0 mask=0x80000<SIGCHLD> status=SIG 0 pid=0 uid=0<"root">
+ 9116 sh 1797411563.736748 NAMI "/tmp/run/user/1000/kulea-lock-state"
+ 9116 sh 1797411563.736764 NAMI "/bin/sleep"
+ 9116 sh 1797411563.736770 CALL fork()
+ 95017 sh 1797411563.737025 NAMI "/bin/sleep"
+ 95017 sleep 1797411563.737215 RET execve JUSTRETURN
+ 9116 sh 1797411563.846638 PSIG SIGCHLD caught handler=0x1a32ab3a9e0 mask=0x80000<SIGCHLD> status=SIG 0 pid=0 uid=0<"root">
+ 9116 sh 1797411563.846743 NAMI "/tmp/run/user/1000/kulea-lock-state"
+ 9116 sh 1797411563.846757 NAMI "/bin/sleep"
+ 9116 sh 1797411563.846763 CALL fork()
+ 83009 sh 1797411563.846939 NAMI "/bin/sleep"
+ 83009 sleep 1797411563.847065 RET execve JUSTRETURN
+ 9116 sh 1797411563.956629 PSIG SIGCHLD caught handler=0x1a32ab3a9e0 mask=0x80000<SIGCHLD> status=SIG 0 pid=0 uid=0<"root">
+ 9116 sh 1797411563.956734 NAMI "/tmp/run/user/1000/kulea-lock-state"
+ 9116 sh 1797411563.956746 NAMI "/bin/sleep"
+ 9116 sh 1797411563.956752 CALL fork()
+ 18038 sh 1797411563.957010 NAMI "/bin/sleep"
+ 18038 sleep 1797411563.957200 RET execve JUSTRETURN
+ 9116 sh 1797411564.066633 PSIG SIGCHLD caught handler=0x1a32ab3a9e0 mask=0x80000<SIGCHLD> status=SIG 0 pid=0 uid=0<"root">
+ 9116 sh 1797411564.066734 NAMI "/tmp/run/user/1000/kulea-lock-state"
+ 9116 sh 1797411564.066751 NAMI "/bin/sleep"
+ 9116 sh 1797411564.066758 CALL fork()
+ 68517 sh 1797411564.067043 NAMI "/bin/sleep"
+ 68517 sleep 1797411564.067231 RET execve JUSTRETURN
+ 9116 sh 1797411564.176649 PSIG SIGCHLD caught handler=0x1a32ab3a9e0 mask=0x80000<SIGCHLD> status=SIG 0 pid=0 uid=0<"root">
+ 9116 sh 1797411564.176775 NAMI "/tmp/run/user/1000/kulea-lock-state"
+ 9116 sh 1797411564.176795 NAMI "/bin/sleep"
+ 9116 sh 1797411564.176802 CALL fork()
+ 46594 sh 1797411564.177053 NAMI "/bin/sleep"
+ 46594 sleep 1797411564.177237 RET execve JUSTRETURN
+ 9116 sh 1797411564.286638 PSIG SIGCHLD caught handler=0x1a32ab3a9e0 mask=0x80000<SIGCHLD> status=SIG 0 pid=0 uid=0<"root">
+ 9116 sh 1797411564.286744 NAMI "/tmp/run/user/1000/kulea-lock-state"
+ 9116 sh 1797411564.286758 NAMI "/bin/sleep"
+ 9116 sh 1797411564.286765 CALL fork()
+ 61542 sh 1797411564.287004 NAMI "/bin/sleep"
+ 61542 sleep 1797411564.287107 RET execve JUSTRETURN
+ 9116 sh 1797411564.396646 PSIG SIGCHLD caught handler=0x1a32ab3a9e0 mask=0x80000<SIGCHLD> status=SIG 0 pid=0 uid=0<"root">
+ 9116 sh 1797411564.396745 NAMI "/tmp/run/user/1000/kulea-lock-state"
+ 9116 sh 1797411564.396762 NAMI "/bin/sleep"
+ 9116 sh 1797411564.396769 CALL fork()
+ 8316 sh 1797411564.397050 NAMI "/bin/sleep"
+ 8316 sleep 1797411564.397235 RET execve JUSTRETURN
+ 59523 apmd     1797411568.706748 CALL  ioctl(3,_IO('A',2),0)
+=== run s end
+RIGFILE out f760a47ab88d79651561a8d9930a81a76440075114bfcc27a76f5e365623ca08 apmd.kt
+RIGFILE out 7f5df60329101ed316a921f035bacdd20b611721e4bdc8f94deb9db48a0b64fe bus.log
+RIGFILE out 9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa job-status
+RIGFILE out 6766df52fd915884c57b211f015c794cf3d953339d2e9f1754e5184f1369cead s.txt
+RIGFILE out e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855 test.log
+archive of the results written to /dev/rsd1c
+=== job end 0
+RIGSIGNAL job-end 0

@@ -1,0 +1,32 @@
+14:31:16 the session is up (case z3d); resumes so far: 0
+--- state before (14:31:16, epoch 1797345076)
+48693 _dbus           00:49 /usr/local/bin/dbus-daemon --system
+69037 tester          00:30 ck-launch-session xfce4-session
+14606 tester          00:30 /usr/local/bin/dbus-daemon --syslog --fork --print-pid 5 --print-address 7 --sessi
+89735 tester          00:30 xfce4-session
+56415 tester          00:30 /usr/local/bin/dbus-daemon --config-file=/usr/local/share/defaults/at-spi2/accessi
+27023 tester          00:27 xfce4-panel
+64993 tester          00:26 /usr/X11R6/bin/xidle
+17839 tester          00:26 xfce4-screensaver
+31678 tester          00:26 xfce4-power-manager
+93071 tester          00:04 /usr/X11R6/bin/xterm -e sh -c cat >>"$HOME/typed.txt"
+screensaver: The screensaver is inactive The screensaver is not inhibited 
+lock state file: mtime stat: /tmp/run/user/1000/kulea-lock-state: No such file or directory content cat: /tmp/run/user/1000/kulea-lock-state: No such file or directory
+typed.txt: 
+LockScreen of channel xfce4-session (/shutdown/LockScreen): Property "/shutdown/LockScreen" does not exist on channel "xfce4-session".
+14:31:18 the path starts
+14:31:51 resume line of apmd seen after 20 s (limit 600 s)
+14:31:51 after the wake
+--- state after the wake, first reading (14:31:51, epoch 1797345111)
+48693 _dbus           01:24 /usr/local/bin/dbus-daemon --system
+14606 tester          01:05 /usr/local/bin/dbus-daemon --syslog --fork --print-pid 5 --print-address 7 --sessi
+56415 tester          01:05 /usr/local/bin/dbus-daemon --config-file=/usr/local/share/defaults/at-spi2/accessi
+screensaver: xfce4-screensaver-Message: 14:31:51.362: Failed to get session bus: Could not connect: No such file or directory 
+lock state file: mtime 1797345095.596767711 content 1797345095
+typed.txt: 
+--- state 75 s later (the host has typed and captured by now) (14:33:06, epoch 1797345186)
+48693 _dbus           02:39 /usr/local/bin/dbus-daemon --system
+screensaver: xfce4-screensaver-Message: 14:33:06.395: Failed to get session bus: Could not connect: No such file or directory 
+lock state file: mtime 1797345095.596767711 content 1797345095
+typed.txt: 
+14:33:06 the end of the test

@@ -1,0 +1,34 @@
+     0.0s  QEMU started: 30-guest.sh RUNDIR DISK snapshot acpi-wake ahci transfer
+(line not copied: the run was paused here by the host; the times of this file step by the length of the pause)
+   114.0s  signal of the guest: start-complete
+   114.0s  signal of the guest: job-received
+   114.0s  the checksums of all files of the job agree
+   116.0s  signal of the guest: job-start
+   117.0s  signal of the job: login-shown
+   117.0s  event RTC_CHANGE {"offset": 0, "qom-path": "/machine/unattached/device[4]/rtc"}
+   117.0s  event NIC_RX_FILTER_CHANGED {"path": "/machine/peripheral-anon/device[3]/virtio-backend"}
+   127.0s  display unchanged since 117.0s: login window of xenodm
+   127.0s  display captured: login-window.png
+   127.0s  keys: 'tester\n'
+   129.6s  keys: '(password of tester)'
+   149.6s  answer to the job: login-shown
+(line not copied: the run was paused here by the host; the times of this file step by the length of the pause)
+   149.6s  signal of the guest: signed-in tester
+   175.6s  signal of the job: capture-s-before
+   175.6s  display captured: s-before.png
+   175.6s  answer to the job: capture-s-before
+   177.6s  signal of the job: sleep-z4
+   177.6s  answer to the job: sleep-z4
+   179.6s  MOMENT sleep-z4: the host sends no input and waits for the idle suspend
+(line not copied: the run was paused here by the host; the times of this file step by the length of the pause)
+(line not copied: the run was paused here by the host; the times of this file step by the length of the pause)
+   412.8s  MOMENT sleep-z4: no event SUSPEND within 120 s; state running
+   412.8s  display captured: sleep-z4-nosuspend.png
+   412.8s  answer to the job: sleep-z4
+(line not copied: the run was paused here by the host; the times of this file step by the length of the pause)
+(line not copied: the run was paused here by the host; the times of this file step by the length of the pause)
+(line not copied: the run was paused here by the host; the times of this file step by the length of the pause)
+  1013.6s  event POWERDOWN {}
+  1026.6s  event RTC_CHANGE {"offset": -157, "qom-path": "/machine/unattached/device[4]/rtc"}
+  1027.1s  event SHUTDOWN {"guest": true, "reason": "guest-shutdown"}
+  1027.1s  QEMU ended

@@ -1,0 +1,54 @@
+     0.0s  QEMU started: 30-guest.sh RUNDIR DISK snapshot acpi-wake ahci transfer
+(line not copied: the run was paused here by the host; the times of this file step by the length of the pause)
+(line not copied: the run was paused here by the host; the times of this file step by the length of the pause)
+    85.1s  signal of the guest: start-complete
+    85.1s  signal of the guest: job-received
+    85.1s  the checksums of all files of the job agree
+    87.1s  signal of the guest: job-start
+    87.1s  signal of the job: login-shown
+    87.1s  event RTC_CHANGE {"offset": -1, "qom-path": "/machine/unattached/device[4]/rtc"}
+    87.1s  event NIC_RX_FILTER_CHANGED {"path": "/machine/peripheral-anon/device[3]/virtio-backend"}
+(line not copied: the run was paused here by the host; the times of this file step by the length of the pause)
+   706.4s  the interval of an unchanged display starts again: login window of xenodm
+   716.5s  display unchanged since 706.4s: login window of xenodm
+   716.5s  display captured: login-window.png
+   716.5s  keys: 'tester\n'
+   719.1s  keys: '(password of tester)'
+   729.7s  answer to the job: login-shown
+(line not copied: the run was paused here by the host; the times of this file step by the length of the pause)
+   731.7s  signal of the guest: signed-in tester
+   759.7s  signal of the job: capture-s-before
+   759.7s  display captured: s-before.png
+   759.7s  answer to the job: capture-s-before
+   761.7s  signal of the job: set-pwraction
+   761.7s  answer to the job: set-pwraction
+   764.7s  signal of the job: sleep-z5
+   764.7s  answer to the job: sleep-z5
+   766.7s  event POWERDOWN {}
+   766.7s  MOMENT sleep-z5: power button event sent
+   770.3s  event RTC_CHANGE {"offset": -637, "qom-path": "/machine/unattached/device[4]/rtc"}
+   770.4s  event SUSPEND {}
+   770.4s  MOMENT sleep-z5: the guest is suspended (state suspended)
+   770.4s  display captured: sleep-z5-suspended.png
+(line not copied: the run was paused here by the host; the times of this file step by the length of the pause)
+  1287.9s  event WAKEUP {}
+  1287.9s  MOMENT sleep-z5: wake event sent
+  1287.9s  MOMENT sleep-z5: event WAKEUP seen; state running
+  1287.9s  display captured: sleep-z5-wake-0.png
+  1290.9s  display captured: sleep-z5-wake-3.png
+  1293.9s  display captured: sleep-z5-wake-6.png
+(line not copied: the run was paused here by the host; the times of this file step by the length of the pause)
+  1404.2s  display captured: sleep-z5-wake-12.png
+  1404.2s  keys: 'kulea1\n'
+  1407.7s  display captured: sleep-z5-typed-1.png
+  1407.7s  keys: '(password of tester)'
+(line not copied: the run was paused here by the host; the times of this file step by the length of the pause)
+  1445.6s  display captured: sleep-z5-typed-2.png
+  1445.6s  keys: 'kulea2\n'
+  1449.2s  display captured: sleep-z5-typed-3.png
+  1449.2s  answer to the job: sleep-z5
+(line not copied: the run was paused here by the host; the times of this file step by the length of the pause)
+  1519.1s  event POWERDOWN {}
+  1532.0s  event RTC_CHANGE {"offset": -792, "qom-path": "/machine/unattached/device[4]/rtc"}
+  1532.5s  event SHUTDOWN {"guest": true, "reason": "guest-shutdown"}
+  1532.5s  QEMU ended
