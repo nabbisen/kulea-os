@@ -1,0 +1,25 @@
+=== run keys begin
+--- keyboards and pointers that the kernel names
+pckbc0 at isa0 port 0x60/5 irq 1 irq 12
+pckbd0 at pckbc0 (kbd slot)
+wskbd0 at pckbd0: console keyboard
+pms0 at pckbc0 (aux slot)
+wsmouse0 at pms0 mux 0
+uhidev0 at uhub0 port 5 configuration 1 interface 0 "QEMU QEMU USB Tablet" rev 2.00/0.00 addr 2
+ums0 at uhidev0: 5 buttons, Z dir
+wsmouse1 at ums0 mux 0
+RIGSIGNAL test login-shown
+ack of the host: login-shown (after 11 s): 1
+RIGSIGNAL test keys-ps2
+ack of the host: keys-ps2 (after 2 s): 1
+--- the keyboards as wsconsctl sees them (the multiplexer)
+wsconsctl: Use explicit arg to view keyboard.map.
+keyboard.type=pc-xt
+keyboard.bell.pitch=400
+keyboard.bell.period=100
+keyboard.bell.volume=50
+=== run keys end
+RIGFILE out 9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa job-status
+archive of the results written to /dev/rsd1c
+=== job end 0
+RIGSIGNAL job-end 0

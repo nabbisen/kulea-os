@@ -1,0 +1,60 @@
+11:10:19 the session is up (case z4); resumes so far: 0
+--- state before (11:10:19, epoch 1797419419)
+ 4166 _dbus           00:49 /usr/local/bin/dbus-daemon --system
+ 7366 tester          00:30 ck-launch-session xfce4-session
+14398 tester          00:29 /usr/local/bin/dbus-daemon --syslog --fork --print-pid 5 --print-address 7 --sessi
+16147 tester          00:29 xfce4-session
+80692 tester          00:29 /usr/local/bin/dbus-daemon --config-file=/usr/local/share/defaults/at-spi2/accessi
+75836 tester          00:26 xfce4-panel
+10247 tester          00:26 /usr/X11R6/bin/xidle
+94837 tester          00:26 xfce4-screensaver
+22156 tester          00:26 xfce4-power-manager
+45219 tester          00:04 /usr/X11R6/bin/xterm -e sh -c cat >>"$HOME/typed.txt"
+X server: 83017 _x11            00:49 /usr/X11R6/bin/X :0 vt05 -auth /etc/X11/xenodm/authdir/authfil;
+screensaver: The screensaver is inactive The screensaver is not inhibited 
+lock state file: mtime stat: /tmp/run/user/1000/kulea-lock-state: No such file or directory content cat: /tmp/run/user/1000/kulea-lock-state: No such file or directory
+typed.txt: 
+LockScreen of channel xfce4-session (/shutdown/LockScreen): Property "/shutdown/LockScreen" does not exist on channel "xfce4-session".
+inactivity-on-ac before: Property "/xfce4-power-manager/inactivity-on-ac" does not exist on channel "xfce4-power-manager".
+inactivity-sleep-mode-on-ac before: Property "/xfce4-power-manager/inactivity-sleep-mode-on-ac" does not exist on channel "xfce4-power-manager".
+inactivity-on-battery before: Property "/xfce4-power-manager/inactivity-on-battery" does not exist on channel "xfce4-power-manager".
+inactivity-sleep-mode-on-battery before: Property "/xfce4-power-manager/inactivity-sleep-mode-on-battery" does not exist on channel "xfce4-power-manager".
+properties of the channel after the change:
+/xfce4-power-manager/inactivity-on-ac             1
+/xfce4-power-manager/inactivity-sleep-mode-on-ac  1
+/xfce4-power-manager/show-tray-icon               false
+11:10:22 waiting for the idle suspend (no input; limit 600 s)
+11:10:22 the path starts
+11:11:12 resume line of apmd seen after 37 s (limit 600 s)
+11:11:12 after the wake
+--- state after the wake, first reading (11:11:12, epoch 1797419472)
+ 4166 _dbus           01:42 /usr/local/bin/dbus-daemon --system
+ 7366 tester          01:23 ck-launch-session xfce4-session
+14398 tester          01:22 /usr/local/bin/dbus-daemon --syslog --fork --print-pid 5 --print-address 7 --sessi
+16147 tester          01:22 xfce4-session
+80692 tester          01:22 /usr/local/bin/dbus-daemon --config-file=/usr/local/share/defaults/at-spi2/accessi
+75836 tester          01:19 xfce4-panel
+10247 tester          01:19 /usr/X11R6/bin/xidle
+94837 tester          01:19 xfce4-screensaver
+22156 tester          01:19 xfce4-power-manager
+45219 tester          00:57 /usr/X11R6/bin/xterm -e sh -c cat >>"$HOME/typed.txt"
+X server: 83017 _x11            01:42 /usr/X11R6/bin/X :0 vt05 -auth /etc/X11/xenodm/authdir/authfil;
+screensaver: The screensaver is active The screensaver is not inhibited 
+lock state file: mtime 1797419471.317176823 content 1797419471
+typed.txt: 
+--- state 75 s later (the host has typed and captured by now) (11:12:27, epoch 1797419547)
+ 4166 _dbus           02:57 /usr/local/bin/dbus-daemon --system
+ 7366 tester          02:38 ck-launch-session xfce4-session
+14398 tester          02:37 /usr/local/bin/dbus-daemon --syslog --fork --print-pid 5 --print-address 7 --sessi
+16147 tester          02:37 xfce4-session
+80692 tester          02:37 /usr/local/bin/dbus-daemon --config-file=/usr/local/share/defaults/at-spi2/accessi
+75836 tester          02:34 xfce4-panel
+10247 tester          02:34 /usr/X11R6/bin/xidle
+94837 tester          02:34 xfce4-screensaver
+22156 tester          02:34 xfce4-power-manager
+45219 tester          02:12 /usr/X11R6/bin/xterm -e sh -c cat >>"$HOME/typed.txt"
+X server: 83017 _x11            02:57 /usr/X11R6/bin/X :0 vt05 -auth /etc/X11/xenodm/authdir/authfil;
+screensaver: The screensaver is inactive The screensaver is not inhibited 
+lock state file: mtime 1797419471.317176823 content 1797419471
+typed.txt: kulea2|
+11:12:27 the end of the test

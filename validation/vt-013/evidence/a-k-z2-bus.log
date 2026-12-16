@@ -1,0 +1,143 @@
+(23 of 355 messages of the bus monitor kept: see 40-evidence.py)
+error time=1797416946.252926 sender=org.freedesktop.DBus -> destination=:1.1 error_name=org.freedesktop.DBus.Error.NameHasNoOwner reply_serial=3
+   string "Could not get owner of name 'org.freedesktop.ConsoleKit': no such name"
+error time=1797416946.278088 sender=org.freedesktop.DBus -> destination=:1.2 error_name=org.freedesktop.DBus.Error.ServiceUnknown reply_serial=3
+   string "The name org.freedesktop.DBus was not provided by any .service files"
+error time=1797416946.278373 sender=org.freedesktop.DBus -> destination=:1.2 error_name=org.freedesktop.DBus.Error.NameHasNoOwner reply_serial=5
+   string "Could not get owner of name 'org.freedesktop.PolicyKit1': no such name"
+error time=1797416949.954461 sender=:1.2 -> destination=:1.6 error_name=org.freedesktop.ConsoleKit.Manager.Error.General reply_serial=2
+   string "Unable to lookup session information for process '67693'"
+error time=1797416950.073514 sender=org.freedesktop.DBus -> destination=:1.5 error_name=org.freedesktop.DBus.Error.NameHasNoOwner reply_serial=4
+   string "Could not get owner of name 'org.freedesktop.UPower': no such name"
+error time=1797416950.130843 sender=org.freedesktop.DBus -> destination=:1.5 error_name=org.freedesktop.DBus.Error.NameHasNoOwner reply_serial=24
+   string "Could not get owner of name 'net.hadess.PowerProfiles': no such name"
+error time=1797416950.131135 sender=org.freedesktop.DBus -> destination=:1.5 error_name=org.freedesktop.DBus.Error.ServiceUnknown reply_serial=27
+   string "The name net.hadess.PowerProfiles was not provided by any .service files"
+error time=1797416950.131339 sender=org.freedesktop.DBus -> destination=:1.5 error_name=org.freedesktop.DBus.Error.NameHasNoOwner reply_serial=28
+   string "Could not get owner of name 'net.hadess.PowerProfiles': no such name"
+error time=1797416950.137583 sender=:1.7 -> destination=:1.5 error_name=org.freedesktop.DBus.Error.UnknownMethod reply_serial=31
+   string "Object does not exist at path “/org/freedesktop/UPower/KbdBacklight”"
+method call time=1797416950.440528 sender=:1.2 -> destination=:1.3 serial=29 path=/org/freedesktop/PolicyKit1/Authority; interface=org.freedesktop.PolicyKit1.Authority; member=CheckAuthorization
+   struct {
+      string "system-bus-name"
+      array [
+         dict entry(
+            string "name"
+            variant                string ":1.1"
+         )
+      ]
+   }
+   string "org.freedesktop.consolekit.system.stop"
+   array [
+   ]
+   uint32 0
+   string ""
+error time=1797416950.447723 sender=:1.2 -> destination=:1.3 error_name=org.freedesktop.ConsoleKit.Manager.Error.General reply_serial=11
+   string "Unable to lookup session information for process '40747'"
+method return time=1797416950.450086 sender=:1.3 -> destination=:1.2 serial=14 reply_serial=29
+   struct {
+      boolean false
+      boolean true
+      array [
+         dict entry(
+            string "polkit.result"
+            string "auth_admin"
+         )
+      ]
+   }
+method call time=1797416950.457749 sender=:1.2 -> destination=:1.3 serial=34 path=/org/freedesktop/PolicyKit1/Authority; interface=org.freedesktop.PolicyKit1.Authority; member=CheckAuthorization
+   struct {
+      string "system-bus-name"
+      array [
+         dict entry(
+            string "name"
+            variant                string ":1.1"
+         )
+      ]
+   }
+   string "org.freedesktop.consolekit.system.restart"
+   array [
+   ]
+   uint32 0
+   string ""
+error time=1797416950.460967 sender=:1.2 -> destination=:1.3 error_name=org.freedesktop.ConsoleKit.Manager.Error.General reply_serial=19
+   string "Unable to lookup session information for process '40747'"
+method return time=1797416950.462092 sender=:1.3 -> destination=:1.2 serial=22 reply_serial=34
+   struct {
+      boolean false
+      boolean true
+      array [
+         dict entry(
+            string "polkit.result"
+            string "auth_admin"
+         )
+      ]
+   }
+method call time=1797416950.463949 sender=:1.2 -> destination=:1.3 serial=39 path=/org/freedesktop/PolicyKit1/Authority; interface=org.freedesktop.PolicyKit1.Authority; member=CheckAuthorization
+   struct {
+      string "system-bus-name"
+      array [
+         dict entry(
+            string "name"
+            variant                string ":1.1"
+         )
+      ]
+   }
+   string "org.freedesktop.consolekit.system.suspend"
+   array [
+   ]
+   uint32 0
+   string ""
+error time=1797416950.469387 sender=:1.2 -> destination=:1.3 error_name=org.freedesktop.ConsoleKit.Manager.Error.General reply_serial=27
+   string "Unable to lookup session information for process '40747'"
+method return time=1797416950.474313 sender=:1.3 -> destination=:1.2 serial=30 reply_serial=39
+   struct {
+      boolean false
+      boolean true
+      array [
+         dict entry(
+            string "polkit.retains_authorization_after_challenge"
+            string "1"
+         )
+         dict entry(
+            string "polkit.result"
+            string "auth_admin_keep"
+         )
+      ]
+   }
+method call time=1797416950.476599 sender=:1.2 -> destination=:1.3 serial=44 path=/org/freedesktop/PolicyKit1/Authority; interface=org.freedesktop.PolicyKit1.Authority; member=CheckAuthorization
+   struct {
+      string "system-bus-name"
+      array [
+         dict entry(
+            string "name"
+            variant                string ":1.1"
+         )
+      ]
+   }
+   string "org.freedesktop.consolekit.system.hibernate"
+   array [
+   ]
+   uint32 0
+   string ""
+error time=1797416950.480357 sender=:1.2 -> destination=:1.3 error_name=org.freedesktop.ConsoleKit.Manager.Error.General reply_serial=35
+   string "Unable to lookup session information for process '40747'"
+method return time=1797416950.481332 sender=:1.3 -> destination=:1.2 serial=38 reply_serial=44
+   struct {
+      boolean false
+      boolean true
+      array [
+         dict entry(
+            string "polkit.retains_authorization_after_challenge"
+            string "1"
+         )
+         dict entry(
+            string "polkit.result"
+            string "auth_admin_keep"
+         )
+      ]
+   }
+error time=1797416950.777587 sender=org.freedesktop.DBus -> destination=:1.9 error_name=org.freedesktop.DBus.Error.ServiceUnknown reply_serial=2
+   string "The name org.freedesktop.Accounts was not provided by any .service files"
+error time=1797417006.974682 sender=org.freedesktop.DBus -> destination=:1.10 error_name=org.freedesktop.DBus.Error.ServiceUnknown reply_serial=2
+   string "The name org.freedesktop.Accounts was not provided by any .service files"

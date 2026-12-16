@@ -1,0 +1,50 @@
+     0.0s  QEMU started: 30-guest.sh RUNDIR DISK snapshot acpi-wake ahci ps2-kbd transfer
+    29.2s  signal of the guest: start-complete
+    29.2s  signal of the guest: job-received
+    29.2s  the checksums of all files of the job agree
+    31.2s  signal of the guest: job-start
+    31.2s  signal of the job: login-shown
+    31.2s  event RTC_CHANGE {"offset": 0, "qom-path": "/machine/unattached/device[4]/rtc"}
+    31.2s  event NIC_RX_FILTER_CHANGED {"path": "/machine/peripheral-anon/device[2]/virtio-backend"}
+    41.3s  display unchanged since 31.2s: login window of xenodm
+    41.3s  display captured: login-window.png
+    41.3s  keys: 'tester\n'
+    43.8s  keys: '(password of tester)'
+    50.3s  answer to the job: login-shown
+    50.3s  signal of the guest: signed-in tester
+(line not copied: the run was paused here by the host; the times of this file step by the length of the pause)
+    93.6s  signal of the job: capture-s-before
+    93.7s  display captured: s-before.png
+    93.7s  answer to the job: capture-s-before
+    95.7s  signal of the job: sleep-z3d
+    95.7s  answer to the job: sleep-z3d
+    97.7s  pointer: 1310,14 left click
+   100.4s  pointer: 1272,156 left click
+   103.1s  pointer: 596,442 left click
+   114.9s  event RTC_CHANGE {"offset": -19, "qom-path": "/machine/unattached/device[4]/rtc"}
+   114.9s  event SUSPEND {}
+   114.9s  MOMENT sleep-z3d: the guest is suspended (state suspended)
+   114.9s  display captured: sleep-z3d-suspended.png
+(line not copied: the run was paused here by the host; the times of this file step by the length of the pause)
+   124.9s  event WAKEUP {}
+   124.9s  MOMENT sleep-z3d: wake event sent
+   124.9s  MOMENT sleep-z3d: event WAKEUP seen; state running
+   124.9s  display captured: sleep-z3d-wake-0.png
+   128.0s  display captured: sleep-z3d-wake-3.png
+   131.0s  display captured: sleep-z3d-wake-6.png
+(line not copied: the run was paused here by the host; the times of this file step by the length of the pause)
+   137.0s  display captured: sleep-z3d-wake-12.png
+   137.0s  keys: 'kulea1\n'
+   140.6s  display captured: sleep-z3d-typed-1.png
+   140.6s  keys: '(password of tester)'
+(line not copied: the run was paused here by the host; the times of this file step by the length of the pause)
+   147.1s  display captured: sleep-z3d-typed-2.png
+   147.1s  keys: 'kulea2\n'
+   150.6s  display captured: sleep-z3d-typed-3.png
+   150.6s  answer to the job: sleep-z3d
+   151.6s  signal of the job: resumed-z3d
+   151.6s  answer to the job: resumed-z3d
+   202.6s  event POWERDOWN {}
+   215.6s  event RTC_CHANGE {"offset": -19, "qom-path": "/machine/unattached/device[4]/rtc"}
+   216.1s  event SHUTDOWN {"guest": true, "reason": "guest-shutdown"}
+   216.1s  QEMU ended

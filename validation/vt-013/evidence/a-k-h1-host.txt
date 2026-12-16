@@ -1,0 +1,52 @@
+     0.0s  QEMU started: 30-guest.sh RUNDIR DISK snapshot keep ahci ps2-kbd transfer
+    29.2s  signal of the guest: start-complete
+    29.2s  signal of the guest: job-received
+    29.2s  the checksums of all files of the job agree
+    32.2s  signal of the guest: job-start
+    32.2s  signal of the job: login-shown
+    32.2s  event RTC_CHANGE {"offset": 0, "qom-path": "/machine/unattached/device[4]/rtc"}
+    32.2s  event NIC_RX_FILTER_CHANGED {"path": "/machine/peripheral-anon/device[2]/virtio-backend"}
+    42.3s  display unchanged since 32.2s: login window of xenodm
+    42.3s  display captured: login-window.png
+    42.3s  keys: 'tester\n'
+    44.8s  keys: '(password of tester)'
+    51.3s  answer to the job: login-shown
+    51.3s  signal of the guest: signed-in tester
+    78.3s  signal of the job: capture-s-before
+    78.3s  display captured: s-before.png
+    78.3s  answer to the job: capture-s-before
+    80.3s  signal of the job: hib-h1
+    80.3s  answer to the job: hib-h1
+    84.7s  event RTC_CHANGE {"offset": 0, "qom-path": "/machine/unattached/device[4]/rtc"}
+    89.9s  event SUSPEND_DISK {}
+    89.9s  event SHUTDOWN {"guest": true, "reason": "guest-shutdown"}
+    89.9s  event STOP {}
+    89.9s  MOMENT hib-h1: the guest powered off (state shutdown): {'guest': True, 'reason': 'guest-shutdown'}
+    89.9s  display captured: hib-h1-off.png
+(line not copied: the run was paused here by the host; the times of this file step by the length of the pause)
+    94.9s  event RESET {"guest": false, "reason": "host-qmp-system-reset"}
+    94.9s  event RESUME {}
+    94.9s  MOMENT hib-h1: reset and cont sent; state running
+   108.9s  MOMENT hib-h1: the job reports that the guest runs again
+   108.9s  event RTC_CHANGE {"offset": -1, "qom-path": "/machine/unattached/device[4]/rtc"}
+   109.0s  display captured: hib-h1-wake-0.png
+   112.0s  display captured: hib-h1-wake-3.png
+   115.0s  display captured: hib-h1-wake-6.png
+(line not copied: the run was paused here by the host; the times of this file step by the length of the pause)
+   121.0s  display captured: hib-h1-wake-12.png
+   121.0s  keys: 'kulea1\n'
+   124.6s  display captured: hib-h1-typed-1.png
+   124.6s  keys: '(password of tester)'
+(line not copied: the run was paused here by the host; the times of this file step by the length of the pause)
+   131.0s  display captured: hib-h1-typed-2.png
+   131.0s  keys: 'kulea2\n'
+   134.6s  display captured: hib-h1-typed-3.png
+   134.6s  answer to the job: hib-h1
+   135.6s  signal of the job: resumed-hib-h1
+   135.6s  answer to the job: resumed-hib-h1
+   183.6s  event POWERDOWN {}
+   196.4s  event RTC_CHANGE {"offset": -2, "qom-path": "/machine/unattached/device[4]/rtc"}
+   196.9s  event SHUTDOWN {"guest": true, "reason": "guest-shutdown"}
+   196.9s  event STOP {}
+   196.9s  event SHUTDOWN {"guest": false, "reason": "host-qmp-quit"}
+   196.9s  QEMU ended

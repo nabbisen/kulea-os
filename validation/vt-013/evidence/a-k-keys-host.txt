@@ -1,0 +1,24 @@
+     0.0s  QEMU started: 30-guest.sh RUNDIR DISK snapshot acpi-wake ahci ps2-kbd transfer
+(line not copied: the run was paused here by the host; the times of this file step by the length of the pause)
+    38.0s  signal of the guest: start-complete
+    38.0s  signal of the guest: job-received
+    38.0s  the checksums of all files of the job agree
+    40.0s  signal of the guest: job-start
+    40.0s  signal of the job: login-shown
+    40.0s  event RTC_CHANGE {"offset": 0, "qom-path": "/machine/unattached/device[4]/rtc"}
+    40.0s  event NIC_RX_FILTER_CHANGED {"path": "/machine/peripheral-anon/device[2]/virtio-backend"}
+    50.1s  display unchanged since 40.0s: login window of xenodm
+    50.1s  display captured: login-window.png
+    50.1s  answer to the job: login-shown
+    51.1s  signal of the job: keys-ps2
+    51.1s  keys: 'kbdcheck'
+(line not copied: the run was paused here by the host; the times of this file step by the length of the pause)
+    63.6s  display captured: keys-typed.png
+    63.6s  answer to the job: keys-ps2
+    63.6s  answer to the job: keys-ps2
+    64.6s  event POWERDOWN {}
+(line not copied: the run was paused here by the host; the times of this file step by the length of the pause)
+(line not copied: the run was paused here by the host; the times of this file step by the length of the pause)
+    94.1s  event RTC_CHANGE {"offset": -27, "qom-path": "/machine/unattached/device[4]/rtc"}
+    94.6s  event SHUTDOWN {"guest": true, "reason": "guest-shutdown"}
+    94.6s  QEMU ended

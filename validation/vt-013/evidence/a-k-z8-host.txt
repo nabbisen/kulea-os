@@ -1,0 +1,32 @@
+     0.0s  QEMU started: 30-guest.sh RUNDIR DISK snapshot acpi-wake ahci ps2-kbd transfer
+    28.2s  signal of the guest: start-complete
+    28.2s  signal of the guest: job-received
+    28.2s  the checksums of all files of the job agree
+    30.2s  signal of the guest: job-start
+    31.2s  signal of the job: login-shown
+    31.2s  event RTC_CHANGE {"offset": 0, "qom-path": "/machine/unattached/device[4]/rtc"}
+    31.2s  event NIC_RX_FILTER_CHANGED {"path": "/machine/peripheral-anon/device[2]/virtio-backend"}
+    41.3s  display unchanged since 31.2s: login window of xenodm
+    41.3s  display captured: login-window.png
+    41.3s  keys: 'tester2\n'
+    43.9s  keys: '(password of tester2)'
+    50.4s  answer to the job: login-shown
+    50.4s  signal of the guest: signed-in tester2
+    81.4s  signal of the job: capture-s-before
+    81.4s  display captured: s-before.png
+    81.4s  answer to the job: capture-s-before
+    82.4s  signal of the job: sleep-z8
+    82.4s  answer to the job: sleep-z8
+    84.4s  pointer: 1310,14 left click
+    87.1s  pointer: 1268,100 left click
+(line not copied: the run was paused here by the host; the times of this file step by the length of the pause)
+    92.8s  display captured: sleep-z8-clicked-3.png
+(line not copied: the run was paused here by the host; the times of this file step by the length of the pause)
+   104.8s  display captured: sleep-z8-clicked-15.png
+   224.8s  MOMENT sleep-z8: no event SUSPEND within 120 s; state running
+   224.8s  display captured: sleep-z8-nosuspend.png
+   224.8s  answer to the job: sleep-z8
+   293.8s  event POWERDOWN {}
+   306.7s  event RTC_CHANGE {"offset": -1, "qom-path": "/machine/unattached/device[4]/rtc"}
+   307.2s  event SHUTDOWN {"guest": true, "reason": "guest-shutdown"}
+   307.2s  QEMU ended

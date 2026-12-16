@@ -1,0 +1,250 @@
+=== run z8 begin (tester2)
+--- kern.boottime 1797420682; hw.physmem 4252233728
+--- the account: uid=1001(tester2) gid=1001(tester2) groups=1001(tester2)
+--- the socket of apmd: srw-rw----  1 root  wheel  0 Dec 16 11:31 /var/run/apmdev
+--- apmd: 18618 /usr/sbin/apmd
+--- /etc/apm: total 12;-rwxr-xr-x  1 root  wheel  1384 Dec 14 22:51 hibernate;-rwxr-xr-x  1 root  wheel   395 Dec 14 22:51 resume;-rwxr-xr-x  1 root  wheel  1384 Dec 14 22:51 suspend;
+--- sleep-related settings: machdep.pwraction=1 machdep.lidaction=1 
+--- keyboards that the kernel names: pckbc0 at isa0 port 0x60/5 irq 1 irq 12;pckbd0 at pckbc0 (kbd slot);wskbd0 at pckbd0: console keyboard;pms0 at pckbc0 (aux slot);uhidev0 at uhub0 port 5 configuration 1 interface 0 "QEMU QEMU USB Tablet" rev 2.00/0.00 addr 2;
+--- the session start file of this guest (variant)
+exec /usr/local/bin/startxfce4 --with-ck-launch
+fresh_home tester2: 
+process accounting on
+RIGSIGNAL test login-shown
+RIGSIGNAL signed-in tester2
+ack of the host: login-shown (after 20 s): 1
+session record (stand-in, as root): -rw-r--r-- 1 root wheel 19 Dec 16 11:32 /var/run/kulea/session :: 1001 :0 1797420723
+panel and xidle of the session of tester2 after 0 s
+--- state before (11:32:33, epoch 1797420753)
+  670 _dbus           00:55 /usr/local/bin/dbus-daemon --system
+39987 tester2         00:36 ck-launch-session xfce4-session
+14246 tester2         00:36 /usr/local/bin/dbus-daemon --syslog --fork --print-pid 5 --print-address 7 --sessi
+10845 tester2         00:36 xfce4-session
+80503 tester2         00:36 /usr/local/bin/dbus-daemon --config-file=/usr/local/share/defaults/at-spi2/accessi
+57606 tester2         00:33 xfce4-panel
+59357 tester2         00:33 /usr/X11R6/bin/xidle
+64441 tester2         00:33 xfce4-screensaver
+55140 tester2         00:33 xfce4-power-manager
+X server: 44206 _x11            00:55 /usr/X11R6/bin/X :0 vt05 -auth /etc/X11/xenodm/authdir/authfil;
+lock state file: stat: /tmp/run/user/1001/kulea-lock-state: No such file or directory
+LockScreen of channel xfce4-session: Property "/shutdown/LockScreen" does not exist on channel "xfce4-session".
+RIGSIGNAL test capture-s-before
+ack of the host: capture-s-before (after 1 s): 1
+11:32:34 the path starts (the host clicks the entry Suspend of the session menu)
+RIGSIGNAL test sleep-z8
+ack of the host: sleep-z8 (after 1 s): 1
+11:35:06 after the wait of 150 s
+--- state after the path (11:35:06, epoch 1797420906)
+  670 _dbus           03:28 /usr/local/bin/dbus-daemon --system
+39987 tester2         03:09 ck-launch-session xfce4-session
+14246 tester2         03:09 /usr/local/bin/dbus-daemon --syslog --fork --print-pid 5 --print-address 7 --sessi
+10845 tester2         03:09 xfce4-session
+80503 tester2         03:09 /usr/local/bin/dbus-daemon --config-file=/usr/local/share/defaults/at-spi2/accessi
+57606 tester2         03:06 xfce4-panel
+59357 tester2         03:06 /usr/X11R6/bin/xidle
+64441 tester2         03:06 xfce4-screensaver
+55140 tester2         03:06 xfce4-power-manager
+X server: 44206 _x11            03:28 /usr/X11R6/bin/X :0 vt05 -auth /etc/X11/xenodm/authdir/authfil;
+lock state file: /tmp/run/user/1001/kulea-lock-state mtime 1797420804.286579397
+--- state 60 s later (the host has typed and captured by now) (11:36:07, epoch 1797420967)
+  670 _dbus           04:29 /usr/local/bin/dbus-daemon --system
+39987 tester2         04:10 ck-launch-session xfce4-session
+14246 tester2         04:10 /usr/local/bin/dbus-daemon --syslog --fork --print-pid 5 --print-address 7 --sessi
+10845 tester2         04:10 xfce4-session
+80503 tester2         04:10 /usr/local/bin/dbus-daemon --config-file=/usr/local/share/defaults/at-spi2/accessi
+57606 tester2         04:07 xfce4-panel
+59357 tester2         04:07 /usr/X11R6/bin/xidle
+64441 tester2         04:07 xfce4-screensaver
+55140 tester2         04:07 xfce4-power-manager
+X server: 44206 _x11            04:29 /usr/X11R6/bin/X :0 vt05 -auth /etc/X11/xenodm/authdir/authfil;
+lock state file: /tmp/run/user/1001/kulea-lock-state mtime 1797420804.286579397
+--- the monitor of the system bus: calls to ConsoleKit, logind, polkit, UPower (of     2782 lines)
+method call time=1797420717.070912 sender=:1.1 -> destination=org.freedesktop.ConsoleKit path=/org/freedesktop/ConsoleKit/Manager; interface=org.freedesktop.ConsoleKit.Manager; member=OpenSession
+method call time=1797420717.129208 sender=:1.2 -> destination=:1.3 path=/org/freedesktop/PolicyKit1/Authority; interface=org.freedesktop.DBus.Properties; member=GetAll
+method call time=1797420717.133899 sender=:1.1 -> destination=org.freedesktop.ConsoleKit path=/org/freedesktop/ConsoleKit/Manager; interface=org.freedesktop.ConsoleKit.Manager; member=GetSessionForCoo
+method call time=1797420717.134586 sender=:1.1 -> destination=org.freedesktop.ConsoleKit path=/org/freedesktop/ConsoleKit/Session1; interface=org.freedesktop.ConsoleKit.Session; member=GetXDGRuntimeDi
+method call time=1797420717.275066 sender=:1.4 -> destination=:1.2 path=/org/freedesktop/ConsoleKit/Manager; interface=org.freedesktop.DBus.Properties; member=GetAll
+method call time=1797420720.642252 sender=:1.5 -> destination=:1.2 path=/org/freedesktop/ConsoleKit/Manager; interface=org.freedesktop.DBus.Properties; member=GetAll
+method call time=1797420720.826419 sender=:1.7 -> destination=org.freedesktop.ConsoleKit path=/org/freedesktop/ConsoleKit/Manager; interface=org.freedesktop.ConsoleKit.Manager; member=GetCurrentSessio
+method call time=1797420720.829083 sender=:1.7 -> destination=org.freedesktop.ConsoleKit path=/org/freedesktop/ConsoleKit/Manager; interface=org.freedesktop.ConsoleKit.Manager; member=Inhibit
+method call time=1797420720.927719 sender=:1.8 -> destination=:1.3 path=/org/freedesktop/PolicyKit1/Authority; interface=org.freedesktop.DBus.Properties; member=GetAll
+method call time=1797420720.934048 sender=:1.8 -> destination=:1.2 path=/org/freedesktop/ConsoleKit/Manager; interface=org.freedesktop.DBus.Properties; member=GetAll
+method call time=1797420720.937065 sender=:1.6 -> destination=:1.8 path=/org/freedesktop/UPower; interface=org.freedesktop.DBus.Properties; member=GetAll
+method call time=1797420720.945088 sender=:1.6 -> destination=:1.2 path=/org/freedesktop/ConsoleKit/Manager; interface=org.freedesktop.DBus.Properties; member=GetAll
+method call time=1797420720.946675 sender=:1.6 -> destination=:1.8 path=/org/freedesktop/UPower; interface=org.freedesktop.UPower; member=EnumerateDevices
+method call time=1797420720.971332 sender=:1.6 -> destination=:1.8 path=/org/freedesktop/UPower/KbdBacklight; interface=org.freedesktop.UPower.KbdBacklight; member=GetMaxBrightness
+method call time=1797420721.320750 sender=:1.4 -> destination=:1.2 path=/org/freedesktop/ConsoleKit/Manager; interface=org.freedesktop.ConsoleKit.Manager; member=CanPowerOff
+method call time=1797420721.321531 sender=:1.2 -> destination=:1.3 path=/org/freedesktop/PolicyKit1/Authority; interface=org.freedesktop.PolicyKit1.Authority; member=CheckAuthorization
+method call time=1797420721.328110 sender=:1.3 -> destination=org.freedesktop.ConsoleKit path=/org/freedesktop/ConsoleKit/Manager; interface=org.freedesktop.ConsoleKit.Manager; member=GetSessionForUni
+method call time=1797420721.338141 sender=:1.4 -> destination=:1.2 path=/org/freedesktop/ConsoleKit/Manager; interface=org.freedesktop.ConsoleKit.Manager; member=CanReboot
+method call time=1797420721.338469 sender=:1.2 -> destination=:1.3 path=/org/freedesktop/PolicyKit1/Authority; interface=org.freedesktop.PolicyKit1.Authority; member=CheckAuthorization
+method call time=1797420721.340535 sender=:1.3 -> destination=org.freedesktop.ConsoleKit path=/org/freedesktop/ConsoleKit/Manager; interface=org.freedesktop.ConsoleKit.Manager; member=GetSessionForUni
+method call time=1797420721.346084 sender=:1.9 -> destination=:1.8 path=/org/freedesktop/UPower; interface=org.freedesktop.DBus.Properties; member=GetAll
+method call time=1797420721.347319 sender=:1.4 -> destination=:1.2 path=/org/freedesktop/ConsoleKit/Manager; interface=org.freedesktop.ConsoleKit.Manager; member=CanSuspend
+method call time=1797420721.347541 sender=:1.2 -> destination=:1.3 path=/org/freedesktop/PolicyKit1/Authority; interface=org.freedesktop.PolicyKit1.Authority; member=CheckAuthorization
+method call time=1797420721.348872 sender=:1.3 -> destination=org.freedesktop.ConsoleKit path=/org/freedesktop/ConsoleKit/Manager; interface=org.freedesktop.ConsoleKit.Manager; member=GetSessionForUni
+method call time=1797420721.354719 sender=:1.4 -> destination=:1.2 path=/org/freedesktop/ConsoleKit/Manager; interface=org.freedesktop.ConsoleKit.Manager; member=CanHibernate
+method call time=1797420721.354860 sender=:1.2 -> destination=:1.3 path=/org/freedesktop/PolicyKit1/Authority; interface=org.freedesktop.PolicyKit1.Authority; member=CheckAuthorization
+method call time=1797420721.356609 sender=:1.3 -> destination=org.freedesktop.ConsoleKit path=/org/freedesktop/ConsoleKit/Manager; interface=org.freedesktop.ConsoleKit.Manager; member=GetSessionForUni
+method call time=1797420721.362088 sender=:1.4 -> destination=:1.2 path=/org/freedesktop/ConsoleKit/Manager; interface=org.freedesktop.ConsoleKit.Manager; member=CanHybridSleep
+method call time=1797420721.389132 sender=:1.9 -> destination=:1.8 path=/org/freedesktop/UPower/devices/DisplayDevice; interface=org.freedesktop.DBus.Properties; member=GetAll
+method call time=1797420721.392985 sender=:1.9 -> destination=:1.8 path=/org/freedesktop/UPower/devices/DisplayDevice; interface=org.freedesktop.DBus.Properties; member=GetAll
+method call time=1797420721.395035 sender=:1.9 -> destination=:1.8 path=/org/freedesktop/UPower/devices/DisplayDevice; interface=org.freedesktop.DBus.Properties; member=GetAll
+method call time=1797420721.421973 sender=:1.9 -> destination=:1.8 path=/org/freedesktop/UPower; interface=org.freedesktop.UPower; member=EnumerateDevices
+method call time=1797420757.624371 sender=:1.4 -> destination=:1.2 path=/org/freedesktop/ConsoleKit/Manager; interface=org.freedesktop.ConsoleKit.Manager; member=CanPowerOff
+method call time=1797420757.624635 sender=:1.2 -> destination=:1.3 path=/org/freedesktop/PolicyKit1/Authority; interface=org.freedesktop.PolicyKit1.Authority; member=CheckAuthorization
+method call time=1797420757.625931 sender=:1.3 -> destination=org.freedesktop.ConsoleKit path=/org/freedesktop/ConsoleKit/Manager; interface=org.freedesktop.ConsoleKit.Manager; member=GetSessionForUni
+method call time=1797420757.629027 sender=:1.4 -> destination=:1.2 path=/org/freedesktop/ConsoleKit/Manager; interface=org.freedesktop.ConsoleKit.Manager; member=CanReboot
+method call time=1797420757.629211 sender=:1.2 -> destination=:1.3 path=/org/freedesktop/PolicyKit1/Authority; interface=org.freedesktop.PolicyKit1.Authority; member=CheckAuthorization
+method call time=1797420757.630397 sender=:1.3 -> destination=org.freedesktop.ConsoleKit path=/org/freedesktop/ConsoleKit/Manager; interface=org.freedesktop.ConsoleKit.Manager; member=GetSessionForUni
+method call time=1797420757.633403 sender=:1.4 -> destination=:1.2 path=/org/freedesktop/ConsoleKit/Manager; interface=org.freedesktop.ConsoleKit.Manager; member=CanSuspend
+method call time=1797420757.633597 sender=:1.2 -> destination=:1.3 path=/org/freedesktop/PolicyKit1/Authority; interface=org.freedesktop.PolicyKit1.Authority; member=CheckAuthorization
+--- processes seen in the list taken every 0.2 s (without the time)
+ 18618 1 root /usr/sbin/apmd
+ 350 84247 root /bin/sh -ec echo ld -T ld.script -X --warn-common -nopie --no-mmap-output-file -o newbsd '${SYSTEM_HEAD} vers.o ${OBJS}'; umask 007; echo smc93cx6.o pcdis
+ 35229 94576 root /usr/sbin/zzz
+ 39987 3475 tester2 ck-launch-session xfce4-session
+ 65220 1 root /usr/local/libexec/upowerd
+ 70624 18618 root /bin/sh /etc/apm/suspend
+ 94576 10845 root /usr/local/lib/xfce4/session/xfsm-shutdown-helper
+--- process accounting (lastcomm): the commands of the paths
+xfsm-shutdown-helper[94576]           -       root                             __         0.00 secs Wed Dec 16 11:33 (0:00:01.14)
+zzz[35229]                            -       root                             __         0.00 secs Wed Dec 16 11:33 (0:00:01.11)
+ck-collect-session-info[95228]        -       root                             __         0.00 secs Wed Dec 16 11:31 (0:00:00.02)
+ck-get-x11-display-devi[48570]        -       tester2                          __         0.00 secs Wed Dec 16 11:31 (0:00:00.00)
+ck-get-x11-server-pid[5091]           -       tester2                          __         0.00 secs Wed Dec 16 11:31 (0:00:00.00)
+--- system log: apmd, hook scripts, and marks of this run (with the time of the line)
+messages:Dec 16 11:32:34 rig vt013: path z8 starts
+messages:Dec 16 11:33:10 rig apmd: system suspending
+messages:Dec 16 11:33:24 rig apmd: system resumed from sleep
+daemon:Dec 16 11:33:10 rig apmd: system suspending
+daemon:Dec 16 11:33:24 rig apmd: system resumed from sleep
+--- processes of the display: 88629        04:29 root     /usr/X11R6/bin/xenodm -config /etc/kulea/xenodm/xenodm-config;44206        04:29 _x11     /usr/X11R6/bin/X :0 vt05 -auth /etc/X11/xenodm/authdir/authfil;
+--- /var/log/Xorg.0.log.old: lines with (EE), (WW), exit, signals, and the last 8 lines
+[    14.104] (WW) checkDevMem: failed to open /dev/mem and /dev/xf86
+	(WW) warning, (EE) error, (NI) not implemented, (??) unknown.
+[    14.146] (WW) Falling back to old probe method for wsfb
+[    14.191] (EE) wsfb(0): error in WSDISPLAY_SVIDEO Operation not supported
+[    14.191] (**) /dev/wsmouse: (accel) acceleration profile 0
+[    14.191] (**) /dev/wsmouse: (accel) acceleration factor: 2.000
+[    14.191] (**) /dev/wsmouse: (accel) acceleration threshold: 4
+[    14.191] (EE) wsfb(0): error in WSDISPLAY_SVIDEO Operation not supported
+[    23.387] (II) UnloadModule: "ws"
+[    23.387] (II) UnloadModule: "ws"
+[    23.387] (II) UnloadModule: "kbd"
+[    23.390] (II) Server terminated successfully (0). Closing log file.
+--- /var/log/Xorg.0.log: lines with (EE), (WW), exit, signals, and the last 8 lines
+[    15.618] (WW) checkDevMem: failed to open /dev/mem and /dev/xf86
+	(WW) warning, (EE) error, (NI) not implemented, (??) unknown.
+[    15.674] (WW) Falling back to old probe method for wsfb
+[    15.742] (EE) wsfb(0): error in WSDISPLAY_SVIDEO Operation not supported
+[   121.632] (EE) wsfb(0): error in WSDISPLAY_SVIDEO Operation not supported
+[   121.637] (EE) xf86OpenSerial: Cannot open device /dev/wsmouse1
+[   121.637] (EE) ws: /dev/wsmouse1: cannot open input device
+[   121.637] (EE) ws: /dev/wsmouse1: wsOpen failed Device not configured
+[   121.623] ioctl FBIOGETCMAP: Inappropriate ioctl for device
+[   121.624] ioctl FBIOPUTCMAP: Inappropriate ioctl for device
+[   121.632] (EE) wsfb(0): error in WSDISPLAY_SVIDEO Operation not supported
+[   121.637] (EE) xf86OpenSerial: Cannot open device /dev/wsmouse1
+	Device not configured.
+[   121.637] (EE) ws: /dev/wsmouse1: cannot open input device
+[   121.637] (EE) ws: /dev/wsmouse1: wsOpen failed Device not configured
+[   121.637] [dix] couldn't enable device 7
+--- dmesg (the last 30 lines)
+wsdisplay0: screen 1-5 added (std, vt100 emulation)
+enable mbufs in high memory
+uhidev0 at uhub0 port 5 configuration 1 interface 0 "QEMU QEMU USB Tablet" rev 2.00/0.00 addr 2
+uhidev0: iclass 3/0
+ums0 at uhidev0: 5 buttons, Z dir
+wsmouse1 at ums0 mux 0
+uaudio0 at uhub0 port 6 configuration 1 interface 1 "QEMU QEMU USB Audio" rev 1.00/0.00 addr 3
+uaudio0: class v1, full-speed, sync, channels: 2 play, 0 rec, 3 ctls
+audio0 at uaudio0
+vscsi0 at root
+scsibus2 at vscsi0: 256 targets
+softraid0 at root
+scsibus3 at softraid0: 256 targets
+root on sd0a (c2a570b48af14701.a) swap on sd0b dump on sd0b
+wsmouse1 detached
+ums0 detached
+uhidev0 detached
+audio0 detached
+uaudio0 detached
+uhub0 detached
+uhub0 at usb0 configuration 1 interface 0 "Red Hat xHCI root hub" rev 3.00/1.00 addr 1
+wakeups: 0 1
+wakeup event: GPE 0xffffffff
+uhidev0 at uhub0 port 5 configuration 1 interface 0 "QEMU QEMU USB Tablet" rev 2.00/0.00 addr 2
+uhidev0: iclass 3/0
+ums0 at uhidev0: 5 buttons, Z dir
+wsmouse1 at ums0 mux 0
+uaudio0 at uhub0 port 6 configuration 1 interface 1 "QEMU QEMU USB Audio" rev 1.00/0.00 addr 3
+uaudio0: class v1, full-speed, sync, channels: 2 play, 0 rec, 3 ctls
+audio0 at uaudio0
+--- the lock state file
+/tmp/run/user/1001/kulea-lock-state mtime 1797420804.286579397
+--- trace of apmd and its children (kdump): the calls that name the order
+ 18618 apmd 1797420790.665905 CALL ioctl(3,_IOR('A',3,0x20),0x72e367ef81c8)
+ 18618 apmd 1797420790.665924 CALL ioctl(3,_IOR('A',3,0x20),0x72e367ef7f88)
+ 18618 apmd 1797420790.665938 NAMI "/etc/random.seed"
+ 18618 apmd 1797420790.666056 NAMI "/etc/apm/suspend"
+ 18618 apmd 1797420790.666090 CALL fork()
+ 70624 apmd 1797420790.666227 NAMI "/etc/apm/suspend"
+ 70624 apmd 1797420790.666333 NAMI "/bin/sh"
+ 70624 sh 1797420790.666454 RET execve JUSTRETURN
+ 70624 sh 1797420790.666693 NAMI "/root"
+ 70624 sh 1797420790.666697 NAMI "."
+ 70624 sh 1797420790.666703 NAMI "/"
+ 70624 sh 1797420790.666800 NAMI "/etc/apm/suspend"
+ 70624 sh 1797420790.666917 NAMI "/var/run/kulea/session"
+ 70624 sh 1797420790.666929 NAMI "/var/run/kulea/session"
+ 70624 sh 1797420790.666969 NAMI "/var/run/kulea/lock-request"
+ 70624 sh 1797420790.667195 NAMI "/bin/pkill"
+ 70624 sh 1797420790.667198 NAMI "/sbin/pkill"
+ 70624 sh 1797420790.667201 NAMI "/usr/bin/pkill"
+ 70624 sh 1797420790.667209 NAMI "/usr/bin/pkill"
+ 70624 sh 1797420790.667214 CALL fork()
+ 63986 sh 1797420790.667358 NAMI "/usr/bin/pkill"
+ 63986 pkill 1797420790.667488 RET execve JUSTRETURN
+ 63986 pkill 1797420790.668526 CALL kill(59357,SIGUSR1)
+ 70624 sh 1797420790.668744 PSIG SIGCHLD caught handler=0xe342cb329e0 mask=0x80000<SIGCHLD> status=SIG 0 pid=0 uid=0<"root">
+ 70624 sh 1797420790.668828 NAMI "/tmp/run/user/1001/kulea-lock-state"
+ 70624 sh 1797420790.668853 NAMI "/bin/sleep"
+ 70624 sh 1797420790.668856 NAMI "/bin/sleep"
+ 70624 sh 1797420790.668861 CALL fork()
+ 93202 sh 1797420790.668984 NAMI "/bin/sleep"
+ 93202 sleep 1797420790.669158 RET execve JUSTRETURN
+ 70624 sh 1797420790.776692 PSIG SIGCHLD caught handler=0xe342cb329e0 mask=0x80000<SIGCHLD> status=SIG 0 pid=0 uid=0<"root">
+ 70624 sh 1797420790.776786 NAMI "/tmp/run/user/1001/kulea-lock-state" (the last of 2 looks)
+ 70624 sh 1797420790.776801 NAMI "/var/run/kulea/lock-request"
+ 18618 apmd 1797420790.777075 CALL sync()
+ 18618 apmd 1797420791.786624 CALL ioctl(3,_IO('A',2),0)
+ 18618 apmd 1797420804.237346 CALL ioctl(3,_IOR('A',3,0x20),0x72e367ef82f8)
+ 18618 apmd 1797420804.237465 NAMI "/etc/apm/resume"
+ 18618 apmd 1797420804.237497 CALL fork()
+ 45293 apmd 1797420804.239258 NAMI "/etc/apm/resume"
+ 45293 apmd 1797420804.239367 NAMI "/bin/sh"
+ 45293 sh 1797420804.239541 RET execve JUSTRETURN
+ 45293 sh 1797420804.241703 NAMI "/root"
+ 45293 sh 1797420804.241708 NAMI "."
+ 45293 sh 1797420804.241726 NAMI "/"
+ 45293 sh 1797420804.241802 NAMI "/etc/apm/resume"
+ 45293 sh 1797420804.241911 NAMI "/var/run/kulea/session"
+ 45293 sh 1797420804.241930 NAMI "/var/run/kulea/session"
+ 45293 sh 1797420804.241974 NAMI "/bin/pkill"
+ 45293 sh 1797420804.241977 NAMI "/sbin/pkill"
+ 45293 sh 1797420804.241979 NAMI "/usr/bin/pkill"
+ 45293 sh 1797420804.241983 NAMI "/usr/bin/pkill"
+ 45293 sh 1797420804.241987 CALL fork()
+ 61402 sh 1797420804.244359 NAMI "/usr/bin/pkill"
+ 61402 pkill 1797420804.244530 RET execve JUSTRETURN
+ 61402 pkill 1797420804.249966 CALL kill(59357,SIGUSR1)
+ 45293 sh 1797420804.250185 PSIG SIGCHLD caught handler=0x259559d9e0 mask=0x80000<SIGCHLD> status=SIG 0 pid=0 uid=0<"root">
+ 18618 apmd 1797420804.250550 CALL ioctl(3,_IOR('A',3,0x20),0x72e367ef82f8)
+=== run z8 end
+RIGFILE out 6d5662d89b5a285f32254bc1afed1826f7fce9134734924a8dd49f316bd10514 apmd.kt
+RIGFILE out 2d26b82c16f5e7321762d7f56d9d4256c3b262b3a3e049511c594db5befb6f39 bus.log
+RIGFILE out 9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa job-status
+archive of the results written to /dev/rsd1c
+=== job end 0
+RIGSIGNAL job-end 0

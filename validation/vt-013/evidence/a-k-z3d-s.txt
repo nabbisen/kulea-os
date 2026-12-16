@@ -1,0 +1,48 @@
+10:36:25 the session is up (case z3d); resumes so far: 0
+--- state before (10:36:25, epoch 1797417385)
+18980 _dbus           00:50 /usr/local/bin/dbus-daemon --system
+62372 tester          00:30 xfce4-session
+96399 tester          00:30 /usr/local/bin/dbus-daemon --syslog --fork --print-pid 5 --print-address 7 --sessi
+12465 tester          00:30 /usr/local/bin/dbus-daemon --config-file=/usr/local/share/defaults/at-spi2/accessi
+ 8956 tester          00:27 xfce4-panel
+23396 tester          00:27 /usr/X11R6/bin/xidle
+31319 tester          00:27 xfce4-screensaver
+20721 tester          00:27 xfce4-power-manager
+55742 tester          00:04 /usr/X11R6/bin/xterm -e sh -c cat >>"$HOME/typed.txt"
+X server: 51219 _x11            00:50 /usr/X11R6/bin/X :0 vt05 -auth /etc/X11/xenodm/authdir/authfil;
+screensaver: The screensaver is inactive The screensaver is not inhibited 
+lock state file: mtime stat: /tmp/run/user/1000/kulea-lock-state: No such file or directory content cat: /tmp/run/user/1000/kulea-lock-state: No such file or directory
+typed.txt: 
+LockScreen of channel xfce4-session (/shutdown/LockScreen): Property "/shutdown/LockScreen" does not exist on channel "xfce4-session".
+10:36:27 the path starts
+10:36:50 resume line of apmd seen after 11 s (limit 600 s)
+10:36:50 after the wake
+--- state after the wake, first reading (10:36:50, epoch 1797417410)
+18980 _dbus           01:15 /usr/local/bin/dbus-daemon --system
+62372 tester          00:55 xfce4-session
+96399 tester          00:55 /usr/local/bin/dbus-daemon --syslog --fork --print-pid 5 --print-address 7 --sessi
+12465 tester          00:55 /usr/local/bin/dbus-daemon --config-file=/usr/local/share/defaults/at-spi2/accessi
+ 8956 tester          00:52 xfce4-panel
+23396 tester          00:52 /usr/X11R6/bin/xidle
+31319 tester          00:52 xfce4-screensaver
+20721 tester          00:52 xfce4-power-manager
+55742 tester          00:29 /usr/X11R6/bin/xterm -e sh -c cat >>"$HOME/typed.txt"
+X server: 51219 _x11            01:15 /usr/X11R6/bin/X :0 vt05 -auth /etc/X11/xenodm/authdir/authfil;
+screensaver: The screensaver is active The screensaver is not inhibited 
+lock state file: mtime 1797417410.325001754 content 1797417410
+typed.txt: 
+--- state 75 s later (the host has typed and captured by now) (10:38:05, epoch 1797417485)
+18980 _dbus           02:30 /usr/local/bin/dbus-daemon --system
+62372 tester          02:10 xfce4-session
+96399 tester          02:10 /usr/local/bin/dbus-daemon --syslog --fork --print-pid 5 --print-address 7 --sessi
+12465 tester          02:10 /usr/local/bin/dbus-daemon --config-file=/usr/local/share/defaults/at-spi2/accessi
+ 8956 tester          02:07 xfce4-panel
+23396 tester          02:07 /usr/X11R6/bin/xidle
+31319 tester          02:07 xfce4-screensaver
+20721 tester          02:07 xfce4-power-manager
+55742 tester          01:44 /usr/X11R6/bin/xterm -e sh -c cat >>"$HOME/typed.txt"
+X server: 51219 _x11            02:30 /usr/X11R6/bin/X :0 vt05 -auth /etc/X11/xenodm/authdir/authfil;
+screensaver: The screensaver is inactive The screensaver is not inhibited 
+lock state file: mtime 1797417410.325001754 content 1797417410
+typed.txt: kulea2|
+10:38:05 the end of the test
