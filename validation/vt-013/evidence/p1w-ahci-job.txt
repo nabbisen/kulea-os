@@ -1,0 +1,95 @@
+=== run p1w begin
+--- hook scripts present before the run (there must be none): ls: /etc/apm: No such file or directory 
+fresh_home tester: autostart 
+RIGSIGNAL test login-shown
+RIGSIGNAL signed-in tester
+ack of the host: login-shown (after 19 s): 1
+panel of the session after 0 s
+--- the state before
+Tue Dec 15 11:48:47 UTC 2026
+acpi0: sleep states S3 S4 S5
+acpi0: tables DSDT FACP APIC HPET MCFG WAET SSDT BGRT
+acpi0: wakeup devices SLPB(S3)
+acpibtn0 at acpi0: SLPB(wakeup)
+kern.boottime=Tue Dec 15 11:47:40 2026
+machdep.pwraction=1
+hw.ncpu=2
+hw.physmem=4252233728
+Device      512-blocks     Used    Avail Capacity  Priority
+/dev/sd0b      5508700        0  5508700     0%    0
+apmd
+cron
+dhcpleased
+messagebus
+ntpd
+pflogd
+resolvd
+slaacd
+smtpd
+sndiod
+syslogd
+xenodm
+srw-rw----  1 root  wheel  0 Dec 15 11:47 /var/run/apmdev
+      77
+RIGSIGNAL test capture-p1w-before
+ack of the host: capture-p1w-before (after 1 s): 1
+(excerpt of the manual pages of the guest not copied)
+--- zzz
+RIGSIGNAL test zzz-p1w
+ack of the host: zzz-p1w (after 1 s): 1
+before zzz: 1797335330
+Suspending system...
+zzz returned: 1797335331
+--- what apmd did (kdump)
+ 79319 apmd     CALL  write(7,0x74ceef979490,0x200)
+ 79319 apmd     GIO   fd 7 wrote 512 bytes
+ 79319 apmd     RET   write 512/0x200
+ 79319 apmd     CALL  kbind(0x74ceef9793d0,24,0x65c32131d772ae9d)
+ 79319 apmd     RET   kbind 0
+ 79319 apmd     CALL  fchmod(7,0600<S_IRUSR|S_IWUSR>)
+ 79319 apmd     RET   fchmod 0
+ 79319 apmd     CALL  kbind(0x74ceef9793d0,24,0x65c32131d772ae9d)
+ 79319 apmd     RET   kbind 0
+ 79319 apmd     CALL  close(7)
+ 79319 apmd     RET   close 0
+ 79319 apmd     CALL  kbind(0x74ceef9793a0,24,0x65c32131d772ae9d)
+ 79319 apmd     RET   kbind 0
+ 79319 apmd     CALL  access(0x4fc7bb755f0,0x5<X_OK|R_OK>)
+ 79319 apmd     NAMI  "/etc/apm/suspend"
+ 79319 apmd     RET   access -1 errno 2 No such file or directory
+ 79319 apmd     CALL  kbind(0x74ceef9793d0,24,0x65c32131d772ae9d)
+ 79319 apmd     RET   kbind 0
+ 79319 apmd     CALL  sync()
+ 79319 apmd     RET   sync 0
+ 79319 apmd     CALL  kbind(0x74ceef9793d0,24,0x65c32131d772ae9d)
+ 79319 apmd     RET   kbind 0
+ 79319 apmd     CALL  nanosleep(0x74ceef979468,0x74ceef979458)
+ 79319 apmd     RET   nanosleep 0
+ 79319 apmd     CALL  ioctl(3,_IO('A',2),0)
+ 79319 apmd     RET   ioctl 0
+ 79319 apmd     CALL  kbind(0x74ceef979610,24,0x65c32131d772ae9d)
+ 79319 apmd     RET   kbind 0
+ 79319 apmd     CALL  sysctl(6.23<hw.perfpolicy>,0x74ceef979740,0x74ceef979770,0,0)
+ 79319 apmd     RET   sysctl -1 errno 45 Operation not supported
+ 79319 apmd     CALL  sysctl(6.12<hw.cpuspeed>,0x74ceef9797d4,0x74ceef979780,0,0)
+ 79319 apmd     RET   sysctl 0
+ 79319 apmd     CALL  kbind(0x74ceef979610,24,0x65c32131d772ae9d)
+ 79319 apmd     RET   kbind 0
+ 79319 apmd     CALL  sendto(6,0x74ceef979790,0x34,0,0,0)
+ 79319 apmd     GIO   fd 6 wrote 52 bytes
+ 79319 apmd     RET   sendto 52/0x34
+ 79319 apmd     CALL  close(6)
+ 79319 apmd     RET   close 0
+ 79319 apmd     CALL  kevent(5,0,0,0x74ceef9798a0,1,0x74ceef979910)
+--- the state after
+Tue Dec 15 11:49:05 UTC 2026
+      77
+the processes differ:
+38a39,40
+> root     sh
+> root     sh
+40d41
+< root     sleep
+42d42
+< root     sort
+RIGSIGNAL test capture-p1w-after

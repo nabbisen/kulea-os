@@ -1,0 +1,123 @@
+=== run p2a begin
+--- hook scripts present before the run (there must be none): ls: /etc/apm: No such file or directory 
+fresh_home tester: autostart 
+RIGSIGNAL test login-shown
+RIGSIGNAL signed-in tester
+ack of the host: login-shown (after 20 s): 1
+panel of the session after 0 s
+--- the preparation for hibernation: swap, memory, the disk
+Tue Dec 15 12:17:23 UTC 2026
+kern.boottime=Tue Dec 15 12:16:14 2026
+hw.physmem=2104750080
+hw.usermem=2104745984
+hw.ncpu=2
+Device      512-blocks     Used    Avail Capacity  Priority
+/dev/sd0b      5508700        0  5508700     0%    0
+total: 5508700 512-blocks allocated, 0 used, 5508700 available
+Filesystem     Size    Used   Avail Capacity  Mounted on
+/dev/sd0a      986M    131M    806M    14%    /
+# /dev/rsd0c:
+bytes/sector: 512
+total sectors: 83886080
+#                size           offset  fstype [fsize bsize   cpg]
+  a:          2097152           532544  4.2BSD   2048 16384 12960 # /
+  b:          5508700          2629696    swap                    # none
+  c:         83886080                0  unused                    
+  d:          4521632          8138400  4.2BSD   2048 16384 12960 # /tmp
+  e:          7112128         12660032  4.2BSD   2048 16384 12960 # /var
+  f:          8416832         19772160  4.2BSD   2048 16384 12960 # /usr
+  g:          2097152         28188992  4.2BSD   2048 16384 12960 # /usr/X11R6
+  h:         10114432         30286144  4.2BSD   2048 16384 12960 # /usr/local
+  i:           532480               64   MSDOS                    
+  j:          5263264         40400576  4.2BSD   2048 16384 12960 # /usr/src
+  k:         18915136         45663840  4.2BSD   2048 16384 12960 # /usr/obj
+  l:         19307040         64578976  4.2BSD   2048 16384 12960 # /home
+c2a570b48af14701.b none swap sw
+--- dmesg: the disk, the memory
+real mem = 2104750080 (2007MB)
+avail mem = 2019340288 (1925MB)
+ahci0 at pci0 dev 31 function 2 "Intel 82801I AHCI" rev 0x02: msi, AHCI 1.0
+ahci0: port 0: 1.5Gb/s
+ahci0: port 1: 1.5Gb/s
+sd0 at scsibus1 targ 0 lun 0: <ATA, QEMU HARDDISK, 2.5+> t10.ATA_QEMU_HARDDISK_QM00001_
+sd0: 40960MB, 512 bytes/sector, 83886080 sectors, thin
+sd1 at scsibus1 targ 1 lun 0: <ATA, QEMU HARDDISK, 2.5+> t10.ATA_QEMU_HARDDISK_QM00003_
+sd1: 64MB, 512 bytes/sector, 131072 sectors, thin
+--- the state before
+apmd
+cron
+dhcpleased
+messagebus
+ntpd
+pflogd
+resolvd
+slaacd
+smtpd
+sndiod
+syslogd
+xenodm
+      77
+RIGSIGNAL test capture-p2a-before
+ack of the host: capture-p2a-before (after 1 s): 1
+--- ZZZ
+before ZZZ: 1797337046
+RIGSIGNAL test hib-p2a
+ack of the host: hib-p2a (after 1 s): 1
+--- the job goes on after the resume (this line is written by the resumed guest)
+after the resume: 1797337050
+Hibernating system...
+BdsDxe: loading Boot0005 "OpenBSD" from HD(1,GPT,A678216C-FCE0-4545-A923-D573CF9287C8,0x40,0x82000)/\EFI\OPENBSD\BOOTX64.EFI
+BdsDxe: starting Boot0005 "OpenBSD" from HD(1,GPT,A678216C-FCE0-4545-A923-D573CF9287C8,0x40,0x82000)/\EFI\OPENBSD\BOOTX64.EFI
+probing: pc0 com0 mem[640K 7M 24K 2014M 19M 32K]
+disk: hd0
+>> OpenBSD/amd64 BOOTX64 3.71
+|/-\|/-\|/unhibernate detected: switching to /bsd.booted
+boot> 
+-\|/-\|/-\booting hd0a:/bsd.booted: |/-\|/23205813-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-+4826129\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/+455872-\|/-\|/-\|/-\|/-\|/-\|/-\|/+0+1392640- [2101851\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\+137+1572048|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\+1266956|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|]=0x2137910
+entry point at 0x1001000
+      76
+the processes differ:
+40d39
+< root     sleep
+RIGSIGNAL test capture-p2a-after
+--- log lines of the hibernation and the resume
+/var/log/messages:Dec 15 12:16:27 rig apmd: battery status: absent. external power status: not known. estimated battery life 0%
+/var/log/messages:Dec 15 12:17:26 rig vt013: before ZZZ
+/var/log/messages:Dec 15 12:17:29 rig apmd: system hibernating
+/var/log/messages:Dec 15 12:17:29 rig apmd: battery status: absent. external power status: not known. estimated battery life 0%
+/var/log/messages:Dec 15 12:17:30 rig vt013: after ZZZ
+/var/log/messages:Dec 15 12:29:42 rig apmd: system resumed from sleep
+/var/log/messages:Dec 15 12:29:42 rig apmd: battery status: absent. external power status: not known. estimated battery life 0%
+/var/log/daemon:Dec 15 12:16:27 rig apmd: battery status: absent. external power status: not known. estimated battery life 0%
+/var/log/daemon:Dec 15 12:17:29 rig apmd: system hibernating
+/var/log/daemon:Dec 15 12:17:29 rig apmd: battery status: absent. external power status: not known. estimated battery life 0%
+/var/log/daemon:Dec 15 12:29:42 rig apmd: system resumed from sleep
+/var/log/daemon:Dec 15 12:29:42 rig apmd: battery status: absent. external power status: not known. estimated battery life 0%
+acpi0 at bios0: ACPI 3.0
+acpi0: sleep states S3 S4 S5
+acpi0: tables DSDT FACP APIC HPET MCFG WAET BGRT
+acpi0: wakeup devices
+acpitimer0 at acpi0: 3579545 Hz, 24 bits
+acpimadt0 at acpi0 addr 0xfee00000: PC-AT compat
+acpihpet0 at acpi0: 100000000 Hz
+acpimcfg0 at acpi0
+acpimcfg0: addr 0xe0000000, bus 0-255
+acpiprt0 at acpi0: bus 0 (PCI0)
+"ACPI0006" at acpi0 not configured
+acpipci0 at acpi0 PCI0: 0x00000010 0x00000011 0x00000000
+"PNP0A06" at acpi0 not configured
+"PNP0A06" at acpi0 not configured
+"PNP0A06" at acpi0 not configured
+"QEMU0002" at acpi0 not configured
+com0 at acpi0 COM1 addr 0x3f8/0x8 irq 4: ns16550a, 16 byte fifo
+acpicmos0 at acpi0
+"ACPI0010" at acpi0 not configured
+acpicpu0 at acpi0: C1(@1 halt!)
+acpicpu1 at acpi0: C1(@1 halt!)
+=== run p2a end
+RIGFILE out 9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa job-status
+RIGFILE out 1a53757c980982aa01958fb3096a03fcc26997e05534acc924f4c7df4f7085ca ps-after.txt
+RIGFILE out 8f4fb841faa7444ab98bbc06022b4d9be645835d5c87ae943fa1c993dc51a6d5 ps-before.txt
+archive of the results written to /dev/rsd1c
+=== job end 0
+RIGSIGNAL job-end 0

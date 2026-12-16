@@ -1,0 +1,85 @@
+=== run p1w begin
+--- hook scripts present before the run (there must be none): ls: /etc/apm: No such file or directory 
+fresh_home tester: autostart 
+RIGSIGNAL test login-shown
+RIGSIGNAL signed-in tester
+ack of the host: login-shown (after 21 s): 1
+panel of the session after 0 s
+--- the state before
+Tue Dec 15 11:25:03 UTC 2026
+acpi0: sleep states S3 S4 S5
+acpi0: tables DSDT FACP APIC HPET MCFG WAET SSDT BGRT
+acpi0: wakeup devices SLPB(S3)
+acpibtn0 at acpi0: SLPB(wakeup)
+kern.boottime=Tue Dec 15 11:23:48 2026
+machdep.pwraction=1
+hw.ncpu=2
+hw.physmem=4252233728
+Device      512-blocks     Used    Avail Capacity  Priority
+/dev/sd0b      5508700        0  5508700     0%    0
+apmd
+cron
+dhcpleased
+messagebus
+ntpd
+pflogd
+resolvd
+slaacd
+smtpd
+sndiod
+syslogd
+xenodm
+srw-rw----  1 root  wheel  0 Dec 15 11:24 /var/run/apmdev
+      77
+RIGSIGNAL test capture-p1w-before
+ack of the host: capture-p1w-before (after 1 s): 1
+(excerpt of the manual pages of the guest not copied)
+--- zzz
+RIGSIGNAL test zzz-p1w
+ack of the host: zzz-p1w (after 1 s): 1
+before zzz: 1797333906
+Suspending system...
+zzz returned: 1797333907
+--- what apmd did (kdump)
+  7442 apmd     CALL  write(7,0x71b4e3ba2700,0x200)
+  7442 apmd     GIO   fd 7 wrote 512 bytes
+  7442 apmd     RET   write 512/0x200
+  7442 apmd     CALL  kbind(0x71b4e3ba2640,24,0x4da18c1a556662bd)
+  7442 apmd     RET   kbind 0
+  7442 apmd     CALL  fchmod(7,0600<S_IRUSR|S_IWUSR>)
+  7442 apmd     RET   fchmod 0
+  7442 apmd     CALL  kbind(0x71b4e3ba2640,24,0x4da18c1a556662bd)
+  7442 apmd     RET   kbind 0
+  7442 apmd     CALL  close(7)
+  7442 apmd     RET   close 0
+  7442 apmd     CALL  kbind(0x71b4e3ba2610,24,0x4da18c1a556662bd)
+  7442 apmd     RET   kbind 0
+  7442 apmd     CALL  access(0x3cfacfd5f0,0x5<X_OK|R_OK>)
+  7442 apmd     NAMI  "/etc/apm/suspend"
+  7442 apmd     RET   access -1 errno 2 No such file or directory
+  7442 apmd     CALL  kbind(0x71b4e3ba2640,24,0x4da18c1a556662bd)
+  7442 apmd     RET   kbind 0
+  7442 apmd     CALL  sync()
+  7442 apmd     RET   sync 0
+  7442 apmd     CALL  kbind(0x71b4e3ba2640,24,0x4da18c1a556662bd)
+  7442 apmd     RET   kbind 0
+  7442 apmd     CALL  nanosleep(0x71b4e3ba26d8,0x71b4e3ba26c8)
+  7442 apmd     RET   nanosleep 0
+  7442 apmd     CALL  ioctl(3,_IO('A',2),0)
+  7442 apmd     RET   ioctl 0
+  7442 apmd     CALL  kbind(0x71b4e3ba2880,24,0x4da18c1a556662bd)
+  7442 apmd     RET   kbind 0
+  7442 apmd     CALL  sysctl(6.23<hw.perfpolicy>,0x71b4e3ba29b0,0x71b4e3ba29e0,0,0)
+  7442 apmd     RET   sysctl -1 errno 45 Operation not supported
+  7442 apmd     CALL  sysctl(6.12<hw.cpuspeed>,0x71b4e3ba2a44,0x71b4e3ba29f0,0,0)
+  7442 apmd     RET   sysctl 0
+  7442 apmd     CALL  kbind(0x71b4e3ba2880,24,0x4da18c1a556662bd)
+  7442 apmd     RET   kbind 0
+  7442 apmd     CALL  sendto(6,0x71b4e3ba2a00,0x34,0,0,0)
+  7442 apmd     GIO   fd 6 wrote 52 bytes
+  7442 apmd     RET   sendto 52/0x34
+  7442 apmd     CALL  close(6)
+  7442 apmd     RET   close 0
+  7442 apmd     CALL  kevent(5,0,0,0x71b4e3ba2b10,1,0x71b4e3ba2b80)
+--- the state after
+Tue Dec 15 11:25:21 UTC 2026

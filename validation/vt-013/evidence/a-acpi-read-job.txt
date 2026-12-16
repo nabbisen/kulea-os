@@ -1,0 +1,153 @@
+=== run acpi-read begin
+--- dmesg: acpi and wake-up lines
+acpi0 at bios0: ACPI 3.0
+acpi0: sleep states S3 S4 S5
+acpi0: tables DSDT FACP APIC HPET MCFG WAET BGRT
+acpi0: wakeup devices
+acpitimer0 at acpi0: 3579545 Hz, 24 bits
+acpimadt0 at acpi0 addr 0xfee00000: PC-AT compat
+acpihpet0 at acpi0: 100000000 Hz
+acpimcfg0 at acpi0
+acpimcfg0: addr 0xe0000000, bus 0-255
+acpiprt0 at acpi0: bus 0 (PCI0)
+acpipci0 at acpi0 PCI0: 0x00000010 0x00000011 0x00000000
+acpicmos0 at acpi0
+acpicpu0 at acpi0: C1(@1 halt!)
+acpicpu1 at acpi0: C1(@1 halt!)
+--- the tables that the system saved at its start
+total 52
+-rw-r--r--  1 root  wheel   128 Dec 15 11:21 APIC.3
+-rw-r--r--  1 root  wheel    56 Dec 15 11:21 BGRT.7
+-rw-r--r--  1 root  wheel  8452 Dec 15 11:21 DSDT.2
+-rw-r--r--  1 root  wheel   244 Dec 15 11:21 FACP.1
+-rw-r--r--  1 root  wheel    56 Dec 15 11:21 HPET.4
+-rw-r--r--  1 root  wheel    60 Dec 15 11:21 MCFG.5
+-rw-r--r--  1 root  wheel    40 Dec 15 11:21 WAET.6
+-rw-r--r--  1 root  wheel    84 Dec 15 11:21 XSDT.0
+-rw-r--r--  1 root  wheel  1610 Dec 15 11:21 headers
+--- pkg_add acpica
+http://10.0.2.100/pub/OpenBSD
+quirks-7.227 signed on 2026-10-06T16:25:39Z
+--- iasl
+APIC.3  BGRT.7  DSDT.2  FACP.1  HPET.4  MCFG.5  WAET.6  XSDT.0  headers
+APIC.3       DSDT.2       HPET.4       WAET.6       headers
+APIC.dsl     DSDT.dsl     HPET.dsl     WAET.dsl     headers.pre
+BGRT.7       FACP.1       MCFG.5       XSDT.0       iasl.core
+BGRT.dsl     FACP.dsl     MCFG.dsl     XSDT.dsl
+--- FADT: the general-purpose event blocks and the power-management fields
+[000h 0000 004h]                   Signature : "FACP"    [Fixed ACPI Description Table (FADT)]
+[02Eh 0046 002h]               SCI Interrupt : 0009
+[038h 0056 004h]    PM1A Event Block Address : 00000600
+[03Ch 0060 004h]    PM1B Event Block Address : 00000000
+[040h 0064 004h]  PM1A Control Block Address : 00000604
+[044h 0068 004h]  PM1B Control Block Address : 00000000
+[050h 0080 004h]          GPE0 Block Address : 00000620
+[054h 0084 004h]          GPE1 Block Address : 00000000
+[058h 0088 001h]      PM1 Event Block Length : 04
+[059h 0089 001h]    PM1 Control Block Length : 02
+[05Ch 0092 001h]           GPE0 Block Length : 10
+[05Dh 0093 001h]           GPE1 Block Length : 00
+[05Eh 0094 001h]            GPE1 Base Offset : 00
+[06Dh 0109 002h]  Boot Flags (decoded below) : 0000
+[070h 0112 004h]       Flags (decoded below) : 000084A5
+            Control Method Power Button (V1) : 0
+            Control Method Sleep Button (V1) : 1
+[081h 0129 002h]   ARM Flags (decoded below) : 0000
+                              PSCI Compliant : 0
+                       Must use HVC for PSCI : 0
+[094h 0148 00Ch]            PM1A Event Block : [Generic Address Structure]
+[0A0h 0160 00Ch]            PM1B Event Block : [Generic Address Structure]
+[0ACh 0172 00Ch]          PM1A Control Block : [Generic Address Structure]
+[0B8h 0184 00Ch]          PM1B Control Block : [Generic Address Structure]
+[0DCh 0220 00Ch]                  GPE0 Block : [Generic Address Structure]
+[0E8h 0232 00Ch]                  GPE1 Block : [Generic Address Structure]
+--- DSDT/SSDT: devices, events (_Exx, _Lxx), _PRW, _GPE
+49:        Device (PCI0)
+51:            Name (_HID, EisaId ("PNP0A08") /* PCI Express Bus */)  // _HID: Hardware ID
+119:        Device (DRAC)
+121:            Name (_HID, "PNP0C01" /* System Board */)  // _HID: Hardware ID
+2323:        Device (LNKA)
+2325:            Name (_HID, EisaId ("PNP0C0F") /* PCI Interrupt Link Device */)  // _HID: Hardware ID
+2358:        Device (LNKB)
+2360:            Name (_HID, EisaId ("PNP0C0F") /* PCI Interrupt Link Device */)  // _HID: Hardware ID
+2393:        Device (LNKC)
+2395:            Name (_HID, EisaId ("PNP0C0F") /* PCI Interrupt Link Device */)  // _HID: Hardware ID
+2428:        Device (LNKD)
+2430:            Name (_HID, EisaId ("PNP0C0F") /* PCI Interrupt Link Device */)  // _HID: Hardware ID
+2463:        Device (LNKE)
+2465:            Name (_HID, EisaId ("PNP0C0F") /* PCI Interrupt Link Device */)  // _HID: Hardware ID
+2498:        Device (LNKF)
+2500:            Name (_HID, EisaId ("PNP0C0F") /* PCI Interrupt Link Device */)  // _HID: Hardware ID
+2533:        Device (LNKG)
+2535:            Name (_HID, EisaId ("PNP0C0F") /* PCI Interrupt Link Device */)  // _HID: Hardware ID
+2568:        Device (LNKH)
+2570:            Name (_HID, EisaId ("PNP0C0F") /* PCI Interrupt Link Device */)  // _HID: Hardware ID
+2603:        Device (GSIA)
+2605:            Name (_HID, EisaId ("PNP0C0F") /* PCI Interrupt Link Device */)  // _HID: Hardware ID
+2630:        Device (GSIB)
+2632:            Name (_HID, EisaId ("PNP0C0F") /* PCI Interrupt Link Device */)  // _HID: Hardware ID
+2657:        Device (GSIC)
+2659:            Name (_HID, EisaId ("PNP0C0F") /* PCI Interrupt Link Device */)  // _HID: Hardware ID
+2684:        Device (GSID)
+2686:            Name (_HID, EisaId ("PNP0C0F") /* PCI Interrupt Link Device */)  // _HID: Hardware ID
+2711:        Device (GSIE)
+2713:            Name (_HID, EisaId ("PNP0C0F") /* PCI Interrupt Link Device */)  // _HID: Hardware ID
+2738:        Device (GSIF)
+2740:            Name (_HID, EisaId ("PNP0C0F") /* PCI Interrupt Link Device */)  // _HID: Hardware ID
+2765:        Device (GSIG)
+2767:            Name (_HID, EisaId ("PNP0C0F") /* PCI Interrupt Link Device */)  // _HID: Hardware ID
+2792:        Device (GSIH)
+2794:            Name (_HID, EisaId ("PNP0C0F") /* PCI Interrupt Link Device */)  // _HID: Hardware ID
+2822:        Device (HPET)
+2824:            Name (_HID, EisaId ("PNP0103") /* HPET System Timer */)  // _HID: Hardware ID
+2861:    Scope (_GPE)
+2863:        Name (_HID, "ACPI0006" /* GPE Block Device */)  // _HID: Hardware ID
+2868:        Device (\_SB.PCI0.PRES)
+2870:            Name (_HID, EisaId ("PNP0A06") /* Generic Container Device */)  // _HID: Hardware ID
+2903:        Device (\_SB.CPUS)
+2905:            Name (_HID, "ACPI0010" /* Processor Container Device */)  // _HID: Hardware ID
+3131:        Device (GPE0)
+3133:            Name (_HID, "PNP0A06" /* Generic Container Device */)  // _HID: Hardware ID
+3147:        Device (PHPR)
+3149:            Name (_HID, "PNP0A06" /* Generic Container Device */)  // _HID: Hardware ID
+3191:        Device (FWCF)
+3193:            Name (_HID, "QEMU0002")  // _HID: Hardware ID
+3211:            Device (S00)
+3216:            Device (S08)
+3221:            Device (S10)
+3226:            Device (S18)
+3231:            Device (S20)
+3236:            Device (S28)
+3255:            Device (S30)
+3260:            Device (SF8)
+3280:                Device (COM1)
+3282:                    Name (_HID, EisaId ("PNP0501") /* 16550A-compatible COM Serial Port */)  // _HID: Hardware ID
+3298:                Device (RTC)
+3300:                    Name (_HID, EisaId ("PNP0B00") /* AT Real-Time Clock */)  // _HID: Hardware ID
+3315:            Device (SFA)
+3320:            Device (SFB)
+3327:    Scope (_GPE)
+3329:        Method (_E01, 0, NotSerialized)  // _Exx: Edge-Triggered GPE, xx=0x00-0xFF
+--- the sources, number of lines
+     112 ./APIC.dsl
+      37 ./BGRT.dsl
+    3334 ./DSDT.dsl
+     179 ./FACP.dsl
+      43 ./HPET.dsl
+      36 ./MCFG.dsl
+      31 ./WAET.dsl
+      37 ./XSDT.dsl
+    3809 total
+=== run acpi-read end
+RIGFILE out ee9793ac24ea593e6a968cd5f01d98222f803cacd6d51b0731a7c318d2ecb79b apic.dsl
+RIGFILE out c18de413f9c0d54309a0a87570154659a98047d61864603bd6481726e2b539b7 bgrt.dsl
+RIGFILE out a08fe41541e93645ab8b583b47ad3b37973f468b5f9ae5a9cb377506cce7e531 dsdt.dsl
+RIGFILE out 415d40824b51f9a9b754d25d63022e20fec50f8678b4b51e53fabf2169e49cf6 facp.dsl
+RIGFILE out 18ffa8281906f4953a9a23a2fa8ceb42cc072cef3c1fb009a526e645a8847567 hpet.dsl
+RIGFILE out 9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa job-status
+RIGFILE out 2515f61811bb77209b9cf5e98b99d1bedf0f1f5e6f8f037eb360c549d9071e5d mcfg.dsl
+RIGFILE out 9956b4a38d7a2501881bf7969589517a0b6b5104b8cd27e90e440a1688ff4540 waet.dsl
+RIGFILE out 0a7dea5a905da1e76f69b50e59fa2032b99db87c0511652a8aa42e6b047cdb7c xsdt.dsl
+archive of the results written to /dev/rsd1c
+=== job end 0
+RIGSIGNAL job-end 0

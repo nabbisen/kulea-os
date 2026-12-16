@@ -1,0 +1,63 @@
+=== run acpi-build begin
+quirks-7.227 signed on 2026-10-06T16:25:39Z
+Information for inst:acpica-20251212
+Comment:
+SHA256 (/tmp/job.2bEVhZmf/kulea-wake.asl) = 776ec2aa7736c4e921fa3813355cf5465737e21df9df273e8995a2e72d6e8d71
+Intel ACPI Component Architecture
+ASL+ Optimizing Compiler/Disassembler version 20251212
+Copyright (c) 2000 - 2025 Intel Corporation
+ASL Input:     kulea-wake.asl -    1209 bytes      4 keywords      0 source lines
+AML Output:    kulea-wake.aml -      72 bytes      0 opcodes       4 named objects
+Compilation successful. 0 Errors, 0 Warnings, 0 Remarks, 0 Optimizations
+total 8
+-rw-r--r--  1 root  wheel    72 Dec 15 11:22 kulea-wake.aml
+-rw-r--r--  1 root  wheel  1209 Dec 15 11:22 kulea-wake.asl
+--- the bytes of the compiled table
+0000000   53  53  44  54  48  00  00  00  02  7e  4b  55  4c  45  41  20
+0000016   57  41  4b  45  20  20  20  20  01  00  00  00  49  4e  54  4c
+0000032   12  12  25  20  10  23  5c  5f  53  42  5f  5b  82  1b  53  4c
+0000048   50  42  08  5f  48  49  44  0c  41  d0  0c  0e  08  5f  50  52
+0000064   57  12  06  02  0a  10  0a  03                                
+0000072
+--- the table disassembled again
+/*
+ * Intel ACPI Component Architecture
+ * AML/ASL+ Disassembler version 20251212 (64-bit version)
+ * Copyright (c) 2000 - 2025 Intel Corporation
+ * 
+ * Disassembling to symbolic ASL+ operators
+ *
+ * Disassembly of kulea-wake.aml
+ *
+ * Original Table Header:
+ *     Signature        "SSDT"
+ *     Length           0x00000048 (72)
+ *     Revision         0x02
+ *     Checksum         0x7E
+ *     OEM ID           "KULEA "
+ *     OEM Table ID     "WAKE    "
+ *     OEM Revision     0x00000001 (1)
+ *     Compiler ID      "INTL"
+ *     Compiler Version 0x20251212 (539300370)
+ */
+DefinitionBlock ("", "SSDT", 2, "KULEA ", "WAKE    ", 0x00000001)
+{
+    Scope (\_SB)
+    {
+        Device (SLPB)
+        {
+            Name (_HID, EisaId ("PNP0C0E") /* Sleep Button Device */)  // _HID: Hardware ID
+            Name (_PRW, Package (0x02)  // _PRW: Power Resources for Wake
+            {
+                0x10, 
+                0x03
+            })
+        }
+    }
+}
+=== run acpi-build end
+RIGFILE out 9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa job-status
+RIGFILE out 2c994086d7debf088ad0c35ae88eb0b5d52c09b55a42bdc8800dadd38398aa24 kulea-wake.aml
+archive of the results written to /dev/rsd1c
+=== job end 0
+RIGSIGNAL job-end 0
