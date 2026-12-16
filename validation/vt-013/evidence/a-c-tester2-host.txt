@@ -12,6 +12,9 @@
     39.9s  keys: '(password of tester2)'
     46.4s  answer to the job: login-shown
     46.4s  signal of the guest: signed-in tester2
+(line not copied: the run was paused here by the host; the times of this file step by the length of the pause)
+(line not copied: the run was paused here by the host; the times of this file step by the length of the pause)
+(line not copied: the run was paused here by the host; the times of this file step by the length of the pause)
     98.8s  signal of the job: capture-c3
     98.8s  display captured: c3.png
     98.8s  answer to the job: capture-c3

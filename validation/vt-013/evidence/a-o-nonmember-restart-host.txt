@@ -12,22 +12,30 @@
     39.8s  keys: '(password of tester)'
     46.3s  answer to the job: login-shown
     46.3s  signal of the guest: signed-in tester
+(line not copied: the run was paused here by the host; the times of this file step by the length of the pause)
    126.7s  signal of the job: open-logout
    126.7s  pointer: 1310,14 left click
    129.4s  pointer: 1272,156 left click
    136.1s  answer to the job: open-logout
+(line not copied: the run was paused here by the host; the times of this file step by the length of the pause)
    140.1s  signal of the job: capture-o3-dialog
    140.2s  display captured: o3-dialog.png
    140.2s  answer to the job: capture-o3-dialog
    142.2s  signal of the job: close-menu-logout
    142.2s  keys: esc
    144.7s  answer to the job: close-menu-logout
+(line not copied: the run was paused here by the host; the times of this file step by the length of the pause)
    167.2s  signal of the job: go-restart
    167.2s  pointer: 1310,14 left click
    169.9s  pointer: 1272,156 left click
+(line not copied: the run was paused here by the host; the times of this file step by the length of the pause)
    175.7s  display captured: go-restart-shown.png
    175.7s  pointer: 678,348 left click
    177.4s  MOMENT go-restart: the choice is clicked
+(line not copied: the run was paused here by the host; the times of this file step by the length of the pause)
+(line not copied: the run was paused here by the host; the times of this file step by the length of the pause)
+(line not copied: the run was paused here by the host; the times of this file step by the length of the pause)
+(line not copied: the run was paused here by the host; the times of this file step by the length of the pause)
    531.1s  display captured: go-restart-after.png
    531.1s  MOMENT go-restart: after 300 s the guest is still up (state running)
    531.1s  answer to the job: go-restart

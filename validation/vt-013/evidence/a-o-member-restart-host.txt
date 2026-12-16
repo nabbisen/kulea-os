@@ -16,6 +16,7 @@
     78.3s  pointer: 1310,14 left click
     81.0s  pointer: 1272,156 left click
     87.7s  answer to the job: open-logout
+(line not copied: the run was paused here by the host; the times of this file step by the length of the pause)
     91.7s  signal of the job: capture-o3-dialog
     91.7s  display captured: o3-dialog.png
     91.7s  answer to the job: capture-o3-dialog
@@ -25,6 +26,7 @@
    101.2s  signal of the job: go-restart
    101.2s  pointer: 1310,14 left click
    103.9s  pointer: 1272,156 left click
+(line not copied: the run was paused here by the host; the times of this file step by the length of the pause)
    109.6s  display captured: go-restart-shown.png
    109.6s  pointer: 678,348 left click
    111.4s  MOMENT go-restart: the choice is clicked

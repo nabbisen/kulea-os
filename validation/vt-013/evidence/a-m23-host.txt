@@ -12,6 +12,7 @@
     41.8s  keys: '(password of tester)'
     48.3s  answer to the job: login-shown
     48.3s  signal of the guest: signed-in tester
+(line not copied: the run was paused here by the host; the times of this file step by the length of the pause)
    158.3s  signal of the job: capture-m23-panel
    158.3s  display captured: m23-panel.png
    158.3s  answer to the job: capture-m23-panel

@@ -1,4 +1,6 @@
      0.0s  QEMU started: 30-guest.sh RUNDIR DISK snapshot keep transfer
+(line not copied: the run was paused here by the host; the times of this file step by the length of the pause)
+(line not copied: the run was paused here by the host; the times of this file step by the length of the pause)
    318.5s  signal of the guest: start-complete
    318.5s  signal of the guest: job-received
    318.5s  the checksums of all files of the job agree
@@ -11,11 +13,15 @@
    330.6s  keys: 'tester\n'
    333.2s  keys: '(password of tester)'
    431.9s  answer to the job: login-shown
+(line not copied: the run was paused here by the host; the times of this file step by the length of the pause)
    433.9s  signal of the guest: signed-in tester
+(line not copied: the run was paused here by the host; the times of this file step by the length of the pause)
+(line not copied: the run was paused here by the host; the times of this file step by the length of the pause)
    572.6s  signal of the job: open-logout
    572.6s  pointer: 1310,14 left click
    575.3s  pointer: 1272,156 left click
    582.0s  answer to the job: open-logout
+(line not copied: the run was paused here by the host; the times of this file step by the length of the pause)
    587.0s  signal of the job: capture-o3-dialog
    587.1s  display captured: o3-dialog.png
    587.1s  answer to the job: capture-o3-dialog
@@ -25,6 +31,8 @@
    596.6s  signal of the job: go-restart
    596.6s  pointer: 1310,14 left click
    633.3s  pointer: 1272,156 left click
+(line not copied: the run was paused here by the host; the times of this file step by the length of the pause)
+(line not copied: the run was paused here by the host; the times of this file step by the length of the pause)
    639.0s  display captured: go-restart-shown.png
    639.0s  pointer: 678,348 left click
    640.7s  MOMENT go-restart: the choice is clicked

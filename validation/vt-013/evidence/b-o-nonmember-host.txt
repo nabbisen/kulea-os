@@ -16,6 +16,7 @@
     78.3s  pointer: 1310,14 left click
     81.0s  pointer: 1272,156 left click
     87.7s  answer to the job: open-logout
+(line not copied: the run was paused here by the host; the times of this file step by the length of the pause)
     91.7s  signal of the job: capture-o3-dialog
     91.7s  display captured: o3-dialog.png
     91.7s  answer to the job: capture-o3-dialog
@@ -25,14 +26,17 @@
    102.2s  signal of the job: try-shutdown
    102.2s  pointer: 1310,14 left click
    104.9s  pointer: 1278,128 left click
+(line not copied: the run was paused here by the host; the times of this file step by the length of the pause)
    110.6s  display captured: try-shutdown-shown.png
    110.6s  pointer: 808,466 left click
    112.3s  MOMENT try-shutdown: the choice is clicked
+(line not copied: the run was paused here by the host; the times of this file step by the length of the pause)
    224.8s  event RTC_CHANGE {"offset": -108, "qom-path": "/machine/unattached/device[4]/rtc"}
    225.3s  event SHUTDOWN {"guest": true, "reason": "guest-shutdown"}
    225.3s  event STOP {}
    226.2s  MOMENT try-shutdown: the guest powered off: {'guest': True, 'reason': 'guest-shutdown'}
    226.2s  display captured: try-shutdown-off.png
+(line not copied: the run was paused here by the host; the times of this file step by the length of the pause)
    231.3s  event RESET {"guest": false, "reason": "host-qmp-system-reset"}
    231.3s  event RESUME {}
    231.3s  MOMENT try-shutdown: reset and cont sent: the host starts the guest again

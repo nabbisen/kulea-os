@@ -1,4 +1,5 @@
      0.0s  QEMU started: 30-guest.sh RUNDIR DISK snapshot keep transfer
+(line not copied: the run was paused here by the host; the times of this file step by the length of the pause)
     35.5s  signal of the guest: start-complete
     35.5s  signal of the guest: job-received
     35.5s  the checksums of all files of the job agree
@@ -16,6 +17,7 @@
     89.6s  pointer: 1310,14 left click
     92.3s  pointer: 1272,156 left click
     99.0s  answer to the job: open-logout
+(line not copied: the run was paused here by the host; the times of this file step by the length of the pause)
    104.0s  signal of the job: capture-o3-dialog
    104.0s  display captured: o3-dialog.png
    104.0s  answer to the job: capture-o3-dialog
@@ -25,6 +27,7 @@
    113.5s  signal of the job: go-restart
    113.5s  pointer: 1310,14 left click
    116.2s  pointer: 1272,156 left click
+(line not copied: the run was paused here by the host; the times of this file step by the length of the pause)
    121.9s  display captured: go-restart-shown.png
    121.9s  pointer: 678,348 left click
    123.6s  MOMENT go-restart: the choice is clicked
@@ -32,6 +35,7 @@
    126.6s  event RESET {"guest": true, "reason": "guest-reset"}
    126.6s  MOMENT go-restart: the guest restarted by itself: {'guest': True, 'reason': 'guest-reset'}
    126.6s  answer to the job: go-restart
+(line not copied: the run was paused here by the host; the times of this file step by the length of the pause)
    212.7s  event RTC_CHANGE {"offset": -10, "qom-path": "/machine/unattached/device[4]/rtc"}
    212.7s  event POWERDOWN {}
    226.0s  event RTC_CHANGE {"offset": -66, "qom-path": "/machine/unattached/device[4]/rtc"}

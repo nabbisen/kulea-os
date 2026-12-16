@@ -16,6 +16,8 @@
     86.3s  display captured: c3.png
     86.3s  answer to the job: capture-c3
     95.3s  event POWERDOWN {}
+(line not copied: the run was paused here by the host; the times of this file step by the length of the pause)
+(line not copied: the run was paused here by the host; the times of this file step by the length of the pause)
    117.5s  event RTC_CHANGE {"offset": -10, "qom-path": "/machine/unattached/device[4]/rtc"}
    118.0s  event SHUTDOWN {"guest": true, "reason": "guest-shutdown"}
    118.1s  QEMU ended

@@ -17,6 +17,7 @@
     78.3s  answer to the job: capture-p1-before
     79.3s  signal of the job: zzz-p1
     79.3s  answer to the job: zzz-p1
+(line not copied: the run was paused here by the host; the times of this file step by the length of the pause)
    210.1s  MOMENT zzz-p1: no event SUSPEND within 120 s; state running
    210.1s  answer to the job: zzz-p1
    211.1s  signal of the job: capture-p1-after

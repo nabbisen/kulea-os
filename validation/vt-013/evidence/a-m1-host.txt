@@ -20,6 +20,7 @@
     83.7s  MOMENT try-switch: Switch User clicked
     85.7s  display captured: try-switch-2.png
     89.7s  display captured: try-switch-8.png
+(line not copied: the run was paused here by the host; the times of this file step by the length of the pause)
     99.7s  display captured: try-switch-20.png
     99.7s  answer to the job: try-switch
    103.7s  event POWERDOWN {}

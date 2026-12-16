@@ -1,4 +1,5 @@
      0.0s  QEMU started: 30-guest.sh RUNDIR DISK snapshot keep transfer
+(line not copied: the run was paused here by the host; the times of this file step by the length of the pause)
     38.1s  signal of the guest: start-complete
     38.1s  signal of the guest: job-received
     38.1s  the checksums of all files of the job agree
@@ -17,6 +18,15 @@
     92.2s  answer to the job: capture-p2-before
     93.2s  signal of the job: hib-p2
     93.2s  answer to the job: hib-p2
+(line not copied: the run was paused here by the host; the times of this file step by the length of the pause)
+(line not copied: the run was paused here by the host; the times of this file step by the length of the pause)
+(line not copied: the run was paused here by the host; the times of this file step by the length of the pause)
+(line not copied: the run was paused here by the host; the times of this file step by the length of the pause)
+(line not copied: the run was paused here by the host; the times of this file step by the length of the pause)
+(line not copied: the run was paused here by the host; the times of this file step by the length of the pause)
+(line not copied: the run was paused here by the host; the times of this file step by the length of the pause)
+(line not copied: the run was paused here by the host; the times of this file step by the length of the pause)
+(line not copied: the run was paused here by the host; the times of this file step by the length of the pause)
   1526.1s  MOMENT hib-p2: no event SHUTDOWN within 900 s; state running
   1526.1s  answer to the job: hib-p2
   1527.1s  signal of the job: capture-p2-after

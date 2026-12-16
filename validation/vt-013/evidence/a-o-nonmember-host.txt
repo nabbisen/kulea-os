@@ -16,6 +16,7 @@
     79.3s  pointer: 1310,14 left click
     82.0s  pointer: 1272,156 left click
     88.7s  answer to the job: open-logout
+(line not copied: the run was paused here by the host; the times of this file step by the length of the pause)
     92.7s  signal of the job: capture-o3-dialog
     92.7s  display captured: o3-dialog.png
     92.7s  answer to the job: capture-o3-dialog
@@ -25,6 +26,7 @@
    102.2s  signal of the job: try-shutdown
    102.2s  pointer: 1310,14 left click
    104.9s  pointer: 1278,128 left click
+(line not copied: the run was paused here by the host; the times of this file step by the length of the pause)
    110.7s  display captured: try-shutdown-shown.png
    110.7s  pointer: 808,466 left click
    112.4s  MOMENT try-shutdown: the choice is clicked
@@ -34,6 +36,7 @@
    147.4s  signal of the job: try-restart
    147.4s  pointer: 1310,14 left click
    150.1s  pointer: 1272,156 left click
+(line not copied: the run was paused here by the host; the times of this file step by the length of the pause)
    155.9s  display captured: try-restart-shown.png
    155.9s  pointer: 678,348 left click
    157.6s  MOMENT try-restart: the choice is clicked

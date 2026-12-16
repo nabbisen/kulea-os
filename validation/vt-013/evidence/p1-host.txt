@@ -6,8 +6,11 @@
     27.2s  signal of the job: login-shown
     27.2s  event RTC_CHANGE {"offset": 0, "qom-path": "/machine/unattached/device[4]/rtc"}
     27.2s  event NIC_RX_FILTER_CHANGED {"path": "/machine/peripheral-anon/device[3]/virtio-backend"}
+(line not copied: the run was paused here by the host; the times of this file step by the length of the pause)
     91.9s  the interval of an unchanged display starts again: login window of xenodm
+(line not copied: the run was paused here by the host; the times of this file step by the length of the pause)
    168.8s  the interval of an unchanged display starts again: login window of xenodm
+(line not copied: the run was paused here by the host; the times of this file step by the length of the pause)
    220.4s  the interval of an unchanged display starts again: login window of xenodm
    230.4s  display unchanged since 220.4s: login window of xenodm
    230.4s  display captured: login-window.png

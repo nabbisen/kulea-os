@@ -12,19 +12,24 @@
     40.0s  keys: '(password of tester)'
     46.4s  answer to the job: login-shown
     46.4s  signal of the guest: signed-in tester
+(line not copied: the run was paused here by the host; the times of this file step by the length of the pause)
    151.3s  signal of the job: open-logout
    151.3s  pointer: 1310,14 left click
    215.1s  pointer: 1272,156 left click
+(line not copied: the run was paused here by the host; the times of this file step by the length of the pause)
    221.8s  answer to the job: open-logout
+(line not copied: the run was paused here by the host; the times of this file step by the length of the pause)
    226.8s  signal of the job: capture-o3-dialog
    226.8s  display captured: o3-dialog.png
    226.8s  answer to the job: capture-o3-dialog
    229.8s  signal of the job: close-menu-logout
    229.8s  keys: esc
    325.3s  answer to the job: close-menu-logout
+(line not copied: the run was paused here by the host; the times of this file step by the length of the pause)
    330.3s  signal of the job: go-shutdown
    330.3s  pointer: 1310,14 left click
    333.0s  pointer: 1278,128 left click
+(line not copied: the run was paused here by the host; the times of this file step by the length of the pause)
    338.7s  display captured: go-shutdown-shown.png
    338.7s  pointer: 808,466 left click
    340.4s  MOMENT go-shutdown: the choice is clicked
@@ -33,10 +38,12 @@
    345.9s  MOMENT go-shutdown: the guest powered off: {'guest': True, 'reason': 'guest-shutdown'}
    345.9s  event STOP {}
    345.9s  display captured: go-shutdown-off.png
+(line not copied: the run was paused here by the host; the times of this file step by the length of the pause)
    423.4s  event RESET {"guest": false, "reason": "host-qmp-system-reset"}
    423.4s  event RESUME {}
    423.4s  MOMENT go-shutdown: reset and cont sent: the host starts the guest again
    423.4s  answer to the job: go-shutdown
+(line not copied: the run was paused here by the host; the times of this file step by the length of the pause)
    466.7s  event RTC_CHANGE {"offset": -225, "qom-path": "/machine/unattached/device[4]/rtc"}
    466.7s  event POWERDOWN {}
    479.9s  event RTC_CHANGE {"offset": -225, "qom-path": "/machine/unattached/device[4]/rtc"}
