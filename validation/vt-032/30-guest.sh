@@ -5,7 +5,7 @@
 # line of the guest is written. It prints the complete command line before
 # it starts QEMU.
 #
-# usage: sh validation/vt-032/30-guest.sh RUNDIR DISK [install] [snapshot] [transfer] [audio-out] [second-disk] [writethrough] [raw] [nested] [keep] [ahci] [acpi-wake]
+# usage: sh validation/vt-032/30-guest.sh RUNDIR DISK [install] [snapshot] [transfer] [audio-out] [second-disk] [writethrough] [raw] [nested] [keep] [ahci] [acpi-wake] [ps2-kbd] [ps2-kbd]
 #
 #   RUNDIR    directory for the control socket and the logs of this run
 #   DISK      image of the target disk (qcow2, or raw with the option raw)
@@ -58,6 +58,10 @@
 #             $WORK/acpi/kulea-wake.aml; its source is
 #             validation/vt-013/acpi/kulea-wake.asl. Only an added argument
 #             differs
+#   ps2-kbd   the machine keeps its PS/2 controller (no i8042=off) and gets no
+#             usb-kbd device: the only keyboard is then a PS/2 keyboard, which
+#             a suspend does not detach (H-003-03, review section 3.3). The
+#             USB tablet stays
 #
 # environment:
 #   KULEA_FW_CODE     firmware image, when it is not at the path below
@@ -84,7 +88,7 @@
 
 . validation/vt-032/lib.sh
 
-[ $# -ge 2 ] || die "usage: 30-guest.sh RUNDIR DISK [install] [snapshot] [transfer] [audio-out] [second-disk] [writethrough] [raw] [nested] [keep] [ahci] [acpi-wake]"
+[ $# -ge 2 ] || die "usage: 30-guest.sh RUNDIR DISK [install] [snapshot] [transfer] [audio-out] [second-disk] [writethrough] [raw] [nested] [keep] [ahci] [acpi-wake] [ps2-kbd]"
 run=$1
 disk=$2
 shift 2
@@ -131,6 +135,7 @@ nested=no
 keep=no
 ahci=no
 acpi_wake=no
+ps2_kbd=no
 for opt in "$@"; do
 	case $opt in
 	install) install=yes ;;
@@ -144,6 +149,7 @@ for opt in "$@"; do
 	keep) keep=yes ;;
 	ahci) ahci=yes ;;
 	acpi-wake) acpi_wake=yes ;;
+	ps2-kbd) ps2_kbd=yes ;;
 	*) die "unknown option $opt" ;;
 	esac
 done
@@ -181,6 +187,13 @@ if [ "$ahci" = yes ]; then
 	target_dev=ide-hd,drive=target,bus=ide.0,bootindex=1
 fi
 
+# The machine and the keyboard: no PS/2 controller and a USB keyboard, or
+# with "ps2-kbd" the PS/2 controller and no USB keyboard.
+machine=q35,accel=kvm,i8042=off
+if [ "$ps2_kbd" = yes ]; then
+	machine=q35,accel=kvm
+fi
+
 # The guest reaches one address only: 10.0.2.100, port 80, which is answered
 # by serve.py with the files of $SERVED. "restrict=on" blocks every other
 # destination, the host included (65-reach.py).
@@ -191,15 +204,18 @@ fi
 set -- \
     -name kulea-vt032 \
     -nodefaults -no-user-config \
-    -machine q35,accel=kvm,i8042=off \
+    -machine "$machine" \
     -cpu "$cpu" -smp 2 -m "$MEMORY" \
     -rtc base=utc \
     -drive "if=pflash,unit=0,format=raw,readonly=on,file=$FW_CODE" \
     -drive "if=pflash,unit=1,format=raw,file=$FW_VARS" \
     -drive "if=none,id=target,format=$format,file=$disk$cache" \
     -device "$target_dev" \
-    -device qemu-xhci,id=usb \
-    -device usb-kbd,bus=usb.0 \
+    -device qemu-xhci,id=usb
+if [ "$ps2_kbd" != yes ]; then
+	set -- "$@" -device usb-kbd,bus=usb.0
+fi
+set -- "$@" \
     -device usb-tablet,bus=usb.0 \
     -netdev "user,id=net,restrict=on,guestfwd=tcp:10.0.2.100:80-cmd:python3 -I $HERE/serve.py $SERVED $run/http.log" \
     -device virtio-net-pci,netdev=net,mac=52:54:00:12:34:56 \
