@@ -1,0 +1,44 @@
+=== run n2 begin
+--- the default of the profile before
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- kulea OS: notification defaults (KOS-ARC-04, section 3.3): the log of
+     notifications is enabled. Prototype of VT-015. -->
+<channel name="xfce4-notifyd" version="1.0">
+  <property name="notification-log" type="bool" value="true"/>
+</channel>
+installed in the snapshot: SHA256 (/usr/local/share/kulea/xdg/xfce4/xfconf/xfce-perchannel-xml/xfce4-notifyd.xml) = 013ad08477341fdd29c0f510f11e8dff9ab853bd075db85b07dd7a4327bee01e
+fresh_home tester: autostart 
+RIGSIGNAL test login-shown
+RIGSIGNAL signed-in tester
+ack of the host: login-shown (after 19 s): 1
+session ready after 0 s (the launcher of the session wrote ~/.rig/ready)
+test t-n2.sh started through the launcher of the session
+RIGSIGNAL test capture-n2-popup
+ack of the host: capture-n2-popup (after 1 s): 1
+RIGSIGNAL test panel-click-bell
+ack of the host: panel-click-bell (after 3 s): 1
+RIGSIGNAL test capture-n2-bell
+ack of the host: capture-n2-bell (after 1 s): 1
+RIGSIGNAL test click-clear
+ack of the host: click-clear (after 2 s): 1
+RIGSIGNAL test capture-n2-clear-dialog
+ack of the host: capture-n2-clear-dialog (after 1 s): 1
+RIGSIGNAL test click-clear-confirm
+ack of the host: click-clear-confirm (after 3 s): 1
+RIGSIGNAL test panel-click-bell2
+ack of the host: panel-click-bell2 (after 2 s): 1
+RIGSIGNAL test capture-n2-bell-after
+ack of the host: capture-n2-bell-after (after 1 s): 1
+RIGSIGNAL test close-menu-bell2
+ack of the host: close-menu-bell2 (after 4 s): 1
+status of the test: 0 after 60 s
+--- log of the test
+=== run n2 end
+RIGFILE out f4c0ff4f24afb124003827c21bb5e29edd3ac84d28a0e24dcdd4d2bf8d745940 bell-after.txt
+RIGFILE out f4c0ff4f24afb124003827c21bb5e29edd3ac84d28a0e24dcdd4d2bf8d745940 bell.txt
+RIGFILE out 9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa job-status
+RIGFILE out 5e4d0bceca1e426fc94d74110694a05a0375e5af9bc1461c84e1a832f5dda688 n2.txt
+RIGFILE out e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855 test.log
+archive of the results written to /dev/rsd1c
+=== job end 0
+RIGSIGNAL job-end 0

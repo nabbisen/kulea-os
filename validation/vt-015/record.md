@@ -7,7 +7,7 @@
 | Date | 2026-12-14 and 2026-12-15 (prototype, runs and record; the addition of the review ran on 2026-12-14 and 2026-12-15). The clock of the guest reads 2026-12-14 UTC. |
 | Baseline release | OpenBSD 8.0, amd64, as released. No patch is applied. |
 | Carried out by | The developer role |
-| State | Complete, with the addition of the review of 2026-12-14 (section 6.6). Reviewed and accepted on 2026-12-15; the decisions are in section 10. Section 6.7 (row N-1 of H-003-03) is added after that review and is not yet reviewed |
+| State | Complete, with the addition of the review of 2026-12-14 (section 6.6). Reviewed and accepted on 2026-12-15; the decisions are in section 10. Sections 6.7 and 6.8 (rows N-1 and N-2 of H-003-03) are added after that review and are not yet reviewed |
 | Result | Partly confirmed. Of the 37 rows of H-003-02, 28 are Shown, 1 is Shown not to hold (V-3, the log of notifications), and 5 are Not observable in the rig (S-3, V-2, V-5, A-6, A-8). Three rows have two parts with different results: V-1 and A-5 (Shown, and Not determined) and A-7 (Shown, and Not observable in the rig). No result contradicts a fact of section 1 of ADR-0009, ADR-0011 or ADR-0016. |
 
 ## 1. Question
@@ -53,7 +53,7 @@ Coverage of the 37 rows of H-003-02 (the observations are in section 6 under the
 | V-1 a | Shown | the elements of the Xfce packages: menu, window list, two workspaces, clock, volume, notifications, keyboard layout, power |
 | V-1 b | Not determined | the indicator of the network state: the Session Agent supplies it, and it does not exist yet; the row of the Handoff named it as a panel element (an error of the Handoff, corrected in the review) |
 | V-2 | Not observable in the rig | the guest has no battery |
-| V-3 | Shown not to hold | a displayed notification is not logged (the plugin lists "No notifications"); a notification that arrives while "Do not disturb" is on is logged and listed by the plugin (section 6.6, part B). With `/log-level` `always`, which the profile of this record does not set, a displayed notification is logged and listed (section 6.7) |
+| V-3 | Shown not to hold | a displayed notification is not logged (the plugin lists "No notifications"); a notification that arrives while "Do not disturb" is on is logged and listed by the plugin (section 6.6, part B). With `/log-level` `always`, which the profile of this record does not set, a displayed notification is logged and listed (section 6.7), also when a profile default sets it (section 6.8) |
 | V-4 | Shown | default service set: `xfce4-power-manager` and `upowerd` run, the system bus and `apmd` too; no battery: `upower -d` shows `battery-missing-symbolic`, 0 percent; the popup was not opened (sections 6.3 and 6.6) |
 | V-5 | Not observable in the rig | the guest has no backlight |
 | V-6 | Shown | the lock is requested, a wrong password leaves it locked, the right one unlocks |
@@ -393,6 +393,19 @@ Run `n1` of [`20-rows.py` of VT-013](../vt-013/20-rows.py) on 2026-12-15, a snap
 **Result of N-1: Shown.** A displayed notification is logged and listed when `/log-level` is the string `always`. Trial 1 of section 6.6, part B, had set the property with the type `uint`, and its values gave no row; the dialog writes a string.
 
 A first run of the row read the log 9 s after the notification, not 6 s, because the waits of its test added up to that; the run above times the reading from the notification.
+
+### 6.8 Addition by H-003-03, row N-2: a profile default that sets the log level
+
+Run `n2` of [`20-rows.py` of VT-013](../vt-013/20-rows.py) on 2026-12-15, a snapshot of `vt013-a` (the guest of VT-013 with the profile of this task); job [`job-n2.sh`](../vt-013/job-n2.sh) and test [`t-n2.sh`](../vt-013/t-n2.sh). The default is a test copy, [`default-xfce4-notifyd.xml`](../vt-013/default-xfce4-notifyd.xml), and not a part of the profile: it adds to the default of the profile the property `/log-level` of the type `string` with the value `always`. Evidence: [`n2-n2.txt`](./evidence/n2-n2.txt), [`n2-bell.txt`](./evidence/n2-bell.txt), [`n2-job.txt`](./evidence/n2-job.txt), [`n2-host.txt`](./evidence/n2-host.txt).
+
+1. The job makes no setting. The channel `xfce4-notifyd` of the session shows `/log-level always` (with `/notification-log true` and `/log-max-size-enabled true`). The file of the user exists, written by the service when it started, before the test's notification.
+2. The log holds no row. One notification with the default period of the popup (`notify-send`; [popup](./evidence/captures/n2-n2-popup.png)). 6.0 s after the notification the log holds 1 row, and `HasUnread` is `true`. The popup was gone 10.7 s after the notification; 15 s after that the log still holds 1 row.
+3. The plugin of the panel lists the notification ([capture](./evidence/captures/n2-n2-bell.png)).
+4. "Clear log" of the plugin asks for a confirmation ([dialog](./evidence/captures/n2-n2-clear-dialog.png)); with the dialog open the log holds 1 row; after the button Clear it holds 0 rows and the plugin shows "No notifications" ([capture](./evidence/captures/n2-n2-bell-after.png)).
+
+**Result of N-2: Shown.** With a profile default of `/log-level` as the string `always`, and nothing set by the user, a displayed notification is logged, the panel plugin lists it, and it is gone from the list after the user has dismissed it there. The result of row V-3 of this record, "Shown not to hold", is not changed: V-3 asked whether the default configuration of the service logs a displayed notification, and it does not. N-2 gives the result for a profile that sets the value.
+
+A first run of the row pressed "Clear log" and read the log at once, which showed the confirmation dialog and no change; the test was changed to press the confirmation and the run was repeated once.
 
 ## 7. Differences
 
