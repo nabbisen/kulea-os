@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- VT-013, row N-2: a test copy of the notification default of the profile
+     of VT-015, not a part of the profile. One addition: /log-level of the
+     type string with the value always. -->
+<channel name="xfce4-notifyd" version="1.0">
+  <property name="notification-log" type="bool" value="true"/>
+  <property name="log-level" type="string" value="always"/>
+</channel>

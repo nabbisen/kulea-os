@@ -8,7 +8,9 @@ files that 40-evidence.py of VT-015 writes (imported unchanged), here into
 evidence/ of VT-013 (for the guests vt013-a and vt013-b with "a-" or "b-" before
 the name). Two kinds of line are not copied: a line with a clock
 rate of the processor (as VT-015), and the lines of the log of the rig that
-say that the run was paused (they are about the host). The excerpt of the
+say that the run was paused (they are about the host); a note stands in the
+place of each of them, so that a step in the times of a file has a reason
+(review of H-003-03, sections 1.5 and 2). The excerpt of the
 manual pages that the run p1-trace printed is left out too: nothing rests on
 it. Of a log of the bus monitor (bus.log of the runs of the rows O) whole
 messages are kept and the others left out: the calls that ask for a power
@@ -79,20 +81,42 @@ def main():
                 manual = True
             elif line.startswith("--- zzz"):
                 manual = False
-            if not manual and "pause detected" not in line:
+            if "pause detected" in line:
+                lines.append("(line not copied: the run was paused here by the host; the times of this file"
+                             " step by the length of the pause)")
+            elif not manual:
                 lines.append(line)
         return "\n".join(lines)
 
     copier.clean = filtered
+
+    # the runs of the groups L, Z, and H take captures at 0, 3, 6, and 12 s
+    # after the wake and three after typing: of the series the captures before
+    # the suspend, at the suspend, at 0 and at 12 s after the wake, and the
+    # last after typing are copied (the others show the same)
+    class Skip:
+        base = copier.SKIP_CAPTURES
+
+        def __contains__(self, entry):
+            if entry in self.base:
+                return True
+            return bool(re.match(r"(sleep|hib)-.*-(wake-(3|6)|typed-(1|2))\.png$", entry)
+                        or re.match(r"(sleep|hib)-.*-after-(3|6)\.png$", entry))
+
+    copier.SKIP_CAPTURES = Skip()
     # the two guests of the rows have the same run labels: the files of vt013-a
     # begin with "a-", of vt013-b with "b-"
     name = sys.argv[1]
     prefix = name.removeprefix("vt013-") + "-" if name.startswith("vt013-") else ""
     for run in sys.argv[2:]:
-        # row N-1 is an addition to VT-015: its evidence goes there
-        if run == "n1":
+        # rows N-1 and N-2 are additions to VT-015: their evidence goes there
+        if run in ("n1", "n2"):
             copier.EVIDENCE = os.path.join(os.path.dirname(HERE), "vt-015", "evidence")
-        copier.copy_run(copier.runs_of(name, run)[-1], prefix + run)
+        else:
+            copier.EVIDENCE = os.path.join(HERE, "evidence")
+        # (the files of N-1 and N-2 carry no guest prefix: they are named as in VT-015)
+        copier.copy_run(copier.runs_of(name, run)[-1],
+                        run if run in ("n1", "n2") else prefix + run)
     return 0
 
 

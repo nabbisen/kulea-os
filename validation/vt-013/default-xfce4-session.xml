@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- VT-013, row M-4: a test copy of the session default of the profile of
+     VT-015, not a part of the profile. One change: the buttons Suspend and
+     Hibernate of the dialog Log Out are not shown (/shutdown/ShowSuspend and
+     /shutdown/ShowHibernate, names that the program holds). -->
+<channel name="xfce4-session" version="1.0">
+  <property name="general" type="empty">
+    <property name="StartAssistiveTechnologies" type="bool" value="true"/>
+  </property>
+  <property name="shutdown" type="empty">
+    <property name="ShowSuspend" type="bool" value="false"/>
+    <property name="ShowHibernate" type="bool" value="false"/>
+  </property>
+</channel>

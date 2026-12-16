@@ -73,6 +73,15 @@ def flow_session(c):
     c.signal("signed-in tester", 300)
 
 
+def flow_signin_screen(c):
+    """The sign-in screen only: it is captured and nobody signs in."""
+    g = c.guest
+    c.wait("login-shown", 600)
+    g.wait_still(10, 300, "login window of xenodm")
+    g.capture("login-window.png")
+    c.ack("login-shown")
+
+
 def flow_none(c):
     """No sign-in: the job runs at once."""
 
@@ -283,6 +292,9 @@ def flow_account(user):
 ALWAYS_AT = (724, 202)
 CLOSE_AT = (1043, 661)
 BELL_AT = (1015, 14)
+# the entry "Clear log" of the plugin's menu (capture of the run n1)
+CLEAR_AT = (726, 128)
+CLEAR_CONFIRM_AT = (932, 421)
 # the arrow of the one launcher of row M-3 (capture of the run m23x)
 LAUNCHER_ARROW_AT = (1247, 14)
 
@@ -311,10 +323,146 @@ def switch_user(c):
         g.capture(f"{c.current}-{seconds}.png")
 
 
+# -- the rows of the groups L, Z, and H (answer 1.2 of the review) -------------
+#
+# After a resume the network device of the guest does not work (vio(4) has no
+# resume function), so no job step after a resume waits for an answer of the
+# host. The host acts at the moment of the wake event and tells the job
+# nothing: it takes the captures, types text, and the job reads its states
+# after a stated time.
+
+LAUNCH_SUSPEND_AT = (1212, 14)      # the launcher "Suspend" of the profile (variant A and B)
+LAUNCH_HIBERNATE_AT = (1242, 14)
+DIALOG_SUSPEND_AT = (596, 442)
+DIALOG_HIBERNATE_AT = (760, 442)
+WAIT_RESUMED = 900      # s from the reset of a hibernated guest to the line of the job that says it runs
+PASSWORD = "rig-user-password"
+
+
+def type_after_wake(g, name):
+    """Observer 3 of design rule 6: text that the host types after the wake
+    event, then the password (which unlocks a locked session), then text
+    again. The job reads what reached the program that had the focus."""
+    g.type("kulea1\n")
+    time.sleep(3)
+    g.capture(f"{name}-typed-1.png")
+    g.type(PASSWORD + "\n", show="(password of tester)")
+    time.sleep(5)
+    g.capture(f"{name}-typed-2.png")
+    g.type("kulea2\n")
+    time.sleep(3)
+    g.capture(f"{name}-typed-3.png")
+
+
+def sleep_path(trigger=None, typing=True, pwraction=False):
+    """A suspend path. The host answers the signal at once (so that the job
+    goes on), does TRIGGER (clicks), waits for the event SUSPEND, holds,
+    wakes the guest, captures, and types."""
+    def action(c):
+        g = c.guest
+        name = c.current
+        g.forget_events()
+        c.ack(name)
+        time.sleep(2)
+        if trigger:
+            trigger(c)
+        event = g.next_event("SUSPEND", WAIT_SUSPEND)
+        if event is None:
+            g.log(f"MOMENT {name}: no event SUSPEND within {WAIT_SUSPEND} s; state {status(g)}")
+            g.capture(f"{name}-nosuspend.png")
+            return
+        g.log(f"MOMENT {name}: the guest is suspended (state {status(g)})")
+        g.capture(f"{name}-suspended.png")
+        time.sleep(WAIT_HOLD)
+        g.command("system_wakeup")
+        g.log(f"MOMENT {name}: wake event sent")
+        event = g.next_event("WAKEUP", WAIT_WAKE)
+        g.log(f"MOMENT {name}: event WAKEUP {'seen' if event else 'NOT seen'}; state {status(g)}")
+        after_wake(g, name)
+        if typing:
+            type_after_wake(g, name)
+    return action
+
+
+def hibernate_path(trigger=None, typing=True):
+    """A hibernation path: the guest powers off (QEMU stays), the host resets
+    the machine, waits for the line of the job that says that the guest runs
+    again, captures at once, and types."""
+    def action(c):
+        g = c.guest
+        name = c.current
+        g.forget_events()
+        c.ack(name)
+        time.sleep(2)
+        if trigger:
+            trigger(c)
+        event = g.next_event("SHUTDOWN", WAIT_OFF)
+        if event is None:
+            g.log(f"MOMENT {name}: no event SHUTDOWN within {WAIT_OFF} s; state {status(g)}")
+            g.capture(f"{name}-noshutdown.png")
+            return
+        g.log(f"MOMENT {name}: the guest powered off (state {status(g)}): {event.get('data')}")
+        g.capture(f"{name}-off.png")
+        time.sleep(5)
+        offset = len(c.result.serial())
+        g.command("system_reset")
+        g.command("cont")
+        g.log(f"MOMENT {name}: reset and cont sent; state {status(g)}")
+        try:
+            rig.wait_serial_match(g, 0, rf"^RIGSIGNAL test resumed-{name}$", WAIT_RESUMED)
+        except rig.RigError as error:
+            g.log(f"MOMENT {name}: {error}")
+            g.capture(f"{name}-noresume.png")
+            return
+        g.log(f"MOMENT {name}: the job reports that the guest runs again")
+        g.capture(f"{name}-wake-0.png")
+        for seconds in (3, 6, 12):
+            time.sleep(seconds if seconds == 3 else seconds / 2)
+            g.capture(f"{name}-wake-{seconds}.png")
+        if typing:
+            type_after_wake(g, name)
+    return action
+
+
+def clicks(*positions):
+    def trigger(c):
+        for position in positions:
+            click(*position)(c)
+            time.sleep(1)
+    return trigger
+
+
+def press_power_button(c):
+    c.guest.command("system_powerdown")
+    c.guest.log(f"MOMENT {c.current}: power button event sent")
+
+
+def idle_wait(c):
+    c.guest.log(f"MOMENT {c.current}: the host sends no input and waits for the idle suspend")
+
+
+SUSPEND_OPTIONS = ["snapshot", "acpi-wake", "ahci"]
+HIBERNATE_OPTIONS = ["snapshot", "keep", "ahci"]
+S_ACTIONS = {
+    "z1": dict(COMMON, **{"sleep-z1": sleep_path()}),
+    "z2": dict(COMMON, **{"sleep-z2": sleep_path(clicks(LAUNCH_SUSPEND_AT))}),
+    "z3m": dict(COMMON, **{"sleep-z3m": sleep_path(clicks(ACTIONS_AT, MENU_SUSPEND_AT))}),
+    "z3d": dict(COMMON, **{"sleep-z3d": sleep_path(clicks(ACTIONS_AT, MENU_LOGOUT_AT, DIALOG_SUSPEND_AT))}),
+    "z4": dict(COMMON, **{"sleep-z4": sleep_path(idle_wait)}),
+    "z5": dict(COMMON, **{"sleep-z5": sleep_path(press_power_button)}),
+    "l4": dict(COMMON, **{"sleep-l4": sleep_path()}),
+    "l3": dict(COMMON, **{"sleep-l3": sleep_path(typing=False)}),
+    "h1": dict(COMMON, **{"hib-h1": hibernate_path()}),
+    "h2": dict(COMMON, **{"hib-h2": hibernate_path(clicks(LAUNCH_HIBERNATE_AT))}),
+}
+
 # run: (job file, extra files of this directory, flow, actions, limit s, options)
 RUNS = {
     # WP-1: P-1 (zzz in a session), P-2 (ZZZ), P-3 (the power button)
     "p1": ("job-p1.sh", [], flow_session, COMMON, 900, ["snapshot"]),
+    "p1w": ("job-p1w.sh", [], flow_session, COMMON, 900, ["snapshot", "acpi-wake"]),
+    "p1w-ahci": ("job-p1w.sh", [], flow_session, COMMON, 900, ["snapshot", "acpi-wake", "ahci"]),
+    "p2a-ahci": ("job-p2a.sh", [], flow_session, COMMON, 2700, ["snapshot", "keep", "ahci"]),
     "p2": ("job-p2.sh", [], flow_session, COMMON, 2700, ["snapshot", "keep"]),
     "p3-default": ("job-p3.sh", [("pwraction", "default")], flow_none, COMMON, 600, ["snapshot", "keep"]),
     "p3-suspend": ("job-p3.sh", [("pwraction", "2")], flow_none, COMMON, 600, ["snapshot", "keep"]),
@@ -338,6 +486,27 @@ RUNS = {
         "click-logtab": click(*LOGTAB_AT), "click-logcombo": click(*LOGCOMBO_AT), "click-always": click(*ALWAYS_AT),
         "click-close": click(*CLOSE_AT), "panel-click-bell": click(*BELL_AT), "close-menu*": escape}),
         900, ["snapshot"]),
+    "m4": ("job-m4.sh", ["t-m4.sh", "default-xfce4-session.xml"], flow_session, O_ACTIONS, 900, ["snapshot"]),
+    "n2": ("job-n2.sh", ["t-n2.sh", "default-xfce4-notifyd.xml", ("../vt-015/t-dialog.py", "t-dialog.py")], flow_session,
+           dict(COMMON, **{"panel-click-bell": click(*BELL_AT), "panel-click-bell2": click(*BELL_AT),
+                           "click-clear": click(*CLEAR_AT), "click-clear-confirm": click(*CLEAR_CONFIRM_AT), "close-menu*": escape}), 900, ["snapshot"]),
+    # WP-3, groups L, Z, H (answer 1.2): suspend with the table of the task and
+    # the target disk on the AHCI controller; hibernation with the same disk
+    # and 2048 MB of memory (KULEA_RIG_MEMORY)
+    **{f"s-{case}": ("job-s.sh", [("case", case), ("t-case", case), "t-s.sh"],
+                     flow_session, S_ACTIONS[case], 1500 if case != "z4" else 2400, SUSPEND_OPTIONS)
+       for case in ("z1", "z2", "z3m", "z3d", "z4", "z5", "l4")},
+    **{f"s-{case}": ("job-s.sh", [("case", case), ("t-case", case), "t-s.sh"],
+                     flow_session, S_ACTIONS[case], 3000, HIBERNATE_OPTIONS)
+       for case in ("h1", "h2")},
+    # L-5: the same paths with apmd(8) stopped (the case file names it)
+    **{f"s-l5-{case}": ("job-s.sh", [("case", f"l5-{case}"), ("t-case", case), "t-s.sh"],
+                        flow_session, S_ACTIONS[case], 1500 if case != "z4" else 2400, SUSPEND_OPTIONS)
+       for case in ("z1", "z2", "z3m", "z3d", "z4", "z5")},
+    "s-l3": ("job-s.sh", [("case", "l3"), ("t-case", "l3"), "t-s.sh"], flow_signin_screen, S_ACTIONS["l3"], 900, SUSPEND_OPTIONS),
+    "z67": ("job-z67.sh", [], flow_none, COMMON, 600, SUSPEND_OPTIONS),
+    "acpi-build": ("job-acpi-build.sh", [("acpi/kulea-wake.asl", "kulea-wake.asl")], flow_none, COMMON, 900, ["snapshot"]),
+    "acpi-read": ("job-acpi.sh", [], flow_none, COMMON, 900, ["snapshot"]),
     "explore4": ("job-explore4.sh", ["t-explore4.sh"], flow_session, COMMON, 900, ["snapshot"]),
     "explore": ("job-explore.sh", ["t-explore.sh"], flow_session,
                 dict(COMMON, **{"click-menu": click(*ACTIONS_AT), "close-menu*": escape}), 900, ["snapshot"]),
@@ -354,7 +523,9 @@ def main():
     before = state.check_state(name)
     files = [("job.sh", read(HERE, job)), ("job-lib.sh", read(V15, "job-lib.sh"))]
     for item in extra:
-        if isinstance(item, str):
+        if isinstance(item, tuple) and item[0].startswith("acpi/"):
+            files.append((item[1], read(HERE, item[0])))
+        elif isinstance(item, str):
             files.append((item.rsplit("/", 1)[-1], read(HERE, item)))
         elif item[0].startswith("../"):
             files.append((item[1], read(HERE, item[0])))
