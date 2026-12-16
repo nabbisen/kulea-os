@@ -1,0 +1,32 @@
+=== run m4 begin
+--- the default of the profile before
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- kulea OS: session defaults (KOS-ARC-04, section 3.3): the Assistive
+     Technologies setting is enabled. Prototype of VT-015. -->
+<channel name="xfce4-session" version="1.0">
+  <property name="general" type="empty">
+    <property name="StartAssistiveTechnologies" type="bool" value="true"/>
+  </property>
+</channel>
+installed in the snapshot: SHA256 (/usr/local/share/kulea/xdg/xfce4/xfconf/xfce-perchannel-xml/xfce4-session.xml) = 3617e8504df7ac83e2aec20660e2a256cb6688bc7a8dc31061d3b8f258d63ff8
+fresh_home tester: autostart 
+RIGSIGNAL test login-shown
+RIGSIGNAL signed-in tester
+ack of the host: login-shown (after 19 s): 1
+session ready after 0 s (the launcher of the session wrote ~/.rig/ready)
+test t-m4.sh started through the launcher of the session
+RIGSIGNAL test open-logout
+ack of the host: open-logout (after 10 s): 1
+RIGSIGNAL test capture-m4-dialog
+ack of the host: capture-m4-dialog (after 1 s): 1
+RIGSIGNAL test close-menu-logout
+ack of the host: close-menu-logout (after 4 s): 1
+status of the test: 0 after 39 s
+--- log of the test
+=== run m4 end
+RIGFILE out 9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa job-status
+RIGFILE out fa839439728b69e4288d3ff15c9dc87db4066f88c9267db9a954542505fdc217 m4.txt
+RIGFILE out e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855 test.log
+archive of the results written to /dev/rsd1c
+=== job end 0
+RIGSIGNAL job-end 0

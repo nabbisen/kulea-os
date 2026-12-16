@@ -1,0 +1,33 @@
+=== run z67 begin
+--- apmd: the flags of the service and of the running process
+rcctl get apmd flags: []
+91761 /usr/sbin/apmd
+--- the options of apmd(8) for the automatic action at a battery level (manual page)
+     -Z percent
+	     Automatically hibernate the system if no AC is connected and the
+	     estimated battery life is equal or below percent.
+     -z percent
+	     Automatically suspend the system if no AC is connected and the
+	     estimated battery life is equal or below percent.
+	     If both -Z and -z are specified, the last one will supersede the
+--- apm: the battery and the external power as the kernel reports them
+Battery state: absent, 0% remaining, unknown life estimate
+AC adapter state: not known
+(line not copied: it holds a clock rate of the host)
+apm -b (0 high, 1 low, 2 critical, 3 charging, 4 absent): 4
+apm -a: 255
+--- the lines with which apmd reports the battery (system log)
+Dec 14 23:23:30 rig apmd: battery status: absent. external power status: not known. estimated battery life 0%
+Dec 15 14:47:00 rig apmd: battery status: absent. external power status: not known. estimated battery life 0%
+--- dmesg: lid, battery, external power, buttons
+acpibtn0 at acpi0: SLPB(wakeup)
+--- sensors: a lid, a battery, external power
+(none)
+--- machdep settings for the lid and the power button
+machdep.lidaction=1
+machdep.pwraction=1
+=== run z67 end
+RIGFILE out 9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa job-status
+archive of the results written to /dev/rsd1c
+=== job end 0
+RIGSIGNAL job-end 0
