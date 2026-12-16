@@ -19,6 +19,7 @@ The schedule of the project and its version scheme, authorized by the project ow
 - KOS-REF-03 (1.0.1), section 2.2: the version of a document is not the version of the project.
 - `docs/src/index.md`: the row of the documentation baseline names the version of the project.
 - `README.md` and `rfcs/README.md` point to `ROADMAP.md`.
+- The copyright statement of the project names the project owner, by the owner's decision of 2026-12-16: the notice in `LICENSE`, the new file `NOTICE`, and KOS-OPS-06 (1.0.1), section 2.2, where the copyright line of a source file named "The kulea OS contributors" before.
 
 ### 0.8.0 (2026-12-15), published as 1.0.6
 

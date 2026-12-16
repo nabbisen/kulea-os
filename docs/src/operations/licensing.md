@@ -3,9 +3,9 @@
 | Field | Value |
 |---|---|
 | Document ID | KOS-OPS-06 |
-| Version | 1.0.0 |
+| Version | 1.0.1 |
 | Status | Approved by the project owner on 2026-12-08 |
-| Date | 2026-12-08 |
+| Date | 2026-12-16 |
 
 ## 1. Purpose
 
@@ -42,12 +42,12 @@ Work that is written for an upstream project is outside this scope (section 3).
 1. Every project-authored source file begins with a copyright line and the SPDX license identifier ([S-SPDX]), in the comment syntax of its language:
 
    ```text
-   Copyright <year> The kulea OS contributors
+   Copyright <year> nabbisen
    SPDX-License-Identifier: Apache-2.0
    ```
 
 2. A file whose format has no comment syntax, such as an image, is assigned its license by the license manifest of its repository, which lists paths and their SPDX identifiers.
-3. Every repository contains the license text in a file named `LICENSE` and a file named `NOTICE` with the project's copyright statement.
+3. Every repository contains the license text in a file named `LICENSE` and a file named `NOTICE` with the project's copyright statement. The statement names the project owner, as the copyright line of item 1 does. A contributor from outside the project team keeps the copyright in a contribution (section 9); how a file then names the contributor is decided with the contributor terms.
 4. A third-party file that is kept in a project repository retains its own header and is listed in the license manifest with its origin and its license.
 5. Generated files and build outputs are not marked individually. They carry the license of the sources from which they are generated.
 
