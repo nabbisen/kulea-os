@@ -1,0 +1,83 @@
+# Publication of the documentation (RFC 004).
+#
+# A push to main that changes the documentation runs the consistency checks,
+# builds the book with mdBook, and publishes it on GitHub Pages. A failed
+# check ends the run before the build, and the published book stays as it was.
+# A run that is started by hand on another branch checks and builds only.
+#
+# Every action is named by a commit identifier, and mdBook is verified by a
+# checksum. An update of either is a reviewed change of this file.
+# The workflow uses no secret of the repository.
+
+name: docs
+
+on:
+  push:
+    branches:
+      - main
+    paths:
+      - 'docs/**'
+      - '.github/workflows/docs.yml'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+# One run at a time. A newer run replaces a run that waits.
+concurrency:
+  group: pages
+  cancel-in-progress: false
+
+env:
+  MDBOOK_VERSION: '0.5.4'
+  MDBOOK_FILE: mdbook-v0.5.4-x86_64-unknown-linux-musl.tar.gz
+  MDBOOK_SHA256: 5222beabd3e37dc5be0d18ff99b79058469354db5c220153a1b92db5ba12be89
+
+jobs:
+  build:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    steps:
+      - name: Checkout
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+
+      - name: Consistency checks
+        run: |
+          python3 --version
+          sh docs/tools/check.sh
+
+      - name: mdBook, verified by its checksum
+        run: |
+          curl -sSfL -o "$RUNNER_TEMP/$MDBOOK_FILE" \
+            "https://github.com/rust-lang/mdBook/releases/download/v$MDBOOK_VERSION/$MDBOOK_FILE"
+          echo "$MDBOOK_SHA256  $RUNNER_TEMP/$MDBOOK_FILE" | sha256sum -c -
+          mkdir "$RUNNER_TEMP/mdbook"
+          tar -xzf "$RUNNER_TEMP/$MDBOOK_FILE" -C "$RUNNER_TEMP/mdbook" mdbook
+
+      - name: Build of the book
+        run: |
+          "$RUNNER_TEMP/mdbook/mdbook" build docs -d "$RUNNER_TEMP/book"
+
+      - name: Upload of the book
+        if: github.ref == 'refs/heads/main'
+        uses: actions/upload-pages-artifact@184611a949513b20f61dfa428290541c8711cfdf # v5.0.1
+        with:
+          path: ${{ runner.temp }}/book
+
+  deploy:
+    if: github.ref == 'refs/heads/main'
+    needs: build
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    permissions:
+      pages: write
+      id-token: write
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - name: Deployment to GitHub Pages
+        id: deployment
+        uses: actions/deploy-pages@368f82528645a54fb793d4d04e342629a3f51346 # v5.0.1
