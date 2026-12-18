@@ -15,11 +15,11 @@ A target window is a plan and no commitment. A phase ends when its evidence exis
 
 ## 1. Where the project is
 
-As of 2026-12-15: **Phase 1, feasibility validation.** No software has been released.
+As of 2026-12-19: **Phase 1, feasibility validation.** No software has been released.
 
 | Measure | State |
 |---|---|
-| Validation tasks of priority A, which gate G1 needs | 5 of 31 complete (VT-032, VT-039, VT-027, VT-044, VT-015); VT-013 in progress |
+| Validation tasks of priority A, which gate G1 needs | 6 of 31 complete (VT-032, VT-039, VT-027, VT-044, VT-015, VT-013); VT-014 in progress |
 | RFCs | 001 and 002 done; 003 in progress |
 | Decisions | 8 accepted at gate G0; 24 proposed, of which gate G1 decides most |
 
@@ -41,7 +41,8 @@ The release unit of the present phase is one reviewed unit of work whose result 
 | 0.2.0 | Milestone M0: documentation baseline approved, decisions of gate G0 | 2026-12-08 |
 | 0.3.0 to 0.8.0 | Results of VT-039, VT-027, VT-044, VT-032 and VT-015 entered in the documents | 2026-12-09 to 2026-12-15 |
 | 0.9.0 | This schedule and the version scheme | 2026-12-15 |
-| 0.10.0 | The next version: the results of VT-013 | — |
+| 0.10.0 | Results of VT-013 entered in the documents | 2026-12-19 |
+| 0.11.0 | The next version: the results of VT-014 | — |
 
 The versions 0.2.0 to 0.8.0 were first published under the numbers 1.0.0 to 1.0.6. [`CHANGELOG.md`](CHANGELOG.md) names both numbers for each.
 
@@ -66,7 +67,7 @@ The order is that of KOS-PMG-04, section 4.2. One theme is one RFC.
 | Theme | Validation tasks | State | Target window |
 |---|---|---|---|
 | Environment, release facts, base conformance | VT-032, VT-039, VT-027, VT-044 | Done (RFC 001, RFC 002) | — |
-| Desktop profile, session, toolkit, privilege | VT-015, VT-013, VT-014, VT-017, VT-012 | In progress (RFC 003): 1 of 5 complete | December 2026 to January 2027 |
+| Desktop profile, session, toolkit, privilege | VT-015, VT-013, VT-014, VT-017, VT-012 | In progress (RFC 003): 2 of 5 complete | December 2026 to January 2027 |
 | Updates, release upgrade, package repository, offline packages | VT-007, VT-008, VT-009, VT-010 | Planned | January 2027 |
 | Installation and storage | VT-001, VT-002, VT-003, VT-033, VT-004, VT-005 | Planned | January to February 2027 |
 | Network, firewall, removable media, backup | VT-023, VT-024, VT-021, VT-040 | Planned | February 2027 |

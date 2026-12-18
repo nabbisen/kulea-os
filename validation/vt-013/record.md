@@ -7,7 +7,7 @@
 | Date | 2026-12-15 and 2026-12-16. The clock of the guest reads UTC and shows these two dates and, for part of the runs, 2026-12-14. |
 | Baseline release | OpenBSD 8.0, amd64, as released. No patch is applied. |
 | Carried out by | The developer role |
-| State | Every row of WP-3 has a result (section 2), and the row Z-8 that the review of Part 3 added. The rows of the groups L, Z, and H rest on the series with a PS/2 keyboard (section 6.7). The review of the architecture role is open |
+| State | Every row of WP-3 has a result (section 2), and the row Z-8 that the review of Part 3 added. The rows of the groups L, Z, and H rest on the series with a PS/2 keyboard (section 6.7). Reviewed and accepted on 2026-12-19; the decisions are in section 11 |
 | Result | The guest of the rig suspends and hibernates only with two additions of the rig: an ACPI table of our own and a disk on an AHCI controller (section 3). With them, every suspend path that was run passes through `apmd(8)` and its hook script, except the fixed power button; where it passes, the session is locked before the suspend request. **With the USB keyboard of the rig the resume ends the X server and the session, and "locked on resume" could not be observed. With a PS/2 keyboard (the option `ps2-kbd`) the X server and the session survive the resume, and the three observers could be read: Z-1, Z-2, Z-3, Z-4 b, H-1, and H-2 are Shown, in both variants; Z-5 and L-4 are Shown not to hold.** The Suspend entry of the Xfce menu, chosen by an account that is not in `wheel`, does nothing in variant A and suspends the guest in variant B (Z-8). What a real firmware and a real display do at a resume, and whether a computer whose only keyboard is a USB keyboard loses the session, stay for the check on hardware |
 
 ## 1. Question
@@ -429,4 +429,23 @@ The architecture role decides. None of the results contradicts a fact of section
 
 ## 11. Decisions
 
-None yet.
+Decided by the architecture role and approved by the project owner with version 0.10.0 of the project (`CHANGELOG.md`). The numbers are those of section 10. The choice between variant A and variant B is not made here: it is a decision of gate G1 under ADR-0009, section 6, rule 5, together with ADR-0031.
+
+| Consequence | Decision |
+|---|---|
+| 1 (the fixed power button) | KOS-ARC-04, section 5.1: the fact is stated, and the default configuration leaves the power button at shut down and offers no setting that makes it suspend (ADR-0009, section 6, rule 5). The acceptance criterion of NFR-SEC-009 names a suspend by the power button; whether it keeps that path is a decision of gate G1. |
+| 2 (a refused suspend gives no error) | KOS-ARC-04, section 5.1, fact 5, and the header of ADR-0008. What operation OP-05 reports, and how a refusal is found, is specified with the result of VT-012. |
+| 3 (the order in variant A) | KOS-ARC-04, section 5.1, the table. |
+| 4 (an account that is not in `_shutdown`) | KOS-ARC-04, section 5.1, the table: stated as the behavior. The design stays: the accounts that the Installer and Settings create are members. No means was found to hide the entries for one account. |
+| 5 (two authorizations in variant B) | KOS-ARC-04, section 5.1. It weighs in the choice of the variant. |
+| 6 (Restart, Switch User) | KOS-ARC-04, section 5.1: a default of the profile adds Restart and removes Switch User. |
+| 7 (one session menu) | KOS-ARC-04, section 5.1: the statement that VT-015 fixes one menu is withdrawn. The layout of variant A is decided with the choice of the variant. |
+| 8, 11 (the Suspend entry and the buttons of Xfce in variant A) | KOS-ARC-04, section 5.1, the table: in variant A a default of the profile removes them, because they do not pass through the helper. What an account that is not in `wheel` is shown does then not arise. |
+| 9 (the syntax of the session record, the run-time directory) | No change yet. Both are specified with the Privileged Helper, after VT-012. |
+| 10 (the idle suspend and the backlight helper in variant A) | KOS-ARC-04, section 5.1: stated. The idle suspend is off by default in both variants. The brightness keys in variant A are added to the questions for hardware qualification, and weigh in the choice of the variant. |
+| 12 (the hook as the only place of the lock) | No change of the design. KOS-ARC-04, section 5.2, states what was observed. |
+| 13 (the receiver that does not act) | KOS-ARC-04, sections 5.2 and 10: stated as the behavior, with the reason that the hook cannot prevent the suspend. A measure is decided at gate G1. |
+| 14 (a USB keyboard as the only keyboard) | KOS-ARC-04, section 5.2: a question for hardware qualification. |
+| N-1, N-2 (the log of notifications) | KOS-ARC-04, sections 3.3 and 5.3: the profile sets `/log-level` to `always`. The header of ADR-0009. Row V-3 of VT-015 stays as it was observed. |
+
+The rows that stay open, with the place that answers each: the lid, the critical battery level, the backlight, and the lock on the firmware and the display of a computer (hardware qualification); suspend and hibernation through the Privileged Helper (VT-012).

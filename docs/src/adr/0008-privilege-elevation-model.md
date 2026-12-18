@@ -10,6 +10,7 @@
 | Evidence class | Validation pending |
 | Decision gate | G1 |
 | Result of VT-015 | 2026-12-15, on OpenBSD 8.0 in a guest of the test rig (record of VT-015). Section 8, item 10: the policy and rule files of the packages that the guest holds are listed (row R-6). The inspection itself is not made. |
+| Result of VT-013 | 2026-12-16, on OpenBSD 8.0 in guests of the test rig (record of VT-013). Section 8, item 6: not shown through the helper. Suspend and hibernation were requested through a stand-in that runs `zzz(8)` and `ZZZ(8)`; with it the session is locked on resume. The request through the helper is examined by VT-012. A suspend that the kernel refuses returns no error to the requester, which the specification of operation OP-05 has to take into account. In a session with ConsoleKit2 the session manager of Xfce runs its own helper as root through `pkexec` for every active local session. |
 
 ## 1. Context
 

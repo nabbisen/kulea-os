@@ -8,6 +8,16 @@ The versions 0.2.0 to 0.8.0 were published under the numbers 1.0.0 to 1.0.6 of t
 
 ## Versions
 
+### 0.10.0 (2026-12-19)
+
+Changes after validation task VT-013, which examined the session power actions and the lock before suspend in guests of the test rig (`validation/vt-013/record.md`). They are made under RFC 003, section 14, with the approval of the project owner. No requirement and no decision is changed. The choice between the two variants of the session integration is not made: it is a decision of gate G1.
+
+- KOS-ARC-04 (1.0.5), section 5.1: with the fixed power button set to suspend, the kernel suspends without `apmd(8)` and its hook scripts, so the default configuration leaves the button at shut down and offers no setting for it. A suspend that the kernel refuses returns no error. The table of the variants states what VT-013 observed for shut down, restart, and suspend, among it that in variant B the session manager of Xfce runs its own helper as root for every active local session, and that in variant A the power manager can neither suspend after an idle period nor run its backlight helper. A default of the profile sets the entries of the session menu. The packaged panel plugins do not present the entries of the profile and of Xfce as one menu, so the layout of variant A is not fixed.
+- KOS-ARC-04, section 5.2: what VT-013 observed of the lock on resume, and its limits. A session whose lock request receiver does not act stays unlocked across a suspend; a measure for this case is decided at gate G1.
+- KOS-ARC-04, sections 3.3 and 5.3: the profile sets the level of the notification log so that a displayed notification is logged. Section 10 follows.
+- ADR-0008, ADR-0009: the header records the result.
+- `ROADMAP.md`: the position of the project.
+
 ### 0.9.0 (2026-12-15)
 
 The schedule of the project and its version scheme, authorized by the project owner on 2026-12-15. No requirement is changed. The text of one proposed decision, ADR-0026, is changed, and its status stays Proposed.
