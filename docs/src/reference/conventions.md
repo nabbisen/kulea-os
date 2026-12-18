@@ -3,9 +3,9 @@
 | Field | Value |
 |---|---|
 | Document ID | KOS-REF-03 |
-| Version | 1.0.1 |
+| Version | 1.0.2 |
 | Status | Approved by the project owner on 2026-12-08 |
-| Date | 2026-12-15 |
+| Date | 2026-12-19 |
 
 ## 1. Purpose
 
@@ -186,6 +186,20 @@ Documents are cited by identifier and section number, for example "KOS-ARC-06, s
 1. A change to an Approved document is proposed through the project's RFC process or, for an architectural decision, through a new ADR that supersedes the earlier one.
 2. A change that affects scope, a major requirement, compatibility, a security boundary, or release timing requires project-owner approval.
 3. Each change updates the document version and the change history kept in the project's release records.
+
+## 12. Consistency checks and generated files
+
+1. The consistency checks of the documentation set are programs in the directory `docs/tools/` of the repository. One command runs all of them: `sh docs/tools/check.sh`. It changes no file. It is run before a change of a document is committed, and the workflow that publishes the book runs it before the build ([KOS-OPS-02](../operations/ci.md), section 3.2).
+2. The parts of the documentation set in the table are generated. They are not edited by hand. After a change of the input, the generator is run again. The command of item 1 fails when a generated part differs from the output of its generator.
+
+| Generated part | Generator in `docs/tools/` | Input |
+|---|---|---|
+| `SUMMARY.md`, and the document map of `index.md` | `gen_nav.py` | The titles of the documents |
+| The source register, [KOS-REF-02](sources.md) | `srcrefs.py register` | The header of the register and the master list of the sources, both in `docs/tools/`; the source references in the documents; the result file of VT-039 |
+| The link definitions of the source references at the end of each document | `srcrefs.py links` | The source references in the document |
+| Section 6 of KOS-REQ-05, the traceability matrix | `build_acceptance.py` | The requirement records, and the verification items of KOS-REQ-05 and KOS-OPS-03 |
+
+3. A source is added as a row of the master list, together with the first claim that cites it (section 7).
 
 <!-- source-links -->
 [S-RFC2119]: sources.md#s-rfc2119

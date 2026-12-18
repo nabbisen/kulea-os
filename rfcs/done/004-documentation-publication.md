@@ -1,6 +1,6 @@
 # RFC 004 — Publication of the documentation and its consistency checks
 
-**Status.** Accepted
+**Status.** Implemented
 **Tracks.** Backlog item BL-004 (KOS-PMG-04, section 4.1): publication setup for the documentation set, with the mdBook build and the consistency checks of the baseline.
 **Touches.** A new directory `.github/workflows/`, a new directory `docs/tools/`, `docs/book.toml`, `README.md`, and the documents of section 14.
 
@@ -145,3 +145,7 @@ One unit, carried out by the architecture role: it needs no guest and no rig, an
 |---|---|
 | 2026-12-19 | Proposed. |
 | 2026-12-19 | Accepted by the project owner. Moved to `accepted/`. |
+| 2026-12-19 | Section 5.2, as carried out. The patterns that name projects of the early drafts are not part of the published check; the architecture role runs them locally. The matrix generator writes section 6 of the acceptance document only, and the helper that linked identifiers in the whole document is not moved. One generator reads a file outside `docs/`: `validation/vt-039/evidence/results.txt`. |
+| 2026-12-19 | Section 5.3, as carried out. `docs/book.toml` states the path of the site. The link from each page to its source file is not added: mdBook labels it "Suggest an edit", and the contribution policy (BL-005) does not exist yet. It is added with BL-005. The project owner was told before the review of the workflow. |
+| 2026-12-19 | Section 9, results. Item 1: the first run on the trunk published the book at `https://nabbisen.github.io/kulea-os/`; its first page shows the version of `CHANGELOG.md`. Item 2: a run on a branch with a broken cross-reference ended at the checks. Item 3: a run on a branch with a changed checksum ended at the verification of mdBook. Neither run built or published, and both branches are deleted. Item 4: the four checks give the same output as the unversioned programs on the same tree. The runner has Python 3.12.3 (risk 3). The search index is about 10 MB (risk 4). |
+| 2026-12-19 | Implemented, with version 0.11.0 of the project (section 14). The project owner reviewed the workflow file before its first push. Moved to `done/`. |

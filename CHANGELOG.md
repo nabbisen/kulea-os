@@ -8,6 +8,17 @@ The versions 0.2.0 to 0.8.0 were published under the numbers 1.0.0 to 1.0.6 of t
 
 ## Versions
 
+### 0.11.0 (2026-12-19)
+
+The documentation is published as a book, and its consistency checks are in the repository (RFC 004, backlog item BL-004). No requirement and no decision is changed.
+
+- The book: <https://nabbisen.github.io/kulea-os/>. A workflow, `.github/workflows/docs.yml`, builds it from the trunk after each change of `docs/` and publishes it only when the consistency checks pass. It names every action by a commit identifier and verifies mdBook by a checksum.
+- `docs/tools/`: the checks and the generators of the documentation, with one command, `sh docs/tools/check.sh`.
+- KOS-REF-03 (1.0.2), new section 12: the checks, and the parts of the documentation that are generated and not edited by hand.
+- KOS-OPS-02 (1.0.3), section 3.2: the workflow is not the documentation check of the merge gate.
+- KOS-PMG-04 (1.0.3): BL-004 is complete.
+- `README.md`: the address of the book.
+
 ### 0.10.0 (2026-12-19)
 
 Changes after validation task VT-013, which examined the session power actions and the lock before suspend in guests of the test rig (`validation/vt-013/record.md`). They are made under RFC 003, section 14, with the approval of the project owner. No requirement and no decision is changed. The choice between the two variants of the session integration is not made: it is a decision of gate G1.

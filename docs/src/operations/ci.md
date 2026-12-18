@@ -3,9 +3,9 @@
 | Field | Value |
 |---|---|
 | Document ID | KOS-OPS-02 |
-| Version | 1.0.2 |
+| Version | 1.0.3 |
 | Status | Approved by the project owner on 2026-12-08 |
-| Date | 2026-12-14 |
+| Date | 2026-12-19 |
 
 ## 1. Purpose
 
@@ -128,6 +128,8 @@ A change is merged only when every check of the table has passed for its last co
 | Verification jobs | A bounded verification harness or a Miri run that KOS-SEC-04, section 8, assigns to the merge gate fails. | Linux verification | KOS-SEC-04 |
 | Documentation | The consistency checks of the documentation set fail: structure, links, cross-references, and the editorial checks. | OpenBSD native | KOS-REF-03 |
 | Traceability | A requirement of priority P1 has no verification item. | OpenBSD native | NFR-MNT-007 |
+
+The book of the documentation set is published by a workflow of the service that hosts the repository, `.github/workflows/docs.yml`. The workflow runs the consistency checks of [KOS-REF-03](../reference/conventions.md), section 12, and publishes only when they pass. It gates no change, and it is not the check "Documentation" of this table, which runs in the OpenBSD native lane. The book is no build of the product: the rules of section 6.2 on signing and publication concern builds and are not changed.
 
 ### 3.3 Main branch and scheduled verification
 

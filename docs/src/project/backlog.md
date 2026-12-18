@@ -3,9 +3,9 @@
 | Field | Value |
 |---|---|
 | Document ID | KOS-PMG-04 |
-| Version | 1.0.2 |
+| Version | 1.0.3 |
 | Status | Approved by the project owner on 2026-12-08 |
-| Date | 2026-12-12 |
+| Date | 2026-12-19 |
 
 ## 1. Purpose
 
@@ -126,7 +126,7 @@ The items are grouped by phase and listed in priority order within each phase. A
 | BL-001 | Review and approval of the documentation baseline by the project owner. | — |
 | BL-002 | Decisions at gate G0 (KOS-PMG-02, section 5.2). | BL-001 |
 | BL-003 | Establishment of the RFC lifecycle policy, the RFC directory, and the structure and storage conventions of developer handoffs that the project rules refer to. | BL-001 |
-| BL-004 | Publication setup for the documentation set (mdBook build and the consistency checks of this baseline). | BL-001 |
+| BL-004 | Publication setup for the documentation set (mdBook build and the consistency checks of this baseline). Complete: the book is published from the trunk, and the checks are in the repository (KOS-REF-03, section 12). | BL-001 |
 | BL-005 | Public contribution policy and code of conduct for contributors outside the project team, consistent with the roles of KOS-FND-01, section 6, and the contributor terms of KOS-OPS-06, section 9. | BL-001 |
 
 ### 4.2 Phase 1 — Feasibility validation

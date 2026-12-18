@@ -20,7 +20,7 @@ As of 2026-12-19: **Phase 1, feasibility validation.** No software has been rele
 | Measure | State |
 |---|---|
 | Validation tasks of priority A, which gate G1 needs | 6 of 31 complete (VT-032, VT-039, VT-027, VT-044, VT-015, VT-013); VT-014 in progress |
-| RFCs | 001 and 002 done; 003 in progress |
+| RFCs | 001, 002, and 004 done; 003 in progress |
 | Decisions | 8 accepted at gate G0; 24 proposed, of which gate G1 decides most |
 
 ## 2. Versions and release units
@@ -42,7 +42,8 @@ The release unit of the present phase is one reviewed unit of work whose result 
 | 0.3.0 to 0.8.0 | Results of VT-039, VT-027, VT-044, VT-032 and VT-015 entered in the documents | 2026-12-09 to 2026-12-15 |
 | 0.9.0 | This schedule and the version scheme | 2026-12-15 |
 | 0.10.0 | Results of VT-013 entered in the documents | 2026-12-19 |
-| 0.11.0 | The next version: the results of VT-014 | — |
+| 0.11.0 | The documentation is published as a book, and its consistency checks are in the repository (RFC 004) | 2026-12-19 |
+| 0.12.0 | The next version: the results of VT-014 | — |
 
 The versions 0.2.0 to 0.8.0 were first published under the numbers 1.0.0 to 1.0.6. [`CHANGELOG.md`](CHANGELOG.md) names both numbers for each.
 
