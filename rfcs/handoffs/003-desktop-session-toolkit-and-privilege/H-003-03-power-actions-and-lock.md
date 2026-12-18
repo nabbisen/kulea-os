@@ -225,3 +225,14 @@ Write the question at the top of the review request, with: what you were doing, 
 3. **Do not push.** The architecture role reviews the local commits and pushes after it has accepted them.
 4. Write the review request at the path in the header: a summary, the files, the decisions you took and why, every difference from this Handoff, the commands with their results, and what you want the review to look at.
 5. The review is answered in `.git-exclude/reviewed/H-003-03-review.md`.
+
+## 14. Additions and corrections after the reviews
+
+The reviews of 2026-12-15 and 2026-12-16 added to this Handoff and corrected it. The text above is left as it was issued. The record of VT-013 holds what followed.
+
+1. **The guest of the rig neither suspended nor hibernated (WP-1).** The Handoff allowed one option of `30-guest.sh` (section 4.1, item 4). The reviews allowed three more, each after a question and each bounded: `ahci` (the target disk on the AHCI controller, for hibernation and for a resume that the disk survives), `acpi-wake` (an ACPI table of the task with one wake-up device, compiled in a guest), and `ps2-kbd` (a PS/2 keyboard and no USB keyboard). Command lines without the options are unchanged. Every row that rests on an option says so.
+2. **Group L when the guest does not suspend.** The Handoff said nothing. The group was run after the attempts, in the state they gave.
+3. **Rows added:** N-2 (a profile default for the log level of the notification daemon; recorded in VT-015), M-4 (the buttons of the dialog Log Out removed by a default), and Z-8 (the Suspend entry of the Xfce session menu for an account that is not in `wheel`). Row Z-3 also reads the property `/shutdown/LockScreen` of the session manager.
+4. **The observers of "locked on resume"** (design rule 6). Observer 1 is read from the test of the hook in the trace of `apmd(8)` and not from the time of the lock state file: the resume hook makes the locker write the file again. The series adds the unlock: after the readings the password of the test account is typed, and the processes of the session are compared with those before the suspend.
+5. **Lines of the log of the rig that say that a run was paused** are not copied into evidence, by a decision of the project owner of 2026-12-15. One note stands in the place of each.
+6. **The work can be stopped within two hours**, as the project owner expects (2026-12-16): a stopping point at least every two hours, the state of a series of runs in the work area, one command that starts a series again, and no single wait longer than two hours.
