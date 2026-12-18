@@ -10,3 +10,4 @@ create-missing = false
 
 [output.html]
 git-repository-url = "https://github.com/nabbisen/kulea-os"
+site-url = "/kulea-os/"
