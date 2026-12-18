@@ -1,6 +1,6 @@
 # RFC 004 — Publication of the documentation and its consistency checks
 
-**Status.** Proposed
+**Status.** Accepted
 **Tracks.** Backlog item BL-004 (KOS-PMG-04, section 4.1): publication setup for the documentation set, with the mdBook build and the consistency checks of the baseline.
 **Touches.** A new directory `.github/workflows/`, a new directory `docs/tools/`, `docs/book.toml`, `README.md`, and the documents of section 14.
 
@@ -144,3 +144,4 @@ One unit, carried out by the architecture role: it needs no guest and no rig, an
 | Date | Change |
 |---|---|
 | 2026-12-19 | Proposed. |
+| 2026-12-19 | Accepted by the project owner. Moved to `accepted/`. |

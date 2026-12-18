@@ -14,12 +14,11 @@ An RFC plans one unit of work of the kulea OS project. The lifecycle of RFCs, th
 | ID | Title | Covers | Handoffs |
 |----|-------|--------|----------|
 | 003 | [Desktop profile, session, toolkit, and privilege](./accepted/003-desktop-session-toolkit-and-privilege.md) | VT-015, VT-013, VT-014, VT-017, VT-012, and the item of VT-032 on `vmd(8)` | [handoffs](./handoffs/003-desktop-session-toolkit-and-privilege/README.md) |
+| 004 | [Publication of the documentation and its consistency checks](./accepted/004-documentation-publication.md) | BL-004 | None: the architecture role carries it out (section 13) |
 
 ## Proposed
 
-| ID | Title | Covers |
-|----|-------|--------|
-| 004 | [Publication of the documentation and its consistency checks](./proposed/004-documentation-publication.md) | BL-004 |
+None.
 
 ## Implemented
 
