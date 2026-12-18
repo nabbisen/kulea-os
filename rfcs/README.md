@@ -17,7 +17,9 @@ An RFC plans one unit of work of the kulea OS project. The lifecycle of RFCs, th
 
 ## Proposed
 
-None.
+| ID | Title | Covers |
+|----|-------|--------|
+| 004 | [Publication of the documentation and its consistency checks](./proposed/004-documentation-publication.md) | BL-004 |
 
 ## Implemented
 
@@ -55,7 +57,6 @@ The work below follows from the roadmap, [KOS-PMG-01](../docs/src/project/roadma
 | 1 | Verification tools and toolchain | VT-028, VT-029, VT-031 |
 | 1 | Reference machines, name and marks | VT-034, VT-038 |
 | 1 | Validation report and decisions at gate G1 | BL-010, BL-011 |
-| 0 | Publication of the documentation and its consistency checks | BL-004 |
 | 0 | Public contribution policy and code of conduct | BL-005 |
 
-The two items of Phase 0 do not block Phase 1. BL-004 is needed before the documents change at gate G1. BL-005 is needed before the first contribution from outside the project team.
+The item of Phase 0 does not block Phase 1. BL-005 is needed before the first contribution from outside the project team.
