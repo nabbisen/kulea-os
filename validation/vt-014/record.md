@@ -71,6 +71,8 @@ Part 2 completes this section with the statement of the workload as it was run, 
 | One text file of 1 MB | `edit/large.txt`, 1,048,576 bytes |
 | One sound file | `sound.ogg`: Opus in Ogg, 60 s, a sine tone, to be played in a loop |
 
+**Difference from RFC 001, section 5.1, rule 7.** The rule allows POSIX shell and Python 3 with its standard library on the host. The generator uses three more programs of the host, because the standard library encodes none of the formats the Handoff asks for: `ffmpeg` (version n9.1) makes the video (VP9 and Opus) and the sound file (Opus in Ogg); the Python package Pillow (version 13.0.0) makes the JPEG images; and `soffice` of the host (LibreOffice 26.8.3.1) was used for the check below only, not for the content. The content is fixed by the manifest, which names the version of `ffmpeg`. Nothing was installed for this task.
+
 The generator was checked on the host before the first run: the text document gives 100 pages, and the spreadsheet shows its data, the formula column, and the chart (`soffice --headless --convert-to`, with a temporary profile on the host; not committed).
 
 The browser reads files below `~/Downloads`, `/tmp`, and `~/.mozilla` only (its `unveil(2)` rules, `www/firefox-esr/files/unveil.content` and `unveil.main` in the ports tree of the release), so the web files are in `~/Downloads/workload`; the other files are in `~/workload`. This is a place chosen for the files, and no rule of the confinement of the browser is changed.
@@ -80,6 +82,8 @@ The browser reads files below `~/Downloads`, `/tmp`, and `~/.mozilla` only (its 
 Every run signs in as `tester` at the sign-in screen of `xenodm(1)` (the host types the account and the password; the captures of that screen carry the artwork of the system and stay in the work area), except where a row says otherwise. The values that a process read are in kilobytes for the data and the stack, as `ulimit(1)` prints them: 1,111M is 1,137,664 kB, 1,222M is 1,251,328 kB.
 
 ### 6.1 C-1 A session that `xenodm(1)` starts
+
+The account `tester` had the class `staff` before the row: the installer of the release writes `staff` as the class of the first account it creates (`distrib/miniroot/install.sub`, the line that builds the entry of the password file), and the guest was installed that way. For ADR-0028 this means that the kulea Installer has to set the class; the installer of the release does not.
 
 `evidence/c1-job.txt`, `evidence/c1-limits-session-test.txt`. The test is started by the launcher of the rig, an entry of the session start (an XDG autostart entry of `tester`), so that it is a process of the session; its chain of parents is `limits.sh`, `test.sh`, `launcher.sh`, `xfce4-session`, `xenodm`, `xenodm`. It read:
 
@@ -117,7 +121,7 @@ The values are those of the file `classes/kulea` and no value of `default` or `s
 
 ### 7.1 The environment of a class does not reach the session of `xenodm(1)`
 
-The class file sets `setenv=KULEA_CLASS_FILE=login.conf.d`. On the console `login(1)` sets it (C-5). In the sessions that `xenodm(1)` starts (C-1, C-2, C-3) the variable is not set: no process of `tester` has it (`evidence/c1-job.txt`, the list of the processes whose environment holds it: none of 29, while all 29 hold `USER`). The cause is in `xenodm/session.c` of the release: after `setusercontext(3)` the display manager rebuilds the environment of the session from the variables named by its resource `exportList`, which the release configuration `xenodm-config` sets to `XDG_RUNTIME_DIR` only. The limits and the umask are not affected, because they belong to the process and are inherited. A class `kulea` that sets limits only, as ADR-0028 says, is not affected; an environment that a later design wants from the class would have to come through the session script.
+The class file sets `setenv=KULEA_CLASS_FILE=login.conf.d`. On the console `login(1)` sets it (C-5). In the sessions that `xenodm(1)` starts (C-1, C-2, C-3) the variable is not set: no process of `tester` has it (`evidence/c1-job.txt`, the list of the processes whose environment holds it: none of 29, while all 29 hold `USER`). The cause is in `xenodm/session.c` of the release. The environment of the session is the one that the display manager made for the user before (`vinfo->userEnviron`). After `setusercontext(3)` has set the variables of the class in the environment of the display manager's own process, `defaultEnv()` copies only the variables that the resource `exportList` names into the environment of the session (lines 337 to 348 and 462 to 472). The guest runs `xenodm(1)` with `/etc/kulea/xenodm/xenodm-config` of the prototype profile (`validation/vt-015/profile`), not with the file of the release; that file keeps the line of the release, `DisplayManager.exportList: XDG_RUNTIME_DIR`, so no other variable is copied. The limits and the umask are not affected, because they belong to the process and are inherited. A class `kulea` that sets limits only, as ADR-0028 says, is not affected. Proposed consequence (Part 3): the class carries limits only, and an environment for the session comes from the session start file of the profile. The profile owns its `xenodm-config`, so a longer `exportList` would be a second way; it was not tried.
 
 ### 7.2 The upper value of the stack
 
