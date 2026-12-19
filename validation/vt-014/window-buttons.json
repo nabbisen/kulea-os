@@ -1,0 +1,11 @@
+{
+  "_note": "Positions (x, y) on the display of 1360 by 768 pixels, read from the captures of the calibration run w0c (the window list of the panel with everything open, in the order of the start: the browser, the office suite as one button for its two windows, the text editor, the file manager, the terminal; the button of the office suite opens a list of its two windows). video-page is a point in the page of the browser.",
+  "firefox": [200, 14],
+  "office": [360, 14],
+  "office-writer-entry": [450, 48],
+  "office-calc-entry": [450, 79],
+  "mousepad": [510, 14],
+  "thunar": [660, 14],
+  "xterm": [810, 14],
+  "video-page": [680, 420]
+}
