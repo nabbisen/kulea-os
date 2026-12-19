@@ -1,0 +1,15 @@
+
+# VT-014, row C-3: a class of the same name, added to /etc/login.conf in the
+# snapshot of the run (the only change of that file in this task). Its values
+# differ from those of the file in /etc/login.conf.d.
+kulea:\
+	:datasize-cur=2222M:\
+	:datasize-max=2333M:\
+	:maxproc-cur=222:\
+	:maxproc-max=333:\
+	:openfiles-cur=555:\
+	:openfiles-max=666:\
+	:stacksize-cur=6M:\
+	:umask=077:\
+	:setenv=KULEA_CLASS_FILE=login.conf:\
+	:tc=default:

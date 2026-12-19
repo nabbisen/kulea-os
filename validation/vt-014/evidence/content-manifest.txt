@@ -1,0 +1,20 @@
+# VT-014: the files of the reference workload (10-content.py)
+# seed 14; ffmpeg version n9.1 Copyright (c) 2000-2026 the FFmpeg developers
+
+827e74c245825c5bd78656f16ad854d17d0ed23e8a2514071136412a19f8c860     375001  Downloads/workload/document.pdf
+08fff785cd8d36360b536f2589c0b5cde136ab6ba018c4f43e322248d88be2b0        975  Downloads/workload/script-1.html
+4de92ef359e656dd8f7247ff882ecec380b98409592824911e3c65a1ba5e84ac        975  Downloads/workload/script-2.html
+4d981f06d5d86211b1f7ab16f8f3b8afaa348990eabb486e1f55939106b34d57      26920  Downloads/workload/text-1.html
+56ce28aeb454ebbb260228ce4409ee7e1117790c371c61f553c9cb04b6e1a20b      26969  Downloads/workload/text-2.html
+34e522e162da3797fe1789979b2cb92cdcb016d49f9df9891197b4052176c9ec      26827  Downloads/workload/text-3.html
+928b002a90675ce4e0c8c784ff532a3d6fb0c43499b8502b6dc34f303c5f1402      27057  Downloads/workload/text-4.html
+6fe789bb219e55c311ddfd1d7df9e2b94d301811b98e42d0335c49fe2b8a302c        472  Downloads/workload/video.html
+0a5d74a0e45e7657b55b6462a3f4a1b4050b665e5b74a4614eaf9c7abb6cad8e    4082069  Downloads/workload/video.webm
+1e0e1eeca971bab04bad2b38ca7e41e1815c212f88afff68c5922c9a3b05f157    1048576  workload/edit/large.txt
+41f8f04a5a7de833e2e901ceb9c98845121f47df2c8a1548b3f61dfcc1c834d0    1833089  workload/office/spreadsheet.ods
+4bf0f7d1cffe00fa5569c5770e80256a8f05b90688cb81c2ab863b1d42f76648    2536428  workload/office/text-document.odt
+80b69f00919baf3dc4165351ace31134323d09bbb19d721f532364c1a058d85f     589208  workload/sound.ogg
+38c75cfb1d17e0b0ba69c188d3bc28f16e6e3381787b9927198493dd816d14ce    9921498  Downloads/workload/img/  (80 files; the digest is of the lines "NAME SHA-256", one for each file, in the order of the names)
+72d112ecb99df8ec98366e4cd6302e21688beee75dcddce66e2572e7ffe608e2    1024000  workload/folder/  (1000 files; the digest is of the lines "NAME SHA-256", one for each file, in the order of the names)
+
+0f2217f09428e77dcc2bd9930669a5f98480fe913de4ad55ada4f2b4f7b8c985   22108160  content.tar  (all files, 1093 members, 21520064 bytes of content)
