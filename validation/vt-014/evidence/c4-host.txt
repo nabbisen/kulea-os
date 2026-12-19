@@ -1,0 +1,50 @@
+     0.0s  QEMU started: 30-guest.sh RUNDIR DISK snapshot transfer
+    25.2s  signal of the guest: start-complete
+    25.2s  signal of the guest: job-received
+    25.2s  the checksums of all files of the job agree
+    27.2s  signal of the guest: job-start
+    28.2s  signal of the job: login-shown
+    28.2s  event RTC_CHANGE {"offset": 0, "qom-path": "/machine/unattached/device[4]/rtc"}
+    28.2s  event NIC_RX_FILTER_CHANGED {"path": "/machine/peripheral-anon/device[3]/virtio-backend"}
+    38.3s  display unchanged since 28.2s: sign-in screen
+    38.3s  display captured: login-shown.png
+    38.3s  answer to the job: login-shown
+    39.3s  signal of the job: signin-tester
+    39.3s  keys: ctrl+u
+    39.8s  keys: 'tester\n'
+    42.4s  keys: '(password of tester)'
+    48.8s  answer to the job: signin-tester
+(line not copied: the run was paused here by the host; the times of this file step by the length of the pause)
+(line not copied: the run was paused here by the host; the times of this file step by the length of the pause)
+(line not copied: the run was paused here by the host; the times of this file step by the length of the pause)
+   147.9s  signal of the job: hash-before
+   147.9s  answer to the job: hash-before
+   154.9s  signal of the job: unlock-password
+   154.9s  keys: shift
+   158.4s  display captured: c4-locked.png
+   158.4s  keys: '(password at the screen lock)'
+(line not copied: the run was paused here by the host; the times of this file step by the length of the pause)
+   185.4s  display captured: c4-after-unlock.png
+   185.4s  answer to the job: unlock-password
+   196.4s  signal of the job: passwd-1
+   196.4s  pointer: 200,170 left click
+   198.1s  keys: '(old password)'
+   201.5s  keys: '(new password)'
+   205.2s  keys: '(new password again)'
+   207.9s  display captured: c4-passwd-1.png
+   207.9s  answer to the job: passwd-1
+   209.9s  signal of the job: hash-after-1
+   209.9s  answer to the job: hash-after-1
+   215.9s  signal of the job: passwd-2
+   215.9s  pointer: 200,170 left click
+   217.6s  keys: '(old password)'
+   221.3s  keys: '(new password)'
+   225.0s  keys: '(new password again)'
+   227.7s  display captured: c4-passwd-2.png
+   227.7s  answer to the job: passwd-2
+   229.7s  signal of the job: hash-after-2
+   229.7s  answer to the job: hash-after-2
+   231.7s  event POWERDOWN {}
+   244.7s  event RTC_CHANGE {"offset": -100, "qom-path": "/machine/unattached/device[4]/rtc"}
+   245.2s  event SHUTDOWN {"guest": true, "reason": "guest-shutdown"}
+   245.3s  QEMU ended

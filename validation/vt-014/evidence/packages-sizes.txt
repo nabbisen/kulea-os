@@ -1,0 +1,21 @@
+# VT-014 WP-1: the package files that pkg_add of the guest took from the local copy for libreoffice (the list of packages-job.txt, 19 packages), with the size of each file in bytes. Made on the host with stat(1) on the files of the local copy; the guest verified each by its signature.
+   1288386  clucene-core-2.3.3.4p5
+    485834  cyrus-sasl-2.1.28p3
+   3385952  e2fsprogs-1.47.3
+      6508  harfbuzz-icu-14.5.0
+    231031  libltdl-2.4.2p3
+ 257828040  libreoffice-26.8.0.3v0
+    765949  librevenge-0.0.6
+    832968  libwpd-0.10.3p0
+    989909  libxslt-1.1.45
+     53909  libyajl-2.1.0p0
+  14090538  mariadb-client-12.3.3p2v1
+   1360807  mpfr-4.2.2
+   1601363  openldap-client-2.6.15v0
+   1270340  pcre-8.45
+   4135649  postgresql-client-18.6
+    673097  raptor-2.0.16p3
+    598327  rasqal-0.9.33p6
+    459653  redland-1.0.17p13
+     83479  xdg-utils-1.2.1
+ 290141739  total (19 files)

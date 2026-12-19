@@ -1,0 +1,88 @@
+=== run class begin: c4
+--- the guest: OpenBSD 8.0 amd64; cap_mkdb database: ls: /etc/login.conf.db: No such file or directory
+--- /etc/login.conf (before): SHA256 (/etc/login.conf) = 4c3eaa337cf032facabf9fc40c0109a2e472cee880e8e1e1d9fd27555b4e6336
+    entries named kulea in /etc/login.conf: 0
+--- /etc/login.conf.d before
+drwxr-xr-x  2 root  wheel  512 Oct  7 04:39 /etc/login.conf.d
+total 0
+fresh_home tester: autostart 
+--- /etc/login.conf.d/kulea as installed (checksum 485aadfd27b929b655b0174d53a73701ebbb9bf67e686ae479a93e37bf6d02f1)
+# VT-014 (H-003-04): the login class kulea of the rows C-1 to C-5, as a file in
+# /etc/login.conf.d (login.conf(5): the file takes precedence over the same
+# class in /etc/login.conf). The values are not those of the class default or
+# staff, so that a value that a process of the session reads can come from
+# this file alone. They are test values and no proposal (the proposal of W-4 is
+# another file). The authentication styles and the password hashing come from
+# the class default through tc=.
+kulea:\
+	:datasize-cur=1111M:\
+	:datasize-max=1222M:\
+	:maxproc-cur=111:\
+	:maxproc-max=222:\
+	:openfiles-cur=333:\
+	:openfiles-max=444:\
+	:stacksize-cur=5M:\
+	:stacksize-max=64M:\
+	:umask=027:\
+	:setenv=KULEA_CLASS_FILE=login.conf.d:\
+	:tc=default:
+--- the account tester takes the class
+class before: staff
+usermod -L kulea tester: status 0; class now kulea
+--- C-4: the class default and the class that default takes it from
+27:auth-defaults:auth=passwd,skey:
+30:auth-ftp-defaults:auth-ftp=passwd:
+37:#	:auth=passwd,myauth,activ:\
+41:default:\
+51:	:localcipher=blowfish,a:\
+RIGSIGNAL test login-shown
+ack of the host: login-shown (after 11 s): 1
+RIGSIGNAL test signin-tester
+RIGSIGNAL signed-in tester
+ack of the host: signin-tester (after 10 s): 1
+xfce4-session of tester found
+session ready after 0 s (the launcher of the session wrote ~/.rig/ready)
+test t-auth.sh started through the launcher of the session
+--- C-4: scheme and cost of the hash of tester before: $2b$11$ (the hash part is not printed); (first reading); class kulea
+RIGSIGNAL test hash-before
+ack of the host: hash-before (after 1 s): 1
+RIGSIGNAL test unlock-password
+ack of the host: unlock-password (after 6 s): 1
+--- C-4: passwd under the class kulea (the host types the passwords)
+RIGSIGNAL test passwd-1
+ack of the host: passwd-1 (after 13 s): 1
+--- C-4: after passwd under the class kulea: $2b$11$ (the hash part is not printed); changed since the reading before: yes
+usermod -L default tester: status 0; class now default
+RIGSIGNAL test hash-after-1
+ack of the host: hash-after-1 (after 1 s): 1
+RIGSIGNAL test passwd-2
+ack of the host: passwd-2 (after 12 s): 1
+--- C-4: after passwd under the class default: $2b$11$ (the hash part is not printed); changed since the reading before: yes
+RIGSIGNAL test hash-after-2
+ack of the host: hash-after-2 (after 1 s): 1
+status of the test: 0 after 43 s
+--- log of the test
+--- C-4: the authentication log of the run
+Dec 10 03:46:59 rig login: ROOT LOGIN (root) ON ttyC0
+Dec 10 03:59:49 rig login: ROOT LOGIN (root) ON ttyC0
+Dec 10 04:01:59 rig login: ROOT LOGIN (root) ON ttyC0
+Dec 10 04:03:23 rig login: ROOT LOGIN (root) ON ttyC0
+Dec 14 04:12:52 rig ssh-agent[42595]: exiting on signal 1
+Dec 14 04:22:33 rig ssh-agent[5465]: exiting on signal 1
+--- the end of the run
+--- /etc/login.conf (after): SHA256 (/etc/login.conf) = 4c3eaa337cf032facabf9fc40c0109a2e472cee880e8e1e1d9fd27555b4e6336
+    entries named kulea in /etc/login.conf: 0
+--- /etc/login.conf.d after
+total 4
+-rw-r--r--  1 root  wheel  750 Dec 19 01:16 kulea
+=== run class end
+RIGFILE out 9081810b8d94dca4d2bdf6660d1e9415605872a3c11d37293925fa51e6036824 auth-ended
+RIGFILE out b630d0fb913a49d2a87c489d56738fdd23f17e4b6a885fc76c441d61ec56fb95 auth.txt
+RIGFILE out 485aadfd27b929b655b0174d53a73701ebbb9bf67e686ae479a93e37bf6d02f1 class-file-as-installed.txt
+RIGFILE out 9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa job-status
+RIGFILE out bbbd24b65a4421527ed8c59628c95100b41e2f9125fc0bae60f89246f767e959 passwd-1.done
+RIGFILE out bbbd24b65a4421527ed8c59628c95100b41e2f9125fc0bae60f89246f767e959 passwd-2.done
+RIGFILE out e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855 test.log
+archive of the results written to /dev/rsd1c
+=== job end 0
+RIGSIGNAL job-end 0

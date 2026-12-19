@@ -1,0 +1,49 @@
+=== guest-content begin
+Filesystem  1K-blocks      Used     Avail Capacity  Mounted on
+/dev/sd0l     9347374       524   8879482     1%    /home
+SHA-256 of the archive: 0f2217f09428e77dcc2bd9930669a5f98480fe913de4ad55ada4f2b4f7b8c985 (manifest: 0f2217f09428e77dcc2bd9930669a5f98480fe913de4ad55ada4f2b4f7b8c985)
+--- the files in the guest
+Downloads/workload: 9 files, 14306 kB (with subdirectories)
+Downloads/workload/img: 80 files, 9786 kB (with subdirectories)
+workload/office: 2 files, 4306 kB (with subdirectories)
+workload/folder: 1000 files, 2024 kB (with subdirectories)
+workload/edit: 1 files, 1042 kB (with subdirectories)
+workload: 1 files, 7966 kB (with subdirectories)
+-rw-------  1 tester  tester   375001 Jan  1  1970 /home/tester/Downloads/workload/document.pdf
+-rw-------  1 tester  tester      975 Jan  1  1970 /home/tester/Downloads/workload/script-1.html
+-rw-------  1 tester  tester      975 Jan  1  1970 /home/tester/Downloads/workload/script-2.html
+-rw-------  1 tester  tester    26920 Jan  1  1970 /home/tester/Downloads/workload/text-1.html
+-rw-------  1 tester  tester    26969 Jan  1  1970 /home/tester/Downloads/workload/text-2.html
+-rw-------  1 tester  tester    26827 Jan  1  1970 /home/tester/Downloads/workload/text-3.html
+-rw-------  1 tester  tester    27057 Jan  1  1970 /home/tester/Downloads/workload/text-4.html
+-rw-------  1 tester  tester      472 Jan  1  1970 /home/tester/Downloads/workload/video.html
+-rw-------  1 tester  tester  4082069 Jan  1  1970 /home/tester/Downloads/workload/video.webm
+-rw-------  1 tester  tester  1048576 Jan  1  1970 /home/tester/workload/edit/large.txt
+-rw-------  1 tester  tester  1833089 Jan  1  1970 /home/tester/workload/office/spreadsheet.ods
+-rw-------  1 tester  tester  2536428 Jan  1  1970 /home/tester/workload/office/text-document.odt
+-rw-------  1 tester  tester   589208 Jan  1  1970 /home/tester/workload/sound.ogg
+--- checksums of the single files (the lines of the manifest)
+SHA256 (Downloads/workload/script-1.html) = 08fff785cd8d36360b536f2589c0b5cde136ab6ba018c4f43e322248d88be2b0
+SHA256 (Downloads/workload/script-2.html) = 4de92ef359e656dd8f7247ff882ecec380b98409592824911e3c65a1ba5e84ac
+SHA256 (Downloads/workload/text-1.html) = 4d981f06d5d86211b1f7ab16f8f3b8afaa348990eabb486e1f55939106b34d57
+SHA256 (Downloads/workload/text-2.html) = 56ce28aeb454ebbb260228ce4409ee7e1117790c371c61f553c9cb04b6e1a20b
+SHA256 (Downloads/workload/text-3.html) = 34e522e162da3797fe1789979b2cb92cdcb016d49f9df9891197b4052176c9ec
+SHA256 (Downloads/workload/text-4.html) = 928b002a90675ce4e0c8c784ff532a3d6fb0c43499b8502b6dc34f303c5f1402
+SHA256 (Downloads/workload/video.html) = 6fe789bb219e55c311ddfd1d7df9e2b94d301811b98e42d0335c49fe2b8a302c
+SHA256 (Downloads/workload/document.pdf) = 827e74c245825c5bd78656f16ad854d17d0ed23e8a2514071136412a19f8c860
+SHA256 (Downloads/workload/video.webm) = 0a5d74a0e45e7657b55b6462a3f4a1b4050b665e5b74a4614eaf9c7abb6cad8e
+SHA256 (workload/office/spreadsheet.ods) = 41f8f04a5a7de833e2e901ceb9c98845121f47df2c8a1548b3f61dfcc1c834d0
+SHA256 (workload/office/text-document.odt) = 4bf0f7d1cffe00fa5569c5770e80256a8f05b90688cb81c2ab863b1d42f76648
+SHA256 (workload/sound.ogg) = 80b69f00919baf3dc4165351ace31134323d09bbb19d721f532364c1a058d85f
+SHA256 (workload/edit/large.txt) = 1e0e1eeca971bab04bad2b38ca7e41e1815c212f88afff68c5922c9a3b05f157
+--- owner and mode
+drwx------  3 tester  tester  512 Dec 19 00:29 /home/tester/Downloads
+drwx------  3 tester  tester  512 Dec 19 00:29 /home/tester/Downloads/workload
+drwx------  5 tester  tester  512 Dec 19 00:29 /home/tester/workload
+Filesystem  1K-blocks      Used     Avail Capacity  Mounted on
+/dev/sd0l     9347374     22798   8857208     1%    /home
+=== guest-content end 0
+RIGFILE out 9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa job-status
+archive of the results written to /dev/rsd1c
+=== job end 0
+RIGSIGNAL job-end 0

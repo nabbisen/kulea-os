@@ -1,0 +1,30 @@
+requests that the rig service answered: 30
+requests for a path other than /rig/ (the polls of the test): 28
+2026-12-19T00:25:20Z 404 GET /pub/OpenBSD/8.0/packages-stable/amd64/ HTTP/1.1
+2026-12-19T00:25:20Z 200 GET /pub/OpenBSD/8.0/packages/amd64/ HTTP/1.1
+2026-12-19T00:25:20Z 200 GET /pub/OpenBSD/8.0/packages/amd64/quirks-7.227.tgz HTTP/1.1
+2026-12-19T00:25:20Z 200 GET /pub/OpenBSD/8.0/packages/amd64/libreoffice-26.8.0.3v0.tgz HTTP/1.1
+2026-12-19T00:25:21Z 200 GET /pub/OpenBSD/8.0/packages/amd64/mariadb-client-12.3.3p2v1.tgz HTTP/1.1
+2026-12-19T00:25:21Z 200 GET /pub/OpenBSD/8.0/packages/amd64/openldap-client-2.6.15v0.tgz HTTP/1.1
+2026-12-19T00:25:21Z 200 GET /pub/OpenBSD/8.0/packages/amd64/cyrus-sasl-2.1.28p3.tgz HTTP/1.1
+2026-12-19T00:25:21Z 200 GET /pub/OpenBSD/8.0/packages/amd64/openldap-client-2.6.15v0.tgz HTTP/1.1
+2026-12-19T00:25:22Z 200 GET /pub/OpenBSD/8.0/packages/amd64/postgresql-client-18.6.tgz HTTP/1.1
+2026-12-19T00:25:22Z 200 GET /pub/OpenBSD/8.0/packages/amd64/harfbuzz-icu-14.5.0.tgz HTTP/1.1
+2026-12-19T00:25:22Z 200 GET /pub/OpenBSD/8.0/packages/amd64/xdg-utils-1.2.1.tgz HTTP/1.1
+2026-12-19T00:25:22Z 200 GET /pub/OpenBSD/8.0/packages/amd64/clucene-core-2.3.3.4p5.tgz HTTP/1.1
+2026-12-19T00:25:22Z 200 GET /pub/OpenBSD/8.0/packages/amd64/libwpd-0.10.3p0.tgz HTTP/1.1
+2026-12-19T00:25:22Z 200 GET /pub/OpenBSD/8.0/packages/amd64/librevenge-0.0.6.tgz HTTP/1.1
+2026-12-19T00:25:22Z 200 GET /pub/OpenBSD/8.0/packages/amd64/libwpd-0.10.3p0.tgz HTTP/1.1
+2026-12-19T00:25:22Z 200 GET /pub/OpenBSD/8.0/packages/amd64/redland-1.0.17p13.tgz HTTP/1.1
+2026-12-19T00:25:22Z 200 GET /pub/OpenBSD/8.0/packages/amd64/libltdl-2.4.2p3.tgz HTTP/1.1
+2026-12-19T00:25:22Z 200 GET /pub/OpenBSD/8.0/packages/amd64/rasqal-0.9.33p6.tgz HTTP/1.1
+2026-12-19T00:25:22Z 200 GET /pub/OpenBSD/8.0/packages/amd64/pcre-8.45.tgz HTTP/1.1
+2026-12-19T00:25:22Z 200 GET /pub/OpenBSD/8.0/packages/amd64/e2fsprogs-1.47.3.tgz HTTP/1.1
+2026-12-19T00:25:23Z 200 GET /pub/OpenBSD/8.0/packages/amd64/mpfr-4.2.2.tgz HTTP/1.1
+2026-12-19T00:25:23Z 200 GET /pub/OpenBSD/8.0/packages/amd64/raptor-2.0.16p3.tgz HTTP/1.1
+2026-12-19T00:25:23Z 200 GET /pub/OpenBSD/8.0/packages/amd64/libyajl-2.1.0p0.tgz HTTP/1.1
+2026-12-19T00:25:23Z 200 GET /pub/OpenBSD/8.0/packages/amd64/libxslt-1.1.45.tgz HTTP/1.1
+2026-12-19T00:25:23Z 200 GET /pub/OpenBSD/8.0/packages/amd64/raptor-2.0.16p3.tgz HTTP/1.1
+2026-12-19T00:25:23Z 200 GET /pub/OpenBSD/8.0/packages/amd64/rasqal-0.9.33p6.tgz HTTP/1.1
+2026-12-19T00:25:23Z 200 GET /pub/OpenBSD/8.0/packages/amd64/redland-1.0.17p13.tgz HTTP/1.1
+2026-12-19T00:25:23Z 200 GET /pub/OpenBSD/8.0/packages/amd64/libreoffice-26.8.0.3v0.tgz HTTP/1.1

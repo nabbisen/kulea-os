@@ -1,0 +1,107 @@
+     0.0s  QEMU started: 30-guest.sh RUNDIR DISK snapshot transfer
+    25.2s  signal of the guest: start-complete
+    25.2s  signal of the guest: job-received
+    25.2s  the checksums of all files of the job agree
+    27.2s  signal of the guest: job-start
+    27.2s  signal of the job: login-shown
+    27.2s  event RTC_CHANGE {"offset": 0, "qom-path": "/machine/unattached/device[4]/rtc"}
+    27.2s  event NIC_RX_FILTER_CHANGED {"path": "/machine/peripheral-anon/device[3]/virtio-backend"}
+(line not copied: the run was paused here by the host; the times of this file step by the length of the pause)
+    36.9s  the interval of an unchanged display starts again: sign-in screen
+(line not copied: the run was paused here by the host; the times of this file step by the length of the pause)
+    50.1s  the interval of an unchanged display starts again: sign-in screen
+    60.1s  display unchanged since 50.1s: sign-in screen
+    60.1s  display captured: login-shown.png
+    60.1s  answer to the job: login-shown
+    61.1s  signal of the job: signin-tester
+    61.1s  keys: ctrl+u
+    61.5s  keys: 'tester\n'
+    64.1s  keys: '(password of tester)'
+    70.6s  answer to the job: signin-tester
+(line not copied: the run was paused here by the host; the times of this file step by the length of the pause)
+(line not copied: the run was paused here by the host; the times of this file step by the length of the pause)
+(line not copied: the run was paused here by the host; the times of this file step by the length of the pause)
+(line not copied: the run was paused here by the host; the times of this file step by the length of the pause)
+(line not copied: the run was paused here by the host; the times of this file step by the length of the pause)
+(line not copied: the run was paused here by the host; the times of this file step by the length of the pause)
+(line not copied: the run was paused here by the host; the times of this file step by the length of the pause)
+(line not copied: the run was paused here by the host; the times of this file step by the length of the pause)
+(line not copied: the run was paused here by the host; the times of this file step by the length of the pause)
+(line not copied: the run was paused here by the host; the times of this file step by the length of the pause)
+   142.2s  signal of the job: tick-30
+   142.2s  keys: shift
+   142.6s  answer to the job: tick-30
+(line not copied: the run was paused here by the host; the times of this file step by the length of the pause)
+   177.6s  signal of the job: tick-60
+   177.6s  keys: shift
+   178.0s  answer to the job: tick-60
+(line not copied: the run was paused here by the host; the times of this file step by the length of the pause)
+(line not copied: the run was paused here by the host; the times of this file step by the length of the pause)
+(line not copied: the run was paused here by the host; the times of this file step by the length of the pause)
+(line not copied: the run was paused here by the host; the times of this file step by the length of the pause)
+   224.2s  signal of the job: workload-open
+   224.2s  pointer: 360,14 left click
+(line not copied: the run was paused here by the host; the times of this file step by the length of the pause)
+   230.3s  pointer: 450,48 left click
+(line not copied: the run was paused here by the host; the times of this file step by the length of the pause)
+(line not copied: the run was paused here by the host; the times of this file step by the length of the pause)
+   240.4s  display captured: welcome-before.png
+   240.4s  keys: esc
+(line not copied: the run was paused here by the host; the times of this file step by the length of the pause)
+   246.5s  display captured: welcome-after.png
+   246.5s  pointer: 200,14 left click
+   247.9s  keys: alt+7
+   252.6s  pointer: 680,420 left click
+(line not copied: the run was paused here by the host; the times of this file step by the length of the pause)
+   261.7s  keys: alt+1
+(line not copied: the run was paused here by the host; the times of this file step by the length of the pause)
+   263.1s  display captured: open.png
+   263.1s  pointer: 360,14 left click
+   265.5s  pointer: 450,79 left click
+   266.9s  keys: ctrl+home
+   267.3s  keys: down
+   267.7s  answer to the job: workload-open
+   269.7s  signal of the job: activity
+   269.7s  MOMENT step 0 (kind 0), 0.0 s after the start of the activity
+   269.7s  pointer: 200,14 left click
+   271.1s  keys: ctrl+pgdn
+   273.5s  keys: pgdn
+   273.9s  keys: pgdn
+   274.3s  keys: pgdn
+   274.7s  keys: pgdn
+   275.2s  keys: pgdn
+   275.6s  display captured: activity-00.png
+   317.4s  MOMENT step 1 (kind 1), 47.6 s after the start of the activity
+   317.4s  pointer: 360,14 left click
+(line not copied: the run was paused here by the host; the times of this file step by the length of the pause)
+   319.8s  pointer: 450,79 left click
+   342.6s  keys: '101\n'
+(line not copied: the run was paused here by the host; the times of this file step by the length of the pause)
+   343.0s  display captured: activity-01.png
+(line not copied: the run was paused here by the host; the times of this file step by the length of the pause)
+(line not copied: the run was paused here by the host; the times of this file step by the length of the pause)
+(line not copied: the run was paused here by the host; the times of this file step by the length of the pause)
+(line not copied: the run was paused here by the host; the times of this file step by the length of the pause)
+   598.6s  MOMENT step 2 (kind 2), 266.2 s after the start of the activity
+   598.6s  pointer: 360,14 left click
+(line not copied: the run was paused here by the host; the times of this file step by the length of the pause)
+   601.0s  pointer: 450,48 left click
+   602.4s  keys: pgdn
+   602.8s  keys: pgdn
+   603.2s  keys: pgdn
+   603.6s  keys: pgdn
+   604.0s  keys: pgdn
+   604.4s  display captured: activity-02.png
+   636.4s  MOMENT step 3 (kind 3), 90.4 s after the start of the activity
+   636.4s  pointer: 660,14 left click
+   637.8s  keys: alt+up
+   638.2s  display captured: activity-03.png
+   638.2s  MOMENT the activity ended after 92.2 s
+   638.2s  answer to the job: activity
+   640.2s  signal of the job: tick-90
+   640.2s  keys: shift
+   640.6s  answer to the job: tick-90
+   675.6s  event POWERDOWN {}
+   688.6s  event RTC_CHANGE {"offset": -289, "qom-path": "/machine/unattached/device[4]/rtc"}
+   689.1s  event SHUTDOWN {"guest": true, "reason": "guest-shutdown"}
+   689.1s  QEMU ended

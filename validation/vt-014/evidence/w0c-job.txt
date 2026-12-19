@@ -1,0 +1,371 @@
+=== run workload begin: class kulea-open, activity no
+--- the guest: OpenBSD 8.0 amd64; memory 4252233728 bytes; cpus 2; kern.maxfiles 7030 kern.maxproc 1310 kern.maxthread 2620
+--- /etc/login.conf (before): SHA256 (/etc/login.conf) = 4c3eaa337cf032facabf9fc40c0109a2e472cee880e8e1e1d9fd27555b4e6336
+fresh_home tester: autostart 
+--- /etc/login.conf.d/kulea-open as installed: SHA256 (/etc/login.conf.d/kulea-open) = cf31c38dd2692301754e59e7f69eac0e46a8ec1bbf204278a7d7448de376685b
+# VT-014 (H-003-04), W-3 and the calibration run: a class whose limits the
+# workload cannot reach (design rule 5, "measured with a non-limiting class"),
+# so that the peaks that the workload needs are read without a limit in the
+# way. It is no proposal and is never installed for the account kulea. The
+# values that a process of the session gets are read in the session
+# (limits.sh): the kernel may lower a value that is too high (the record
+# states what the session read).
+kulea-open:\
+	:datasize-cur=infinity:\
+	:datasize-max=infinity:\
+	:stacksize-cur=infinity:\
+	:stacksize-max=infinity:\
+	:maxproc-cur=infinity:\
+	:maxproc-max=infinity:\
+	:openfiles-cur=infinity:\
+	:openfiles-max=infinity:\
+	:tc=default:
+class before: staff
+usermod -L kulea-open tester: status 0; class now kulea-open
+--- the files of the workload (the state before the session)
+drwx------  3 tester  tester  512 Dec 19 00:29 /home/tester/Downloads/workload
+drwx------  5 tester  tester  512 Dec 19 00:29 /home/tester/workload
+--- the state of the guest before the session: Real: 259M/1829M act/tot Free: 2085M Cache: 783M Swap: 0K/2690M; total: 2754350 1K-blocks allocated, 0 used, 2754350 available
+Filesystem  1K-blocks      Used     Avail Capacity  Mounted on
+/dev/sd0d     2189102        56   2079592     1%    /tmp
+/dev/sd0l     9347374     22354   8857652     1%    /home
+readings started (pid 14660), every 30 s
+RIGSIGNAL test login-shown
+ack of the host: login-shown (after 11 s): 1
+RIGSIGNAL test signin-tester
+RIGSIGNAL signed-in tester
+ack of the host: signin-tester (after 10 s): 1
+xfce4-session of tester after 0 s
+session ready after 0 s
+test t-workload.sh started through the launcher of the session
+test: 02:42:48 the session is up; limits of this program: data 134217728 kB (upper 134217728), stack 32768 (upper 32768), processes 1310 (upper 1310), open files 7030 (upper 7030)
+RIGSIGNAL test tick-30
+test: 02:42:50 window "Firefox" after 2 s
+RIGSIGNAL test tick-60
+test: 02:43:32 window "text-document.odt" after 2 s
+RIGSIGNAL test tick-90
+test: 02:43:57 window "spreadsheet.ods" after 4 s
+RIGSIGNAL test tick-120
+test: 02:44:19 window "folder" after 2 s
+test: 02:44:22 window "large.txt" after 2 s
+test: 02:44:24 window "xterm" after 2 s
+test: 02:44:34 all programs started; windows:
+test: 0x1200003 "xfce4-panel" "xfce4-panel", "Xfce4-panel"
+test: 0x1600007 "Desktop" "xfdesktop", "Xfdesktop"
+test: 0x1400016 "Text 1 \342\200\224 Mozilla Firefox" "Navigator", "firefox-esr"
+test: 0x2e00019 "text-document.odt \342\200\224 LibreOffice Writer" "libreoffice", "libreoffice-writer"
+test: 0x2e00409 "Welcome to LibreOffice!" "soffice", "Soffice"
+test: 0x2e00c36 "spreadsheet.ods \342\200\224 LibreOffice Calc" "libreoffice", "libreoffice-calc"
+test: 0x1000003 "folder - Thunar" "Thunar", "Thunar"
+test: 0x2c00003 "~/workload/edit/large.txt - Mousepad" "org.xfce.mousepad", "Org.xfce.mousepad"
+test: 0x300000c "xterm" "xterm", "XTerm"
+RIGSIGNAL test workload-open
+ack of the host: workload-open (after 30 s): 1
+RIGSIGNAL test activity
+ack of the host: activity (after 1 s): 1
+the test ended after 122 s
+--- the record of the test
+02:42:48 the session is up; limits of this program: data 134217728 kB (upper 134217728), stack 32768 (upper 32768), processes 1310 (upper 1310), open files 7030 (upper 7030)
+02:42:50 window "Firefox" after 2 s
+02:43:32 window "text-document.odt" after 2 s
+02:43:57 window "spreadsheet.ods" after 4 s
+02:44:19 window "folder" after 2 s
+02:44:22 window "large.txt" after 2 s
+02:44:24 window "xterm" after 2 s
+02:44:34 all programs started; windows:
+0x1200003 "xfce4-panel" "xfce4-panel", "Xfce4-panel"
+0x1600007 "Desktop" "xfdesktop", "Xfdesktop"
+0x1400016 "Text 1 \342\200\224 Mozilla Firefox" "Navigator", "firefox-esr"
+0x2e00019 "text-document.odt \342\200\224 LibreOffice Writer" "libreoffice", "libreoffice-writer"
+0x2e00409 "Welcome to LibreOffice!" "soffice", "Soffice"
+0x2e00c36 "spreadsheet.ods \342\200\224 LibreOffice Calc" "libreoffice", "libreoffice-calc"
+0x1000003 "folder - Thunar" "Thunar", "Thunar"
+0x2c00003 "~/workload/edit/large.txt - Mousepad" "org.xfce.mousepad", "Org.xfce.mousepad"
+0x300000c "xterm" "xterm", "XTerm"
+02:45:22 the programs after the opening:
+  PID  PPID COMMAND                 DSIZ    RSS
+12333  1679 xfce4-session           14500  41992
+43801     1 dbus-launch              888   1900
+82854     1 dbus-daemon             2476   3588
+11200     1 at-spi-bus-launcher     5196   6064
+64837 11200 dbus-daemon             1648   3184
+42743     1 xfconfd                 4260   5364
+50276     1 at-spi2-registryd       4952   6524
+66423     1 ssh-agent                568   1228
+87770     1 gpg-agent               4560   2396
+77475 12333 xfwm4                   11864  30060
+66313     1 gvfsd                   4876   6552
+32769 12333 xfsettingsd             11024  22436
+30699     1 dconf-service           4004   4868
+75533 12333 xfce4-panel             13440  33500
+82033 12333 thunar                  17656  37832
+22613 12333 xfdesktop               19696  39348
+76504 75533 wrapper-2.0             11124  22096
+44263 75533 wrapper-2.0             10140  27780
+25287 75533 wrapper-2.0             10904  30916
+12000 75533 wrapper-2.0             14064  32072
+28974 75533 wrapper-2.0             9480  28128
+ 2724 75533 wrapper-2.0             9936  23240
+26213 12333 sh                       664    832
+27992 12333 xidle                    844   2436
+85287 12333 xfce4-screensaver       9944  23032
+89957 12333 xfce4-notifyd           8692  19292
+26060 12333 xfce4-power-manager     6968  17432
+50477     1 tumblerd                20108  20152
+53505     1 gvfsd-metadata          4020   5156
+24938 66313 gvfsd-trash             7080   8036
+41030 26213 sh                       664    892
+52626 41030 firefox-esr             372844 358344
+76485 52626 firefox-esr             6504  44736
+31918 52626 firefox-esr             3040  36280
+74744 31918 firefox-esr             56180  81852
+49602 31918 firefox-esr             20340  26584
+23430 31918 firefox-esr             459992 515016
+78601 31918 firefox-esr             20120  25848
+34987 31918 firefox-esr             23064  50736
+20084 31918 firefox-esr             23092  51060
+36968 31918 firefox-esr             23096  51172
+96079 41030 oosplash                4768   5720
+56275 96079 soffice.bin             229576 376068
+23925 41030 mousepad                27800  44364
+43544 41030 xterm                   6072  10436
+30544 41030 mpv                     42884  60372
+27884 41030 ps                       668    540
+63096 41030 cut                      752   1196
+18554 43544 ksh                      664    840
+02:45:24 the activity ended; windows:
+0x1200003 "xfce4-panel" "xfce4-panel", "Xfce4-panel"
+0x1600007 "Desktop" "xfdesktop", "Xfdesktop"
+0x1400016 "Text 1 \342\200\224 Mozilla Firefox" "Navigator", "firefox-esr"
+0x2e00019 "text-document.odt \342\200\224 LibreOffice Writer" "libreoffice", "libreoffice-writer"
+0x2e00409 "Welcome to LibreOffice!" "soffice", "Soffice"
+0x2e00c36 "spreadsheet.ods \342\200\224 LibreOffice Calc" "libreoffice", "libreoffice-calc"
+0x1000003 "folder - Thunar" "Thunar", "Thunar"
+0x2c00003 "~/workload/edit/large.txt - Mousepad" "org.xfce.mousepad", "Org.xfce.mousepad"
+0x300000c "xterm" "xterm", "XTerm"
+02:45:24 firefox-esr: running (10 processes)
+02:45:24 soffice.bin: running (1 processes)
+02:45:24 thunar: running (1 processes)
+02:45:24 mousepad: running (1 processes)
+02:45:24 xterm: running (1 processes)
+02:45:24 mpv: running (1 processes)
+02:45:24 processes of the account after the activity:
+  PID  PPID COMMAND                 DSIZ    RSS
+12333  1679 xfce4-session           14500  41992
+43801     1 dbus-launch              888   1900
+82854     1 dbus-daemon             2476   3588
+11200     1 at-spi-bus-launcher     5196   6064
+64837 11200 dbus-daemon             1648   3184
+42743     1 xfconfd                 4260   5364
+50276     1 at-spi2-registryd       4952   6524
+66423     1 ssh-agent                568   1228
+87770     1 gpg-agent               5084   2456
+77475 12333 xfwm4                   11864  30060
+66313     1 gvfsd                   4876   6552
+32769 12333 xfsettingsd             11024  22436
+30699     1 dconf-service           4004   4868
+75533 12333 xfce4-panel             13440  33500
+82033 12333 thunar                  17656  37832
+22613 12333 xfdesktop               19696  39348
+76504 75533 wrapper-2.0             11124  22096
+44263 75533 wrapper-2.0             10140  27780
+25287 75533 wrapper-2.0             10904  30916
+12000 75533 wrapper-2.0             14064  32072
+28974 75533 wrapper-2.0             9480  28128
+ 2724 75533 wrapper-2.0             9936  23240
+26213 12333 sh                       664    832
+27992 12333 xidle                    844   2436
+85287 12333 xfce4-screensaver       9944  23032
+89957 12333 xfce4-notifyd           8692  19292
+26060 12333 xfce4-power-manager     6968  17432
+50477     1 tumblerd                20108  20152
+53505     1 gvfsd-metadata          4020   5156
+24938 66313 gvfsd-trash             7080   8036
+41030 26213 sh                       664    892
+52626 41030 firefox-esr             372844 358344
+76485 52626 firefox-esr             6504  44736
+31918 52626 firefox-esr             3040  36280
+74744 31918 firefox-esr             56180  81852
+49602 31918 firefox-esr             20340  26584
+23430 31918 firefox-esr             460604 516164
+78601 31918 firefox-esr             20120  25848
+34987 31918 firefox-esr             23064  50736
+20084 31918 firefox-esr             23092  51060
+36968 31918 firefox-esr             23096  51172
+96079 41030 oosplash                4768   5720
+56275 96079 soffice.bin             229576 376068
+23925 41030 mousepad                27800  44364
+43544 41030 xterm                   6072  10436
+30544 41030 mpv                     42688  60176
+45514 41030 ps                       668    528
+97389 41030 cut                      748   1188
+18554 43544 ksh                      664    840
+--- log: firefox.log (0 bytes; the first 30 and last 10 lines)
+--- log: firefox.pid (6 bytes; the first 30 and last 10 lines)
+52626
+--- log: mousepad.log (0 bytes; the first 30 and last 10 lines)
+--- log: mousepad.pid (6 bytes; the first 30 and last 10 lines)
+23925
+--- log: mpv.log (0 bytes; the first 30 and last 10 lines)
+--- log: mpv.pid (6 bytes; the first 30 and last 10 lines)
+30544
+--- log: soffice-calc.log (0 bytes; the first 30 and last 10 lines)
+--- log: soffice-calc.pid (6 bytes; the first 30 and last 10 lines)
+90562
+--- log: soffice-writer.log (0 bytes; the first 30 and last 10 lines)
+--- log: soffice-writer.pid (6 bytes; the first 30 and last 10 lines)
+96079
+--- log: thunar.log (0 bytes; the first 30 and last 10 lines)
+--- log: thunar.pid (6 bytes; the first 30 and last 10 lines)
+98915
+--- log: xterm.log (0 bytes; the first 30 and last 10 lines)
+--- log: xterm.pid (6 bytes; the first 30 and last 10 lines)
+43544
+--- the limits that a process of the session read (limits.sh of the session test, if the test ran it)
+--- the readings: 7 moments, 258 lines of processes
+2026-12-19T02:44:06Z 1797648246 procs=44 threads=304 kern.nfiles=968 kern.nprocs=110 kern.nthreads=386 memory=Real:_1474M/3256M_act/tot_Free:_658M_Cache:_782M_Swap:_0K/2690M swap=total:_2754350_1K-blocks_allocated,_0_used,_2754350_available tmp_kB=6726 maxdata=381036kB 23430:firefox-esr maxstack=152kB 52626:firefox-esr maxfiles=87 32769:xfsettingsd
+2026-12-19T02:44:36Z 1797648276 procs=48 threads=318 kern.nfiles=1023 kern.nprocs=114 kern.nthreads=400 memory=Real:_1594M/3383M_act/tot_Free:_531M_Cache:_783M_Swap:_0K/2690M swap=total:_2754350_1K-blocks_allocated,_0_used,_2754350_available tmp_kB=6732 maxdata=413064kB 23430:firefox-esr maxstack=152kB 52626:firefox-esr maxfiles=87 32769:xfsettingsd
+2026-12-19T02:45:06Z 1797648306 procs=48 threads=312 kern.nfiles=1023 kern.nprocs=114 kern.nthreads=394 memory=Real:_1626M/3416M_act/tot_Free:_498M_Cache:_783M_Swap:_0K/2690M swap=total:_2754350_1K-blocks_allocated,_0_used,_2754350_available tmp_kB=6734 maxdata=444360kB 23430:firefox-esr maxstack=152kB 52626:firefox-esr maxfiles=87 32769:xfsettingsd
+--- the processes of tester at the end
+  PID  PPID COMMAND                 DSIZ    RSS
+12333  1679 xfce4-session           14500  41992
+43801     1 dbus-launch              888   1900
+82854     1 dbus-daemon             2476   3588
+11200     1 at-spi-bus-launcher     5196   6064
+64837 11200 dbus-daemon             1648   3192
+42743     1 xfconfd                 4260   5364
+50276     1 at-spi2-registryd       4952   6528
+66423     1 ssh-agent                568   1228
+87770     1 gpg-agent               5084   2456
+77475 12333 xfwm4                   11864  30060
+66313     1 gvfsd                   4876   6552
+32769 12333 xfsettingsd             11024  22436
+30699     1 dconf-service           4004   4868
+75533 12333 xfce4-panel             13440  33500
+82033 12333 thunar                  17656  37832
+22613 12333 xfdesktop               19696  39348
+76504 75533 wrapper-2.0             11124  22096
+44263 75533 wrapper-2.0             10140  27780
+25287 75533 wrapper-2.0             10904  30916
+12000 75533 wrapper-2.0             14064  32072
+28974 75533 wrapper-2.0             9480  28128
+ 2724 75533 wrapper-2.0             9936  23240
+27992 12333 xidle                    844   2436
+85287 12333 xfce4-screensaver       9944  23032
+89957 12333 xfce4-notifyd           8692  19292
+26060 12333 xfce4-power-manager     6968  17432
+50477     1 tumblerd                20108  20152
+53505     1 gvfsd-metadata          4020   5156
+24938 66313 gvfsd-trash             7080   8036
+52626     1 firefox-esr             373280 359140
+76485 52626 firefox-esr             6504  44736
+31918 52626 firefox-esr             3040  36280
+74744 31918 firefox-esr             56180  81852
+49602 31918 firefox-esr             20340  26584
+23430 31918 firefox-esr             388436 443344
+78601 31918 firefox-esr             20120  25852
+34987 31918 firefox-esr             23064  50740
+20084 31918 firefox-esr             23092  51068
+36968 31918 firefox-esr             23096  51180
+96079     1 oosplash                4768   5720
+56275 96079 soffice.bin             229576 376068
+23925     1 mousepad                27800  44364
+43544     1 xterm                   6072  10436
+30544     1 mpv                     42752  60252
+18554 43544 ksh                      664    840
+--- the end of the run
+--- /etc/login.conf (after): SHA256 (/etc/login.conf) = 4c3eaa337cf032facabf9fc40c0109a2e472cee880e8e1e1d9fd27555b4e6336
+pcib0 at pci0 dev 31 function 0 "Intel 82801IB LPC" rev 0x02
+ahci0 at pci0 dev 31 function 2 "Intel 82801I AHCI" rev 0x02: msi, AHCI 1.0
+scsibus3 at ahci0: 32 targets
+ichiic0 at pci0 dev 31 function 3 "Intel 82801I SMBus" rev 0x02: SMBus disabled
+isa0 at pcib0
+isadma0 at isa0
+pcppi0 at isa0 port 0x61
+spkr0 at pcppi0
+efifb0 at mainbus0: 1360x768, 32bpp
+wsdisplay0 at efifb0 mux 1: console (std, vt100 emulation)
+wsdisplay0: screen 1-5 added (std, vt100 emulation)
+enable mbufs in high memory
+uhidev0 at uhub0 port 5 configuration 1 interface 0 "QEMU QEMU USB Keyboard" rev 2.00/0.00 addr 2
+uhidev0: iclass 3/1
+ukbd0 at uhidev0: 8 variable keys, 6 key codes
+usbd_free_xfer: xfer=0xfffff1817ff28000 not free
+usbd_free_xfer: xfer=0xfffff1817ff28000 not free
+wskbd0 at ukbd0: console keyboard, using wsdisplay0
+uhidev1 at uhub0 port 6 configuration 1 interface 0 "QEMU QEMU USB Tablet" rev 2.00/0.00 addr 3
+uhidev1: iclass 3/0
+ums0 at uhidev1: 5 buttons, Z dir
+wsmouse0 at ums0 mux 0
+uaudio0 at uhub0 port 7 configuration 1 interface 1 "QEMU QEMU USB Audio" rev 1.00/0.00 addr 4
+uaudio0: class v1, full-speed, sync, channels: 2 play, 0 rec, 3 ctls
+audio0 at uaudio0
+vscsi0 at root
+scsibus4 at vscsi0: 256 targets
+softraid0 at root
+scsibus5 at softraid0: 256 targets
+root on sd0a (c2a570b48af14701.a) swap on sd0b dump on sd0b
+--- the log of the system (messages) of this run: lines of programs of the account or of the kernel that name memory
+Dec 19 02:41:56 rig /bsd: scsibus3 at ahci0: 32 targets
+Dec 19 02:41:56 rig /bsd: ichiic0 at pci0 dev 31 function 3 "Intel 82801I SMBus" rev 0x02: SMBus disabled
+Dec 19 02:41:56 rig /bsd: isa0 at pcib0
+Dec 19 02:41:56 rig /bsd: isadma0 at isa0
+Dec 19 02:41:56 rig /bsd: pcppi0 at isa0 port 0x61
+Dec 19 02:41:56 rig /bsd: spkr0 at pcppi0
+Dec 19 02:41:56 rig /bsd: efifb0 at mainbus0: 1360x768, 32bpp
+Dec 19 02:41:56 rig /bsd: wsdisplay0 at efifb0 mux 1: console (std, vt100 emulation)
+Dec 19 02:41:56 rig /bsd: wsdisplay0: screen 1-5 added (std, vt100 emulation)
+Dec 19 02:41:56 rig /bsd: enable mbufs in high memory
+Dec 19 02:41:56 rig /bsd: uhidev0 at uhub0 port 5 configuration 1 interface 0 "QEMU QEMU USB Keyboard" rev 2.00/0.00 addr 2
+Dec 19 02:41:56 rig /bsd: uhidev0: iclass 3/1
+Dec 19 02:41:56 rig /bsd: ukbd0 at uhidev0: 8 variable keys, 6 key codes
+Dec 19 02:41:56 rig /bsd: usbd_free_xfer: xfer=0xfffff1817ff28000 not free
+Dec 19 02:41:56 rig /bsd: usbd_free_xfer: xfer=0xfffff1817ff28000 not free
+Dec 19 02:41:56 rig /bsd: wskbd0 at ukbd0: console keyboard, using wsdisplay0
+Dec 19 02:41:56 rig /bsd: uhidev1 at uhub0 port 6 configuration 1 interface 0 "QEMU QEMU USB Tablet" rev 2.00/0.00 addr 3
+Dec 19 02:41:56 rig /bsd: uhidev1: iclass 3/0
+Dec 19 02:41:56 rig /bsd: ums0 at uhidev1: 5 buttons, Z dir
+Dec 19 02:41:56 rig /bsd: wsmouse0 at ums0 mux 0
+Dec 19 02:41:56 rig /bsd: uaudio0 at uhub0 port 7 configuration 1 interface 1 "QEMU QEMU USB Audio" rev 1.00/0.00 addr 4
+Dec 19 02:41:56 rig /bsd: uaudio0: class v1, full-speed, sync, channels: 2 play, 0 rec, 3 ctls
+Dec 19 02:41:56 rig /bsd: audio0 at uaudio0
+Dec 19 02:41:56 rig /bsd: vscsi0 at root
+Dec 19 02:41:56 rig /bsd: scsibus4 at vscsi0: 256 targets
+Dec 19 02:41:56 rig /bsd: softraid0 at root
+Dec 19 02:41:56 rig /bsd: scsibus5 at softraid0: 256 targets
+Dec 19 02:41:56 rig /bsd: root on sd0a (c2a570b48af14701.a) swap on sd0b dump on sd0b
+Dec 19 02:41:56 rig ntpd[60587]: /var/db/ntpd.drift is empty
+Dec 19 02:42:02 rig ntpd[90506]: DNS root probe failed 6 times (gave up)
+Dec 19 02:42:02 rig savecore: no core dump
+Dec 19 02:42:02 rig apmd: battery status: absent. external power status: not known. estimated battery life 0%
+Dec 19 02:42:06 rig usermod[61205]: user information modified: name=tester, uid=1000, gid=1000, home=/home/tester, shell=/bin/ksh
+Dec 19 02:42:09 rig reorder_kernel: kernel relinking done
+Dec 19 02:42:26 rig upowerd: vfprintf %s NULL in "device %s has unknown state, not saving history"
+Dec 19 02:42:26 rig gst-plugin-scanner: vfprintf %s NULL in "%s%s"
+Dec 19 02:42:27 rig last message repeated 2330 times
+Dec 19 02:42:27 rig wrapper-2.0: vfprintf %s NULL in "[../xfce4-mixer-4.20.0/panel-plugin/xfce-mixer-plugin.c:377 xfce_mixer_plugin_set_property]: could not set sound-card to '%s', trying the default 
+Dec 19 02:42:27 rig wrapper-2.0: vfprintf %s NULL in "[../xfce4-mixer-4.20.0/panel-plugin/xfce-mixer-plugin.c:429 xfce_mixer_plugin_set_property]: could not set track to '%s', trying the default track
+Dec 19 02:42:27 rig wrapper-2.0: vfprintf %s NULL in "%s: muted"
+/usr/local/bin/startxfce4: X server already running on display :0
+** Message: 02:42:22.968: Failed to fetch _NET_NUMBER_OF_DESKTOPS; assuming 1
+** Message: 02:42:22.968: Failed to get _NET_WORKAREA; using full screen dimensions
+** Message: 02:42:22.968: Failed to fetch _NET_CURRENT_DESKTOP; assuming 0
+** Message: 02:42:22.968: Failed to fetch _NET_CURRENT_DESKTOP; assuming 0
+/usr/X11R6/bin/iceauth:  creating new authority file /tmp/run/user/1000/ICEauthority
+** Message: 02:42:25.320: Failed to fetch _NET_CURRENT_DESKTOP; assuming 0
+(xfwm4:77475): xfwm4-WARNING **: 02:42:25.617: Another compositing manager is running on screen 0
+(xfsettingsd:32769): xfsettingsd-WARNING **: 02:42:25.804: Stored Xfconf properties disable all outputs, aborting.
+Xlib:  extension "DPMS" missing on display ":0.0".
+(xfce4-power-manager:26060): xfce4-power-manager-WARNING **: 02:42:26.376: Display is not DPMS capable
+** (xfpm-power-backlight-helper:44273): WARNING **: 02:42:26.520: failed to find any devices: Error opening directory “/sys/class/backlight”: No such file or directory
+** (xfpm-power-backlight-helper:35659): WARNING **: 02:42:26.721: failed to find any devices: Error opening directory “/sys/class/backlight”: No such file or directory
+(wrapper-2.0:28974): xfce4-power-manager-plugin-WARNING **: 02:42:26.833: Xfce4-power-manager: The panel plugin is present, so the tray icon gets disabled.
+=== run workload end
+RIGFILE out 9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa job-status
+RIGFILE out eb079dbf331e6563ece146741aa291b381272dd7cf8266e001f6622adf877d15 procs.txt
+RIGFILE out 9908d2dcfe8a7416bad7b846fa5af01fe548e9a30b9ada9c5191bebbf841cdcc readings.txt
+RIGFILE out 98defb5b1351539d7e38334cbd7f9e5af76674bb5719b71d53bbabd6426f1cb4 workload-record.txt
+RIGFILE out c7656d5bdbd76cfaf108225152d9e12b3ed2f0c3b3e41659d0b9dfef72600ee5 xsession-errors.txt
+archive of the results written to /dev/rsd1c
+=== job end 0
+RIGSIGNAL job-end 0

@@ -1,0 +1,56 @@
+=== guest-packages begin
+--- disk use before
+Filesystem  1K-blocks      Used     Avail Capacity  Mounted on
+/dev/sd0a     1009422    101100    857852    11%    /
+/dev/sd0f     4071582   1918568   1949436    50%    /usr
+/dev/sd0h     4894334   2432444   2217174    53%    /usr/local
+/dev/sd0e     3438766     17784   3249044     1%    /var
+/dev/sd0l     9347374       524   8879482     1%    /home
+/dev/sd0d     2189102        30   2079618     1%    /tmp
+--- installed package count before: 237
+--- /etc/installurl
+http://10.0.2.100/pub/OpenBSD
+--- round 1: pkg_add -v -I libreoffice
+--- exit status of pkg_add: 0
+--- installed package count after: 256
+--- packages added
+clucene-core-2.3.3.4p5
+cyrus-sasl-2.1.28p3
+e2fsprogs-1.47.3
+harfbuzz-icu-14.5.0
+libltdl-2.4.2p3
+libreoffice-26.8.0.3v0
+librevenge-0.0.6
+libwpd-0.10.3p0
+libxslt-1.1.45
+libyajl-2.1.0p0
+mariadb-client-12.3.3p2v1
+mpfr-4.2.2
+openldap-client-2.6.15v0
+pcre-8.45
+postgresql-client-18.6
+raptor-2.0.16p3
+rasqal-0.9.33p6
+redland-1.0.17p13
+xdg-utils-1.2.1
+--- disk use after
+Filesystem  1K-blocks      Used     Avail Capacity  Mounted on
+/dev/sd0a     1009422    133798    825154    14%    /
+/dev/sd0f     4071582   1675800   2192204    44%    /usr
+/dev/sd0h     4894334   3260366   1389252    71%    /usr/local
+/dev/sd0e     3438766     19882   3246946     1%    /var
+/dev/sd0l     9347374       524   8879482     1%    /home
+/dev/sd0d     2189102        42   2079606     1%    /tmp
+--- the programs
+lrwxr-xr-x  1 root  wheel    7 Dec 19 00:25 /usr/local/bin/libreoffice -> soffice
+lrwxr-xr-x  1 root  wheel    7 Dec 19 00:25 /usr/local/bin/localc -> soffice
+lrwxr-xr-x  1 root  wheel    7 Dec 19 00:25 /usr/local/bin/lowriter -> soffice
+-rwxr-xr-x  1 root  bin    895 Oct  6 09:34 /usr/local/bin/soffice
+=== guest-packages end 0
+RIGFILE out 9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa job-status
+RIGFILE out b7e7f69ba34a73c1f0a89d8526869834553d1bb8f68afa7de9906a947639f096 packages-after.txt
+RIGFILE out 1ec58deb5ea2df00b4c79fa0751a48e957624173c9a8b735bc8130358e4442ee packages-before.txt
+RIGFILE out 8ac7f8b36942ac550c9295591c8599706ddb7b58f1f1d489aeeedd962cfef524 packages-requested.txt
+archive of the results written to /dev/rsd1c
+=== job end 0
+RIGSIGNAL job-end 0

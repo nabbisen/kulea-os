@@ -1,0 +1,62 @@
+     0.0s  QEMU started: 30-guest.sh RUNDIR DISK snapshot transfer
+(line not copied: the run was paused here by the host; the times of this file step by the length of the pause)
+(line not copied: the run was paused here by the host; the times of this file step by the length of the pause)
+(line not copied: the run was paused here by the host; the times of this file step by the length of the pause)
+   347.3s  signal of the guest: start-complete
+   347.3s  signal of the guest: job-received
+   347.3s  the checksums of all files of the job agree
+   349.3s  signal of the guest: job-start
+   349.3s  signal of the job: login-shown-f1
+   349.3s  event RTC_CHANGE {"offset": 0, "qom-path": "/machine/unattached/device[4]/rtc"}
+   349.3s  event NIC_RX_FILTER_CHANGED {"path": "/machine/peripheral-anon/device[3]/virtio-backend"}
+(line not copied: the run was paused here by the host; the times of this file step by the length of the pause)
+   362.5s  the interval of an unchanged display starts again: sign-in screen
+(line not copied: the run was paused here by the host; the times of this file step by the length of the pause)
+   371.6s  the interval of an unchanged display starts again: sign-in screen
+(line not copied: the run was paused here by the host; the times of this file step by the length of the pause)
+   382.7s  the interval of an unchanged display starts again: sign-in screen
+(line not copied: the run was paused here by the host; the times of this file step by the length of the pause)
+   411.1s  the interval of an unchanged display starts again: sign-in screen
+(line not copied: the run was paused here by the host; the times of this file step by the length of the pause)
+   431.3s  the interval of an unchanged display starts again: sign-in screen
+(line not copied: the run was paused here by the host; the times of this file step by the length of the pause)
+   448.5s  the interval of an unchanged display starts again: sign-in screen
+(line not copied: the run was paused here by the host; the times of this file step by the length of the pause)
+   456.6s  the interval of an unchanged display starts again: sign-in screen
+(line not copied: the run was paused here by the host; the times of this file step by the length of the pause)
+   484.0s  the interval of an unchanged display starts again: sign-in screen
+(line not copied: the run was paused here by the host; the times of this file step by the length of the pause)
+   501.2s  the interval of an unchanged display starts again: sign-in screen
+(line not copied: the run was paused here by the host; the times of this file step by the length of the pause)
+   508.2s  the interval of an unchanged display starts again: sign-in screen
+(line not copied: the run was paused here by the host; the times of this file step by the length of the pause)
+   517.4s  the interval of an unchanged display starts again: sign-in screen
+   527.4s  display unchanged since 517.4s: sign-in screen
+   527.4s  display captured: login-shown-f1.png
+   527.4s  answer to the job: login-shown-f1
+   528.4s  signal of the job: signin-f1
+   528.4s  keys: ctrl+u
+   528.9s  keys: 'tester\n'
+   531.5s  keys: '(password of tester)'
+   532.8s  keys: f1
+   550.7s  answer to the job: signin-f1
+(line not copied: the run was paused here by the host; the times of this file step by the length of the pause)
+   556.7s  signal of the job: type-limits-failsafe
+   556.7s  pointer: 1100,600 left click
+   558.4s  keys: 'sh /home/tester/.rig/limits.sh > /home/tester/failsafe-limits.txt 2>&1\n'
+   567.1s  answer to the job: type-limits-failsafe
+   579.2s  signal of the job: login-shown-normal
+   589.2s  display unchanged since 579.2s: sign-in screen
+   589.2s  display captured: login-shown-normal.png
+   589.2s  answer to the job: login-shown-normal
+   590.2s  signal of the job: signin-tester
+   590.2s  keys: ctrl+u
+   590.7s  keys: 'tester\n'
+   593.3s  keys: '(password of tester)'
+   599.7s  answer to the job: signin-tester
+(line not copied: the run was paused here by the host; the times of this file step by the length of the pause)
+   602.7s  event POWERDOWN {}
+(line not copied: the run was paused here by the host; the times of this file step by the length of the pause)
+   628.5s  event RTC_CHANGE {"offset": -456, "qom-path": "/machine/unattached/device[4]/rtc"}
+   629.0s  event SHUTDOWN {"guest": true, "reason": "guest-shutdown"}
+   629.0s  QEMU ended

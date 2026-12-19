@@ -1,0 +1,29 @@
+     0.0s  QEMU started: 30-guest.sh RUNDIR DISK snapshot transfer
+(line not copied: the run was paused here by the host; the times of this file step by the length of the pause)
+    34.6s  signal of the guest: start-complete
+    34.6s  signal of the guest: job-received
+    34.6s  the checksums of all files of the job agree
+    36.6s  signal of the guest: job-start
+    36.6s  signal of the job: login-shown
+    36.6s  event RTC_CHANGE {"offset": 0, "qom-path": "/machine/unattached/device[4]/rtc"}
+    36.6s  event NIC_RX_FILTER_CHANGED {"path": "/machine/peripheral-anon/device[3]/virtio-backend"}
+(line not copied: the run was paused here by the host; the times of this file step by the length of the pause)
+    50.9s  the interval of an unchanged display starts again: sign-in screen
+(line not copied: the run was paused here by the host; the times of this file step by the length of the pause)
+   294.5s  the interval of an unchanged display starts again: sign-in screen
+(line not copied: the run was paused here by the host; the times of this file step by the length of the pause)
+   363.3s  the interval of an unchanged display starts again: sign-in screen
+   373.4s  display unchanged since 363.3s: sign-in screen
+   373.4s  display captured: login-shown.png
+   373.4s  answer to the job: login-shown
+   374.4s  signal of the job: signin-tester
+   374.4s  keys: ctrl+u
+   374.9s  keys: 'tester\n'
+   458.3s  keys: '(password of tester)'
+(line not copied: the run was paused here by the host; the times of this file step by the length of the pause)
+   464.8s  answer to the job: signin-tester
+(line not copied: the run was paused here by the host; the times of this file step by the length of the pause)
+   466.8s  event POWERDOWN {}
+   479.8s  event RTC_CHANGE {"offset": -383, "qom-path": "/machine/unattached/device[4]/rtc"}
+   480.3s  event SHUTDOWN {"guest": true, "reason": "guest-shutdown"}
+   480.4s  QEMU ended

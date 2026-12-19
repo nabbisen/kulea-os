@@ -1,0 +1,30 @@
+     0.0s  QEMU started: 30-guest.sh RUNDIR DISK snapshot transfer
+    25.2s  signal of the guest: start-complete
+    25.2s  signal of the guest: job-received
+    25.2s  the checksums of all files of the job agree
+    27.2s  signal of the guest: job-start
+    28.2s  signal of the job: login-shown
+    28.2s  event RTC_CHANGE {"offset": 0, "qom-path": "/machine/unattached/device[4]/rtc"}
+    28.2s  event NIC_RX_FILTER_CHANGED {"path": "/machine/peripheral-anon/device[3]/virtio-backend"}
+    38.3s  display unchanged since 28.2s: sign-in screen
+    38.3s  display captured: login-shown.png
+    38.3s  answer to the job: login-shown
+    39.3s  signal of the job: console-login
+    39.3s  keys: ctrl+alt+f1
+(line not copied: the run was paused here by the host; the times of this file step by the length of the pause)
+    59.8s  display captured: console-prompt.png
+    59.8s  keys: 'tester\n'
+    62.3s  keys: '(password of tester)'
+(line not copied: the run was paused here by the host; the times of this file step by the length of the pause)
+    69.8s  display captured: console-after-login.png
+    69.8s  answer to the job: console-login
+    73.8s  signal of the job: type-limits-console
+    73.8s  keys: 'sh /home/tester/.rig/limits.sh > /home/tester/console-limits.txt 2>&1\n'
+    82.4s  keys: 'exit\n'
+    85.8s  display captured: console-after-limits.png
+    85.8s  answer to the job: type-limits-console
+    91.8s  event POWERDOWN {}
+(line not copied: the run was paused here by the host; the times of this file step by the length of the pause)
+   204.9s  event RTC_CHANGE {"offset": -99, "qom-path": "/machine/unattached/device[4]/rtc"}
+   205.4s  event SHUTDOWN {"guest": true, "reason": "guest-shutdown"}
+   205.5s  QEMU ended

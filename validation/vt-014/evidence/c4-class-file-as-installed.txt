@@ -1,0 +1,19 @@
+# VT-014 (H-003-04): the login class kulea of the rows C-1 to C-5, as a file in
+# /etc/login.conf.d (login.conf(5): the file takes precedence over the same
+# class in /etc/login.conf). The values are not those of the class default or
+# staff, so that a value that a process of the session reads can come from
+# this file alone. They are test values and no proposal (the proposal of W-4 is
+# another file). The authentication styles and the password hashing come from
+# the class default through tc=.
+kulea:\
+	:datasize-cur=1111M:\
+	:datasize-max=1222M:\
+	:maxproc-cur=111:\
+	:maxproc-max=222:\
+	:openfiles-cur=333:\
+	:openfiles-max=444:\
+	:stacksize-cur=5M:\
+	:stacksize-max=64M:\
+	:umask=027:\
+	:setenv=KULEA_CLASS_FILE=login.conf.d:\
+	:tc=default:

@@ -1,0 +1,19 @@
+     0.0s  QEMU started: 30-guest.sh RUNDIR DISK transfer
+(line not copied: the run was paused here by the host; the times of this file step by the length of the pause)
+(line not copied: the run was paused here by the host; the times of this file step by the length of the pause)
+(line not copied: the run was paused here by the host; the times of this file step by the length of the pause)
+(line not copied: the run was paused here by the host; the times of this file step by the length of the pause)
+    55.3s  signal of the guest: start-complete
+    55.3s  signal of the guest: job-received
+    55.3s  the checksums of all files of the job agree
+    57.3s  signal of the guest: job-start
+    70.3s  event RTC_CHANGE {"offset": 0, "qom-path": "/machine/unattached/device[4]/rtc"}
+    70.3s  event NIC_RX_FILTER_CHANGED {"path": "/machine/peripheral-anon/device[3]/virtio-backend"}
+    70.3s  event POWERDOWN {}
+(line not copied: the run was paused here by the host; the times of this file step by the length of the pause)
+(line not copied: the run was paused here by the host; the times of this file step by the length of the pause)
+(line not copied: the run was paused here by the host; the times of this file step by the length of the pause)
+(line not copied: the run was paused here by the host; the times of this file step by the length of the pause)
+   226.2s  event RTC_CHANGE {"offset": -143, "qom-path": "/machine/unattached/device[4]/rtc"}
+   226.7s  event SHUTDOWN {"guest": true, "reason": "guest-shutdown"}
+   226.9s  QEMU ended
