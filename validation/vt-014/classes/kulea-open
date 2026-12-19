@@ -1,0 +1,17 @@
+# VT-014 (H-003-04), W-3 and the calibration run: a class whose limits the
+# workload cannot reach (design rule 5, "measured with a non-limiting class"),
+# so that the peaks that the workload needs are read without a limit in the
+# way. It is no proposal and is never installed for the account kulea. The
+# values that a process of the session gets are read in the session
+# (limits.sh): the kernel may lower a value that is too high (the record
+# states what the session read).
+kulea-open:\
+	:datasize-cur=infinity:\
+	:datasize-max=infinity:\
+	:stacksize-cur=infinity:\
+	:stacksize-max=infinity:\
+	:maxproc-cur=infinity:\
+	:maxproc-max=infinity:\
+	:openfiles-cur=infinity:\
+	:openfiles-max=infinity:\
+	:tc=default:
