@@ -1,0 +1,11 @@
+# VT-014 (H-003-04), W-5: one limit just below the measured peak, the open
+# files. The highest descriptor number of one process in the runs of W-3 was 97
+# to 100 (a Firefox process); the other programs of the session had 91 or less
+# (the file manager helper and the settings daemon). The limit is 96, below the
+# lowest of the three peaks and above the others. The upper value is the same,
+# so that no program can raise it. Every other limit is that of default. A
+# reached limit is the result of the run.
+kulea-w5-files:\
+	:openfiles-cur=96:\
+	:openfiles-max=96:\
+	:tc=default:

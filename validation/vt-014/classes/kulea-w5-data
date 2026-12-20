@@ -1,0 +1,9 @@
+# VT-014 (H-003-04), W-5: one limit just below the measured peak, the data
+# size. The highest reading of one process in the runs of W-3 was 487,388 to
+# 499,240 kB (476.0 to 487.5 MiB); the limit is 448M, below the lowest of the
+# three. The upper value is the same, so that no program can raise it. Every
+# other limit is that of default. A reached limit is the result of the run.
+kulea-w5-data:\
+	:datasize-cur=448M:\
+	:datasize-max=448M:\
+	:tc=default:

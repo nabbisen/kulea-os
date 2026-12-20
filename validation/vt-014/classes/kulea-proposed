@@ -1,0 +1,22 @@
+# VT-014 (H-003-04), W-4: the proposal for the limits of the class kulea. The
+# file is named kulea-proposed so that it does not take the place of the test
+# class kulea of the rows C; the proposal is the same text under the name kulea
+# in /etc/login.conf.d. The rule of the derivation and the peaks it rests on are
+# in record.md (section 9). The values are a proposal: the architecture role
+# decides them.
+#   data size    3 x 487.5 MiB (the highest reading of one process in the three
+#                runs of W-3: 499,240 kB) = 1,463 MiB, up to the step of 256M
+#   processes    3 x 48 (the highest number of processes of the account) = 144,
+#                up to the step of 32
+#   open files   3 x 100 (the highest descriptor number of one process) = 300,
+#                up to the step of 64, and not below the value of default
+# The upper value keeps the ratio of default (data size 1:1, processes and open
+# files 2:1). The stack is not named: 152 kB were read against 4M of default.
+kulea-proposed:\
+	:datasize-cur=1536M:\
+	:datasize-max=1536M:\
+	:maxproc-cur=160:\
+	:maxproc-max=320:\
+	:openfiles-cur=512:\
+	:openfiles-max=1024:\
+	:tc=default:
