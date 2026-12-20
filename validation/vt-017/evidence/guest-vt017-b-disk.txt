@@ -1,0 +1,49 @@
+Stage disk of the guest vt017-b (VT-017, H-003-05)
+
+=== vt017-b-disk-1
+  | === guest-disk begin
+  | --- df -k
+  | Filesystem  1K-blocks      Used     Avail Capacity  Mounted on
+  | /dev/sd0a     1009422    133510    825442    14%    /
+  | /dev/sd0l     9347374        18   8879988     1%    /home
+  | /dev/sd0d     2189102        18   2079630     1%    /tmp
+  | /dev/sd0f     4071582   2417712   1450292    63%    /usr
+  | /dev/sd0g     1009422    276712    682240    29%    /usr/X11R6
+  | /dev/sd0h     4894334       146   4649472     1%    /usr/local
+  | /dev/sd0k     9157934         2   8700036     1%    /usr/obj
+  | /dev/sd0j     2546894         2   2419548     1%    /usr/src
+  | /dev/sd0e     3438766      8278   3258550     1%    /var
+  | --- disklabel sd0
+  | # /dev/rsd0c:
+  | type: SCSI
+  | disk: SCSI disk
+  | label: Block Device    
+  | duid: c2a570b48af14701
+  | flags:
+  | bytes/sector: 512
+  | sectors/track: 63
+  | tracks/cylinder: 255
+  | sectors/cylinder: 16065
+  | cylinders: 5221
+  | total sectors: 83886080
+  | boundstart: 532544
+  | boundend: 83886047
+  | 16 partitions:
+  | #                size           offset  fstype [fsize bsize   cpg]
+  |   a:          2097152           532544  4.2BSD   2048 16384 12960 # /
+  |   b:          5508700          2629696    swap                    # none
+  |   c:         83886080                0  unused                    
+  |   d:          4521632          8138400  4.2BSD   2048 16384 12960 # /tmp
+  |   e:          7112128         12660032  4.2BSD   2048 16384 12960 # /var
+  |   f:          8416832         19772160  4.2BSD   2048 16384 12960 # /usr
+  |   g:          2097152         28188992  4.2BSD   2048 16384 12960 # /usr/X11R6
+  |   h:         10114432         30286144  4.2BSD   2048 16384 12960 # /usr/local
+  |   i:           532480               64   MSDOS                    
+  |   j:          5263264         40400576  4.2BSD   2048 16384 12960 # /usr/src
+  |   k:         18915136         45663840  4.2BSD   2048 16384 12960 # /usr/obj
+  |   l:         19307040         64578976  4.2BSD   2048 16384 12960 # /home
+  | --- installed packages: 0
+  | --- /etc/mk.conf
+  | cat: /etc/mk.conf: No such file or directory
+  | === guest-disk end 0
+

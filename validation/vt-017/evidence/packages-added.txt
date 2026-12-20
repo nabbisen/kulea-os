@@ -1,0 +1,51 @@
+Package files that VT-017 added to the local copy (H-003-05, WP-1, item 3)
+Before the first stage the local copy held 258 package files; now 300.
+Each file was added by 22-packages.sh missing after a guest asked for it; the check on
+the host is signify -C against the signed list, repeated here. The host does not unpack
+a package; the guests verify them with pkg_add(1).
+
+package file	size in bytes	SHA-256	result
+anthy-9100hp3.tgz	7532255	a6db918119a421515d4d723aa3d97cc66bd0e4985c35b6bb1354c7290220ee78	checksum agrees with the signed list
+appstream-1.2.0.tgz	6159664	6dc7366ba5e1ca7a8a70e3da13419b99bb6c886b0823ea9adff2207bd667002a	checksum agrees with the signed list
+bash-5.3.20.tgz	3436068	296a046320bfb1bbf05f21d4b076804e1d6a95a2d7b58b1c8c09bca34daa1b03	checksum agrees with the signed list
+cargo-generate-vendor-1.1.tgz	2264	203a56a59a8e907e5f77ec73c4398e45b3dd226318a4441e03f3bb0ef99da9c1	checksum agrees with the signed list
+cgif-0.3.2.tgz	13030	31b50da259eeb6813d54d9cec4e03b67dd1b46e6e2351ca789a71a581ffa4c3d	checksum agrees with the signed list
+dotconf-1.3p0.tgz	46197	312160b2573ced0dacd70d7fc16c066ecb084da8635dc7ecd6f9a5dd83584642	checksum agrees with the signed list
+espeak-1.52.0.tgz	13581746	f9c06f627b3dfab1054a8bc77d3978a345c443138445d8113f610db6e0476146	checksum agrees with the signed list
+fcitx-5.1.11p1.tgz	10235558	c1fc62a028a3d18fcc06832b5bbec09082c9a32a33571f09c090e4008e929df6	checksum agrees with the signed list
+fcitx-anthy-5.1.5p1.tgz	259928	d4faa032c300e7f665792a0f173adabb543e6b5a04e253428a04ef89f9c15ab2	checksum agrees with the signed list
+fcitx-gtk-5.1.3p1.tgz	226753	f516f0015e3ff9f0aa233b26084315d392a4fbcc092e500199effac68c0daa76	checksum agrees with the signed list
+geoclue2-2.8.2p0.tgz	243177	822f660df7fbf922ee732a06b151f19167d4381e3469aa7bebf6125b6058e03c	checksum agrees with the signed list
+highway-1.4.0p0.tgz	2525018	c99bb616dec30a2ebc9b31acc0f75d3cba42eab052589b88536984efb6acd27c	checksum agrees with the signed list
+hyphen-2.8.8p0.tgz	67003	94aa1b2ce92c3e6aa0d35f9128dfe6cffb34d451d80c534a345dbbabb76b79cf	checksum agrees with the signed list
+ibus-1.5.34.tgz	13088390	8eeadc3fab3684fd165033d2d1218e37bf1079b0e3a3fc25aa255d37c2b55661	checksum agrees with the signed list
+ibus-anthy-1.5.17.tgz	1492980	c8761f611717bc0df38cd6f6a6ce14df76b0fa6f6dfcd496f635d48e4debdb13	checksum agrees with the signed list
+ibus-gtk4-1.5.34.tgz	21771	e100eb954b8f4e675a4beae2739f5b19d1d08861cf1acab8fbf4d019a4aea55d	checksum agrees with the signed list
+json-c-0.19.tgz	124786	ea3f6d2b35dcb14715729f289be5e1288920d0cd3e5cf799590478aecab37a2c	checksum agrees with the signed list
+libadwaita-1.9.4v0.tgz	1284893	15ec99426438d38c5321cea1919017c2af41a004efe4cc00056dc261ac80a06d	checksum agrees with the signed list
+libao-1.2.0p2.tgz	69120	c3aa3f779599bb66962797be5a55cf74b25c770b2e8b595647c82b5f931a6afd	checksum agrees with the signed list
+libavif-1.4.0p0.tgz	644249	fc495129605a58d94c31e3544bfa03ff1957fc701ed85d448a625aa4c1b93f7d	checksum agrees with the signed list
+libfyaml-0.9.6p0.tgz	1056258	5ae0873dc76a105c9501b7f750020adfe0aa1d21736096925b61e77ce70b9ea0	checksum agrees with the signed list
+libimagequant-2.18.0.tgz	150079	c006d1c7736fd2d47961ac520d8d1e3180e1947dc1667546429ccd74a490bfde	checksum agrees with the signed list
+libjxl-0.12.0.tgz	4066132	cd961d3f90ac4ef15a70f6608e9ffa2013fde19b8c55cd13c935736d73a1d259	checksum agrees with the signed list
+libstemmer-2.2.0.tgz	406850	f295cd7eeced9763b68ebd438070eb0e8b739128b2214ea45ffcdde2801c404a	checksum agrees with the signed list
+libuv-1.52.1p0.tgz	564607	0bcd6ebee973eecd573c601bc7120db64c4e907fdceb00b23b373d93ae069728	checksum agrees with the signed list
+libvips-8.18.6.tgz	4092672	fd2fc728a717c234b26a5f6e7bcfb39ddeff217c5d462ceedbfb1c19bfc7796e	checksum agrees with the signed list
+libxmlb-0.3.29.tgz	318551	2e6439188f80fcf83cffb571f42057a6a4b1d698c802a3f5428e13497d19dce5	checksum agrees with the signed list
+orca-50.2.tgz	6021844	e88a463605f3b3462a5afbbc485f0a5904a220528f264bc03c6b5f5f9cf9421c	checksum agrees with the signed list
+pcaudiolib-1.3.tgz	16487	d9b59c0e81a2bff3259c1582f61a220b80ff1cf9fa0f49dec00af961a81497ff	checksum agrees with the signed list
+pulseaudio-17.0p4.tgz	2483965	bb7f65a7657d9a54c754b9c5b455de39258289f106c6e9639099500081989f95	checksum agrees with the signed list
+py3-dasbus-1.7.tgz	132162	eaade21a9cd0bf4f1149d5826c74a7ca1ca6c4e5a901abfbca218ec549008a31	checksum agrees with the signed list
+py3-psutil-7.2.2p0.tgz	421624	7ab3b012b444b25a800a3799fb14ab410950f216dbf6b4d7d8c6f523e3ed6b5c	checksum agrees with the signed list
+py3-setproctitle-1.3.7.tgz	15220	02f04a80e80c176c4b14c8971c4caefcc75e75b764afd3e240b669de58c6d297	checksum agrees with the signed list
+py3-xdg-0.28p5.tgz	177190	8c519310067b3483a744dff398569dada7031c3f070ee2586231a68d86ed1aa0	checksum agrees with the signed list
+rust-1.98.1.tgz	138946291	4945dcb7cb0ab940bc125505019983a79547278f329bfe27bfcddb93b981e185	checksum agrees with the signed list
+speech-dispatcher-0.12.1p0.tgz	5776305	a5342e5ded80810cb87f2196cbf8acbcc3f8e490dab79a1a7299c22f3a0d4847	checksum agrees with the signed list
+tdb-1.4.15.tgz	76630	afea93adedd0258714969286a29901404c0768d512f146d9fc05f3d27dba548b	checksum agrees with the signed list
+webkitgtk60-2.54.0p0.tgz	60358584	2c88217e2a3ed6a4e0652610662a55cb7eaae8dbd83254a62925755836afa1fd	checksum agrees with the signed list
+woff2-1.0.2p1.tgz	78703	2bbd512c4773ede580899b00ca1a117a1d01a02dee5f7d8225802c900a8a7bd8	checksum agrees with the signed list
+xcb-imdkit-1.0.9p2.tgz	463295	87944a6bd3f34e3ca8f4b3fc9a166afb042a131d5d2599c76e2c997dd7152b4e	checksum agrees with the signed list
+yelp-49.2.tgz	1064810	b4f04ccfac8aa51455fc1fd1fee0e8fd2d2af985a9c391a949699c8d2d2f62ae	checksum agrees with the signed list
+yelp-xsl-49.0.tgz	249102	c4f27f7cb97e358d9cade899e30eb4bd4d11805e6ad8810379fa306ab3292754	checksum agrees with the signed list
+
+package files added: 42; total size in bytes: 287992211

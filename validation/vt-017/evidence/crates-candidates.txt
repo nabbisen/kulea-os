@@ -1,0 +1,112 @@
+VT-017, WP-1: the crates that the dependencies of gtk4, pledge, and unveil can reach
+Crates of gtk4 and its dependencies: the distinfo file of multimedia/pipewire/helvum
+Crates pledge and unveil: the distinfo file of security/pizauth
+Archives: https://ftp.openbsd.org/pub/OpenBSD/distfiles/cargo/
+Each archive agrees with the size and the SHA-256 of its distinfo file.
+This list is a superset: the lock file of the build host decides (crates.txt).
+
+Crates that both lists name: 43; with different versions: 2
+  differs: nix multimedia/pipewire/helvum 0.30.1, security/pizauth 0.31.2
+  differs: nom multimedia/pipewire/helvum 8.0.0, security/pizauth 7.1.3
+
+name	version	size	distinfo file
+anstyle	1.0.14	17787	multimedia/pipewire/helvum/distinfo
+autocfg	1.5.0	18729	multimedia/pipewire/helvum/distinfo
+bitflags	2.11.1	49082	multimedia/pipewire/helvum/distinfo
+cairo-rs	0.22.0	58860	multimedia/pipewire/helvum/distinfo
+cairo-sys-rs	0.22.0	14532	multimedia/pipewire/helvum/distinfo
+cfg-expr	0.20.7	45355	multimedia/pipewire/helvum/distinfo
+equivalent	1.0.2	7419	multimedia/pipewire/helvum/distinfo
+field-offset	0.3.6	10032	multimedia/pipewire/helvum/distinfo
+futures-channel	0.3.32	33213	multimedia/pipewire/helvum/distinfo
+futures-core	0.3.32	14684	multimedia/pipewire/helvum/distinfo
+futures-executor	0.3.32	18581	multimedia/pipewire/helvum/distinfo
+futures-io	0.3.32	9191	multimedia/pipewire/helvum/distinfo
+futures-macro	0.3.32	11929	multimedia/pipewire/helvum/distinfo
+futures-task	0.3.32	11377	multimedia/pipewire/helvum/distinfo
+futures-util	0.3.32	168797	multimedia/pipewire/helvum/distinfo
+gdk-pixbuf	0.22.0	21521	multimedia/pipewire/helvum/distinfo
+gdk-pixbuf-sys	0.22.0	14920	multimedia/pipewire/helvum/distinfo
+gdk4	0.11.2	103550	multimedia/pipewire/helvum/distinfo
+gdk4-sys	0.11.2	78187	multimedia/pipewire/helvum/distinfo
+gio	0.22.6	250780	multimedia/pipewire/helvum/distinfo
+gio-sys	0.22.0	85197	multimedia/pipewire/helvum/distinfo
+glib	0.22.7	304320	multimedia/pipewire/helvum/distinfo
+glib-macros	0.22.6	71919	multimedia/pipewire/helvum/distinfo
+glib-sys	0.22.6	68258	multimedia/pipewire/helvum/distinfo
+gobject-sys	0.22.6	23697	multimedia/pipewire/helvum/distinfo
+graphene-rs	0.22.0	21694	multimedia/pipewire/helvum/distinfo
+graphene-sys	0.22.0	16500	multimedia/pipewire/helvum/distinfo
+gsk4	0.11.1	42069	multimedia/pipewire/helvum/distinfo
+gsk4-sys	0.11.1	22836	multimedia/pipewire/helvum/distinfo
+gtk4	0.11.3	499702	multimedia/pipewire/helvum/distinfo
+gtk4-macros	0.11.0	19520	multimedia/pipewire/helvum/distinfo
+gtk4-sys	0.11.3	120858	multimedia/pipewire/helvum/distinfo
+hashbrown	0.17.0	154597	multimedia/pipewire/helvum/distinfo
+heck	0.5.0	11517	multimedia/pipewire/helvum/distinfo
+indexmap	2.14.0	104085	multimedia/pipewire/helvum/distinfo
+libc	0.2.186	821883	multimedia/pipewire/helvum/distinfo
+log	0.4.29	51515	multimedia/pipewire/helvum/distinfo
+memchr	2.8.0	97780	multimedia/pipewire/helvum/distinfo
+memoffset	0.9.1	9032	multimedia/pipewire/helvum/distinfo
+pango	0.22.6	50094	multimedia/pipewire/helvum/distinfo
+pango-sys	0.22.0	29706	multimedia/pipewire/helvum/distinfo
+pin-project-lite	0.2.17	31034	multimedia/pipewire/helvum/distinfo
+pkg-config	0.3.33	21590	multimedia/pipewire/helvum/distinfo
+pledge	0.4.2	4779	security/pizauth/distinfo
+proc-macro-crate	3.5.0	12709	multimedia/pipewire/helvum/distinfo
+proc-macro2	1.0.106	59765	multimedia/pipewire/helvum/distinfo
+quote	1.0.45	31564	multimedia/pipewire/helvum/distinfo
+rustc_version	0.4.1	12245	multimedia/pipewire/helvum/distinfo
+semver	1.0.28	33064	multimedia/pipewire/helvum/distinfo
+serde_core	1.0.228	63111	multimedia/pipewire/helvum/distinfo
+serde_derive	1.0.228	59605	multimedia/pipewire/helvum/distinfo
+serde_spanned	1.1.1	11025	multimedia/pipewire/helvum/distinfo
+slab	0.4.12	19080	multimedia/pipewire/helvum/distinfo
+smallvec	1.15.1	38116	multimedia/pipewire/helvum/distinfo
+syn	2.0.117	306011	multimedia/pipewire/helvum/distinfo
+system-deps	7.0.8	30092	multimedia/pipewire/helvum/distinfo
+target-lexicon	0.13.3	28498	multimedia/pipewire/helvum/distinfo
+toml	1.1.2+spec-1.1.0	56327	multimedia/pipewire/helvum/distinfo
+toml_datetime	1.1.1+spec-1.1.0	17982	multimedia/pipewire/helvum/distinfo
+toml_edit	0.25.11+spec-1.1.0	68598	multimedia/pipewire/helvum/distinfo
+toml_parser	1.1.2+spec-1.1.0	35485	multimedia/pipewire/helvum/distinfo
+toml_writer	1.1.1+spec-1.1.0	18841	multimedia/pipewire/helvum/distinfo
+unicode-ident	1.0.24	49298	multimedia/pipewire/helvum/distinfo
+unveil	0.3.2	7280	security/pizauth/distinfo
+version-compare	0.2.1	14245	multimedia/pipewire/helvum/distinfo
+windows-link	0.2.1	6133	multimedia/pipewire/helvum/distinfo
+windows-sys	0.61.2	2517186	multimedia/pipewire/helvum/distinfo
+winnow	1.0.2	188047	multimedia/pipewire/helvum/distinfo
+
+crates: 68; size in bytes: 7327015
+
+optional dependencies that no list records, left out (used only when a feature turns them on):
+  allocator-api2 (of hashbrown)
+  anstream (of toml, toml_edit, toml_parser, winnow)
+  arbitrary (of bitflags, indexmap, smallvec)
+  bincode (of smallvec)
+  borsh (of indexmap)
+  bytemuck (of bitflags)
+  foldhash (of hashbrown, toml)
+  freetype-rs (of cairo-rs)
+  futures (of futures-util)
+  futures-sink (of futures-channel, futures-util)
+  gl (of gdk4)
+  is_terminal_polyfill (of winnow)
+  malloc_size_of (of smallvec)
+  portable-atomic (of futures-core)
+  quick-xml (of gtk4-macros)
+  quickcheck (of indexmap)
+  rayon (of hashbrown, indexmap)
+  rustc-std-workspace-alloc (of hashbrown)
+  rustc-std-workspace-core (of hashbrown, libc, memchr)
+  serde (of hashbrown, indexmap, semver, slab, smallvec, target-lexicon)
+  spin (of futures-util)
+  sval (of indexmap, log)
+  sval_ref (of log)
+  terminal_size (of winnow)
+  tokio-io (of futures-util)
+  unty (of smallvec)
+  value-bag (of log)
+  x11-dl (of cairo-sys-rs)

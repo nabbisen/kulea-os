@@ -1,0 +1,109 @@
+Stage packages of the guest vt017-g (VT-017, H-003-05)
+
+=== vt017-g-packages-1
+  | === job-packages-g begin
+  | --- installed package count before: 237
+  | --- /etc/installurl
+  | http://10.0.2.100/pub/OpenBSD
+  | --- round 1: pkg_add -v -I orca speech-dispatcher ibus ibus-gtk4 ibus-anthy fcitx fcitx-gtk fcitx-anthy
+  | --- exit status of pkg_add: 1
+  | RIGSIGNAL test need-packages-1
+  | ack of the host: need-packages-1 (after 4 s): added
+  | --- round 2: pkg_add -v -I orca speech-dispatcher ibus ibus-gtk4 ibus-anthy fcitx fcitx-gtk fcitx-anthy
+  | Can't install orca-50.2: can't resolve py3-dasbus-1.7,yelp-49.2,py3-setproctitle-1.3.7,py3-psutil-7.2.2p0
+  | Can't install speech-dispatcher-0.12.1p0: can't resolve libao-1.2.0p2,dotconf-1.3p0,py3-xdg-0.28p5,espeak-1.52.0
+  | Can't install ibus-anthy-1.5.17: can't resolve anthy-9100hp3
+  | Can't install fcitx-5.1.11p1: can't resolve bash-5.3.20,libuv-1.52.1p0,xcb-imdkit-1.0.9p2,json-c-0.19
+  | Can't install fcitx-5.1.11p1: can't resolve json-c-0.19,bash-5.3.20,xcb-imdkit-1.0.9p2,libuv-1.52.1p0
+  | Can't install fcitx-gtk-5.1.3p1: can't resolve fcitx-5.1.11p1
+  | Can't install fcitx-anthy-5.1.5p1: can't resolve anthy-9100hp3,fcitx-5.1.11p1
+  | --- exit status of pkg_add: 1
+  | RIGSIGNAL test need-packages-2
+  | ack of the host: need-packages-2 (after 5 s): added
+  | --- round 3: pkg_add -v -I orca speech-dispatcher ibus ibus-gtk4 ibus-anthy fcitx fcitx-gtk fcitx-anthy
+  | Can't install yelp-49.2: can't resolve libadwaita-1.9.4v0,webkitgtk60-2.54.0p0,yelp-xsl-49.0
+  | Can't install orca-50.2: can't resolve yelp-49.2
+  | Can't install espeak-1.52.0: can't resolve pcaudiolib-1.3
+  | Can't install speech-dispatcher-0.12.1p0: can't resolve espeak-1.52.0
+  | (ibus write-cache:63191): IBUS-WARNING **: 22:21:54.183: Engines exec:/usr/local/libexec/ibus-engine-anthy --xml is failed: 
+  | --- exit status of pkg_add: 1
+  | RIGSIGNAL test need-packages-3
+  | ack of the host: need-packages-3 (after 4 s): added
+  | --- round 4: pkg_add -v -I orca speech-dispatcher ibus ibus-gtk4 ibus-anthy fcitx fcitx-gtk fcitx-anthy
+  | Can't install libadwaita-1.9.4v0: can't resolve appstream-1.2.0
+  | Can't install webkitgtk60-2.54.0p0: can't resolve geoclue2-2.8.2p0,woff2-1.0.2p1,libavif-1.4.0p0,hyphen-2.8.8p0,libjxl-0.12.0
+  | Can't install yelp-49.2: can't resolve webkitgtk60-2.54.0p0,libadwaita-1.9.4v0
+  | Can't install orca-50.2: can't resolve yelp-49.2
+  | Can't install pcaudiolib-1.3: can't resolve pulseaudio-17.0p4
+  | Can't install espeak-1.52.0: can't resolve pcaudiolib-1.3
+  | Can't install speech-dispatcher-0.12.1p0: can't resolve espeak-1.52.0
+  | --- exit status of pkg_add: 1
+  | RIGSIGNAL test need-packages-4
+  | ack of the host: need-packages-4 (after 3 s): added
+  | --- round 5: pkg_add -v -I orca speech-dispatcher ibus ibus-gtk4 ibus-anthy fcitx fcitx-gtk fcitx-anthy
+  | Can't install libjxl-0.12.0: can't resolve highway-1.4.0p0
+  | Can't install webkitgtk60-2.54.0p0: can't resolve libjxl-0.12.0
+  | Can't install appstream-1.2.0: can't resolve libxmlb-0.3.29,libvips-8.18.6,libstemmer-2.2.0,libfyaml-0.9.6p0
+  | Can't install libadwaita-1.9.4v0: can't resolve appstream-1.2.0
+  | Can't install yelp-49.2: can't resolve webkitgtk60-2.54.0p0,libadwaita-1.9.4v0
+  | Can't install orca-50.2: can't resolve yelp-49.2
+  | Can't install pulseaudio-17.0p4: can't resolve tdb-1.4.15
+  | Can't install pcaudiolib-1.3: can't resolve pulseaudio-17.0p4
+  | Can't install espeak-1.52.0: can't resolve pcaudiolib-1.3
+  | Can't install speech-dispatcher-0.12.1p0: can't resolve espeak-1.52.0
+  | --- exit status of pkg_add: 1
+  | RIGSIGNAL test need-packages-5
+  | ack of the host: need-packages-5 (after 3 s): added
+  | --- round 6: pkg_add -v -I orca speech-dispatcher ibus ibus-gtk4 ibus-anthy fcitx fcitx-gtk fcitx-anthy
+  | Can't install libvips-8.18.6: can't resolve libimagequant-2.18.0,cgif-0.3.2
+  | Can't install appstream-1.2.0: can't resolve libvips-8.18.6
+  | Can't install libadwaita-1.9.4v0: can't resolve appstream-1.2.0
+  | Can't install yelp-49.2: can't resolve libadwaita-1.9.4v0
+  | Can't install orca-50.2: can't resolve yelp-49.2
+  | useradd: Warning: home directory `/var/run/pulse' doesn't exist, and -m was not specified
+  | --- exit status of pkg_add: 1
+  | RIGSIGNAL test need-packages-6
+  | ack of the host: need-packages-6 (after 1 s): added
+  | --- round 7: pkg_add -v -I orca speech-dispatcher ibus ibus-gtk4 ibus-anthy fcitx fcitx-gtk fcitx-anthy
+  | --- exit status of pkg_add: 0
+  | --- installed package count after: 281
+  | --- installed by request (pkg_info -mz)
+  | fcitx--
+  | fcitx-anthy--
+  | fcitx-gtk--
+  | firefox-esr--
+  | ibus--
+  | ibus-anthy--
+  | ibus-gtk4--
+  | mousepad--
+  | mpv--
+  | orca--
+  | parole--
+  | py3-atspi--
+  | quirks--
+  | speech-dispatcher--
+  | vlc--
+  | xfce--
+  | xfce4-power-manager--
+  | xfce4-xkb--
+  | --- df -k
+  | Filesystem  1K-blocks      Used     Avail Capacity  Mounted on
+  | /dev/sd0a     1009422    133936    825016    14%    /
+  | /dev/sd0l     9347374       524   8879482     1%    /home
+  | /dev/sd0d     2189102        44   2079604     1%    /tmp
+  | /dev/sd0f     4071582   1675776   2192228    44%    /usr
+  | /dev/sd0g     1009422    276712    682240    29%    /usr/X11R6
+  | /dev/sd0h     4894334   2958386   1691232    64%    /usr/local
+  | /dev/sd0k     9157934         2   8700036     1%    /usr/obj
+  | /dev/sd0j     2546894         2   2419548     1%    /usr/src
+  | /dev/sd0e     3438766     19662   3247166     1%    /var
+  | === job-packages-g end 0
+  | RIGFILE out 8f4e9f2c3a68e47bbafbd11acd4985bab65e0e409b0248590f7edb4578739572 disk-use.txt
+  | RIGFILE out 9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa job-status
+  | RIGFILE out a31bb569b7129916326e1e7943e3ec4918257f0da45be28c14078f165cac4afc packages-after.txt
+  | RIGFILE out 1ec58deb5ea2df00b4c79fa0751a48e957624173c9a8b735bc8130358e4442ee packages-before.txt
+  | RIGFILE out 6b73bf8af0fcca05a9b4a5321ba05535a25c53432d3a700361af72e34ca14818 packages-requested.txt
+  | archive of the results written to /dev/rsd1c
+  | === job end 0
+  | RIGSIGNAL job-end 0
+

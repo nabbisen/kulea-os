@@ -1,0 +1,16 @@
+[package]
+name = "vt017-proto"
+version = "0.1.0"
+edition = "2021"
+description = "Prototype of the validation task VT-017: a small GTK 4 program"
+license = "Apache-2.0"
+publish = false
+
+[dependencies]
+# ADR-0007: GTK 4 through the binding gtk4-rs. The feature v4_14 holds the
+# announce call of the accessibility interface (AccessibleExt::announce).
+# No libadwaita. The names of the two crates of the sandbox are those of the
+# crates that the release tree records.
+gtk = { package = "gtk4", version = "0.11", features = ["v4_14"] }
+pledge = "0.4"
+unveil = "0.3"

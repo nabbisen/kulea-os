@@ -1,0 +1,93 @@
+Stage disk of the guest vt017-g (VT-017, H-003-05)
+
+=== vt017-g-disk-1
+  | === job-disk begin
+  | --- df -k
+  | Filesystem  1K-blocks      Used     Avail Capacity  Mounted on
+  | /dev/sd0a     1009422    101264    857688    11%    /
+  | /dev/sd0l     9347374       524   8879482     1%    /home
+  | /dev/sd0d     2189102        30   2079618     1%    /tmp
+  | /dev/sd0f     4071582   1918562   1949442    50%    /usr
+  | /dev/sd0g     1009422    276712    682240    29%    /usr/X11R6
+  | /dev/sd0h     4894334   2958386   1691232    64%    /usr/local
+  | /dev/sd0k     9157934         2   8700036     1%    /usr/obj
+  | /dev/sd0j     2546894         2   2419548     1%    /usr/src
+  | /dev/sd0e     3438766     19612   3247216     1%    /var
+  | --- disklabel sd0
+  | # /dev/rsd0c:
+  | type: SCSI
+  | disk: SCSI disk
+  | label: Block Device    
+  | duid: c2a570b48af14701
+  | flags:
+  | bytes/sector: 512
+  | sectors/track: 63
+  | tracks/cylinder: 255
+  | sectors/cylinder: 16065
+  | cylinders: 5221
+  | total sectors: 83886080
+  | boundstart: 532544
+  | boundend: 83886047
+  | 16 partitions:
+  | #                size           offset  fstype [fsize bsize   cpg]
+  |   a:          2097152           532544  4.2BSD   2048 16384 12960 # /
+  |   b:          5508700          2629696    swap                    # none
+  |   c:         83886080                0  unused                    
+  |   d:          4521632          8138400  4.2BSD   2048 16384 12960 # /tmp
+  |   e:          7112128         12660032  4.2BSD   2048 16384 12960 # /var
+  |   f:          8416832         19772160  4.2BSD   2048 16384 12960 # /usr
+  |   g:          2097152         28188992  4.2BSD   2048 16384 12960 # /usr/X11R6
+  |   h:         10114432         30286144  4.2BSD   2048 16384 12960 # /usr/local
+  |   i:           532480               64   MSDOS                    
+  |   j:          5263264         40400576  4.2BSD   2048 16384 12960 # /usr/src
+  |   k:         18915136         45663840  4.2BSD   2048 16384 12960 # /usr/obj
+  |   l:         19307040         64578976  4.2BSD   2048 16384 12960 # /home
+  | --- installed packages: 281
+  | --- fonts (fc-list: family only)
+  | Bitstream Charter
+  | Charter
+  | Clean
+  | ClearlyU
+  | ClearlyU Alternate Glyphs
+  | ClearlyU PUA
+  | Courier
+  | Courier 10 Pitch
+  | Cursor
+  | DejaVu Math TeX Gyre
+  | DejaVu Sans
+  | DejaVu Sans Mono
+  | DejaVu Sans,DejaVu Sans Condensed
+  | DejaVu Sans,DejaVu Sans Light
+  | DejaVu Serif
+  | DejaVu Serif,DejaVu Serif Condensed
+  | East Syriac Adiabene
+  | East Syriac Ctesiphon
+  | Estrangelo Antioch
+  | Estrangelo Edessa
+  | Estrangelo Midyat
+  | Estrangelo Nisibin
+  | Estrangelo Nisibin Outline
+  | Estrangelo Quenneshrin
+  | Estrangelo Talada
+  | Estrangelo TurAbdin
+  | Fixed
+  | Goha\-Tibeb Zemen
+  | Helvetica
+  | Lucida
+  | LucidaBright
+  | LucidaTypewriter
+  | Luxi Mono
+  | Luxi Sans
+  | Luxi Serif
+  | New Century Schoolbook
+  | Newspaper
+  | Serto Batnan
+  | Serto Jerusalem
+  | Serto Jerusalem Outline
+  | === job-disk end 0
+  | RIGFILE out ddcfa3845baab9f4076d2a81c42424ad492eb6076d136367eb70633f63219790 df.txt
+  | RIGFILE out 9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa job-status
+  | archive of the results written to /dev/rsd1c
+  | === job end 0
+  | RIGSIGNAL job-end 0
+
