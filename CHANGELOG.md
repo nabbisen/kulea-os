@@ -8,6 +8,16 @@ The versions 0.2.0 to 0.8.0 were published under the numbers 1.0.0 to 1.0.6 of t
 
 ## Versions
 
+### 0.12.0 (2026-12-21)
+
+Changes after validation task VT-014, which examined the login class and the resource limits of a session in a guest of the test rig (`validation/vt-014/record.md`). They are made under RFC 003, section 14, with the approval of the project owner. No requirement and no decision is changed. ADR-0028 stays Proposed: gate G1 decides it.
+
+- KOS-SEC-03 (1.0.3), section 2.2: the limits of the class `kulea`. They are the values of the class `default` for the data size and the open files, and 192 and 384 processes. The number of processes is the limit that a heavier use of the browser approaches first, and its value rests on a factor that is a judgment. The same section no longer says that VT-013 decides between the two variants of the session: that choice is made at gate G1, as version 0.10.0 states elsewhere.
+- KOS-ARC-04 (1.0.6), section 4.3: the limits and the file creation mask of the class reach a session of the display manager; the environment of the class does not. Section 10: a resource limit that a program reaches is not reported to the user.
+- KOS-ARC-02 (1.0.4), DEV-03, and KOS-SEC-02 (1.0.1), section 4.2: what VT-014 observed of the class file.
+- ADR-0011, ADR-0028: the header records the result.
+- `ROADMAP.md`: the position of the project.
+
 ### 0.11.0 (2026-12-19)
 
 The documentation is published as a book, and its consistency checks are in the repository (RFC 004, backlog item BL-004). No requirement and no decision is changed.

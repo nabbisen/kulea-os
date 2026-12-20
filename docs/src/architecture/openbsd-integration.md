@@ -3,9 +3,9 @@
 | Field | Value |
 |---|---|
 | Document ID | KOS-ARC-02 |
-| Version | 1.0.3 |
+| Version | 1.0.4 |
 | Status | Approved by the project owner on 2026-12-08 |
-| Date | 2026-12-12 |
+| Date | 2026-12-21 |
 
 ## 1. Purpose
 
@@ -154,7 +154,7 @@ A deviation is a file of the base system whose installed content differs from th
 |---|---|---|---|---|---|
 | DEV-01 | `/etc/pf.conf` | Content replaced by the kulea default ruleset. | The shipped ruleset passes inbound connections ([S-SRC-PF-CONF]). O-3 and ADR-0015 require that unsolicited inbound traffic is blocked. `pf.conf(5)` is the only file from which the start script loads the ruleset ([S-SRC-RC]). | ADR-0015 | The ruleset loads without error, and the inbound and outbound probes of VT-024 give the specified results. |
 | DEV-02 | `/etc/rc.conf.local` | Service settings written with `rcctl(8)` at installation: the default service set of KOS-ARC-07 and the flags of `xenodm(1)`. | The file is the place that the baseline release documents for local service settings, and `rcctl(8)` is its documented editor ([S-MAN-RC-CONF], [S-MAN-RCCTL]). The installation script writes the same file for its own questions ([S-SRC-INSTALL-SUB]). | ADR-0015 | `rcctl ls on` equals the specified default service set, and `rcctl get xenodm flags` equals the specified value. |
-| DEV-03 | `/etc/login.conf.d/kulea` | File added. It defines the login class `kulea`. | A class file in this directory takes precedence over the same class in `/etc/login.conf`, and the directory is part of the `base` set ([S-MAN-LOGIN-CONF], [S-SRC-LOGIN-CONF]). `/etc/login.conf` itself stays unchanged. | ADR-0028 | An account of class `kulea` receives the limits of the file, established by VT-014. `/etc/login.conf` is identical to the reference file. |
+| DEV-03 | `/etc/login.conf.d/kulea` | File added. It defines the login class `kulea`. | A class file in this directory takes precedence over the same class in `/etc/login.conf`, and the directory is part of the `base` set ([S-MAN-LOGIN-CONF], [S-SRC-LOGIN-CONF]). `/etc/login.conf` itself stays unchanged. VT-014 observed both: the file governs the session, and it decides when `/etc/login.conf` holds a class of the same name. | ADR-0028 | An account of class `kulea` receives the limits of the file ([KOS-SEC-03](../security/privilege-trust.md), section 2.2). `/etc/login.conf` is identical to the reference file. |
 | DEV-04 | `/etc/doas.conf` | File created with the rule `permit persist :wheel`. | The baseline release installs no `doas.conf` and ships an example only ([S-SRC-ETC]). Administrators need a command-line path to root privilege because the root password is disabled (DEV-08). | ADR-0028 | The file contains exactly the specified rule, an administrator obtains root privilege with `doas(1)` after authentication, and a standard account does not. |
 | DEV-05 | `/etc/signify/kulea-NN-pkg.pub`, `/etc/signify/kulea-NN-media.pub` | Files added for the current release series and for the series that follows. | `pkg_add(1)` verifies packages against the keys of this directory, and `signify(1)` looks for keys there ([S-SRC-PKG-ADD], [S-MAN-SIGNIFY]). | ADR-0020 | The key files equal the published keys of the release series. A kulea package with a valid signature installs, and one altered by one byte is rejected. |
 | DEV-06 | `/etc/apm/suspend`, `/etc/apm/hibernate`, `/etc/apm/resume` | Hook scripts added. Subject to VT-013. | `apmd(8)` runs these files when they exist and are executable. The directory does not exist in the file sets ([S-MAN-APMD]). The hooks lock the session before the system suspends or hibernates and repeat the lock request after resume (KOS-ARC-04, section 5.2). | ADR-0008 | On every path that suspends or hibernates the system, the session is locked before the system sleeps, established by VT-013. |

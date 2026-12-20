@@ -9,6 +9,7 @@
 | Decision owner | Project owner |
 | Evidence class | Validation pending |
 | Decision gate | G1 |
+| Result of VT-014 | 2026-12-20, on OpenBSD 8.0 in a guest of the test rig (record of VT-014). Section 8, item 6: shown, also for the fallback session. The session receives the limits and the file creation mask of the class, and of its environment only the variables that the configuration of the display manager exports. |
 | Result of VT-015 | 2026-12-15, on OpenBSD 8.0 in a guest of the test rig (record of VT-015). Section 8, items 1 to 3: shown. The default files under `/etc/X11/xenodm` keep the checksums of the file set. Item 1 on a Tier 1 reference machine is not observable in the rig. No result contradicts a fact of section 1. |
 
 ## 1. Context

@@ -7,7 +7,7 @@
 | Date | 2026-12-19 to 2026-12-20. The clock of the guest reads UTC. |
 | Baseline release | OpenBSD 8.0, amd64, as released. No patch is applied. `/etc/login.conf` of the guest is the file of the release in every run (section 3). |
 | Carried out by | The developer role |
-| State | Complete (Parts 1 to 4): the guest, the content and the statement of the workload, the rows C-1 to C-5, W-1 to W-6, K-1, the proposal for the class, and the proposed consequences. |
+| State | Complete (Parts 1 to 4): the guest, the content and the statement of the workload, the rows C-1 to C-5, W-1 to W-6, K-1, the proposal for the class, and the proposed consequences. Reviewed and accepted on 2026-12-21; the decisions are in section 19. |
 | Result | C-1 to C-5 are Shown: a class file in `/etc/login.conf.d` governs the limits of a session that `xenodm(1)` starts, of the fallback session, of a program that a start entry of the session runs, and of a sign-in on the text console, and the class takes its authentication styles and password hashing from `default`. Section 7 holds two findings that the rows do not ask for. W-1 to W-3 and K-1 are Shown: the workload runs to its end with `default` and with `staff` without reaching a limit; the highest readings (a Firefox process with 487,388 to 499,240 kB of data size, 48 processes, a highest descriptor number of 97 to 100) are a third of the limits of `default` at most, and the kernel counters are at most 16 % of their bounds. The proposal for the class is in section 12 (processes 192 and 384 after W-6; data size and open files as `default`). W-4 and W-5 (sections 13 and 14): the workload with the proposed class ran to its end in three runs without reaching a limit; with a data size limit of 448M, just below the peak, the browser stopped (the user was shown "Video can't be played because the file is corrupt" and then no browser window and no message), and with an open-files limit of 96 the browser did not start (no window, no message). |
 
 ## 1. Question
@@ -386,3 +386,21 @@ The data size and the open files: nothing. The highest data size of one process 
 ## 18. Files
 
 `10-content.py` (generator), `20-guest.py` (guest and stages), `30-rows.py` with `job-class.sh`, `t-limits.sh`, `t-auth.sh`, `limits.sh` (rows C), `classes/` (the class files), `50-workload.py` with `job-workload.sh`, `t-workload.sh`, `readings.sh`, `firefox-user.js`, `window-buttons.json` (the workload), `60-analyse.py` (the peaks), `classes/` (the class files), `evidence/` (output of the runs; `40-evidence.py` copies it from the work area).
+
+## 19. Decisions
+
+Decided by the architecture role and approved by the project owner with version 0.12.0 of the project (`CHANGELOG.md`). The numbers are those of section 15. ADR-0028 stays Proposed; gate G1 decides it.
+
+| Consequence | Decision |
+|---|---|
+| 1, 8, 9 (the values of the class, the factor, the processes) | KOS-SEC-03, section 2.2: the class has the data size and the open files of `default`, and 192 and 384 processes (sections 12 and 16.4). The factor three is taken as proposed and is named a judgment in the document. The values are reviewed with the selection of the default applications (VT-020) and at every adoption of a baseline release. The header of ADR-0028. |
+| 2 (a reached limit is not shown to the user) | KOS-ARC-04, section 10: stated as a limitation. No mechanism is designed. Whether the product tells a user that a program reached a limit is an open question for gate G1. |
+| 3 (the class carries limits only) | KOS-ARC-04, section 4.3: the statement that the user context sets the environment of the session is corrected, and an environment for the session comes from the session start file of the profile. KOS-SEC-02, section 4.2. The longer `exportList` is not used. |
+| 4 (the stack) | KOS-SEC-03, section 2.2: the class sets no stack size. |
+| 5 (the kernel bounds) | No change. No bound is near. |
+| 6 (the installer assigns `staff`) | No change of the design: ADR-0028, section 6, rule 6, and section 8, item 3, already state the change of the class by the site script and its acceptance test. The header of ADR-0028 names the observation. |
+| 7 (memory, for VT-004) | No change yet. The readings of section 10.3 are an input of VT-004, which sets the minimum sizes. |
+| Row C-3 | KOS-ARC-02, DEV-03: the precedence of the file is observed. |
+| Row W-6 | Accepted as the basis of the number of processes. The number of sites that a user opens is not bounded by this task; the estimate of section 16.2, item 4, is not entered in a document. |
+
+The file `classes/kulea-proposed` stays as the class of the runs W-4, with 160 and 320 processes. The class of the design has 192 and 384.

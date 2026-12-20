@@ -3,9 +3,9 @@
 | Field | Value |
 |---|---|
 | Document ID | KOS-SEC-03 |
-| Version | 1.0.2 |
+| Version | 1.0.3 |
 | Status | Approved by the project owner on 2026-12-08 |
-| Date | 2026-12-15 |
+| Date | 2026-12-21 |
 
 ## 1. Purpose
 
@@ -37,9 +37,9 @@ The threats that this model addresses are listed in [KOS-SEC-01](threat-model.md
 | Standard account | A group of its own with the same numeric identifier as the account | `_shutdown` in variant A of item 2 | `kulea` | Mode 0700 |
 
 1. The account created during installation is an administrator (FR-INS-010). Every account created later is a standard account until an administrator changes its role (OP-31).
-2. The session power design has two variants, between which VT-013 decides ([KOS-ARC-04](../architecture/desktop.md), section 5.1). In variant A, the preferred variant, every account created by the Installer or by Settings is a member of `_shutdown`. Membership permits an account to run `shutdown(8)`, which is the mechanism for the shut down and restart actions of the session menu (FR-DSK-003). The group is empty in the baseline release, and the program is installed set-user-ID root and executable by that group ([S-MAN-SHUTDOWN], [S-SRC-ETC]). In variant B no account is a member of `_shutdown`, the power actions are authorized by ConsoleKit2 and polkit, and OP-05 is not used.
+2. The session power design has two variants ([KOS-ARC-04](../architecture/desktop.md), section 5.1). VT-013 examined both, and the choice between them is made at gate G1. In variant A, the preferred variant, every account created by the Installer or by Settings is a member of `_shutdown`. Membership permits an account to run `shutdown(8)`, which is the mechanism for the shut down and restart actions of the session menu (FR-DSK-003). The group is empty in the baseline release, and the program is installed set-user-ID root and executable by that group ([S-MAN-SHUTDOWN], [S-SRC-ETC]). In variant B no account is a member of `_shutdown`, the power actions are authorized by ConsoleKit2 and polkit, and OP-05 is not used.
 3. No account is added to the group `operator`. That group has read access to the raw disk devices ([S-SRC-MAKEDEV]).
-4. The login class `kulea` is supplied as the file `/etc/login.conf.d/kulea` (DEV-03). Its resource limits are established by VT-014. It keeps the authentication styles and the password hashing of the default class of the baseline release ([S-MAN-LOGIN-CONF], [S-SRC-LOGIN-CONF]).
+4. The login class `kulea` is supplied as the file `/etc/login.conf.d/kulea` (DEV-03). It keeps the authentication styles and the password hashing of the default class of the baseline release ([S-MAN-LOGIN-CONF], [S-SRC-LOGIN-CONF]). VT-014 shows that the file governs a session of the display manager and a sign-in on the text console, and that it takes precedence over a class of the same name in `/etc/login.conf`. Its resource limits are those that VT-014 proposes from the reference workload: the data size of a process 1536 MB, and 512 open files with an upper value of 1024, which are the values of the class `default`; and 192 processes with an upper value of 384, where `default` has 128 and 256. The class sets no stack size and no environment. Under the workload the highest data size of one process was a third of the limit. The browser holds one process for each site, so the number of processes is the limit that a heavier use approaches first; the value is three times the highest reading, and that factor is a judgment, not a measurement (record of VT-014, sections 12 and 16). The values are reviewed with the selection of the default applications (VT-020) and at every adoption of a baseline release.
 5. The role of an account is read from the group database at the time of each request. No kulea OS component stores a copy of it (AR-3).
 
 ### 2.3 Paths to root

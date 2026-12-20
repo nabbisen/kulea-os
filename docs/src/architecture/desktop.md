@@ -3,9 +3,9 @@
 | Field | Value |
 |---|---|
 | Document ID | KOS-ARC-04 |
-| Version | 1.0.5 |
+| Version | 1.0.6 |
 | Status | Approved by the project owner on 2026-12-08 |
-| Date | 2026-12-19 |
+| Date | 2026-12-21 |
 
 ## 1. Purpose
 
@@ -226,11 +226,11 @@ The session record programs write and remove the record from which the Privilege
 
 ### 4.3 Authentication and session context
 
-`xenodm(1)` verifies the account name and password through BSD Authentication, with the authentication style of the login class of the account. It refuses an account whose shell is not listed in `/etc/shells`. It then applies the user context of the login class, which sets the resource limits, the environment, and the file creation mask, and runs the session script as the user ([S-XENOCARA-XENODM], [S-MAN-XENODM]). No PAM library takes part in sign-in.
+`xenodm(1)` verifies the account name and password through BSD Authentication, with the authentication style of the login class of the account. It refuses an account whose shell is not listed in `/etc/shells`. It then applies the user context of the login class and runs the session script as the user ([S-XENOCARA-XENODM], [S-MAN-XENODM]). The resource limits and the file creation mask of the class reach the session. Of the environment that the class sets, the session receives only the variables that the configuration of the display manager names for export (record of VT-014, section 7.1). No PAM library takes part in sign-in.
 
 The consequences for the design are:
 
-1. The login class `kulea` of ADR-0028 governs the resource limits of the graphical session. VT-014 confirms this for a class supplied in `/etc/login.conf.d`.
+1. The login class `kulea` of ADR-0028 governs the resource limits of the graphical session. VT-014 shows this for a class supplied in `/etc/login.conf.d`: in a session that `xenodm(1)` starts, in the fallback session, and in a program that a start entry of the session runs (record of VT-014, section 6). The class sets limits only. An environment for the session comes from the session start file of the profile.
 2. The default configuration file of the display manager exports the run-time directory variable that the user context sets ([S-XENOCARA-XENODM]). The kulea file keeps the entry.
 3. Direct sign-in of the root account is refused by the widget resource and, independently, by the disabled root password (ADR-0028).
 
@@ -511,6 +511,7 @@ The following limitations belong to the specified design. They are published in 
 11. **Graphics requirement of the alternative profile.** The niri profile does not operate on a display without kernel mode setting and hardware acceleration ([S-NIRI-WIKI]).
 12. **Wayland.** The default profile is an X11 session. The Wayland compositor of the Xfce project has preview releases and no OpenBSD port ([S-XFCE-WAYLAND-ROADMAP], [S-PORTS-TREE]). A change of the display path of the default profile is a new decision that replaces ADR-0009.
 13. **Speech in Japanese.** No packaged synthesizer speaks Japanese text that contains kanji ([S-ESPEAK-LANGS], [S-PORTS-A11Y]).
+14. **A resource limit that a program reaches is not reported to the user.** In VT-014 the browser, with a limit of the data size set below its use, showed a message that named a damaged video file, and ended some minutes later without a message. With a low limit of open files it did not appear at all. No message named a limit (record of VT-014, section 14). The limits of the class `kulea` are set with a margin above the measured use for this reason ([KOS-SEC-03](../security/privilege-trust.md), section 2.2). A user whose use exceeds them is not told the cause.
 
 <!-- source-links -->
 [S-CINNAMON-REPO]: ../reference/sources.md#s-cinnamon-repo

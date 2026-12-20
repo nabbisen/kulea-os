@@ -3,9 +3,9 @@
 | Field | Value |
 |---|---|
 | Document ID | KOS-SEC-02 |
-| Version | 1.0.0 |
+| Version | 1.0.1 |
 | Status | Approved by the project owner on 2026-12-08 |
-| Date | 2026-12-08 |
+| Date | 2026-12-21 |
 
 ## 1. Purpose
 
@@ -306,7 +306,7 @@ The design uses the security mechanisms that the baseline release provides and a
 | `softraid(4)` CRYPTO | A volume that encrypts every block of one chunk with AES in XTS mode with 256-bit keys. The volume key is protected with a key derived from the passphrase by `bcrypt_pbkdf(3)`, with a number of rounds that is set from the performance of the machine on which the passphrase is set ([S-MAN-SOFTRAID], [S-MAN-BIOCTL], [S-SRC-BIOCTL], [S-SRC-SOFTRAID]). | Disk encryption of the Installer (SCN-07). The hibernation image is written through the same volume. | The manual describes confidentiality of stored data. It describes no integrity protection and no redundancy. The boot loader and the EFI system partition are outside the volume. While the volume is attached, the key is in kernel memory. There is one passphrase and no recovery key. |
 | `pf(4)` | Packet filter with state tracking ([S-SRC-PF-CONF]). | Default ruleset (SCN-02). The rule for remote login is added and removed with the service (OP-20, OP-34). | It decides by addresses, protocols, ports, and state. It does not identify the program that opens a connection and does not examine content. |
 | BSD Authentication | The authentication framework of the base system. Authentication styles are separate programs, selected by the login class ([S-MAN-BSDAUTH], [S-SRC-LIBEXEC-LOGIN]). | Sign-in through `xenodm(1)`, the screen locker, `doas(1)`, and the Privileged Helper all verify passwords through it. | The default styles are password based. The non-interactive interface that a daemon uses does not work with challenge-response styles. The framework does not limit the rate of attempts; each caller does. |
-| Login classes | Resource limits, authentication styles, password hashing parameters, and environment for the accounts of a class ([S-MAN-LOGIN-CONF]). | The class `kulea` for all accounts (DEV-03). | A class sets limits on resources. It is not an access control mechanism. Its application to display manager sessions is established by VT-014. |
+| Login classes | Resource limits, authentication styles, password hashing parameters, and environment for the accounts of a class ([S-MAN-LOGIN-CONF]). | The class `kulea` for all accounts (DEV-03). | A class sets limits on resources. It is not an access control mechanism. VT-014 shows that the limits of a class apply to a session of the display manager. The environment of a class does not reach such a session. |
 | `signify(1)` | Signatures with one key per release and purpose. The keys of the following release are shipped with each release ([S-MAN-SIGNIFY], [S-SRC-SIGNIFY-KEYS]). | All verification of artifacts (SCN-03, SCN-04). The kulea keys are added to `/etc/signify` (DEV-05). | Keys have no expiry and no revocation. A signature identifies the key, not the quality of the content. `pkg_add(1)` does not bind a key to a repository or to package names ([S-SRC-PKG-ADD]). |
 | Mount options | `nodev` and `nosuid` on the filesystems to which the installation script assigns them ([S-MAN-MOUNT]). | Kept for the installed system. Applied to removable storage (SCN-18). | They concern device files and set-user-ID execution only. |
 | Security level | The startup script raises the security level to 1 ([S-SRC-RC], [S-MAN-SECURELEVEL]). | Kept. | It restricts a defined list of operations for root. It is not a boundary against a root process in general. |
