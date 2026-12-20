@@ -67,7 +67,9 @@ names=
 		i=$((i + 1))
 	done
 } >/etc/httpd.conf
-echo "127.0.0.1 $names" >>/etc/hosts
+# one line for each name: the resolver of the base system reads the address and at most nine
+# names from a line (MAXTOKEN 10 in lib/libc/asr/asr_private.h)
+for n in $names; do echo "127.0.0.1 $n" >>/etc/hosts; done
 echo "/etc/hosts after: $(sha256 /etc/hosts)"
 echo "--- /etc/httpd.conf (the first 8 lines of $(wc -l </etc/httpd.conf | tr -d ' '))"
 head -8 /etc/httpd.conf
@@ -78,7 +80,13 @@ echo "httpd processes: $(pgrep -x httpd | wc -l | tr -d ' '); listening: $(netst
 echo "the service answers (the first lines of the header):"
 ftp -Vo /tmp/probe.html http://site01.test/text-1.html 2>&1 | tail -2
 echo "probe: $(wc -c </tmp/probe.html | tr -d ' ') bytes; the file has $(wc -c </var/www/htdocs/workload/text-1.html | tr -d ' ')"
+ok=0
+for n in $names; do
+	if ftp -Vo /tmp/probe.html "http://$n/text-1.html" >/dev/null 2>&1 && [ "$(wc -c </tmp/probe.html | tr -d ' ')" = "$(wc -c </var/www/htdocs/workload/text-1.html | tr -d ' ')" ]; then ok=$((ok + 1)); else echo "no answer from $n"; fi
+done
+echo "the names that answer with the file: $ok of 16"
 rm -f /tmp/probe.html
+: >/var/www/logs/access.log
 
 # the readings of the guest, from now on
 RD=$OUT
