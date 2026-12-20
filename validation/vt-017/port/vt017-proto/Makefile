@@ -19,8 +19,7 @@ MODULES =		devel/cargo
 CONFIGURE_STYLE =	cargo
 SEPARATE_BUILD =	Yes
 
-WANTLIB +=		${MODCARGO_WANTLIB} cairo gdk_pixbuf-2.0 gio-2.0 glib-2.0
-WANTLIB +=		gobject-2.0 graphene-1.0 gtk-4 pango-1.0
+WANTLIB +=		${MODCARGO_WANTLIB} gio-2.0 glib-2.0 gobject-2.0 gtk-4
 
 LIB_DEPENDS =		x11/gtk+4
 
