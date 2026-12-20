@@ -60,7 +60,11 @@ def run_main(wl, name, label, tabs):
         """The host shows the tab of the video, clicks into the page (the page reacts to a
         click of the user), and returns to the first tab."""
         g = c.guest
-        wl.focus(c, "firefox")
+        # the browser is the only program and the window in front: a click on its button in
+        # the window list would minimize it, so the host clicks the empty margin of the page
+        # (which gives it the focus) and uses the keys
+        g.capture("open-before.png")
+        wl.click_at(g, 1335, 420)
         wl.press(g, "alt", "7")
         time.sleep(2)
         wl.click_at(g, *wl.buttons()["video-page"])
