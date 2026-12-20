@@ -1,0 +1,301 @@
+     0.0s  QEMU started: 30-guest.sh RUNDIR DISK snapshot transfer
+    25.2s  signal of the guest: start-complete
+    25.2s  signal of the guest: job-received
+    25.2s  the checksums of all files of the job agree
+    27.2s  signal of the guest: job-start
+    27.2s  signal of the job: login-shown
+    27.2s  event RTC_CHANGE {"offset": 0, "qom-path": "/machine/unattached/device[4]/rtc"}
+    27.2s  event NIC_RX_FILTER_CHANGED {"path": "/machine/peripheral-anon/device[3]/virtio-backend"}
+    37.3s  display unchanged since 27.2s: sign-in screen
+    37.3s  display captured: login-shown.png
+    37.3s  answer to the job: login-shown
+    38.3s  signal of the job: signin-tester
+    38.3s  keys: ctrl+u
+    38.7s  keys: 'tester\n'
+    41.2s  keys: '(password of tester)'
+    47.7s  answer to the job: signin-tester
+(line not copied: the run was paused here by the host; the times of this file step by the length of the pause)
+    79.7s  signal of the job: tick-30
+    79.7s  keys: shift
+    80.1s  answer to the job: tick-30
+   109.1s  signal of the job: tick-60
+   109.1s  keys: shift
+   109.5s  answer to the job: tick-60
+   139.5s  signal of the job: tick-90
+   139.5s  keys: shift
+   139.9s  answer to the job: tick-90
+   169.9s  signal of the job: tick-120
+   169.9s  keys: shift
+   170.3s  answer to the job: tick-120
+   175.3s  signal of the job: workload-open
+   175.3s  pointer: 360,14 left click
+   177.7s  pointer: 450,48 left click
+   181.1s  display captured: welcome-before.png
+   181.1s  keys: esc
+   183.5s  display captured: welcome-after.png
+   183.5s  pointer: 200,14 left click
+   184.9s  keys: alt+7
+   187.3s  pointer: 680,420 left click
+   191.7s  keys: alt+1
+(line not copied: the run was paused here by the host; the times of this file step by the length of the pause)
+   294.1s  display captured: open.png
+   294.1s  pointer: 360,14 left click
+   296.5s  pointer: 450,79 left click
+   297.9s  keys: ctrl+home
+   298.3s  keys: down
+   298.7s  answer to the job: workload-open
+   300.7s  signal of the job: activity
+   300.7s  MOMENT step 0 (kind 0), 0.0 s after the start of the activity
+   300.7s  pointer: 200,14 left click
+   302.1s  keys: ctrl+pgdn
+   304.5s  keys: pgdn
+   304.9s  keys: pgdn
+   305.3s  keys: pgdn
+   305.7s  keys: pgdn
+   306.1s  keys: pgdn
+   306.5s  display captured: activity-00.png
+   331.1s  MOMENT step 1 (kind 1), 30.3 s after the start of the activity
+   331.1s  pointer: 360,14 left click
+   333.5s  pointer: 450,79 left click
+   334.9s  keys: '101\n'
+   361.2s  MOMENT step 2 (kind 2), 60.5 s after the start of the activity
+   361.2s  pointer: 360,14 left click
+   363.6s  pointer: 450,48 left click
+   365.0s  keys: pgdn
+   365.4s  keys: pgdn
+   365.8s  keys: pgdn
+   366.2s  keys: pgdn
+   366.6s  keys: pgdn
+   391.1s  MOMENT step 3 (kind 3), 90.4 s after the start of the activity
+   391.1s  pointer: 660,14 left click
+   392.5s  keys: alt+up
+(line not copied: the run was paused here by the host; the times of this file step by the length of the pause)
+   436.7s  MOMENT step 4 (kind 0), 126.4 s after the start of the activity
+   436.7s  pointer: 200,14 left click
+(line not copied: the run was paused here by the host; the times of this file step by the length of the pause)
+   438.1s  keys: ctrl+pgdn
+   440.5s  keys: pgdn
+   446.8s  keys: pgdn
+(line not copied: the run was paused here by the host; the times of this file step by the length of the pause)
+   447.2s  keys: pgdn
+   447.6s  keys: pgdn
+   448.0s  keys: pgdn
+(line not copied: the run was paused here by the host; the times of this file step by the length of the pause)
+   483.4s  MOMENT step 5 (kind 1), 150.1 s after the start of the activity
+   483.4s  pointer: 360,14 left click
+   485.8s  pointer: 450,79 left click
+   487.2s  keys: '105\n'
+   757.2s  MOMENT step 6 (kind 2), 423.8 s after the start of the activity
+   757.2s  pointer: 360,14 left click
+(line not copied: the run was paused here by the host; the times of this file step by the length of the pause)
+   759.6s  pointer: 450,48 left click
+   761.0s  keys: pgdn
+   761.4s  keys: pgdn
+   761.8s  keys: pgdn
+   762.2s  keys: pgdn
+   762.6s  keys: pgdn
+   799.5s  MOMENT step 7 (kind 3), 210.0 s after the start of the activity
+   799.5s  pointer: 660,14 left click
+   800.9s  keys: alt+left
+   829.8s  MOMENT step 8 (kind 0), 240.3 s after the start of the activity
+   829.8s  pointer: 200,14 left click
+   831.2s  keys: ctrl+pgdn
+   833.6s  keys: pgdn
+   834.0s  keys: pgdn
+   834.4s  keys: pgdn
+   834.8s  keys: pgdn
+   835.2s  keys: pgdn
+   859.6s  MOMENT step 9 (kind 1), 270.1 s after the start of the activity
+   859.6s  pointer: 360,14 left click
+   862.0s  pointer: 450,79 left click
+   863.4s  keys: '109\n'
+   892.7s  MOMENT step 10 (kind 2), 303.2 s after the start of the activity
+   892.7s  pointer: 360,14 left click
+(line not copied: the run was paused here by the host; the times of this file step by the length of the pause)
+   895.1s  pointer: 450,48 left click
+   896.5s  keys: pgdn
+   902.8s  keys: pgdn
+(line not copied: the run was paused here by the host; the times of this file step by the length of the pause)
+   903.2s  keys: pgdn
+   903.6s  keys: pgdn
+   904.0s  keys: pgdn
+   933.4s  MOMENT step 11 (kind 3), 330.2 s after the start of the activity
+   933.4s  pointer: 660,14 left click
+   934.8s  keys: alt+up
+  1033.2s  MOMENT step 12 (kind 0), 430.0 s after the start of the activity
+  1033.2s  pointer: 200,14 left click
+(line not copied: the run was paused here by the host; the times of this file step by the length of the pause)
+  1034.6s  keys: ctrl+pgdn
+  1037.0s  keys: pgdn
+  1037.4s  keys: pgdn
+  1037.8s  keys: pgdn
+  1038.2s  keys: pgdn
+  1038.6s  keys: pgdn
+  1063.5s  MOMENT step 13 (kind 1), 390.3 s after the start of the activity
+  1063.5s  pointer: 360,14 left click
+  1065.9s  pointer: 450,79 left click
+  1067.3s  keys: '113\n'
+  1093.7s  MOMENT step 14 (kind 2), 420.4 s after the start of the activity
+  1093.7s  pointer: 360,14 left click
+  1096.1s  pointer: 450,48 left click
+  1097.5s  keys: pgdn
+  1097.9s  keys: pgdn
+  1098.3s  keys: pgdn
+  1098.7s  keys: pgdn
+  1099.1s  keys: pgdn
+  1123.5s  MOMENT step 15 (kind 3), 450.2 s after the start of the activity
+  1123.5s  pointer: 660,14 left click
+  1124.9s  keys: alt+left
+  1153.3s  MOMENT step 16 (kind 0), 480.0 s after the start of the activity
+  1153.3s  pointer: 200,14 left click
+  1154.7s  keys: ctrl+pgdn
+  1157.1s  keys: pgdn
+  1157.5s  keys: pgdn
+  1157.9s  keys: pgdn
+  1158.3s  keys: pgdn
+  1158.7s  keys: pgdn
+  1183.6s  MOMENT step 17 (kind 1), 510.3 s after the start of the activity
+  1183.6s  pointer: 360,14 left click
+  1186.0s  pointer: 450,79 left click
+  1187.4s  keys: '117\n'
+  1213.7s  MOMENT step 18 (kind 2), 540.5 s after the start of the activity
+  1213.7s  pointer: 360,14 left click
+  1216.1s  pointer: 450,48 left click
+  1217.5s  keys: pgdn
+  1217.9s  keys: pgdn
+  1218.3s  keys: pgdn
+  1218.7s  keys: pgdn
+  1219.1s  keys: pgdn
+  1298.2s  MOMENT step 19 (kind 3), 625.0 s after the start of the activity
+  1298.2s  pointer: 660,14 left click
+(line not copied: the run was paused here by the host; the times of this file step by the length of the pause)
+  1299.6s  keys: alt+up
+(line not copied: the run was paused here by the host; the times of this file step by the length of the pause)
+  1352.1s  MOMENT step 20 (kind 0), 600.1 s after the start of the activity
+  1352.1s  pointer: 200,14 left click
+  1353.5s  keys: ctrl+pgdn
+  1355.9s  keys: pgdn
+  1356.3s  keys: pgdn
+  1356.7s  keys: pgdn
+  1357.1s  keys: pgdn
+  1357.5s  keys: pgdn
+  1357.9s  display captured: activity-20.png
+  1382.4s  MOMENT step 21 (kind 1), 630.4 s after the start of the activity
+  1382.4s  pointer: 360,14 left click
+  1384.8s  pointer: 450,79 left click
+  1386.2s  keys: '121\n'
+  1412.1s  MOMENT step 22 (kind 2), 660.0 s after the start of the activity
+  1412.1s  pointer: 360,14 left click
+  1414.5s  pointer: 450,48 left click
+  1415.9s  keys: pgdn
+  1416.3s  keys: pgdn
+  1416.7s  keys: pgdn
+  1417.1s  keys: pgdn
+  1417.5s  keys: pgdn
+  1442.4s  MOMENT step 23 (kind 3), 690.3 s after the start of the activity
+  1442.4s  pointer: 660,14 left click
+  1443.8s  keys: alt+left
+  1472.2s  MOMENT step 24 (kind 0), 720.1 s after the start of the activity
+  1472.2s  pointer: 200,14 left click
+  1473.6s  keys: ctrl+pgdn
+  1476.0s  keys: pgdn
+  1476.4s  keys: pgdn
+  1476.8s  keys: pgdn
+  1477.2s  keys: pgdn
+  1477.6s  keys: pgdn
+  1502.5s  MOMENT step 25 (kind 1), 750.4 s after the start of the activity
+  1502.5s  pointer: 360,14 left click
+  1504.9s  pointer: 450,79 left click
+  1506.3s  keys: '125\n'
+  1532.1s  MOMENT step 26 (kind 2), 780.1 s after the start of the activity
+  1532.1s  pointer: 360,14 left click
+  1534.5s  pointer: 450,48 left click
+  1535.9s  keys: pgdn
+  1536.3s  keys: pgdn
+  1536.7s  keys: pgdn
+  1537.1s  keys: pgdn
+  1537.5s  keys: pgdn
+  1562.4s  MOMENT step 27 (kind 3), 810.4 s after the start of the activity
+  1562.4s  pointer: 660,14 left click
+  1563.8s  keys: alt+up
+  1592.2s  MOMENT step 28 (kind 0), 840.2 s after the start of the activity
+  1592.2s  pointer: 200,14 left click
+  1593.6s  keys: ctrl+pgdn
+  1596.0s  keys: pgdn
+  1596.4s  keys: pgdn
+  1596.8s  keys: pgdn
+  1597.2s  keys: pgdn
+  1597.6s  keys: pgdn
+  1622.5s  MOMENT step 29 (kind 1), 870.5 s after the start of the activity
+  1622.5s  pointer: 360,14 left click
+  1639.0s  pointer: 450,79 left click
+(line not copied: the run was paused here by the host; the times of this file step by the length of the pause)
+  1640.4s  keys: '129\n'
+  1668.2s  MOMENT step 30 (kind 2), 900.2 s after the start of the activity
+  1668.2s  pointer: 360,14 left click
+  1670.6s  pointer: 450,48 left click
+  1672.0s  keys: pgdn
+  1672.4s  keys: pgdn
+  1672.8s  keys: pgdn
+  1673.2s  keys: pgdn
+  1673.6s  keys: pgdn
+  1698.0s  MOMENT step 31 (kind 3), 930.0 s after the start of the activity
+  1698.0s  pointer: 660,14 left click
+  1699.4s  keys: alt+left
+  1853.3s  MOMENT step 32 (kind 0), 1085.4 s after the start of the activity
+  1853.3s  pointer: 200,14 left click
+(line not copied: the run was paused here by the host; the times of this file step by the length of the pause)
+  1854.7s  keys: ctrl+pgdn
+  1857.1s  keys: pgdn
+  1857.5s  keys: pgdn
+  1857.9s  keys: pgdn
+  1858.3s  keys: pgdn
+  1858.7s  keys: pgdn
+  1975.7s  MOMENT step 33 (kind 1), 1053.8 s after the start of the activity
+  1975.7s  pointer: 360,14 left click
+(line not copied: the run was paused here by the host; the times of this file step by the length of the pause)
+  1978.1s  pointer: 450,79 left click
+  1979.5s  keys: '133\n'
+  2024.3s  MOMENT step 34 (kind 2), 1020.4 s after the start of the activity
+  2024.3s  pointer: 360,14 left click
+  2026.7s  pointer: 450,48 left click
+  2028.1s  keys: pgdn
+  2028.5s  keys: pgdn
+  2028.9s  keys: pgdn
+  2029.3s  keys: pgdn
+  2029.7s  keys: pgdn
+  2054.1s  MOMENT step 35 (kind 3), 1050.2 s after the start of the activity
+  2054.1s  pointer: 660,14 left click
+  2055.5s  keys: alt+up
+  2084.1s  MOMENT step 36 (kind 0), 1080.1 s after the start of the activity
+  2084.1s  pointer: 200,14 left click
+  2085.5s  keys: ctrl+pgdn
+  2088.0s  keys: pgdn
+  2088.4s  keys: pgdn
+  2088.8s  keys: pgdn
+  2089.5s  keys: pgdn
+  2089.9s  keys: pgdn
+  2114.3s  MOMENT step 37 (kind 1), 1110.3 s after the start of the activity
+  2114.3s  pointer: 360,14 left click
+  2116.7s  pointer: 450,79 left click
+  2118.1s  keys: '137\n'
+  2144.4s  MOMENT step 38 (kind 2), 1140.5 s after the start of the activity
+  2144.4s  pointer: 360,14 left click
+(line not copied: the run was paused here by the host; the times of this file step by the length of the pause)
+  2200.2s  pointer: 450,48 left click
+  2201.6s  keys: pgdn
+  2202.0s  keys: pgdn
+  2202.4s  keys: pgdn
+  2202.8s  keys: pgdn
+  2203.2s  keys: pgdn
+  2278.0s  MOMENT step 39 (kind 3), 1220.3 s after the start of the activity
+  2278.0s  pointer: 660,14 left click
+(line not copied: the run was paused here by the host; the times of this file step by the length of the pause)
+  2279.4s  keys: alt+left
+  2279.8s  display captured: activity-39.png
+  2279.8s  MOMENT the activity ended after 1160.2 s
+  2279.8s  answer to the job: activity
+  2317.9s  event POWERDOWN {}
+  2330.9s  event RTC_CHANGE {"offset": -882, "qom-path": "/machine/unattached/device[4]/rtc"}
+  2331.4s  event SHUTDOWN {"guest": true, "reason": "guest-shutdown"}
+  2331.5s  QEMU ended

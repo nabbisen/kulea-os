@@ -7,8 +7,8 @@
 | Date | 2026-12-19 to 2026-12-20. The clock of the guest reads UTC. |
 | Baseline release | OpenBSD 8.0, amd64, as released. No patch is applied. `/etc/login.conf` of the guest is the file of the release in every run (section 3). |
 | Carried out by | The developer role |
-| State | Parts 1 and 2: the guest, the content and the statement of the workload, the rows C-1 to C-5, W-1, W-2, W-3, K-1, and the proposal for the class (sections 4 to 6 and 9 to 13). The rows W-4 and W-5 follow in Part 3. |
-| Result | C-1 to C-5 are Shown: a class file in `/etc/login.conf.d` governs the limits of a session that `xenodm(1)` starts, of the fallback session, of a program that a start entry of the session runs, and of a sign-in on the text console, and the class takes its authentication styles and password hashing from `default`. Section 7 holds two findings that the rows do not ask for. W-1 to W-3 and K-1 are Shown: the workload runs to its end with `default` and with `staff` without reaching a limit; the highest readings (a Firefox process with 487,388 to 499,240 kB of data size, 48 processes, a highest descriptor number of 97 to 100) are a third of the limits of `default` at most, and the kernel counters are at most 16 % of their bounds. The proposal for the class is in section 12; W-4 and W-5 follow. |
+| State | Complete (Parts 1 to 3): the guest, the content and the statement of the workload, the rows C-1 to C-5, W-1 to W-5, K-1, the proposal for the class, and the proposed consequences. |
+| Result | C-1 to C-5 are Shown: a class file in `/etc/login.conf.d` governs the limits of a session that `xenodm(1)` starts, of the fallback session, of a program that a start entry of the session runs, and of a sign-in on the text console, and the class takes its authentication styles and password hashing from `default`. Section 7 holds two findings that the rows do not ask for. W-1 to W-3 and K-1 are Shown: the workload runs to its end with `default` and with `staff` without reaching a limit; the highest readings (a Firefox process with 487,388 to 499,240 kB of data size, 48 processes, a highest descriptor number of 97 to 100) are a third of the limits of `default` at most, and the kernel counters are at most 16 % of their bounds. The proposal for the class is in section 12. W-4 and W-5 (sections 13 and 14): the workload with the proposed class ran to its end in three runs without reaching a limit; with a data size limit of 448M, just below the peak, the browser stopped (the user was shown "Video can't be played because the file is corrupt" and then no browser window and no message), and with an open-files limit of 96 the browser did not start (no window, no message). |
 
 ## 1. Question
 
@@ -35,8 +35,8 @@ The words of a result are those of RFC 003, section 5.2: Shown, Shown not to hol
 | W-2 workload with `staff` | Shown (one run) | The same (section 9) |
 | W-3 peaks with a non-limiting class | Shown (three runs) | Data size 487,388 to 499,240 kB (Firefox), stack 148 to 152 kB, processes 48, highest descriptor number 97 to 100 (Firefox); the memory, swap, and `/tmp` readings are in section 10.3 |
 | K-1 peaks of the kernel counters | Shown (three runs) | 1,027 of 7,030 files, 114 of 1,310 processes, 407 to 415 of 2,620 threads (section 11) |
-| W-4 the proposed values in three runs | Not yet run | Part 3 |
-| W-5 one limit just below the peak | Not yet run | Part 3 |
+| W-4 the proposed values in three runs | Shown (three runs) | The workload ran to its end each time; the highest data size was 484,620 to 490,696 kB of 1,572,864, the highest descriptor number 101 to 118 of 512, the processes 48 of 160 (section 13) |
+| W-5 one limit just below the peak | Shown (one run for each limit) | Data size 448M: the browser stopped; open files 96: the browser did not start; in both runs the other programs ran to the end and the user was shown no message that names a limit (section 14) |
 
 ## 3. Method
 
@@ -46,7 +46,7 @@ The six rules of the design of H-003-04, section 6, as they were carried out.
 2. The class `kulea` of the rows C (`classes/kulea`) has values that neither `default` nor `staff` has: data size 1111M and 1222M, processes 111 and 222, open files 333 and 444, stack 5M, umask 027. `default` has data size 1536M, processes 128 and 256, open files 512 and 1024, stack 4M, umask 022 (the file `etc/etc.amd64/login.conf` of the release). They are test values and no proposal.
 3. A limit is read where it acts: in a process of the session, by `ulimit(1)` of its shell (the current and the upper value), not from the class file and not from the password file (`limits.sh`). The password file names the class only (`userinfo(8)`), which the job prints before each run.
 4. The class file is a file of the task (committed). The job installs it in `/etc/login.conf.d` of the snapshot of the run, compares its SHA-256 with the committed one, and changes the class of the account `tester` with `usermod -L kulea tester`. The class of the account was `staff` before, as the installer makes it.
-5. and 6. The measurement rules of W-3 and W-4 and the rows of WP-3 as the Handoff names them: sections 9 to 12.
+5. and 6. The measurement rules of W-3 and W-4 and the rows of WP-3 as the Handoff names them: sections 9 to 14.
 
 The guest of every run is `vt014-g` (section 4). A run starts from its recorded disk state with the option `snapshot`, so that the disk is never written; the disk state is compared before and after the run, and a difference stops the series. Every run goes through the heat guard of VT-027, at the lowest priority, one guest at a time.
 
@@ -84,7 +84,7 @@ The browser reads files below `~/Downloads`, `/tmp`, and `~/.mozilla` only (its 
 
 ### 5.2 The workload as it was run
 
-The statement is complete for the runs of sections 9 and 10; where an element is not as the Handoff writes it, it is named here and in 5.4.
+The statement is complete for the runs of sections 9 to 14; where an element is not as the Handoff writes it, it is named here and in 5.4.
 
 **The computer and the session.** The standard guest (4,096 MB, two processors, 1,360 by 768 pixels; `kern.maxfiles` 7,030, `kern.maxproc` 1,310, `kern.maxthread` 2,620, `evidence/w1-job.txt`) from the recorded disk state of section 4, started with the option `snapshot`. The account `tester` signs in at the sign-in screen of `xenodm(1)` into the default Xfce profile session of the prototype profile (VT-015) with its default service set. The programs: `firefox-esr-153.4.0`, `libreoffice-26.8.0.3v0` (Writer and Calc), `thunar-4.20.10`, `mousepad-0.7.0`, `mpv-0.41.0p1`, `xfce4-session-4.20.4`, and `xterm(1)` of the base system.
 
@@ -112,8 +112,11 @@ The audio device of the standard guest is a USB audio device; the rig does not r
 | `w1` | `default` | W-1 | 47 | `evidence/w1-*` |
 | `w2` | `staff` | W-2 | 50 | `evidence/w2-*` |
 | `w3-1`, `w3-2`, `w3-3` | `kulea-open` | W-3, K-1 | 50, 47, 46 | `evidence/w3-N-*` |
+| `w4-1`, `w4-2`, `w4-3` | `kulea-proposed` | W-4 | 45, 45, 46 | `evidence/w4-N-*` |
+| `w5-data` | `kulea-w5-data` | W-5 | 47 | `evidence/w5-data-*` |
+| `w5-files` | `kulea-w5-files` | W-5 | 47 | `evidence/w5-files-*` |
 
-Calibration runs `w0c` and `w0f` (Part 1) opened the programs with `kulea-open` to find the positions of the buttons and to check the steps; they are not counted in W-3. Two runs of `w1` were cut off (one stopped by me, one by the end of a session of mine at 1,656 s) and deleted by name; the run in the table is the one that ran to its end, the first that did so. Nothing in the guest was changed for the readings; `readings.sh` runs as a root job of the guest at a low priority.
+Calibration runs `w0c` and `w0f` (Part 1) opened the programs with `kulea-open` to find the positions of the buttons and to check the steps; they are not counted in W-3. Runs that were cut off (two of `w1`, one of `w4-3`: one stopped by me, two by the end of a session of mine) were deleted by name and run again; the run in the table is the one that ran to its end, the first that did so. Nothing in the guest was changed for the readings; `readings.sh` runs as a root job of the guest at a low priority.
 
 ### 5.4 Elements that are not as the Handoff writes them
 
@@ -264,9 +267,68 @@ For each resource of the class, the soft value is **three times the highest read
 
 The file is `classes/kulea-proposed` (committed; the class of the same content under the name `kulea` is the proposal). Of its three values two are those of `default` (data size and open files). That is the result of the measurement: the workload with `default` ran to its end (section 9), and its highest readings are a third of the limits at most. The proposal differs from `default` in the number of processes only: the factor three on the 48 processes of the workload gives 144, which is above the 128 of `default`, and the step gives 160.
 
-W-4 runs the workload three times with this class and states whether any limit was reached (Part 3). W-5 sets one limit just below the peak (Part 3).
+W-4 (section 13) runs the workload three times with this class. W-5 (section 14) sets one limit just below the peak.
 
-## 13. Limits of the result
+## 13. W-4: the proposed values in three runs
+
+Three runs with `classes/kulea-proposed` (`w4-1`, `w4-2`, `w4-3`; evidence `evidence/w4-N-*`, the peaks in `evidence/analysis-w4-w5.txt`). A process of the session read data size 1,572,864 kB (upper 1,572,864), stack 4,096 kB (upper 32,768), processes 160 (upper 320), and open files 512 (upper 1,024) in each run. The class file as installed has the SHA-256 of the committed file (the job compares it), and `/etc/login.conf` has `4c3eaa33…6336` before and after each run.
+
+| Reading | `w4-1` | `w4-2` | `w4-3` | Range | Limit |
+|---|---|---|---|---|---|
+| Runs to its end (the six programs run after the 40 steps) | yes | yes | yes | | |
+| Data size of one process, highest (kB) | 490,696 | 489,960 | 484,620 | 484,620 to 490,696 | 1,572,864 |
+| Processes of the account, highest | 48 | 48 | 48 | 48 | 160 |
+| Highest descriptor number of one process | 101 | 116 | 118 | 101 to 118 | 512 |
+| Stack of the main thread, highest (kB) | 148 | 152 | 148 | 148 to 152 | 4,096 |
+| `kern.nfiles`, `kern.nprocs`, `kern.nthreads`, highest | 1,027; 114; 408 | 1,027; 114; 407 | 1,027; 114; 411 | the same | 7,030; 1,310; 2,620 |
+| Memory in use in all, highest (MB); swap (kB) | 3,558; 0 | 3,542; 0 | 3,557; 0 | 3,542 to 3,558; 0 | |
+
+**No limit was reached** in any of the three runs: the highest data size is 31 % of the limit, the highest descriptor number 23 % of the limit, the processes 30 %. The log of the browser is empty (0 bytes) and no message of a limit is in the logs (`evidence/w4-N-job.txt`, `evidence/w4-N-xsession-errors.txt`). The class gives these runs the same result as `default` (W-1); that the proposal is nearly `default` was said in section 12.
+
+**The highest descriptor number varies more than the proposal assumed.** The browser process holding it read 97 to 102 in the five runs of W-1, W-2, and W-3, and 101, 116, and 118 in W-4 (and 119 in the data size run of W-5, which has no limit on open files). The rule of section 12 took 100 from the three runs of W-3; with the readings of all runs the highest is 119 and three times it is 357. The proposed value, 512, is the value of `default` and stays the proposal, because the floor of the rule is above 357. A different floor would need this variation taken into account: a descriptor number that the browser takes is not fixed by the content.
+
+## 14. W-5: one limit just below the measured peak
+
+One run for each limit, each with the full workload (40 steps). A single run: what it shows is what happened in that run (RFC 003, section 5.7). The class files are `classes/kulea-w5-data` and `classes/kulea-w5-files`; every other limit is that of `default` (the first line of `evidence/w5-*-workload-record.txt`). `/etc/login.conf` has `4c3eaa33…6336` before and after both.
+
+### 14.1 Data size 448M (`w5-data`)
+
+The limit is 458,752 kB (448M, soft and upper), below the lowest of the highest data sizes in W-3 (476.0 MiB).
+
+| Moment (UTC) | What the readings and the log show |
+|---|---|
+| 10:58:34 to 11:09:04 | The programs open and the steps run. The highest data size of a browser process reads 408,316 kB at 10:58:34, 453,308 at 11:01:04, and 457,156 at 11:08:34: process 90842, the one that the log shows decoding the video (`MediaDecoderStateMachine`) |
+| 11:09:34 | The same process reads **458,748 kB**, 4 kB below the limit, and stays there (457,692 to 458,748 kB) |
+| In the log | The first 30 lines of the log (34,597 bytes in all) are `Decode error: NS_ERROR_DOM_MEDIA_DEMUXER_ERR` lines of that process; the log has no time for its lines |
+| Step 20 (11:10:34), capture `w5-data-activity-20.png` | The video tab shows **"Video can't be played because the file is corrupt."** The file is the one whose SHA-256 the stage `content` verified in the guest and that the runs without a limit play |
+| 11:12:34 to 11:13:04 | All ten processes of the browser are gone. The end of the log: `out of memory: 0x00000000000044E8 bytes requested`, then four lines `Exiting due to channel error.` |
+| Step 39 (11:20:37), capture `w5-data-activity-39.png` | The panel has no button of the browser; no window, no dialog, no notification of a failure. `soffice.bin`, `thunar`, `mousepad`, `xterm`, and `mpv` run |
+
+**What fails:** the content process that decodes the video cannot get memory above the limit; the browser as a whole is gone about three minutes later, with all its tabs. The other programs are not affected. **What the user is shown:** a message that names a corrupt file in the video tab, then no browser, with no message of any kind in the captures. **Not determined:** which process made the request that failed (the log does not name it; the readings show the process of 458,748 kB and a parent of at most 422,848 kB), and why the whole browser and not one tab ended. A dialog between the captures (at the steps 0, 20, and 39) would not be seen.
+
+### 14.2 Open files 96 (`w5-files`)
+
+The limit is 96 (soft and upper), below the lowest of the highest descriptor numbers in W-3 (97) and above that of the other programs of the session (91 or less: `xfsettingsd`).
+
+- The test of the session finds the window of the browser at 11:37:29, 4 s after it started. No process of the browser is in the first reading 30 s later or in any later one: it started and was gone within 30 s (the readings have 0 lines of `firefox-esr`).
+- The log of the browser (`evidence/w5-files-job.txt`, 1,465 bytes) has eight lines "process N exited on signal 6" (the child processes aborted) and `Failed to launch tab subprocess @InitializeChannel`. It names no limit; the cause is the class file, the only difference from the run `w1` with the same session.
+- The captures `w5-files-open.png`, `w5-files-activity-00.png`, `-20.png`, and `-39.png` show a panel without a button of the browser, and no dialog or notification of a failure. The other programs run to the end (`soffice.bin`, `thunar`, `mousepad`, `xterm`, `mpv`); the highest values of the account are those of the programs without the browser (38 processes, `kern.nfiles` 856).
+- **The steps of the cycle that the host performs on the browser acted elsewhere**: the host clicks at the place of the button of the browser, and the panel has other buttons there, so that the activity of this run is not the whole workload (the other three steps of the cycle ran). That is a result of the run; the workload was not changed.
+
+**What fails:** the browser does not start its tabs and ends. **What the user is shown:** nothing: no window, no dialog, and no message in the captures.
+
+## 15. Proposed consequences
+
+1. **The class `kulea` carries the values of section 12 in `/etc/login.conf.d/kulea`** (DEV-03). The workload does not need more than `default` gives for the data size and the open files; it needs 48 of 128 processes. The value of the class is that it is one file, changed without a change of `/etc/login.conf`, with its limits named; the architecture role decides the numbers.
+2. **A limit that the browser reaches does not tell the user.** With a data size limit just below its use, the user is shown a video error that blames the file and then a vanished browser; with a low open-files limit, no browser at all. No limit of the class should be set near the use of the browser; the class should keep the margin of section 12 (three times the highest reading, at least the value of `default`), and a change that lowers a value below `default` needs a new measurement. Open files: the browser took descriptor numbers up to 119 in the runs (97 to 119); a limit below about 128 is not usable for it.
+3. **The class carries limits only.** The class `setenv` does not reach a session of `xenodm(1)` (section 7.1); an environment for the session comes from the session start file of the profile. The profile owns its `xenodm-config`, so a longer `exportList` is a second way; it was not tried.
+4. **The upper value of the stack is 32 MiB** in the kernel of the release (section 7.2): the class asks for no more.
+5. **The kernel bounds** `kern.maxfiles`, `kern.maxproc`, and `kern.maxthread` need no change for this workload: the highest counters are 14.6 %, 8.7 %, and 15.8 % of them (section 11). No kernel bound is near.
+6. **The installer of the release gives `staff` to the first account** (section 6.1); the class `kulea` is set by the site script of the installation (ADR-0028, item 6), and the test that the account has the class is an acceptance test.
+7. **For VT-004:** the workload uses 3,539 to 3,576 MB of the 4,096 MB of the standard guest in all (the line `Real` of `top(1)`), at most 1,799 MB active, with 338 MB free at the lowest and no swap; section 10.3 has the numbers.
+8. **For the architecture role:** the factor three of section 12 is a decision. The runs of W-4 and W-5 show that the margin has a use (section 14) and do not show how large it must be.
+
+## 16. Limits of the result
 
 1. One workload with one content and one length (20 minutes), as the Handoff fixes it; it is not what a user does in a working day. The values are lower bounds of what a heavier use needs.
 2. The first-start pages of the browser and the first-start dialog of the office suite were not part of the workload (5.4).
@@ -274,7 +336,10 @@ W-4 runs the workload three times with this class and states whether any limit w
 4. The program is named, not the tab or the document that makes the peak.
 5. The sound of the guest is not recorded (5.2).
 6. The runs are of one guest build and of one state of the disk; the range of W-3 is the variation between runs of that state.
+7. W-5 is one run for each limit and the three captures of a run; a message that appears between two captures is not seen, and the process that made the failing request is not named (section 14.1).
+8. In `w5-files` the host's clicks on the button of the browser acted on other buttons, so that run did not perform the whole activity (section 14.2).
+9. The proposal rests on W-3 (three runs); the highest descriptor number of the browser read 119 later (section 13), so that the peak of that resource is not as steady as the data size.
 
-## 14. Files
+## 17. Files
 
 `10-content.py` (generator), `20-guest.py` (guest and stages), `30-rows.py` with `job-class.sh`, `t-limits.sh`, `t-auth.sh`, `limits.sh` (rows C), `classes/` (the class files), `50-workload.py` with `job-workload.sh`, `t-workload.sh`, `readings.sh`, `firefox-user.js`, `window-buttons.json` (the workload), `60-analyse.py` (the peaks), `classes/` (the class files), `evidence/` (output of the runs; `40-evidence.py` copies it from the work area).

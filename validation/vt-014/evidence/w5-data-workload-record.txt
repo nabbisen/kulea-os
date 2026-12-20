@@ -1,0 +1,121 @@
+10:58:22 the session is up; limits of this program: data 458752 kB (upper 458752), stack 4096 (upper 32768), processes 128 (upper 256), open files 512 (upper 1024)
+10:58:26 window "Firefox" after 4 s
+10:59:09 window "text-document.odt" after 2 s
+10:59:31 window "spreadsheet.ods" after 2 s
+10:59:53 window "folder" after 2 s
+10:59:55 window "large.txt" after 2 s
+10:59:57 window "xterm" after 2 s
+11:00:07 all programs started; windows:
+0x1200003 "xfce4-panel" "xfce4-panel", "Xfce4-panel"
+0x1600007 "Desktop" "xfdesktop", "Xfdesktop"
+0x1400016 "Text 1 \342\200\224 Mozilla Firefox" "Navigator", "firefox-esr"
+0x2e00019 "text-document.odt \342\200\224 LibreOffice Writer" "libreoffice", "libreoffice-writer"
+0x2e0040f "Welcome to LibreOffice!" "soffice", "Soffice"
+0x2e00b57 "spreadsheet.ods \342\200\224 LibreOffice Calc" "libreoffice", "libreoffice-calc"
+0x1000003 "folder - Thunar" "Thunar", "Thunar"
+0x2a00003 "~/workload/edit/large.txt - Mousepad" "org.xfce.mousepad", "Org.xfce.mousepad"
+0x300000c "xterm" "xterm", "XTerm"
+11:00:34 the programs after the opening:
+  PID  PPID COMMAND                 DSIZ    RSS
+28298 69946 xfce4-session           14824  42084
+ 9609     1 dbus-launch              888   1804
+18524     1 dbus-daemon             2472   3564
+92141     1 at-spi-bus-launcher     6240   6372
+17331 92141 dbus-daemon             1644   3224
+45430     1 xfconfd                 4772   5452
+83108     1 at-spi2-registryd       4424   6468
+46825     1 ssh-agent                572   1068
+39952     1 gpg-agent               4020   2320
+25332 28298 xfwm4                   11864  30412
+47140     1 gvfsd                   4620   6316
+33968 28298 xfsettingsd             10364  22260
+91611     1 dconf-service           3480   4844
+23935 28298 xfce4-panel             13516  33344
+69389 28298 thunar                  17180  37816
+74964 28298 xfdesktop               19804  39492
+98118 23935 wrapper-2.0             10576  22136
+33060 23935 wrapper-2.0             9692  27444
+33709 23935 wrapper-2.0             10860  30624
+85092 23935 wrapper-2.0             14004  32276
+38660 23935 wrapper-2.0             9736  28232
+86530 23935 wrapper-2.0             9372  23432
+17808 28298 sh                       664    852
+ 6128 28298 xidle                    848   2428
+69113 28298 xfce4-screensaver       9368  22364
+27431 28298 xfce4-power-manager     7748  17616
+ 9164     1 xfce4-notifyd           8140  19328
+ 6312     1 tumblerd                20636  20216
+54165     1 gvfsd-metadata          4548   5232
+28579 47140 gvfsd-trash             7544   8456
+93453 17808 sh                       664    896
+32828 93453 firefox-esr             407532 389272
+67885 32828 firefox-esr             6544  44592
+54930 32828 firefox-esr             2988  36336
+57092 54930 firefox-esr             55108  82204
+23980 54930 firefox-esr             22196  47588
+90842 54930 firefox-esr             430356 486616
+30119 54930 firefox-esr             20980  26356
+87850 54930 firefox-esr             23568  51116
+29259 54930 firefox-esr             23064  50856
+88788 54930 firefox-esr             23576  50932
+27874 93453 oosplash                4764   5708
+30079 27874 soffice.bin             229504 376320
+73310 93453 mousepad                27272  44224
+96429 93453 xterm                   6072  10424
+58440 93453 mpv                     42860  60232
+86329 93453 ps                       668    540
+25471 93453 cut                      752   1244
+ 4216 96429 ksh                      664    840
+11:20:37 the activity ended; windows:
+0x1200003 "xfce4-panel" "xfce4-panel", "Xfce4-panel"
+0x1600007 "Desktop" "xfdesktop", "Xfdesktop"
+0x2e00019 "text-document.odt \342\200\224 LibreOffice Writer" "libreoffice", "libreoffice-writer"
+0x2e00b57 "spreadsheet.ods \342\200\224 LibreOffice Calc" "libreoffice", "libreoffice-calc"
+0x1000003 "folder - Thunar" "Thunar", "Thunar"
+0x2a00003 "~/workload/edit/large.txt - Mousepad" "org.xfce.mousepad", "Org.xfce.mousepad"
+0x300000c "xterm" "xterm", "XTerm"
+11:20:37 firefox-esr: NOT running
+11:20:37 soffice.bin: running (1 processes)
+11:20:37 thunar: running (1 processes)
+11:20:37 mousepad: running (1 processes)
+11:20:37 xterm: running (1 processes)
+11:20:37 mpv: running (1 processes)
+11:20:37 processes of the account after the activity:
+  PID  PPID COMMAND                 DSIZ    RSS
+28298 69946 xfce4-session           15064  42100
+ 9609     1 dbus-launch              888   1804
+18524     1 dbus-daemon             2472   3568
+92141     1 at-spi-bus-launcher     6240   6372
+17331 92141 dbus-daemon             1644   3224
+83108     1 at-spi2-registryd       4424   6496
+46825     1 ssh-agent                572   1068
+39952     1 gpg-agent               5592   2880
+25332 28298 xfwm4                   11864  30412
+47140     1 gvfsd                   4620   6316
+33968 28298 xfsettingsd             10364  22260
+91611     1 dconf-service           3480   4844
+23935 28298 xfce4-panel             13576  33680
+69389 28298 thunar                  19232  44940
+74964 28298 xfdesktop               19812  39516
+98118 23935 wrapper-2.0             10576  22136
+33060 23935 wrapper-2.0             9692  27444
+33709 23935 wrapper-2.0             10860  30624
+85092 23935 wrapper-2.0             14004  32276
+38660 23935 wrapper-2.0             9736  28232
+86530 23935 wrapper-2.0             9372  23516
+17808 28298 sh                       664    852
+ 6128 28298 xidle                    848   2428
+69113 28298 xfce4-screensaver       9368  22368
+27431 28298 xfce4-power-manager     7748  17620
+ 9164     1 xfce4-notifyd           8140  19340
+54165     1 gvfsd-metadata          4548   5232
+28579 47140 gvfsd-trash             7544   8512
+93453 17808 sh                       664    896
+27874 93453 oosplash                4764   5708
+30079 27874 soffice.bin             259048 403616
+73310 93453 mousepad                27272  44224
+96429 93453 xterm                   6072  10424
+58440 93453 mpv                     42792  60348
+99772 93453 ps                       660    524
+88414 93453 cut                      756   1248
+ 4216 96429 ksh                      664    840

@@ -1,0 +1,111 @@
+11:37:25 the session is up; limits of this program: data 1572864 kB (upper 1572864), stack 4096 (upper 32768), processes 128 (upper 256), open files 96 (upper 96)
+11:37:29 window "Firefox" after 4 s
+11:38:11 window "text-document.odt" after 2 s
+11:38:33 window "spreadsheet.ods" after 2 s
+11:38:55 window "folder" after 2 s
+11:38:57 window "large.txt" after 2 s
+11:38:59 window "xterm" after 2 s
+11:39:09 all programs started; windows:
+0x1200003 "xfce4-panel" "xfce4-panel", "Xfce4-panel"
+0x1600007 "Desktop" "xfdesktop", "Xfdesktop"
+0x1000019 "text-document.odt \342\200\224 LibreOffice Writer" "libreoffice", "libreoffice-writer"
+0x100040d "Welcome to LibreOffice!" "soffice", "Soffice"
+0x1000b63 "spreadsheet.ods \342\200\224 LibreOffice Calc" "libreoffice", "libreoffice-calc"
+0x1400003 "folder - Thunar" "Thunar", "Thunar"
+0x2a00003 "~/workload/edit/large.txt - Mousepad" "org.xfce.mousepad", "Org.xfce.mousepad"
+0x2e0000c "xterm" "xterm", "XTerm"
+11:39:35 the programs after the opening:
+  PID  PPID COMMAND                 DSIZ    RSS
+75020 85381 xfce4-session           15128  41920
+39870     1 dbus-launch              884   1900
+11679     1 dbus-daemon             2472   3584
+98358     1 at-spi-bus-launcher     5716   6324
+74555 98358 dbus-daemon             1644   3188
+13099     1 xfconfd                 4272   5404
+18474     1 at-spi2-registryd       4952   6516
+29018     1 ssh-agent                576   1144
+36931     1 gpg-agent               3496   2268
+38441 75020 xfwm4                   11304  29704
+81322     1 gvfsd                   5672   6716
+37462 75020 xfsettingsd             10996  22524
+30441     1 dconf-service           2952   4780
+53622 75020 xfce4-panel             12188  32892
+31870 75020 thunar                  18064  39532
+ 2327 75020 xfdesktop               18568  38832
+39723 53622 wrapper-2.0             10536  21936
+34111 53622 wrapper-2.0             10196  27732
+72600 53622 wrapper-2.0             12196  31544
+13290 53622 wrapper-2.0             12828  31512
+23331 53622 wrapper-2.0             8692  27892
+30933 75020 sh                       664    840
+ 6599 75020 xidle                    844   2456
+11772 75020 xfce4-screensaver       8776  22280
+ 9329 75020 xfce4-notifyd           9224  19156
+94934 75020 xfce4-power-manager     7724  17508
+87156     1 tumblerd                20636  20112
+41484 53622 wrapper-2.0             9840  23452
+46224     1 gvfsd-metadata          3752   4924
+15684 81322 gvfsd-trash             7868   8296
+61117 30933 sh                       664    896
+33341 61117 oosplash                3660   5448
+55996 33341 soffice.bin             229612 375084
+26035 61117 mousepad                27336  44088
+ 9127 61117 xterm                   6072  10444
+38734 61117 mpv                     42324  60080
+43451 61117 ps                       660    532
+ 2975 61117 cut                      748   1216
+ 8667  9127 ksh                      664    852
+11:59:54 the activity ended; windows:
+0x1200003 "xfce4-panel" "xfce4-panel", "Xfce4-panel"
+0x1600007 "Desktop" "xfdesktop", "Xfdesktop"
+0x1000019 "text-document.odt \342\200\224 LibreOffice Writer" "libreoffice", "libreoffice-writer"
+0x100040d "Welcome to LibreOffice!" "soffice", "Soffice"
+0x1000b63 "spreadsheet.ods \342\200\224 LibreOffice Calc" "libreoffice", "libreoffice-calc"
+0x1400003 "folder - Thunar" "Thunar", "Thunar"
+0x2a00003 "*~/workload/edit/large.txt - Mousepad" "org.xfce.mousepad", "Org.xfce.mousepad"
+0x2e0000c "xterm" "xterm", "XTerm"
+11:59:54 firefox-esr: NOT running
+11:59:54 soffice.bin: running (1 processes)
+11:59:54 thunar: running (1 processes)
+11:59:54 mousepad: running (1 processes)
+11:59:54 xterm: running (1 processes)
+11:59:54 mpv: running (1 processes)
+11:59:54 processes of the account after the activity:
+  PID  PPID COMMAND                 DSIZ    RSS
+75020 85381 xfce4-session           15128  41952
+39870     1 dbus-launch              884   1900
+11679     1 dbus-daemon             2472   3584
+98358     1 at-spi-bus-launcher     5716   6324
+74555 98358 dbus-daemon             1644   3220
+18474     1 at-spi2-registryd       4952   6532
+29018     1 ssh-agent                576   1144
+36931     1 gpg-agent               5592   2740
+38441 75020 xfwm4                   11304  29704
+81322     1 gvfsd                   5672   6716
+37462 75020 xfsettingsd             10996  22524
+30441     1 dconf-service           2952   4780
+53622 75020 xfce4-panel             12204  32908
+31870 75020 thunar                  19328  47356
+ 2327 75020 xfdesktop               18568  38832
+39723 53622 wrapper-2.0             10536  21936
+34111 53622 wrapper-2.0             10196  27732
+72600 53622 wrapper-2.0             12196  31544
+13290 53622 wrapper-2.0             12828  31512
+23331 53622 wrapper-2.0             8692  27892
+30933 75020 sh                       664    840
+ 6599 75020 xidle                    844   2456
+11772 75020 xfce4-screensaver       8776  22284
+ 9329 75020 xfce4-notifyd           9224  19168
+94934 75020 xfce4-power-manager     7724  17508
+41484 53622 wrapper-2.0             9840  23500
+46224     1 gvfsd-metadata          3752   4924
+15684 81322 gvfsd-trash             7868   8296
+61117 30933 sh                       664    896
+33341 61117 oosplash                3660   5448
+55996 33341 soffice.bin             244876 391072
+26035 61117 mousepad                31944  46320
+ 9127 61117 xterm                   6072  10444
+38734 61117 mpv                     42376  60252
+91742 61117 ps                       660    524
+20987 61117 cut                      752   1216
+ 8667  9127 ksh                      664    852

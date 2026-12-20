@@ -1,0 +1,131 @@
+# VT-014: peaks of the readings, W-4 (kulea-proposed, range over three runs), W-5 data size (kulea-w5-data), W-5 open files (kulea-w5-files).
+# made by: python3 -I -B validation/vt-014/60-analyse.py w4-1 w4-2 w4-3 | w5-data | w5-files
+
+== w4-1: 45 moments of the readings, 2022 lines of processes
+  data size of one process (kB): 490696 (firefox-esr, epoch 1797731156)
+  stack size of one process (kB): 148 (firefox-esr, epoch 1797730046)
+  resident size of one process (kB): 583160 (firefox-esr, epoch 1797731156)
+  open files of one process: 87 (xfsettingsd, epoch 1797730016)
+  highest descriptor number of one process: 101 (firefox-esr, epoch 1797730046)
+  open files of the account (sum over its processes): 840 (epoch 1797730406)
+  processes of the account: 48 (epoch 1797730406)
+  threads of the account: 326 (epoch 1797730166)
+  kern.nfiles: 1027 (epoch 1797730406)
+  kern.nprocs: 114 (epoch 1797730406)
+  kern.nthreads: 408 (epoch 1797730166)
+  /tmp in use (kB): 7848 (epoch 1797731276)
+  memory active (MB): 1799 (epoch 1797731156)
+  memory total in use (MB): 3558 (epoch 1797731156)
+  swap in use (kB): 0 (epoch 1797731306)
+  lowest free memory (MB), a minimum: 356 (epoch 1797731156)
+  highest values of one process, by program (the programs with a data size of 50,000 kB or more or 50 open files or more):
+    firefox-esr: data 490696 kB, open files 85, highest descriptor 101, resident 583160 kB
+    soffice.bin: data 258228 kB, open files 27, highest descriptor 31, resident 402692 kB
+    xfce4-panel: data 13436 kB, open files 82, highest descriptor 86, resident 33500 kB
+    xfsettingsd: data 10144 kB, open files 87, highest descriptor 91, resident 22448 kB
+== w4-2: 45 moments of the readings, 2022 lines of processes
+  data size of one process (kB): 489960 (firefox-esr, epoch 1797732651)
+  stack size of one process (kB): 152 (firefox-esr, epoch 1797731511)
+  resident size of one process (kB): 581556 (firefox-esr, epoch 1797732651)
+  open files of one process: 87 (xfsettingsd, epoch 1797731481)
+  highest descriptor number of one process: 116 (firefox-esr, epoch 1797731511)
+  open files of the account (sum over its processes): 840 (epoch 1797731871)
+  processes of the account: 48 (epoch 1797731871)
+  threads of the account: 325 (epoch 1797731631)
+  kern.nfiles: 1027 (epoch 1797731871)
+  kern.nprocs: 114 (epoch 1797731871)
+  kern.nthreads: 407 (epoch 1797731631)
+  /tmp in use (kB): 7848 (epoch 1797732741)
+  memory active (MB): 1784 (epoch 1797732651)
+  memory total in use (MB): 3542 (epoch 1797732651)
+  swap in use (kB): 0 (epoch 1797732771)
+  lowest free memory (MB), a minimum: 372 (epoch 1797732651)
+  highest values of one process, by program (the programs with a data size of 50,000 kB or more or 50 open files or more):
+    firefox-esr: data 489960 kB, open files 85, highest descriptor 116, resident 581556 kB
+    soffice.bin: data 259336 kB, open files 27, highest descriptor 31, resident 403172 kB
+    xfce4-panel: data 13168 kB, open files 82, highest descriptor 86, resident 33660 kB
+    xfsettingsd: data 10196 kB, open files 87, highest descriptor 91, resident 22312 kB
+== w4-3: 46 moments of the readings, 2068 lines of processes
+  data size of one process (kB): 484620 (firefox-esr, epoch 1797763114)
+  stack size of one process (kB): 148 (firefox-esr, epoch 1797761974)
+  resident size of one process (kB): 579428 (firefox-esr, epoch 1797763114)
+  open files of one process: 87 (xfsettingsd, epoch 1797761944)
+  highest descriptor number of one process: 118 (firefox-esr, epoch 1797761974)
+  open files of the account (sum over its processes): 840 (epoch 1797762274)
+  processes of the account: 48 (epoch 1797762334)
+  threads of the account: 329 (epoch 1797762094)
+  kern.nfiles: 1027 (epoch 1797762274)
+  kern.nprocs: 114 (epoch 1797762334)
+  kern.nthreads: 411 (epoch 1797762094)
+  /tmp in use (kB): 7854 (epoch 1797763265)
+  memory active (MB): 1796 (epoch 1797763114)
+  memory total in use (MB): 3557 (epoch 1797763114)
+  swap in use (kB): 0 (epoch 1797763265)
+  lowest free memory (MB), a minimum: 357 (epoch 1797763114)
+  highest values of one process, by program (the programs with a data size of 50,000 kB or more or 50 open files or more):
+    firefox-esr: data 484620 kB, open files 85, highest descriptor 118, resident 579428 kB
+    soffice.bin: data 259568 kB, open files 27, highest descriptor 32, resident 403484 kB
+    xfce4-panel: data 13068 kB, open files 82, highest descriptor 86, resident 33404 kB
+    xfsettingsd: data 10012 kB, open files 87, highest descriptor 91, resident 22312 kB
+== range over the 3 runs (w4-1, w4-2, w4-3)
+  data size of one process (kB): lowest 484620, highest 490696 (3 runs)
+  stack size of one process (kB): lowest 148, highest 152 (3 runs)
+  resident size of one process (kB): lowest 579428, highest 583160 (3 runs)
+  open files of one process: lowest 87, highest 87 (3 runs)
+  highest descriptor number of one process: lowest 101, highest 118 (3 runs)
+  open files of the account (sum over its processes): lowest 840, highest 840 (3 runs)
+  processes of the account: lowest 48, highest 48 (3 runs)
+  threads of the account: lowest 325, highest 329 (3 runs)
+  kern.nfiles: lowest 1027, highest 1027 (3 runs)
+  kern.nprocs: lowest 114, highest 114 (3 runs)
+  kern.nthreads: lowest 407, highest 411 (3 runs)
+  /tmp in use (kB): lowest 7848, highest 7854 (3 runs)
+  memory active (MB): lowest 1784, highest 1799 (3 runs)
+  memory total in use (MB): lowest 3542, highest 3558 (3 runs)
+  swap in use (kB): lowest 0, highest 0 (3 runs)
+  lowest free memory (MB), a minimum: lowest 356, highest 372 (3 runs)
+
+== w5-data: 47 moments of the readings, 1952 lines of processes
+  data size of one process (kB): 458748 (firefox-esr, epoch 1797764974)
+  stack size of one process (kB): 152 (firefox-esr, epoch 1797764314)
+  resident size of one process (kB): 529548 (firefox-esr, epoch 1797764554)
+  open files of one process: 87 (xfsettingsd, epoch 1797764284)
+  highest descriptor number of one process: 119 (firefox-esr, epoch 1797764314)
+  open files of the account (sum over its processes): 842 (epoch 1797764464)
+  processes of the account: 48 (epoch 1797764674)
+  threads of the account: 332 (epoch 1797764434)
+  kern.nfiles: 1028 (epoch 1797764464)
+  kern.nprocs: 117 (epoch 1797764404)
+  kern.nthreads: 414 (epoch 1797764434)
+  /tmp in use (kB): 7572 (epoch 1797765154)
+  memory active (MB): 1729 (epoch 1797765154)
+  memory total in use (MB): 3498 (epoch 1797764674)
+  swap in use (kB): 0 (epoch 1797765634)
+  lowest free memory (MB), a minimum: 416 (epoch 1797764674)
+  highest values of one process, by program (the programs with a data size of 50,000 kB or more or 50 open files or more):
+    firefox-esr: data 458748 kB, open files 87, highest descriptor 119, resident 529548 kB
+    soffice.bin: data 258884 kB, open files 27, highest descriptor 32, resident 403476 kB
+    xfce4-panel: data 13576 kB, open files 82, highest descriptor 86, resident 33680 kB
+    xfsettingsd: data 10364 kB, open files 87, highest descriptor 91, resident 22260 kB
+
+== w5-files: 47 moments of the readings, 1664 lines of processes
+  data size of one process (kB): 245036 (soffice.bin, epoch 1797767982)
+  stack size of one process (kB): 132 (xfdesktop, epoch 1797766632)
+  resident size of one process (kB): 391244 (soffice.bin, epoch 1797767982)
+  open files of one process: 87 (xfsettingsd, epoch 1797766632)
+  highest descriptor number of one process: 91 (xfsettingsd, epoch 1797766632)
+  open files of the account (sum over its processes): 549 (epoch 1797767022)
+  processes of the account: 38 (epoch 1797767022)
+  threads of the account: 160 (epoch 1797766812)
+  kern.nfiles: 856 (epoch 1797767022)
+  kern.nprocs: 104 (epoch 1797767022)
+  kern.nthreads: 242 (epoch 1797766812)
+  /tmp in use (kB): 4560 (epoch 1797767982)
+  memory active (MB): 807 (epoch 1797767982)
+  memory total in use (MB): 2629 (epoch 1797767982)
+  swap in use (kB): 0 (epoch 1797767982)
+  lowest free memory (MB), a minimum: 1285 (epoch 1797767862)
+  highest values of one process, by program (the programs with a data size of 50,000 kB or more or 50 open files or more):
+    soffice.bin: data 245036 kB, open files 27, highest descriptor 32, resident 391244 kB
+    xfce4-panel: data 12204 kB, open files 82, highest descriptor 86, resident 32908 kB
+    xfsettingsd: data 10996 kB, open files 87, highest descriptor 91, resident 22524 kB
