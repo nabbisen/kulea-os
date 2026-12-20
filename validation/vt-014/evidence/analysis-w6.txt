@@ -1,0 +1,79 @@
+# VT-014 W-6: the readings of the 600 s window of w6-8 (8 sites) and w6-16 (16 sites), beside the local-files runs w3-1 to w3-3.
+# made by: python3 -I -B validation/vt-014/56-sites.py --analyse w6-8 w6-16
+
+== w6-8: the window of 600 s from epoch 1797772598 to 1797773198
+  13:17:07 browser processes  17  sum of data sizes  1196760 kB  highest data size  404052 kB  highest descriptor  125  processes of the account  49
+  13:17:37 browser processes  17  sum of data sizes  1202832 kB  highest data size  402516 kB  highest descriptor  125  processes of the account  49
+  13:18:07 browser processes  17  sum of data sizes  1204484 kB  highest data size  402524 kB  highest descriptor  125  processes of the account  49
+  13:18:37 browser processes  17  sum of data sizes  1234588 kB  highest data size  402524 kB  highest descriptor  125  processes of the account  47
+  13:19:07 browser processes  19  sum of data sizes  1330548 kB  highest data size  413348 kB  highest descriptor  125  processes of the account  49
+  13:19:37 browser processes  19  sum of data sizes  1242632 kB  highest data size  406380 kB  highest descriptor  125  processes of the account  49
+  13:20:08 browser processes  17  sum of data sizes  1220436 kB  highest data size  404452 kB  highest descriptor  125  processes of the account  47
+  13:20:37 browser processes  17  sum of data sizes  1198636 kB  highest data size  404452 kB  highest descriptor  125  processes of the account  47
+  13:21:07 browser processes  17  sum of data sizes  1229480 kB  highest data size  404708 kB  highest descriptor  125  processes of the account  47
+  13:21:37 browser processes  17  sum of data sizes  1214216 kB  highest data size  404196 kB  highest descriptor  125  processes of the account  47
+  13:22:09 browser processes  17  sum of data sizes  1190712 kB  highest data size  404708 kB  highest descriptor  125  processes of the account  47
+  13:22:37 browser processes  17  sum of data sizes  1199148 kB  highest data size  404196 kB  highest descriptor  125  processes of the account  47
+  13:23:07 browser processes  17  sum of data sizes  1194680 kB  highest data size  404452 kB  highest descriptor  125  processes of the account  47
+  13:23:37 browser processes  17  sum of data sizes  1233276 kB  highest data size  404196 kB  highest descriptor  125  processes of the account  47
+  13:24:07 browser processes  17  sum of data sizes  1279160 kB  highest data size  411320 kB  highest descriptor  125  processes of the account  47
+  13:24:37 browser processes  17  sum of data sizes  1202228 kB  highest data size  404608 kB  highest descriptor  125  processes of the account  47
+  13:25:08 browser processes  17  sum of data sizes  1233520 kB  highest data size  404608 kB  highest descriptor  125  processes of the account  47
+  13:25:37 browser processes  17  sum of data sizes  1185248 kB  highest data size  403584 kB  highest descriptor  125  processes of the account  47
+  13:26:07 browser processes  17  sum of data sizes  1224964 kB  highest data size  403840 kB  highest descriptor  125  processes of the account  47
+  13:26:37 browser processes  17  sum of data sizes  1255116 kB  highest data size  403584 kB  highest descriptor  125  processes of the account  47
+  20 moments; lowest and highest over them:
+    processes of the browser: 17 to 19
+    sum of the data sizes of the browser (kB): 1185248 to 1330548
+    highest data size of one process (kB): 402516 to 413348
+    highest descriptor number of one process: 125 to 125
+    processes of the account: 47 to 49
+== w6-16: the window of 600 s from epoch 1797775262 to 1797775862
+  14:01:07 browser processes  25  sum of data sizes  1784132 kB  highest data size  414800 kB  highest descriptor  112  processes of the account  57
+  14:01:37 browser processes  25  sum of data sizes  1832672 kB  highest data size  408348 kB  highest descriptor  112  processes of the account  57
+  14:02:07 browser processes  25  sum of data sizes  1772500 kB  highest data size  406548 kB  highest descriptor  112  processes of the account  57
+  14:02:37 browser processes  25  sum of data sizes  1835336 kB  highest data size  407044 kB  highest descriptor  112  processes of the account  57
+  14:03:07 browser processes  25  sum of data sizes  1898208 kB  highest data size  406844 kB  highest descriptor  112  processes of the account  55
+  14:03:37 browser processes  27  sum of data sizes  1962976 kB  highest data size  416300 kB  highest descriptor  112  processes of the account  57
+  14:04:07 browser processes  27  sum of data sizes  1861012 kB  highest data size  409784 kB  highest descriptor  112  processes of the account  57
+  14:04:37 browser processes  25  sum of data sizes  1740740 kB  highest data size  409492 kB  highest descriptor  112  processes of the account  55
+  14:05:07 browser processes  25  sum of data sizes  1811380 kB  highest data size  409748 kB  highest descriptor  112  processes of the account  55
+  14:05:37 browser processes  25  sum of data sizes  1872864 kB  highest data size  409748 kB  highest descriptor  112  processes of the account  55
+  14:06:07 browser processes  25  sum of data sizes  1950528 kB  highest data size  409236 kB  highest descriptor  112  processes of the account  55
+  14:06:37 browser processes  25  sum of data sizes  1771268 kB  highest data size  409492 kB  highest descriptor  112  processes of the account  55
+  14:07:07 browser processes  25  sum of data sizes  1833852 kB  highest data size  408980 kB  highest descriptor  112  processes of the account  55
+  14:07:37 browser processes  25  sum of data sizes  1763572 kB  highest data size  409236 kB  highest descriptor  112  processes of the account  55
+  14:08:07 browser processes  25  sum of data sizes  1825620 kB  highest data size  408724 kB  highest descriptor  112  processes of the account  55
+  14:08:37 browser processes  25  sum of data sizes  1895160 kB  highest data size  416804 kB  highest descriptor  112  processes of the account  55
+  14:09:07 browser processes  25  sum of data sizes  1897532 kB  highest data size  410600 kB  highest descriptor  112  processes of the account  55
+  14:09:37 browser processes  25  sum of data sizes  1779956 kB  highest data size  410344 kB  highest descriptor  112  processes of the account  55
+  14:10:07 browser processes  25  sum of data sizes  1810352 kB  highest data size  409308 kB  highest descriptor  112  processes of the account  55
+  14:10:37 browser processes  25  sum of data sizes  1780276 kB  highest data size  409564 kB  highest descriptor  112  processes of the account  55
+  20 moments; lowest and highest over them:
+    processes of the browser: 25 to 27
+    sum of the data sizes of the browser (kB): 1740740 to 1962976
+    highest data size of one process (kB): 406548 to 416804
+    highest descriptor number of one process: 112 to 112
+    processes of the account: 55 to 57
+== beside them: the runs of the workload with local files (kulea-open), the moments from 150 s after the first reading with a browser process (the tabs had loaded) to the last reading, in the same way
+== w3-1: from epoch 1797724719 to 1797725979
+  43 moments; lowest and highest over them:
+    processes of the browser: 10 to 10
+    sum of the data sizes of the browser (kB): 950028 to 1099612
+    highest data size of one process (kB): 400292 to 493372
+    highest descriptor number of one process: 97 to 97
+    processes of the account: 46 to 48
+== w3-2: from epoch 1797726571 to 1797727741
+  40 moments; lowest and highest over them:
+    processes of the browser: 10 to 10
+    sum of the data sizes of the browser (kB): 950412 to 1099056
+    highest data size of one process (kB): 390464 to 499240
+    highest descriptor number of one process: 100 to 100
+    processes of the account: 46 to 48
+== w3-3: from epoch 1797728459 to 1797729599
+  39 moments; lowest and highest over them:
+    processes of the browser: 10 to 10
+    sum of the data sizes of the browser (kB): 949636 to 1089380
+    highest data size of one process (kB): 402480 to 487388
+    highest descriptor number of one process: 97 to 97
+    processes of the account: 46 to 48

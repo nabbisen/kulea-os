@@ -1,0 +1,128 @@
+     0.0s  QEMU started: 30-guest.sh RUNDIR DISK snapshot transfer
+    25.2s  signal of the guest: start-complete
+    25.2s  signal of the guest: job-received
+    25.2s  the checksums of all files of the job agree
+    27.2s  signal of the guest: job-start
+    31.2s  signal of the job: login-shown
+    31.2s  event RTC_CHANGE {"offset": 0, "qom-path": "/machine/unattached/device[4]/rtc"}
+    31.2s  event NIC_RX_FILTER_CHANGED {"path": "/machine/peripheral-anon/device[3]/virtio-backend"}
+    41.3s  display unchanged since 31.2s: sign-in screen
+    41.3s  display captured: login-shown.png
+    41.3s  answer to the job: login-shown
+    42.3s  signal of the job: signin-tester
+    42.3s  keys: ctrl+u
+    42.7s  keys: 'tester\n'
+    45.2s  keys: '(password of tester)'
+    55.2s  answer to the job: signin-tester
+(line not copied: the run was paused here by the host; the times of this file step by the length of the pause)
+(line not copied: the run was paused here by the host; the times of this file step by the length of the pause)
+(line not copied: the run was paused here by the host; the times of this file step by the length of the pause)
+(line not copied: the run was paused here by the host; the times of this file step by the length of the pause)
+   120.7s  signal of the job: tick-30
+   120.7s  keys: shift
+   121.2s  answer to the job: tick-30
+   152.2s  signal of the job: tick-60
+   152.2s  keys: shift
+   152.6s  answer to the job: tick-60
+   182.6s  signal of the job: tick-90
+   182.6s  keys: shift
+   183.0s  answer to the job: tick-90
+   213.0s  signal of the job: tick-120
+   213.0s  keys: shift
+   213.4s  answer to the job: tick-120
+   242.4s  signal of the job: tick-150
+   242.4s  keys: shift
+   242.8s  answer to the job: tick-150
+   259.8s  signal of the job: sites-open
+   259.8s  display captured: open-before.png
+   259.8s  pointer: 1335,420 left click
+   261.2s  keys: alt+7
+   263.6s  pointer: 680,420 left click
+   268.0s  keys: alt+1
+   270.5s  display captured: open.png
+   270.5s  answer to the job: sites-open
+   284.5s  signal of the job: tick-180
+   284.5s  keys: shift
+   284.9s  answer to the job: tick-180
+   314.9s  signal of the job: tick-210
+   314.9s  keys: shift
+   315.3s  answer to the job: tick-210
+   345.3s  signal of the job: tick-240
+   345.3s  keys: shift
+   345.7s  answer to the job: tick-240
+   375.7s  signal of the job: tick-270
+   375.7s  keys: shift
+   376.1s  answer to the job: tick-270
+   405.1s  signal of the job: tick-300
+   405.1s  keys: shift
+   405.5s  answer to the job: tick-300
+   435.5s  signal of the job: tick-330
+   435.5s  keys: shift
+   435.9s  answer to the job: tick-330
+   465.9s  signal of the job: tick-360
+   465.9s  keys: shift
+   466.3s  answer to the job: tick-360
+(line not copied: the run was paused here by the host; the times of this file step by the length of the pause)
+   507.8s  signal of the job: tick-390
+   507.8s  keys: shift
+   508.2s  answer to the job: tick-390
+   538.2s  signal of the job: tick-420
+   538.2s  keys: shift
+   538.6s  answer to the job: tick-420
+(line not copied: the run was paused here by the host; the times of this file step by the length of the pause)
+   604.9s  signal of the job: tick-450
+   604.9s  keys: shift
+   605.3s  answer to the job: tick-450
+(line not copied: the run was paused here by the host; the times of this file step by the length of the pause)
+(line not copied: the run was paused here by the host; the times of this file step by the length of the pause)
+   678.9s  signal of the job: tick-480
+   678.9s  keys: shift
+   679.3s  answer to the job: tick-480
+(line not copied: the run was paused here by the host; the times of this file step by the length of the pause)
+(line not copied: the run was paused here by the host; the times of this file step by the length of the pause)
+(line not copied: the run was paused here by the host; the times of this file step by the length of the pause)
+   850.7s  signal of the job: tick-510
+   850.7s  keys: shift
+   851.1s  answer to the job: tick-510
+(line not copied: the run was paused here by the host; the times of this file step by the length of the pause)
+(line not copied: the run was paused here by the host; the times of this file step by the length of the pause)
+   978.0s  signal of the job: tick-540
+   978.0s  keys: shift
+   978.4s  answer to the job: tick-540
+  1008.4s  signal of the job: tick-570
+  1008.4s  keys: shift
+  1008.8s  answer to the job: tick-570
+  1037.8s  signal of the job: tick-600
+  1037.8s  keys: shift
+  1038.2s  answer to the job: tick-600
+(line not copied: the run was paused here by the host; the times of this file step by the length of the pause)
+  1090.2s  signal of the job: tick-630
+  1090.2s  keys: shift
+  1090.6s  answer to the job: tick-630
+(line not copied: the run was paused here by the host; the times of this file step by the length of the pause)
+(line not copied: the run was paused here by the host; the times of this file step by the length of the pause)
+(line not copied: the run was paused here by the host; the times of this file step by the length of the pause)
+  1138.8s  signal of the job: tick-660
+  1138.8s  keys: shift
+  1139.2s  answer to the job: tick-660
+(line not copied: the run was paused here by the host; the times of this file step by the length of the pause)
+(line not copied: the run was paused here by the host; the times of this file step by the length of the pause)
+(line not copied: the run was paused here by the host; the times of this file step by the length of the pause)
+  1193.5s  signal of the job: tick-690
+  1193.5s  keys: shift
+  1193.9s  answer to the job: tick-690
+(line not copied: the run was paused here by the host; the times of this file step by the length of the pause)
+(line not copied: the run was paused here by the host; the times of this file step by the length of the pause)
+(line not copied: the run was paused here by the host; the times of this file step by the length of the pause)
+  1314.0s  signal of the job: tick-720
+  1314.0s  keys: shift
+  1314.4s  answer to the job: tick-720
+  1327.4s  signal of the job: sites-end
+  1327.4s  display captured: end.png
+  1327.4s  answer to the job: sites-end
+(line not copied: the run was paused here by the host; the times of this file step by the length of the pause)
+  1484.9s  event POWERDOWN {}
+(line not copied: the run was paused here by the host; the times of this file step by the length of the pause)
+  1502.2s  event RTC_CHANGE {"offset": -612, "qom-path": "/machine/unattached/device[4]/rtc"}
+  1502.7s  event SHUTDOWN {"guest": true, "reason": "guest-shutdown"}
+  1503.1s  QEMU ended

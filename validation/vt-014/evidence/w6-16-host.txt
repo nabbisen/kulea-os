@@ -1,0 +1,112 @@
+     0.0s  QEMU started: 30-guest.sh RUNDIR DISK snapshot transfer
+(line not copied: the run was paused here by the host; the times of this file step by the length of the pause)
+(line not copied: the run was paused here by the host; the times of this file step by the length of the pause)
+(line not copied: the run was paused here by the host; the times of this file step by the length of the pause)
+    46.0s  signal of the guest: start-complete
+    46.0s  signal of the guest: job-received
+    46.0s  the checksums of all files of the job agree
+(line not copied: the run was paused here by the host; the times of this file step by the length of the pause)
+    66.3s  signal of the guest: job-start
+(line not copied: the run was paused here by the host; the times of this file step by the length of the pause)
+    81.5s  signal of the job: login-shown
+    81.5s  event RTC_CHANGE {"offset": 0, "qom-path": "/machine/unattached/device[4]/rtc"}
+    81.5s  event NIC_RX_FILTER_CHANGED {"path": "/machine/peripheral-anon/device[3]/virtio-backend"}
+    91.5s  display unchanged since 81.5s: sign-in screen
+    91.5s  display captured: login-shown.png
+    91.5s  answer to the job: login-shown
+    92.5s  signal of the job: signin-tester
+    92.5s  keys: ctrl+u
+    92.9s  keys: 'tester\n'
+    95.5s  keys: '(password of tester)'
+   105.7s  answer to the job: signin-tester
+(line not copied: the run was paused here by the host; the times of this file step by the length of the pause)
+   136.7s  signal of the job: tick-30
+   136.7s  keys: shift
+   137.1s  answer to the job: tick-30
+   167.2s  signal of the job: tick-60
+   167.2s  keys: shift
+   167.6s  answer to the job: tick-60
+   197.6s  signal of the job: tick-90
+   197.6s  keys: shift
+   198.0s  answer to the job: tick-90
+   228.0s  signal of the job: tick-120
+   228.0s  keys: shift
+   228.4s  answer to the job: tick-120
+   257.4s  signal of the job: tick-150
+   257.4s  keys: shift
+   257.8s  answer to the job: tick-150
+   278.8s  signal of the job: sites-open
+   278.8s  display captured: open-before.png
+   278.8s  pointer: 1335,420 left click
+   280.2s  keys: alt+7
+   282.6s  pointer: 680,420 left click
+   287.0s  keys: alt+1
+   289.4s  display captured: open.png
+   289.4s  answer to the job: sites-open
+   299.4s  signal of the job: tick-180
+   299.4s  keys: shift
+   299.8s  answer to the job: tick-180
+   329.9s  signal of the job: tick-210
+   329.9s  keys: shift
+   330.3s  answer to the job: tick-210
+   360.3s  signal of the job: tick-240
+   360.3s  keys: shift
+   360.7s  answer to the job: tick-240
+   390.7s  signal of the job: tick-270
+   390.7s  keys: shift
+   391.1s  answer to the job: tick-270
+   420.1s  signal of the job: tick-300
+   420.1s  keys: shift
+   420.5s  answer to the job: tick-300
+   450.5s  signal of the job: tick-330
+   450.5s  keys: shift
+   450.9s  answer to the job: tick-330
+   480.9s  signal of the job: tick-360
+   480.9s  keys: shift
+   481.3s  answer to the job: tick-360
+   511.3s  signal of the job: tick-390
+   511.3s  keys: shift
+   511.7s  answer to the job: tick-390
+   541.7s  signal of the job: tick-420
+   541.7s  keys: shift
+   542.1s  answer to the job: tick-420
+   572.1s  signal of the job: tick-450
+   572.1s  keys: shift
+   572.5s  answer to the job: tick-450
+   602.5s  signal of the job: tick-480
+   602.5s  keys: shift
+   602.9s  answer to the job: tick-480
+   632.9s  signal of the job: tick-510
+   632.9s  keys: shift
+   633.3s  answer to the job: tick-510
+   663.3s  signal of the job: tick-540
+   663.3s  keys: shift
+   663.7s  answer to the job: tick-540
+   692.7s  signal of the job: tick-570
+   692.7s  keys: shift
+   693.1s  answer to the job: tick-570
+   723.2s  signal of the job: tick-600
+   723.2s  keys: shift
+   723.6s  answer to the job: tick-600
+   753.6s  signal of the job: tick-630
+   753.6s  keys: shift
+   754.0s  answer to the job: tick-630
+   784.0s  signal of the job: tick-660
+   784.0s  keys: shift
+   784.4s  answer to the job: tick-660
+   814.4s  signal of the job: tick-690
+   814.4s  keys: shift
+   814.8s  answer to the job: tick-690
+   844.8s  signal of the job: tick-720
+   844.8s  keys: shift
+   845.2s  answer to the job: tick-720
+   875.2s  signal of the job: tick-750
+   875.2s  keys: shift
+   875.6s  answer to the job: tick-750
+   891.6s  signal of the job: sites-end
+   891.6s  display captured: end.png
+   891.6s  answer to the job: sites-end
+   928.6s  event POWERDOWN {}
+   941.6s  event RTC_CHANGE {"offset": -40, "qom-path": "/machine/unattached/device[4]/rtc"}
+   942.1s  event SHUTDOWN {"guest": true, "reason": "guest-shutdown"}
+   942.2s  QEMU ended

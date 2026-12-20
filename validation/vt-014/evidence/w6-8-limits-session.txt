@@ -1,0 +1,15 @@
+moment: 2026-12-20 13:13:52 UTC
+user and group: tester tester; login class (passwd file): kulea-open
+process: 44297; parent chain:
+44297 76579 tester   sh /home/tester/.rig/limits.sh
+76579 49261 tester   sh /home/tester/.rig/in/test.sh /home/tester/.rig/out
+49261 48341 tester   /bin/sh /home/tester/.rig/launcher.sh
+48341 78800 tester   xfce4-session
+78800 92078 root     xenodm: :0 (xenodm)
+92078     1 root     /usr/X11R6/bin/xenodm -config /etc/kulea/xenodm/xenodm-con
+data size (ulimit -d, kB):   current 134217728   upper 134217728
+stack size (ulimit -s, kB):  current 32768   upper 32768
+processes (ulimit -p):       current 1310   upper 1310
+open files (ulimit -n):      current 7030   upper 7030
+umask: 022
+KULEA_CLASS_FILE=(not set)

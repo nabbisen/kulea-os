@@ -7,8 +7,8 @@
 | Date | 2026-12-19 to 2026-12-20. The clock of the guest reads UTC. |
 | Baseline release | OpenBSD 8.0, amd64, as released. No patch is applied. `/etc/login.conf` of the guest is the file of the release in every run (section 3). |
 | Carried out by | The developer role |
-| State | Complete (Parts 1 to 3): the guest, the content and the statement of the workload, the rows C-1 to C-5, W-1 to W-5, K-1, the proposal for the class, and the proposed consequences. |
-| Result | C-1 to C-5 are Shown: a class file in `/etc/login.conf.d` governs the limits of a session that `xenodm(1)` starts, of the fallback session, of a program that a start entry of the session runs, and of a sign-in on the text console, and the class takes its authentication styles and password hashing from `default`. Section 7 holds two findings that the rows do not ask for. W-1 to W-3 and K-1 are Shown: the workload runs to its end with `default` and with `staff` without reaching a limit; the highest readings (a Firefox process with 487,388 to 499,240 kB of data size, 48 processes, a highest descriptor number of 97 to 100) are a third of the limits of `default` at most, and the kernel counters are at most 16 % of their bounds. The proposal for the class is in section 12. W-4 and W-5 (sections 13 and 14): the workload with the proposed class ran to its end in three runs without reaching a limit; with a data size limit of 448M, just below the peak, the browser stopped (the user was shown "Video can't be played because the file is corrupt" and then no browser window and no message), and with an open-files limit of 96 the browser did not start (no window, no message). |
+| State | Complete (Parts 1 to 4): the guest, the content and the statement of the workload, the rows C-1 to C-5, W-1 to W-6, K-1, the proposal for the class, and the proposed consequences. |
+| Result | C-1 to C-5 are Shown: a class file in `/etc/login.conf.d` governs the limits of a session that `xenodm(1)` starts, of the fallback session, of a program that a start entry of the session runs, and of a sign-in on the text console, and the class takes its authentication styles and password hashing from `default`. Section 7 holds two findings that the rows do not ask for. W-1 to W-3 and K-1 are Shown: the workload runs to its end with `default` and with `staff` without reaching a limit; the highest readings (a Firefox process with 487,388 to 499,240 kB of data size, 48 processes, a highest descriptor number of 97 to 100) are a third of the limits of `default` at most, and the kernel counters are at most 16 % of their bounds. The proposal for the class is in section 12 (processes 192 and 384 after W-6; data size and open files as `default`). W-4 and W-5 (sections 13 and 14): the workload with the proposed class ran to its end in three runs without reaching a limit; with a data size limit of 448M, just below the peak, the browser stopped (the user was shown "Video can't be played because the file is corrupt" and then no browser window and no message), and with an open-files limit of 96 the browser did not start (no window, no message). |
 
 ## 1. Question
 
@@ -35,6 +35,7 @@ The words of a result are those of RFC 003, section 5.2: Shown, Shown not to hol
 | W-2 workload with `staff` | Shown (one run) | The same (section 9) |
 | W-3 peaks with a non-limiting class | Shown (three runs) | Data size 487,388 to 499,240 kB (Firefox), stack 148 to 152 kB, processes 48, highest descriptor number 97 to 100 (Firefox); the memory, swap, and `/tmp` readings are in section 10.3 |
 | K-1 peaks of the kernel counters | Shown (three runs) | 1,027 of 7,030 files, 114 of 1,310 processes, 407 to 415 of 2,620 threads (section 11) |
+| W-6 the pages from several sites (8 and 16 sites, one run each) | Shown | The browser has one process more for each site (10 with local files, 17 to 19 with 8 sites, 25 to 27 with 16); the highest data size of one process does not grow with the sites (402,516 to 416,804 kB); the sum grows by 69 to 79 MB for each site (section 16) |
 | W-4 the proposed values in three runs | Shown (three runs) | The workload ran to its end each time; the highest data size was 484,620 to 490,696 kB of 1,572,864, the highest descriptor number 101 to 118 of 512, the processes 48 of 160 (section 13) |
 | W-5 one limit just below the peak | Shown (one run for each limit) | Data size 448M: the browser stopped; open files 96: the browser did not start; in both runs the other programs ran to the end and the user was shown no message that names a limit (section 14) |
 
@@ -254,18 +255,18 @@ The counters of the whole system, read at each moment of the three runs of W-3, 
 
 ### 12.1 The rule
 
-For each resource of the class, the soft value is **three times the highest reading of the three runs of W-3**, rounded up to a step, and **never below the value of `default`**; the upper value keeps the ratio of `default` between its upper and soft value. The steps are 256M for the data size and 32 for the processes and 64 for the open files. The stack gets no entry. The factor three is a decision and not a measurement: the three runs of W-3 differ by 2.4 % in the data size (487,388 to 499,240 kB), so the factor does not cover the run-to-run variation; it covers what the reference workload does not contain (more tabs, larger documents), which this task did not measure. `default` is the floor because a class of the same purpose must not give a session less than the base system gives it, and the workload gives no reason to.
+For each resource of the class, the soft value is **three times the highest reading of every run in which the limit of that resource did not bind**, rounded up to a step, and **never below the value of `default`**; the upper value keeps the ratio of `default` between its upper and soft value. The runs are those of W-1 to W-4 and W-6 for all resources, and `w5-data` (open files and processes) and `w5-files` (data size and processes) besides, where the limit of the resource was not the one that was lowered. The steps are 256M for the data size and 32 for the processes and 64 for the open files. The stack gets no entry. The factor three is a decision and not a measurement: the data size differs by 3.5 % over the runs (484,620 to 501,628 kB), the highest descriptor number by 22 % (97 to 125), so the factor does not cover the run-to-run variation of the open files and is not meant to; it covers what the reference workload does not contain (more tabs, larger documents), which this task did not measure (section 17, items 1 and 10; row W-6 in section 16 for the pages from several sites). `default` is the floor because a class of the same purpose must not give a session less than the base system gives it, and the workload gives no reason to.
 
 ### 12.2 The numbers and their distance
 
-| Resource | Highest reading (W-3) | `default` (soft, upper) | `staff` (soft, upper) | Rule | Proposed (soft, upper) |
+| Resource | Highest reading (all runs without a binding limit) | `default` (soft, upper) | `staff` (soft, upper) | Rule | Proposed (soft, upper) |
 |---|---|---|---|---|---|
-| Data size | 499,240 kB = 487.5 MiB (`firefox-esr`) | 1536M, 1536M (3.1 times the reading) | 1536M, unlimited | 3 × 487.5 = 1,463 MiB, up to 256M: 1536M; ratio 1:1 | 1536M, 1536M |
-| Processes | 48 | 128, 256 (2.7 times) | 256, 512 (5.3 times) | 3 × 48 = 144, up to 32: 160; ratio 1:2 | 160, 320 |
-| Open files | 100 (highest descriptor number, `firefox-esr`) | 512, 1024 (5.1 times) | 512, 1024 | 3 × 100 = 300, up to 64: 320, below `default`: 512; ratio 1:2 | 512, 1024 |
+| Data size | 501,628 kB = 489.9 MiB (`firefox-esr`, `w1`) | 1536M, 1536M (3.1 times the reading) | 1536M, unlimited | 3 × 489.9 = 1,470 MiB, up to 256M: 1536M; ratio 1:1 | 1536M, 1536M |
+| Processes | 57 (the account, `w6-16`; 48 in every run of the full workload) | 128, 256 (2.2 times) | 256, 512 (4.5 times) | 3 × 57 = 171, up to 32: 192; ratio 1:2 | 192, 384 |
+| Open files | 125 (highest descriptor number, `firefox-esr`, `w6-8`) | 512, 1024 (4.1 times) | 512, 1024 | 3 × 125 = 375, up to 64: 384, below `default`: 512; ratio 1:2 | 512, 1024 |
 | Stack | 152 kB (`firefox-esr`) | 4M, kernel cap 32M (27 times) | as `default` | 3 × 152 kB is far below `default` | no entry (the value of `default`) |
 
-The file is `classes/kulea-proposed` (committed; the class of the same content under the name `kulea` is the proposal). Of its three values two are those of `default` (data size and open files). That is the result of the measurement: the workload with `default` ran to its end (section 9), and its highest readings are a third of the limits at most. The proposal differs from `default` in the number of processes only: the factor three on the 48 processes of the workload gives 144, which is above the 128 of `default`, and the step gives 160.
+The file `classes/kulea-proposed` (committed) is the class of W-4. It has the processes of the first version of the proposal, 160 and 320 (three times 48); with the runs of W-6 (section 16) the rule gives **192 and 384**, and the proposal of this record is the one of the table. The file is not changed, because W-4 ran with it, and W-4 was not run again; a limit that is higher cannot change the result of its three runs (48 processes against 160). The class of the same content as the table, under the name `kulea`, is the proposal. Of its three values two are those of `default` (data size and open files). That is the result of the measurement: the workload with `default` ran to its end (section 9), and its highest readings are a third of the limits at most. The proposal differs from `default` in the number of processes only, and there because the factor three on the highest number of processes of a run without a limit is above the 128 of `default`.
 
 W-4 (section 13) runs the workload three times with this class. W-5 (section 14) sets one limit just below the peak.
 
@@ -285,7 +286,7 @@ Three runs with `classes/kulea-proposed` (`w4-1`, `w4-2`, `w4-3`; evidence `evid
 
 **No limit was reached** in any of the three runs: the highest data size is 31 % of the limit, the highest descriptor number 23 % of the limit, the processes 30 %. The log of the browser is empty (0 bytes) and no message of a limit is in the logs (`evidence/w4-N-job.txt`, `evidence/w4-N-xsession-errors.txt`). The class gives these runs the same result as `default` (W-1); that the proposal is nearly `default` was said in section 12.
 
-**The highest descriptor number varies more than the proposal assumed.** The browser process holding it read 97 to 102 in the five runs of W-1, W-2, and W-3, and 101, 116, and 118 in W-4 (and 119 in the data size run of W-5, which has no limit on open files). The rule of section 12 took 100 from the three runs of W-3; with the readings of all runs the highest is 119 and three times it is 357. The proposed value, 512, is the value of `default` and stays the proposal, because the floor of the rule is above 357. A different floor would need this variation taken into account: a descriptor number that the browser takes is not fixed by the content.
+**The highest descriptor number varies more than the other readings.** The browser process holding it read 97 to 102 in the five runs of W-1, W-2, and W-3, and 101, 116, and 118 in W-4 (119 in the data size run of W-5, which has no limit on open files, and 112 to 125 in W-6). The rule of section 12 takes the highest reading of every run in which the limit did not bind, so it uses 125 and not the range of three runs; three times 125 is 375. The proposed value, 512, is the value of `default` and stays the proposal, because the floor of the rule is above 375. A descriptor number that the browser takes is not fixed by the content.
 
 ## 14. W-5: one limit just below the measured peak
 
@@ -326,9 +327,49 @@ The limit is 96 (soft and upper), below the lowest of the highest descriptor num
 5. **The kernel bounds** `kern.maxfiles`, `kern.maxproc`, and `kern.maxthread` need no change for this workload: the highest counters are 14.6 %, 8.7 %, and 15.8 % of them (section 11). No kernel bound is near.
 6. **The installer of the release gives `staff` to the first account** (section 6.1); the class `kulea` is set by the site script of the installation (ADR-0028, item 6), and the test that the account has the class is an acceptance test.
 7. **For VT-004:** the workload uses 3,539 to 3,576 MB of the 4,096 MB of the standard guest in all (the line `Real` of `top(1)`), at most 1,799 MB active, with 338 MB free at the lowest and no swap; section 10.3 has the numbers.
+9. **The process limit is the one that grows with the use of the browser**: one process for each site (section 16), so that a user with many sites open reaches the limit of processes before the limit of the data size of one process. The numbers of section 12 give 192 for the soft limit; the 128 of `default` would be near with about 80 sites (an estimate, section 16.2).
 8. **For the architecture role:** the factor three of section 12 is a decision. The runs of W-4 and W-5 show that the margin has a use (section 14) and do not show how large it must be.
 
-## 16. Limits of the result
+## 16. W-6: the pages of the workload from several sites
+
+The question of the row: the pages of the workload are local files, so the browser holds the eight tabs in few processes and one process carries the data size of all of them. Pages from several sites can be held in one process for each site. What does the browser do with the number of its processes and the data size of one process when each tab is a page of its own site?
+
+**The service.** `job-sites.sh` copies the web files of the workload (the copy that the stage `content` put in the home directory of `tester`, compared file by file with SHA-256) below `/var/www/htdocs/workload`, writes `/etc/httpd.conf` (new in the snapshot; one `server` for each of the names `site01.test` to `site16.test`, all listening on `127.0.0.1` port 80, with the media types of `/usr/share/misc/mime.types`), and adds one line `127.0.0.1 siteNN.test` for each name to `/etc/hosts`, then starts `httpd(8)` of the base system. No package is added and nothing leaves the guest. Before the session starts the job fetches `text-1.html` from each of the 16 names and compares its size ("the names that answer with the file: 16 of 16", `evidence/w6-16-job.txt`; `w6-8` ran with the job as it was before that check and with one line of `/etc/hosts` for all names, of which the resolver reads the first nine, so that `w6-8` could use eight names only, the number it needed; see the differences in 16.3). The class is `kulea-open` (the session read data size 134,217,728 kB, stack 32,768 kB, processes 1,310, open files 7,030). `/etc/login.conf` is unchanged, `4c3eaa33…6336` before and after.
+
+**The runs.** The browser alone, with the profile of `firefox-user.js`, one tab for each name: `w6-8` has the eight pages of the workload each from its own name (`site01.test` to `site08.test`), `w6-16` has the same eight pages twice, each tab from its own name (`site01.test` to `site16.test`). After 150 s for the tabs to load the host shows the tab of the video, clicks into the page, and returns to the first tab; the readings of `readings.sh` then run for 600 s of the guest clock (20 moments), with no cycle of activity. The `httpd(8)` log shows requests for every name of the run (`evidence/w6-N-job.txt`, the lines "the requests that httpd logged"; in `w6-16` for 16 of 16 names), and the captures show the pages of the service (`evidence/captures/w6-N-open.png`: `http://site01.test/text-1.html`, "Not Secure" being the label of a page without TLS).
+
+### 16.1 The readings
+
+The window is the 600 s after the video was started; the values are the lowest and the highest of the 20 moments. The local-files columns are the three runs `w3-1` to `w3-3` from 150 s after the browser started to their end (39 to 43 moments each, with the cycle of activity and the other programs), computed in the same way (`evidence/analysis-w6.txt`).
+
+| Reading | Local files (`w3-1` to `w3-3`) | 8 sites (`w6-8`) | 16 sites (`w6-16`) |
+|---|---|---|---|
+| Processes of the browser | 10 | 17 to 19 | 25 to 27 |
+| Processes of the account | 46 to 48 (with the other programs of the workload) | 47 to 49 | 55 to 57 |
+| Sum of the data sizes of the processes of the browser (kB) | 949,636 to 1,099,612 | 1,185,248 to 1,330,548 | 1,740,740 to 1,962,976 |
+| Highest data size of one process (kB) | 390,464 to 499,240 | 402,516 to 413,348 | 406,548 to 416,804 |
+| Highest descriptor number of one process | 97 to 100 | 125 | 112 |
+
+### 16.2 What the readings say
+
+1. **The number of processes of the browser grows with the number of sites, by one process for each site.** From local files (10 processes) to 8 sites it is 7 to 9 more; from 8 to 16 sites it is 8 more at the lowest and at the highest reading (17 to 19, then 25 to 27). The account has the same number of processes more.
+2. **The data size of the browser grows by about 70 to 80 MB for each site** (from 8 to 16 sites the sum rises by 555,492 kB at the lowest and 632,428 kB at the highest reading, 69,436 to 79,054 kB for each of the 8 sites). It is held in more processes, so that **the highest data size of one process does not grow with the sites**: 402,516 to 416,804 kB in both runs. It is not higher than with local files; the runs with local files read up to 499,240 kB, but they also had the cycle of activity, and the runs of W-6 have none, so that the two highest values are not a comparison of the same load.
+3. **The highest descriptor number** was 125 with 8 sites and 112 with 16: it does not rise with the sites, and it varies between runs as in the other runs (97 to 125 over all runs of the task).
+4. **What this means for the limits.** The limit for processes is the one that more sites approach: one process for each site. The 128 processes of `default` are not reached by 16 sites (57 of the account with the browser alone; about 65 with the other programs of the workload, as an estimate from the 38 processes of the other programs in W-3); if the rise continues at one process for each site, which the two runs do not show beyond 16, the limit of 128 would be near with about 80 sites in all tabs and windows, and the limit of 160 of the proposal with about 110. The limit of the data size of one process, 1536M, is far above the highest value of one process (about 27 %). The open-files limit is not near.
+
+### 16.3 Differences from the Handoff and faults
+
+1. **The first run of `w6-8` was faulty and was run again**: the host clicked the button of the browser in the window list, which minimized the only window, and the video was not started. The runner no longer clicks the button (the browser is the window in front); the readings of that run were not kept. It is a repeat for a cause of mine, not of the rig.
+2. **The first run of `w6-16` was faulty and was run again**: all names stood on one line of `/etc/hosts`, the resolver reads at most nine names from a line (`MAXTOKEN` 10 in `lib/libc/asr/asr_private.h`), so that tabs 10 to 16 showed an error page and `httpd(8)` logged requests for nine names. The job now writes one line for each name and checks that every name answers. `w6-8` was not run again: its eight names are in the first nine of the line, so that the job as run differs from the committed job only in the format of `/etc/hosts` and in the check, and the requests of its log show all eight names.
+3. The one-process-per-site rise is from two runs (8 and 16 sites), one run each: a single run is a statement about that run. The extrapolation in 16.2 item 4 is an estimate, not a measurement.
+
+### 16.4 What this row changes in the proposal
+
+The data size and the open files: nothing. The highest data size of one process is not higher with sites, and three times the highest descriptor number (125 in `w6-8`) is 375, below the 512 of `default`.
+
+**The processes: the rule of section 12.1 gives 192 and 384.** The highest number of processes of the account in a run without a binding limit is now 57 (`w6-16`), three times it is 171, up to the step of 32 it is 192; the upper value keeps the ratio 1:2, 384. `classes/kulea-proposed`, which W-4 ran, has 160 and 320 (from 48 processes); it is not changed and W-4 was not run again. The runs of W-4 read 48 processes against its 160, so that a higher limit cannot change their result. The proposal of this record for the processes is therefore 192 and 384; the file of W-4 differs in that value only.
+
+## 17. Limits of the result
 
 1. One workload with one content and one length (20 minutes), as the Handoff fixes it; it is not what a user does in a working day. The values are lower bounds of what a heavier use needs.
 2. The first-start pages of the browser and the first-start dialog of the office suite were not part of the workload (5.4).
@@ -338,8 +379,10 @@ The limit is 96 (soft and upper), below the lowest of the highest descriptor num
 6. The runs are of one guest build and of one state of the disk; the range of W-3 is the variation between runs of that state.
 7. W-5 is one run for each limit and the three captures of a run; a message that appears between two captures is not seen, and the process that made the failing request is not named (section 14.1).
 8. In `w5-files` the host's clicks on the button of the browser acted on other buttons, so that run did not perform the whole activity (section 14.2).
-9. The proposal rests on W-3 (three runs); the highest descriptor number of the browser read 119 later (section 13), so that the peak of that resource is not as steady as the data size.
+9. The peak of the open files is not as steady as that of the data size: 97 to 119 over the runs (section 13).
+10. **The pages are local files.** The browser then holds the eight tabs in few processes, and one process carries the data size of all of them (the readings of W-1 to W-4: ten browser processes, one of them with 484,620 to 501,628 kB). Pages from several sites can be held in one process for each site; the workload of the sections 5 and 9 to 13 does not show how the number of processes and the data size of one process behave then. Row W-6 answers what it can of this (section 16).
+11. W-6 is one run for each number of sites, with the browser alone and pages served from the loopback address of the guest without network delay; the pages of real sites are larger and more active than the pages of the workload, so that the data size for each site of W-6 (69 to 79 MB) is a value for these pages. The start of the video is not shown by a capture.
 
-## 17. Files
+## 18. Files
 
 `10-content.py` (generator), `20-guest.py` (guest and stages), `30-rows.py` with `job-class.sh`, `t-limits.sh`, `t-auth.sh`, `limits.sh` (rows C), `classes/` (the class files), `50-workload.py` with `job-workload.sh`, `t-workload.sh`, `readings.sh`, `firefox-user.js`, `window-buttons.json` (the workload), `60-analyse.py` (the peaks), `classes/` (the class files), `evidence/` (output of the runs; `40-evidence.py` copies it from the work area).

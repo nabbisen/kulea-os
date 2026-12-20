@@ -1,0 +1,7 @@
+13:58:18 the session is up; limits of this program: data 134217728 kB (upper 134217728), stack 32768 (upper 32768), processes 1310 (upper 1310), open files 7030 (upper 7030)
+13:58:18 tabs: 16; addresses: http://site01.test/text-1.html http://site02.test/text-2.html http://site03.test/text-3.html http://site04.test/text-4.html http://site05.test/script-1.html http://site06.test/script-2.html http://site07.test/video.html http://site08.test/document.pdf http://site09.test/text-1.html http://site10.test/text-2.html http://site11.test/text-3.html http://site12.test/text-4.html http://site13.test/script-1.html http://site14.test/script-2.html http://site15.test/video.html http://site16.test/document.pdf
+13:58:20 window Firefox after 2 s
+14:00:50 the tabs had 150 s to load; the processes of the browser: 25
+14:01:02 window start 1797775262
+14:11:02 window end 1797775862
+14:11:04 firefox-esr: running (25 processes)
