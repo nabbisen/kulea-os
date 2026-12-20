@@ -174,3 +174,27 @@ Write the question at the top of the review request, with: what you were doing, 
 5. The review is answered in `.git-exclude/reviewed/H-003-04-review.md`.
 6. **Report in parts**, each at the top of the review request, and go on without waiting unless a part holds a question: Part 1 after WP-1, WP-2, and the rows C-1 to C-5; Part 2 after W-1, W-2, W-3, and K-1, with the proposed values; Part 3 after W-4 and W-5, with the record complete.
 7. Delete files by name. `git clean` is not used in the shared working tree.
+
+## 14. Additions after the reviews
+
+Parts 1 to 3 are reviewed and accepted (2026-12-20). This section adds what the reviews found. It changes no result.
+
+### 14.1 Row W-6: the pages of the workload from several sites
+
+The pages of the workload are local files. The browser then holds all eight tabs in few processes, and one of them carries the whole data size. Pages from several sites can be held in one process for each site, which changes the two values that matter most for the class: the number of processes and the data size of one process. The workload of section 5 does not show which of the two the browser does. That is a gap of this Handoff, not of the work. Row W-6 closes it with a short run, not with the workload of twenty minutes.
+
+| Row | Statement to examine | Source |
+|---|---|---|
+| W-6 | With the web files of the workload served by `httpd(8)` of the guest under one host name for each tab, and a class that does not limit: the number of processes of the browser and of the account, the highest data size of one process, the sum of the data sizes of the processes of the browser, and the highest descriptor number, with 8 tabs and with 16 tabs, beside the same readings of the runs with local files | ADR-0028 §6, rule 6 |
+
+1. **The service.** In the snapshot of the run, the job copies the web files of the workload below the document root of `httpd(8)` of the base system, lets it listen on the loopback address of the guest only, and adds the names `site01.test` to `site16.test` for that address to `/etc/hosts`. No package is added, and nothing leaves the guest.
+2. **The runs.** Two runs with the class `kulea-open`: one with the eight pages of the workload, each from its own name; one with 16 tabs, the same eight pages twice, each tab from its own name. The other programs of the workload are not opened. The host starts the video as before.
+3. **The readings.** Those of `readings.sh`, every 30 s for ten minutes of the guest clock after the last tab is open. No cycle of activity.
+4. **What the record states.** For each run the readings of the row, and for the browser the number of its processes at each moment. Beside them the same readings of `w3-1` to `w3-3`. In plain words: whether the number of processes of the browser grows with the number of sites, and by how much for each site. If the browser does not load a page from the service, that is reported with what it shows, and the row is then Not determined.
+5. **One run each.** A single run is a statement about that run (RFC 003, section 5.7).
+6. **Report as Part 4**, at the top of the review request, with the record complete: section 16 of the record names the limit that this row answers, and the proposal of section 12 says what the row changes in it, if anything.
+
+### 14.2 Rules that the reviews added
+
+1. No file under `validation/` names a number of processors or threads of the host, or a rule that ties a number to them.
+2. A program of the host outside RFC 001, section 5.1, rule 7, is asked for in the review request before the first run that depends on it, also when it is already installed. For this task the use of `ffmpeg`, Pillow, and `soffice` for the content of the workload is accepted; the record states it.
