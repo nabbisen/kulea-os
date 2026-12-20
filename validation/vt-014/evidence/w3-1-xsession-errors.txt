@@ -1,0 +1,20 @@
+/usr/local/bin/startxfce4: X server already running on display :0
+** Message: 23:55:25.531: Failed to fetch _NET_NUMBER_OF_DESKTOPS; assuming 1
+** Message: 23:55:25.532: Failed to get _NET_WORKAREA; using full screen dimensions
+** Message: 23:55:25.532: Failed to fetch _NET_CURRENT_DESKTOP; assuming 0
+** Message: 23:55:25.532: Failed to fetch _NET_CURRENT_DESKTOP; assuming 0
+/usr/X11R6/bin/iceauth:  creating new authority file /tmp/run/user/1000/ICEauthority
+** Message: 23:55:27.879: Failed to fetch _NET_CURRENT_DESKTOP; assuming 0
+
+(xfwm4:23840): xfwm4-WARNING **: 23:55:28.176: Another compositing manager is running on screen 0
+
+(xfsettingsd:83536): xfsettingsd-WARNING **: 23:55:28.374: Stored Xfconf properties disable all outputs, aborting.
+Xlib:  extension "DPMS" missing on display ":0.0".
+
+(xfce4-power-manager:68544): xfce4-power-manager-WARNING **: 23:55:28.947: Display is not DPMS capable
+
+** (xfpm-power-backlight-helper:49347): WARNING **: 23:55:29.201: failed to find any devices: Error opening directory “/sys/class/backlight”: No such file or directory
+
+** (xfpm-power-backlight-helper:82337): WARNING **: 23:55:29.337: failed to find any devices: Error opening directory “/sys/class/backlight”: No such file or directory
+
+(wrapper-2.0:31574): xfce4-power-manager-plugin-WARNING **: 23:55:29.464: Xfce4-power-manager: The panel plugin is present, so the tray icon gets disabled.

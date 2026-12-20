@@ -1,0 +1,132 @@
+23:05:57 the session is up; limits of this program: data 1572864 kB (upper 134217728), stack 4096 (upper 32768), processes 256 (upper 512), open files 512 (upper 1024)
+23:06:05 window "Firefox" after 4 s
+23:06:47 window "text-document.odt" after 2 s
+23:07:09 window "spreadsheet.ods" after 2 s
+23:07:31 window "folder" after 2 s
+23:07:33 window "large.txt" after 2 s
+23:07:36 window "xterm" after 2 s
+23:07:46 all programs started; windows:
+0x1200003 "xfce4-panel" "xfce4-panel", "Xfce4-panel"
+0x1400007 "Desktop" "xfdesktop", "Xfdesktop"
+0x1000016 "Text 1 \342\200\224 Mozilla Firefox" "Navigator", "firefox-esr"
+0x2c00019 "text-document.odt \342\200\224 LibreOffice Writer" "libreoffice", "libreoffice-writer"
+0x2c00409 "Welcome to LibreOffice!" "soffice", "Soffice"
+0x2c00b91 "spreadsheet.ods \342\200\224 LibreOffice Calc" "libreoffice", "libreoffice-calc"
+0x1600003 "folder - Thunar" "Thunar", "Thunar"
+0x2e00003 "~/workload/edit/large.txt - Mousepad" "org.xfce.mousepad", "Org.xfce.mousepad"
+0x320000c "xterm" "xterm", "XTerm"
+23:08:11 the programs after the opening:
+  PID  PPID COMMAND                 DSIZ    RSS
+71965 55410 xfce4-session           14760  42112
+43348     1 dbus-launch              888   1896
+47827     1 dbus-daemon             2464   3616
+21585     1 at-spi-bus-launcher     5448   5800
+31968 21585 dbus-daemon             1640   3196
+61181     1 xfconfd                 4824   5220
+ 7071     1 at-spi2-registryd       4948   6512
+87262     1 ssh-agent                556   1188
+34240     1 gpg-agent               4016   2372
+12209 71965 xfwm4                   12132  30240
+33691     1 gvfsd                   5160   6588
+59625 71965 xfsettingsd             9412  21936
+ 6498     1 dconf-service           4004   5124
+52424 71965 xfce4-panel             12992  33296
+32622 71965 thunar                  17720  38160
+43127 71965 xfdesktop               19184  39136
+66663 52424 wrapper-2.0             10036  21884
+18737 52424 wrapper-2.0             9628  27388
+94056 52424 wrapper-2.0             12148  31436
+66911 52424 wrapper-2.0             13652  32184
+23606 52424 wrapper-2.0             10280  28312
+15979 71965 sh                       664    844
+54700 71965 xidle                    848   2436
+63233 71965 xfce4-screensaver       9452  23036
+51311 71965 xfce4-notifyd           8176  19200
+76778 71965 xfce4-power-manager     7696  17416
+44482     1 tumblerd                20660  19964
+11828 52424 wrapper-2.0             10376  23504
+93772     1 gvfsd-metadata          3752   4876
+16326 33691 gvfsd-trash             7268   8192
+29540 15979 sh                       664    888
+10612 29540 firefox-esr             401440 385872
+78481 10612 firefox-esr             6524  44360
+80525 10612 firefox-esr             3040  36328
+ 6727 80525 firefox-esr             56588  82596
+94721 80525 firefox-esr             22132  47236
+23821 80525 firefox-esr             431540 494224
+95050 80525 firefox-esr             21736  26556
+38169 80525 firefox-esr             23684  51196
+12712 80525 firefox-esr             23268  51072
+91330 80525 firefox-esr             23068  51296
+76800 29540 oosplash                3164   5620
+32802 76800 soffice.bin             228732 374908
+70901 29540 mousepad                27528  44148
+64738 29540 xterm                   6076  10464
+23282 29540 mpv                     42924  60160
+13959 29540 ps                       668    544
+42894 29540 cut                      760   1280
+58287 64738 ksh                      664    828
+23:29:55 the activity ended; windows:
+0x1200003 "xfce4-panel" "xfce4-panel", "Xfce4-panel"
+0x1400007 "Desktop" "xfdesktop", "Xfdesktop"
+0x1000016 "Text 3 \342\200\224 Mozilla Firefox" "Navigator", "firefox-esr"
+0x2c00019 "text-document.odt \342\200\224 LibreOffice Writer" "libreoffice", "libreoffice-writer"
+0x2c00b91 "spreadsheet.ods \342\200\224 LibreOffice Calc" "libreoffice", "libreoffice-calc"
+0x1600003 "folder - Thunar" "Thunar", "Thunar"
+0x2e00003 "~/workload/edit/large.txt - Mousepad" "org.xfce.mousepad", "Org.xfce.mousepad"
+0x320000c "xterm" "xterm", "XTerm"
+23:29:55 firefox-esr: running (10 processes)
+23:29:55 soffice.bin: running (1 processes)
+23:29:55 thunar: running (1 processes)
+23:29:55 mousepad: running (1 processes)
+23:29:55 xterm: running (1 processes)
+23:29:55 mpv: running (1 processes)
+23:29:55 processes of the account after the activity:
+  PID  PPID COMMAND                 DSIZ    RSS
+71965 55410 xfce4-session           14760  42112
+43348     1 dbus-launch              888   1896
+47827     1 dbus-daemon             2464   3616
+21585     1 at-spi-bus-launcher     5448   5800
+31968 21585 dbus-daemon             1640   3252
+ 7071     1 at-spi2-registryd       4948   6524
+87262     1 ssh-agent                556   1188
+34240     1 gpg-agent               5588   2852
+12209 71965 xfwm4                   12132  30240
+33691     1 gvfsd                   5160   6588
+59625 71965 xfsettingsd             9412  21936
+ 6498     1 dconf-service           4004   5124
+52424 71965 xfce4-panel             13040  33564
+32622 71965 thunar                  19620  43936
+43127 71965 xfdesktop               19184  39168
+66663 52424 wrapper-2.0             10036  21884
+18737 52424 wrapper-2.0             9628  27388
+94056 52424 wrapper-2.0             12148  31436
+66911 52424 wrapper-2.0             13652  32184
+23606 52424 wrapper-2.0             10280  28312
+15979 71965 sh                       664    844
+54700 71965 xidle                    848   2436
+63233 71965 xfce4-screensaver       9452  23040
+51311 71965 xfce4-notifyd           8176  19200
+76778 71965 xfce4-power-manager     7696  17428
+11828 52424 wrapper-2.0             10376  23668
+93772     1 gvfsd-metadata          3752   4876
+16326 33691 gvfsd-trash             7268   8264
+29540 15979 sh                       664    892
+10612 29540 firefox-esr             419744 447520
+78481 10612 firefox-esr             6268  44528
+80525 10612 firefox-esr             3040  36328
+ 6727 80525 firefox-esr             54568  81672
+94721 80525 firefox-esr             23448  36696
+23821 80525 firefox-esr             459664 553060
+95050 80525 firefox-esr             21512  27028
+38169 80525 firefox-esr             23428  51396
+12712 80525 firefox-esr             23012  51108
+91330 80525 firefox-esr             22812  51484
+76800 29540 oosplash                3164   5620
+32802 76800 soffice.bin             257192 401708
+70901 29540 mousepad                27528  44176
+64738 29540 xterm                   6076  10464
+23282 29540 mpv                     42844  60448
+51835 29540 ps                       668    528
+20136 29540 cut                      756   1256
+58287 64738 ksh                      664    828

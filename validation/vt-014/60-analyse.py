@@ -93,6 +93,10 @@ def peaks(label):
         if values:
             v = max(values)
             result[name] = (v[0], "", v[1])
+    free = [(d["free"], d["epoch"]) for d in summary if "free" in d]
+    if free:
+        v = min(free)
+        result["lowest free memory (MB), a minimum"] = (v[0], "", v[1])
     programs = {}
     for r in procs:
         p = programs.setdefault(r[2], [0, 0, 0, 0])
