@@ -10,3 +10,4 @@ The Handoffs are carried out in the order of the RFC, section 5.1. A Handoff is 
 | [H-003-02](./H-003-02-xfce-profile.md) | Xfce profile integration (VT-015) |
 | [H-003-03](./H-003-03-power-actions-and-lock.md) | Session power actions and lock before suspend (VT-013) |
 | [H-003-04](./H-003-04-login-class-and-limits.md) | Login class and resource limits (VT-014) |
+| [H-003-05](./H-003-05-gui-toolkit-prototype.md) | GUI toolkit prototype (VT-017) |
