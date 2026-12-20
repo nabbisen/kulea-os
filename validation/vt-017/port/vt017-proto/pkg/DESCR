@@ -1,0 +1,4 @@
+A small GTK 4 program written with the crate gtk4, used by the validation
+task VT-017 of the kulea OS project to examine the toolkit: the accessibility
+tree, the screen reader, the input methods, and the confinement with pledge(2)
+and unveil(2). It is test data and not a component of the product.

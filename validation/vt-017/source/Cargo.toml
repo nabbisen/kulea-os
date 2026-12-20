@@ -14,3 +14,8 @@ publish = false
 gtk = { package = "gtk4", version = "0.11", features = ["v4_14"] }
 pledge = "0.4"
 unveil = "0.3"
+
+[features]
+# Only for the trials of S-1 to S-4: the sets are given at the start. The
+# package is built without it (the Handoff: the sets are fixed in the source).
+trial = []
