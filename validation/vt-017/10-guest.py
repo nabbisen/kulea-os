@@ -54,11 +54,13 @@ KINDS = {
     # a scratch guest for the development builds of 25-dev.py: no row runs on it
     "vt017-d": ("vt017-b", "vt032-build", "console"),
 }
-PERSIST = ("packages", "prototype")
+PERSIST = ("packages", "noto-cjk", "prototype")
 # stage: (file run in the guest, longest time of one round in seconds)
 STAGES = {
     "packages": {"vt017-b": ("guest-packages-b.sh", 5400), "vt017-g": ("job-packages-g.sh", 5400)},
     "disk": {"vt017-b": ("guest-disk.sh", 600), "vt017-g": ("job-disk.sh", 600)},
+    # the fonts for Japanese glyphs, before the rows I (review of Parts 1 and 2, answer 1)
+    "noto-cjk": {"vt017-g": ("job-noto-cjk-g.sh", 5400)},
     # the package of the prototype, as the last build of the build host made it
     "prototype": {"vt017-g": ("job-prototype-g.sh", 900)},
 }

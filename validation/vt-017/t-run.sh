@@ -33,6 +33,82 @@ if [ -f "$in/t-proto-trial" ] && [ "$PROGRAM" != trial ]; then
 fi
 trialbin=/tmp/vt017-bin/vt017-proto
 echo "program: $prog $(sha256 -q "$prog")"
+if [ "$MODE" = imdiag ]; then
+	# Exploration of the input methods in the session: what IBus and fcitx5 need to run
+	echo "--- packages of the input methods"
+	pkg_info | grep -i "ibus\|fcitx\|anthy" | cut -c1-80
+	echo "--- GTK input method modules"
+	ls -l /usr/local/lib/gtk-4.0/4.0.0/immodules 2>&1 | cut -c1-120
+	echo "--- the environment of the session that names input methods"
+	env | grep -i "IM_MODULE\|XMODIFIERS\|ibus\|fcitx" 
+	echo "--- gsettings: schemas of ibus and fcitx"
+	gsettings list-schemas 2>&1 | grep -i 'ibus\|anthy\|fcitx' | head -n 20
+	echo "--- gsettings: the keys of the engine anthy"
+	gsettings list-recursively org.freedesktop.ibus.engine.anthy.common 2>&1 | cut -c1-160 | head -n 20
+	gsettings list-recursively org.freedesktop.ibus.engine.anthy.shortcut 2>&1 | cut -c1-200 | head -n 40
+	gsettings list-recursively org.freedesktop.ibus.general 2>&1 | cut -c1-160 | head -n 20
+	echo "--- ibus-daemon (as tester, -d -x -r), 15 s"
+	ibus-daemon -d -x -r >/tmp/ibus-out.txt 2>&1
+	sleep 15
+	cat /tmp/ibus-out.txt | head -n 10 | cut -c1-200
+	echo "--- ibus list-engine"
+	ibus list-engine 2>&1 | head -n 30 | cut -c1-160
+	echo "--- ibus engine anthy"
+	ibus engine anthy 2>&1 | head
+	sleep 3
+	echo "--- ibus engine (the current one)"
+	ibus engine 2>&1 | head -n 3
+	echo "--- processes"
+	ps -axo pid,command | grep -i "ibus\|anthy" | grep -v grep | cut -c1-160
+	echo "--- the files of ibus in the home and in the runtime directory"
+	ls -laR "$HOME/.config/ibus" 2>&1 | head -n 20
+	ls -la "$XDG_RUNTIME_DIR" 2>&1 | head -n 20
+	pkill -x ibus-daemon; sleep 2
+	echo "--- fcitx5 (fcitx5 -d), 15 s"
+	which fcitx5 fcitx5-remote fcitx5-configtool 2>&1
+	fcitx5 -d >/tmp/fcitx-out.txt 2>&1
+	sleep 15
+	head -n 12 /tmp/fcitx-out.txt | cut -c1-200
+	ps -axo pid,command | grep -i "fcitx" | grep -v grep | cut -c1-160
+	echo "--- fcitx5-remote"
+	fcitx5-remote 2>&1 | head -n 3
+	echo "--- the files of fcitx5 in the home and in the runtime directory"
+	ls -laR "$HOME/.config/fcitx5" 2>&1 | head -n 20
+	ls -la "$XDG_RUNTIME_DIR" 2>&1 | head -n 20
+	ls -la /tmp | grep -i "fcitx\|ibus" | head
+	pkill -x fcitx5; sleep 2
+	exit 0
+fi
+if [ "$MODE" = orcadiag ]; then
+	# Why does the log of Orca stay empty? Orca runs for 40 s under ktrace.
+	echo "--- the session: DISPLAY=$DISPLAY DBUS_SESSION_BUS_ADDRESS=$DBUS_SESSION_BUS_ADDRESS XDG_RUNTIME_DIR=$XDG_RUNTIME_DIR"
+	echo "--- processes of the session that name speech, at-spi, orca"
+	ps -axo pid,user,command | grep -i "speech\|spd\|at-spi\|orca\|dbus" | grep -v grep | cut -c1-160
+	rm -f /tmp/orca-d.txt /tmp/orca-k
+	echo "--- orca --debug --debug-file /tmp/orca-d.txt, 40 s, under ktrace"
+	( ktrace -di -f /tmp/orca-k orca --debug --debug-file /tmp/orca-d.txt >/tmp/orca-out.txt 2>&1 & )
+	n=0
+	while [ "$n" -lt 8 ]; do
+		sleep 5
+		n=$((n + 1))
+		echo "after $((n * 5)) s: size of the debug file $(ls -l /tmp/orca-d.txt 2>&1 | awk '{print $5}'), lines with SPEECH: $(grep -c 'SPEECH' /tmp/orca-d.txt 2>/dev/null)"
+	done
+	pkill -x orca; pkill -f "python3.*orca"
+	sleep 3
+	echo "--- the debug file"
+	ls -l /tmp/orca-d.txt 2>&1
+	head -n 5 /tmp/orca-d.txt 2>&1 | cut -c1-200
+	echo "--- lines of the debug file that name speech (first 25)"
+	grep -i "speech" /tmp/orca-d.txt | head -n 25 | cut -c1-200
+	echo "--- the output of orca"
+	head -n 20 /tmp/orca-out.txt | cut -c1-200
+	echo "--- ktrace of orca: the last calls (namei and errors)"
+	kdump -f /tmp/orca-k 2>/dev/null | grep -E 'NAMI|errno' | tail -n 25 | cut -c1-170
+	echo "--- orca in the debug directory of the home"
+	ls -l "$HOME"/debug-* 2>&1 | head -n 3
+	ls -la "$HOME/.local/share/orca" 2>&1 | head
+	exit 0
+fi
 if [ "$MODE" = diag ]; then
 	# Which library calls shmget(2)? Which switches does GTK know?
 	echo "--- environment variables that libcairo, libgdk (in libgtk-4) and libX11 read"

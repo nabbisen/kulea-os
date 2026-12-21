@@ -74,6 +74,14 @@ RUNS = {
     "probes-p": ("probes", "package", "", 900),
     "b6-p": ("b6", "package", "", 600),
     "b6-p-env": ("b6", "package", "B6_ENV", 600),
+    # A-2 to A-4 and S-2: Orca (exploratory form first)
+    "orca-x": ("orca", "trial", "VT017_ONLY=none GSK_RENDERER=cairo", 900),
+    # I-1, I-2 and S-3, S-4: the input methods (exploratory form first)
+    "im-ibus-x": ("im", "trial", "VT017_ONLY=none GSK_RENDERER=cairo VT017_IM=ibus GTK_IM_MODULE=ibus XMODIFIERS=@im=ibus XDG_CONFIG_HOME=/home/tester/.config", 900),
+    "im-ibus-trace": ("im", "trial", "VT017_ONLY=none GSK_RENDERER=cairo VT017_IM=ibus GTK_IM_MODULE=ibus XMODIFIERS=@im=ibus XDG_CONFIG_HOME=/home/tester/.config VT017_TRACE=1", 900),
+    "im-fcitx-x": ("im", "trial", "VT017_ONLY=none GSK_RENDERER=cairo VT017_IM=fcitx GTK_IM_MODULE=fcitx XMODIFIERS=@im=fcitx XDG_CONFIG_HOME=/home/tester/.config", 900),
+    "imdiag": ("imdiag", "trial", "VT017_ONLY=none", 300),
+    "orcadiag": ("orcadiag", "trial", "VT017_ONLY=none", 300),
     "diag": ("diag", "trial", "VT017_ONLY=none", 300),
     # S-1: the search for the sets; env = renderer and place
     "sets-default": ("sets", "trial", "default start", 3000),
@@ -87,6 +95,26 @@ RUNS = {
     "unveil-default": ("sets", "trial", "default start unveil", 3000),
     "unveil-cairo": ("sets", "trial", "cairo start unveil", 3000),
 }
+
+
+KEYS = {"tab": ["tab"], "shifttab": ["shift", "tab"], "spc": ["spc"], "ret": ["ret"],
+        "ctrlspc": ["ctrl", "spc"], "esc": ["esc"], "down": ["down"], "up": ["up"]}
+
+
+def send_keys(context):
+    """The signal key-COMBO-N of the test: the host presses the keys of COMBO
+    together (the USB keyboard of the guest)."""
+    combo = context.current.split("-")[1]
+    if combo not in KEYS:
+        rig.fail(f"no keys for {combo}")
+    context.guest.log(f"keys of the host: {combo}")
+    context.guest.command("send-key", keys=[{"type": "qcode", "data": k} for k in KEYS[combo]], **{"hold-time": 40})
+
+
+def type_text(context):
+    """The signal text-WORDS-N: the host types WORDS (letters only)."""
+    words = context.current.split("-")[1]
+    context.guest.type(words)
 
 
 def main():
@@ -120,7 +148,8 @@ def main():
              ("limit", f"{limit}\n".encode())]
     if program == "trial" or mode == "probes":
         files.append(("t-proto-trial", read(TRIAL)))
-    result = flows.run_job(name, label, files, mode="agent", flow=flow_nosign if mode == "b6" else flow_session, actions={},
+    result = flows.run_job(name, label, files, mode="agent", flow=flow_nosign if mode == "b6" else flow_session,
+                           actions={"key-*": send_keys, "text-*": type_text},
                            limit=limit + 900, options=["snapshot"])
     after = state.check_state(name)
     if after != before:

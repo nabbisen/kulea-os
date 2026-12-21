@@ -1,0 +1,53 @@
+Stage noto-cjk of the guest vt017-g (VT-017, H-003-05)
+
+=== vt017-g-noto-cjk-1
+  | === job-noto-cjk-g begin
+  | --- installed package count before: 282
+  | --- fonts before: fc-list :lang=ja (families for Japanese)
+  | Fixed
+  | --- fonts before: fc-list, number of fonts: 973
+  | --- fc-match for the sample text of the prototype (sans, Japanese): 12x13ja.pcf.gz: "Fixed" "ja"
+  | --- df -k /usr/local before
+  | Filesystem  1K-blocks      Used     Avail Capacity  Mounted on
+  | /dev/sd0h     4894334   2958962   1690656    64%    /usr/local
+  | --- round 1: pkg_add -v -I noto-cjk
+  | --- exit status of pkg_add: 1
+  | RIGSIGNAL test need-packages-1
+  | ack of the host: need-packages-1 (after 19 s): added
+  | --- round 2: pkg_add -v -I noto-cjk
+  | --- exit status of pkg_add: 0
+  | --- installed package count after: 283
+  | --- the package files of noto-cjk (pkg_info -L, the first lines)
+  | Information for inst:noto-cjk-20240730p0
+  | Files:
+  | /usr/local/share/fonts/noto/NotoSansCJK-VF.otf.ttc
+  | /usr/local/share/fonts/noto/NotoSansMonoCJK-VF.otf.ttc
+  | /usr/local/share/fonts/noto/NotoSerifCJK-VF.otf.ttc
+  | --- fonts after: fc-list :lang=ja (families for Japanese)
+  | Fixed
+  | Noto Sans CJK HK
+  | Noto Sans CJK JP
+  | Noto Sans CJK KR
+  | Noto Sans CJK SC
+  | Noto Sans CJK TC
+  | Noto Sans Mono CJK HK
+  | Noto Sans Mono CJK JP
+  | Noto Sans Mono CJK KR
+  | Noto Sans Mono CJK SC
+  | Noto Sans Mono CJK TC
+  | Noto Serif CJK HK
+  | Noto Serif CJK JP
+  | Noto Serif CJK KR
+  | Noto Serif CJK SC
+  | Noto Serif CJK TC
+  | --- fonts after: fc-list, number of fonts: 1073
+  | --- fc-match for the sample text of the prototype (sans, Japanese): NotoSansCJK-VF.otf.ttc: "Noto Sans CJK JP" "Regular"
+  | --- df -k /usr/local after
+  | Filesystem  1K-blocks      Used     Avail Capacity  Mounted on
+  | /dev/sd0h     4894334   3078044   1571574    67%    /usr/local
+  | === job-noto-cjk-g end 0
+  | RIGFILE out 9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa job-status
+  | archive of the results written to /dev/rsd1c
+  | === job end 0
+  | RIGSIGNAL job-end 0
+

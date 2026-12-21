@@ -27,11 +27,13 @@ by an exception.
 """
 
 import os
+import pty
 import re
 import shutil
 import signal
 import subprocess
 import sys
+import threading
 import time
 
 import pyatspi
@@ -524,19 +526,260 @@ def judge_picture(outdir, window):
     check(share < 0.02, "the window looks like the unconfined window (text and controls are drawn)")
 
 
+OUT = None              # the output directory of the run (the signals to the host are files in it)
+KEYSEQ = 0
+ORCA_DEBUG = "/tmp/vt017-orca-debug.txt"
+orca_process = None
+
+
+def host_key(combo, limit=90):
+    """Ask the host to press a key or keys of the keyboard of the rig (the
+    guest sees a USB keyboard): the test writes signal-key-COMBO-N, the job asks
+    the host, which presses the keys and answers. COMBO: the names of the keys
+    in one word (tab, shifttab, spc, ret, ctrlspc, ...); a signal name has a-z, 0-9 and "-" only."""
+    global KEYSEQ
+    KEYSEQ += 1
+    name = f"key-{combo}-{KEYSEQ}"
+    open(os.path.join(OUT, "signal-" + name), "w").close()
+    deadline = time.monotonic() + limit
+    while not os.path.exists(os.path.join(OUT, "ack-" + name)):
+        if time.monotonic() > deadline:
+            raise Anomaly(f"the host did not answer the key {combo} within {limit} s")
+        time.sleep(0.2)
+    log(f"key pressed by the host: {combo}")
+
+
+def host_text(words, limit=90):
+    """The same for text: the host types the characters (a-z, space)."""
+    global KEYSEQ
+    KEYSEQ += 1
+    name = f"text-{words}-{KEYSEQ}"
+    open(os.path.join(OUT, "signal-" + name), "w").close()
+    deadline = time.monotonic() + limit
+    while not os.path.exists(os.path.join(OUT, "ack-" + name)):
+        if time.monotonic() > deadline:
+            raise Anomaly(f"the host did not answer the text {words} within {limit} s")
+        time.sleep(0.2)
+    log(f"text typed by the host: {words}")
+
+
+def start_orca():
+    """Orca with its debug output in a file (the transcript is the lines
+    SPEECH OUTPUT of that log)."""
+    global orca_process
+    if os.path.exists(ORCA_DEBUG):
+        os.unlink(ORCA_DEBUG)
+    version = subprocess.run(["orca", "--version"], capture_output=True, text=True)
+    log(f"orca --version: {version.stdout.strip()} {version.stderr.strip()[:200]}")
+    err = open(os.path.join(OUT, "orca.err"), "w")
+    # Orca writes its debug file with a large buffer when the file is a plain
+    # file (the lines come at the end of the run); a terminal is written line by
+    # line. So the debug file is a pseudo terminal, and a thread copies what
+    # comes out of it to ORCA_DEBUG at once.
+    master, slave = pty.openpty()
+    path = os.ttyname(slave)
+    log(f"the debug file of Orca is the terminal {path}")
+
+    def copy():
+        with open(ORCA_DEBUG, "wb") as out:
+            while True:
+                try:
+                    data = os.read(master, 65536)
+                except OSError:
+                    return
+                if not data:
+                    return
+                out.write(data.replace(b"\r\n", b"\n"))
+                out.flush()
+
+    threading.Thread(target=copy, daemon=True).start()
+    orca_process = subprocess.Popen(["orca", "--debug", "--debug-file", path], stdout=err, stderr=err)
+    log(f"started orca, process {orca_process.pid}")
+    try:
+        until("the log of Orca has speech output", lambda: len(speech_lines(0)) > 0, limit=90)
+    except Anomaly:
+        # what Orca did: the first and last lines of its log, and whether it runs
+        lines = debug_text()
+        log(f"orca runs: {orca_process.poll() is None}; its log has {len(lines)} lines")
+        with open(os.path.join(OUT, "orca-log-excerpt.txt"), "w") as f:
+            f.write("\n".join(lines[:60] + ["..."] + lines[-60:]) + "\n")
+        help_text = subprocess.run(["orca", "--help"], capture_output=True, text=True).stdout
+        log("orca --help (debug options): " + " | ".join(l.strip() for l in help_text.splitlines() if "debug" in l.lower()))
+        raise
+    time.sleep(5)
+
+
+def stop_orca():
+    if orca_process and orca_process.poll() is None:
+        orca_process.terminate()
+        try:
+            orca_process.wait(10)
+        except subprocess.TimeoutExpired:
+            orca_process.kill()
+    log(f"orca ended with status {orca_process.returncode if orca_process else None}")
+
+
+def debug_text():
+    try:
+        with open(ORCA_DEBUG, errors="replace") as f:
+            return f.read().splitlines()
+    except OSError:
+        return []
+
+
+SPEECH = re.compile(r"SPEECH OUTPUT: ['\"]?(.*?)['\"]?\s*$")
+
+
+def speech_lines(since):
+    """The speech of Orca after line SINCE of its log: the text of each line
+    SPEECH OUTPUT."""
+    lines = debug_text()
+    result = []
+    for line in lines[since:]:
+        if "SPEECH OUTPUT" in line:
+            m = SPEECH.search(line)
+            result.append(m.group(1) if m else line)
+    return result
+
+
+def orca(outdir, program, env):
+    """Rows A-2 to A-4, exploratory form: Orca runs, the program starts, the
+    host presses Tab (and Shift+Tab) and the transcript of each step is logged."""
+    start_orca()
+    app, window, data = start(outdir, program, env)
+    time.sleep(6)
+    mark = len(debug_text())
+    log(f"speech after the start of the window: {speech_lines(0)[-6:]}")
+    for number in range(1, 10):
+        host_key("tab")
+        time.sleep(3)
+        said = speech_lines(mark)
+        mark = len(debug_text())
+        log(f"after Tab {number}: {said}")
+    return 0
+
+
+def host_capture(name, limit=60):
+    """Ask the host for a capture of the display (a file of the run in the
+    work area; it is looked at by a person and is not in the results)."""
+    signal_name = f"capture-{name}"
+    open(os.path.join(OUT, "signal-" + signal_name), "w").close()
+    deadline = time.monotonic() + limit
+    while not os.path.exists(os.path.join(OUT, "ack-" + signal_name)):
+        if time.monotonic() > deadline:
+            raise Anomaly(f"the host did not answer the capture {name} within {limit} s")
+        time.sleep(0.2)
+    log(f"capture of the display: {name}")
+
+
+FCITX_PROFILE = """[Groups/0]
+Name=Default
+Default Layout=us
+DefaultIM=anthy
+
+[Groups/0/Items/0]
+Name=keyboard-us
+Layout=
+
+[Groups/0/Items/1]
+Name=anthy
+Layout=
+
+[GroupOrder]
+0=Default
+"""
+
+
+def sh(command, limit=30):
+    done = subprocess.run(command, shell=True, capture_output=True, text=True, timeout=limit)
+    return (done.stdout + done.stderr).strip()
+
+
+def start_im(kind):
+    """The input method of the run. The session starts fcitx5 by itself (an entry
+    of the autostart); the run stops what it does not use and starts the one that
+    it uses, with the engine anthy (Japanese)."""
+    if kind == "ibus":
+        log("stop fcitx5: " + sh("pkill -x fcitx5; sleep 2; pgrep -x fcitx5 || echo none"))
+        log("input mode of anthy (0: hiragana): " + sh("gsettings set org.freedesktop.ibus.engine.anthy.common input-mode 0; gsettings get org.freedesktop.ibus.engine.anthy.common input-mode"))
+        log("ibus-daemon: " + sh("ibus-daemon -d -x -r; sleep 8; pgrep -x ibus-daemon || echo none"))
+        until("ibus answers", lambda: sh("ibus engine").strip() != "", limit=40)
+        log("ibus engine anthy: " + sh("ibus engine anthy; sleep 3; ibus engine"))
+    elif kind == "fcitx":
+        log("stop ibus: " + sh("pkill -x ibus-daemon; pkill -f ibus-; sleep 1; pgrep -x ibus-daemon || echo none"))
+        log("stop fcitx5: " + sh("pkill -x fcitx5; sleep 3; pgrep -x fcitx5 || echo none"))
+        os.makedirs(os.path.expanduser("~/.config/fcitx5"), exist_ok=True)
+        with open(os.path.expanduser("~/.config/fcitx5/profile"), "w") as f:
+            f.write(FCITX_PROFILE)
+        log("fcitx5 -d: " + sh("fcitx5 -d >/tmp/fcitx5-out.txt 2>&1; sleep 8; pgrep -x fcitx5 || echo none"))
+        log("fcitx5 output: " + sh("tail -n 12 /tmp/fcitx5-out.txt | cut -c1-200").replace("\n", " | "))
+        log("fcitx5-remote: " + sh("fcitx5-remote; echo; fcitx5-remote -n; echo; fcitx5-remote --help 2>&1 | head -n 12").replace("\n", " | "))
+        log("fcitx5-remote -s anthy: " + sh("fcitx5-remote -s anthy; sleep 2; fcitx5-remote -n"))
+    else:
+        raise Anomaly(f"no input method {kind}")
+
+
+def stop_im():
+    sh("pkill -x ibus-daemon; pkill -x fcitx5; pkill -f ibus-engine; pkill -f ibus-ui; true")
+
+
+def im(outdir, program, env):
+    """Rows I-1 and I-2, exploratory form: the host types romaji with the
+    keyboard of the rig; the entry should hold Japanese text after the conversion."""
+    global PREFIX
+    kind = env.get("VT017_IM")
+    start_im(kind)
+    if env.get("VT017_TRACE"):
+        PREFIX = ["ktrace", "-di", "-f", "/tmp/vt017-im.k"]
+    app, window, data = start(outdir, program, env)
+    entry = controls(window)[0]
+    time.sleep(4)
+    if kind == "fcitx":
+        # fcitx5 starts with the keyboard (us); the user switches to the engine
+        host_key("ctrlspc")
+        time.sleep(3)
+        log("fcitx5-remote -n after Ctrl+Space: " + sh("fcitx5-remote -n"))
+    host_capture("im-start")
+    log(f"the entry holds {text_of(entry)!r} before the input")
+    host_text("nihongo")
+    time.sleep(3)
+    host_capture("im-typed")
+    log(f"the entry holds {text_of(entry)!r} after typing nihongo")
+    host_key("spc")
+    time.sleep(3)
+    host_capture("im-converted")
+    log(f"the entry holds {text_of(entry)!r} after the space")
+    host_key("ret")
+    time.sleep(3)
+    host_capture("im-committed")
+    log(f"the entry holds {text_of(entry)!r} after the return")
+    if env.get("VT017_TRACE"):
+        stop()
+        time.sleep(1)
+        dump = subprocess.run(["kdump", "-f", "/tmp/vt017-im.k"], capture_output=True, text=True).stdout
+        dump = re.sub(r"\\\n\s*", "", dump).splitlines()
+        wanted = [" ".join(l.split())[:200] for l in dump
+                  if re.search(r'NAMI.*(immodules|libim-|ibus|fcitx|im-)|connect|errno 2 ', l) and re.search(r'ibus|fcitx|immod|libim|connect', l)]
+        log(f"ktrace lines about the input method ({len(wanted)}):")
+        for line in wanted[:80]:
+            log("  " + line)
+    return 0
+
+
 def main():
-    global log_file
-    if len(sys.argv) < 4 or sys.argv[1] not in ("explore", "tree", "operate", "rest"):
+    global log_file, OUT
+    if len(sys.argv) < 4 or sys.argv[1] not in ("explore", "tree", "operate", "rest", "orca", "im"):
         print(__doc__, file=sys.stderr)
         return 2
     mode, outdir, program = sys.argv[1:4]
     env = dict(a.split("=", 1) for a in sys.argv[4:])
     os.makedirs(outdir, exist_ok=True)
+    OUT = outdir
     log_file = open(os.path.join(outdir, f"{mode}.log"), "w")
     signal.alarm(1300 if mode == "rest" else HARD_LIMIT)
     status = 0
     try:
-        status = {"explore": explore, "tree": tree, "operate": operate, "rest": rest}[mode](outdir, program, env)
+        status = {"explore": explore, "tree": tree, "operate": operate, "rest": rest, "orca": orca, "im": im}[mode](outdir, program, env)
     except Anomaly as error:
         log(f"STOP at the first anomaly: {error}")
         status = 1
@@ -546,6 +789,8 @@ def main():
     finally:
         try:
             stop()
+            stop_orca()
+            stop_im()
         except Exception:
             pass
     with open(os.path.join(outdir, "test-status"), "w") as f:

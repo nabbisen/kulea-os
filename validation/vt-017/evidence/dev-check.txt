@@ -1,13 +1,13 @@
 A development build of the prototype, mode check (VT-017)
 
-Run vt017-d-dev-26; guest-dev.sh ended with status 0
+Run vt017-d-dev-30; guest-dev.sh ended with status 0
 
   | === guest-dev begin
   | mode: check
   | mode: check
-  | start 1797840297
+  | start 1797852042
   |     Checking vt017-proto v0.1.0 (/home/tester/dev/prototype)
-  |     Finished `dev` profile [unoptimized] target(s) in 1.02s
-  | end 1797840298
+  |     Finished `dev` profile [unoptimized] target(s) in 0.93s
+  | end 1797852043
   | cargo status: 0
   | === guest-dev end 0

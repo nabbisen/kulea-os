@@ -1,11 +1,11 @@
 A development build of the prototype, mode trial (VT-017)
 
-Run vt017-d-dev-23; guest-dev.sh ended with status 0
+Run vt017-d-dev-32; guest-dev.sh ended with status 0
 
   | === guest-dev begin
   | mode: trial
   | mode: trial
-  | start 1797829525
+  | start 1797852287
   |    Compiling vt017-proto v0.1.0 (/home/tester/dev/prototype)
   | warning: associated function `fixed` is never used
   |   --> src/confine.rs:21:12
@@ -18,24 +18,34 @@ Run vt017-d-dev-23; guest-dev.sh ended with status 0
   |    |
   |    = note: `#[warn(dead_code)]` (part of `#[warn(unused)]`) on by default
   | warning: constant `PLACE` is never used
-  |    --> src/core.rs:141:11
+  |    --> src/core.rs:143:11
   |     |
-  | 141 | pub const PLACE: Place = Place::AfterShow;
+  | 143 | pub const PLACE: Place = Place::Start;
   |     |           ^^^^^
-  | warning: constant `PROMISES` is never used
-  |    --> src/core.rs:144:11
-  |     |
-  | 144 | pub const PROMISES: &str = "stdio rpath wpath cpath flock unix";
-  |     |           ^^^^^^^^
-  | warning: constant `PATHS` is never used
+  | warning: constant `RENDERER` is never used
   |    --> src/core.rs:148:11
   |     |
-  | 148 | pub const PATHS: &[(&str, &str)] = &[
+  | 148 | pub const RENDERER: &str = "cairo";
+  |     |           ^^^^^^^^
+  | warning: constant `PROMISES` is never used
+  |    --> src/core.rs:151:11
+  |     |
+  | 151 | pub const PROMISES: &str = "stdio rpath wpath cpath unix prot_exec flock";
+  |     |           ^^^^^^^^
+  | warning: constant `PATHS` is never used
+  |    --> src/core.rs:156:11
+  |     |
+  | 156 | pub const PATHS: &[(&str, &str)] = &[
   |     |           ^^^^^
-  | warning: `vt017-proto` (bin "vt017-proto") generated 4 warnings
-  |     Finished `release` profile [optimized] target(s) in 2.08s
-  | end 1797829527
+  | warning: function `session_paths` is never used
+  |    --> src/core.rs:168:8
+  |     |
+  | 168 | pub fn session_paths(
+  |     |        ^^^^^^^^^^^^^
+  | warning: `vt017-proto` (bin "vt017-proto") generated 6 warnings
+  |     Finished `release` profile [optimized] target(s) in 2.33s
+  | end 1797852289
   | cargo status: 0
-  | RIGFILE out f4b9b49b894419053dcb275ba4506e4a0e70eda6697da9b80b8ddbeca1b7dd44 vt017-proto-trial
+  | RIGFILE out 008980383c420e5139d7b92710a6df921ca1817f316585b6b2081cf3879ed85f vt017-proto-trial
   | archive written to /dev/rsd1c
   | === guest-dev end 0
