@@ -212,3 +212,19 @@ It runs in the session guest, without a sign-in at the sign-in screen, from a re
 1. Acceptance criterion 3: the crate list of B-1 is the lock file. The record states which crates of it are compiled.
 2. The package `noto-cjk` is added to the session guest before the rows I, so that a person can judge the captures of the candidate window.
 3. V-2 also states the theme that GTK 4 used, and the contrast values that the means of B-5 reads under the default and the high contrast theme.
+
+### 14.3 After the review of Part 3 (2026-12-21)
+
+| Row | What is shown | Asked by |
+|---|---|---|
+| S-6 | The promises that the program still needs once its window is shown, found by a second call of `pledge(2)` at that place that reduces the first set: for the operations of T-1, and with the screen reader and each input method in use. If a smaller set holds, the final package makes the second call | ADR-0007 §8.4; NFR-SEC-006 |
+
+Changes of rows:
+
+1. **S-5** also states what remains of a refusal by `pledge(2)` when the program was started without a terminal, by a start entry of the session.
+2. **T-1** keeps its rule and its result. One step of its own follows it and is reported with it: the check box is set by the key Space after the focus was moved through AT-SPI, and the append path of "Save" is asserted.
+3. **The fixed design, item 3:** the text field and the drop-down each have a visible label, related to the control as its label.
+4. **The sets of the package** name the directory of a kind (themes, fonts, icons) where a search kept one member of it. The record states what the search found and what the package fixes.
+5. **The package forces the Cairo renderer.** The renderer that GTK selects on the display of the rig calls `shmget(2)`, which no promise allows.
+6. **The order:** every search is made with the trial program first; then the sets are fixed, the final package is built once, and every row runs with it once.
+7. **The parts:** Part 4 is reported as Part 4a (the searches, the final sets, the final package) and Part 4b (every row with the final package).
