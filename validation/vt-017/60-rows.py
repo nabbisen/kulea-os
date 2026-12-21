@@ -78,10 +78,24 @@ RUNS = {
     "orca-x": ("orca", "trial", "VT017_ONLY=none GSK_RENDERER=cairo", 900),
     # I-1, I-2 and S-3, S-4: the input methods (exploratory form first)
     "im-ibus-x": ("im", "trial", "VT017_ONLY=none GSK_RENDERER=cairo VT017_IM=ibus GTK_IM_MODULE=ibus XMODIFIERS=@im=ibus XDG_CONFIG_HOME=/home/tester/.config", 900),
+    "im-ibus-conf": ("im", "trial", "VT017_ONLY=both VT017_PLACE=start VT017_PROMISES=stdio,rpath,wpath,cpath,unix,prot_exec,flock,proc VT017_PATHS=/tmp/.X11-unix/X0:rw,/etc/fonts/fonts.conf:r,/etc/fonts/conf.d:r,/etc/fonts/conf.avail:r,/home/tester/.Xauthority:r,/tmp/run/user/1000/at-spi:rw,/usr/X11R6/lib:r,/usr/local/share/themes/Greybird:r,/dev/urandom:r,/tmp/dbus-mZne13KA10:rw,/usr/X11R6/share/X11/locale/locale.alias:r,/usr/X11R6/share/X11/locale/locale.dir:r,/usr/local/lib/gdk-pixbuf-2.0/2.10.0/loaders.cache:r,/usr/local/lib/gio/modules:r,/usr/local/lib/gtk-4.0/4.0.0/immodules:r,/usr/share/locale/UTF-8/LC_CTYPE:r,/var/cache/fontconfig:rw,/usr/lib:r,/usr/local/lib/gvfs:r,/usr/local/share/gtk-4.0/settings.ini:r,/tmp:rc,/dev/dri:r,/usr/local/lib/libibus-1.0.so.4.5:r,/etc/machine-id:r,/home/tester/.config/ibus/bus:rc,/home/tester/.config/ibus:r GSK_RENDERER=cairo VT017_IM=ibus GTK_IM_MODULE=ibus XMODIFIERS=@im=ibus XDG_CONFIG_HOME=/home/tester/.config VT017_TRACE=1", 900),
     "im-ibus-trace": ("im", "trial", "VT017_ONLY=none GSK_RENDERER=cairo VT017_IM=ibus GTK_IM_MODULE=ibus XMODIFIERS=@im=ibus XDG_CONFIG_HOME=/home/tester/.config VT017_TRACE=1", 900),
     "im-fcitx-x": ("im", "trial", "VT017_ONLY=none GSK_RENDERER=cairo VT017_IM=fcitx GTK_IM_MODULE=fcitx XMODIFIERS=@im=fcitx XDG_CONFIG_HOME=/home/tester/.config", 900),
+    "themediag": ("themediag", "trial", "VT017_ONLY=none", 300),
     "imdiag": ("imdiag", "trial", "VT017_ONLY=none", 300),
     "orcadiag": ("orcadiag", "trial", "VT017_ONLY=none", 300),
+    # S-2 to S-4: the sets of S-1 as the start, with Orca or an input method; S-6: the second call
+    "scene-orca": ("sets", "trial", "cairo start both stdio rpath wpath cpath unix prot_exec flock @ /tmp/.X11-unix/X0:rw,/etc/fonts/fonts.conf:r,/etc/fonts/conf.d:r,/etc/fonts/conf.avail:r,/home/tester/.Xauthority:r,/tmp/run/user/1000/at-spi:rw,/usr/X11R6/lib:r,/usr/local/share/themes/Greybird:r scene=orca", 3000),
+    "scene-ibus": ("sets", "trial", "cairo start both stdio rpath wpath cpath unix prot_exec flock @ /tmp/.X11-unix/X0:rw,/etc/fonts/fonts.conf:r,/etc/fonts/conf.d:r,/etc/fonts/conf.avail:r,/home/tester/.Xauthority:r,/tmp/run/user/1000/at-spi:rw,/usr/X11R6/lib:r,/usr/local/share/themes/Greybird:r scene=ibus", 3000),
+    "scene-fcitx": ("sets", "trial", "cairo start both stdio rpath wpath cpath unix prot_exec flock @ /tmp/.X11-unix/X0:rw,/etc/fonts/fonts.conf:r,/etc/fonts/conf.d:r,/etc/fonts/conf.avail:r,/home/tester/.Xauthority:r,/tmp/run/user/1000/at-spi:rw,/usr/X11R6/lib:r,/usr/local/share/themes/Greybird:r scene=fcitx", 3000),
+    "later-none": ("sets", "trial", "cairo start later stdio rpath wpath cpath unix prot_exec flock proc", 3000),
+    "later-orca": ("sets", "trial", "cairo start later stdio rpath wpath cpath unix prot_exec flock proc scene=orca", 3000),
+    "later-ibus": ("sets", "trial", "cairo start later stdio rpath wpath cpath unix prot_exec flock proc scene=ibus", 3000),
+    "later-fcitx": ("sets", "trial", "cairo start later stdio rpath wpath cpath unix prot_exec flock proc scene=fcitx", 3000),
+    "cost-hc": ("sets", "trial", "cairo start cost stdio scene=hc variants=control=;themes=-/usr/local/share/themes", 1500),
+    "cost-orca": ("sets", "trial", "cairo start cost stdio scene=orca variants=control=;themes=-/usr/local/share/themes;fonts=-/usr/local/share/fonts;icons=+/usr/local/share/icons", 1500),
+    "cost-fonts": ("sets", "trial", "cairo start cost stdio scene=ibus variants=control=;fonts=-/usr/local/share/fonts;fontcache=-/usr/local/share/fonts,-/var/cache/fontconfig", 1500),
+    "cost-ibus": ("sets", "trial", "cairo start cost stdio scene=ibus variants=control=;fonts=-/usr/local/share/fonts;themes=-/usr/local/share/themes;icons=+/usr/local/share/icons;locale=+/usr/local/share/locale,+/usr/share/locale;nosocket=-/etc/machine-id", 3000),
     "diag": ("diag", "trial", "VT017_ONLY=none", 300),
     # S-1: the search for the sets; env = renderer and place
     "sets-default": ("sets", "trial", "default start", 3000),
@@ -128,6 +142,12 @@ def main():
     params = f'MODE={mode}\nPROGRAM={program}\nPENV="{env}"\n'
     if mode == "sets":
         words = env.split()
+        scene = [w[6:] for w in words if w.startswith("scene=")]
+        words = [w for w in words if not w.startswith("scene=")]
+        variants = [w[9:] for w in words if w.startswith("variants=")]
+        words = [w for w in words if not w.startswith("variants=")]
+        params += f'SETS_VARIANTS="{variants[0] if variants else ""}"\n'
+        params += f'SETS_SCENE={scene[0] if scene else ""}\n'
         params += f'SETS_RENDERER={words[0]}\nSETS_PLACE={words[1]}\nOUTSIDE={limit}\n'
         if len(words) > 2:
             params += f'SETS_ONLY={words[2]}\n'

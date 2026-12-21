@@ -33,6 +33,29 @@ if [ -f "$in/t-proto-trial" ] && [ "$PROGRAM" != trial ]; then
 fi
 trialbin=/tmp/vt017-bin/vt017-proto
 echo "program: $prog $(sha256 -q "$prog")"
+if [ "$MODE" = themediag ]; then
+	echo "--- themes with a GTK 4 part"
+	for d in /usr/local/share/themes /usr/share/themes "$HOME/.themes" "$HOME/.local/share/themes"; do
+		echo "$d: $(ls "$d" 2>&1 | tr '\n' ' ')"
+		for t in "$d"/*; do [ -d "$t/gtk-4.0" ] && echo "  $t has gtk-4.0"; done
+	done
+	echo "--- icon themes"
+	for d in /usr/local/share/icons /usr/share/icons /usr/X11R6/share/icons; do echo "$d: $(ls "$d" 2>&1 | tr '\n' ' ')"; done
+	echo "--- font directories"
+	ls -d /usr/local/share/fonts/* /usr/X11R6/lib/X11/fonts/* 2>&1 | head -n 20
+	echo "--- xfconf: xsettings"
+	xfconf-query -c xsettings -l -v 2>&1 | head -n 40
+	echo "--- gtk settings files"
+	ls -l "$HOME/.config/gtk-4.0" "$HOME/.config/gtk-3.0" /usr/local/share/gtk-4.0 /etc/gtk-4.0 2>&1 | head -n 20
+	echo "--- the processes of the settings daemon"
+	ps -axo pid,command | grep -E "xfsettingsd|xfconfd" | grep -v grep | cut -c1-120
+	echo "--- accessibility settings of xfce (xfconf)"
+	xfconf-query -c xfce4-session -l 2>&1 | head
+	xfconf-query -c xsettings -p /Net/EnableAnimations 2>&1
+	xfconf-query -c xsettings -p /Gtk/FontName 2>&1
+	xfconf-query -c xsettings -p /Xft/DPI 2>&1
+	exit 0
+fi
 if [ "$MODE" = imdiag ]; then
 	# Exploration of the input methods in the session: what IBus and fcitx5 need to run
 	echo "--- packages of the input methods"
@@ -200,7 +223,7 @@ if [ "$MODE" = probes ]; then
 fi
 # The test ends itself after its hard limit; from outside after OUTSIDE s.
 case $MODE in
-sets) "$py" "$in/t-sets.py" "$out" "$prog" "$SETS_RENDERER" "$SETS_PLACE" "${SETS_ONLY:-both}" "${SETS_PROMISES:-stdio}" "${SETS_PATHS:-}" & ;;
+sets) VT017_SCENE="${SETS_SCENE:-}" VT017_VARIANTS="${SETS_VARIANTS:-}" "$py" "$in/t-sets.py" "$out" "$prog" "$SETS_RENDERER" "$SETS_PLACE" "${SETS_ONLY:-both}" "${SETS_PROMISES:-stdio}" "${SETS_PATHS:-}" & ;;
 *) "$py" "$in/t-vt017.py" "$MODE" "$out" "$prog" $PENV & ;;
 esac
 pid=$!

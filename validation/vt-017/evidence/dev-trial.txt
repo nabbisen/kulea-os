@@ -1,51 +1,23 @@
 A development build of the prototype, mode trial (VT-017)
 
-Run vt017-d-dev-32; guest-dev.sh ended with status 0
+Run vt017-d-dev-51; guest-dev.sh ended with status 0
 
   | === guest-dev begin
   | mode: trial
   | mode: trial
-  | start 1797852287
+  | start 1797895555
   |    Compiling vt017-proto v0.1.0 (/home/tester/dev/prototype)
-  | warning: associated function `fixed` is never used
-  |   --> src/confine.rs:21:12
-  |    |
-  | 19 | impl Sets {
-  |    | --------- associated function in this implementation
-  | 20 |     /// The sets of the final package, with the data directory.
-  | 21 |     pub fn fixed(data_dir: &Path) -> Sets {
-  |    |            ^^^^^
-  |    |
-  |    = note: `#[warn(dead_code)]` (part of `#[warn(unused)]`) on by default
-  | warning: constant `PLACE` is never used
-  |    --> src/core.rs:143:11
-  |     |
-  | 143 | pub const PLACE: Place = Place::Start;
-  |     |           ^^^^^
   | warning: constant `RENDERER` is never used
   |    --> src/core.rs:148:11
   |     |
   | 148 | pub const RENDERER: &str = "cairo";
   |     |           ^^^^^^^^
-  | warning: constant `PROMISES` is never used
-  |    --> src/core.rs:151:11
   |     |
-  | 151 | pub const PROMISES: &str = "stdio rpath wpath cpath unix prot_exec flock";
-  |     |           ^^^^^^^^
-  | warning: constant `PATHS` is never used
-  |    --> src/core.rs:156:11
-  |     |
-  | 156 | pub const PATHS: &[(&str, &str)] = &[
-  |     |           ^^^^^
-  | warning: function `session_paths` is never used
-  |    --> src/core.rs:168:8
-  |     |
-  | 168 | pub fn session_paths(
-  |     |        ^^^^^^^^^^^^^
-  | warning: `vt017-proto` (bin "vt017-proto") generated 6 warnings
-  |     Finished `release` profile [optimized] target(s) in 2.33s
-  | end 1797852289
+  |     = note: `#[warn(dead_code)]` (part of `#[warn(unused)]`) on by default
+  | warning: `vt017-proto` (bin "vt017-proto") generated 1 warning
+  |     Finished `release` profile [optimized] target(s) in 2.16s
+  | end 1797895557
   | cargo status: 0
-  | RIGFILE out 008980383c420e5139d7b92710a6df921ca1817f316585b6b2081cf3879ed85f vt017-proto-trial
+  | RIGFILE out 493de36841aa108a184f5c5a89cf228d8923fa991fca2834e15e5c1ad2e30fc8 vt017-proto-trial
   | archive written to /dev/rsd1c
   | === guest-dev end 0

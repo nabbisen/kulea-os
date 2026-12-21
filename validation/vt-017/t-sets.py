@@ -52,7 +52,7 @@ MAX = 25
 GROUP = 6
 WORK = "/tmp/vt017-sets"
 PROBES = {"access", "faccessat", "stat", "lstat", "fstatat", "readlink", "readlinkat", "statfs", "pathconf"}
-LINE = re.compile(r"^\s*(\d+)(?:/\d+)?\s+\S+\s+(CALL|NAMI|RET|PSIG|PLDG)\s+(.*)$")
+LINE = re.compile(r"^\s*(\d+)(?:/\d+)?\s+\S+\s+(CALL|NAMI|STRU|RET|PSIG|PLDG)\s+(.*)$")
 PATH_CALLS = {"open", "openat", "stat", "lstat", "fstatat", "access", "faccessat", "readlink",
               "readlinkat", "execve", "connect", "mkdir", "mkdirat", "unlink", "unlinkat", "rename",
               "renameat", "statfs", "pathconf", "truncate", "chdir", "utimensat", "fchmodat",
@@ -106,6 +106,12 @@ def parse(kfile):
         elif kind == "NAMI":
             if pid in pending:
                 pending[pid][2].append(rest.strip().strip('"'))
+        elif kind == "STRU":
+            # connect(2) on a path that unveil(2) allows only in part is refused
+            # without a lookup record: the path is in the address of the socket
+            address = re.search(r'AF_UNIX, "(/[^"]+)"', rest)
+            if address and pid in pending and pending[pid][0] == "connect" and not pending[pid][2]:
+                pending[pid][2].append(address.group(1))
         elif kind == "RET":
             call = pending.pop(pid, None)
             err = re.search(r"errno (\d+)", rest)
@@ -121,6 +127,10 @@ def parse(kfile):
 
 ONLY = "both"
 RESULTS = None
+SCENE = os.environ.get("VT017_SCENE", "")      # "", orca, ibus, fcitx
+LATER = None                                    # the second set of promises (row S-6)
+VARIANTS = os.environ.get("VT017_VARIANTS", "")  # row costs: name=+path,-path;name=...
+EXTRA = {}                                       # the environment of the runs with the sets of the package
 
 
 def attempt(n, promises, paths, renderer, place, outdir, program):
@@ -130,7 +140,12 @@ def attempt(n, promises, paths, renderer, place, outdir, program):
     t17.PREFIX = ["ktrace", "-di", "-f", kfile]
     env = {"VT017_PLACE": place, "VT017_PROMISES": promises,
            "VT017_PATHS": ",".join(f"{p}:{m}" for p, m in paths)}
-    if ONLY != "both":
+    if ONLY in ("later", "cost"):
+        # the sets of the package, as it computes them; EXTRA changes them
+        env = {"VT017_FIXED": "1", "VT017_PLACE": place}
+        env.update(EXTRA)
+    env.update(t17.scene_env(SCENE))
+    if ONLY in ("pledge", "unveil"):
         env["VT017_ONLY"] = ONLY
     if renderer == "cairo":
         env["GSK_RENDERER"] = "cairo"
@@ -142,6 +157,10 @@ def attempt(n, promises, paths, renderer, place, outdir, program):
             outcome = f"status {status}"
     except Exception as error:
         outcome = f"{type(error).__name__}: {error}"
+        if not isinstance(error, t17.Anomaly):
+            import traceback
+            for line in traceback.format_exc().splitlines()[-6:]:
+                log("  " + line)
     finally:
         t17.stop()
     time.sleep(1)
@@ -189,11 +208,91 @@ def main():
     subprocess.run(["rm", "-rf", work])
     os.makedirs(work, mode=0o700)
     t17.log_file = open(os.path.join(outdir, "sets.log"), "w")
+    t17.OUT = outdir
     t17.SKIP_CHECK = True
     t17.PICTURE = True
+    log(f"the scene: {SCENE or 'none'}")
+    try:
+        t17.scene_prepare(SCENE)
+    except Exception as error:
+        log(f"STUCK: the scene could not be prepared: {type(error).__name__}: {error}")
+        return 1
+    try:
+        return search(outdir, program, renderer, place, work)
+    finally:
+        t17.scene_stop()
+
+
+def search_later(promises, paths, renderer, place, work, program):
+    """Row S-6: the first call is that of the package; the second call, made
+    when the window is shown, can only reduce the promises. Each promise is taken
+    away once; it stays away when the run passes without it."""
+    global EXTRA
+    later = list(promises)
+    n = 0
+    EXTRA = {"VT017_PROMISES": " ".join(promises), "VT017_PROMISES2": " ".join(later)}
+    outcome, code, kfile = attempt(0, "", [], renderer, place, work, program)
+    log(f"try 0: the second call keeps every promise: {outcome}; exit status of the program {code}")
+    if outcome != "passed":
+        log("STUCK: the run does not pass with the second call that keeps every promise")
+        return 1
+    for promise in [p for p in promises if p != "stdio"]:
+        n += 1
+        rest = [p for p in later if p != promise]
+        EXTRA["VT017_PROMISES2"] = " ".join(rest)
+        outcome, code, kfile = attempt(n, "", [], renderer, place, work, program)
+        if outcome == "passed":
+            later = rest
+            log(f"LATER DROP promise {promise}: the run passes without it (try {n})")
+        else:
+            failures, aborted, refused = parse(kfile)
+            log(f"LATER KEEP promise {promise}: without it the run fails: {outcome}; refused by pledge: {refused}; last call: {aborted}")
+    log("FINAL first promises: " + " ".join(promises))
+    log("FINAL later promises: " + " ".join(later))
+    return 0
+
+
+def search_cost(renderer, place, work, program):
+    """The costs of paths: each variant takes paths from the sets of the package
+    (-path) or adds some (+path); the pictures say what the program cannot do."""
+    global EXTRA
+    for n, variant in enumerate(VARIANTS.split(";")):
+        name, _, items = variant.partition("=")
+        drop = [i[1:] for i in items.split(",") if i.startswith("-")]
+        add = [i[1:] for i in items.split(",") if i.startswith("+")]
+        EXTRA = {}
+        if drop:
+            EXTRA["VT017_DROP"] = ",".join(drop)
+        if add:
+            EXTRA["VT017_PATHS"] = ",".join(f"{p}:r" for p in add)
+        t17.SHARE.clear()
+        t17.CAPTURE_TAG = name
+        outcome, code, kfile = attempt(n, "", [], renderer, place, work, program)
+        failures, aborted, refused = parse(kfile)
+        try:
+            with open(os.path.join(work, f"try{n}", "program.err"), errors="replace") as f:
+                for line in f.read().splitlines()[:6]:
+                    log("  program.err: " + line[:2500])
+        except OSError:
+            pass
+        if outcome != "passed":
+            whole = re.sub(r'\\\n\s*', "", subprocess.run(["kdump", "-f", kfile], capture_output=True, text=True).stdout).splitlines()
+            wanted = [" ".join(l.split())[:230] for l in whole if re.search(r"unveil|NAMI|socket|connect|sockaddr|PLDG|PSIG", l)]
+            log(f"the calls before the end of the try {n} (names, sockets, refusals), the first 60 and the last 20:")
+            for l in wanted[:60] + wanted[-20:]:
+                log("  " + l)
+        log(f"COST {name}: dropped {drop}, added {add}: {outcome}; pictures differ from the unconfined run: "
+            + ", ".join(f"{k} {v * 100:.2f} %" for k, v in sorted(t17.SHARE.items()))
+            + f"; refused by pledge: {refused}; last call before an abort: {aborted}")
+    return 0
+
+
+def search(outdir, program, renderer, place, work):
+    global LATER
     # the reference: the picture of the window of the program that is not confined
     log("=== the reference: the program without confinement")
     env = {"VT017_ONLY": "none"}
+    env.update(t17.scene_env(SCENE))
     if renderer == "cairo":
         env["GSK_RENDERER"] = "cairo"
     try:
@@ -204,12 +303,20 @@ def main():
         log("STUCK: no reference picture")
         return 1
     t17.REFERENCE = t17.LAST_PICTURE
+    t17.REFERENCE2 = t17.LAST_PICTURE2
+    t17.REFERENCE3 = t17.LAST_PICTURE3
     log(f"the reference picture: {t17.REFERENCE[0]} x {t17.REFERENCE[1]} pixels")
     promises = sys.argv[6].split() if len(sys.argv) >= 7 else ["stdio"]
     paths = []
     if len(sys.argv) == 8 and sys.argv[7]:
         paths = [tuple(item.rsplit(":", 1)) for item in sys.argv[7].split(",")]
         log(f"the search starts with {len(paths)} paths")
+    if ONLY in ("later", "cost"):
+        t17.LATER_WAIT = 3
+        t17.APPEND_STEP = True      # the operations of T-1 with the append path (row S-6)
+        if ONLY == "later":
+            return search_later(promises, paths, renderer, place, work, program)
+        return search_cost(renderer, place, work, program)
     additions = []
     for n in range(1, MAX + 1):
         outcome, code, kfile = attempt(n, " ".join(promises), paths, renderer, place, work, program)

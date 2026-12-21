@@ -81,12 +81,27 @@ echo "counters of the rules before the build (pfctl -vvs rules):"
 pfctl -vvs rules 2>&1 | sed 's/^/  | /'
 echo "free space:"
 disk
+echo "packages of the build host, by name ($(ls /var/db/pkg | wc -l | tr -d ' ')):"
+ls /var/db/pkg | sort | sed 's/^/  | /'
 
 fail=0
 if [ "$MODE" = build ]; then
 	for target in fetch checksum extract build test fake package; do
 		step "$target"
-		tmake "$target" || { fail=1; break; }
+		if [ "$target" = build ]; then
+			# the data size of every rustc process, read every 2 s (the same
+			# way as in the cargo check runs of guest-dev.sh)
+			: >/tmp/rig-sample.txt
+			( while :; do ps -axww -o pid,vsz,dsiz,rss,args | sed -n 's/^ *\([0-9]*\) *\([0-9]*\) *\([0-9]*\) *\([0-9]*\) .*--crate-name \([a-z0-9_-]*\) .*/\1 \2 \3 \4 \5/p' >>/tmp/rig-sample.txt; sleep 2; done ) &
+			sampler=$!
+			tmake build || fail=1
+			kill $sampler 2>/dev/null; wait $sampler 2>/dev/null
+			echo "samples of rustc processes: $(wc -l </tmp/rig-sample.txt | tr -d ' ') (pid, vsz KB, data size KB, rss KB, crate); the highest data size of each crate, the six highest:"
+			sort -k3,3nr /tmp/rig-sample.txt | awk '!seen[$5]++' | head -n 6 | sed 's/^/  | /'
+			[ "$fail" = 0 ] || break
+		else
+			tmake "$target" || { fail=1; break; }
+		fi
 		case $target in
 		fetch)
 			echo "files in the distribution directory: $(ls /usr/ports/distfiles | wc -l | tr -d ' '); crates: $(ls /usr/ports/distfiles/cargo | wc -l | tr -d ' ')"

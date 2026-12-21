@@ -342,10 +342,54 @@ def messages(outdir, program):
         return [l.rstrip() for l in f if not BASELINE.search(l)]
 
 
+APPEND_STEP = False     # run the step of the check box also where SKIP_CHECK leaves out the rule
+
+
+def append_step(entry, save, append, status, data, path):
+    """The added step after T-1: the focus to the check box through AT-SPI, the
+    key Space, and the second save; the file holds the text twice."""
+    log("step outside the rule of T-1: the focus to the check box through AT-SPI, then the key Space from the keyboard of the rig")
+    entry.queryEditableText().setTextContents(TEXT)
+    until("the text field holds the text again", lambda: text_of(entry) == TEXT)
+    log(f"interfaces of the check box: {sorted(append.get_interfaces())}")
+    try:
+        moved = append.queryComponent().grabFocus()
+        log(f"Component.grabFocus() of the check box returned {moved}")
+    except Exception as error:
+        moved = False
+        log(f"Component.grabFocus() of the check box raised {type(error).__name__}: {str(error)[:120]}")
+    if not moved or "focused" not in states(append):
+        log("the focus did not reach the check box through AT-SPI; states: " + ", ".join(states(append)))
+        for name, node in (("text field", entry), ("save", save)):
+            try:
+                log(f"Component.grabFocus() of the {name} returned {node.queryComponent().grabFocus()}")
+            except Exception as error:
+                log(f"Component.grabFocus() of the {name} raised {type(error).__name__}: {str(error)[:120]}")
+        # AT-SPI cannot move the focus in this stack: the keyboard of the rig does
+        # (Shift+Tab from where the focus is, until the check box has it)
+        log("the focus is moved with the keys Shift+Tab of the keyboard of the rig")
+        for n in range(6):
+            if "focused" in states(append):
+                break
+            host_key("shifttab")
+            time.sleep(0.5)
+        log(f"the check box has the focus after {n} presses of Shift+Tab" if "focused" in states(append) else "the focus is not on the check box")
+    until("the check box has the focus", lambda: "focused" in states(append))
+    host_key("spc")
+    until("the check box is checked", lambda: "checked" in states(append))
+    press(save, "Save (the second save, with the check box checked)")
+    want = TEXT.encode("utf-8") * 2
+    until("the file holds the text twice", lambda: os.path.exists(path) and open(path, "rb").read() == want)
+    check(open(path, "rb").read() == want, f"the file note-2.txt holds the text twice ({len(want)} bytes)")
+    check(sorted(os.listdir(data)) == ["note-2.txt"], "no other file is in the data directory")
+
+
 def operate(outdir, program, env):
     """Row T-1: every control, by the actions of the accessibility interface."""
+    global ORCA_MARK
+    ORCA_MARK = len(debug_text()) if SCENE == "orca" else 0
     app, window, data = start(outdir, program, env)
-    time.sleep(3)
+    time.sleep(3 + LATER_WAIT)
     entry, save, clear, append, combo, status = controls(window)
     check(all(n is not None for n in (entry, save, clear, append, combo, status)), "every control is in the tree")
     # 1. the state at the start
@@ -355,9 +399,12 @@ def operate(outdir, program, env):
     check(text_of(entry) == "", "the text field is empty")
     check("checked" not in states(append), "the check box is not checked")
     check(not os.path.exists(data) or os.listdir(data) == [], "the data directory has no file")
+    scene_check(entry)
     # 2. the text field
     entry.queryEditableText().setTextContents(TEXT)
     until("the text field holds the text that was set", lambda: text_of(entry) == TEXT)
+    if PICTURE:
+        judge_text_picture(outdir, entry)
     # 3. the drop-down: open, select the second entry, close
     toggle = first(combo, lambda n: n.getRole() == pyatspi.ROLE_TOGGLE_BUTTON)
     press(toggle, "the toggle button of the drop-down")
@@ -373,7 +420,10 @@ def operate(outdir, program, env):
     if "expanded" in states(combo):
         press(toggle, "the toggle button of the drop-down (close)")
     until("the list is closed", lambda: "expanded" not in states(combo))
-    until("the drop-down names the second entry", lambda: (first(combo, lambda n: n.getRole() == pyatspi.ROLE_TOGGLE_BUTTON).name == "Note 2"))
+    # the drop-down has the name of its label ("File"); the selected entry is the
+    # text of the label inside its toggle button
+    until("the drop-down shows the second entry", lambda: (first(combo, lambda n: n.getRole() == pyatspi.ROLE_LABEL
+                                                                  and (n.name or "") in ("Note 1", "Note 2", "Note 3")).name == "Note 2"))
     # 4. Save, the status line, and the file
     press(save, "Save")
     expected = f"Saved {len(TEXT.encode('utf-8'))} bytes to note-2.txt"
@@ -401,7 +451,12 @@ def operate(outdir, program, env):
     until("the text field is empty", lambda: text_of(entry) == "")
     check(text_of(status) == expected, "the status line is unchanged (the message of Clear is an announcement)")
     check(os.path.exists(path) and open(path, "rb").read() == TEXT.encode("utf-8"), "the saved file is unchanged")
-    # 7. the check box
+    # 7. the check box, a step of its own, outside the rule of T-1 (no key, no
+    # pointer instead of an action): the check box offers no action in AT-SPI, so
+    # the focus goes to it through AT-SPI, the key Space comes from the keyboard of
+    # the rig, and the file is saved with the append path
+    if APPEND_STEP or not SKIP_CHECK:
+        append_step(entry, save, append, status, data, path)
     if SKIP_CHECK:
         log("the check box is left out of this run (SKIP_CHECK)")
         extra = messages(outdir, program)
@@ -472,11 +527,18 @@ REFERENCE = None        # (width, height, bytes) of the picture of the unconfine
 LAST_PICTURE = None
 
 
-def picture(outdir, window):
-    """The pixels of the frame of the window: (width, height, rows of bytes)."""
+def picture(outdir, node):
+    """The pixels of the window of the program, or of one element in it: (width,
+    height, rows of bytes). The window is read by its own identifier (xwd -id):
+    with a compositing window manager the root window does not hold what the
+    windows draw. The element is cut out by its extents in the window."""
     import struct
-    path = os.path.join(outdir, "root.xwd")
-    subprocess.run(["xwd", "-root", "-silent", "-out", path], check=True)
+    info = subprocess.run(["xwininfo", "-name", WINDOW], capture_output=True, text=True).stdout
+    found = re.search(r"Window id: (0x[0-9a-fA-F]+)", info)
+    if not found:
+        raise Anomaly("xwininfo does not find the window of the program")
+    path = os.path.join(outdir, "window.xwd")
+    subprocess.run(["xwd", "-id", found.group(1), "-silent", "-out", path], check=True)
     with open(path, "rb") as f:
         data = f.read()
     os.unlink(path)
@@ -484,14 +546,16 @@ def picture(outdir, window):
     header_size, width, height = head[0], head[4], head[5]
     bpp, per_line, ncolors = head[11], head[12], head[19]
     offset = header_size + ncolors * 12
-    extents = window.queryComponent().getExtents(pyatspi.DESKTOP_COORDS)
-    x0, y0 = max(extents.x, 0), max(extents.y, 0)
-    x1, y1 = min(extents.x + extents.width, width), min(extents.y + extents.height, height)
+    if node.getRole() == pyatspi.ROLE_FRAME:
+        x0, y0, x1, y1 = 0, 0, width, height
+    else:
+        extents = node.queryComponent().getExtents(pyatspi.WINDOW_COORDS)
+        x0, y0 = max(extents.x, 0), max(extents.y, 0)
+        x1, y1 = min(extents.x + extents.width, width), min(extents.y + extents.height, height)
     step = bpp // 8
     rows = []
     for y in range(y0, y1):
-        line = data[offset + y * per_line + x0 * step: offset + y * per_line + x1 * step]
-        rows.append(line)
+        rows.append(data[offset + y * per_line + x0 * step: offset + y * per_line + x1 * step])
     return (x1 - x0, y1 - y0, rows)
 
 
@@ -512,6 +576,44 @@ def compare(first_picture, second_picture):
     return differ / (w1 * h1)
 
 
+SHARE = {}              # the shares of the pixels that differ from the reference, by name of the picture
+REFERENCE3 = None       # the picture of the text field with the Japanese text of the input method, unconfined
+LAST_PICTURE3 = None
+REFERENCE2 = None       # the picture of the text field with the text of the test, unconfined
+LAST_PICTURE2 = None
+
+
+def judge_text_picture(outdir, entry):
+    """In a run of the search: the text field with the text of the test (it
+    has Japanese characters, so the fonts of the packages are needed) looks like
+    that of the unconfined run."""
+    global LAST_PICTURE2
+    time.sleep(1.5)
+    shot = picture(outdir, entry)
+    LAST_PICTURE2 = shot
+    if REFERENCE2 is None:
+        return
+    share = compare(REFERENCE2, shot)
+    SHARE["text"] = share
+    log(f"the picture of the text field differs from the reference in {share * 100:.2f} % of {shot[0]} x {shot[1]} pixels")
+    check(share < 0.01, "the text field with the Japanese text looks like the unconfined one")
+
+
+def judge_im_picture(outdir, entry):
+    """The text field with the Japanese text that the input method made: it looks
+    like that of the unconfined run (the glyphs come from the fonts of the packages)."""
+    global LAST_PICTURE3
+    time.sleep(1.5)
+    shot = picture(outdir, entry)
+    LAST_PICTURE3 = shot
+    if REFERENCE3 is None:
+        return
+    share = compare(REFERENCE3, shot)
+    SHARE["japanese"] = share
+    log(f"the picture of the Japanese text differs from the reference in {share * 100:.2f} % of {shot[0]} x {shot[1]} pixels")
+    check(share < 0.01, "the Japanese text in the text field looks like the unconfined one")
+
+
 def judge_picture(outdir, window):
     """In a run of the search: the window looks like that of the reference."""
     global LAST_PICTURE
@@ -522,6 +624,7 @@ def judge_picture(outdir, window):
         return
     share = compare(REFERENCE, shot)
     log(f"the picture of the window: {shot[0]} x {shot[1]} pixels; the reference: {REFERENCE[0]} x {REFERENCE[1]}")
+    SHARE["window"] = share
     log(f"the picture of the window differs from the reference in {share * 100:.2f} % of the pixels")
     check(share < 0.02, "the window looks like the unconfined window (text and controls are drawn)")
 
@@ -759,11 +862,84 @@ def im(outdir, program, env):
         dump = subprocess.run(["kdump", "-f", "/tmp/vt017-im.k"], capture_output=True, text=True).stdout
         dump = re.sub(r"\\\n\s*", "", dump).splitlines()
         wanted = [" ".join(l.split())[:200] for l in dump
-                  if re.search(r'NAMI.*(immodules|libim-|ibus|fcitx|im-)|connect|errno 2 ', l) and re.search(r'ibus|fcitx|immod|libim|connect', l)]
+                  if re.search(r'NAMI.*(immodules|libim-|ibus|fcitx|im-)|connect|sockaddr|AF_UNIX|kill', l)]
+        log("the address file of ibus: " + sh("cat ~/.config/ibus/bus/* 2>&1 | head -c 600").replace("\n", " | "))
         log(f"ktrace lines about the input method ({len(wanted)}):")
         for line in wanted[:80]:
             log("  " + line)
     return 0
+
+
+CAPTURE_TAG = ""        # a capture of the display after the Japanese text, with this name (the cost trials)
+SCENE = ""              # the scene of a search or a row: "", orca, ibus, fcitx
+ORCA_MARK = 0
+LATER_WAIT = 0          # seconds that operate waits after the window (the second pledge)
+
+
+def scene_env(scene):
+    """The environment that the program gets in a scene."""
+    if scene in ("ibus", "fcitx"):
+        return {"GTK_IM_MODULE": scene, "XMODIFIERS": f"@im={scene}", "XDG_CONFIG_HOME": os.path.expanduser("~/.config")}
+    return {}
+
+
+def scene_prepare(scene):
+    """Start what the scene needs, once: Orca, or an input method."""
+    global SCENE
+    SCENE = scene
+    if scene == "hc":
+        # the theme of GTK that the session gives is "HighContrast", the setting of
+        # Xfce (the channel xsettings of xfconf); xfsettingsd passes it to the toolkit
+        before = sh("xfconf-query -c xsettings -p /Net/ThemeName 2>&1").strip()
+        log(f"the theme of the session before: {before}")
+        THEME_BEFORE.append(before)
+        log(sh("xfconf-query -c xsettings -p /Net/ThemeName -s HighContrast 2>&1; sleep 3; xfconf-query -c xsettings -p /Net/ThemeName 2>&1").strip())
+    elif scene == "orca":
+        start_orca()
+    elif scene in ("ibus", "fcitx"):
+        start_im(scene)
+        log("DBUS_SESSION_BUS_ADDRESS of the test: " + repr(os.environ.get("DBUS_SESSION_BUS_ADDRESS")))
+        log("XDG_CONFIG_HOME of the test: " + repr(os.environ.get("XDG_CONFIG_HOME")))
+        log("the files of ibus: " + sh("cd ~/.config/ibus/bus 2>&1 && for f in *; do echo \"$f:\"; cat \"$f\"; done").replace("\n", " | "))
+
+
+THEME_BEFORE = []
+
+
+def scene_stop():
+    stop_orca()
+    stop_im()
+    if THEME_BEFORE:
+        log(sh(f"xfconf-query -c xsettings -p /Net/ThemeName -s '{THEME_BEFORE.pop()}' 2>&1; sleep 2; xfconf-query -c xsettings -p /Net/ThemeName 2>&1").strip())
+
+
+def scene_check(entry):
+    """In operate, after the first assertions: what the scene adds to the
+    criterion. Orca: it spoke the title of the window. An input method: the
+    keyboard of the rig types "nihongo", converts it, and the text field holds
+    the Japanese text (read through AT-SPI); the field is emptied again."""
+    if SCENE == "orca":
+        until("Orca spoke the title of the window",
+              lambda: any("VT-017 prototype" in line for line in speech_lines(ORCA_MARK)), limit=30)
+        log(f"speech of Orca at the start: {speech_lines(ORCA_MARK)[:6]}")
+    elif SCENE in ("ibus", "fcitx"):
+        if SCENE == "fcitx":
+            host_key("ctrlspc")
+            time.sleep(2)
+        host_text("nihongo")
+        time.sleep(2)
+        host_key("spc")
+        time.sleep(2)
+        host_key("ret")
+        until("the text field holds the Japanese text", lambda: text_of(entry) == "\u65e5\u672c\u8a9e", limit=20)
+        if PICTURE:
+            if CAPTURE_TAG:
+                host_capture("ja-" + CAPTURE_TAG + "-a")
+            judge_im_picture(OUT, entry)
+            if CAPTURE_TAG:
+                host_capture("ja-" + CAPTURE_TAG + "-b")
+        entry.queryEditableText().setTextContents("")
+        until("the text field is empty again", lambda: text_of(entry) == "")
 
 
 def main():
@@ -773,6 +949,8 @@ def main():
         return 2
     mode, outdir, program = sys.argv[1:4]
     env = dict(a.split("=", 1) for a in sys.argv[4:])
+    if "VT017_PROMISES" in env:
+        env["VT017_PROMISES"] = env["VT017_PROMISES"].replace(",", " ")      # a word of the parameters has no blank
     os.makedirs(outdir, exist_ok=True)
     OUT = outdir
     log_file = open(os.path.join(outdir, f"{mode}.log"), "w")
