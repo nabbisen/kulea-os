@@ -46,12 +46,20 @@ pub(crate) fn build(app: &gtk::Application, data_dir: PathBuf) -> gtk::Applicati
 
     let entry = gtk::Entry::builder().hexpand(true).build();
     entry.update_property(&[gtk::accessible::Property::Label(text::TEXT_FIELD)]);
+    // A visible label beside each of the text field and the drop-down, related
+    // to the control as its label (H-003-05, section 14.3, item 3).
+    let entry_label = gtk::Label::builder().label(text::TEXT_FIELD).xalign(0.0).width_chars(6).build();
+    entry_label.set_mnemonic_widget(Some(&entry));
+    entry.update_relation(&[gtk::accessible::Relation::LabelledBy(&[entry_label.upcast_ref()])]);
     let save = gtk::Button::with_label(text::SAVE);
     let clear = gtk::Button::with_label(text::CLEAR);
     let append = gtk::CheckButton::with_label(text::APPEND);
     let names: Vec<&str> = core::ENTRIES.iter().map(|e| e.0).collect();
     let list = gtk::DropDown::from_strings(&names);
-    list.update_property(&[gtk::accessible::Property::Label(text::FILE_LIST)]);
+    list.set_hexpand(true);
+    let list_label = gtk::Label::builder().label(text::FILE_LIST).xalign(0.0).width_chars(6).build();
+    list_label.set_mnemonic_widget(Some(&list));
+    list.update_relation(&[gtk::accessible::Relation::LabelledBy(&[list_label.upcast_ref()])]);
     let status = gtk::Label::builder()
         .label(text::READY)
         .xalign(0.0)
@@ -68,8 +76,14 @@ pub(crate) fn build(app: &gtk::Application, data_dir: PathBuf) -> gtk::Applicati
     content.set_margin_bottom(12);
     content.set_margin_start(12);
     content.set_margin_end(12);
-    content.append(&entry);
-    content.append(&list);
+    let entry_row = gtk::Box::new(gtk::Orientation::Horizontal, 6);
+    entry_row.append(&entry_label);
+    entry_row.append(&entry);
+    let list_row = gtk::Box::new(gtk::Orientation::Horizontal, 6);
+    list_row.append(&list_label);
+    list_row.append(&list);
+    content.append(&entry_row);
+    content.append(&list_row);
     content.append(&append);
     content.append(&buttons);
     content.append(&status);
