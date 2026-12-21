@@ -192,3 +192,24 @@ Write the question at the top of the review request, with: what you were doing, 
 5. The review is answered in `.git-exclude/reviewed/H-003-05-review.md`.
 6. **Report in five parts**, each at the top of the review request. Part 1 after WP-1: the crate list and the packages, before any build. Go on without waiting when every crate is recorded and the lists fit together. Part 2 after WP-2 and the rows B. Part 3 after R-1, S-1, S-5, A-1, and T-1. Part 4 after A-2 to A-4, I-1, I-2, and S-2 to S-4. Part 5 after V-1 to V-3 and M-1, with the record complete.
 7. Delete files by name. `git clean` is not used in the shared working tree.
+
+## 14. Additions after the reviews
+
+Added by the architecture role on 2026-12-21, after the review of Parts 1 and 2.
+
+### 14.1 Row B-6: the accessibility interface without a real screen
+
+Row B-5 shows that the toolkit itself does not return the accessible name that a program sets, so that level 2 reads the name of two controls only through AT-SPI. Whether AT-SPI works without a real screen and without a desktop session is not known.
+
+| Row | What is shown | Asked by |
+|---|---|---|
+| B-6 | The program runs on `Xvfb` with a session bus and the accessibility bus that the test starts, with no real screen and no desktop session, and the reading of the tree of row A-1 runs against it. The record states what was started and how, whether the tree is the same as in the session of A-1, and what the test needs that a build host does not have | KOS-SEC-05 §2.3, rule 6 |
+
+It runs in the session guest, without a sign-in at the sign-in screen, from a recorded state, after row A-1. One run. It is reported with Part 3.
+
+### 14.2 Answers that change how a row is read
+
+1. Acceptance criterion 3: the crate list of B-1 is the lock file. The record states which crates of it are compiled.
+2. The package `noto-cjk` is added to the session guest before the rows I, so that a person can judge the captures of the candidate window.
+3. V-2 also states the theme that GTK 4 used, and the contrast values that the means of B-5 reads under the default and the high contrast theme.
+
