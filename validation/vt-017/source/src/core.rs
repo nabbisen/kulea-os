@@ -147,18 +147,38 @@ pub const PLACE: Place = Place::Start;
 /// of `pledge(2)` allows (row S-1); the Cairo renderer needs no such call.
 pub const RENDERER: &str = "cairo";
 
-/// The promises of `pledge(2)` in the final package.
-pub const PROMISES: &str = "stdio rpath wpath cpath unix prot_exec flock";
+/// The promises of `pledge(2)` in the final package. `proc` is needed by the
+/// client library of IBus alone: it checks with `kill(pid, 0)` that the daemon
+/// of the bus lives (row S-3; the second call of row S-6 may give it up).
+pub const PROMISES: &str = "stdio rpath wpath cpath unix prot_exec flock proc";
+
+/// The promises of the second call of `pledge(2)`, made once the window is
+/// shown (row S-6); the call can only reduce the set. Empty: no second call. What
+/// stays is what the operations of row T-1 and of the added step of the check box
+/// need, without and with Orca, IBus, and fcitx5.
+pub const PROMISES_LATER: &str = "stdio rpath wpath cpath";
 
 /// The paths of `unveil(2)` in the final package: the path and its permissions.
 /// The data directory ("rwc") and the paths of the session (`session_paths`) are
-/// added by the program.
+/// added by the program. A path that a system does not have is left out when
+/// the sets are applied. The row that needs each path is in the record.
 pub const PATHS: &[(&str, &str)] = &[
+    // S-1: the toolkit and the display
     ("/etc/fonts/fonts.conf", "r"),
     ("/etc/fonts/conf.d", "r"),
     ("/etc/fonts/conf.avail", "r"),
     ("/usr/X11R6/lib", "r"),
-    ("/usr/local/share/themes/Greybird", "r"),
+    // V-1, V-2: the themes (the directory of the kind: the theme is chosen by
+    // the session, not by the program)
+    ("/usr/local/share/themes", "r"),
+    // I-1, I-2: Japanese text in the window needs the fonts of the packages
+    ("/usr/local/share/fonts", "r"),
+    // S-3, S-4: the modules of the input methods and their client libraries
+    ("/usr/local/lib/gtk-4.0/4.0.0/immodules", "r"),
+    ("/usr/local/lib/libibus-1.0.so.4.5", "r"),
+    ("/usr/local/lib/libFcitx5GClient.so.0.0", "r"),
+    ("/etc/machine-id", "r"),
+    ("/var/cache/fontconfig", "rw"),
 ];
 
 /// The paths that depend on the session, from its environment: the socket of
@@ -170,6 +190,8 @@ pub fn session_paths(
     xauthority: Option<&str>,
     home: Option<&str>,
     runtime_dir: Option<&str>,
+    session_bus: Option<&str>,
+    ibus_address: Option<&str>,
 ) -> Vec<(String, String)> {
     let absolute = |v: &&str| !v.is_empty() && v.starts_with('/');
     let mut paths = Vec::new();
@@ -190,7 +212,50 @@ pub fn session_paths(
     if let Some(dir) = runtime_dir.filter(absolute) {
         paths.push((format!("{}/at-spi", dir.trim_end_matches('/')), "rw".to_string()));
     }
+    // the sockets of the session bus (the input methods use it) and of the bus of
+    // IBus: their names are chosen when the daemons start (rows I-1, I-2)
+    for address in [session_bus, ibus_address].into_iter().flatten() {
+        for socket in bus_sockets(address) {
+            paths.push((socket, "rw".to_string()));
+        }
+    }
     paths
+}
+
+/// The paths of the sockets in the address of a bus: the alternatives of
+/// "unix:path=/tmp/dbus-X,guid=...;unix:path=..." that name a path. A value with
+/// an escape ("%"), a relative value, or one with ".." gives no path.
+pub fn bus_sockets(address: &str) -> Vec<String> {
+    address
+        .split(';')
+        .filter_map(|alternative| alternative.strip_prefix("unix:"))
+        .flat_map(|rest| rest.split(','))
+        .filter_map(|pair| pair.strip_prefix("path="))
+        .filter(|p| p.starts_with('/') && !p.contains('%') && !p.split('/').any(|c| c == ".."))
+        .map(str::to_string)
+        .collect()
+}
+
+/// The address of the bus of IBus in the content of its file in the directory
+/// `ibus/bus` of the configuration: the line "IBUS_ADDRESS=...".
+pub fn ibus_address(content: &str) -> Option<&str> {
+    content.lines().find_map(|l| l.strip_prefix("IBUS_ADDRESS="))
+}
+
+/// The directory of the files of IBus that name the address of its bus, and
+/// the end of the name of the file for the display (":0" gives "-unix-0").
+pub fn ibus_dir(config_home: Option<&str>, home: Option<&str>) -> Option<String> {
+    let base = config_home
+        .filter(|v| v.starts_with('/'))
+        .map(|v| v.trim_end_matches('/').to_string())
+        .or_else(|| home.filter(|v| v.starts_with('/')).map(|h| format!("{}/.config", h.trim_end_matches('/'))))?;
+    Some(format!("{base}/ibus/bus"))
+}
+
+pub fn ibus_file_end(display: Option<&str>) -> Option<String> {
+    let rest = display?.strip_prefix("unix:").or_else(|| display?.strip_prefix(':'))?;
+    let number: String = rest.chars().take_while(char::is_ascii_digit).collect();
+    (!number.is_empty()).then(|| format!("-unix-{number}"))
 }
 
 #[cfg(test)]
@@ -211,14 +276,14 @@ mod tests {
     #[test]
     fn session_paths_follow_the_environment() {
         assert_eq!(
-            session_paths(Some(":0"), None, Some("/home/u"), Some("/tmp/run/user/1000")),
+            session_paths(Some(":0"), None, Some("/home/u"), Some("/tmp/run/user/1000"), None, None),
             vec![
                 ("/tmp/.X11-unix/X0".to_string(), "rw".to_string()),
                 ("/home/u/.Xauthority".to_string(), "r".to_string()),
                 ("/tmp/run/user/1000/at-spi".to_string(), "rw".to_string()),
             ]
         );
-        let paths = session_paths(Some("unix:12.1"), Some("/var/x/auth"), Some("/home/u"), None);
+        let paths = session_paths(Some("unix:12.1"), Some("/var/x/auth"), Some("/home/u"), None, None, None);
         assert_eq!(paths[0].0, "/tmp/.X11-unix/X12");
         assert_eq!(paths[1].0, "/var/x/auth");
         assert_eq!(paths.len(), 2);
@@ -226,9 +291,42 @@ mod tests {
 
     #[test]
     fn session_paths_leave_out_what_is_not_usable() {
-        assert!(session_paths(Some("host:0"), Some("rel"), Some(""), Some("run")).is_empty());
-        assert!(session_paths(None, None, None, None).is_empty());
-        assert!(session_paths(Some(":x"), None, None, None).is_empty());
+        assert!(session_paths(Some("host:0"), Some("rel"), Some(""), Some("run"), Some("unix:path=rel"), Some("tcp:host=x")).is_empty());
+        assert!(session_paths(None, None, None, None, None, None).is_empty());
+        assert!(session_paths(Some(":x"), None, None, None, None, None).is_empty());
+    }
+
+    #[test]
+    fn the_sockets_of_the_buses_are_paths_of_the_session() {
+        let paths = session_paths(
+            None, None, None, None,
+            Some("unix:path=/tmp/dbus-AbC,guid=1234"),
+            Some("unix:path=/tmp/dbus-XyZ,guid=5678"),
+        );
+        assert_eq!(
+            paths,
+            vec![("/tmp/dbus-AbC".to_string(), "rw".to_string()), ("/tmp/dbus-XyZ".to_string(), "rw".to_string())]
+        );
+    }
+
+    #[test]
+    fn a_bus_address_gives_only_safe_paths() {
+        assert_eq!(bus_sockets("unix:abstract=/tmp/dbus-x"), Vec::<String>::new());
+        assert_eq!(bus_sockets("unix:path=/tmp/a%20b"), Vec::<String>::new());
+        assert_eq!(bus_sockets("unix:path=/tmp/../etc/x"), Vec::<String>::new());
+        assert_eq!(bus_sockets("tcp:host=x,port=1"), Vec::<String>::new());
+        assert_eq!(bus_sockets("tcp:host=x;unix:path=/tmp/b,guid=1"), vec!["/tmp/b".to_string()]);
+    }
+
+    #[test]
+    fn the_file_of_ibus_names_the_address() {
+        assert_eq!(ibus_address("# x\nIBUS_ADDRESS=unix:path=/tmp/d,guid=1\nIBUS_DAEMON_PID=7\n"), Some("unix:path=/tmp/d,guid=1"));
+        assert_eq!(ibus_address("IBUS_DAEMON_PID=7\n"), None);
+        assert_eq!(ibus_dir(None, Some("/home/u")), Some("/home/u/.config/ibus/bus".to_string()));
+        assert_eq!(ibus_dir(Some("/c/"), Some("/home/u")), Some("/c/ibus/bus".to_string()));
+        assert_eq!(ibus_dir(Some("rel"), None), None);
+        assert_eq!(ibus_file_end(Some(":0.0")), Some("-unix-0".to_string()));
+        assert_eq!(ibus_file_end(Some("host:0")), None);
     }
 
     #[test]
@@ -308,12 +406,21 @@ mod tests {
     }
 
     #[test]
-    fn the_final_sets_hold_no_promise_for_a_process_or_a_network() {
-        for refused in ["exec", "proc", "inet", "dns", "tty", "sendfd", "recvfd"] {
+    fn the_final_sets_hold_no_promise_to_start_a_program_or_for_a_network() {
+        // "proc" is in the first set (the client library of IBus, row S-3) and is
+        // recorded there; the promise "exec" is not in any set
+        for refused in ["exec", "inet", "dns", "tty", "sendfd", "recvfd"] {
             assert!(
                 !PROMISES.split(' ').any(|p| p == refused),
                 "the promise {refused} is in the final set"
             );
+        }
+    }
+
+    #[test]
+    fn the_later_promises_are_part_of_the_first() {
+        for p in PROMISES_LATER.split(' ').filter(|p| !p.is_empty()) {
+            assert!(PROMISES.split(' ').any(|q| q == p), "the later promise {p} is not in the first set");
         }
     }
 

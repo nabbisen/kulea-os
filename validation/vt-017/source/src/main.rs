@@ -66,8 +66,11 @@ fn main() -> ExitCode {
             ExitCode::SUCCESS
         }
         None => {
-            let apply: Box<dyn Fn()> = Box::new(move || confine::apply(&sets));
-            let code = ui::run(data_dir, place, apply);
+            let sets = std::rc::Rc::new(sets);
+            let first = sets.clone();
+            let apply: Box<dyn Fn()> = Box::new(move || confine::apply(&first));
+            let later: Box<dyn Fn()> = Box::new(move || confine::apply_later(&sets));
+            let code = ui::run(data_dir, place, apply, later);
             ExitCode::from(code.get())
         }
     }

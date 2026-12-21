@@ -10,9 +10,11 @@ use gtk::prelude::*;
 
 use crate::core::{self, text, Form, Place};
 
-/// Build the application and run it. `confine` is called once, at `place`.
-pub fn run(data_dir: PathBuf, place: Place, confine: Box<dyn Fn()>) -> glib::ExitCode {
+/// Build the application and run it. `confine` is called once, at `place`;
+/// `later` is called once when the window is shown.
+pub fn run(data_dir: PathBuf, place: Place, confine: Box<dyn Fn()>, later: Box<dyn Fn()>) -> glib::ExitCode {
     let confine = Rc::new(confine);
+    let later: Rc<dyn Fn()> = Rc::from(later);
     let done = Rc::new(Cell::new(false));
     let fire = {
         let (confine, done) = (confine.clone(), done.clone());
@@ -34,6 +36,15 @@ pub fn run(data_dir: PathBuf, place: Place, confine: Box<dyn Fn()>) -> glib::Exi
     app.connect_activate(move |app| {
         let window = build(app, data_dir.clone());
         fire(Place::BeforeShow);
+        // The second call of pledge(2) (row S-6): once the window is mapped,
+        // at the next idle moment, once.
+        let (later, called) = (later.clone(), Rc::new(Cell::new(false)));
+        window.connect_map(move |_| {
+            if !called.replace(true) {
+                let later = later.clone();
+                glib::idle_add_local_once(move || later());
+            }
+        });
         window.present();
         let after = fire.clone();
         glib::idle_add_local_once(move || after(Place::AfterShow));
