@@ -201,6 +201,51 @@ So the two calls cover each other: the file operations are stopped by `unveil` a
 **B-6** (`vt017-g-b6-p-env-1`, `evidence/row-b6.txt`; the run before it, `vt017-g-b6-p-1`, is the one that failed, section 7, item 12). The job runs in the session guest without a sign-in at the screen of the display manager (the job starts as root, and `su -l tester` runs the test; the log shows no process of `tester` before it and none after it). The test `t-b6.sh` starts, as `tester` in a shell with no `DISPLAY`, no `DBUS_SESSION_BUS_ADDRESS`, and no `XDG_RUNTIME_DIR`: (1) a session bus, `dbus-run-session`; (2) `Xvfb :99 -screen 0 1366x768x24 -nolisten tcp` (the X server without a screen, in the base system); (3) `/usr/local/libexec/at-spi-bus-launcher --launch-immediately`, which the session bus starts through `org.a11y.Bus` (it answered after 0 s); the bus of AT-SPI is a socket in a directory of the test (`…/at-spi/bus`), `XDG_RUNTIME_DIR` is that directory; and (4) `t-vt017.py tree` of A-1 against the package (`GSK_RENDERER=cairo` is the package's own). **The tree is the same as in the session of A-1**: the two files of the tree (without time and process numbers) have 111 lines each and `diff` shows no difference. **What the test needs besides Xvfb and the session bus of the base system:** `at-spi2-core` (the launcher `at-spi-bus-launcher` and the registry `at-spi2-registryd`, which the bus starts), `py3-atspi` (the Python binding that `t-vt017.py` uses), `python3`, and the fonts and the theme of the program (the window of the package needs `Greybird`, section 4.9). The session guest has them (`evidence/guest-vt017-g-packages.txt`). **Not determined:** whether the build host `vt017-b` has `at-spi2-core` and `py3-atspi` as well; I did not read its package list for these two in this part (level 2 of B-5 uses neither), so I state no difference between the two guests. **One difference of the test:** Xvfb has no `AT_SPI_BUS` property on the root window (`xprop` says "no such atom"; the launcher is not started by the desktop), and the confined program does not reach the session bus (not unveiled), so the program cannot find the bus; the test gives the address with `AT_SPI_BUS_ADDRESS`. The first run with the package and without that variable ended with "not found within 60 s: application vt017-proto" (`vt017-g-b6-p-1`). The test of the unconfined trial program in the same setup passed without the variable (`vt017-g-b6-1`: the program uses the session bus), so the variable is the effect of the confinement and not of the display.
 
 
+### 4.11 Part 4a: the scenes, the final sets, and the final package
+
+The order was: every search with the trial program first, then one fix of the sets, then one build of the final package (commits `236aceb` for the source and its distinfo, made before that build, and `0bf0cdf`). A run that served a search gives no result of a row.
+
+**The scenes (rows S-2 to S-4).** The search of section 4.9 was run again from the sets of S-1, with one of these in use: Orca (the criterion also asks that Orca spoke the title of the window), IBus, and fcitx5 (the keyboard of the rig types "nihongo" and converts it; the text field holds 日本語, read through AT-SPI). Paths and promises that the search found, besides those of S-1:
+
+| Scene | Promises the search kept | Paths the search added and kept |
+|---|---|---|
+| Orca | `stdio rpath wpath cpath unix` (`prot_exec` and `flock` were not needed; why S-1 needed `prot_exec` and this scene did not is not explained) | none |
+| IBus | `stdio rpath wpath cpath unix prot_exec proc` | the socket of the session bus and of the bus of IBus (`rw`), `/usr/local/lib/gtk-4.0/4.0.0/immodules`, `/usr/local/lib/libibus-1.0.so.4.5`, `/etc/machine-id`, and the home directory (`r`) |
+| fcitx5 | `stdio rpath wpath cpath unix prot_exec` | the socket of the session bus, the module directory, `/usr/local/lib/libFcitx5GClient.so.0.0`, `/var/cache/fontconfig` (`rw`) |
+
+**What the package fixes, and why** (`source/src/core.rs`). The first call of `pledge(2)` has `stdio rpath wpath cpath unix prot_exec flock proc`: the union of S-1 and the scenes (`proc` is for the client library of IBus, which checks with `kill(pid, 0)` that the daemon lives; `flock` is from S-1). The paths differ from what the searches found as follows:
+
+| The search found | The package names | Why |
+|---|---|---|
+| `/usr/local/share/themes/Greybird` | `/usr/local/share/themes` | The user chooses the theme; the program cannot know its name when it is built |
+| nothing (the fonts of packages were dropped) | `/usr/local/share/fonts` | Without it Japanese text is drawn as boxes (below) |
+| the names of the two bus sockets | the sockets named by `DBUS_SESSION_BUS_ADDRESS` and by the file of IBus in `~/.config/ibus/bus` | The names are chosen when the daemons start; the program reads them before it confines itself |
+| the home directory (IBus) | `~/.Xauthority` and `~/.config/ibus/bus` | Narrower; the control run of the cost trials passes with these |
+
+A path that a system does not have is left out; this is decided for every path before the first `unveil(2)`, because a path that is not yet unveiled does not exist afterwards. The two library paths carry the version numbers of the packages of this release.
+
+**What the dropped paths cost** (the sets of the package, one path taken away or added; `cost-ibus`, `cost-orca`, `cost-hc` of `60-rows.py`):
+
+| Path | With IBus or Orca | What the program cannot do without it |
+|---|---|---|
+| `/usr/local/share/fonts` | the text field with Japanese text differs in 6 % (IBus) and 15 % (Orca) of its pixels | show Japanese text: each character is a box. The text is still entered and read through AT-SPI |
+| `/usr/local/share/themes` | the window differs in 100 % of its pixels | draw its window with the theme of the session. Under the theme `HighContrast`, which GTK holds itself, nothing differs |
+| `/usr/local/share/icons` (added) | no difference | nothing that this window shows (not in the package) |
+| `/usr/local/share/locale`, `/usr/share/locale` (added) | no difference | nothing that this window shows; the program runs in the `C` locale (its own message says so) (not in the package) |
+| `/etc/machine-id` | IBus converts nothing | enter Japanese text with IBus |
+
+The pictures of the first scene searches were cut from the root window, which did not show a missing glyph under the compositing window manager; the cost trials read the window itself (`xwd -id`). The searches' decisions on fonts therefore do not rest on their pictures; the row on fonts above does.
+
+**Row S-6, the second call** (`later-none`, `later-orca`, `later-ibus`, `later-fcitx`): with the operations of T-1 and the added step of the check box, the promises `stdio rpath wpath cpath` are enough once the window is shown, the same in all four scenes; `rpath`, `wpath`, `cpath` are each needed (without one the run fails), `unix`, `prot_exec`, `flock`, and `proc` are not. The package makes the second call with these four.
+
+**The added step of the check box.** `Component.grabFocus()` returns an AT-SPI error for every element of this window (check box, text field, Save), so the focus cannot be moved through AT-SPI. The step moves it with Shift+Tab of the keyboard of the rig (four presses), then Space and Save: the file holds the text twice.
+
+**The package** (run `vt017-b-port-build-5`, `evidence/port-build.txt`; B-3 again: `vt017-b-port-unsafe-6`, `evidence/port-unsafe.txt`, the added `unsafe` line is refused). 261,501 bytes, SHA-256 `368a2b1a…`. During the build step the data size of every `rustc` process was read every 2 s: the highest was **1,704,896 kB, in `gtk4`** (`gio` 928,076, `glib` 516,616, `gdk4` 324,752). This is above the 1536M (1,572,864 kB) of the class `staff` and of the class `kulea` of the product; the build ran in `pbuild`, and a build under 1536M was not tried. The build host has 76 packages; of what the run of B-6 uses, it has `dbus` and `python` but **not `at-spi2-core`, `py3-atspi`, or `py3-gobject3`**.
+
+**The session guest.** The stage `prototype` installed this package (`vt017-g-prototype-2`, `evidence/guest-vt017-g-prototype.txt`, 283 packages). The recorded state is `vt017-g.qcow2` `a8766860…`, `vt017-g.vars.fd` `ccbbf291…`.
+
+**Runs that were repeated.** The host was restarted during one cost run, which was deleted and run again. One cost run (`vt017-g-cost-ibus-9`) failed in its unconfined reference run, because the heat guard paused the guest while the host typed; it was run once more and passed.
+
 ## 5. Procedure
 
 | Step | Command | What it does |
@@ -220,6 +265,7 @@ So the two calls cover each other: the file operations are stopped by `unveil` a
 | 13 | `python3 -I -B validation/vt-017/60-rows.py vt017-g RUN` (RUN: `tree-p`, `operate-p`, `rest-cairo-p`, `rest-default`, `probes-p`, `b6-p-env`, and for S-1 `pledge-cairo`, `pledge-default`, `unveil-cairo`, `unveil-default-seeded`, …) | The rows of the session, each in the guest started with `snapshot` from the recorded state; the tests are `t-vt017.py`, `t-sets.py`, `t-run.sh`, `t-b6.sh` |
 | 14 | `python3 -I -B validation/vt-017/25-dev.py b5` | Row B-5 in the build host from its recorded state (`evidence/row-b5.txt`) |
 | 15 | `python3 -I -B validation/vt-017/70-evidence.py NAME RUN…` | Writes `evidence/row-NAME.txt` (NAME: `a1 t1 r1 s1 s5 b6`) from the stored runs, without the empty lines and the lines of the theme parser |
+| 16 | `python3 -I -B validation/vt-017/60-rows.py vt017-g RUN` with RUN `scene-NAME`, `later-NAME`, `cost-NAME` | The searches of section 4.11 (they give no result of a row) |
 
 Every run of a guest goes through the heat guard (`python3 -I -B validation/vt-027/guard.py LABEL -- COMMAND`), at the lowest priority, one guest at a time. The files of the guest are `guest-*.sh` (console) and `job-*.sh` (agent).
 
@@ -282,7 +328,7 @@ The crate list is the result of one resolution of cargo from the candidate crate
 
 **Of Part 3.** (1) **R-1** is one run of each program on one display without acceleration: the time to the window is measured by the poll of the test (0.5 s), as the moment that the window is in the AT-SPI tree and not as the moment that its pixels are drawn; the rest is ten minutes without input; the resident size is the one of `ps`; the speed of drawing is not measured, so the cost of the Cairo renderer in a window with much to draw is not stated. (2) **A-1 and T-1** read one window and one dialog; T-1 operates every control through the actions of AT-SPI except the check box, which has none, and so the behavior of "Save" with the check box set (append) is **not run through the interface** (the unit tests of `core` cover it; B-4). The screen reader (Orca) is not used in these rows (A-2 to A-4, Part 4). (3) **S-1:** the sets are the smallest that pass a criterion (the tree, the messages, the picture within 2 %); a path that the program needs in a situation that the run did not make (another locale, another theme, a document opened from another directory, the input method) is not in them; the first phase of the search depends on the order of the refusals and a different order may end in a different set; the sets are those of the Xfce session of the guest (the theme `Greybird`, the display `:0`). The `unveil` search with the renderer of GTK ended in a set only with the seed of the Cairo paths. (4) **S-5:** each probe is one call at one place (`/etc/hosts`, `/tmp/vt017-probe`, `/usr/bin/id`, the loopback port 9); it shows that the two calls refuse these four things for the sets of the package, not that no other way exists. A program started without a terminal was not run (section 4.10). (5) **B-6:** one run; the test hands the address of the accessibility bus to the program; whether the build host has the packages that the test needs is **Not determined** (section 4.10). (6) **The font for Japanese glyphs** is not in the session guest; the stage `noto-cjk` (Part 4) adds it, and the rows of Part 4 run in the state after it (section 4.7). (7) **The runs are on one machine and one clock**: the figures of R-1 are what this guest did, and the heat guard paused some runs (the time of the rig does not count the pauses).
 
-## 9. Coverage of the rows (state after Part 3)
+## 9. Coverage of the rows (state after Part 3; Part 4a changes no result word)
 
 | Row | Result word | State |
 |---|---|---|
