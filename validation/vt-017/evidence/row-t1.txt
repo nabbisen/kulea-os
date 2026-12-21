@@ -1,0 +1,277 @@
+Row T-1: the test through AT-SPI, five runs with the final package, each from the recorded state
+
+=== vt017-g-operate-p-run1-1
+--- result-2
+  | 08:21:03 started /usr/local/bin/vt017-proto, process 23833, environment []
+  | 08:21:04 the window is in the tree after 1.1 s
+  | 08:21:07 ok: the text field is in the tree
+  | 08:21:07 ok: every control is in the tree
+  | 08:21:07 ok: the status line reads 'Ready'
+  | 08:21:07 ok: the text field is empty
+  | 08:21:07 ok: the check box is not checked
+  | 08:21:07 ok: the data directory has no file
+  | 08:21:07 ok: the text field holds the text that was set
+  | 08:21:07 ok: the toggle button of the drop-down offers actions ['click']
+  | 08:21:07 performed 'click' of the toggle button of the drop-down
+  | 08:21:07 ok: the list is open
+  | 08:21:07 ok: the list is in the tree
+  | 08:21:07 ok: Selection.selectChild(1) returned true
+  | 08:21:07 ok: the second item is selected
+  | 08:21:07 ok: the list box offers ['default.activate']
+  | 08:21:07 ok: the list box of the open list (activates the selected item) offers actions ['default.activate']
+  | 08:21:07 performed 'default.activate' of the list box of the open list (activates the selected item)
+  | 08:21:07 ok: the list is closed
+  | 08:21:07 ok: the drop-down names the second entry
+  | 08:21:07 ok: Save offers actions ['click']
+  | 08:21:07 performed 'click' of Save
+  | 08:21:07 ok: the status line reads 'Saved 35 bytes to note-2.txt'
+  | 08:21:07 ok: the file note-2.txt holds the text exactly (35 bytes)
+  | 08:21:07 ok: no other file is in the data directory
+  | 08:21:07 ok: Clear offers actions ['click']
+  | 08:21:07 performed 'click' of Clear
+  | 08:21:08 ok: the dialog is in the tree
+  | 08:21:08 ok: the dialog asks 'Clear the text?'
+  | 08:21:08 ok: Cancel of the dialog offers actions ['click']
+  | 08:21:08 performed 'click' of Cancel of the dialog
+  | 08:21:08 ok: the dialog is gone
+  | 08:21:08 ok: after Cancel the text field still holds the text
+  | 08:21:08 ok: Clear offers actions ['click']
+  | 08:21:08 performed 'click' of Clear
+  | 08:21:09 ok: the dialog is in the tree
+  | 08:21:09 ok: Clear of the dialog offers actions ['click']
+  | 08:21:09 performed 'click' of Clear of the dialog
+  | 08:21:09 ok: the dialog is gone
+  | 08:21:09 ok: the text field is empty
+  | 08:21:09 ok: the status line is unchanged (the message of Clear is an announcement)
+  | 08:21:09 ok: the saved file is unchanged
+  | 08:21:09 STOP at the first anomaly: the check box offers an action (nActions 0)
+  | 08:21:09 the program ended with status -15
+--- result-3
+  | (process:23833): Gtk-WARNING **: 08:21:03.184: Locale not supported by C library.
+  | 	Using the fallback 'C' locale.
+  | (vt017-proto:23833): Gtk-WARNING **: 08:21:03.302: Unable to acquire session bus: Could not connect: No such file or directory
+--- result-5
+  | python: /usr/local/bin/python3; mode operate; program package; environment
+  | program: /usr/local/bin/vt017-proto b81dc0f89fd879c59a7ff6d50229e717db17a6acdd7239f8b74ac50296b13b97
+  | t-vt017.py status 1
+
+=== vt017-g-operate-p-run2-1
+--- result-2
+  | 08:22:26 started /usr/local/bin/vt017-proto, process 55315, environment []
+  | 08:22:27 the window is in the tree after 1.1 s
+  | 08:22:30 ok: the text field is in the tree
+  | 08:22:30 ok: every control is in the tree
+  | 08:22:30 ok: the status line reads 'Ready'
+  | 08:22:30 ok: the text field is empty
+  | 08:22:30 ok: the check box is not checked
+  | 08:22:30 ok: the data directory has no file
+  | 08:22:30 ok: the text field holds the text that was set
+  | 08:22:30 ok: the toggle button of the drop-down offers actions ['click']
+  | 08:22:30 performed 'click' of the toggle button of the drop-down
+  | 08:22:31 ok: the list is open
+  | 08:22:31 ok: the list is in the tree
+  | 08:22:31 ok: Selection.selectChild(1) returned true
+  | 08:22:31 ok: the second item is selected
+  | 08:22:31 ok: the list box offers ['default.activate']
+  | 08:22:31 ok: the list box of the open list (activates the selected item) offers actions ['default.activate']
+  | 08:22:31 performed 'default.activate' of the list box of the open list (activates the selected item)
+  | 08:22:31 ok: the list is closed
+  | 08:22:31 ok: the drop-down names the second entry
+  | 08:22:31 ok: Save offers actions ['click']
+  | 08:22:31 performed 'click' of Save
+  | 08:22:31 ok: the status line reads 'Saved 35 bytes to note-2.txt'
+  | 08:22:31 ok: the file note-2.txt holds the text exactly (35 bytes)
+  | 08:22:31 ok: no other file is in the data directory
+  | 08:22:31 ok: Clear offers actions ['click']
+  | 08:22:31 performed 'click' of Clear
+  | 08:22:31 ok: the dialog is in the tree
+  | 08:22:31 ok: the dialog asks 'Clear the text?'
+  | 08:22:31 ok: Cancel of the dialog offers actions ['click']
+  | 08:22:31 performed 'click' of Cancel of the dialog
+  | 08:22:32 ok: the dialog is gone
+  | 08:22:32 ok: after Cancel the text field still holds the text
+  | 08:22:32 ok: Clear offers actions ['click']
+  | 08:22:32 performed 'click' of Clear
+  | 08:22:32 ok: the dialog is in the tree
+  | 08:22:32 ok: Clear of the dialog offers actions ['click']
+  | 08:22:32 performed 'click' of Clear of the dialog
+  | 08:22:33 ok: the dialog is gone
+  | 08:22:33 ok: the text field is empty
+  | 08:22:33 ok: the status line is unchanged (the message of Clear is an announcement)
+  | 08:22:33 ok: the saved file is unchanged
+  | 08:22:33 STOP at the first anomaly: the check box offers an action (nActions 0)
+  | 08:22:33 the program ended with status -15
+--- result-3
+  | (process:55315): Gtk-WARNING **: 08:22:26.801: Locale not supported by C library.
+  | 	Using the fallback 'C' locale.
+  | (vt017-proto:55315): Gtk-WARNING **: 08:22:26.917: Unable to acquire session bus: Could not connect: No such file or directory
+--- result-5
+  | python: /usr/local/bin/python3; mode operate; program package; environment
+  | program: /usr/local/bin/vt017-proto b81dc0f89fd879c59a7ff6d50229e717db17a6acdd7239f8b74ac50296b13b97
+  | t-vt017.py status 1
+
+=== vt017-g-operate-p-run3-1
+--- result-2
+  | 08:23:49 started /usr/local/bin/vt017-proto, process 9225, environment []
+  | 08:23:50 the window is in the tree after 1.1 s
+  | 08:23:53 ok: the text field is in the tree
+  | 08:23:54 ok: every control is in the tree
+  | 08:23:54 ok: the status line reads 'Ready'
+  | 08:23:54 ok: the text field is empty
+  | 08:23:54 ok: the check box is not checked
+  | 08:23:54 ok: the data directory has no file
+  | 08:23:54 ok: the text field holds the text that was set
+  | 08:23:54 ok: the toggle button of the drop-down offers actions ['click']
+  | 08:23:54 performed 'click' of the toggle button of the drop-down
+  | 08:23:54 ok: the list is open
+  | 08:23:54 ok: the list is in the tree
+  | 08:23:54 ok: Selection.selectChild(1) returned true
+  | 08:23:54 ok: the second item is selected
+  | 08:23:54 ok: the list box offers ['default.activate']
+  | 08:23:54 ok: the list box of the open list (activates the selected item) offers actions ['default.activate']
+  | 08:23:54 performed 'default.activate' of the list box of the open list (activates the selected item)
+  | 08:23:54 ok: the list is closed
+  | 08:23:54 ok: the drop-down names the second entry
+  | 08:23:54 ok: Save offers actions ['click']
+  | 08:23:54 performed 'click' of Save
+  | 08:23:54 ok: the status line reads 'Saved 35 bytes to note-2.txt'
+  | 08:23:54 ok: the file note-2.txt holds the text exactly (35 bytes)
+  | 08:23:54 ok: no other file is in the data directory
+  | 08:23:54 ok: Clear offers actions ['click']
+  | 08:23:54 performed 'click' of Clear
+  | 08:23:55 ok: the dialog is in the tree
+  | 08:23:55 ok: the dialog asks 'Clear the text?'
+  | 08:23:55 ok: Cancel of the dialog offers actions ['click']
+  | 08:23:55 performed 'click' of Cancel of the dialog
+  | 08:23:55 ok: the dialog is gone
+  | 08:23:55 ok: after Cancel the text field still holds the text
+  | 08:23:55 ok: Clear offers actions ['click']
+  | 08:23:55 performed 'click' of Clear
+  | 08:23:55 ok: the dialog is in the tree
+  | 08:23:55 ok: Clear of the dialog offers actions ['click']
+  | 08:23:55 performed 'click' of Clear of the dialog
+  | 08:23:56 ok: the dialog is gone
+  | 08:23:56 ok: the text field is empty
+  | 08:23:56 ok: the status line is unchanged (the message of Clear is an announcement)
+  | 08:23:56 ok: the saved file is unchanged
+  | 08:23:56 STOP at the first anomaly: the check box offers an action (nActions 0)
+  | 08:23:56 the program ended with status -15
+--- result-3
+  | (process:9225): Gtk-WARNING **: 08:23:49.923: Locale not supported by C library.
+  | 	Using the fallback 'C' locale.
+  | (vt017-proto:9225): Gtk-WARNING **: 08:23:50.081: Unable to acquire session bus: Could not connect: No such file or directory
+--- result-5
+  | python: /usr/local/bin/python3; mode operate; program package; environment
+  | program: /usr/local/bin/vt017-proto b81dc0f89fd879c59a7ff6d50229e717db17a6acdd7239f8b74ac50296b13b97
+  | t-vt017.py status 1
+
+=== vt017-g-operate-p-run4-1
+--- result-2
+  | 08:25:13 started /usr/local/bin/vt017-proto, process 86537, environment []
+  | 08:25:14 the window is in the tree after 1.1 s
+  | 08:25:17 ok: the text field is in the tree
+  | 08:25:18 ok: every control is in the tree
+  | 08:25:18 ok: the status line reads 'Ready'
+  | 08:25:18 ok: the text field is empty
+  | 08:25:18 ok: the check box is not checked
+  | 08:25:18 ok: the data directory has no file
+  | 08:25:18 ok: the text field holds the text that was set
+  | 08:25:18 ok: the toggle button of the drop-down offers actions ['click']
+  | 08:25:18 performed 'click' of the toggle button of the drop-down
+  | 08:25:18 ok: the list is open
+  | 08:25:18 ok: the list is in the tree
+  | 08:25:18 ok: Selection.selectChild(1) returned true
+  | 08:25:18 ok: the second item is selected
+  | 08:25:18 ok: the list box offers ['default.activate']
+  | 08:25:18 ok: the list box of the open list (activates the selected item) offers actions ['default.activate']
+  | 08:25:18 performed 'default.activate' of the list box of the open list (activates the selected item)
+  | 08:25:18 ok: the list is closed
+  | 08:25:18 ok: the drop-down names the second entry
+  | 08:25:18 ok: Save offers actions ['click']
+  | 08:25:18 performed 'click' of Save
+  | 08:25:18 ok: the status line reads 'Saved 35 bytes to note-2.txt'
+  | 08:25:18 ok: the file note-2.txt holds the text exactly (35 bytes)
+  | 08:25:18 ok: no other file is in the data directory
+  | 08:25:18 ok: Clear offers actions ['click']
+  | 08:25:18 performed 'click' of Clear
+  | 08:25:19 ok: the dialog is in the tree
+  | 08:25:19 ok: the dialog asks 'Clear the text?'
+  | 08:25:19 ok: Cancel of the dialog offers actions ['click']
+  | 08:25:19 performed 'click' of Cancel of the dialog
+  | 08:25:19 ok: the dialog is gone
+  | 08:25:19 ok: after Cancel the text field still holds the text
+  | 08:25:19 ok: Clear offers actions ['click']
+  | 08:25:19 performed 'click' of Clear
+  | 08:25:19 ok: the dialog is in the tree
+  | 08:25:19 ok: Clear of the dialog offers actions ['click']
+  | 08:25:19 performed 'click' of Clear of the dialog
+  | 08:25:20 ok: the dialog is gone
+  | 08:25:20 ok: the text field is empty
+  | 08:25:20 ok: the status line is unchanged (the message of Clear is an announcement)
+  | 08:25:20 ok: the saved file is unchanged
+  | 08:25:20 STOP at the first anomaly: the check box offers an action (nActions 0)
+  | 08:25:20 the program ended with status -15
+--- result-3
+  | (process:86537): Gtk-WARNING **: 08:25:13.907: Locale not supported by C library.
+  | 	Using the fallback 'C' locale.
+  | (vt017-proto:86537): Gtk-WARNING **: 08:25:14.059: Unable to acquire session bus: Could not connect: No such file or directory
+--- result-5
+  | python: /usr/local/bin/python3; mode operate; program package; environment
+  | program: /usr/local/bin/vt017-proto b81dc0f89fd879c59a7ff6d50229e717db17a6acdd7239f8b74ac50296b13b97
+  | t-vt017.py status 1
+
+=== vt017-g-operate-p-run5-1
+--- result-2
+  | 08:26:36 started /usr/local/bin/vt017-proto, process 93099, environment []
+  | 08:26:37 the window is in the tree after 1.1 s
+  | 08:26:40 ok: the text field is in the tree
+  | 08:26:40 ok: every control is in the tree
+  | 08:26:40 ok: the status line reads 'Ready'
+  | 08:26:40 ok: the text field is empty
+  | 08:26:40 ok: the check box is not checked
+  | 08:26:40 ok: the data directory has no file
+  | 08:26:40 ok: the text field holds the text that was set
+  | 08:26:40 ok: the toggle button of the drop-down offers actions ['click']
+  | 08:26:40 performed 'click' of the toggle button of the drop-down
+  | 08:26:41 ok: the list is open
+  | 08:26:41 ok: the list is in the tree
+  | 08:26:41 ok: Selection.selectChild(1) returned true
+  | 08:26:41 ok: the second item is selected
+  | 08:26:41 ok: the list box offers ['default.activate']
+  | 08:26:41 ok: the list box of the open list (activates the selected item) offers actions ['default.activate']
+  | 08:26:41 performed 'default.activate' of the list box of the open list (activates the selected item)
+  | 08:26:41 ok: the list is closed
+  | 08:26:41 ok: the drop-down names the second entry
+  | 08:26:41 ok: Save offers actions ['click']
+  | 08:26:41 performed 'click' of Save
+  | 08:26:41 ok: the status line reads 'Saved 35 bytes to note-2.txt'
+  | 08:26:41 ok: the file note-2.txt holds the text exactly (35 bytes)
+  | 08:26:41 ok: no other file is in the data directory
+  | 08:26:41 ok: Clear offers actions ['click']
+  | 08:26:41 performed 'click' of Clear
+  | 08:26:42 ok: the dialog is in the tree
+  | 08:26:42 ok: the dialog asks 'Clear the text?'
+  | 08:26:42 ok: Cancel of the dialog offers actions ['click']
+  | 08:26:42 performed 'click' of Cancel of the dialog
+  | 08:26:42 ok: the dialog is gone
+  | 08:26:42 ok: after Cancel the text field still holds the text
+  | 08:26:42 ok: Clear offers actions ['click']
+  | 08:26:42 performed 'click' of Clear
+  | 08:26:42 ok: the dialog is in the tree
+  | 08:26:42 ok: Clear of the dialog offers actions ['click']
+  | 08:26:42 performed 'click' of Clear of the dialog
+  | 08:26:43 ok: the dialog is gone
+  | 08:26:43 ok: the text field is empty
+  | 08:26:43 ok: the status line is unchanged (the message of Clear is an announcement)
+  | 08:26:43 ok: the saved file is unchanged
+  | 08:26:43 STOP at the first anomaly: the check box offers an action (nActions 0)
+  | 08:26:43 the program ended with status -15
+--- result-3
+  | (process:93099): Gtk-WARNING **: 08:26:36.883: Locale not supported by C library.
+  | 	Using the fallback 'C' locale.
+  | (vt017-proto:93099): Gtk-WARNING **: 08:26:37.036: Unable to acquire session bus: Could not connect: No such file or directory
+--- result-5
+  | python: /usr/local/bin/python3; mode operate; program package; environment
+  | program: /usr/local/bin/vt017-proto b81dc0f89fd879c59a7ff6d50229e717db17a6acdd7239f8b74ac50296b13b97
+  | t-vt017.py status 1
+

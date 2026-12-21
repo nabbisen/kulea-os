@@ -54,12 +54,15 @@ KINDS = {
     # a scratch guest for the development builds of 25-dev.py: no row runs on it
     "vt017-d": ("vt017-b", "vt032-build", "console"),
 }
-PERSIST = ("packages",)
+PERSIST = ("packages", "prototype")
 # stage: (file run in the guest, longest time of one round in seconds)
 STAGES = {
     "packages": {"vt017-b": ("guest-packages-b.sh", 5400), "vt017-g": ("job-packages-g.sh", 5400)},
     "disk": {"vt017-b": ("guest-disk.sh", 600), "vt017-g": ("job-disk.sh", 600)},
+    # the package of the prototype, as the last build of the build host made it
+    "prototype": {"vt017-g": ("job-prototype-g.sh", 900)},
 }
+PACKAGE = "vt017-proto-0.1.0.tgz"
 MAX_ROUNDS = 12
 EVIDENCE = os.path.join(HERE, "evidence")
 ESCAPE = re.compile(r"\x1b\[[0-9;=?]*[A-Za-z]")
@@ -195,6 +198,8 @@ def one_round_console(name, stage, source, limit, persist):
 def one_round_agent(name, stage, source, limit, persist):
     """One round of a stage in the session guest, through the agent."""
     files = [("job.sh", read(source)), ("job-lib.sh", flows_lib())]
+    if stage == "prototype":
+        files.append((PACKAGE, build_package()))
     actions = {f"need-packages-{n}": (lambda context: add_missing(context.result.run))
                for n in range(1, MAX_ROUNDS + 1)}
     result = flows.run_job(name, stage, files, mode="agent", actions=actions, limit=limit,
@@ -204,6 +209,25 @@ def one_round_agent(name, stage, source, limit, persist):
     print(f"{os.path.basename(result.run)}: the job ended with status {result.status};"
           f" problems: {result.problems or 'none'}", flush=True)
     return result.run, (result.status if not result.problems else 1)
+
+
+def build_package():
+    """The package of the last good run of 50-build.py in the mode build: the
+    file that the run read from the second disk of the build host, checked
+    against the SHA-256 that the run noted."""
+    runs = sorted((r for r in os.listdir(os.path.join(rig.WORK, "runs"))
+                   if re.fullmatch(r"vt017-b-port-build-[0-9]+", r)), key=lambda r: int(r.rsplit("-", 1)[1]))
+    for run in reversed(runs):
+        path = os.path.join(rig.WORK, "runs", run, "result-" + PACKAGE)
+        notes = os.path.join(rig.WORK, "runs", run, "offer.txt")
+        if os.path.isfile(path) and os.path.isfile(notes):
+            with open(path, "rb") as f:
+                data = f.read()
+            with open(notes, encoding="ascii") as f:
+                if f"SHA-256 {hashlib.sha256(data).hexdigest()}" in f.read():
+                    print(f"package: {run}, {len(data)} bytes, SHA-256 {hashlib.sha256(data).hexdigest()}")
+                    return data
+    rig.fail("no run of 50-build.py with a package")
 
 
 def flows_lib():

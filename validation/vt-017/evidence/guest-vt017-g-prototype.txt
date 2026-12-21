@@ -1,0 +1,39 @@
+Stage prototype of the guest vt017-g (VT-017, H-003-05)
+
+=== vt017-g-prototype-1
+  | === job-prototype-g begin
+  | --- the package file
+  | -rw-r--r--  1 root  wheel  249837 Jan  1  1970 /tmp/job.XUcFBI7i/vt017-proto-0.1.0.tgz
+  | SHA-256 0ab0956ae034341ec991d7d731204756c9fe9873e824a7179d9cb64901b8e4aa
+  | --- before: 
+  | --- pkg_add -D unsigned -v vt017-proto-0.1.0.tgz
+  | --- exit status of pkg_add: 0
+  | --- pkg_info vt017-proto
+  | --- files (pkg_info -L)
+  | /usr/local/bin/vt017-proto
+  | --- the program
+  | -rwxr-xr-x  1 root  bin  560800 Dec 21 08:12 /usr/local/bin/vt017-proto
+  | --- ldd
+  | /usr/local/bin/vt017-proto:
+  | 	Start            End              Type  Open Ref GrpRef Name
+  | 	00000c8e0fbcf000 00000c8e0fc5b000 exe   2    0   0      /usr/local/bin/vt017-proto
+  | 	00000c90ade6b000 00000c90aeaa7000 rlib  0    1   0      /usr/local/lib/libgtk-4.so.5.6
+  | 	00000c903e0bb000 00000c903e2da000 rlib  0    5   0      /usr/local/lib/libgio-2.0.so.4200.23
+  | 	00000c9039143000 00000c90391ae000 rlib  0    18   0      /usr/local/lib/libgobject-2.0.so.4200.23
+  | 	00000c90a61e0000 00000c90a634a000 rlib  0    21   0      /usr/local/lib/libglib-2.0.so.4201.16
+  | 	00000c906dcd6000 00000c906dce3000 rlib  0    28   0      /usr/lib/libpthread.so.28.1
+  | 	00000c907a34b000 00000c907a39a000 rlib  0    5   0      /usr/lib/libc++abi.so.10.0
+  | 	00000c90e8735000 00000c90e883e000 rlib  0    1   0      /usr/lib/libc.so.104.0
+  | 	00000c90bb69a000 00000c90bb6a1000 rlib  0    5   0      /usr/local/lib/libgmodule-2.0.so.4200.23
+  | 	00000c9054dbd000 00000c9054df5000 rlib  0    10   0      /usr/local/lib/libintl.so.8.2
+  | /usr/local/bin/vt017-proto: signal 13
+  | --- the program with a wrong argument (no window, no display)
+  | usage: vt017-proto [read|write|exec|network]
+  | status 64
+  | --- installed package count: 282
+  | === job-prototype-g end 0
+  | RIGFILE out 9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa job-status
+  | archive of the results written to /dev/rsd1c
+  | === job end 0
+  | RIGSIGNAL job-end 0
+

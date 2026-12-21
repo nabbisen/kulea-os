@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """VT-017: a development build of the prototype with cargo, in the scratch guest.
 
-usage: python3 -I -B validation/vt-017/25-dev.py MODE      (MODE: check, test, trial, x, inspect)
+usage: python3 -I -B validation/vt-017/25-dev.py MODE      (MODE: check, test, trial, x, inspect, limits)
 
 Runs guest-dev.sh in the guest vt017-d, a copy of the build host (made with
 10-guest.py --make vt017-d, an image on vt017-b) whose disk keeps what a run
@@ -28,13 +28,14 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 TOP = os.path.dirname(HERE)
 sys.path.insert(0, os.path.join(TOP, "vt-032"))
 import rig  # noqa: E402  (procedure file of the rig, imported unchanged)
+import transfer  # noqa: E402  (the same)
 
 NAME = "vt017-d"
 ROOT_PASSWORD = "rig-root-password"
 STORE = os.path.join(rig.WORK, "distfiles", "cargo")
 OFFER = os.path.join(rig.WORK, "served", "vt-017", "crates")
 LIMIT = 7200
-MODES = ("check", "test", "trial", "x", "inspect")
+MODES = ("check", "test", "trial", "x", "inspect", "limits", "b5")
 ESCAPE = re.compile(r"\x1b\[[0-9;=?]*[A-Za-z]")
 CONTROL = re.compile(r"[\x00-\x08\x0b-\x1f\x7f]")
 
@@ -71,6 +72,19 @@ def main():
     if len(sys.argv) != 2 or sys.argv[1] not in MODES:
         rig.fail("usage: 25-dev.py " + "|".join(MODES))
     mode = sys.argv[1]
+    # b5: row B-5 for the final source, from the RECORDED state of the build host
+    # guest (started with snapshot: nothing that the run writes stays; the state
+    # is compared before and after). The guest-dev.sh mode is "inspect".
+    snapshot = mode == "b5"
+    GUEST, PREFIX = NAME, NAME + "-dev"
+    if snapshot:
+        mode = "inspect"
+        import importlib.util
+        spec = importlib.util.spec_from_file_location("guest17", os.path.join(HERE, "10-guest.py"))
+        guest17 = importlib.util.module_from_spec(spec)
+        spec.loader.exec_module(guest17)
+        before = guest17.check_state("vt017-b")
+        GUEST, PREFIX = "vt017-b", "vt017-b-b5"
     rows = lock_crates()
     os.makedirs(OFFER, mode=0o700, exist_ok=True)
     for n, v, _ in rows:
@@ -79,8 +93,8 @@ def main():
             os.unlink(target)
         os.link(os.path.join(STORE, f"{n}-{v}.tar.gz"), target)
     runs = os.path.join(rig.WORK, "runs")
-    number = len([r for r in os.listdir(runs) if r.startswith(NAME + "-dev-")]) + 1
-    run = os.path.join(runs, f"{NAME}-dev-{number}")
+    number = len([r for r in os.listdir(runs) if r.startswith(PREFIX + "-")]) + 1
+    run = os.path.join(runs, f"{PREFIX}-{number}")
     os.makedirs(run, mode=0o700)
     with open(os.path.join(run, "source.tar"), "wb") as f:
         f.write(source_tar())
@@ -100,16 +114,35 @@ def main():
         result["status"] = rig.run_file(g, os.path.join(HERE, "guest-dev.sh"), LIMIT)
         g.power_down()
 
-    guest = rig.Guest(run, os.path.join(rig.WORK, "guests", NAME + ".qcow2"), [])
+    image = os.path.join(run, "transfer.img")
+    transfer.write_archive(image, [("none.txt", b"nothing for the guest\n")])
+    guest = rig.Guest(run, os.path.join(rig.WORK, "guests", GUEST + ".qcow2"),
+                      ["snapshot", "transfer"] if snapshot else ["transfer"])
     if not rig.operate(guest, steps):
         return 1
+    if snapshot and guest17.check_state("vt017-b") != before:
+        rig.fail("the disk state of the guest changed during the run")
+    if mode == "trial" and result["status"] == 0:
+        # the program of the trials, read as data (design rule 2 of the rig)
+        members = dict(transfer.read_archive(image))
+        data = members["vt017-proto-trial"]
+        target = os.path.join(rig.WORK, "vt017-proto-trial")
+        with open(target + ".new", "wb") as f:
+            f.write(data)
+        os.chmod(target + ".new", 0o600)
+        os.replace(target + ".new", target)
+        print(f"program of the trials: {len(data)} bytes, SHA-256 {transfer.sha256(data)}")
     with open(os.path.join(run, "serial.log"), encoding="utf-8", errors="replace") as f:
         text = CONTROL.sub("", ESCAPE.sub("", f.read().replace("\r", "")))
     part = text[text.rindex("=== guest-dev begin"):]
     lines = [f"A development build of the prototype, mode {mode} (VT-017)", "",
              f"Run {os.path.basename(run)}; guest-dev.sh ended with status {result['status']}", ""]
     lines += ["  | " + l for l in part.split("\n") if l.strip()]
-    path = os.path.join(HERE, "evidence", f"dev-{mode}.txt")
+    if snapshot:
+        lines[0] = "Row B-5 for the final source: the means of level 2, in the build host vt017-b from its recorded state (VT-017)"
+        lines[3:3] = ["The guest vt017-b (the build host) was started with snapshot; its recorded disk state is unchanged after the run:"] + \
+                     ["  " + l for l in guest17.check_state("vt017-b")] + [""]
+    path = os.path.join(HERE, "evidence", "row-b5.txt" if snapshot else f"dev-{mode}.txt")
     with open(path + ".new", "w", encoding="utf-8") as f:
         f.write("\n".join(lines) + "\n")
     os.replace(path + ".new", path)

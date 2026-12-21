@@ -1,0 +1,68 @@
+#!/usr/bin/env python3
+"""VT-017, Part 3: the evidence files of the rows of the session, from the stored runs.
+
+usage: python3 -I -B validation/vt-017/70-evidence.py NAME RUN [RUN ...]
+
+NAME is one of: a1 t1 r1 s1 s5 b6. The runs are the names of the directories in the
+work area (runs/RUN), in the order in which they are to appear. For each run the
+evidence holds the files of its results that the test wrote (the log of the test and
+the text that the runner printed), without the status files. Nothing of the host is
+in them: the guard writes its own file, which stays in the work area.
+"""
+
+import os
+import re
+import sys
+
+sys.dont_write_bytecode = True
+WORK = os.environ.get("KULEA_WORK", ".git-exclude/work/phase1")
+HERE = "validation/vt-017"
+TITLES = {
+    "a1": "Row A-1: the accessibility tree of the program, as AT-SPI presents it (the final package)",
+    "t1": "Row T-1: the test through AT-SPI, five runs with the final package, each from the recorded state",
+    "r1": "Row R-1: start and rest of the program on the display without acceleration",
+    "s1": "Row S-1: the search for the sets of unveil(2) and pledge(2)",
+    "s5": "Row S-5: the probes of the fixed design",
+    "b6": "Row B-6: the program on Xvfb with a session bus and the accessibility bus that the test starts",
+}
+# lines that are not kept: the messages of the theme parser, which every run has
+DROP = re.compile(r"Theme parser error")
+
+
+def results(run):
+    base = os.path.join(WORK, "runs", run)
+    names = sorted((n for n in os.listdir(base) if n.startswith("result-")), key=lambda n: int(n.split("-")[1]))
+    out = []
+    for n in names:
+        with open(os.path.join(base, n), errors="replace") as f:
+            text = f.read()
+        if text.strip() in ("0", "1", ""):
+            continue            # the status file of the job
+        out.append((n, text))
+    return out
+
+
+def main():
+    if len(sys.argv) < 3 or sys.argv[1] not in TITLES:
+        print(__doc__, file=sys.stderr)
+        return 2
+    name, runs = sys.argv[1], sys.argv[2:]
+    lines = [TITLES[name], ""]
+    for run in runs:
+        lines.append(f"=== {run}")
+        for n, text in results(run):
+            lines.append(f"--- {n}")
+            for line in text.splitlines():
+                if DROP.search(line) or not line.strip():
+                    continue
+                lines.append("  | " + line.rstrip()[:400])
+        lines.append("")
+    path = os.path.join(HERE, "evidence", f"row-{name}.txt")
+    with open(path, "w") as f:
+        f.write("\n".join(lines) + "\n")
+    print(f"written: {path} ({len(lines)} lines)")
+    return 0
+
+
+if __name__ == "__main__":
+    sys.exit(main())

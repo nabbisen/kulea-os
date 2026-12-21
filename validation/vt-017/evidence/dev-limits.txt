@@ -1,0 +1,120 @@
+A development build of the prototype, mode limits (VT-017)
+
+Run vt017-d-dev-22; guest-dev.sh ended with status 0
+
+  | === guest-dev begin
+  | mode: limits
+  | login.conf of the release, the stanzas of the classes:
+  |   | staff:\
+  |   | 	:datasize-cur=1536M:\
+  |   | 	:datasize-max=infinity:\
+  |   | 	:maxproc-max=512:\
+  |   | 	:maxproc-cur=256:\
+  |   | 	:ignorenologin:\
+  |   | 	:requirehome@:\
+  |   | 	:tc=default:
+  |   | pbuild:\
+  |   | 	:datasize-max=infinity:\
+  |   | 	:datasize-cur=16G:\
+  |   | 	:maxproc-max=1024:\
+  |   | 	:maxproc-cur=512:\
+  |   | 	:stacksize-cur=8M:\
+  |   | 	:priority=5:\
+  |   | 	:tc=default:
+  | --- a: start 1797827994
+  | 1572864
+  | 134217728
+  |     Checking unveil v0.3.2
+  |     Checking pledge v0.4.2
+  |     Checking gio v0.22.6
+  |     Checking cairo-rs v0.22.0
+  |     Checking graphene-rs v0.22.0
+  |     Checking gdk-pixbuf v0.22.0
+  |     Checking pango v0.22.6
+  |     Checking gdk4 v0.11.2
+  |     Checking gsk4 v0.11.1
+  |     Checking gtk4 v0.11.3
+  |     Checking vt017-proto v0.1.0 (/home/tester/dev/prototype)
+  |     Finished `dev` profile [unoptimized + debuginfo] target(s) in 53.65s
+  | --- a: end 1797828048
+  | samples of rustc processes: 30 (pid, vsz KB, data size KB, rss KB, crate)
+  | the highest data size per crate (the 6 highest, KB):
+  |   | 24769 1482124 1482068 1473444 gtk4
+  |   | 86906 728508 728456 758388 gio
+  |   | 81962 325700 325648 377240 glib
+  |   | 67298 253300 253248 307396 syn
+  |   | 75763 188144 188092 254160 gdk4
+  |   | 48867 119424 119372 173376 winnow
+  | --- a2: start 1797828048
+  | 1572864
+  | 134217728
+  |     Checking pledge v0.4.2
+  |     Checking unveil v0.3.2
+  |     Checking gio v0.22.6
+  |     Checking cairo-rs v0.22.0
+  |     Checking graphene-rs v0.22.0
+  |     Checking pango v0.22.6
+  |     Checking gdk-pixbuf v0.22.0
+  |     Checking gdk4 v0.11.2
+  |     Checking gsk4 v0.11.1
+  |     Checking gtk4 v0.11.3
+  |     Checking vt017-proto v0.1.0 (/home/tester/dev/prototype)
+  |     Finished `dev` profile [unoptimized] target(s) in 1m 10s
+  | --- a2: end 1797828119
+  | samples of rustc processes: 36 (pid, vsz KB, data size KB, rss KB, crate)
+  | the highest data size per crate (the 6 highest, KB):
+  |   | 69697 1526060 1526008 1509936 gtk4
+  |   | 4360 733900 733848 766412 gio
+  |   | 9664 453480 453428 504748 glib
+  |   | 71974 243148 243096 312044 gdk4
+  |   | 92601 198120 198068 259900 syn
+  |   | 93314 185972 185920 247864 glib_macros
+  | --- b: start 1797828119
+  | 16777216
+  | 16777216
+  |     Checking unveil v0.3.2
+  |     Checking pledge v0.4.2
+  |     Checking gio v0.22.6
+  |     Checking cairo-rs v0.22.0
+  |     Checking graphene-rs v0.22.0
+  |     Checking pango v0.22.6
+  |     Checking gdk-pixbuf v0.22.0
+  |     Checking gdk4 v0.11.2
+  |     Checking gsk4 v0.11.1
+  |     Checking gtk4 v0.11.3
+  |     Checking vt017-proto v0.1.0 (/home/tester/dev/prototype)
+  |     Finished `dev` profile [unoptimized + debuginfo] target(s) in 1m 05s
+  | --- b: end 1797828185
+  | samples of rustc processes: 37 (pid, vsz KB, data size KB, rss KB, crate)
+  | the highest data size per crate (the 6 highest, KB):
+  |   | 66824 1467984 1467932 1461672 gtk4
+  |   | 32330 666904 666852 705700 gio
+  |   | 96431 302016 301964 361072 glib
+  |   | 90619 256832 256780 325168 gdk4
+  |   | 82498 245628 245576 303704 syn
+  |   | 31659 222768 222720 285508 glib_macros
+  | --- c: start 1797828187
+  | 16777216
+  | 134217728
+  |     Checking unveil v0.3.2
+  |     Checking pledge v0.4.2
+  |     Checking gio v0.22.6
+  |     Checking cairo-rs v0.22.0
+  |     Checking graphene-rs v0.22.0
+  |     Checking pango v0.22.6
+  |     Checking gdk-pixbuf v0.22.0
+  |     Checking gdk4 v0.11.2
+  |     Checking gsk4 v0.11.1
+  |     Checking gtk4 v0.11.3
+  |     Checking vt017-proto v0.1.0 (/home/tester/dev/prototype)
+  |     Finished `dev` profile [unoptimized + debuginfo] target(s) in 51.04s
+  | --- c: end 1797828238
+  | samples of rustc processes: 28 (pid, vsz KB, data size KB, rss KB, crate)
+  | the highest data size per crate (the 6 highest, KB):
+  |   | 72936 1548348 1548296 1526068 gtk4
+  |   | 69836 669220 669168 706724 gio
+  |   | 59422 326028 325972 379784 glib
+  |   | 30336 262788 262736 331628 gdk4
+  |   | 75977 235956 235908 297152 syn
+  |   | 36819 152292 152240 207836 glib_macros
+  | === guest-dev end 0

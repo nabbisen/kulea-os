@@ -1,0 +1,182 @@
+Row B-6: the program on Xvfb with a session bus and the accessibility bus that the test starts
+
+=== vt017-g-b6-p-1
+--- result-2
+  | head: unknown option -- c
+  | usage: head [-count | -n count] [file ...]
+  | user: tester, tty: , HOME /home/tester
+  | DISPLAY at the start: ''; DBUS_SESSION_BUS_ADDRESS: ''; XDG_RUNTIME_DIR: ''
+  | program: /usr/local/bin/vt017-proto b81dc0f89fd879c59a7ff6d50229e717db17a6acdd7239f8b74ac50296b13b97
+  | session bus: unix:path=/tmp/dbus-GDaJlr61zd,guid=8b4a3945e938db3ff937c5c46b28f178
+  | Xvfb started: process 68685, display :99, screen 1366x768x24, socket srwxrwxrwx  1 tester  wheel  0 Dec 21 09:29 /tmp/.X11-unix/X
+  | dbus-daemon[60433]: [session uid=1000 pid=60433] Activating service name='org.a11y.Bus' requested by ':1.0' (uid=1000 pid=37231 comm="dbus-send --session --print-reply --dest=org.a11y.")
+  | dbus-daemon[60433]: [session uid=1000 pid=60433] Successfully activated service 'org.a11y.Bus'
+  | at-spi-bus-launcher started: process 7965; org.a11y.Bus answers after 0 s
+  | address of the accessibility bus:    string "unix:path=/tmp/vt017-b6-run.C7gp8s/at-spi/bus,guid=5fd1cb992fad432c9422b57b6b28f179"
+  | --- processes of the test
+  |  3533 timeout 300 dbus-run-session -- sh /tmp/vt017-b6-bin/inner.sh /home/teste
+  | 24611 dbus-run-session -- sh /tmp/vt017-b6-bin/inner.sh /home/tester/.rig/out /
+  | 60433 dbus-daemon --nofork --print-address 5 --session
+  | 68685 Xvfb :99 -screen 0 1366x768x24 -nolisten tcp
+  | 68461 /usr/local/libexec/at-spi-bus-launcher
+  | 35956 /usr/local/bin/dbus-daemon --config-file=/usr/local/share/defaults/at-spi
+  | dbus-daemon[35956]: Activating service name='org.a11y.atspi.Registry' requested by ':1.0' (uid=1000 pid=35052 comm="python3 /home/tester/.rig/in/t-vt017.py tree /home")
+  | dbus-daemon[35956]: Successfully activated service 'org.a11y.atspi.Registry'
+  | SpiRegistry daemon is running with well-known name - org.a11y.atspi.Registry
+  | t-vt017.py status 1
+  | dbus-run-session status 0
+--- result-4
+  | (process:84433): Gtk-WARNING **: 09:29:30.045: Locale not supported by C library.
+  | 	Using the fallback 'C' locale.
+  | (vt017-proto:84433): Gtk-WARNING **: 09:29:30.210: Unable to acquire session bus: Could not connect: No such file or directory
+--- result-6
+  | 09:29:29 started /usr/local/bin/vt017-proto, process 84433, environment [('GSK_RENDERER', 'cairo'), ('VT017_ONLY', 'none')]
+  | 09:30:30 not found within 60 s: application vt017-proto
+  | 09:30:30 applications in the accessibility tree:
+  | 09:30:30 STOP at the first anomaly: not found: application vt017-proto
+  | 09:30:30 the program ended with status -15
+
+=== vt017-g-b6-p-env-1
+--- result-2
+  | user: tester, tty: not a tty, HOME /home/tester
+  | DISPLAY at the start: ''; DBUS_SESSION_BUS_ADDRESS: ''; XDG_RUNTIME_DIR: ''
+  | program: /usr/local/bin/vt017-proto b81dc0f89fd879c59a7ff6d50229e717db17a6acdd7239f8b74ac50296b13b97
+  | session bus: unix:path=/tmp/dbus-WJWAoI27F3,guid=f6c2de33dbb0738cac37efe16b28f24a
+  | Xvfb started: process 88532, display :99, screen 1366x768x24, socket srwxrwxrwx  1 tester  wheel  0 Dec 21 09:32 /tmp/.X11-unix/X
+  | dbus-daemon[443]: [session uid=1000 pid=443] Activating service name='org.a11y.Bus' requested by ':1.0' (uid=1000 pid=79104 comm="dbus-send --session --print-reply --dest=org.a11y.")
+  | dbus-daemon[443]: [session uid=1000 pid=443] Successfully activated service 'org.a11y.Bus'
+  | at-spi-bus-launcher started: process 24828; org.a11y.Bus answers after 0 s
+  | address of the accessibility bus:    string "unix:path=/tmp/vt017-b6-run.xYzUDs/at-spi/bus,guid=335d21164fde73d22e0060b76b28f24b"
+  | property AT_SPI_BUS of the root window of Xvfb: AT_SPI_BUS:  no such atom on any window.
+  | the test tells the program where the bus is: AT_SPI_BUS_ADDRESS=unix:path=/tmp/vt017-b6-run.xYzUDs/at-spi/bus,guid=335d21164fde73d22e0060b76b28f24b
+  | --- processes of the test
+  | 37606 timeout 300 dbus-run-session -- sh /tmp/vt017-b6-bin/inner.sh /home/teste
+  | 43212 dbus-run-session -- sh /tmp/vt017-b6-bin/inner.sh /home/tester/.rig/out /
+  |   443 dbus-daemon --nofork --print-address 5 --session
+  | 88532 Xvfb :99 -screen 0 1366x768x24 -nolisten tcp
+  | 23157 /usr/local/libexec/at-spi-bus-launcher
+  | 23743 /usr/local/bin/dbus-daemon --config-file=/usr/local/share/defaults/at-spi
+  | dbus-daemon[23743]: Activating service name='org.a11y.atspi.Registry' requested by ':1.0' (uid=1000 pid=44803 comm="python3 /home/tester/.rig/in/t-vt017.py tree /home")
+  | dbus-daemon[23743]: Successfully activated service 'org.a11y.atspi.Registry'
+  | SpiRegistry daemon is running with well-known name - org.a11y.atspi.Registry
+  | t-vt017.py status 0
+  | dbus-run-session status 0
+--- result-4
+  | (process:20937): Gtk-WARNING **: 09:32:59.559: Locale not supported by C library.
+  | 	Using the fallback 'C' locale.
+--- result-6
+  | 09:32:59 started /usr/local/bin/vt017-proto, process 20937, environment [('GSK_RENDERER', 'cairo'), ('VT017_ONLY', 'none')]
+  | 09:33:00 the window is in the tree after 1.1 s
+  | 09:33:03 === 1. the window
+  | 09:33:03 application name='vt017-proto' states=[] interfaces=[] actions=[]
+  | 09:33:03   frame name='VT-017 prototype' states=['active', 'sensitive', 'showing', 'visible'] interfaces=['Action', 'Component'] actions=['window.close', 'window.minimize', 'window.toggle-maximized', 'default.activate']
+  | 09:33:03     panel name='' states=['sensitive', 'showing', 'vertical', 'visible'] interfaces=['Action', 'Component'] actions=[]
+  | 09:33:03       text name='Text' states=['editable', 'focusable', 'focused', 'has-popup', 'sensitive', 'showing', 'visible'] interfaces=['Action', 'Component', 'Text', 'EditableText'] actions=['activate']
+  | 09:33:03       combo box name='Note 1' states=['expandable', 'has-popup', 'sensitive', 'showing', 'visible'] interfaces=['Action', 'Component'] actions=[]
+  | 09:33:03         toggle button name='Note 1' states=['focusable', 'sensitive', 'showing', 'visible'] interfaces=['Action', 'Component'] actions=['click']
+  | 09:33:03           panel name='' states=['horizontal', 'sensitive', 'showing', 'visible'] interfaces=['Action', 'Component'] actions=[]
+  | 09:33:03             panel name='' states=['sensitive', 'showing', 'visible'] interfaces=['Action', 'Component'] actions=[]
+  | 09:33:03               panel name='' states=['sensitive', 'showing', 'visible'] interfaces=['Component'] actions=[]
+  | 09:33:03                 panel name='' states=['focusable', 'selectable', 'sensitive', 'showing', 'visible'] interfaces=['Action', 'Component'] actions=['listitem.scroll-to']
+  | 09:33:03                   panel name='' states=['horizontal', 'sensitive', 'showing', 'visible'] interfaces=['Action', 'Component'] actions=[]
+  | 09:33:03                     label name='Note 1' states=['sensitive', 'showing', 'visible'] interfaces=['Action', 'Component', 'Text', 'Hypertext'] actions=['clipboard.copy', 'selection.delete', 'clipboard.paste', 'link.open', 'clipboard.cut', 'link.copy', 'menu.popup', 'selection.select-all']
+  | 09:33:03       check box name='Append to the file' states=['checkable', 'focusable', 'sensitive', 'showing', 'visible'] interfaces=['Action', 'Component'] actions=[]
+  | 09:33:03         panel name='' states=['sensitive', 'showing', 'visible'] interfaces=['Action', 'Component'] actions=[]
+  | 09:33:03         label name='Append to the file' states=['sensitive', 'showing', 'visible'] interfaces=['Action', 'Component', 'Text', 'Hypertext'] actions=['clipboard.copy', 'selection.delete', 'clipboard.paste', 'link.open', 'clipboard.cut', 'link.copy', 'menu.popup', 'selection.select-all']
+  | 09:33:03       panel name='' states=['horizontal', 'sensitive', 'showing', 'visible'] interfaces=['Action', 'Component'] actions=[]
+  | 09:33:05         button name='Save' states=['focusable', 'sensitive', 'showing', 'visible'] interfaces=['Action', 'Component'] actions=['click']
+  | 09:33:05           label name='Save' states=['sensitive', 'showing', 'visible'] interfaces=['Action', 'Component', 'Text', 'Hypertext'] actions=['clipboard.copy', 'selection.delete', 'clipboard.paste', 'link.open', 'clipboard.cut', 'link.copy', 'menu.popup', 'selection.select-all']
+  | 09:33:05         button name='Clear' states=['focusable', 'sensitive', 'showing', 'visible'] interfaces=['Action', 'Component'] actions=['click']
+  | 09:33:05           label name='Clear' states=['sensitive', 'showing', 'visible'] interfaces=['Action', 'Component', 'Text', 'Hypertext'] actions=['clipboard.copy', 'selection.delete', 'clipboard.paste', 'link.open', 'clipboard.cut', 'link.copy', 'menu.popup', 'selection.select-all']
+  | 09:33:06       status bar name='Ready' states=['sensitive', 'showing', 'visible'] interfaces=['Action', 'Component', 'Text', 'Hypertext'] actions=['clipboard.copy', 'selection.delete', 'clipboard.paste', 'link.open', 'clipboard.cut', 'link.copy', 'menu.popup', 'selection.select-all']
+  | 09:33:06 ok: the text field is in the tree
+  | 09:33:06 === summary of the controls: role, name that the program gives, name in the tree
+  | 09:33:06 summary: text field: role 'text', given 'Text', name in the tree 'Text': the same
+  | 09:33:06 summary: check box: role 'check box', given 'Append to the file', name in the tree 'Append to the file': the same
+  | 09:33:06 summary: button: role 'button', given 'Save', name in the tree 'Save': the same
+  | 09:33:06 summary: button: role 'button', given 'Clear', name in the tree 'Clear': the same
+  | 09:33:06 summary: drop-down: role 'combo box', given 'File', name in the tree 'Note 1': DIFFERENT
+  | 09:33:06 summary: status line: role 'status bar', given 'Ready', name in the tree 'Ready': the same
+  | 09:33:06 ok: Clear offers actions ['click']
+  | 09:33:06 performed 'click' of Clear
+  | 09:33:06 ok: the dialog is in the tree
+  | 09:33:07 === 2. the dialog of Clear (the application, with the window and the dialog)
+  | 09:33:07 application name='vt017-proto' states=[] interfaces=[] actions=[]
+  | 09:33:07   frame name='VT-017 prototype' states=['sensitive', 'showing', 'visible'] interfaces=['Action', 'Component'] actions=['window.close', 'window.minimize', 'window.toggle-maximized', 'default.activate']
+  | 09:33:07     panel name='' states=['sensitive', 'showing', 'vertical', 'visible'] interfaces=['Action', 'Component'] actions=[]
+  | 09:33:07       text name='Text' states=['editable', 'focusable', 'has-popup', 'sensitive', 'showing', 'visible'] interfaces=['Action', 'Component', 'Text', 'EditableText'] actions=['activate']
+  | 09:33:07       combo box name='Note 1' states=['expandable', 'has-popup', 'sensitive', 'showing', 'visible'] interfaces=['Action', 'Component'] actions=[]
+  | 09:33:07         toggle button name='Note 1' states=['focusable', 'sensitive', 'showing', 'visible'] interfaces=['Action', 'Component'] actions=['click']
+  | 09:33:07           panel name='' states=['horizontal', 'sensitive', 'showing', 'visible'] interfaces=['Action', 'Component'] actions=[]
+  | 09:33:07             panel name='' states=['sensitive', 'showing', 'visible'] interfaces=['Action', 'Component'] actions=[]
+  | 09:33:07               panel name='' states=['sensitive', 'showing', 'visible'] interfaces=['Component'] actions=[]
+  | 09:33:07                 panel name='' states=['focusable', 'selectable', 'sensitive', 'showing', 'visible'] interfaces=['Action', 'Component'] actions=['listitem.scroll-to']
+  | 09:33:07                   panel name='' states=['horizontal', 'sensitive', 'showing', 'visible'] interfaces=['Action', 'Component'] actions=[]
+  | 09:33:07                     label name='Note 1' states=['sensitive', 'showing', 'visible'] interfaces=['Action', 'Component', 'Text', 'Hypertext'] actions=['clipboard.copy', 'selection.delete', 'clipboard.paste', 'link.open', 'clipboard.cut', 'link.copy', 'menu.popup', 'selection.select-all']
+  | 09:33:07       check box name='Append to the file' states=['checkable', 'focusable', 'sensitive', 'showing', 'visible'] interfaces=['Action', 'Component'] actions=[]
+  | 09:33:07         panel name='' states=['sensitive', 'showing', 'visible'] interfaces=['Action', 'Component'] actions=[]
+  | 09:33:07         label name='Append to the file' states=['sensitive', 'showing', 'visible'] interfaces=['Action', 'Component', 'Text', 'Hypertext'] actions=['clipboard.copy', 'selection.delete', 'clipboard.paste', 'link.open', 'clipboard.cut', 'link.copy', 'menu.popup', 'selection.select-all']
+  | 09:33:07       panel name='' states=['horizontal', 'sensitive', 'showing', 'visible'] interfaces=['Action', 'Component'] actions=[]
+  | 09:33:07         button name='Save' states=['focusable', 'sensitive', 'showing', 'visible'] interfaces=['Action', 'Component'] actions=['click']
+  | 09:33:07           label name='Save' states=['sensitive', 'showing', 'visible'] interfaces=['Action', 'Component', 'Text', 'Hypertext'] actions=['clipboard.copy', 'selection.delete', 'clipboard.paste', 'link.open', 'clipboard.cut', 'link.copy', 'menu.popup', 'selection.select-all']
+  | 09:33:07         button name='Clear' states=['focusable', 'sensitive', 'showing', 'visible'] interfaces=['Action', 'Component'] actions=['click']
+  | 09:33:07           label name='Clear' states=['sensitive', 'showing', 'visible'] interfaces=['Action', 'Component', 'Text', 'Hypertext'] actions=['clipboard.copy', 'selection.delete', 'clipboard.paste', 'link.open', 'clipboard.cut', 'link.copy', 'menu.popup', 'selection.select-all']
+  | 09:33:07       status bar name='Ready' states=['sensitive', 'showing', 'visible'] interfaces=['Action', 'Component', 'Text', 'Hypertext'] actions=['clipboard.copy', 'selection.delete', 'clipboard.paste', 'link.open', 'clipboard.cut', 'link.copy', 'menu.popup', 'selection.select-all']
+  | 09:33:07   dialog name='' states=['active', 'modal', 'sensitive', 'showing', 'visible'] interfaces=['Action', 'Component'] actions=['window.close', 'default.activate']
+  | 09:33:07     panel name='' states=['sensitive', 'showing', 'vertical', 'visible'] interfaces=['Action', 'Component'] actions=[]
+  | 09:33:07       panel name='' states=['sensitive', 'showing', 'vertical', 'visible'] interfaces=['Action', 'Component'] actions=[]
+  | 09:33:07         panel name='' states=['horizontal', 'sensitive', 'showing', 'visible'] interfaces=['Action', 'Component'] actions=[]
+  | 09:33:07           panel name='' states=['sensitive', 'showing', 'vertical', 'visible'] interfaces=['Action', 'Component'] actions=[]
+  | 09:33:07             label name='Clear the text?' states=['sensitive', 'showing', 'visible'] interfaces=['Action', 'Component', 'Text', 'Hypertext'] actions=['clipboard.copy', 'selection.delete', 'clipboard.paste', 'link.open', 'clipboard.cut', 'link.copy', 'menu.popup', 'selection.select-all']
+  | 09:33:07             label name='The text in the field is removed. The saved files stay.' states=['sensitive', 'showing', 'visible'] interfaces=['Action', 'Component', 'Text', 'Hypertext'] actions=['clipboard.copy', 'selection.delete', 'clipboard.paste', 'link.open', 'clipboard.cut', 'link.copy', 'menu.popup', 'selection.select-all']
+  | 09:33:07       panel name='' states=['horizontal', 'sensitive', 'showing', 'visible'] interfaces=['Action', 'Component'] actions=[]
+  | 09:33:07         panel name='' states=['horizontal', 'sensitive', 'showing', 'visible'] interfaces=['Action', 'Component'] actions=[]
+  | 09:33:07           button name='Cancel' states=['focusable', 'focused', 'sensitive', 'showing', 'visible'] interfaces=['Action', 'Component'] actions=['click']
+  | 09:33:07             label name='Cancel' states=['sensitive', 'showing', 'visible'] interfaces=['Action', 'Component', 'Text', 'Hypertext'] actions=['clipboard.copy', 'selection.delete', 'clipboard.paste', 'link.open', 'clipboard.cut', 'link.copy', 'menu.popup', 'selection.select-all']
+  | 09:33:07           button name='Clear' states=['focusable', 'sensitive', 'showing', 'visible'] interfaces=['Action', 'Component'] actions=['click']
+  | 09:33:07             label name='Clear' states=['sensitive', 'showing', 'visible'] interfaces=['Action', 'Component', 'Text', 'Hypertext'] actions=['clipboard.copy', 'selection.delete', 'clipboard.paste', 'link.open', 'clipboard.cut', 'link.copy', 'menu.popup', 'selection.select-all']
+  | 09:33:07 summary: dialog: role 'dialog', name in the tree '', states ['active', 'modal', 'sensitive', 'showing', 'visible']
+  | 09:33:07 ok: Cancel of the dialog offers actions ['click']
+  | 09:33:07 performed 'click' of Cancel of the dialog
+  | 09:33:07 ok: the dialog is gone
+  | 09:33:07 ok: the toggle button of the drop-down offers actions ['click']
+  | 09:33:07 performed 'click' of the toggle button of the drop-down
+  | 09:33:08 ok: the list is in the tree
+  | 09:33:09 === 3. the window with the open list of the drop-down
+  | 09:33:09 application name='vt017-proto' states=[] interfaces=[] actions=[]
+  | 09:33:09   frame name='VT-017 prototype' states=['active', 'sensitive', 'showing', 'visible'] interfaces=['Action', 'Component'] actions=['window.close', 'window.minimize', 'window.toggle-maximized', 'default.activate']
+  | 09:33:09     panel name='' states=['sensitive', 'showing', 'vertical', 'visible'] interfaces=['Action', 'Component'] actions=[]
+  | 09:33:09       text name='Text' states=['editable', 'focusable', 'has-popup', 'sensitive', 'showing', 'visible'] interfaces=['Action', 'Component', 'Text', 'EditableText'] actions=['activate']
+  | 09:33:09       combo box name='Note 1' states=['expandable', 'expanded', 'has-popup', 'sensitive', 'showing', 'visible'] interfaces=['Action', 'Component'] actions=[]
+  | 09:33:09         toggle button name='Note 1' states=['focusable', 'pressed', 'sensitive', 'showing', 'visible'] interfaces=['Action', 'Component'] actions=['click']
+  | 09:33:09           panel name='' states=['horizontal', 'sensitive', 'showing', 'visible'] interfaces=['Action', 'Component'] actions=[]
+  | 09:33:09             panel name='' states=['sensitive', 'showing', 'visible'] interfaces=['Action', 'Component'] actions=[]
+  | 09:33:09               panel name='' states=['sensitive', 'showing', 'visible'] interfaces=['Component'] actions=[]
+  | 09:33:09                 panel name='' states=['focusable', 'selectable', 'sensitive', 'showing', 'visible'] interfaces=['Action', 'Component'] actions=['listitem.scroll-to']
+  | 09:33:09                   panel name='' states=['horizontal', 'sensitive', 'showing', 'visible'] interfaces=['Action', 'Component'] actions=[]
+  | 09:33:09                     label name='Note 1' states=['sensitive', 'showing', 'visible'] interfaces=['Action', 'Component', 'Text', 'Hypertext'] actions=['clipboard.copy', 'selection.delete', 'clipboard.paste', 'link.open', 'clipboard.cut', 'link.copy', 'menu.popup', 'selection.select-all']
+  | 09:33:09         list box name='' states=['sensitive', 'showing', 'visible'] interfaces=['Action', 'Component'] actions=['default.activate']
+  | 09:33:09           panel name='' states=['sensitive', 'showing', 'visible'] interfaces=['Action', 'Component'] actions=[]
+  | 09:33:09             panel name='' states=['sensitive', 'showing', 'vertical', 'visible'] interfaces=['Action', 'Component'] actions=[]
+  | 09:33:09               scroll pane name='' states=['focusable', 'sensitive', 'showing', 'visible'] interfaces=['Action', 'Component'] actions=[]
+  | 09:33:09                 list name='' states=['focusable', 'sensitive', 'showing', 'visible'] interfaces=['Action', 'Component', 'Selection'] actions=['list.unselect-all', 'list.select-all']
+  | 09:33:09                   list item name='' states=['focusable', 'focused', 'selectable', 'selected', 'sensitive', 'showing', 'visible'] interfaces=['Action', 'Component'] actions=['listitem.scroll-to']
+  | 09:33:09                     panel name='' states=['horizontal', 'sensitive', 'showing', 'visible'] interfaces=['Action', 'Component'] actions=[]
+  | 09:33:09                       label name='Note 1' states=['sensitive', 'showing', 'visible'] interfaces=['Action', 'Component', 'Text', 'Hypertext'] actions=['clipboard.copy', 'selection.delete', 'clipboard.paste', 'link.open', 'clipboard.cut', 'link.copy', 'menu.popup', 'selection.select-all']
+  | 09:33:09                   list item name='' states=['focusable', 'selectable', 'sensitive', 'showing', 'visible'] interfaces=['Action', 'Component'] actions=['listitem.scroll-to']
+  | 09:33:09                     panel name='' states=['horizontal', 'sensitive', 'showing', 'visible'] interfaces=['Action', 'Component'] actions=[]
+  | 09:33:09                       label name='Note 2' states=['sensitive', 'showing', 'visible'] interfaces=['Action', 'Component', 'Text', 'Hypertext'] actions=['clipboard.copy', 'selection.delete', 'clipboard.paste', 'link.open', 'clipboard.cut', 'link.copy', 'menu.popup', 'selection.select-all']
+  | 09:33:09                   list item name='' states=['focusable', 'selectable', 'sensitive', 'showing', 'visible'] interfaces=['Action', 'Component'] actions=['listitem.scroll-to']
+  | 09:33:09                     panel name='' states=['horizontal', 'sensitive', 'showing', 'visible'] interfaces=['Action', 'Component'] actions=[]
+  | 09:33:09                       label name='Note 3' states=['sensitive', 'showing', 'visible'] interfaces=['Action', 'Component', 'Text', 'Hypertext'] actions=['clipboard.copy', 'selection.delete', 'clipboard.paste', 'link.open', 'clipboard.cut', 'link.copy', 'menu.popup', 'selection.select-all']
+  | 09:33:09       check box name='Append to the file' states=['checkable', 'focusable', 'sensitive', 'showing', 'visible'] interfaces=['Action', 'Component'] actions=[]
+  | 09:33:09         panel name='' states=['sensitive', 'showing', 'visible'] interfaces=['Action', 'Component'] actions=[]
+  | 09:33:09         label name='Append to the file' states=['sensitive', 'showing', 'visible'] interfaces=['Action', 'Component', 'Text', 'Hypertext'] actions=['clipboard.copy', 'selection.delete', 'clipboard.paste', 'link.open', 'clipboard.cut', 'link.copy', 'menu.popup', 'selection.select-all']
+  | 09:33:09       panel name='' states=['horizontal', 'sensitive', 'showing', 'visible'] interfaces=['Action', 'Component'] actions=[]
+  | 09:33:09         button name='Save' states=['focusable', 'sensitive', 'showing', 'visible'] interfaces=['Action', 'Component'] actions=['click']
+  | 09:33:09           label name='Save' states=['sensitive', 'showing', 'visible'] interfaces=['Action', 'Component', 'Text', 'Hypertext'] actions=['clipboard.copy', 'selection.delete', 'clipboard.paste', 'link.open', 'clipboard.cut', 'link.copy', 'menu.popup', 'selection.select-all']
+  | 09:33:09         button name='Clear' states=['focusable', 'sensitive', 'showing', 'visible'] interfaces=['Action', 'Component'] actions=['click']
+  | 09:33:09           label name='Clear' states=['sensitive', 'showing', 'visible'] interfaces=['Action', 'Component', 'Text', 'Hypertext'] actions=['clipboard.copy', 'selection.delete', 'clipboard.paste', 'link.open', 'clipboard.cut', 'link.copy', 'menu.popup', 'selection.select-all']
+  | 09:33:09       status bar name='Ready' states=['sensitive', 'showing', 'visible'] interfaces=['Action', 'Component', 'Text', 'Hypertext'] actions=['clipboard.copy', 'selection.delete', 'clipboard.paste', 'link.open', 'clipboard.cut', 'link.copy', 'menu.popup', 'selection.select-all']
+  | 09:33:09 the program ended with status -15
+

@@ -1,17 +1,17 @@
 A development build of the prototype, mode inspect (VT-017)
 
-Run vt017-d-dev-14; guest-dev.sh ended with status 0
+Run vt017-d-dev-29; guest-dev.sh ended with status 0
 
   | === guest-dev begin
   | mode: inspect
-  | start 1797809803
-  | ksh: ulimit: -d exceeds allowable limit
+  | mode: inspect
+  | start 1797846232
   |    Compiling vt017-proto v0.1.0 (/home/tester/dev/prototype)
-  |     Finished `release` profile [optimized] target(s) in 2.06s
-  | end 1797809805
+  |     Finished `release` profile [optimized] target(s) in 2.59s
+  | end 1797846234
   | cargo status: 0
-  | -rwxr-xr-x  2 tester  tester  954624 Dec 20 23:36 /home/tester/dev/target/release/vt017-proto
-  | Xvfb: 76781 Xvfb 
+  | -rwxr-xr-x  2 tester  tester  963552 Dec 21 09:43 /home/tester/dev/target/release/vt017-proto
+  | Xvfb: 48158 Xvfb 
   | === inspect 100 420 100
   | inspect: program text 100 %, window asked 420 px, status 100 %
   | widget 0   GtkApplicationWindow   css window role Window     at     0     0 size  420 x  190 focusable false 
