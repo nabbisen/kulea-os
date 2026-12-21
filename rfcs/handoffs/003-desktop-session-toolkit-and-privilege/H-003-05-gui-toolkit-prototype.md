@@ -212,4 +212,3 @@ It runs in the session guest, without a sign-in at the sign-in screen, from a re
 1. Acceptance criterion 3: the crate list of B-1 is the lock file. The record states which crates of it are compiled.
 2. The package `noto-cjk` is added to the session guest before the rows I, so that a person can judge the captures of the candidate window.
 3. V-2 also states the theme that GTK 4 used, and the contrast values that the means of B-5 reads under the default and the high contrast theme.
-
