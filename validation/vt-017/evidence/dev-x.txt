@@ -1,0 +1,18 @@
+A development build of the prototype, mode x (VT-017)
+
+Run vt017-d-dev-7; guest-dev.sh ended with status 0
+
+  | === guest-dev begin
+  | mode: x
+  | X programs in /usr/X11R6/bin:
+  |   | X
+  |   | Xephyr
+  |   | Xnest
+  |   | Xorg
+  |   | Xvfb
+  | Xvfb, Xephyr, Xnest, Xorg: /usr/X11R6/bin/Xephyr /usr/X11R6/bin/Xnest /usr/X11R6/bin/Xorg /usr/X11R6/bin/Xvfb 
+  | sets of X: 
+  | packages with xvfb, xserver, atspi, at-spi: 
+  | gtk4 backends: ls: /usr/local/lib/gtk-4.0: No such file or directory 
+  | wayland x11
+  | === guest-dev end 0

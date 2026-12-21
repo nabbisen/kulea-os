@@ -51,6 +51,8 @@ GUESTS = os.path.join(rig.WORK, "guests")
 KINDS = {
     "vt017-b": ("vt032-build", None, "console"),
     "vt017-g": ("vt015-d", "vt032-g", "agent"),
+    # a scratch guest for the development builds of 25-dev.py: no row runs on it
+    "vt017-d": ("vt017-b", "vt032-build", "console"),
 }
 PERSIST = ("packages",)
 # stage: (file run in the guest, longest time of one round in seconds)

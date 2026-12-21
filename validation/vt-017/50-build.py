@@ -165,7 +165,8 @@ def evidence(name, mode):
             lines += ["", "Durations of the steps in seconds: from the line RIGSTEP of the step to the",
                       "line of the next one. Guest: the clock of the guest. Rig: the time of the rig,",
                       "noted when the rig read the line (every second), without the pauses of the guard."]
-            lines += ["  " + l for l in f.read().split("\n") if l]
+            # The fourth column, the pauses of the guard, stays in the work area.
+            lines += ["  " + "\t".join(l.split("\t")[:3]) for l in f.read().split("\n") if l]
     kinds = {}
     for r in requests:
         status, _, path = r.partition(" ")

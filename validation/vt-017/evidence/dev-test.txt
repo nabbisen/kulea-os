@@ -1,0 +1,28 @@
+A development build of the prototype, mode test (VT-017)
+
+Run vt017-d-dev-16; guest-dev.sh ended with status 0
+
+  | === guest-dev begin
+  | mode: test
+  | start 1797810266
+  | ksh: ulimit: -d exceeds allowable limit
+  |    Compiling vt017-proto v0.1.0 (/home/tester/dev/prototype)
+  |     Finished `test` profile [unoptimized] target(s) in 1.39s
+  |      Running unittests src/main.rs (/home/tester/dev/target/debug/deps/vt017_proto-73ebc9f68d6425c5)
+  | running 12 tests
+  | test core::tests::clear_removes_the_text_and_keeps_the_choices ... ok
+  | test core::tests::data_dir_prefers_the_data_home ... ok
+  | test core::tests::data_dir_refuses_empty_and_relative_values ... ok
+  | test core::tests::every_entry_has_its_own_file ... ok
+  | test core::tests::messages_name_the_bytes_and_the_file ... ok
+  | test core::tests::probes_are_parsed_by_name ... ok
+  | test core::tests::save_refuses_an_entry_that_does_not_exist ... ok
+  | test core::tests::save_reports_a_missing_directory ... ok
+  | test core::tests::save_replaces_and_appends ... ok
+  | test core::tests::save_writes_the_text_exactly_in_utf8 ... ok
+  | test core::tests::the_final_paths_are_absolute_and_narrow ... ok
+  | test core::tests::the_final_sets_hold_no_promise_for_a_process_or_a_network ... ok
+  | test result: ok. 12 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+  | end 1797810267
+  | cargo status: 0
+  | === guest-dev end 0

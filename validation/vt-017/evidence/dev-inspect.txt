@@ -1,0 +1,440 @@
+A development build of the prototype, mode inspect (VT-017)
+
+Run vt017-d-dev-14; guest-dev.sh ended with status 0
+
+  | === guest-dev begin
+  | mode: inspect
+  | start 1797809803
+  | ksh: ulimit: -d exceeds allowable limit
+  |    Compiling vt017-proto v0.1.0 (/home/tester/dev/prototype)
+  |     Finished `release` profile [optimized] target(s) in 2.06s
+  | end 1797809805
+  | cargo status: 0
+  | -rwxr-xr-x  2 tester  tester  954624 Dec 20 23:36 /home/tester/dev/target/release/vt017-proto
+  | Xvfb: 76781 Xvfb 
+  | === inspect 100 420 100
+  | inspect: program text 100 %, window asked 420 px, status 100 %
+  | widget 0   GtkApplicationWindow   css window role Window     at     0     0 size  420 x  190 focusable false 
+  | widget 1   GtkBox                 css box role Generic    at    12    12 size  396 x  166 focusable false 
+  | widget 2   GtkEntry               css entry role TextBox    at    12    12 size  396 x   34 focusable false 
+  | widget 3   GtkText                css text role None       at    21    13 size  378 x   32 focusable true 
+  | widget 2   GtkDropDown            css dropdown role ComboBox   at    12    52 size  396 x   34 focusable false 
+  | widget 3   GtkToggleButton        css button role ToggleButton at    12    52 size  396 x   34 focusable true label None
+  | widget 4   GtkBox                 css box role Generic    at    22    57 size  376 x   24 focusable false 
+  | widget 5   GtkStack               css stack role Generic    at    22    57 size  354 x   24 focusable false 
+  | widget 6   GtkListItemWidget      css row role Generic    at    22    57 size  354 x   24 focusable true 
+  | widget 7   GtkBox                 css box role Generic    at    22    57 size  354 x   24 focusable false 
+  | widget 8   GtkLabel               css label role Label      at    22    57 size   45 x   24 focusable false text "Note 1"
+  | widget 5   GtkBuiltinIcon         css arrow role Presentation at   382    57 size   16 x   24 focusable false 
+  | widget 2   GtkCheckButton         css checkbutton role Checkbox   at    12    92 size  396 x   24 focusable true 
+  | widget 3   GtkBuiltinIcon         css check role Generic    at    16    96 size   16 x   16 focusable false 
+  | widget 3   GtkLabel               css label role Label      at    36    96 size  368 x   16 focusable false text "Append to the file"
+  | widget 2   GtkBox                 css box role Generic    at    12   122 size  396 x   34 focusable false 
+  | widget 3   GtkButton              css button role Button     at    12   122 size   67 x   34 focusable true label Some("Save")
+  | widget 4   GtkLabel               css label role Label      at    29   127 size   33 x   24 focusable false text "Save"
+  | widget 3   GtkButton              css button role Button     at    85   122 size   69 x   34 focusable true label Some("Clear")
+  | widget 4   GtkLabel               css label role Label      at   102   127 size   35 x   24 focusable false text "Clear"
+  | widget 2   GtkLabel               css label role Status     at    12   162 size  396 x   16 focusable false text "Saved 1234 bytes to note-1.txt"
+  | --- name and role
+  | control GtkText        role None name readable through the toolkit: no
+  | control GtkToggleButton role ToggleButton name readable through the toolkit: no
+  | control GtkCheckButton role Checkbox name readable through the toolkit: yes, "Append to the file"
+  | control GtkButton      role Button name readable through the toolkit: yes, "Save"
+  | control GtkButton      role Button name readable through the toolkit: yes, "Clear"
+  | --- text cut off
+  | text GtkText  layout 0 x 16 in 378 x 32: ellipsized false, wider false, higher false
+  | text GtkLabel layout 45 x 16 in 45 x 24: ellipsized false, wider false, higher false
+  | text GtkLabel layout 120 x 16 in 368 x 16: ellipsized false, wider false, higher false
+  | text GtkLabel layout 33 x 16 in 33 x 24: ellipsized false, wider false, higher false
+  | text GtkLabel layout 35 x 16 in 35 x 24: ellipsized false, wider false, higher false
+  | text GtkLabel layout 209 x 16 in 396 x 16: ellipsized false, wider false, higher false
+  | RESULT text cut off: 0
+  | --- overlap
+  | RESULT overlapping controls and texts: 0
+  | window 420 x 190; display 1366 x 768; window fits the display: true
+  | RESULT controls and texts outside the window: 0
+  | --- size of a target
+  | target GtkText        378 x 32
+  | target GtkToggleButton 396 x 34
+  | target GtkCheckButton 396 x 24
+  | target GtkButton      67 x 34
+  | target GtkButton      69 x 34
+  | RESULT targets below 24 x 24: 0
+  | --- contrast
+  | contrast GtkText        text color or background not read (0 text nodes, 1 background nodes)
+  | render nodes of GtkToggleButton:
+  | clip {
+  |   clip: 0 0 396 34;
+  |   child: transform {
+  |     transform: translate(10, 5);
+  |     child: container {
+  |       outset-shadow {
+  |         blur: 2;
+  |         color: rgba(0,0,0,0.07);
+  |         dx: 0;
+  |         outline: -10 -5 396 34 / 5;
+  |       }
+  |       rounded-clip {
+  |         clip: -10 -5 396 34 / 5;
+  |         child: linear-gradient {
+  |           bounds: -9 -4 394 32;
+  |           start: 188 28;
+  |           end: 188 -4;
+  |           stops: 0.0625 rgb(246,245,244), 1 rgb(251,250,250);
+  |         }
+  |       }
+  |       border {
+  |         colors: rgb(205,199,194);
+  |         outline: -10 -5 396 34 / 5;
+  |       }
+  |       text {
+  |         color: rgb(46,52,54);
+  |         font: "DejaVu Sans 13.333px";
+  |         glyphs: "Note 1";
+  |         offset: 0 16.376;
+  |       }
+  |       transform {
+  |         transform: translate(360, 0);
+  |         child: transform {
+  |           transform: translate(0, 4);
+  |           child: fill {
+  |             child: color {
+  |               bounds: 2.90234 5.90234 10.1953 6.19531;
+  |               color: rgb(46,52,54);
+  |             }
+  |             path: "\
+  | M 3.29296899 7.70703077\
+  | L 7.29296923 11.7070312\
+  | C 7.68359423 12.0976562, 8.31640625 12.0976562, 8.70703125 11.7070312\
+  | L 12.7070312 7.70703077\
+  | C 13.0976562 7.31640577, 13.0976562 6.68359423, 12.7070312 6.29296923\
+  | C 12.3164062 5.90234423, 11.6835938 5.90234423, 11.2929688 6.29296923\
+  | L 8 9.58593845\
+  | L 4.70703077 6.29296923\
+  | C 4.31640577 5.90234423, 3.68359399 5.90234423, 3.29296899 6.29296923\
+  | C 2.90234399 6.68359423, 2.90234399 7.31640577, 3.29296899 7.70703077\
+  | Z\
+  | M 3.29296899 7.70703077";
+  |             fill-rule: even-odd;
+  |           }
+  |         }
+  |       }
+  |     }
+  |   }
+  | }
+  | contrast GtkToggleButton component: fill 11.61 to 1, border 1.54 to 1 against the window (limit 3)
+  | contrast GtkLabel       text 11.61 to 1 against color node of the window (limit 4.5)
+  | contrast GtkCheckButton component: fill 1.09 to 1, border 1.80 to 1 against the window (limit 3)
+  | contrast GtkLabel       text 11.61 to 1 against color node of the window (limit 4.5)
+  | render nodes of GtkButton:
+  | clip {
+  |   clip: 0 0 67 34;
+  |   child: transform {
+  |     transform: translate(17, 5);
+  |     child: container {
+  |       outset-shadow {
+  |         blur: 2;
+  |         color: rgba(0,0,0,0.07);
+  |         dx: 0;
+  |         outline: -17 -5 67 34 / 5;
+  |       }
+  |       rounded-clip {
+  |         clip: -17 -5 67 34 / 5;
+  |         child: linear-gradient {
+  |           bounds: -16 -4 65 32;
+  |           start: 16.5 28;
+  |           end: 16.5 -4;
+  |           stops: 0.0625 rgb(246,245,244), 1 rgb(251,250,250);
+  |         }
+  |       }
+  |       border {
+  |         colors: rgb(205,199,194);
+  |         outline: -17 -5 67 34 / 5;
+  |       }
+  |       text {
+  |         color: rgb(46,52,54);
+  |         font: "DejaVu Sans 13.333px";
+  |         glyphs: "Save";
+  |         offset: 0 16.376;
+  |       }
+  |     }
+  |   }
+  | }
+  | contrast GtkButton      component: fill 1.05 to 1, border 1.54 to 1 against the window (limit 3)
+  | contrast GtkLabel       text 11.61 to 1 against color node of the window (limit 4.5)
+  | render nodes of GtkButton:
+  | clip {
+  |   clip: 0 0 69 34;
+  |   child: transform {
+  |     transform: translate(17, 5);
+  |     child: container {
+  |       outset-shadow {
+  |         blur: 2;
+  |         color: rgba(0,0,0,0.07);
+  |         dx: 0;
+  |         outline: -17 -5 69 34 / 5;
+  |       }
+  |       rounded-clip {
+  |         clip: -17 -5 69 34 / 5;
+  |         child: linear-gradient {
+  |           bounds: -16 -4 67 32;
+  |           start: 17.5 28;
+  |           end: 17.5 -4;
+  |           stops: 0.0625 rgb(246,245,244), 1 rgb(251,250,250);
+  |         }
+  |       }
+  |       border {
+  |         colors: rgb(205,199,194);
+  |         outline: -17 -5 69 34 / 5;
+  |       }
+  |       text {
+  |         color: rgb(46,52,54);
+  |         font: "DejaVu Sans 13.333px";
+  |         glyphs: "Clear";
+  |         offset: 0 16.376;
+  |       }
+  |     }
+  |   }
+  | }
+  | contrast GtkButton      component: fill 1.05 to 1, border 1.54 to 1 against the window (limit 3)
+  | contrast GtkLabel       text 11.61 to 1 against color node of the window (limit 4.5)
+  | contrast GtkLabel       text 11.61 to 1 against color node of the window (limit 4.5)
+  | RESULT contrast below its limit: 3; not read: 1
+  | status of the program: 0
+  | === inspect 200 420 100
+  | inspect: program text 200 %, window asked 420 px, status 100 %
+  | widget 0   GtkApplicationWindow   css window role Window     at     0     0 size  420 x  269 focusable false 
+  | widget 1   GtkBox                 css box role Generic    at    12    12 size  396 x  245 focusable false 
+  | widget 2   GtkEntry               css entry role TextBox    at    12    12 size  396 x   34 focusable false 
+  | widget 3   GtkText                css text role None       at    21    13 size  378 x   32 focusable true 
+  | widget 2   GtkDropDown            css dropdown role ComboBox   at    12    52 size  396 x   42 focusable false 
+  | widget 3   GtkToggleButton        css button role ToggleButton at    12    52 size  396 x   42 focusable true label None
+  | widget 4   GtkBox                 css box role Generic    at    22    57 size  376 x   32 focusable false 
+  | widget 5   GtkStack               css stack role Generic    at    22    57 size  354 x   32 focusable false 
+  | widget 6   GtkListItemWidget      css row role Generic    at    22    57 size  354 x   32 focusable true 
+  | widget 7   GtkBox                 css box role Generic    at    22    57 size  354 x   32 focusable false 
+  | widget 8   GtkLabel               css label role Label      at    22    57 size   89 x   32 focusable false text "Note 1"
+  | widget 5   GtkBuiltinIcon         css arrow role Presentation at   382    57 size   16 x   32 focusable false 
+  | widget 2   GtkCheckButton         css checkbutton role Checkbox   at    12   100 size  396 x   40 focusable true 
+  | widget 3   GtkBuiltinIcon         css check role Generic    at    16   112 size   16 x   16 focusable false 
+  | widget 3   GtkLabel               css label role Label      at    36   104 size  368 x   32 focusable false text "Append to the file"
+  | widget 2   GtkBox                 css box role Generic    at    12   146 size  396 x   42 focusable false 
+  | widget 3   GtkButton              css button role Button     at    12   146 size  100 x   42 focusable true label Some("Save")
+  | widget 4   GtkLabel               css label role Label      at    29   151 size   66 x   32 focusable false text "Save"
+  | widget 3   GtkButton              css button role Button     at   118   146 size  104 x   42 focusable true label Some("Clear")
+  | widget 4   GtkLabel               css label role Label      at   135   151 size   70 x   32 focusable false text "Clear"
+  | widget 2   GtkLabel               css label role Status     at    12   194 size  396 x   63 focusable false text "Saved 1234 bytes to note-1.txt"
+  | --- name and role
+  | control GtkText        role None name readable through the toolkit: no
+  | control GtkToggleButton role ToggleButton name readable through the toolkit: no
+  | control GtkCheckButton role Checkbox name readable through the toolkit: yes, "Append to the file"
+  | control GtkButton      role Button name readable through the toolkit: yes, "Save"
+  | control GtkButton      role Button name readable through the toolkit: yes, "Clear"
+  | --- text cut off
+  | text GtkText  layout 0 x 32 in 378 x 32: ellipsized false, wider false, higher false
+  | text GtkLabel layout 89 x 32 in 89 x 32: ellipsized false, wider false, higher false
+  | text GtkLabel layout 239 x 32 in 368 x 32: ellipsized false, wider false, higher false
+  | text GtkLabel layout 66 x 32 in 66 x 32: ellipsized false, wider false, higher false
+  | text GtkLabel layout 70 x 32 in 70 x 32: ellipsized false, wider false, higher false
+  | text GtkLabel layout 276 x 63 in 396 x 63: ellipsized false, wider false, higher false
+  | RESULT text cut off: 0
+  | --- overlap
+  | RESULT overlapping controls and texts: 0
+  | window 420 x 269; display 1366 x 768; window fits the display: true
+  | RESULT controls and texts outside the window: 0
+  | --- size of a target
+  | target GtkText        378 x 32
+  | target GtkToggleButton 396 x 42
+  | target GtkCheckButton 396 x 40
+  | target GtkButton      100 x 42
+  | target GtkButton      104 x 42
+  | RESULT targets below 24 x 24: 0
+  | --- contrast
+  | contrast GtkText        text color or background not read (0 text nodes, 1 background nodes)
+  | contrast GtkToggleButton component: fill 11.61 to 1, border 1.54 to 1 against the window (limit 3)
+  | contrast GtkLabel       text 11.61 to 1 against color node of the window (limit 4.5)
+  | contrast GtkCheckButton component: fill 1.09 to 1, border 1.80 to 1 against the window (limit 3)
+  | contrast GtkLabel       text 11.61 to 1 against color node of the window (limit 4.5)
+  | contrast GtkButton      component: fill 1.05 to 1, border 1.54 to 1 against the window (limit 3)
+  | contrast GtkLabel       text 11.61 to 1 against color node of the window (limit 4.5)
+  | contrast GtkButton      component: fill 1.05 to 1, border 1.54 to 1 against the window (limit 3)
+  | contrast GtkLabel       text 11.61 to 1 against color node of the window (limit 4.5)
+  | contrast GtkLabel       text 11.61 to 1 against color node of the window (limit 4.5)
+  | RESULT contrast below its limit: 3; not read: 1
+  | status of the program: 0
+  | === inspect 200 420 140
+  | inspect: program text 200 %, window asked 420 px, status 140 %
+  | widget 0   GtkApplicationWindow   css window role Window     at     0     0 size  420 x  269 focusable false 
+  | widget 1   GtkBox                 css box role Generic    at    12    12 size  396 x  245 focusable false 
+  | widget 2   GtkEntry               css entry role TextBox    at    12    12 size  396 x   34 focusable false 
+  | widget 3   GtkText                css text role None       at    21    13 size  378 x   32 focusable true 
+  | widget 2   GtkDropDown            css dropdown role ComboBox   at    12    52 size  396 x   42 focusable false 
+  | widget 3   GtkToggleButton        css button role ToggleButton at    12    52 size  396 x   42 focusable true label None
+  | widget 4   GtkBox                 css box role Generic    at    22    57 size  376 x   32 focusable false 
+  | widget 5   GtkStack               css stack role Generic    at    22    57 size  354 x   32 focusable false 
+  | widget 6   GtkListItemWidget      css row role Generic    at    22    57 size  354 x   32 focusable true 
+  | widget 7   GtkBox                 css box role Generic    at    22    57 size  354 x   32 focusable false 
+  | widget 8   GtkLabel               css label role Label      at    22    57 size   89 x   32 focusable false text "Note 1"
+  | widget 5   GtkBuiltinIcon         css arrow role Presentation at   382    57 size   16 x   32 focusable false 
+  | widget 2   GtkCheckButton         css checkbutton role Checkbox   at    12   100 size  396 x   40 focusable true 
+  | widget 3   GtkBuiltinIcon         css check role Generic    at    16   112 size   16 x   16 focusable false 
+  | widget 3   GtkLabel               css label role Label      at    36   104 size  368 x   32 focusable false text "Append to the file"
+  | widget 2   GtkBox                 css box role Generic    at    12   146 size  396 x   42 focusable false 
+  | widget 3   GtkButton              css button role Button     at    12   146 size  100 x   42 focusable true label Some("Save")
+  | widget 4   GtkLabel               css label role Label      at    29   151 size   66 x   32 focusable false text "Save"
+  | widget 3   GtkButton              css button role Button     at   118   146 size  104 x   42 focusable true label Some("Clear")
+  | widget 4   GtkLabel               css label role Label      at   135   151 size   70 x   32 focusable false text "Clear"
+  | widget 2   GtkLabel               css label role Status     at    12   194 size  396 x   63 focusable false text "Saved 1234 bytes to note-1.txt abc abc abc"
+  | --- name and role
+  | control GtkText        role None name readable through the toolkit: no
+  | control GtkToggleButton role ToggleButton name readable through the toolkit: no
+  | control GtkCheckButton role Checkbox name readable through the toolkit: yes, "Append to the file"
+  | control GtkButton      role Button name readable through the toolkit: yes, "Save"
+  | control GtkButton      role Button name readable through the toolkit: yes, "Clear"
+  | --- text cut off
+  | text GtkText  layout 0 x 32 in 378 x 32: ellipsized false, wider false, higher false
+  | text GtkLabel layout 89 x 32 in 89 x 32: ellipsized false, wider false, higher false
+  | text GtkLabel layout 239 x 32 in 368 x 32: ellipsized false, wider false, higher false
+  | text GtkLabel layout 66 x 32 in 66 x 32: ellipsized false, wider false, higher false
+  | text GtkLabel layout 70 x 32 in 70 x 32: ellipsized false, wider false, higher false
+  | text GtkLabel layout 302 x 63 in 396 x 63: ellipsized false, wider false, higher false
+  | RESULT text cut off: 0
+  | --- overlap
+  | RESULT overlapping controls and texts: 0
+  | window 420 x 269; display 1366 x 768; window fits the display: true
+  | RESULT controls and texts outside the window: 0
+  | --- size of a target
+  | target GtkText        378 x 32
+  | target GtkToggleButton 396 x 42
+  | target GtkCheckButton 396 x 40
+  | target GtkButton      100 x 42
+  | target GtkButton      104 x 42
+  | RESULT targets below 24 x 24: 0
+  | --- contrast
+  | contrast GtkText        text color or background not read (0 text nodes, 1 background nodes)
+  | contrast GtkToggleButton component: fill 11.61 to 1, border 1.54 to 1 against the window (limit 3)
+  | contrast GtkLabel       text 11.61 to 1 against color node of the window (limit 4.5)
+  | contrast GtkCheckButton component: fill 1.09 to 1, border 1.80 to 1 against the window (limit 3)
+  | contrast GtkLabel       text 11.61 to 1 against color node of the window (limit 4.5)
+  | contrast GtkButton      component: fill 1.05 to 1, border 1.54 to 1 against the window (limit 3)
+  | contrast GtkLabel       text 11.61 to 1 against color node of the window (limit 4.5)
+  | contrast GtkButton      component: fill 1.05 to 1, border 1.54 to 1 against the window (limit 3)
+  | contrast GtkLabel       text 11.61 to 1 against color node of the window (limit 4.5)
+  | contrast GtkLabel       text 11.61 to 1 against color node of the window (limit 4.5)
+  | RESULT contrast below its limit: 3; not read: 1
+  | status of the program: 0
+  | === inspect 200 1366 140
+  | inspect: program text 200 %, window asked 1366 px, status 140 %
+  | widget 0   GtkApplicationWindow   css window role Window     at     0     0 size 1366 x  238 focusable false 
+  | widget 1   GtkBox                 css box role Generic    at    12    12 size 1342 x  214 focusable false 
+  | widget 2   GtkEntry               css entry role TextBox    at    12    12 size 1342 x   34 focusable false 
+  | widget 3   GtkText                css text role None       at    21    13 size 1324 x   32 focusable true 
+  | widget 2   GtkDropDown            css dropdown role ComboBox   at    12    52 size 1342 x   42 focusable false 
+  | widget 3   GtkToggleButton        css button role ToggleButton at    12    52 size 1342 x   42 focusable true label None
+  | widget 4   GtkBox                 css box role Generic    at    22    57 size 1322 x   32 focusable false 
+  | widget 5   GtkStack               css stack role Generic    at    22    57 size 1300 x   32 focusable false 
+  | widget 6   GtkListItemWidget      css row role Generic    at    22    57 size 1300 x   32 focusable true 
+  | widget 7   GtkBox                 css box role Generic    at    22    57 size 1300 x   32 focusable false 
+  | widget 8   GtkLabel               css label role Label      at    22    57 size   89 x   32 focusable false text "Note 1"
+  | widget 5   GtkBuiltinIcon         css arrow role Presentation at  1328    57 size   16 x   32 focusable false 
+  | widget 2   GtkCheckButton         css checkbutton role Checkbox   at    12   100 size 1342 x   40 focusable true 
+  | widget 3   GtkBuiltinIcon         css check role Generic    at    16   112 size   16 x   16 focusable false 
+  | widget 3   GtkLabel               css label role Label      at    36   104 size 1314 x   32 focusable false text "Append to the file"
+  | widget 2   GtkBox                 css box role Generic    at    12   146 size 1342 x   42 focusable false 
+  | widget 3   GtkButton              css button role Button     at    12   146 size  100 x   42 focusable true label Some("Save")
+  | widget 4   GtkLabel               css label role Label      at    29   151 size   66 x   32 focusable false text "Save"
+  | widget 3   GtkButton              css button role Button     at   118   146 size  104 x   42 focusable true label Some("Clear")
+  | widget 4   GtkLabel               css label role Label      at   135   151 size   70 x   32 focusable false text "Clear"
+  | widget 2   GtkLabel               css label role Status     at    12   194 size 1342 x   32 focusable false text "Saved 1234 bytes to note-1.txt abc abc abc"
+  | --- name and role
+  | control GtkText        role None name readable through the toolkit: no
+  | control GtkToggleButton role ToggleButton name readable through the toolkit: no
+  | control GtkCheckButton role Checkbox name readable through the toolkit: yes, "Append to the file"
+  | control GtkButton      role Button name readable through the toolkit: yes, "Save"
+  | control GtkButton      role Button name readable through the toolkit: yes, "Clear"
+  | --- text cut off
+  | text GtkText  layout 0 x 32 in 1324 x 32: ellipsized false, wider false, higher false
+  | text GtkLabel layout 89 x 32 in 89 x 32: ellipsized false, wider false, higher false
+  | text GtkLabel layout 239 x 32 in 1314 x 32: ellipsized false, wider false, higher false
+  | text GtkLabel layout 66 x 32 in 66 x 32: ellipsized false, wider false, higher false
+  | text GtkLabel layout 70 x 32 in 70 x 32: ellipsized false, wider false, higher false
+  | text GtkLabel layout 586 x 32 in 1342 x 32: ellipsized false, wider false, higher false
+  | RESULT text cut off: 0
+  | --- overlap
+  | RESULT overlapping controls and texts: 0
+  | window 1366 x 238; display 1366 x 768; window fits the display: true
+  | RESULT controls and texts outside the window: 0
+  | --- size of a target
+  | target GtkText        1324 x 32
+  | target GtkToggleButton 1342 x 42
+  | target GtkCheckButton 1342 x 40
+  | target GtkButton      100 x 42
+  | target GtkButton      104 x 42
+  | RESULT targets below 24 x 24: 0
+  | --- contrast
+  | contrast GtkText        text color or background not read (0 text nodes, 1 background nodes)
+  | contrast GtkToggleButton component: fill 11.61 to 1, border 1.54 to 1 against the window (limit 3)
+  | contrast GtkLabel       text 11.61 to 1 against color node of the window (limit 4.5)
+  | contrast GtkCheckButton component: fill 1.09 to 1, border 1.80 to 1 against the window (limit 3)
+  | contrast GtkLabel       text 11.61 to 1 against color node of the window (limit 4.5)
+  | contrast GtkButton      component: fill 1.05 to 1, border 1.54 to 1 against the window (limit 3)
+  | contrast GtkLabel       text 11.61 to 1 against color node of the window (limit 4.5)
+  | contrast GtkButton      component: fill 1.05 to 1, border 1.54 to 1 against the window (limit 3)
+  | contrast GtkLabel       text 11.61 to 1 against color node of the window (limit 4.5)
+  | contrast GtkLabel       text 11.61 to 1 against color node of the window (limit 4.5)
+  | RESULT contrast below its limit: 3; not read: 1
+  | status of the program: 0
+  | === control 100 300 100
+  | inspect: control text 100 %, window asked 300 px, status 100 %
+  | widget 0   GtkApplicationWindow   css window role Window     at     0     0 size  300 x  200 focusable false 
+  | widget 1   GtkScrolledWindow      css scrolledwindow role Generic    at     0     0 size  300 x  200 focusable true 
+  | widget 2   GtkViewport            css viewport role Generic    at     0     0 size  300 x  200 focusable false 
+  | widget 3   GtkFixed               css widget role Generic    at     0     0 size  686 x  200 focusable false 
+  | widget 4   GtkLabel               css label role Label      at    10    10 size   64 x   16 focusable false text "A long message that does not fit"
+  | widget 4   GtkButton              css button role Button     at    10    60 size   12 x   12 focusable true label None
+  | widget 4   GtkButton              css button role Button     at   100   100 size   63 x   34 focusable true label Some("First")
+  | widget 5   GtkLabel               css label role Label      at   117   105 size   29 x   24 focusable false text "First"
+  | widget 4   GtkButton              css button role Button     at   120   105 size   84 x   34 focusable true label Some("Second")
+  | widget 5   GtkLabel               css label role Label      at   137   110 size   50 x   24 focusable false text "Second"
+  | widget 4   GtkButton              css button role Button     at   600    10 size   86 x   34 focusable true label Some("Outside")
+  | widget 5   GtkLabel               css label role Label      at   617    15 size   52 x   24 focusable false text "Outside"
+  | widget 4   GtkLabel               css label role Label      at    10   160 size   59 x   16 focusable false text "Pale text"
+  | --- name and role
+  | control GtkButton      role Button name readable through the toolkit: no
+  | control GtkButton      role Button name readable through the toolkit: yes, "First"
+  | control GtkButton      role Button name readable through the toolkit: yes, "Second"
+  | control GtkButton      role Button name readable through the toolkit: yes, "Outside"
+  | --- text cut off
+  | text GtkLabel layout 64 x 16 in 64 x 16: ellipsized true, wider false, higher false
+  | text GtkLabel layout 29 x 16 in 29 x 24: ellipsized false, wider false, higher false
+  | text GtkLabel layout 50 x 16 in 50 x 24: ellipsized false, wider false, higher false
+  | text GtkLabel layout 52 x 16 in 52 x 24: ellipsized false, wider false, higher false
+  | text GtkLabel layout 59 x 16 in 59 x 16: ellipsized false, wider false, higher false
+  | RESULT text cut off: 1
+  | --- overlap
+  | overlap GtkButton and GtkButton: 43 x 29
+  | overlap GtkButton and GtkLabel: 26 x 24
+  | overlap GtkLabel and GtkButton: 26 x 24
+  | overlap GtkLabel and GtkLabel: 9 x 19
+  | RESULT overlapping controls and texts: 4
+  | window 300 x 200; display 1366 x 768; window fits the display: true
+  | RESULT controls and texts outside the window: 2
+  | --- size of a target
+  | target GtkButton      12 x 12  BELOW 24 x 24
+  | target GtkButton      63 x 34
+  | target GtkButton      84 x 34
+  | target GtkButton      86 x 34
+  | RESULT targets below 24 x 24: 1
+  | --- contrast
+  | contrast GtkLabel       text 11.61 to 1 against color node of the window (limit 4.5)
+  | contrast GtkButton      component: fill 1.05 to 1, border 1.54 to 1 against the window (limit 3)
+  | contrast GtkButton      component: fill 1.05 to 1, border 1.54 to 1 against the window (limit 3)
+  | contrast GtkLabel       text 11.61 to 1 against color node of the window (limit 4.5)
+  | contrast GtkButton      component: fill 1.05 to 1, border 1.54 to 1 against the window (limit 3)
+  | contrast GtkLabel       text 11.61 to 1 against color node of the window (limit 4.5)
+  | contrast GtkButton      component: fill 1.05 to 1, border 1.54 to 1 against the window (limit 3)
+  | contrast GtkLabel       text 11.61 to 1 against color node of the window (limit 4.5)
+  | contrast GtkLabel       text 1.92 to 1 against color or gradient nodes of the widget (limit 4.5)
+  | RESULT contrast below its limit: 5; not read: 0
+  | status of the program: 0
+  | === guest-dev end 0

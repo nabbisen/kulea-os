@@ -1,0 +1,39 @@
+A development build of the prototype, mode trial (VT-017)
+
+Run vt017-d-dev-19; guest-dev.sh ended with status 0
+
+  | === guest-dev begin
+  | mode: trial
+  | start 1797812048
+  | ksh: ulimit: -d exceeds allowable limit
+  |    Compiling vt017-proto v0.1.0 (/home/tester/dev/prototype)
+  | warning: associated function `fixed` is never used
+  |   --> src/confine.rs:16:12
+  |    |
+  | 14 | impl Sets {
+  |    | --------- associated function in this implementation
+  | 15 |     /// The sets of the final package, with the data directory.
+  | 16 |     pub fn fixed(data_dir: &Path) -> Sets {
+  |    |            ^^^^^
+  |    |
+  |    = note: `#[warn(dead_code)]` (part of `#[warn(unused)]`) on by default
+  | warning: constant `PLACE` is never used
+  |    --> src/core.rs:139:11
+  |     |
+  | 139 | pub const PLACE: Place = Place::AfterShow;
+  |     |           ^^^^^
+  | warning: constant `PROMISES` is never used
+  |    --> src/core.rs:142:11
+  |     |
+  | 142 | pub const PROMISES: &str = "stdio rpath wpath cpath flock unix";
+  |     |           ^^^^^^^^
+  | warning: constant `PATHS` is never used
+  |    --> src/core.rs:146:11
+  |     |
+  | 146 | pub const PATHS: &[(&str, &str)] = &[
+  |     |           ^^^^^
+  | warning: `vt017-proto` (bin "vt017-proto") generated 4 warnings
+  |     Finished `release` profile [optimized] target(s) in 6.12s
+  | end 1797812054
+  | cargo status: 0
+  | === guest-dev end 0
