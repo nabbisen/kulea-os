@@ -23,6 +23,7 @@ pub fn run(data_dir: PathBuf, place: Place, confine: Box<dyn Fn()>) -> glib::Exi
         }
     };
 
+    fire(Place::Start);
     gtk::init().expect("the toolkit could not be initialized");
     fire(Place::AfterInit);
 

@@ -126,6 +126,8 @@ impl Probe {
 /// Where in the start of the program the confinement is applied.
 #[derive(Debug, Clone, Copy, PartialEq, Eq)]
 pub enum Place {
+    /// At the start of the program, before the toolkit is initialized
+    Start,
     /// After the initialization of the toolkit, before the application exists
     AfterInit,
     /// After the window and its controls are built, before it is shown
@@ -134,26 +136,62 @@ pub enum Place {
     AfterShow,
 }
 
-/// The place of the two calls in the final package. The trials (feature
-/// `trial`) choose it at the start.
-pub const PLACE: Place = Place::AfterShow;
+/// The place of the two calls in the final package: the first thing the
+/// program does, before the toolkit is initialized (row S-1: the earliest
+/// place at which the program still works). The trials (feature `trial`)
+/// choose it at the start.
+pub const PLACE: Place = Place::Start;
+
+/// The renderer of the toolkit in the final package. The renderer that GTK
+/// selects by itself (OpenGL, through Mesa) calls `shmget(2)`, which no promise
+/// of `pledge(2)` allows (row S-1); the Cairo renderer needs no such call.
+pub const RENDERER: &str = "cairo";
 
 /// The promises of `pledge(2)` in the final package.
-pub const PROMISES: &str = "stdio rpath wpath cpath flock unix";
+pub const PROMISES: &str = "stdio rpath wpath cpath unix prot_exec flock";
 
 /// The paths of `unveil(2)` in the final package: the path and its permissions.
-/// The data directory is added by the program, with "rwc".
+/// The data directory ("rwc") and the paths of the session (`session_paths`) are
+/// added by the program.
 pub const PATHS: &[(&str, &str)] = &[
-    ("/usr/local/share", "r"),
-    ("/usr/local/lib", "r"),
-    ("/usr/X11R6/share", "r"),
+    ("/etc/fonts/fonts.conf", "r"),
+    ("/etc/fonts/conf.d", "r"),
+    ("/etc/fonts/conf.avail", "r"),
     ("/usr/X11R6/lib", "r"),
-    ("/usr/lib", "r"),
-    ("/usr/share", "r"),
-    ("/etc/fonts", "r"),
-    ("/var/cache/fontconfig", "r"),
-    ("/dev/null", "rw"),
+    ("/usr/local/share/themes/Greybird", "r"),
 ];
+
+/// The paths that depend on the session, from its environment: the socket of
+/// the display, the file of the authority of the display, and the directory of
+/// the accessibility bus below the runtime directory. A value that is missing,
+/// empty, or relative gives no path.
+pub fn session_paths(
+    display: Option<&str>,
+    xauthority: Option<&str>,
+    home: Option<&str>,
+    runtime_dir: Option<&str>,
+) -> Vec<(String, String)> {
+    let absolute = |v: &&str| !v.is_empty() && v.starts_with('/');
+    let mut paths = Vec::new();
+    // ":0", ":0.0", and "unix:0" name the socket /tmp/.X11-unix/X0
+    if let Some(rest) = display.and_then(|d| d.strip_prefix("unix:").or_else(|| d.strip_prefix(':'))) {
+        let number: String = rest.chars().take_while(char::is_ascii_digit).collect();
+        if !number.is_empty() {
+            paths.push((format!("/tmp/.X11-unix/X{number}"), "rw".to_string()));
+        }
+    }
+    let authority = xauthority
+        .filter(absolute)
+        .map(str::to_string)
+        .or_else(|| home.filter(absolute).map(|h| format!("{h}/.Xauthority")));
+    if let Some(file) = authority {
+        paths.push((file, "r".to_string()));
+    }
+    if let Some(dir) = runtime_dir.filter(absolute) {
+        paths.push((format!("{}/at-spi", dir.trim_end_matches('/')), "rw".to_string()));
+    }
+    paths
+}
 
 #[cfg(test)]
 mod tests {
@@ -168,6 +206,29 @@ mod tests {
 
     fn form(text: &str, append: bool, entry: usize) -> Form {
         Form { text: text.to_string(), append, entry }
+    }
+
+    #[test]
+    fn session_paths_follow_the_environment() {
+        assert_eq!(
+            session_paths(Some(":0"), None, Some("/home/u"), Some("/tmp/run/user/1000")),
+            vec![
+                ("/tmp/.X11-unix/X0".to_string(), "rw".to_string()),
+                ("/home/u/.Xauthority".to_string(), "r".to_string()),
+                ("/tmp/run/user/1000/at-spi".to_string(), "rw".to_string()),
+            ]
+        );
+        let paths = session_paths(Some("unix:12.1"), Some("/var/x/auth"), Some("/home/u"), None);
+        assert_eq!(paths[0].0, "/tmp/.X11-unix/X12");
+        assert_eq!(paths[1].0, "/var/x/auth");
+        assert_eq!(paths.len(), 2);
+    }
+
+    #[test]
+    fn session_paths_leave_out_what_is_not_usable() {
+        assert!(session_paths(Some("host:0"), Some("rel"), Some(""), Some("run")).is_empty());
+        assert!(session_paths(None, None, None, None).is_empty());
+        assert!(session_paths(Some(":x"), None, None, None).is_empty());
     }
 
     #[test]

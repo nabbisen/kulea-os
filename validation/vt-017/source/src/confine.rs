@@ -9,6 +9,11 @@ use crate::core::{self, Probe};
 pub struct Sets {
     pub promises: String,
     pub paths: Vec<(String, String)>,
+    /// Which of the two calls are made. Both in the final package; the trials
+    /// (feature `trial`) can leave one out, to see which of the two refuses an
+    /// operation (row S-5).
+    pub unveil: bool,
+    pub pledge: bool,
 }
 
 impl Sets {
@@ -18,14 +23,29 @@ impl Sets {
             .iter()
             .map(|(p, m)| (p.to_string(), m.to_string()))
             .collect();
+        paths.extend(core::session_paths(
+            std::env::var("DISPLAY").ok().as_deref(),
+            std::env::var("XAUTHORITY").ok().as_deref(),
+            std::env::var("HOME").ok().as_deref(),
+            std::env::var("XDG_RUNTIME_DIR").ok().as_deref(),
+        ));
         paths.push((data_dir.to_string_lossy().into_owned(), "rwc".to_string()));
-        Sets { promises: core::PROMISES.to_string(), paths }
+        Sets { promises: core::PROMISES.to_string(), paths, unveil: true, pledge: true }
     }
 }
 
 /// `unveil(2)` for every path, then `unveil(2)` locked, then `pledge(2)`. A
 /// failure ends the program: it must not run unconfined.
 pub fn apply(sets: &Sets) {
+    if sets.unveil {
+        apply_unveil(sets);
+    }
+    if sets.pledge {
+        apply_pledge(sets);
+    }
+}
+
+fn apply_unveil(sets: &Sets) {
     for (path, permissions) in &sets.paths {
         if let Err(e) = unveil::unveil(path, permissions) {
             eprintln!("vt017-proto: unveil {path} {permissions}: {e}");
@@ -36,6 +56,9 @@ pub fn apply(sets: &Sets) {
         eprintln!("vt017-proto: unveil lock: {e}");
         std::process::exit(70);
     }
+}
+
+fn apply_pledge(sets: &Sets) {
     if let Err(e) = pledge::pledge(sets.promises.as_str(), None::<&str>) {
         eprintln!("vt017-proto: pledge {}: {e}", sets.promises);
         std::process::exit(70);

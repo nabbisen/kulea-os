@@ -53,8 +53,15 @@ fn main() -> ExitCode {
         Some(p) => {
             // The same initialization and the same two calls as in a run of the
             // window, then the one operation (row S-5).
-            gtk::init().expect("the toolkit could not be initialized");
-            confine::apply(&sets);
+            // At the place of the final package the two calls come first; at a
+            // later place (a trial) the toolkit is initialized before them.
+            if place == crate::core::Place::Start {
+                confine::apply(&sets);
+                gtk::init().expect("the toolkit could not be initialized");
+            } else {
+                gtk::init().expect("the toolkit could not be initialized");
+                confine::apply(&sets);
+            }
             println!("{}", confine::probe(p));
             ExitCode::SUCCESS
         }
@@ -74,5 +81,7 @@ fn usage() -> ExitCode {
 /// The place and the sets of the final package.
 #[cfg(not(feature = "trial"))]
 fn chosen(data_dir: &std::path::Path) -> (crate::core::Place, confine::Sets) {
+    // The renderer is set before the toolkit exists and before any thread.
+    std::env::set_var("GSK_RENDERER", crate::core::RENDERER);
     (crate::core::PLACE, confine::Sets::fixed(data_dir))
 }
