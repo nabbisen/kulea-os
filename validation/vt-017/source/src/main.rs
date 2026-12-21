@@ -4,6 +4,8 @@
 
 mod confine;
 mod core;
+#[cfg(feature = "inspect")]
+mod inspect;
 #[cfg(feature = "trial")]
 mod trial;
 mod ui;
@@ -15,7 +17,9 @@ use std::process::ExitCode;
 
 fn main() -> ExitCode {
     let arguments: Vec<String> = std::env::args().skip(1).collect();
+    let inspecting = matches!(arguments.first().map(String::as_str), Some("inspect" | "control"));
     let probe = match arguments.as_slice() {
+        _ if inspecting => None,
         [] => None,
         [one] => match crate::core::Probe::parse(one) {
             Some(p) => Some(p),
@@ -33,6 +37,15 @@ fn main() -> ExitCode {
     if let Err(e) = std::fs::create_dir_all(&data_dir) {
         eprintln!("vt017-proto: {}: {e}", data_dir.display());
         return ExitCode::from(70);
+    }
+
+    #[cfg(feature = "inspect")]
+    if inspecting {
+        return inspect::run(&arguments, data_dir);
+    }
+    #[cfg(not(feature = "inspect"))]
+    if inspecting {
+        return usage();
     }
 
     let (place, sets) = chosen(&data_dir);

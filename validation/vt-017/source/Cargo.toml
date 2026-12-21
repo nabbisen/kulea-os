@@ -19,3 +19,7 @@ unveil = "0.3"
 # Only for the trials of S-1 to S-4: the sets are given at the start. The
 # package is built without it (the Handoff: the sets are fixed in the source).
 trial = []
+
+# Only for row B-5: the module inspect.rs reads the widget tree of the window on
+# a display without a real screen. The package is built without it.
+inspect = []

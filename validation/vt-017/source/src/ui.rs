@@ -40,7 +40,7 @@ pub fn run(data_dir: PathBuf, place: Place, confine: Box<dyn Fn()>) -> glib::Exi
     app.run()
 }
 
-fn build(app: &gtk::Application, data_dir: PathBuf) -> gtk::ApplicationWindow {
+pub(crate) fn build(app: &gtk::Application, data_dir: PathBuf) -> gtk::ApplicationWindow {
     let form = Rc::new(RefCell::new(Form::default()));
 
     let entry = gtk::Entry::builder().hexpand(true).build();
@@ -54,6 +54,8 @@ fn build(app: &gtk::Application, data_dir: PathBuf) -> gtk::ApplicationWindow {
     let status = gtk::Label::builder()
         .label(text::READY)
         .xalign(0.0)
+        .wrap(true)
+        .max_width_chars(40)
         .accessible_role(gtk::AccessibleRole::Status)
         .build();
 
