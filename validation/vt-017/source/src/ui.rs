@@ -8,11 +8,17 @@ use std::rc::Rc;
 use gtk::glib;
 use gtk::prelude::*;
 
-use crate::core::{self, text, Form, Place};
+use crate::core::{self, text, Form, Means, Place};
 
 /// Build the application and run it. `confine` is called once, at `place`;
 /// `later` is called once when the window is shown.
-pub fn run(data_dir: PathBuf, place: Place, confine: Box<dyn Fn()>, later: Box<dyn Fn()>) -> glib::ExitCode {
+pub fn run(
+    data_dir: PathBuf,
+    place: Place,
+    confine: Box<dyn Fn()>,
+    later: Box<dyn Fn()>,
+    means: Vec<Means>,
+) -> glib::ExitCode {
     let confine = Rc::new(confine);
     let later: Rc<dyn Fn()> = Rc::from(later);
     let done = Rc::new(Cell::new(false));
@@ -34,7 +40,7 @@ pub fn run(data_dir: PathBuf, place: Place, confine: Box<dyn Fn()>, later: Box<d
         .flags(gtk::gio::ApplicationFlags::NON_UNIQUE)
         .build();
     app.connect_activate(move |app| {
-        let window = build(app, data_dir.clone());
+        let window = build(app, data_dir.clone(), &means);
         fire(Place::BeforeShow);
         // The second call of pledge(2) (row S-6): once the window is mapped,
         // at the next idle moment, once.
@@ -52,7 +58,7 @@ pub fn run(data_dir: PathBuf, place: Place, confine: Box<dyn Fn()>, later: Box<d
     app.run()
 }
 
-pub(crate) fn build(app: &gtk::Application, data_dir: PathBuf) -> gtk::ApplicationWindow {
+pub(crate) fn build(app: &gtk::Application, data_dir: PathBuf, means: &[Means]) -> gtk::ApplicationWindow {
     let form = Rc::new(RefCell::new(Form::default()));
 
     let entry = gtk::Entry::builder().hexpand(true).build();
@@ -76,7 +82,11 @@ pub(crate) fn build(app: &gtk::Application, data_dir: PathBuf) -> gtk::Applicati
         .xalign(0.0)
         .wrap(true)
         .max_width_chars(40)
-        .accessible_role(gtk::AccessibleRole::Status)
+        .accessible_role(if means.contains(&Means::Alert) {
+            gtk::AccessibleRole::Alert
+        } else {
+            gtk::AccessibleRole::Status
+        })
         .build();
 
     let buttons = gtk::Box::new(gtk::Orientation::Horizontal, 6);
@@ -119,12 +129,22 @@ pub(crate) fn build(app: &gtk::Application, data_dir: PathBuf) -> gtk::Applicati
         list.connect_selected_notify(move |d| form.borrow_mut().entry = d.selected() as usize);
     }
     {
-        // Save: the result is given by the status line, a label with the role
-        // of a status whose text changes (row A-4).
+        // Save: the result is given by the means of the package (row A-5); the
+        // status line is a label whose text changes.
         let (form, status) = (form.clone(), status.clone());
+        let (means, app) = (means.to_vec(), app.clone());
         save.connect_clicked(move |_| {
-            let result = core::save(&data_dir, &form.borrow());
-            status.set_label(&core::saved_message(&result));
+            let message = core::saved_message(&core::save(&data_dir, &form.borrow()));
+            for means in &means {
+                match means {
+                    Means::Label | Means::Alert => status.set_label(&message),
+                    Means::AnnounceMedium => status.announce(&message, gtk::AccessibleAnnouncementPriority::Medium),
+                    Means::AnnounceHigh => status.announce(&message, gtk::AccessibleAnnouncementPriority::High),
+                    Means::Notification => {
+                        app.send_notification(Some("saved"), &gtk::gio::Notification::new(&message));
+                    }
+                }
+            }
         });
     }
     {

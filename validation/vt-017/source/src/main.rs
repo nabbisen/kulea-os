@@ -11,7 +11,7 @@ mod trial;
 mod ui;
 
 #[cfg(feature = "trial")]
-use trial::chosen;
+use trial::{chosen, means};
 
 use std::process::ExitCode;
 
@@ -70,7 +70,7 @@ fn main() -> ExitCode {
             let first = sets.clone();
             let apply: Box<dyn Fn()> = Box::new(move || confine::apply(&first));
             let later: Box<dyn Fn()> = Box::new(move || confine::apply_later(&sets));
-            let code = ui::run(data_dir, place, apply, later);
+            let code = ui::run(data_dir, place, apply, later, means());
             ExitCode::from(code.get())
         }
     }
@@ -79,6 +79,12 @@ fn main() -> ExitCode {
 fn usage() -> ExitCode {
     eprintln!("usage: vt017-proto [read|write|exec|network]");
     ExitCode::from(64)
+}
+
+/// The means by which "Save" gives its message.
+#[cfg(not(feature = "trial"))]
+fn means() -> Vec<crate::core::Means> {
+    crate::core::SAVE_MEANS.to_vec()
 }
 
 /// The place and the sets of the final package.

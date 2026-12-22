@@ -23,6 +23,37 @@ pub mod text {
     pub const CLEARED: &str = "The text was cleared";
 }
 
+/// A means by which "Save" gives its message (row A-5).
+#[derive(Debug, Clone, Copy, PartialEq, Eq)]
+pub enum Means {
+    /// The text of the status line, a label with the role of a status.
+    Label,
+    /// The announce call of the accessibility interface, medium priority.
+    AnnounceMedium,
+    /// The announce call, high priority.
+    AnnounceHigh,
+    /// The text of the line, a label that has the role of an alert.
+    Alert,
+    /// A desktop notification of the application.
+    Notification,
+}
+
+/// The means of the final package.
+pub const SAVE_MEANS: &[Means] = &[Means::Label];
+
+/// The means that a word names (the trials of row A-5).
+#[cfg(any(test, feature = "trial"))]
+pub fn means_of(word: &str) -> Option<Means> {
+    match word {
+        "label" => Some(Means::Label),
+        "medium" => Some(Means::AnnounceMedium),
+        "high" => Some(Means::AnnounceHigh),
+        "alert" => Some(Means::Alert),
+        "notification" => Some(Means::Notification),
+        _ => None,
+    }
+}
+
 /// The entries of the drop-down list: the label that is shown, and the name of
 /// the file in the data directory.
 pub const ENTRIES: [(&str, &str); 3] = [
@@ -271,6 +302,14 @@ mod tests {
 
     fn form(text: &str, append: bool, entry: usize) -> Form {
         Form { text: text.to_string(), append, entry }
+    }
+
+    #[test]
+    fn a_word_names_a_means() {
+        assert_eq!(means_of("label"), Some(Means::Label));
+        assert_eq!(means_of("notification"), Some(Means::Notification));
+        assert_eq!(means_of("other"), None);
+        assert_eq!(SAVE_MEANS, &[Means::Label]);
     }
 
     #[test]

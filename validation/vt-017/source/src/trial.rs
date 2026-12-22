@@ -11,12 +11,21 @@
 //!   VT017_PROMISES2 the promises of the second call of pledge(2), made when the
 //!                   window is shown (row S-6); empty: no second call
 //!   VT017_PATHS     path:permissions pairs, separated by commas
+//!   VT017_MEANS     how "Save" gives its message: label, medium, high, alert,
+//!                   or notification (row A-5); unset: as the package
 //! The data directory is added with "rwc".
 
 use std::path::Path;
 
 use crate::confine::Sets;
-use crate::core::Place;
+use crate::core::{Means, Place};
+
+pub fn means() -> Vec<Means> {
+    match std::env::var("VT017_MEANS").ok().and_then(|w| crate::core::means_of(&w)) {
+        Some(one) => vec![one],
+        None => crate::core::SAVE_MEANS.to_vec(),
+    }
+}
 
 pub fn chosen(data_dir: &Path) -> (Place, Sets) {
     let fixed = std::env::var("VT017_FIXED").is_ok();

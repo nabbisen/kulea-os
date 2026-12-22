@@ -50,7 +50,7 @@ pub fn run(arguments: &[String], data_dir: PathBuf) -> ExitCode {
         let window = if control {
             control_window(app)
         } else {
-            ui::build(app, data_dir.clone())
+            ui::build(app, data_dir.clone(), crate::core::SAVE_MEANS)
         };
         window.set_default_size(width, -1);
         if !control {
