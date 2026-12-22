@@ -246,3 +246,9 @@ Changes of rows:
 4. **The build under the limit of the class:** one build of the program as `tester` in the class `staff` as it is. The output is kept, whether it passes or fails.
 5. **If no means of A-5 is spoken,** the work stops and is reported at once (section 12, item 2).
 6. **The parts:** Part 5a holds the trials of this section and the final package. Part 5b holds every row once with the final package, V-1 to V-3 and M-1 among them. If the program of the final package has the checksum of the one of Part 4, the rows of Part 4b stand.
+
+### 14.5 After the review of Part 5a (2026-12-22)
+
+1. **The final package keeps the sets of Part 4.** Row S-7 showed that the program survives a restart of the daemon of IBus only with `proc` and `unix` in the second set and with either all of `/tmp` or a fixed directory for the socket of the daemon. Neither is taken into the prototype. The record states the three ways and what each costs.
+2. **S-7 has one more variant,** with the trial program: the daemon of IBus is stopped and started again with the promise `error` in the second set. The record states whether the program lives, what the client library does with the refusal, whether the window still takes text, and whether a core file is written. The final package does not use `error`.
+3. **A-3 is Shown** with the package of Part 4: the message of the announce call is in the transcript after the dialog. The report of Part 4b had read the line in part.
