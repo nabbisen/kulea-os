@@ -435,10 +435,11 @@ fn nodes(widget: &gtk::Widget) -> Seen {
         let mut rest = line;
         while let Some(i) = rest.find("rgb") {
             rest = &rest[i + 3..];
-            let rest2 = rest.strip_prefix('a').unwrap_or(rest);
-            let Some(open) = rest2.find('(') else { break };
-            let Some(close) = rest2.find(')') else { break };
-            let parts: Vec<f64> = rest2[open + 1..close]
+            // a color is "rgb(" or "rgba(": the same letters stand in other
+            // places of the text too (names of color spaces, data of images)
+            let Some(arguments) = rest.strip_prefix('a').unwrap_or(rest).strip_prefix('(') else { continue };
+            let Some(close) = arguments.find(')') else { break };
+            let parts: Vec<f64> = arguments[..close]
                 .split(',')
                 .filter_map(|p| p.trim().parse().ok())
                 .collect();
@@ -450,7 +451,7 @@ fn nodes(widget: &gtk::Widget) -> Seen {
                     _ => seen.background.push(c),
                 }
             }
-            rest = &rest2[close..];
+            rest = &arguments[close..];
         }
     }
     seen
