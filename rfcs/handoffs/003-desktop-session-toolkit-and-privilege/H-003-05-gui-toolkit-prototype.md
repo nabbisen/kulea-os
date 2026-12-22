@@ -252,3 +252,15 @@ Changes of rows:
 1. **The final package keeps the sets of Part 4.** Row S-7 showed that the program survives a restart of the daemon of IBus only with `proc` and `unix` in the second set and with either all of `/tmp` or a fixed directory for the socket of the daemon. Neither is taken into the prototype. The record states the three ways and what each costs.
 2. **S-7 has one more variant,** with the trial program: the daemon of IBus is stopped and started again with the promise `error` in the second set. The record states whether the program lives, what the client library does with the refusal, whether the window still takes text, and whether a core file is written. The final package does not use `error`.
 3. **A-3 is Shown** with the package of Part 4: the message of the announce call is in the transcript after the dialog. The report of Part 4b had read the line in part.
+
+### 14.6 After the review of Part 5b (2026-12-23)
+
+ADR-0024, section 8, item 4, asks VT-017 to show that a GTK 4 component does not expose the content of a password field. This Handoff named ADR-0024 in section 3 and had no row for it. The row is added.
+
+| Row | What is shown | Asked by |
+|---|---|---|
+| A-6 | A window with a password field of GTK 4 and, for comparison, an ordinary text field, in the Xfce session with Orca running. The record states the role, name, states, and interfaces of the password field; what AT-SPI returns for its content through every interface and event that carries text; and the transcript of Orca while a test text is typed and when the focus returns to the field. The test searches all of its output for the test text: it is found for the ordinary field and not for the password field while its text is hidden. What is exposed while the text is shown is stated | ADR-0024 §8.4; AX-002 |
+
+The window is compiled only with a feature. The package of Part 5b is not changed: one build of the port shows that its program keeps its checksum. The row is reported as Part 6.
+
+For the rows of Part 5b: the session rows ran with a package whose program is byte for byte the program of the final package, and they stand.
