@@ -1145,7 +1145,57 @@ def layout(label, window):
                 over.append(f"{n} on {m}")
     log(f"summary: layout {label}: window {w} x {h}; {len(places)} of 8 read; outside the window: {outside or 'none'}; "
         f"overlapping: {over or 'none'}")
+    on_display(label)
     return (w, h)
+
+
+def on_display(label):
+    """Where the window is on the display (xwininfo(1)), and how much of it is
+    below the lower edge: AT-SPI gives places inside the window only."""
+    def numbers(*arguments):
+        out = subprocess.run(["xwininfo", *arguments], capture_output=True, text=True, timeout=30).stdout
+        return {k: int(v) for k, v in re.findall(r"(Absolute upper-left X|Absolute upper-left Y|Width|Height):\s+(-?\d+)", out)}
+    mine, root = numbers("-name", WINDOW), numbers("-root")
+    y, h = mine["Absolute upper-left Y"], mine["Height"]
+    log(f"summary: layout {label}: on the display of {root['Width']} x {root['Height']} the window is at "
+        f"{mine['Absolute upper-left X']},{y}, {mine['Width']} x {h}; below the lower edge: {max(0, y + h - root['Height'])} pixels")
+
+
+def look(outdir, program, env):
+    """What the window shows on the display: after 30 s, and after input from the
+    keyboard of the rig. The colours of the window's own picture (xwd(1)) are
+    counted: a window with nothing drawn has one."""
+    app, window, data = start(outdir, program, env)
+    entry, save, clear, append, combo, status = controls(window)
+    ident = re.search(r"Window id: (0x[0-9a-fA-F]+)",
+                      subprocess.run(["xwininfo", "-name", WINDOW], capture_output=True, text=True, timeout=30).stdout).group(1)
+
+    def colours(label):
+        width, height, step, per_line, pixels = window_pixels(ident)
+        seen = {pixels[r * per_line + c * step: r * per_line + c * step + step] for r in range(height) for c in range(width)}
+        log(f"summary: {label}: the picture of the window ({width} x {height}) has {len(seen)} colours")
+
+    time.sleep(30)
+    colours("30 s after the start")
+    host_capture("look-start")
+    host_text("abc")
+    time.sleep(2)
+    for key in ("tab", "tab", "spc"):
+        host_key(key)
+        time.sleep(1)
+    time.sleep(10)
+    log(f"summary: after the keys: the text field holds {text_of(entry)!r}; the check box is checked: "
+        f"{append.getState().contains(pyatspi.STATE_CHECKED)}")
+    colours("after the keys")
+    host_capture("look-after-keys")
+    said = messages(outdir, program)
+    log(f"summary: messages of the program: {len(said)} lines, of which {sum('Failed to attach to x11 shm' in l for l in said)} "
+        "say 'Failed to attach to x11 shm'")
+    for line in said:
+        if "renderer" in line.lower():
+            log(f"message of the program: {line[:200]}")
+    stop()
+    return 0
 
 
 def inspect(outdir, label):
@@ -1157,6 +1207,11 @@ def inspect(outdir, label):
     done = subprocess.run([program, "inspect", "0", "420", "100"], capture_output=True, text=True, timeout=90,
                           env=dict(os.environ, XDG_DATA_HOME=data, GTK_A11Y="none", GSK_RENDERER="cairo"))
     log(f"--- level 2, {label}: status {done.returncode}")
+    if done.returncode != 0:
+        errors = [l for l in done.stderr.splitlines() if l.strip() and "Theme parser" not in l]
+        first = next((i for i, l in enumerate(errors) if "panicked" in l), None)
+        for line in (errors[first:first + 3] if first is not None else []) + errors[-3:]:
+            log(f"  level2 {label}: error output: {line[:300]}")
     for line in done.stdout.splitlines():
         if not line.startswith("widget "):
             log(f"  level2 {label}: {line[:220]}")
@@ -1631,7 +1686,7 @@ def scene_check(entry):
 
 def main():
     global log_file, OUT
-    if len(sys.argv) < 4 or sys.argv[1] not in ("explore", "tree", "operate", "rest", "orca", "im", "a2", "a34", "imrow", "a5", "s7", "v1", "v2", "v3", "m1"):
+    if len(sys.argv) < 4 or sys.argv[1] not in ("explore", "tree", "operate", "rest", "orca", "im", "a2", "a34", "imrow", "a5", "s7", "v1", "v2", "v3", "m1", "look"):
         print(__doc__, file=sys.stderr)
         return 2
     mode, outdir, program = sys.argv[1:4]
@@ -1645,7 +1700,7 @@ def main():
     signal.alarm({"rest": 1300, "a5": 900, "s7": 900, "v1": 900, "v2": 900, "v3": 900}.get(mode, HARD_LIMIT))
     status = 0
     try:
-        status = {"explore": explore, "tree": tree, "operate": operate, "rest": rest, "orca": orca, "im": im, "a2": a2, "a34": a34, "imrow": imrow, "a5": a5, "s7": s7, "v1": v1, "v2": v2, "v3": v3, "m1": m1}[mode](outdir, program, env)
+        status = {"explore": explore, "tree": tree, "operate": operate, "rest": rest, "orca": orca, "im": im, "a2": a2, "a34": a34, "imrow": imrow, "a5": a5, "s7": s7, "v1": v1, "v2": v2, "v3": v3, "m1": m1, "look": look}[mode](outdir, program, env)
     except Anomaly as error:
         log(f"STOP at the first anomaly: {error}")
         status = 1

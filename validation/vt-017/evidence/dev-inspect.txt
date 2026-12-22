@@ -1,17 +1,17 @@
 A development build of the prototype, mode inspect (VT-017)
 
-Run vt017-d-dev-57; guest-dev.sh ended with status 0
+Run vt017-d-dev-58; guest-dev.sh ended with status 0
 
   | === guest-dev begin
   | mode: inspect
   | mode: inspect
-  | start 1797940567
+  | start 1797950774
   |    Compiling vt017-proto v0.1.0 (/home/tester/dev/prototype)
-  |     Finished `release` profile [optimized] target(s) in 16.22s
-  | end 1797940583
+  |     Finished `release` profile [optimized] target(s) in 2.63s
+  | end 1797950776
   | cargo status: 0
-  | -rwxr-xr-x  2 tester  tester  1003776 Dec 22 11:56 /home/tester/dev/target/release/vt017-proto
-  | Xvfb: 74902 Xvfb 
+  | -rwxr-xr-x  2 tester  tester  1003584 Dec 22 14:46 /home/tester/dev/target/release/vt017-proto
+  | Xvfb: 45235 Xvfb 
   | === inspect 100 420 100
   | inspect: program text 100 %, window asked 420 px, status 100 %
   | settings that GTK reads: theme Some("Default"), font Some("Sans 10"), xft-dpi 98304, animations true; GTK_THEME None
@@ -474,6 +474,6 @@ Run vt017-d-dev-57; guest-dev.sh ended with status 0
   | contrast GtkLabel       text 1.92 to 1 against color or gradient nodes of the widget (limit 4.5)
   | RESULT contrast below its limit: 5; not read: 0
   | status of the program: 0
-  | RIGFILE out aa27b9e9b39cddcd1bec427e65cfc2fd387a5a216a76ac65747e8e18ab38f922 vt017-proto-inspect
+  | RIGFILE out c4a410beb5f0b129a059052436105cd7630a5b40e0ac2f409d1acd8279de1eb8 vt017-proto-inspect
   | archive written to /dev/rsd1c
   | === guest-dev end 0

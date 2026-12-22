@@ -132,6 +132,9 @@ RUNS = {
     # S-7, one more variant (trial; H-003-05 14.5): the promise error in the
     # second call, so also in the first: a later call cannot add a promise
     "s7-ibus-error": ("s7", "trial", "VT017_FIXED=1 GSK_RENDERER=cairo VT017_SERVICE=ibus GTK_IM_MODULE=ibus XMODIFIERS=@im=ibus XDG_CONFIG_HOME=/home/tester/.config VT017_PROMISES=stdio,rpath,wpath,cpath,unix,prot_exec,flock,proc,error VT017_PROMISES2=stdio,rpath,wpath,cpath,error", 900),
+    # what each renderer shows on the display (R-1)
+    "look-default": ("look", "trial", "VT017_ONLY=none G_MESSAGES_DEBUG=all GSK_DEBUG=renderer", 600),
+    "look-cairo": ("look", "package", "G_MESSAGES_DEBUG=all GSK_DEBUG=renderer", 600),
     "meansdiag": ("meansdiag", "trial", "VT017_ONLY=none", 300),
     # S-1: the search for the sets; env = renderer and place
     "sets-default": ("sets", "trial", "default start", 3000),
