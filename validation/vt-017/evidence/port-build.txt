@@ -1,17 +1,17 @@
 A build of the port of the prototype, mode build (VT-017)
 
-Run vt017-b-port-build-5: guest vt017-b, started with snapshot from its recorded disk state.
+Run vt017-b-port-build-7: guest vt017-b, started with snapshot from its recorded disk state.
 What the run checked:
   disk state before the run: recorded vt017-b.qcow2 f64682f9298eb6180674f287cd4e528b1f6ff15a24d1fa3c9bad6a6e23c5cf28
   disk state before the run: recorded vt017-b.vars.fd 7722fa3cffd615e6c3bf72f0b5569ec33f97fc83e39f33b12789f0454a90fd8a
   disk state before the run: base vt032-build.qcow2 d3124cf3576da284c9a186f30e5319272120023aa5b9fab84bc6a193b6a08e0e
-  distribution file: 20854 bytes, SHA-256 KFKPNZPlru8E9SZ8Onm85UKcd6OoX36CnsEaxSe/stk=
+  distribution file: 21869 bytes, SHA-256 Bj941HMQwLgz98iEPuil2RUIYxbS8seEnr4Mso9Xm/s=
   crates offered: 66; crates.inc and distinfo agree with the lists of the release tree
   disk state after the run: recorded vt017-b.qcow2 f64682f9298eb6180674f287cd4e528b1f6ff15a24d1fa3c9bad6a6e23c5cf28
   disk state after the run: recorded vt017-b.vars.fd 7722fa3cffd615e6c3bf72f0b5569ec33f97fc83e39f33b12789f0454a90fd8a
   disk state after the run: base vt032-build.qcow2 d3124cf3576da284c9a186f30e5319272120023aa5b9fab84bc6a193b6a08e0e
   file from the guest: status, 2 bytes, SHA-256 9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa
-  file from the guest: vt017-proto-0.1.0.tgz, 261501 bytes, SHA-256 368a2b1aa331d0a2aad8479acb214378d30e2c052310d907bc5147576ef0a88d
+  file from the guest: vt017-proto-0.1.0.tgz, 261269 bytes, SHA-256 35deabd343fc026400d6bff4f35354ae5ea344ba57a6b7d5911066c530b38d27
 
 Durations of the steps in seconds: from the line RIGSTEP of the step to the
 line of the next one. Guest: the clock of the guest. Rig: the time of the rig,
@@ -21,12 +21,12 @@ noted when the rig read the line (every second), without the pauses of the guard
   setup	0	0
   fetch	3	3
   checksum	0	0
-  extract	2	2
-  build	153	145
+  extract	1	1
+  build	133	133
   test	2	2
   fake	0	0
-  package	5	6
-  checks	20	20
+  package	5	5
+  checks	19	19
   packet-filter	0	0
 
 Requests of the guest to the service of the rig, counted by status and place:
@@ -39,7 +39,7 @@ Requests of the guest to the service of the rig, counted by status and place:
 Output of guest-port.sh:
   | === guest-port begin
   | mode: build
-  | RIGSTEP versions 1797895738
+  | RIGSTEP versions 1797951083
   | --- versions
   | uname: OpenBSD 8.0 amd64
   | rustc 1.98.1 (48a229cea 2026-09-01) (built from a source tarball)
@@ -54,7 +54,7 @@ Output of guest-port.sh:
   | 512
   | 16777216
   | 512
-  | RIGSTEP setup 1797895738
+  | RIGSTEP setup 1797951083
   | --- setup
   | give /usr/ports/distfiles to _pfetch:_pfetch (but not build-stats)
   | give /usr/ports/pobj/locks to _pbuild:_pbuild
@@ -74,7 +74,7 @@ Output of guest-port.sh:
   | /usr/ports/packages
   | /usr/ports/pobj/vt017-proto-0.1.0/build-amd64/target
   | SHA-256 of /etc/pf.conf: 479bf4f96743322aa7aa914ca0fcaa993347da9fc7bb210c87a8cd7272a3cbaf
-  | pf: Status: Enabled for 0 days 00:01:14              Debug: err
+  | pf: Status: Enabled for 0 days 00:01:13              Debug: err
   | the loaded rules (pfctl -s rules):
   |   | block return all
   |   | pass all flags S/SA
@@ -84,25 +84,25 @@ Output of guest-port.sh:
   | counters of the rules before the build (pfctl -vvs rules):
   |   | @0 block return all
   |   |   [ Evaluations: 9         Packets: 0         Bytes: 0           States: 0     ]
-  |   |   [ Inserted: uid 0 pid 65418 State Creations: 0     ]
+  |   |   [ Inserted: uid 0 pid 56904 State Creations: 0     ]
   |   | @1 pass all flags S/SA
-  |   |   [ Evaluations: 9         Packets: 70        Bytes: 31428       States: 4     ]
-  |   |   [ Inserted: uid 0 pid 65418 State Creations: 8     ]
+  |   |   [ Evaluations: 9         Packets: 71        Bytes: 33377       States: 4     ]
+  |   |   [ Inserted: uid 0 pid 56904 State Creations: 8     ]
   |   | @2 block return in on ! lo0 proto tcp from any to any port 6000:6010
   |   |   [ Evaluations: 9         Packets: 0         Bytes: 0           States: 0     ]
-  |   |   [ Inserted: uid 0 pid 65418 State Creations: 0     ]
+  |   |   [ Inserted: uid 0 pid 56904 State Creations: 0     ]
   |   | @3 block return out log proto tcp all user = 55
   |   |   [ Evaluations: 8         Packets: 0         Bytes: 0           States: 0     ]
-  |   |   [ Inserted: uid 0 pid 65418 State Creations: 0     ]
+  |   |   [ Inserted: uid 0 pid 56904 State Creations: 0     ]
   |   | @4 block return out log proto udp all user = 55
   |   |   [ Evaluations: 9         Packets: 0         Bytes: 0           States: 0     ]
-  |   |   [ Inserted: uid 0 pid 65418 State Creations: 0     ]
+  |   |   [ Inserted: uid 0 pid 56904 State Creations: 0     ]
   | free space:
   |   | Filesystem  1K-blocks      Used     Avail Capacity  Mounted on
-  |   | /dev/sd0f     4071582   2417808   1450196    63%    /usr
+  |   | /dev/sd0f     4071582   2417776   1450228    63%    /usr
   |   | /dev/sd0k     9157934         2   8700036     1%    /usr/obj
   |   | /dev/sd0h     4894334   1024164   3625454    23%    /usr/local
-  |   | /dev/sd0d     2189102        46   2079602     1%    /tmp
+  |   | /dev/sd0d     2189102        48   2079600     1%    /tmp
   | packages of the build host, by name (76):
   |   | adwaita-icon-theme-50.0
   |   | adwaita-icon-theme-legacy-46.2p0
@@ -180,7 +180,7 @@ Output of guest-port.sh:
   |   | wayland-1.26.0
   |   | xz-5.8.4
   |   | zstd-1.5.7p0
-  | RIGSTEP fetch 1797895738
+  | RIGSTEP fetch 1797951083
   | --- fetch
   | ===>  Checking files for vt017-proto-0.1.0
   | >> Fetch http://10.0.2.100/vt-017/distfiles/vt017-proto-0.1.0.tar.gz
@@ -253,9 +253,9 @@ Output of guest-port.sh:
   | make fetch as tester: status 0
   | files in the distribution directory: 2; crates: 66
   | total 52
-  | drwxr-xr-x  2 _pfetch  _pfetch   2560 Dec 21 23:29 cargo
-  | -rw-r--r--  1 _pfetch  _pfetch  20854 Dec 21 23:28 vt017-proto-0.1.0.tar.gz
-  | RIGSTEP checksum 1797895741
+  | drwxr-xr-x  2 _pfetch  _pfetch   2560 Dec 22 14:51 cargo
+  | -rw-r--r--  1 _pfetch  _pfetch  21869 Dec 22 14:51 vt017-proto-0.1.0.tar.gz
+  | RIGSTEP checksum 1797951086
   | --- checksum
   | ===>  Checking files for vt017-proto-0.1.0
   | `/usr/ports/distfiles/vt017-proto-0.1.0.tar.gz' is up to date.
@@ -327,7 +327,7 @@ Output of guest-port.sh:
   | `/usr/ports/distfiles/cargo/winnow-1.0.2.tar.gz' is up to date.
   | >> (SHA256) all files: OK
   | make checksum as tester: status 0
-  | RIGSTEP extract 1797895741
+  | RIGSTEP extract 1797951086
   | --- extract
   | ===> Building from scratch vt017-proto-0.1.0
   | ===>  Checking files for vt017-proto-0.1.0
@@ -409,7 +409,7 @@ Output of guest-port.sh:
   | make extract as tester: status 0
   | owners in /usr/ports/pobj/vt017-proto-0.1.0 (count, owner:group):
   | 4406 _pbuild:_pbuild
-  | RIGSTEP build 1797895743
+  | RIGSTEP build 1797951087
   | --- build
   | ===>  Patching for vt017-proto-0.1.0
   | ===>  Compiler link: clang -> /usr/bin/clang
@@ -496,20 +496,20 @@ Output of guest-port.sh:
   |      Running `/usr/local/bin/rustc --crate-name build_script_build --edition=2018 /usr/ports/pobj/vt017-proto-0.1.0/vt017-proto-0.1.0/modcargo-crates/target-lexicon-0.13.3/build.rs --error-format=json --json=diagnostic-rendered-ansi,artifacts,future-incompat --crate-type bin --emit=dep-info,link -C embed-bitcode=no -C debug-assertions=off --cfg 'feature="default"' --check-cfg 'cfg(docsrs,test)' --check-cfg 'cfg(feature, values("arch_z80", "arch_zkasm", "default", "serde", "serde_support", "std"))' -C metadata=95c3cda73fbc92fc -C extra-filename=-46b6b35751c651f4 --out-dir /usr/ports/pobj/vt017-proto-0.1.0/build-amd64/target/release/build/target-lexicon-46b6b35751c651f4 -C strip=debuginfo -L dependency=/usr/ports/pobj/vt017-proto-0.1.0/build-amd64/target/release/deps --cap-lints allow`
   |      Running `/usr/ports/pobj/vt017-proto-0.1.0/build-amd64/target/release/build/target-lexicon-46b6b35751c651f4/build-script-build`
   |      Running `/usr/local/bin/rustc --crate-name target_lexicon --edition=2018 /usr/ports/pobj/vt017-proto-0.1.0/vt017-proto-0.1.0/modcargo-crates/target-lexicon-0.13.3/src/lib.rs --error-format=json --json=diagnostic-rendered-ansi,artifacts,future-incompat --crate-type lib --emit=dep-info,metadata,link -C embed-bitcode=no -C debug-assertions=off --cfg 'feature="default"' --check-cfg 'cfg(docsrs,test)' --check-cfg 'cfg(feature, values("arch_z80", "arch_zkasm", "default", "serde", "serde_support", "std"))' -C metadata=6744e750836cca9d -C extra-filename=-27409c89612c14a2 --out-dir /usr/ports/pobj/vt017-proto-0.1.0/build-amd64/target/release/deps -C strip=debuginfo -L dependency=/usr/ports/pobj/vt017-proto-0.1.0/build-amd64/target/release/deps --cap-lints allow --cfg 'feature="rust_1_40"'`
-  |    Compiling heck v0.5.0
-  |      Running `/usr/local/bin/rustc --crate-name heck --edition=2021 /usr/ports/pobj/vt017-proto-0.1.0/vt017-proto-0.1.0/modcargo-crates/heck-0.5.0/src/lib.rs --error-format=json --json=diagnostic-rendered-ansi,artifacts,future-incompat --crate-type lib --emit=dep-info,metadata,link -C embed-bitcode=no -C debug-assertions=off --check-cfg 'cfg(docsrs,test)' --check-cfg 'cfg(feature, values())' -C metadata=0d808a02f6ad6fd0 -C extra-filename=-a17f61bfa9a8d1a3 --out-dir /usr/ports/pobj/vt017-proto-0.1.0/build-amd64/target/release/deps -C strip=debuginfo -L dependency=/usr/ports/pobj/vt017-proto-0.1.0/build-amd64/target/release/deps --cap-lints allow`
-  |    Compiling serde_spanned v1.1.1
-  |      Running `/usr/local/bin/rustc --crate-name serde_spanned --edition=2024 /usr/ports/pobj/vt017-proto-0.1.0/vt017-proto-0.1.0/modcargo-crates/serde_spanned-1.1.1/src/lib.rs --error-format=json --json=diagnostic-rendered-ansi,artifacts,future-incompat --crate-type lib --emit=dep-info,metadata,link -C embed-bitcode=no --warn=rust_2018_idioms '--warn=clippy::zero_sized_map_values' '--warn=clippy::wildcard_imports' '--warn=clippy::verbose_file_reads' '--warn=clippy::use_self' --warn=unused_qualifications --warn=unused_macro_rules --warn=unused_lifetimes --warn=unsafe_op_in_unsafe_fn --warn=unreachable_pub --allow=unnameable_types '--warn=clippy::uninlined_format_args' '--warn=clippy::trait_duplication_in_bounds' '--warn=clippy::todo' '--warn=clippy::string_lit_as_bytes' '--warn=clippy::string_add_assign' '--warn=clippy::string_add' '--warn=clippy::str_to_string' '--warn=clippy::semicolon_if_nothing_returned' '--warn=clippy::self_named_module_files' '--warn=clippy::same_functions_in_if_condition' '--allow=clippy::result_large_err' '--warn=clippy::rest_pat_in_fully_bound_structs' '--warn=clippy::ref_option_ref' '--warn=clippy::redundant_feature_names' '--warn=clippy::rc_mutex' '--warn=clippy::ptr_as_ptr' '--warn=clippy::path_buf_push_overwrite' '--warn=clippy::negative_feature_names' '--warn=clippy::needless_for_each' '--allow=clippy::needless_continue' '--allow=clippy::needless_bool' '--warn=clippy::mutex_integer' '--warn=clippy::mem_forget' '--warn=clippy::macro_use_imports' '--warn=clippy::lossy_float_literal' '--warn=clippy::linkedlist' '--allow=clippy::let_and_return' '--warn=clippy::large_types_passed_by_value' '--warn=clippy::large_stack_arrays' '--warn=clippy::large_digit_groups' '--warn=clippy::invalid_upcast_comparisons' '--warn=clippy::infinite_loop' '--warn=clippy::inefficient_to_string' '--warn=clippy::inconsistent_struct_constructor' '--warn=clippy::imprecise_flops' '--warn=clippy::implicit_clone' '--allow=clippy::if_same_then_else' '--allow=clippy::get_first' '--warn=clippy::from_iter_instead_of_collect' '--warn=clippy::fn_params_excessive_bools' '--warn=clippy::float_cmp_const' '--warn=clippy::flat_map_option' '--warn=clippy::filter_map_next' '--warn=clippy::fallible_impl_from' '--warn=clippy::explicit_into_iter_loop' '--warn=clippy::explicit_deref_methods' '--warn=clippy::expl_impl_clone_on_copy' '--warn=clippy::enum_glob_use' '--warn=clippy::empty_enums' '--warn=clippy::doc_markdown' '--warn=clippy::debug_assert_with_mut_call' '--warn=clippy::dbg_macro' '--warn=clippy::create_dir' '--allow=clippy::collapsible_else_if' '--warn=clippy::checked_conversions' '--allow=clippy::branches_sharing_code' '--allow=clippy::bool_assert_comparison' -C debug-assertions=off --cfg 'feature="alloc"' --cfg 'feature="std"' --check-cfg 'cfg(docsrs,test)' --check-cfg 'cfg(feature, values("alloc", "default", "serde", "std"))' -C metadata=d309253e7c91b502 -C extra-filename=-bf4a434efcbc6ba1 --out-dir /usr/ports/pobj/vt017-proto-0.1.0/build-amd64/target/release/deps -C strip=debuginfo -L dependency=/usr/ports/pobj/vt017-proto-0.1.0/build-amd64/target/release/deps --cap-lints allow`
   |    Compiling smallvec v1.15.1
   |      Running `/usr/local/bin/rustc --crate-name smallvec --edition=2018 /usr/ports/pobj/vt017-proto-0.1.0/vt017-proto-0.1.0/modcargo-crates/smallvec-1.15.1/src/lib.rs --error-format=json --json=diagnostic-rendered-ansi,artifacts,future-incompat --crate-type lib --emit=dep-info,metadata,link -C embed-bitcode=no -C debug-assertions=off --check-cfg 'cfg(docsrs,test)' --check-cfg 'cfg(feature, values("arbitrary", "bincode", "const_generics", "const_new", "debugger_visualizer", "drain_filter", "drain_keep_rest", "impl_bincode", "malloc_size_of", "may_dangle", "serde", "specialization", "union", "unty", "write"))' -C metadata=73dc061bc6c926c7 -C extra-filename=-1e25dd1e5ba5d321 --out-dir /usr/ports/pobj/vt017-proto-0.1.0/build-amd64/target/release/deps -C strip=debuginfo -L dependency=/usr/ports/pobj/vt017-proto-0.1.0/build-amd64/target/release/deps --cap-lints allow`
-  |    Compiling cfg-expr v0.20.7
-  |      Running `/usr/local/bin/rustc --crate-name cfg_expr --edition=2024 /usr/ports/pobj/vt017-proto-0.1.0/vt017-proto-0.1.0/modcargo-crates/cfg-expr-0.20.7/src/lib.rs --error-format=json --json=diagnostic-rendered-ansi,artifacts,future-incompat --crate-type lib --emit=dep-info,metadata,link -C embed-bitcode=no -C debug-assertions=off --cfg 'feature="default"' --cfg 'feature="target-lexicon"' --cfg 'feature="targets"' --check-cfg 'cfg(docsrs,test)' --check-cfg 'cfg(feature, values("default", "target-lexicon", "targets"))' -C metadata=7ecb7dde61177da4 -C extra-filename=-2692a03dec38103f --out-dir /usr/ports/pobj/vt017-proto-0.1.0/build-amd64/target/release/deps -C strip=debuginfo -L dependency=/usr/ports/pobj/vt017-proto-0.1.0/build-amd64/target/release/deps --extern smallvec=/usr/ports/pobj/vt017-proto-0.1.0/build-amd64/target/release/deps/libsmallvec-1e25dd1e5ba5d321.rmeta --extern target_lexicon=/usr/ports/pobj/vt017-proto-0.1.0/build-amd64/target/release/deps/libtarget_lexicon-27409c89612c14a2.rmeta --cap-lints allow`
+  |    Compiling serde_spanned v1.1.1
+  |      Running `/usr/local/bin/rustc --crate-name serde_spanned --edition=2024 /usr/ports/pobj/vt017-proto-0.1.0/vt017-proto-0.1.0/modcargo-crates/serde_spanned-1.1.1/src/lib.rs --error-format=json --json=diagnostic-rendered-ansi,artifacts,future-incompat --crate-type lib --emit=dep-info,metadata,link -C embed-bitcode=no --warn=rust_2018_idioms '--warn=clippy::zero_sized_map_values' '--warn=clippy::wildcard_imports' '--warn=clippy::verbose_file_reads' '--warn=clippy::use_self' --warn=unused_qualifications --warn=unused_macro_rules --warn=unused_lifetimes --warn=unsafe_op_in_unsafe_fn --warn=unreachable_pub --allow=unnameable_types '--warn=clippy::uninlined_format_args' '--warn=clippy::trait_duplication_in_bounds' '--warn=clippy::todo' '--warn=clippy::string_lit_as_bytes' '--warn=clippy::string_add_assign' '--warn=clippy::string_add' '--warn=clippy::str_to_string' '--warn=clippy::semicolon_if_nothing_returned' '--warn=clippy::self_named_module_files' '--warn=clippy::same_functions_in_if_condition' '--allow=clippy::result_large_err' '--warn=clippy::rest_pat_in_fully_bound_structs' '--warn=clippy::ref_option_ref' '--warn=clippy::redundant_feature_names' '--warn=clippy::rc_mutex' '--warn=clippy::ptr_as_ptr' '--warn=clippy::path_buf_push_overwrite' '--warn=clippy::negative_feature_names' '--warn=clippy::needless_for_each' '--allow=clippy::needless_continue' '--allow=clippy::needless_bool' '--warn=clippy::mutex_integer' '--warn=clippy::mem_forget' '--warn=clippy::macro_use_imports' '--warn=clippy::lossy_float_literal' '--warn=clippy::linkedlist' '--allow=clippy::let_and_return' '--warn=clippy::large_types_passed_by_value' '--warn=clippy::large_stack_arrays' '--warn=clippy::large_digit_groups' '--warn=clippy::invalid_upcast_comparisons' '--warn=clippy::infinite_loop' '--warn=clippy::inefficient_to_string' '--warn=clippy::inconsistent_struct_constructor' '--warn=clippy::imprecise_flops' '--warn=clippy::implicit_clone' '--allow=clippy::if_same_then_else' '--allow=clippy::get_first' '--warn=clippy::from_iter_instead_of_collect' '--warn=clippy::fn_params_excessive_bools' '--warn=clippy::float_cmp_const' '--warn=clippy::flat_map_option' '--warn=clippy::filter_map_next' '--warn=clippy::fallible_impl_from' '--warn=clippy::explicit_into_iter_loop' '--warn=clippy::explicit_deref_methods' '--warn=clippy::expl_impl_clone_on_copy' '--warn=clippy::enum_glob_use' '--warn=clippy::empty_enums' '--warn=clippy::doc_markdown' '--warn=clippy::debug_assert_with_mut_call' '--warn=clippy::dbg_macro' '--warn=clippy::create_dir' '--allow=clippy::collapsible_else_if' '--warn=clippy::checked_conversions' '--allow=clippy::branches_sharing_code' '--allow=clippy::bool_assert_comparison' -C debug-assertions=off --cfg 'feature="alloc"' --cfg 'feature="std"' --check-cfg 'cfg(docsrs,test)' --check-cfg 'cfg(feature, values("alloc", "default", "serde", "std"))' -C metadata=d309253e7c91b502 -C extra-filename=-bf4a434efcbc6ba1 --out-dir /usr/ports/pobj/vt017-proto-0.1.0/build-amd64/target/release/deps -C strip=debuginfo -L dependency=/usr/ports/pobj/vt017-proto-0.1.0/build-amd64/target/release/deps --cap-lints allow`
+  |    Compiling heck v0.5.0
+  |      Running `/usr/local/bin/rustc --crate-name heck --edition=2021 /usr/ports/pobj/vt017-proto-0.1.0/vt017-proto-0.1.0/modcargo-crates/heck-0.5.0/src/lib.rs --error-format=json --json=diagnostic-rendered-ansi,artifacts,future-incompat --crate-type lib --emit=dep-info,metadata,link -C embed-bitcode=no -C debug-assertions=off --check-cfg 'cfg(docsrs,test)' --check-cfg 'cfg(feature, values())' -C metadata=0d808a02f6ad6fd0 -C extra-filename=-a17f61bfa9a8d1a3 --out-dir /usr/ports/pobj/vt017-proto-0.1.0/build-amd64/target/release/deps -C strip=debuginfo -L dependency=/usr/ports/pobj/vt017-proto-0.1.0/build-amd64/target/release/deps --cap-lints allow`
   |    Compiling toml v1.1.2+spec-1.1.0
   |      Running `/usr/local/bin/rustc --crate-name toml --edition=2024 /usr/ports/pobj/vt017-proto-0.1.0/vt017-proto-0.1.0/modcargo-crates/toml-1.1.2+spec-1.1.0/src/lib.rs --error-format=json --json=diagnostic-rendered-ansi,artifacts,future-incompat --crate-type lib --emit=dep-info,metadata,link -C embed-bitcode=no --warn=rust_2018_idioms '--warn=clippy::zero_sized_map_values' '--warn=clippy::wildcard_imports' '--warn=clippy::verbose_file_reads' '--warn=clippy::use_self' --warn=unused_qualifications --warn=unused_macro_rules --warn=unused_lifetimes --warn=unsafe_op_in_unsafe_fn --warn=unreachable_pub --allow=unnameable_types '--warn=clippy::uninlined_format_args' '--warn=clippy::trait_duplication_in_bounds' '--warn=clippy::todo' '--warn=clippy::string_lit_as_bytes' '--warn=clippy::string_add_assign' '--warn=clippy::string_add' '--warn=clippy::str_to_string' '--warn=clippy::semicolon_if_nothing_returned' '--warn=clippy::self_named_module_files' '--warn=clippy::same_functions_in_if_condition' '--allow=clippy::result_large_err' '--warn=clippy::rest_pat_in_fully_bound_structs' '--warn=clippy::ref_option_ref' '--warn=clippy::redundant_feature_names' '--warn=clippy::rc_mutex' '--warn=clippy::ptr_as_ptr' '--warn=clippy::path_buf_push_overwrite' '--warn=clippy::negative_feature_names' '--warn=clippy::needless_for_each' '--allow=clippy::needless_continue' '--allow=clippy::needless_bool' '--warn=clippy::mutex_integer' '--warn=clippy::mem_forget' '--warn=clippy::macro_use_imports' '--warn=clippy::lossy_float_literal' '--warn=clippy::linkedlist' '--allow=clippy::let_and_return' '--warn=clippy::large_types_passed_by_value' '--warn=clippy::large_stack_arrays' '--warn=clippy::large_digit_groups' '--warn=clippy::invalid_upcast_comparisons' '--warn=clippy::infinite_loop' '--warn=clippy::inefficient_to_string' '--warn=clippy::inconsistent_struct_constructor' '--warn=clippy::imprecise_flops' '--warn=clippy::implicit_clone' '--allow=clippy::if_same_then_else' '--allow=clippy::get_first' '--warn=clippy::from_iter_instead_of_collect' '--warn=clippy::fn_params_excessive_bools' '--warn=clippy::float_cmp_const' '--warn=clippy::flat_map_option' '--warn=clippy::filter_map_next' '--warn=clippy::fallible_impl_from' '--warn=clippy::explicit_into_iter_loop' '--warn=clippy::explicit_deref_methods' '--warn=clippy::expl_impl_clone_on_copy' '--warn=clippy::enum_glob_use' '--warn=clippy::empty_enums' '--warn=clippy::doc_markdown' '--warn=clippy::debug_assert_with_mut_call' '--warn=clippy::dbg_macro' '--warn=clippy::create_dir' '--allow=clippy::collapsible_else_if' '--warn=clippy::checked_conversions' '--allow=clippy::branches_sharing_code' '--allow=clippy::bool_assert_comparison' -C debug-assertions=off --cfg 'feature="parse"' --cfg 'feature="std"' --check-cfg 'cfg(docsrs,test)' --check-cfg 'cfg(feature, values("debug", "default", "display", "fast_hash", "parse", "preserve_order", "serde", "std", "unbounded"))' -C metadata=702838f28eec0fee -C extra-filename=-7756bb7e8e4d3638 --out-dir /usr/ports/pobj/vt017-proto-0.1.0/build-amd64/target/release/deps -C strip=debuginfo -L dependency=/usr/ports/pobj/vt017-proto-0.1.0/build-amd64/target/release/deps --extern serde_spanned=/usr/ports/pobj/vt017-proto-0.1.0/build-amd64/target/release/deps/libserde_spanned-bf4a434efcbc6ba1.rmeta --extern toml_datetime=/usr/ports/pobj/vt017-proto-0.1.0/build-amd64/target/release/deps/libtoml_datetime-c518469ac99f6781.rmeta --extern toml_parser=/usr/ports/pobj/vt017-proto-0.1.0/build-amd64/target/release/deps/libtoml_parser-c394184db7cf2b39.rmeta --extern winnow=/usr/ports/pobj/vt017-proto-0.1.0/build-amd64/target/release/deps/libwinnow-c8b02151a629ec81.rmeta --cap-lints allow`
-  |    Compiling version-compare v0.2.1
-  |      Running `/usr/local/bin/rustc --crate-name version_compare --edition=2021 /usr/ports/pobj/vt017-proto-0.1.0/vt017-proto-0.1.0/modcargo-crates/version-compare-0.2.1/src/lib.rs --error-format=json --json=diagnostic-rendered-ansi,artifacts,future-incompat --crate-type lib --emit=dep-info,metadata,link -C embed-bitcode=no --warn=unexpected_cfgs --check-cfg 'cfg(tarpaulin)' -C debug-assertions=off --check-cfg 'cfg(docsrs,test)' --check-cfg 'cfg(feature, values())' -C metadata=422bd2f45468ed0d -C extra-filename=-211fa6241fa3d3ac --out-dir /usr/ports/pobj/vt017-proto-0.1.0/build-amd64/target/release/deps -C strip=debuginfo -L dependency=/usr/ports/pobj/vt017-proto-0.1.0/build-amd64/target/release/deps --cap-lints allow`
+  |    Compiling cfg-expr v0.20.7
+  |      Running `/usr/local/bin/rustc --crate-name cfg_expr --edition=2024 /usr/ports/pobj/vt017-proto-0.1.0/vt017-proto-0.1.0/modcargo-crates/cfg-expr-0.20.7/src/lib.rs --error-format=json --json=diagnostic-rendered-ansi,artifacts,future-incompat --crate-type lib --emit=dep-info,metadata,link -C embed-bitcode=no -C debug-assertions=off --cfg 'feature="default"' --cfg 'feature="target-lexicon"' --cfg 'feature="targets"' --check-cfg 'cfg(docsrs,test)' --check-cfg 'cfg(feature, values("default", "target-lexicon", "targets"))' -C metadata=7ecb7dde61177da4 -C extra-filename=-2692a03dec38103f --out-dir /usr/ports/pobj/vt017-proto-0.1.0/build-amd64/target/release/deps -C strip=debuginfo -L dependency=/usr/ports/pobj/vt017-proto-0.1.0/build-amd64/target/release/deps --extern smallvec=/usr/ports/pobj/vt017-proto-0.1.0/build-amd64/target/release/deps/libsmallvec-1e25dd1e5ba5d321.rmeta --extern target_lexicon=/usr/ports/pobj/vt017-proto-0.1.0/build-amd64/target/release/deps/libtarget_lexicon-27409c89612c14a2.rmeta --cap-lints allow`
   |    Compiling pkg-config v0.3.33
   |      Running `/usr/local/bin/rustc --crate-name pkg_config --edition=2018 /usr/ports/pobj/vt017-proto-0.1.0/vt017-proto-0.1.0/modcargo-crates/pkg-config-0.3.33/src/lib.rs --error-format=json --json=diagnostic-rendered-ansi,artifacts,future-incompat --crate-type lib --emit=dep-info,metadata,link -C embed-bitcode=no -C debug-assertions=off --check-cfg 'cfg(docsrs,test)' --check-cfg 'cfg(feature, values())' -C metadata=829a7107f81e8407 -C extra-filename=-a2e074296e1da675 --out-dir /usr/ports/pobj/vt017-proto-0.1.0/build-amd64/target/release/deps -C strip=debuginfo -L dependency=/usr/ports/pobj/vt017-proto-0.1.0/build-amd64/target/release/deps --cap-lints allow`
+  |    Compiling version-compare v0.2.1
+  |      Running `/usr/local/bin/rustc --crate-name version_compare --edition=2021 /usr/ports/pobj/vt017-proto-0.1.0/vt017-proto-0.1.0/modcargo-crates/version-compare-0.2.1/src/lib.rs --error-format=json --json=diagnostic-rendered-ansi,artifacts,future-incompat --crate-type lib --emit=dep-info,metadata,link -C embed-bitcode=no --warn=unexpected_cfgs --check-cfg 'cfg(tarpaulin)' -C debug-assertions=off --check-cfg 'cfg(docsrs,test)' --check-cfg 'cfg(feature, values())' -C metadata=422bd2f45468ed0d -C extra-filename=-211fa6241fa3d3ac --out-dir /usr/ports/pobj/vt017-proto-0.1.0/build-amd64/target/release/deps -C strip=debuginfo -L dependency=/usr/ports/pobj/vt017-proto-0.1.0/build-amd64/target/release/deps --cap-lints allow`
   |    Compiling system-deps v7.0.8
   |      Running `/usr/local/bin/rustc --crate-name system_deps --edition=2018 /usr/ports/pobj/vt017-proto-0.1.0/vt017-proto-0.1.0/modcargo-crates/system-deps-7.0.8/src/lib.rs --error-format=json --json=diagnostic-rendered-ansi,artifacts,future-incompat --crate-type lib --emit=dep-info,metadata,link -C embed-bitcode=no -C debug-assertions=off --check-cfg 'cfg(docsrs,test)' --check-cfg 'cfg(feature, values())' -C metadata=4e741f40816d78c2 -C extra-filename=-79edcd3cde2b4926 --out-dir /usr/ports/pobj/vt017-proto-0.1.0/build-amd64/target/release/deps -C strip=debuginfo -L dependency=/usr/ports/pobj/vt017-proto-0.1.0/build-amd64/target/release/deps --extern cfg_expr=/usr/ports/pobj/vt017-proto-0.1.0/build-amd64/target/release/deps/libcfg_expr-2692a03dec38103f.rmeta --extern heck=/usr/ports/pobj/vt017-proto-0.1.0/build-amd64/target/release/deps/libheck-a17f61bfa9a8d1a3.rmeta --extern pkg_config=/usr/ports/pobj/vt017-proto-0.1.0/build-amd64/target/release/deps/libpkg_config-a2e074296e1da675.rmeta --extern toml=/usr/ports/pobj/vt017-proto-0.1.0/build-amd64/target/release/deps/libtoml-7756bb7e8e4d3638.rmeta --extern version_compare=/usr/ports/pobj/vt017-proto-0.1.0/build-amd64/target/release/deps/libversion_compare-211fa6241fa3d3ac.rmeta --cap-lints allow`
   |    Compiling libc v0.2.186
@@ -525,12 +525,12 @@ Output of guest-port.sh:
   |      Running `/usr/ports/pobj/vt017-proto-0.1.0/build-amd64/target/release/build/proc-macro2-d4e7efdd62241b3e/build-script-build`
   |    Compiling gobject-sys v0.22.6
   |      Running `/usr/local/bin/rustc --crate-name build_script_build --edition=2024 /usr/ports/pobj/vt017-proto-0.1.0/vt017-proto-0.1.0/modcargo-crates/gobject-sys-0.22.6/build.rs --error-format=json --json=diagnostic-rendered-ansi,artifacts,future-incompat --crate-type bin --emit=dep-info,link -C embed-bitcode=no -C debug-assertions=off --cfg 'feature="v2_58"' --cfg 'feature="v2_62"' --cfg 'feature="v2_66"' --check-cfg 'cfg(docsrs,test)' --check-cfg 'cfg(feature, values("v2_58", "v2_62", "v2_66", "v2_68", "v2_70", "v2_72", "v2_74", "v2_76", "v2_78", "v2_80", "v2_82", "v2_84", "v2_86"))' -C metadata=4941fc509d90c3cf -C extra-filename=-2dec98b37a7b57d4 --out-dir /usr/ports/pobj/vt017-proto-0.1.0/build-amd64/target/release/build/gobject-sys-2dec98b37a7b57d4 -C strip=debuginfo -L dependency=/usr/ports/pobj/vt017-proto-0.1.0/build-amd64/target/release/deps --extern system_deps=/usr/ports/pobj/vt017-proto-0.1.0/build-amd64/target/release/deps/libsystem_deps-79edcd3cde2b4926.rlib --cap-lints allow`
-  |    Compiling quote v1.0.45
-  |      Running `/usr/local/bin/rustc --crate-name build_script_build --edition=2021 /usr/ports/pobj/vt017-proto-0.1.0/vt017-proto-0.1.0/modcargo-crates/quote-1.0.45/build.rs --error-format=json --json=diagnostic-rendered-ansi,artifacts,future-incompat --crate-type bin --emit=dep-info,link -C embed-bitcode=no -C debug-assertions=off --cfg 'feature="default"' --cfg 'feature="proc-macro"' --check-cfg 'cfg(docsrs,test)' --check-cfg 'cfg(feature, values("default", "proc-macro"))' -C metadata=c6699d4c495a24f0 -C extra-filename=-373ceac82b4ba7bf --out-dir /usr/ports/pobj/vt017-proto-0.1.0/build-amd64/target/release/build/quote-373ceac82b4ba7bf -C strip=debuginfo -L dependency=/usr/ports/pobj/vt017-proto-0.1.0/build-amd64/target/release/deps --cap-lints allow`
   |    Compiling unicode-ident v1.0.24
   |      Running `/usr/local/bin/rustc --crate-name unicode_ident --edition=2021 /usr/ports/pobj/vt017-proto-0.1.0/vt017-proto-0.1.0/modcargo-crates/unicode-ident-1.0.24/src/lib.rs --error-format=json --json=diagnostic-rendered-ansi,artifacts,future-incompat --crate-type lib --emit=dep-info,metadata,link -C embed-bitcode=no -C debug-assertions=off --check-cfg 'cfg(docsrs,test)' --check-cfg 'cfg(feature, values())' -C metadata=6e44e2e83a712ff8 -C extra-filename=-65bca18d63e83c1a --out-dir /usr/ports/pobj/vt017-proto-0.1.0/build-amd64/target/release/deps -C strip=debuginfo -L dependency=/usr/ports/pobj/vt017-proto-0.1.0/build-amd64/target/release/deps --cap-lints allow`
-  |      Running `/usr/local/bin/rustc --crate-name proc_macro2 --edition=2021 /usr/ports/pobj/vt017-proto-0.1.0/vt017-proto-0.1.0/modcargo-crates/proc-macro2-1.0.106/src/lib.rs --error-format=json --json=diagnostic-rendered-ansi,artifacts,future-incompat --crate-type lib --emit=dep-info,metadata,link -C embed-bitcode=no -C debug-assertions=off --cfg 'feature="default"' --cfg 'feature="proc-macro"' --check-cfg 'cfg(docsrs,test)' --check-cfg 'cfg(feature, values("default", "nightly", "proc-macro", "span-locations"))' -C metadata=7866abefebcb0a17 -C extra-filename=-b3f97fc8a768ceaf --out-dir /usr/ports/pobj/vt017-proto-0.1.0/build-amd64/target/release/deps -C strip=debuginfo -L dependency=/usr/ports/pobj/vt017-proto-0.1.0/build-amd64/target/release/deps --extern unicode_ident=/usr/ports/pobj/vt017-proto-0.1.0/build-amd64/target/release/deps/libunicode_ident-65bca18d63e83c1a.rmeta --cap-lints allow --cfg wrap_proc_macro --cfg proc_macro_span_location --cfg proc_macro_span_file --check-cfg 'cfg(fuzzing)' --check-cfg 'cfg(no_is_available)' --check-cfg 'cfg(no_literal_byte_character)' --check-cfg 'cfg(no_literal_c_string)' --check-cfg 'cfg(no_source_text)' --check-cfg 'cfg(proc_macro_span)' --check-cfg 'cfg(proc_macro_span_file)' --check-cfg 'cfg(proc_macro_span_location)' --check-cfg 'cfg(procmacro2_backtrace)' --check-cfg 'cfg(procmacro2_build_probe)' --check-cfg 'cfg(procmacro2_nightly_testing)' --check-cfg 'cfg(procmacro2_semver_exempt)' --check-cfg 'cfg(randomize_layout)' --check-cfg 'cfg(span_locations)' --check-cfg 'cfg(super_unstable)' --check-cfg 'cfg(wrap_proc_macro)'`
+  |    Compiling quote v1.0.45
+  |      Running `/usr/local/bin/rustc --crate-name build_script_build --edition=2021 /usr/ports/pobj/vt017-proto-0.1.0/vt017-proto-0.1.0/modcargo-crates/quote-1.0.45/build.rs --error-format=json --json=diagnostic-rendered-ansi,artifacts,future-incompat --crate-type bin --emit=dep-info,link -C embed-bitcode=no -C debug-assertions=off --cfg 'feature="default"' --cfg 'feature="proc-macro"' --check-cfg 'cfg(docsrs,test)' --check-cfg 'cfg(feature, values("default", "proc-macro"))' -C metadata=c6699d4c495a24f0 -C extra-filename=-373ceac82b4ba7bf --out-dir /usr/ports/pobj/vt017-proto-0.1.0/build-amd64/target/release/build/quote-373ceac82b4ba7bf -C strip=debuginfo -L dependency=/usr/ports/pobj/vt017-proto-0.1.0/build-amd64/target/release/deps --cap-lints allow`
   |      Running `/usr/ports/pobj/vt017-proto-0.1.0/build-amd64/target/release/build/quote-373ceac82b4ba7bf/build-script-build`
+  |      Running `/usr/local/bin/rustc --crate-name proc_macro2 --edition=2021 /usr/ports/pobj/vt017-proto-0.1.0/vt017-proto-0.1.0/modcargo-crates/proc-macro2-1.0.106/src/lib.rs --error-format=json --json=diagnostic-rendered-ansi,artifacts,future-incompat --crate-type lib --emit=dep-info,metadata,link -C embed-bitcode=no -C debug-assertions=off --cfg 'feature="default"' --cfg 'feature="proc-macro"' --check-cfg 'cfg(docsrs,test)' --check-cfg 'cfg(feature, values("default", "nightly", "proc-macro", "span-locations"))' -C metadata=7866abefebcb0a17 -C extra-filename=-b3f97fc8a768ceaf --out-dir /usr/ports/pobj/vt017-proto-0.1.0/build-amd64/target/release/deps -C strip=debuginfo -L dependency=/usr/ports/pobj/vt017-proto-0.1.0/build-amd64/target/release/deps --extern unicode_ident=/usr/ports/pobj/vt017-proto-0.1.0/build-amd64/target/release/deps/libunicode_ident-65bca18d63e83c1a.rmeta --cap-lints allow --cfg wrap_proc_macro --cfg proc_macro_span_location --cfg proc_macro_span_file --check-cfg 'cfg(fuzzing)' --check-cfg 'cfg(no_is_available)' --check-cfg 'cfg(no_literal_byte_character)' --check-cfg 'cfg(no_literal_c_string)' --check-cfg 'cfg(no_source_text)' --check-cfg 'cfg(proc_macro_span)' --check-cfg 'cfg(proc_macro_span_file)' --check-cfg 'cfg(proc_macro_span_location)' --check-cfg 'cfg(procmacro2_backtrace)' --check-cfg 'cfg(procmacro2_build_probe)' --check-cfg 'cfg(procmacro2_nightly_testing)' --check-cfg 'cfg(procmacro2_semver_exempt)' --check-cfg 'cfg(randomize_layout)' --check-cfg 'cfg(span_locations)' --check-cfg 'cfg(super_unstable)' --check-cfg 'cfg(wrap_proc_macro)'`
   |      Running `/usr/ports/pobj/vt017-proto-0.1.0/build-amd64/target/release/build/gobject-sys-2dec98b37a7b57d4/build-script-build`
   |      Running `/usr/local/bin/rustc --crate-name gobject_sys --edition=2024 /usr/ports/pobj/vt017-proto-0.1.0/vt017-proto-0.1.0/modcargo-crates/gobject-sys-0.22.6/src/lib.rs --error-format=json --json=diagnostic-rendered-ansi,artifacts,future-incompat --crate-type lib --emit=dep-info,metadata,link -C opt-level=2 -C embed-bitcode=no -C codegen-units=4 --cfg 'feature="v2_58"' --cfg 'feature="v2_62"' --cfg 'feature="v2_66"' --check-cfg 'cfg(docsrs,test)' --check-cfg 'cfg(feature, values("v2_58", "v2_62", "v2_66", "v2_68", "v2_70", "v2_72", "v2_74", "v2_76", "v2_78", "v2_80", "v2_82", "v2_84", "v2_86"))' -C metadata=191510c061e83c97 -C extra-filename=-0fb8d429adfbfb2e --out-dir /usr/ports/pobj/vt017-proto-0.1.0/build-amd64/target/release/deps -C strip=debuginfo -L dependency=/usr/ports/pobj/vt017-proto-0.1.0/build-amd64/target/release/deps --extern glib_sys=/usr/ports/pobj/vt017-proto-0.1.0/build-amd64/target/release/deps/libglib_sys-5c6c8582d98a8c78.rmeta --extern libc=/usr/ports/pobj/vt017-proto-0.1.0/build-amd64/target/release/deps/liblibc-b3ed2b7d625607a9.rmeta --cap-lints allow -L native=/usr/local/lib -L native=/usr/local/lib -L native=/usr/local/lib -l gobject-2.0 -l glib-2.0 -l intl --cfg system_deps_have_gobject_2_0`
   |      Running `/usr/local/bin/rustc --crate-name quote --edition=2021 /usr/ports/pobj/vt017-proto-0.1.0/vt017-proto-0.1.0/modcargo-crates/quote-1.0.45/src/lib.rs --error-format=json --json=diagnostic-rendered-ansi,artifacts,future-incompat --crate-type lib --emit=dep-info,metadata,link -C embed-bitcode=no -C debug-assertions=off --cfg 'feature="default"' --cfg 'feature="proc-macro"' --check-cfg 'cfg(docsrs,test)' --check-cfg 'cfg(feature, values("default", "proc-macro"))' -C metadata=1810a36744443590 -C extra-filename=-0378dcba826e7b05 --out-dir /usr/ports/pobj/vt017-proto-0.1.0/build-amd64/target/release/deps -C strip=debuginfo -L dependency=/usr/ports/pobj/vt017-proto-0.1.0/build-amd64/target/release/deps --extern proc_macro2=/usr/ports/pobj/vt017-proto-0.1.0/build-amd64/target/release/deps/libproc_macro2-b3f97fc8a768ceaf.rmeta --cap-lints allow --check-cfg 'cfg(no_diagnostic_namespace)'`
@@ -544,12 +544,12 @@ Output of guest-port.sh:
   |      Running `/usr/local/bin/rustc --crate-name futures_core --edition=2018 /usr/ports/pobj/vt017-proto-0.1.0/vt017-proto-0.1.0/modcargo-crates/futures-core-0.3.32/src/lib.rs --error-format=json --json=diagnostic-rendered-ansi,artifacts,future-incompat --crate-type lib --emit=dep-info,metadata,link -C opt-level=2 -C embed-bitcode=no -C codegen-units=4 --warn=unreachable_pub --warn=unexpected_cfgs --warn=single_use_lifetimes --warn=rust_2018_idioms --warn=missing_debug_implementations --check-cfg 'cfg(futures_sanitizer)' --cfg 'feature="alloc"' --cfg 'feature="std"' --check-cfg 'cfg(docsrs,test)' --check-cfg 'cfg(feature, values("alloc", "cfg-target-has-atomic", "default", "portable-atomic", "std", "unstable"))' -C metadata=84cf1fe1d540c1f4 -C extra-filename=-7a6be72a28009803 --out-dir /usr/ports/pobj/vt017-proto-0.1.0/build-amd64/target/release/deps -C strip=debuginfo -L dependency=/usr/ports/pobj/vt017-proto-0.1.0/build-amd64/target/release/deps --cap-lints allow`
   |    Compiling futures-macro v0.3.32
   |      Running `/usr/local/bin/rustc --crate-name futures_macro --edition=2018 /usr/ports/pobj/vt017-proto-0.1.0/vt017-proto-0.1.0/modcargo-crates/futures-macro-0.3.32/src/lib.rs --error-format=json --json=diagnostic-rendered-ansi,artifacts,future-incompat --crate-type proc-macro --emit=dep-info,link -C prefer-dynamic -C embed-bitcode=no --warn=unreachable_pub --warn=unexpected_cfgs --warn=single_use_lifetimes --warn=rust_2018_idioms --warn=missing_debug_implementations --check-cfg 'cfg(futures_sanitizer)' -C debug-assertions=off --check-cfg 'cfg(docsrs,test)' --check-cfg 'cfg(feature, values())' -C metadata=08059379fafa4b5e -C extra-filename=-d8cc15fcd2296039 --out-dir /usr/ports/pobj/vt017-proto-0.1.0/build-amd64/target/release/deps -C strip=debuginfo -L dependency=/usr/ports/pobj/vt017-proto-0.1.0/build-amd64/target/release/deps --extern proc_macro2=/usr/ports/pobj/vt017-proto-0.1.0/build-amd64/target/release/deps/libproc_macro2-b3f97fc8a768ceaf.rlib --extern quote=/usr/ports/pobj/vt017-proto-0.1.0/build-amd64/target/release/deps/libquote-0378dcba826e7b05.rlib --extern syn=/usr/ports/pobj/vt017-proto-0.1.0/build-amd64/target/release/deps/libsyn-99532840963157da.rlib --extern proc_macro --cap-lints allow`
+  |    Compiling slab v0.4.12
+  |      Running `/usr/local/bin/rustc --crate-name slab --edition=2018 /usr/ports/pobj/vt017-proto-0.1.0/vt017-proto-0.1.0/modcargo-crates/slab-0.4.12/src/lib.rs --error-format=json --json=diagnostic-rendered-ansi,artifacts,future-incompat --crate-type lib --emit=dep-info,metadata,link -C opt-level=2 -C embed-bitcode=no -C codegen-units=4 --cfg 'feature="std"' --check-cfg 'cfg(docsrs,test)' --check-cfg 'cfg(feature, values("default", "serde", "std"))' -C metadata=8563d7f004088f71 -C extra-filename=-31272c5db654cdce --out-dir /usr/ports/pobj/vt017-proto-0.1.0/build-amd64/target/release/deps -C strip=debuginfo -L dependency=/usr/ports/pobj/vt017-proto-0.1.0/build-amd64/target/release/deps --cap-lints allow`
   |    Compiling futures-task v0.3.32
   |      Running `/usr/local/bin/rustc --crate-name futures_task --edition=2018 /usr/ports/pobj/vt017-proto-0.1.0/vt017-proto-0.1.0/modcargo-crates/futures-task-0.3.32/src/lib.rs --error-format=json --json=diagnostic-rendered-ansi,artifacts,future-incompat --crate-type lib --emit=dep-info,metadata,link -C opt-level=2 -C embed-bitcode=no -C codegen-units=4 --warn=unreachable_pub --warn=unexpected_cfgs --warn=single_use_lifetimes --warn=rust_2018_idioms --warn=missing_debug_implementations --check-cfg 'cfg(futures_sanitizer)' --cfg 'feature="alloc"' --cfg 'feature="std"' --check-cfg 'cfg(docsrs,test)' --check-cfg 'cfg(feature, values("alloc", "cfg-target-has-atomic", "default", "std", "unstable"))' -C metadata=5135d32bb2e7a703 -C extra-filename=-1b27a58a967240a2 --out-dir /usr/ports/pobj/vt017-proto-0.1.0/build-amd64/target/release/deps -C strip=debuginfo -L dependency=/usr/ports/pobj/vt017-proto-0.1.0/build-amd64/target/release/deps --cap-lints allow`
   |    Compiling pin-project-lite v0.2.17
   |      Running `/usr/local/bin/rustc --crate-name pin_project_lite --edition=2018 /usr/ports/pobj/vt017-proto-0.1.0/vt017-proto-0.1.0/modcargo-crates/pin-project-lite-0.2.17/src/lib.rs --error-format=json --json=diagnostic-rendered-ansi,artifacts,future-incompat --crate-type lib --emit=dep-info,metadata,link -C opt-level=2 -C embed-bitcode=no -C codegen-units=4 '--warn=clippy::unused_trait_names' --warn=unreachable_pub --warn=unnameable_types --warn=unexpected_cfgs '--warn=clippy::undocumented_unsafe_blocks' '--warn=clippy::transmute_undefined_repr' '--warn=clippy::trailing_empty_array' --warn=single_use_lifetimes --warn=rust_2018_idioms '--warn=clippy::pedantic' --warn=non_ascii_idents '--warn=clippy::inline_asm_x86_att_syntax' --warn=improper_ctypes_definitions --warn=improper_ctypes --warn=deprecated_safe '--warn=clippy::default_union_representation' '--warn=clippy::as_underscore' '--warn=clippy::as_ptr_cast_mut' '--warn=clippy::all' '--allow=clippy::type_complexity' '--allow=clippy::too_many_lines' '--allow=clippy::too_many_arguments' '--allow=clippy::struct_field_names' '--allow=clippy::struct_excessive_bools' '--allow=clippy::single_match_else' '--allow=clippy::single_match' '--allow=clippy::similar_names' '--allow=clippy::range_plus_one' '--allow=clippy::nonminimal_bool' '--allow=clippy::naive_bytecount' '--allow=clippy::module_name_repetitions' '--allow=clippy::missing_errors_doc' '--allow=clippy::manual_range_contains' '--allow=clippy::manual_assert' '--allow=clippy::incompatible_msrv' '--allow=clippy::float_cmp' '--allow=clippy::doc_markdown' '--allow=clippy::declare_interior_mutable_const' '--allow=clippy::collapsible_match' '--allow=clippy::cast_lossless' '--allow=clippy::borrow_as_ptr' '--allow=clippy::bool_assert_comparison' --check-cfg 'cfg(docsrs,test)' --check-cfg 'cfg(feature, values())' -C metadata=396c30431fe46d08 -C extra-filename=-d18aa5c564eedbfb --out-dir /usr/ports/pobj/vt017-proto-0.1.0/build-amd64/target/release/deps -C strip=debuginfo -L dependency=/usr/ports/pobj/vt017-proto-0.1.0/build-amd64/target/release/deps --cap-lints allow`
-  |    Compiling slab v0.4.12
-  |      Running `/usr/local/bin/rustc --crate-name slab --edition=2018 /usr/ports/pobj/vt017-proto-0.1.0/vt017-proto-0.1.0/modcargo-crates/slab-0.4.12/src/lib.rs --error-format=json --json=diagnostic-rendered-ansi,artifacts,future-incompat --crate-type lib --emit=dep-info,metadata,link -C opt-level=2 -C embed-bitcode=no -C codegen-units=4 --cfg 'feature="std"' --check-cfg 'cfg(docsrs,test)' --check-cfg 'cfg(feature, values("default", "serde", "std"))' -C metadata=8563d7f004088f71 -C extra-filename=-31272c5db654cdce --out-dir /usr/ports/pobj/vt017-proto-0.1.0/build-amd64/target/release/deps -C strip=debuginfo -L dependency=/usr/ports/pobj/vt017-proto-0.1.0/build-amd64/target/release/deps --cap-lints allow`
   |    Compiling futures-util v0.3.32
   |      Running `/usr/local/bin/rustc --crate-name futures_util --edition=2018 /usr/ports/pobj/vt017-proto-0.1.0/vt017-proto-0.1.0/modcargo-crates/futures-util-0.3.32/src/lib.rs --error-format=json --json=diagnostic-rendered-ansi,artifacts,future-incompat --crate-type lib --emit=dep-info,metadata,link -C opt-level=2 -C embed-bitcode=no -C codegen-units=4 --warn=unreachable_pub --warn=unexpected_cfgs --warn=single_use_lifetimes --warn=rust_2018_idioms --warn=missing_debug_implementations --check-cfg 'cfg(futures_sanitizer)' --cfg 'feature="alloc"' --cfg 'feature="async-await"' --cfg 'feature="async-await-macro"' --cfg 'feature="default"' --cfg 'feature="futures-macro"' --cfg 'feature="slab"' --cfg 'feature="std"' --check-cfg 'cfg(docsrs,test)' --check-cfg 'cfg(feature, values("alloc", "async-await", "async-await-macro", "bilock", "cfg-target-has-atomic", "channel", "compat", "default", "futures-channel", "futures-io", "futures-macro", "futures-sink", "futures_01", "io", "io-compat", "libc", "memchr", "portable-atomic", "sink", "slab", "spin", "std", "tokio-io", "unstable", "write-all-vectored"))' -C metadata=6237d1c2394c0df2 -C extra-filename=-f79201596b80d81a --out-dir /usr/ports/pobj/vt017-proto-0.1.0/build-amd64/target/release/deps -C strip=debuginfo -L dependency=/usr/ports/pobj/vt017-proto-0.1.0/build-amd64/target/release/deps --extern futures_core=/usr/ports/pobj/vt017-proto-0.1.0/build-amd64/target/release/deps/libfutures_core-7a6be72a28009803.rmeta --extern futures_macro=/usr/ports/pobj/vt017-proto-0.1.0/build-amd64/target/release/deps/libfutures_macro-d8cc15fcd2296039.so --extern futures_task=/usr/ports/pobj/vt017-proto-0.1.0/build-amd64/target/release/deps/libfutures_task-1b27a58a967240a2.rmeta --extern pin_project_lite=/usr/ports/pobj/vt017-proto-0.1.0/build-amd64/target/release/deps/libpin_project_lite-d18aa5c564eedbfb.rmeta --extern slab=/usr/ports/pobj/vt017-proto-0.1.0/build-amd64/target/release/deps/libslab-31272c5db654cdce.rmeta --cap-lints allow`
   |    Compiling futures-executor v0.3.32
@@ -558,12 +558,12 @@ Output of guest-port.sh:
   |      Running `/usr/local/bin/rustc --crate-name futures_channel --edition=2018 /usr/ports/pobj/vt017-proto-0.1.0/vt017-proto-0.1.0/modcargo-crates/futures-channel-0.3.32/src/lib.rs --error-format=json --json=diagnostic-rendered-ansi,artifacts,future-incompat --crate-type lib --emit=dep-info,metadata,link -C opt-level=2 -C embed-bitcode=no -C codegen-units=4 --warn=unreachable_pub --warn=unexpected_cfgs --warn=single_use_lifetimes --warn=rust_2018_idioms --warn=missing_debug_implementations --check-cfg 'cfg(futures_sanitizer)' --cfg 'feature="alloc"' --cfg 'feature="default"' --cfg 'feature="std"' --check-cfg 'cfg(docsrs,test)' --check-cfg 'cfg(feature, values("alloc", "cfg-target-has-atomic", "default", "futures-sink", "sink", "std", "unstable"))' -C metadata=c05d0023d86a4ab5 -C extra-filename=-04f831b506f7170a --out-dir /usr/ports/pobj/vt017-proto-0.1.0/build-amd64/target/release/deps -C strip=debuginfo -L dependency=/usr/ports/pobj/vt017-proto-0.1.0/build-amd64/target/release/deps --extern futures_core=/usr/ports/pobj/vt017-proto-0.1.0/build-amd64/target/release/deps/libfutures_core-7a6be72a28009803.rmeta --cap-lints allow`
   |    Compiling glib-macros v0.22.6
   |      Running `/usr/local/bin/rustc --crate-name glib_macros --edition=2024 /usr/ports/pobj/vt017-proto-0.1.0/vt017-proto-0.1.0/modcargo-crates/glib-macros-0.22.6/src/lib.rs --error-format=json --json=diagnostic-rendered-ansi,artifacts,future-incompat --crate-type proc-macro --emit=dep-info,link -C prefer-dynamic -C embed-bitcode=no -C debug-assertions=off --check-cfg 'cfg(docsrs,test)' --check-cfg 'cfg(feature, values("default", "proc-macro-crate", "proc_macro_crate"))' -C metadata=3aad66505f0d782c -C extra-filename=-5c516bc0cd146973 --out-dir /usr/ports/pobj/vt017-proto-0.1.0/build-amd64/target/release/deps -C strip=debuginfo -L dependency=/usr/ports/pobj/vt017-proto-0.1.0/build-amd64/target/release/deps --extern heck=/usr/ports/pobj/vt017-proto-0.1.0/build-amd64/target/release/deps/libheck-a17f61bfa9a8d1a3.rlib --extern proc_macro2=/usr/ports/pobj/vt017-proto-0.1.0/build-amd64/target/release/deps/libproc_macro2-b3f97fc8a768ceaf.rlib --extern quote=/usr/ports/pobj/vt017-proto-0.1.0/build-amd64/target/release/deps/libquote-0378dcba826e7b05.rlib --extern syn=/usr/ports/pobj/vt017-proto-0.1.0/build-amd64/target/release/deps/libsyn-99532840963157da.rlib --extern proc_macro --cap-lints allow`
-  |    Compiling cairo-sys-rs v0.22.0
-  |      Running `/usr/local/bin/rustc --crate-name build_script_build --edition=2024 /usr/ports/pobj/vt017-proto-0.1.0/vt017-proto-0.1.0/modcargo-crates/cairo-sys-rs-0.22.0/build.rs --error-format=json --json=diagnostic-rendered-ansi,artifacts,future-incompat --crate-type bin --emit=dep-info,link -C embed-bitcode=no -C debug-assertions=off --cfg 'feature="glib-sys"' --cfg 'feature="use_glib"' --check-cfg 'cfg(docsrs,test)' --check-cfg 'cfg(feature, values("freetype", "glib-sys", "pdf", "png", "ps", "quartz-surface", "script", "svg", "use_glib", "v1_16", "v1_18", "win32-surface", "windows-sys", "x11", "xcb", "xlib"))' -C metadata=5600d89ec5a6f795 -C extra-filename=-7df6f4c2f1aac88a --out-dir /usr/ports/pobj/vt017-proto-0.1.0/build-amd64/target/release/build/cairo-sys-rs-7df6f4c2f1aac88a -C strip=debuginfo -L dependency=/usr/ports/pobj/vt017-proto-0.1.0/build-amd64/target/release/deps --extern system_deps=/usr/ports/pobj/vt017-proto-0.1.0/build-amd64/target/release/deps/libsystem_deps-79edcd3cde2b4926.rlib --cap-lints allow`
   |    Compiling pango-sys v0.22.0
   |      Running `/usr/local/bin/rustc --crate-name build_script_build --edition=2024 /usr/ports/pobj/vt017-proto-0.1.0/vt017-proto-0.1.0/modcargo-crates/pango-sys-0.22.0/build.rs --error-format=json --json=diagnostic-rendered-ansi,artifacts,future-incompat --crate-type bin --emit=dep-info,link -C embed-bitcode=no -C debug-assertions=off --cfg 'feature="v1_42"' --cfg 'feature="v1_44"' --cfg 'feature="v1_46"' --cfg 'feature="v1_48"' --cfg 'feature="v1_50"' --check-cfg 'cfg(docsrs,test)' --check-cfg 'cfg(feature, values("v1_42", "v1_44", "v1_46", "v1_48", "v1_50", "v1_52", "v1_54", "v1_56", "v1_57"))' -C metadata=6a1f4f4b29ab3df9 -C extra-filename=-df39b7f03af0ae30 --out-dir /usr/ports/pobj/vt017-proto-0.1.0/build-amd64/target/release/build/pango-sys-df39b7f03af0ae30 -C strip=debuginfo -L dependency=/usr/ports/pobj/vt017-proto-0.1.0/build-amd64/target/release/deps --extern system_deps=/usr/ports/pobj/vt017-proto-0.1.0/build-amd64/target/release/deps/libsystem_deps-79edcd3cde2b4926.rlib --cap-lints allow`
   |    Compiling gdk-pixbuf-sys v0.22.0
   |      Running `/usr/local/bin/rustc --crate-name build_script_build --edition=2024 /usr/ports/pobj/vt017-proto-0.1.0/vt017-proto-0.1.0/modcargo-crates/gdk-pixbuf-sys-0.22.0/build.rs --error-format=json --json=diagnostic-rendered-ansi,artifacts,future-incompat --crate-type bin --emit=dep-info,link -C embed-bitcode=no -C debug-assertions=off --check-cfg 'cfg(docsrs,test)' --check-cfg 'cfg(feature, values("v2_40", "v2_42", "v2_44"))' -C metadata=e63b922d6be42caa -C extra-filename=-163630605dc1d464 --out-dir /usr/ports/pobj/vt017-proto-0.1.0/build-amd64/target/release/build/gdk-pixbuf-sys-163630605dc1d464 -C strip=debuginfo -L dependency=/usr/ports/pobj/vt017-proto-0.1.0/build-amd64/target/release/deps --extern system_deps=/usr/ports/pobj/vt017-proto-0.1.0/build-amd64/target/release/deps/libsystem_deps-79edcd3cde2b4926.rlib --cap-lints allow`
+  |    Compiling cairo-sys-rs v0.22.0
+  |      Running `/usr/local/bin/rustc --crate-name build_script_build --edition=2024 /usr/ports/pobj/vt017-proto-0.1.0/vt017-proto-0.1.0/modcargo-crates/cairo-sys-rs-0.22.0/build.rs --error-format=json --json=diagnostic-rendered-ansi,artifacts,future-incompat --crate-type bin --emit=dep-info,link -C embed-bitcode=no -C debug-assertions=off --cfg 'feature="glib-sys"' --cfg 'feature="use_glib"' --check-cfg 'cfg(docsrs,test)' --check-cfg 'cfg(feature, values("freetype", "glib-sys", "pdf", "png", "ps", "quartz-surface", "script", "svg", "use_glib", "v1_16", "v1_18", "win32-surface", "windows-sys", "x11", "xcb", "xlib"))' -C metadata=5600d89ec5a6f795 -C extra-filename=-7df6f4c2f1aac88a --out-dir /usr/ports/pobj/vt017-proto-0.1.0/build-amd64/target/release/build/cairo-sys-rs-7df6f4c2f1aac88a -C strip=debuginfo -L dependency=/usr/ports/pobj/vt017-proto-0.1.0/build-amd64/target/release/deps --extern system_deps=/usr/ports/pobj/vt017-proto-0.1.0/build-amd64/target/release/deps/libsystem_deps-79edcd3cde2b4926.rlib --cap-lints allow`
   |    Compiling memchr v2.8.0
   |      Running `/usr/local/bin/rustc --crate-name memchr --edition=2021 /usr/ports/pobj/vt017-proto-0.1.0/vt017-proto-0.1.0/modcargo-crates/memchr-2.8.0/src/lib.rs --error-format=json --json=diagnostic-rendered-ansi,artifacts,future-incompat --crate-type lib --emit=dep-info,metadata,link -C opt-level=2 -C embed-bitcode=no -C codegen-units=4 --cfg 'feature="alloc"' --cfg 'feature="default"' --cfg 'feature="std"' --check-cfg 'cfg(docsrs,test)' --check-cfg 'cfg(feature, values("alloc", "core", "default", "libc", "logging", "rustc-dep-of-std", "std", "use_std"))' -C metadata=dea646c5fbb6d10a -C extra-filename=-fce2dba324e31e31 --out-dir /usr/ports/pobj/vt017-proto-0.1.0/build-amd64/target/release/deps -C strip=debuginfo -L dependency=/usr/ports/pobj/vt017-proto-0.1.0/build-amd64/target/release/deps --cap-lints allow`
   |    Compiling bitflags v2.11.1
@@ -571,12 +571,12 @@ Output of guest-port.sh:
   |      Running `/usr/local/bin/rustc --crate-name smallvec --edition=2018 /usr/ports/pobj/vt017-proto-0.1.0/vt017-proto-0.1.0/modcargo-crates/smallvec-1.15.1/src/lib.rs --error-format=json --json=diagnostic-rendered-ansi,artifacts,future-incompat --crate-type lib --emit=dep-info,metadata,link -C opt-level=2 -C embed-bitcode=no -C codegen-units=4 --cfg 'feature="const_generics"' --cfg 'feature="const_new"' --cfg 'feature="union"' --check-cfg 'cfg(docsrs,test)' --check-cfg 'cfg(feature, values("arbitrary", "bincode", "const_generics", "const_new", "debugger_visualizer", "drain_filter", "drain_keep_rest", "impl_bincode", "malloc_size_of", "may_dangle", "serde", "specialization", "union", "unty", "write"))' -C metadata=d31ee236c0353035 -C extra-filename=-b73c276feeb5491c --out-dir /usr/ports/pobj/vt017-proto-0.1.0/build-amd64/target/release/deps -C strip=debuginfo -L dependency=/usr/ports/pobj/vt017-proto-0.1.0/build-amd64/target/release/deps --cap-lints allow`
   |    Compiling glib v0.22.7
   |      Running `/usr/local/bin/rustc --crate-name glib --edition=2024 /usr/ports/pobj/vt017-proto-0.1.0/vt017-proto-0.1.0/modcargo-crates/glib-0.22.7/src/lib.rs --error-format=json --json=diagnostic-rendered-ansi,artifacts,future-incompat --crate-type lib --emit=dep-info,metadata,link -C opt-level=2 -C embed-bitcode=no -C codegen-units=4 --cfg 'feature="default"' --cfg 'feature="futures"' --cfg 'feature="futures-channel"' --cfg 'feature="futures-core"' --cfg 'feature="futures-executor"' --cfg 'feature="futures-task"' --cfg 'feature="futures-util"' --cfg 'feature="gio"' --cfg 'feature="gio-sys"' --cfg 'feature="v2_58"' --cfg 'feature="v2_60"' --cfg 'feature="v2_62"' --cfg 'feature="v2_64"' --cfg 'feature="v2_66"' --check-cfg 'cfg(docsrs,test)' --check-cfg 'cfg(feature, values("compiletests", "default", "futures", "futures-channel", "futures-core", "futures-executor", "futures-task", "futures-util", "gio", "gio-sys", "log", "log_kv", "log_macros", "rs-log", "v2_58", "v2_60", "v2_62", "v2_64", "v2_66", "v2_68", "v2_70", "v2_72", "v2_74", "v2_76", "v2_78", "v2_80", "v2_82", "v2_84", "v2_86", "v2_88", "v2_90"))' -C metadata=9a9e7b50a55b8afa -C extra-filename=-b5e0df7533a87492 --out-dir /usr/ports/pobj/vt017-proto-0.1.0/build-amd64/target/release/deps -C strip=debuginfo -L dependency=/usr/ports/pobj/vt017-proto-0.1.0/build-amd64/target/release/deps --extern bitflags=/usr/ports/pobj/vt017-proto-0.1.0/build-amd64/target/release/deps/libbitflags-c3c81559a1178b5d.rmeta --extern futures_channel=/usr/ports/pobj/vt017-proto-0.1.0/build-amd64/target/release/deps/libfutures_channel-04f831b506f7170a.rmeta --extern futures_core=/usr/ports/pobj/vt017-proto-0.1.0/build-amd64/target/release/deps/libfutures_core-7a6be72a28009803.rmeta --extern futures_executor=/usr/ports/pobj/vt017-proto-0.1.0/build-amd64/target/release/deps/libfutures_executor-05548453c4df7eb7.rmeta --extern futures_task=/usr/ports/pobj/vt017-proto-0.1.0/build-amd64/target/release/deps/libfutures_task-1b27a58a967240a2.rmeta --extern futures_util=/usr/ports/pobj/vt017-proto-0.1.0/build-amd64/target/release/deps/libfutures_util-f79201596b80d81a.rmeta --extern gio_sys=/usr/ports/pobj/vt017-proto-0.1.0/build-amd64/target/release/deps/libgio_sys-8fe891e866ec2403.rmeta --extern glib_macros=/usr/ports/pobj/vt017-proto-0.1.0/build-amd64/target/release/deps/libglib_macros-5c516bc0cd146973.so --extern glib_sys=/usr/ports/pobj/vt017-proto-0.1.0/build-amd64/target/release/deps/libglib_sys-5c6c8582d98a8c78.rmeta --extern gobject_sys=/usr/ports/pobj/vt017-proto-0.1.0/build-amd64/target/release/deps/libgobject_sys-0fb8d429adfbfb2e.rmeta --extern libc=/usr/ports/pobj/vt017-proto-0.1.0/build-amd64/target/release/deps/liblibc-b3ed2b7d625607a9.rmeta --extern memchr=/usr/ports/pobj/vt017-proto-0.1.0/build-amd64/target/release/deps/libmemchr-fce2dba324e31e31.rmeta --extern smallvec=/usr/ports/pobj/vt017-proto-0.1.0/build-amd64/target/release/deps/libsmallvec-b73c276feeb5491c.rmeta --cap-lints allow -L native=/usr/local/lib -L native=/usr/local/lib -L native=/usr/local/lib -L native=/usr/local/lib`
+  |      Running `/usr/ports/pobj/vt017-proto-0.1.0/build-amd64/target/release/build/cairo-sys-rs-7df6f4c2f1aac88a/build-script-build`
   |      Running `/usr/ports/pobj/vt017-proto-0.1.0/build-amd64/target/release/build/gdk-pixbuf-sys-163630605dc1d464/build-script-build`
   |      Running `/usr/ports/pobj/vt017-proto-0.1.0/build-amd64/target/release/build/pango-sys-df39b7f03af0ae30/build-script-build`
-  |      Running `/usr/ports/pobj/vt017-proto-0.1.0/build-amd64/target/release/build/cairo-sys-rs-7df6f4c2f1aac88a/build-script-build`
-  |      Running `/usr/local/bin/rustc --crate-name cairo_sys --edition=2024 /usr/ports/pobj/vt017-proto-0.1.0/vt017-proto-0.1.0/modcargo-crates/cairo-sys-rs-0.22.0/src/lib.rs --error-format=json --json=diagnostic-rendered-ansi,artifacts,future-incompat --crate-type lib --emit=dep-info,metadata,link -C opt-level=2 -C embed-bitcode=no -C codegen-units=4 --cfg 'feature="glib-sys"' --cfg 'feature="use_glib"' --check-cfg 'cfg(docsrs,test)' --check-cfg 'cfg(feature, values("freetype", "glib-sys", "pdf", "png", "ps", "quartz-surface", "script", "svg", "use_glib", "v1_16", "v1_18", "win32-surface", "windows-sys", "x11", "xcb", "xlib"))' -C metadata=4021dfd670cfac6e -C extra-filename=-8135fc308bc822b2 --out-dir /usr/ports/pobj/vt017-proto-0.1.0/build-amd64/target/release/deps -C strip=debuginfo -L dependency=/usr/ports/pobj/vt017-proto-0.1.0/build-amd64/target/release/deps --extern glib_sys=/usr/ports/pobj/vt017-proto-0.1.0/build-amd64/target/release/deps/libglib_sys-5c6c8582d98a8c78.rmeta --extern libc=/usr/ports/pobj/vt017-proto-0.1.0/build-amd64/target/release/deps/liblibc-b3ed2b7d625607a9.rmeta --cap-lints allow -L native=/usr/local/lib -L native=/usr/local/lib -L native=/usr/local/lib -L native=/usr/local/lib -l cairo -l cairo-gobject -l cairo -l gobject-2.0 -l glib-2.0 -l intl -C link-arg=-Wl,-rpath-link,/usr/X11R6/lib -C link-arg=-Wl,-rpath-link,/usr/X11R6/lib --cfg system_deps_have_cairo --cfg system_deps_have_cairo_gobject`
   |      Running `/usr/local/bin/rustc --crate-name pango_sys --edition=2024 /usr/ports/pobj/vt017-proto-0.1.0/vt017-proto-0.1.0/modcargo-crates/pango-sys-0.22.0/src/lib.rs --error-format=json --json=diagnostic-rendered-ansi,artifacts,future-incompat --crate-type lib --emit=dep-info,metadata,link -C opt-level=2 -C embed-bitcode=no -C codegen-units=4 --cfg 'feature="v1_42"' --cfg 'feature="v1_44"' --cfg 'feature="v1_46"' --cfg 'feature="v1_48"' --cfg 'feature="v1_50"' --check-cfg 'cfg(docsrs,test)' --check-cfg 'cfg(feature, values("v1_42", "v1_44", "v1_46", "v1_48", "v1_50", "v1_52", "v1_54", "v1_56", "v1_57"))' -C metadata=efa040ef6fb537ea -C extra-filename=-237bfd730bd9bbbb --out-dir /usr/ports/pobj/vt017-proto-0.1.0/build-amd64/target/release/deps -C strip=debuginfo -L dependency=/usr/ports/pobj/vt017-proto-0.1.0/build-amd64/target/release/deps --extern glib_sys=/usr/ports/pobj/vt017-proto-0.1.0/build-amd64/target/release/deps/libglib_sys-5c6c8582d98a8c78.rmeta --extern gobject_sys=/usr/ports/pobj/vt017-proto-0.1.0/build-amd64/target/release/deps/libgobject_sys-0fb8d429adfbfb2e.rmeta --extern libc=/usr/ports/pobj/vt017-proto-0.1.0/build-amd64/target/release/deps/liblibc-b3ed2b7d625607a9.rmeta --cap-lints allow -L native=/usr/local/lib -L native=/usr/local/lib -L native=/usr/local/lib -L native=/usr/local/lib -l pango-1.0 -l harfbuzz -l gobject-2.0 -l glib-2.0 -l intl --cfg system_deps_have_pango`
   |      Running `/usr/local/bin/rustc --crate-name gdk_pixbuf_sys --edition=2024 /usr/ports/pobj/vt017-proto-0.1.0/vt017-proto-0.1.0/modcargo-crates/gdk-pixbuf-sys-0.22.0/src/lib.rs --error-format=json --json=diagnostic-rendered-ansi,artifacts,future-incompat --crate-type lib --emit=dep-info,metadata,link -C opt-level=2 -C embed-bitcode=no -C codegen-units=4 --check-cfg 'cfg(docsrs,test)' --check-cfg 'cfg(feature, values("v2_40", "v2_42", "v2_44"))' -C metadata=b4d33c3d63b950b8 -C extra-filename=-a45d8b790e1d7607 --out-dir /usr/ports/pobj/vt017-proto-0.1.0/build-amd64/target/release/deps -C strip=debuginfo -L dependency=/usr/ports/pobj/vt017-proto-0.1.0/build-amd64/target/release/deps --extern gio_sys=/usr/ports/pobj/vt017-proto-0.1.0/build-amd64/target/release/deps/libgio_sys-8fe891e866ec2403.rmeta --extern glib_sys=/usr/ports/pobj/vt017-proto-0.1.0/build-amd64/target/release/deps/libglib_sys-5c6c8582d98a8c78.rmeta --extern gobject_sys=/usr/ports/pobj/vt017-proto-0.1.0/build-amd64/target/release/deps/libgobject_sys-0fb8d429adfbfb2e.rmeta --extern libc=/usr/ports/pobj/vt017-proto-0.1.0/build-amd64/target/release/deps/liblibc-b3ed2b7d625607a9.rmeta --cap-lints allow -L native=/usr/local/lib -L native=/usr/local/lib -L native=/usr/local/lib -L native=/usr/local/lib -L native=/usr/local/lib -l gdk_pixbuf-2.0 -l gobject-2.0 -l glib-2.0 -l intl --cfg system_deps_have_gdk_pixbuf_2_0`
+  |      Running `/usr/local/bin/rustc --crate-name cairo_sys --edition=2024 /usr/ports/pobj/vt017-proto-0.1.0/vt017-proto-0.1.0/modcargo-crates/cairo-sys-rs-0.22.0/src/lib.rs --error-format=json --json=diagnostic-rendered-ansi,artifacts,future-incompat --crate-type lib --emit=dep-info,metadata,link -C opt-level=2 -C embed-bitcode=no -C codegen-units=4 --cfg 'feature="glib-sys"' --cfg 'feature="use_glib"' --check-cfg 'cfg(docsrs,test)' --check-cfg 'cfg(feature, values("freetype", "glib-sys", "pdf", "png", "ps", "quartz-surface", "script", "svg", "use_glib", "v1_16", "v1_18", "win32-surface", "windows-sys", "x11", "xcb", "xlib"))' -C metadata=4021dfd670cfac6e -C extra-filename=-8135fc308bc822b2 --out-dir /usr/ports/pobj/vt017-proto-0.1.0/build-amd64/target/release/deps -C strip=debuginfo -L dependency=/usr/ports/pobj/vt017-proto-0.1.0/build-amd64/target/release/deps --extern glib_sys=/usr/ports/pobj/vt017-proto-0.1.0/build-amd64/target/release/deps/libglib_sys-5c6c8582d98a8c78.rmeta --extern libc=/usr/ports/pobj/vt017-proto-0.1.0/build-amd64/target/release/deps/liblibc-b3ed2b7d625607a9.rmeta --cap-lints allow -L native=/usr/local/lib -L native=/usr/local/lib -L native=/usr/local/lib -L native=/usr/local/lib -l cairo -l cairo-gobject -l cairo -l gobject-2.0 -l glib-2.0 -l intl -C link-arg=-Wl,-rpath-link,/usr/X11R6/lib -C link-arg=-Wl,-rpath-link,/usr/X11R6/lib --cfg system_deps_have_cairo --cfg system_deps_have_cairo_gobject`
   |    Compiling gdk4-sys v0.11.2
   |      Running `/usr/local/bin/rustc --crate-name build_script_build --edition=2024 /usr/ports/pobj/vt017-proto-0.1.0/vt017-proto-0.1.0/modcargo-crates/gdk4-sys-0.11.2/build.rs --error-format=json --json=diagnostic-rendered-ansi,artifacts,future-incompat --crate-type bin --emit=dep-info,link -C embed-bitcode=no -C debug-assertions=off --cfg 'feature="v4_10"' --cfg 'feature="v4_12"' --cfg 'feature="v4_14"' --cfg 'feature="v4_2"' --cfg 'feature="v4_4"' --cfg 'feature="v4_6"' --cfg 'feature="v4_8"' --check-cfg 'cfg(docsrs,test)' --check-cfg 'cfg(feature, values("v4_10", "v4_12", "v4_14", "v4_16", "v4_18", "v4_2", "v4_20", "v4_22", "v4_24", "v4_4", "v4_6", "v4_8"))' -C metadata=bad8d0b080a7ef21 -C extra-filename=-19d6c239c58cadc0 --out-dir /usr/ports/pobj/vt017-proto-0.1.0/build-amd64/target/release/build/gdk4-sys-19d6c239c58cadc0 -C strip=debuginfo -L dependency=/usr/ports/pobj/vt017-proto-0.1.0/build-amd64/target/release/deps --extern pkg_config=/usr/ports/pobj/vt017-proto-0.1.0/build-amd64/target/release/deps/libpkg_config-a2e074296e1da675.rlib --extern system_deps=/usr/ports/pobj/vt017-proto-0.1.0/build-amd64/target/release/deps/libsystem_deps-79edcd3cde2b4926.rlib --cap-lints allow`
   |    Compiling graphene-sys v0.22.0
@@ -591,31 +591,31 @@ Output of guest-port.sh:
   |      Running `/usr/local/bin/rustc --crate-name graphene_sys --edition=2024 /usr/ports/pobj/vt017-proto-0.1.0/vt017-proto-0.1.0/modcargo-crates/graphene-sys-0.22.0/src/lib.rs --error-format=json --json=diagnostic-rendered-ansi,artifacts,future-incompat --crate-type lib --emit=dep-info,metadata,link -C opt-level=2 -C embed-bitcode=no -C codegen-units=4 --check-cfg 'cfg(docsrs,test)' --check-cfg 'cfg(feature, values("v1_12"))' -C metadata=2ebe869acb936c77 -C extra-filename=-ffab935967f3e2ad --out-dir /usr/ports/pobj/vt017-proto-0.1.0/build-amd64/target/release/deps -C strip=debuginfo -L dependency=/usr/ports/pobj/vt017-proto-0.1.0/build-amd64/target/release/deps --extern glib_sys=/usr/ports/pobj/vt017-proto-0.1.0/build-amd64/target/release/deps/libglib_sys-5c6c8582d98a8c78.rmeta --extern libc=/usr/ports/pobj/vt017-proto-0.1.0/build-amd64/target/release/deps/liblibc-b3ed2b7d625607a9.rmeta --cap-lints allow -L native=/usr/local/lib -L native=/usr/local/lib -L native=/usr/local/lib -l graphene-1.0 -l gobject-2.0 -l glib-2.0 -l intl --cfg system_deps_have_graphene_gobject_1_0`
   |    Compiling gsk4-sys v0.11.1
   |      Running `/usr/local/bin/rustc --crate-name build_script_build --edition=2024 /usr/ports/pobj/vt017-proto-0.1.0/vt017-proto-0.1.0/modcargo-crates/gsk4-sys-0.11.1/build.rs --error-format=json --json=diagnostic-rendered-ansi,artifacts,future-incompat --crate-type bin --emit=dep-info,link -C embed-bitcode=no -C debug-assertions=off --cfg 'feature="v4_10"' --cfg 'feature="v4_14"' --cfg 'feature="v4_2"' --cfg 'feature="v4_4"' --cfg 'feature="v4_6"' --check-cfg 'cfg(docsrs,test)' --check-cfg 'cfg(feature, values("broadway", "v4_10", "v4_14", "v4_16", "v4_18", "v4_2", "v4_20", "v4_22", "v4_4", "v4_6", "vulkan"))' -C metadata=5600c3dd05e81fcb -C extra-filename=-96ddc3fc2e7b2791 --out-dir /usr/ports/pobj/vt017-proto-0.1.0/build-amd64/target/release/build/gsk4-sys-96ddc3fc2e7b2791 -C strip=debuginfo -L dependency=/usr/ports/pobj/vt017-proto-0.1.0/build-amd64/target/release/deps --extern system_deps=/usr/ports/pobj/vt017-proto-0.1.0/build-amd64/target/release/deps/libsystem_deps-79edcd3cde2b4926.rlib --cap-lints allow`
-  |    Compiling autocfg v1.5.0
-  |      Running `/usr/local/bin/rustc --crate-name autocfg --edition=2015 /usr/ports/pobj/vt017-proto-0.1.0/vt017-proto-0.1.0/modcargo-crates/autocfg-1.5.0/src/lib.rs --error-format=json --json=diagnostic-rendered-ansi,artifacts,future-incompat --crate-type lib --emit=dep-info,metadata,link -C embed-bitcode=no -C debug-assertions=off --check-cfg 'cfg(docsrs,test)' --check-cfg 'cfg(feature, values())' -C metadata=4b91acc7f3a95118 -C extra-filename=-b39d1f6b31f4380b --out-dir /usr/ports/pobj/vt017-proto-0.1.0/build-amd64/target/release/deps -C strip=debuginfo -L dependency=/usr/ports/pobj/vt017-proto-0.1.0/build-amd64/target/release/deps --cap-lints allow`
-  |    Compiling equivalent v1.0.2
-  |      Running `/usr/local/bin/rustc --crate-name equivalent --edition=2015 /usr/ports/pobj/vt017-proto-0.1.0/vt017-proto-0.1.0/modcargo-crates/equivalent-1.0.2/src/lib.rs --error-format=json --json=diagnostic-rendered-ansi,artifacts,future-incompat --crate-type lib --emit=dep-info,metadata,link -C embed-bitcode=no -C debug-assertions=off --check-cfg 'cfg(docsrs,test)' --check-cfg 'cfg(feature, values())' -C metadata=651a91e7ec558f51 -C extra-filename=-4f2e705bdbd70cde --out-dir /usr/ports/pobj/vt017-proto-0.1.0/build-amd64/target/release/deps -C strip=debuginfo -L dependency=/usr/ports/pobj/vt017-proto-0.1.0/build-amd64/target/release/deps --cap-lints allow`
   |    Compiling hashbrown v0.17.0
   |      Running `/usr/local/bin/rustc --crate-name hashbrown --edition=2024 /usr/ports/pobj/vt017-proto-0.1.0/vt017-proto-0.1.0/modcargo-crates/hashbrown-0.17.0/src/lib.rs --error-format=json --json=diagnostic-rendered-ansi,artifacts,future-incompat --crate-type lib --emit=dep-info,metadata,link -C embed-bitcode=no --warn=unused_extern_crates --warn=unsafe_op_in_unsafe_fn --warn=unreachable_pub '--warn=clippy::str_to_string' '--warn=clippy::semicolon_if_nothing_returned' '--warn=clippy::ref_as_ptr' '--warn=clippy::redundant_else' '--warn=clippy::ptr_cast_constness' '--warn=clippy::ptr_as_ptr' '--allow=clippy::option_if_let_else' '--warn=clippy::needless_continue' '--allow=clippy::must_use_candidate' '--allow=clippy::module_name_repetitions' '--allow=clippy::missing_safety_doc' '--allow=clippy::missing_errors_doc' --warn=missing_docs '--allow=clippy::manual_map' '--warn=clippy::manual_let_else' --warn=explicit_outlives_requirements --warn=ellipsis_inclusive_range_patterns --warn=elided_lifetimes_in_paths '--allow=clippy::doc_markdown' '--warn=clippy::borrow_as_ptr' --warn=bare_trait_objects -C debug-assertions=off --check-cfg 'cfg(docsrs,test)' --check-cfg 'cfg(feature, values("alloc", "allocator-api2", "core", "default", "default-hasher", "equivalent", "inline-more", "nightly", "raw-entry", "rayon", "rustc-dep-of-std", "rustc-internal-api", "serde"))' -C metadata=c97fb62bbaaca1f5 -C extra-filename=-590a4a06a1668b3d --out-dir /usr/ports/pobj/vt017-proto-0.1.0/build-amd64/target/release/deps -C strip=debuginfo -L dependency=/usr/ports/pobj/vt017-proto-0.1.0/build-amd64/target/release/deps --cap-lints allow`
+  |    Compiling autocfg v1.5.0
+  |      Running `/usr/local/bin/rustc --crate-name autocfg --edition=2015 /usr/ports/pobj/vt017-proto-0.1.0/vt017-proto-0.1.0/modcargo-crates/autocfg-1.5.0/src/lib.rs --error-format=json --json=diagnostic-rendered-ansi,artifacts,future-incompat --crate-type lib --emit=dep-info,metadata,link -C embed-bitcode=no -C debug-assertions=off --check-cfg 'cfg(docsrs,test)' --check-cfg 'cfg(feature, values())' -C metadata=4b91acc7f3a95118 -C extra-filename=-b39d1f6b31f4380b --out-dir /usr/ports/pobj/vt017-proto-0.1.0/build-amd64/target/release/deps -C strip=debuginfo -L dependency=/usr/ports/pobj/vt017-proto-0.1.0/build-amd64/target/release/deps --cap-lints allow`
   |    Compiling semver v1.0.28
   |      Running `/usr/local/bin/rustc --crate-name semver --edition=2021 /usr/ports/pobj/vt017-proto-0.1.0/vt017-proto-0.1.0/modcargo-crates/semver-1.0.28/src/lib.rs --error-format=json --json=diagnostic-rendered-ansi,artifacts,future-incompat --crate-type lib --emit=dep-info,metadata,link -C embed-bitcode=no -C debug-assertions=off --cfg 'feature="default"' --cfg 'feature="std"' --check-cfg 'cfg(docsrs,test)' --check-cfg 'cfg(feature, values("default", "serde", "std"))' -C metadata=869838710f16a019 -C extra-filename=-4bcdf028154c6973 --out-dir /usr/ports/pobj/vt017-proto-0.1.0/build-amd64/target/release/deps -C strip=debuginfo -L dependency=/usr/ports/pobj/vt017-proto-0.1.0/build-amd64/target/release/deps --cap-lints allow`
-  |    Compiling rustc_version v0.4.1
-  |      Running `/usr/local/bin/rustc --crate-name rustc_version --edition=2018 /usr/ports/pobj/vt017-proto-0.1.0/vt017-proto-0.1.0/modcargo-crates/rustc_version-0.4.1/src/lib.rs --error-format=json --json=diagnostic-rendered-ansi,artifacts,future-incompat --crate-type lib --emit=dep-info,metadata,link -C embed-bitcode=no -C debug-assertions=off --check-cfg 'cfg(docsrs,test)' --check-cfg 'cfg(feature, values())' -C metadata=a93823f6229e858d -C extra-filename=-436c979562103a37 --out-dir /usr/ports/pobj/vt017-proto-0.1.0/build-amd64/target/release/deps -C strip=debuginfo -L dependency=/usr/ports/pobj/vt017-proto-0.1.0/build-amd64/target/release/deps --extern semver=/usr/ports/pobj/vt017-proto-0.1.0/build-amd64/target/release/deps/libsemver-4bcdf028154c6973.rmeta --cap-lints allow`
+  |    Compiling equivalent v1.0.2
+  |      Running `/usr/local/bin/rustc --crate-name equivalent --edition=2015 /usr/ports/pobj/vt017-proto-0.1.0/vt017-proto-0.1.0/modcargo-crates/equivalent-1.0.2/src/lib.rs --error-format=json --json=diagnostic-rendered-ansi,artifacts,future-incompat --crate-type lib --emit=dep-info,metadata,link -C embed-bitcode=no -C debug-assertions=off --check-cfg 'cfg(docsrs,test)' --check-cfg 'cfg(feature, values())' -C metadata=651a91e7ec558f51 -C extra-filename=-4f2e705bdbd70cde --out-dir /usr/ports/pobj/vt017-proto-0.1.0/build-amd64/target/release/deps -C strip=debuginfo -L dependency=/usr/ports/pobj/vt017-proto-0.1.0/build-amd64/target/release/deps --cap-lints allow`
   |    Compiling indexmap v2.14.0
   |      Running `/usr/local/bin/rustc --crate-name indexmap --edition=2024 /usr/ports/pobj/vt017-proto-0.1.0/vt017-proto-0.1.0/modcargo-crates/indexmap-2.14.0/src/lib.rs --error-format=json --json=diagnostic-rendered-ansi,artifacts,future-incompat --crate-type lib --emit=dep-info,metadata,link -C embed-bitcode=no --deny=unsafe-code --deny=unreachable-pub --deny=unnameable-types '--allow=clippy::style' --warn=rust-2018-idioms --deny=private-interfaces --deny=private-bounds -C debug-assertions=off --cfg 'feature="default"' --cfg 'feature="std"' --check-cfg 'cfg(docsrs,test)' --check-cfg 'cfg(feature, values("arbitrary", "borsh", "default", "quickcheck", "rayon", "serde", "std", "sval", "test_debug"))' -C metadata=414f0b468691df63 -C extra-filename=-465d60a066ad2415 --out-dir /usr/ports/pobj/vt017-proto-0.1.0/build-amd64/target/release/deps -C strip=debuginfo -L dependency=/usr/ports/pobj/vt017-proto-0.1.0/build-amd64/target/release/deps --extern equivalent=/usr/ports/pobj/vt017-proto-0.1.0/build-amd64/target/release/deps/libequivalent-4f2e705bdbd70cde.rmeta --extern hashbrown=/usr/ports/pobj/vt017-proto-0.1.0/build-amd64/target/release/deps/libhashbrown-590a4a06a1668b3d.rmeta --cap-lints allow`
+  |    Compiling rustc_version v0.4.1
+  |      Running `/usr/local/bin/rustc --crate-name rustc_version --edition=2018 /usr/ports/pobj/vt017-proto-0.1.0/vt017-proto-0.1.0/modcargo-crates/rustc_version-0.4.1/src/lib.rs --error-format=json --json=diagnostic-rendered-ansi,artifacts,future-incompat --crate-type lib --emit=dep-info,metadata,link -C embed-bitcode=no -C debug-assertions=off --check-cfg 'cfg(docsrs,test)' --check-cfg 'cfg(feature, values())' -C metadata=a93823f6229e858d -C extra-filename=-436c979562103a37 --out-dir /usr/ports/pobj/vt017-proto-0.1.0/build-amd64/target/release/deps -C strip=debuginfo -L dependency=/usr/ports/pobj/vt017-proto-0.1.0/build-amd64/target/release/deps --extern semver=/usr/ports/pobj/vt017-proto-0.1.0/build-amd64/target/release/deps/libsemver-4bcdf028154c6973.rmeta --cap-lints allow`
   |    Compiling memoffset v0.9.1
   |      Running `/usr/local/bin/rustc --crate-name build_script_build --edition=2015 /usr/ports/pobj/vt017-proto-0.1.0/vt017-proto-0.1.0/modcargo-crates/memoffset-0.9.1/build.rs --error-format=json --json=diagnostic-rendered-ansi,artifacts,future-incompat --crate-type bin --emit=dep-info,link -C embed-bitcode=no -C debug-assertions=off --cfg 'feature="default"' --check-cfg 'cfg(docsrs,test)' --check-cfg 'cfg(feature, values("default", "unstable_const", "unstable_offset_of"))' -C metadata=d3b119a68aec3681 -C extra-filename=-aef75e7ebd3c531f --out-dir /usr/ports/pobj/vt017-proto-0.1.0/build-amd64/target/release/build/memoffset-aef75e7ebd3c531f -C strip=debuginfo -L dependency=/usr/ports/pobj/vt017-proto-0.1.0/build-amd64/target/release/deps --extern autocfg=/usr/ports/pobj/vt017-proto-0.1.0/build-amd64/target/release/deps/libautocfg-b39d1f6b31f4380b.rlib --cap-lints allow`
   |      Running `/usr/ports/pobj/vt017-proto-0.1.0/build-amd64/target/release/build/gsk4-sys-96ddc3fc2e7b2791/build-script-build`
   |      Running `/usr/local/bin/rustc --crate-name gsk4_sys --edition=2024 /usr/ports/pobj/vt017-proto-0.1.0/vt017-proto-0.1.0/modcargo-crates/gsk4-sys-0.11.1/src/lib.rs --error-format=json --json=diagnostic-rendered-ansi,artifacts,future-incompat --crate-type lib --emit=dep-info,metadata,link -C opt-level=2 -C embed-bitcode=no -C codegen-units=4 --cfg 'feature="v4_10"' --cfg 'feature="v4_14"' --cfg 'feature="v4_2"' --cfg 'feature="v4_4"' --cfg 'feature="v4_6"' --check-cfg 'cfg(docsrs,test)' --check-cfg 'cfg(feature, values("broadway", "v4_10", "v4_14", "v4_16", "v4_18", "v4_2", "v4_20", "v4_22", "v4_4", "v4_6", "vulkan"))' -C metadata=0c1cbdc904fb21b5 -C extra-filename=-d057fdf86348581d --out-dir /usr/ports/pobj/vt017-proto-0.1.0/build-amd64/target/release/deps -C strip=debuginfo -L dependency=/usr/ports/pobj/vt017-proto-0.1.0/build-amd64/target/release/deps --extern cairo_sys=/usr/ports/pobj/vt017-proto-0.1.0/build-amd64/target/release/deps/libcairo_sys-8135fc308bc822b2.rmeta --extern gdk4_sys=/usr/ports/pobj/vt017-proto-0.1.0/build-amd64/target/release/deps/libgdk4_sys-046e0fc5b7199f39.rmeta --extern glib_sys=/usr/ports/pobj/vt017-proto-0.1.0/build-amd64/target/release/deps/libglib_sys-5c6c8582d98a8c78.rmeta --extern gobject_sys=/usr/ports/pobj/vt017-proto-0.1.0/build-amd64/target/release/deps/libgobject_sys-0fb8d429adfbfb2e.rmeta --extern graphene_sys=/usr/ports/pobj/vt017-proto-0.1.0/build-amd64/target/release/deps/libgraphene_sys-ffab935967f3e2ad.rmeta --extern libc=/usr/ports/pobj/vt017-proto-0.1.0/build-amd64/target/release/deps/liblibc-b3ed2b7d625607a9.rmeta --extern pango_sys=/usr/ports/pobj/vt017-proto-0.1.0/build-amd64/target/release/deps/libpango_sys-237bfd730bd9bbbb.rmeta --cap-lints allow -L native=/usr/local/lib -L native=/usr/local/lib -L native=/usr/local/lib -L native=/usr/local/lib -L native=/usr/local/lib -L native=/usr/local/lib -L native=/usr/local/lib -L native=/usr/local/lib -L native=/usr/local/lib -L native=/usr/local/lib -L native=/usr/local/lib -l gtk-4 -l pangocairo-1.0 -l pango-1.0 -l harfbuzz -l gdk_pixbuf-2.0 -l cairo-gobject -l cairo -l vulkan -l graphene-1.0 -l gio-2.0 -l gobject-2.0 -l glib-2.0 -l intl -C link-arg=-Wl,-rpath-link,/usr/X11R6/lib --cfg system_deps_have_gtk4`
   |      Running `/usr/ports/pobj/vt017-proto-0.1.0/build-amd64/target/release/build/memoffset-aef75e7ebd3c531f/build-script-build`
-  |    Compiling toml_edit v0.25.11+spec-1.1.0
-  |      Running `/usr/local/bin/rustc --crate-name toml_edit --edition=2024 /usr/ports/pobj/vt017-proto-0.1.0/vt017-proto-0.1.0/modcargo-crates/toml_edit-0.25.11+spec-1.1.0/src/lib.rs --error-format=json --json=diagnostic-rendered-ansi,artifacts,future-incompat --crate-type lib --emit=dep-info,metadata,link -C embed-bitcode=no --warn=rust_2018_idioms '--warn=clippy::zero_sized_map_values' '--warn=clippy::wildcard_imports' '--warn=clippy::verbose_file_reads' '--warn=clippy::use_self' --warn=unused_qualifications --warn=unused_macro_rules --warn=unused_lifetimes --warn=unsafe_op_in_unsafe_fn --warn=unreachable_pub --allow=unnameable_types '--warn=clippy::uninlined_format_args' '--warn=clippy::trait_duplication_in_bounds' '--warn=clippy::todo' '--warn=clippy::string_lit_as_bytes' '--warn=clippy::string_add_assign' '--warn=clippy::string_add' '--warn=clippy::str_to_string' '--warn=clippy::semicolon_if_nothing_returned' '--warn=clippy::self_named_module_files' '--warn=clippy::same_functions_in_if_condition' '--allow=clippy::result_large_err' '--warn=clippy::rest_pat_in_fully_bound_structs' '--warn=clippy::ref_option_ref' '--warn=clippy::redundant_feature_names' '--warn=clippy::rc_mutex' '--warn=clippy::ptr_as_ptr' '--warn=clippy::path_buf_push_overwrite' '--warn=clippy::negative_feature_names' '--warn=clippy::needless_for_each' '--allow=clippy::needless_continue' '--allow=clippy::needless_bool' '--warn=clippy::mutex_integer' '--warn=clippy::mem_forget' '--warn=clippy::macro_use_imports' '--warn=clippy::lossy_float_literal' '--warn=clippy::linkedlist' '--allow=clippy::let_and_return' '--warn=clippy::large_types_passed_by_value' '--warn=clippy::large_stack_arrays' '--warn=clippy::large_digit_groups' '--warn=clippy::invalid_upcast_comparisons' '--warn=clippy::infinite_loop' '--warn=clippy::inefficient_to_string' '--warn=clippy::inconsistent_struct_constructor' '--warn=clippy::imprecise_flops' '--warn=clippy::implicit_clone' '--allow=clippy::if_same_then_else' '--allow=clippy::get_first' '--warn=clippy::from_iter_instead_of_collect' '--warn=clippy::fn_params_excessive_bools' '--warn=clippy::float_cmp_const' '--warn=clippy::flat_map_option' '--warn=clippy::filter_map_next' '--warn=clippy::fallible_impl_from' '--warn=clippy::explicit_into_iter_loop' '--warn=clippy::explicit_deref_methods' '--warn=clippy::expl_impl_clone_on_copy' '--warn=clippy::enum_glob_use' '--warn=clippy::empty_enums' '--warn=clippy::doc_markdown' '--warn=clippy::debug_assert_with_mut_call' '--warn=clippy::dbg_macro' '--warn=clippy::create_dir' '--allow=clippy::collapsible_else_if' '--warn=clippy::checked_conversions' '--allow=clippy::branches_sharing_code' '--allow=clippy::bool_assert_comparison' -C debug-assertions=off --cfg 'feature="parse"' --check-cfg 'cfg(docsrs,test)' --check-cfg 'cfg(feature, values("debug", "default", "display", "parse", "serde", "unbounded"))' -C metadata=0c1f6e1e231bd598 -C extra-filename=-4277a9829db5a29b --out-dir /usr/ports/pobj/vt017-proto-0.1.0/build-amd64/target/release/deps -C strip=debuginfo -L dependency=/usr/ports/pobj/vt017-proto-0.1.0/build-amd64/target/release/deps --extern indexmap=/usr/ports/pobj/vt017-proto-0.1.0/build-amd64/target/release/deps/libindexmap-465d60a066ad2415.rmeta --extern toml_datetime=/usr/ports/pobj/vt017-proto-0.1.0/build-amd64/target/release/deps/libtoml_datetime-c518469ac99f6781.rmeta --extern toml_parser=/usr/ports/pobj/vt017-proto-0.1.0/build-amd64/target/release/deps/libtoml_parser-c394184db7cf2b39.rmeta --extern winnow=/usr/ports/pobj/vt017-proto-0.1.0/build-amd64/target/release/deps/libwinnow-c8b02151a629ec81.rmeta --cap-lints allow`
   |    Compiling field-offset v0.3.6
   |      Running `/usr/local/bin/rustc --crate-name build_script_build --edition=2015 /usr/ports/pobj/vt017-proto-0.1.0/vt017-proto-0.1.0/modcargo-crates/field-offset-0.3.6/build.rs --error-format=json --json=diagnostic-rendered-ansi,artifacts,future-incompat --crate-type bin --emit=dep-info,link -C embed-bitcode=no -C debug-assertions=off --check-cfg 'cfg(docsrs,test)' --check-cfg 'cfg(feature, values())' -C metadata=e60685d80db6223a -C extra-filename=-8661b5c55d020e6b --out-dir /usr/ports/pobj/vt017-proto-0.1.0/build-amd64/target/release/build/field-offset-8661b5c55d020e6b -C strip=debuginfo -L dependency=/usr/ports/pobj/vt017-proto-0.1.0/build-amd64/target/release/deps --extern rustc_version=/usr/ports/pobj/vt017-proto-0.1.0/build-amd64/target/release/deps/librustc_version-436c979562103a37.rlib --cap-lints allow`
-  |    Compiling gdk-pixbuf v0.22.0
-  |      Running `/usr/local/bin/rustc --crate-name gdk_pixbuf --edition=2024 /usr/ports/pobj/vt017-proto-0.1.0/vt017-proto-0.1.0/modcargo-crates/gdk-pixbuf-0.22.0/src/lib.rs --error-format=json --json=diagnostic-rendered-ansi,artifacts,future-incompat --crate-type lib --emit=dep-info,metadata,link -C opt-level=2 -C embed-bitcode=no -C codegen-units=4 --check-cfg 'cfg(docsrs,test)' --check-cfg 'cfg(feature, values("v2_40", "v2_42", "v2_44"))' -C metadata=d4d7d3a3f8dc60bb -C extra-filename=-5b2d05fa254a8103 --out-dir /usr/ports/pobj/vt017-proto-0.1.0/build-amd64/target/release/deps -C strip=debuginfo -L dependency=/usr/ports/pobj/vt017-proto-0.1.0/build-amd64/target/release/deps --extern gdk_pixbuf_sys=/usr/ports/pobj/vt017-proto-0.1.0/build-amd64/target/release/deps/libgdk_pixbuf_sys-a45d8b790e1d7607.rmeta --extern gio=/usr/ports/pobj/vt017-proto-0.1.0/build-amd64/target/release/deps/libgio-704f080d126d8c3f.rmeta --extern glib=/usr/ports/pobj/vt017-proto-0.1.0/build-amd64/target/release/deps/libglib-b5e0df7533a87492.rmeta --extern libc=/usr/ports/pobj/vt017-proto-0.1.0/build-amd64/target/release/deps/liblibc-b3ed2b7d625607a9.rmeta --cap-lints allow -L native=/usr/local/lib -L native=/usr/local/lib -L native=/usr/local/lib -L native=/usr/local/lib -L native=/usr/local/lib`
+  |    Compiling toml_edit v0.25.11+spec-1.1.0
+  |      Running `/usr/local/bin/rustc --crate-name toml_edit --edition=2024 /usr/ports/pobj/vt017-proto-0.1.0/vt017-proto-0.1.0/modcargo-crates/toml_edit-0.25.11+spec-1.1.0/src/lib.rs --error-format=json --json=diagnostic-rendered-ansi,artifacts,future-incompat --crate-type lib --emit=dep-info,metadata,link -C embed-bitcode=no --warn=rust_2018_idioms '--warn=clippy::zero_sized_map_values' '--warn=clippy::wildcard_imports' '--warn=clippy::verbose_file_reads' '--warn=clippy::use_self' --warn=unused_qualifications --warn=unused_macro_rules --warn=unused_lifetimes --warn=unsafe_op_in_unsafe_fn --warn=unreachable_pub --allow=unnameable_types '--warn=clippy::uninlined_format_args' '--warn=clippy::trait_duplication_in_bounds' '--warn=clippy::todo' '--warn=clippy::string_lit_as_bytes' '--warn=clippy::string_add_assign' '--warn=clippy::string_add' '--warn=clippy::str_to_string' '--warn=clippy::semicolon_if_nothing_returned' '--warn=clippy::self_named_module_files' '--warn=clippy::same_functions_in_if_condition' '--allow=clippy::result_large_err' '--warn=clippy::rest_pat_in_fully_bound_structs' '--warn=clippy::ref_option_ref' '--warn=clippy::redundant_feature_names' '--warn=clippy::rc_mutex' '--warn=clippy::ptr_as_ptr' '--warn=clippy::path_buf_push_overwrite' '--warn=clippy::negative_feature_names' '--warn=clippy::needless_for_each' '--allow=clippy::needless_continue' '--allow=clippy::needless_bool' '--warn=clippy::mutex_integer' '--warn=clippy::mem_forget' '--warn=clippy::macro_use_imports' '--warn=clippy::lossy_float_literal' '--warn=clippy::linkedlist' '--allow=clippy::let_and_return' '--warn=clippy::large_types_passed_by_value' '--warn=clippy::large_stack_arrays' '--warn=clippy::large_digit_groups' '--warn=clippy::invalid_upcast_comparisons' '--warn=clippy::infinite_loop' '--warn=clippy::inefficient_to_string' '--warn=clippy::inconsistent_struct_constructor' '--warn=clippy::imprecise_flops' '--warn=clippy::implicit_clone' '--allow=clippy::if_same_then_else' '--allow=clippy::get_first' '--warn=clippy::from_iter_instead_of_collect' '--warn=clippy::fn_params_excessive_bools' '--warn=clippy::float_cmp_const' '--warn=clippy::flat_map_option' '--warn=clippy::filter_map_next' '--warn=clippy::fallible_impl_from' '--warn=clippy::explicit_into_iter_loop' '--warn=clippy::explicit_deref_methods' '--warn=clippy::expl_impl_clone_on_copy' '--warn=clippy::enum_glob_use' '--warn=clippy::empty_enums' '--warn=clippy::doc_markdown' '--warn=clippy::debug_assert_with_mut_call' '--warn=clippy::dbg_macro' '--warn=clippy::create_dir' '--allow=clippy::collapsible_else_if' '--warn=clippy::checked_conversions' '--allow=clippy::branches_sharing_code' '--allow=clippy::bool_assert_comparison' -C debug-assertions=off --cfg 'feature="parse"' --check-cfg 'cfg(docsrs,test)' --check-cfg 'cfg(feature, values("debug", "default", "display", "parse", "serde", "unbounded"))' -C metadata=0c1f6e1e231bd598 -C extra-filename=-4277a9829db5a29b --out-dir /usr/ports/pobj/vt017-proto-0.1.0/build-amd64/target/release/deps -C strip=debuginfo -L dependency=/usr/ports/pobj/vt017-proto-0.1.0/build-amd64/target/release/deps --extern indexmap=/usr/ports/pobj/vt017-proto-0.1.0/build-amd64/target/release/deps/libindexmap-465d60a066ad2415.rmeta --extern toml_datetime=/usr/ports/pobj/vt017-proto-0.1.0/build-amd64/target/release/deps/libtoml_datetime-c518469ac99f6781.rmeta --extern toml_parser=/usr/ports/pobj/vt017-proto-0.1.0/build-amd64/target/release/deps/libtoml_parser-c394184db7cf2b39.rmeta --extern winnow=/usr/ports/pobj/vt017-proto-0.1.0/build-amd64/target/release/deps/libwinnow-c8b02151a629ec81.rmeta --cap-lints allow`
   |    Compiling pango v0.22.6
   |      Running `/usr/local/bin/rustc --crate-name pango --edition=2024 /usr/ports/pobj/vt017-proto-0.1.0/vt017-proto-0.1.0/modcargo-crates/pango-0.22.6/src/lib.rs --error-format=json --json=diagnostic-rendered-ansi,artifacts,future-incompat --crate-type lib --emit=dep-info,metadata,link -C opt-level=2 -C embed-bitcode=no -C codegen-units=4 --cfg 'feature="v1_42"' --cfg 'feature="v1_44"' --cfg 'feature="v1_46"' --cfg 'feature="v1_48"' --cfg 'feature="v1_50"' --check-cfg 'cfg(docsrs,test)' --check-cfg 'cfg(feature, values("v1_42", "v1_44", "v1_46", "v1_48", "v1_50", "v1_52", "v1_54", "v1_56", "v1_57"))' -C metadata=581667dc0ecbd073 -C extra-filename=-4612aa395c62427f --out-dir /usr/ports/pobj/vt017-proto-0.1.0/build-amd64/target/release/deps -C strip=debuginfo -L dependency=/usr/ports/pobj/vt017-proto-0.1.0/build-amd64/target/release/deps --extern gio=/usr/ports/pobj/vt017-proto-0.1.0/build-amd64/target/release/deps/libgio-704f080d126d8c3f.rmeta --extern glib=/usr/ports/pobj/vt017-proto-0.1.0/build-amd64/target/release/deps/libglib-b5e0df7533a87492.rmeta --extern libc=/usr/ports/pobj/vt017-proto-0.1.0/build-amd64/target/release/deps/liblibc-b3ed2b7d625607a9.rmeta --extern pango_sys=/usr/ports/pobj/vt017-proto-0.1.0/build-amd64/target/release/deps/libpango_sys-237bfd730bd9bbbb.rmeta --cap-lints allow -L native=/usr/local/lib -L native=/usr/local/lib -L native=/usr/local/lib -L native=/usr/local/lib -L native=/usr/local/lib`
+  |    Compiling gdk-pixbuf v0.22.0
+  |      Running `/usr/local/bin/rustc --crate-name gdk_pixbuf --edition=2024 /usr/ports/pobj/vt017-proto-0.1.0/vt017-proto-0.1.0/modcargo-crates/gdk-pixbuf-0.22.0/src/lib.rs --error-format=json --json=diagnostic-rendered-ansi,artifacts,future-incompat --crate-type lib --emit=dep-info,metadata,link -C opt-level=2 -C embed-bitcode=no -C codegen-units=4 --check-cfg 'cfg(docsrs,test)' --check-cfg 'cfg(feature, values("v2_40", "v2_42", "v2_44"))' -C metadata=d4d7d3a3f8dc60bb -C extra-filename=-5b2d05fa254a8103 --out-dir /usr/ports/pobj/vt017-proto-0.1.0/build-amd64/target/release/deps -C strip=debuginfo -L dependency=/usr/ports/pobj/vt017-proto-0.1.0/build-amd64/target/release/deps --extern gdk_pixbuf_sys=/usr/ports/pobj/vt017-proto-0.1.0/build-amd64/target/release/deps/libgdk_pixbuf_sys-a45d8b790e1d7607.rmeta --extern gio=/usr/ports/pobj/vt017-proto-0.1.0/build-amd64/target/release/deps/libgio-704f080d126d8c3f.rmeta --extern glib=/usr/ports/pobj/vt017-proto-0.1.0/build-amd64/target/release/deps/libglib-b5e0df7533a87492.rmeta --extern libc=/usr/ports/pobj/vt017-proto-0.1.0/build-amd64/target/release/deps/liblibc-b3ed2b7d625607a9.rmeta --cap-lints allow -L native=/usr/local/lib -L native=/usr/local/lib -L native=/usr/local/lib -L native=/usr/local/lib -L native=/usr/local/lib`
   |    Compiling cairo-rs v0.22.0
   |      Running `/usr/local/bin/rustc --crate-name cairo --edition=2024 /usr/ports/pobj/vt017-proto-0.1.0/vt017-proto-0.1.0/modcargo-crates/cairo-rs-0.22.0/src/lib.rs --error-format=json --json=diagnostic-rendered-ansi,artifacts,future-incompat --crate-type lib --emit=dep-info,metadata,link -C opt-level=2 -C embed-bitcode=no -C codegen-units=4 --cfg 'feature="default"' --cfg 'feature="glib"' --cfg 'feature="use_glib"' --check-cfg 'cfg(docsrs,test)' --check-cfg 'cfg(feature, values("default", "freetype", "freetype-rs", "glib", "pdf", "png", "ps", "quartz-surface", "script", "svg", "use_glib", "v1_16", "v1_18", "win32-surface", "xcb", "xlib"))' -C metadata=acef51619e03e884 -C extra-filename=-889223a3f99a849f --out-dir /usr/ports/pobj/vt017-proto-0.1.0/build-amd64/target/release/deps -C strip=debuginfo -L dependency=/usr/ports/pobj/vt017-proto-0.1.0/build-amd64/target/release/deps --extern bitflags=/usr/ports/pobj/vt017-proto-0.1.0/build-amd64/target/release/deps/libbitflags-c3c81559a1178b5d.rmeta --extern cairo_sys=/usr/ports/pobj/vt017-proto-0.1.0/build-amd64/target/release/deps/libcairo_sys-8135fc308bc822b2.rmeta --extern glib=/usr/ports/pobj/vt017-proto-0.1.0/build-amd64/target/release/deps/libglib-b5e0df7533a87492.rmeta --extern libc=/usr/ports/pobj/vt017-proto-0.1.0/build-amd64/target/release/deps/liblibc-b3ed2b7d625607a9.rmeta --cap-lints allow -L native=/usr/local/lib -L native=/usr/local/lib -L native=/usr/local/lib -L native=/usr/local/lib -L native=/usr/local/lib -L native=/usr/local/lib`
   |    Compiling gtk4-sys v0.11.3
@@ -623,9 +623,9 @@ Output of guest-port.sh:
   |      Running `/usr/ports/pobj/vt017-proto-0.1.0/build-amd64/target/release/build/gtk4-sys-f884f561b1bf55b4/build-script-build`
   |    Compiling gdk4 v0.11.2
   |      Running `/usr/local/bin/rustc --crate-name gdk4 --edition=2024 /usr/ports/pobj/vt017-proto-0.1.0/vt017-proto-0.1.0/modcargo-crates/gdk4-0.11.2/src/lib.rs --error-format=json --json=diagnostic-rendered-ansi,artifacts,future-incompat --crate-type lib --emit=dep-info,metadata,link -C opt-level=2 -C embed-bitcode=no -C codegen-units=4 --cfg 'feature="v4_10"' --cfg 'feature="v4_12"' --cfg 'feature="v4_14"' --cfg 'feature="v4_2"' --cfg 'feature="v4_4"' --cfg 'feature="v4_6"' --cfg 'feature="v4_8"' --check-cfg 'cfg(docsrs,test)' --check-cfg 'cfg(feature, values("gl", "v4_10", "v4_12", "v4_14", "v4_16", "v4_18", "v4_2", "v4_20", "v4_22", "v4_24", "v4_4", "v4_6", "v4_8"))' -C metadata=08bc5a09c11963d2 -C extra-filename=-b385ffa95d19dba9 --out-dir /usr/ports/pobj/vt017-proto-0.1.0/build-amd64/target/release/deps -C strip=debuginfo -L dependency=/usr/ports/pobj/vt017-proto-0.1.0/build-amd64/target/release/deps --extern cairo=/usr/ports/pobj/vt017-proto-0.1.0/build-amd64/target/release/deps/libcairo-889223a3f99a849f.rmeta --extern gdk_pixbuf=/usr/ports/pobj/vt017-proto-0.1.0/build-amd64/target/release/deps/libgdk_pixbuf-5b2d05fa254a8103.rmeta --extern gdk4_sys=/usr/ports/pobj/vt017-proto-0.1.0/build-amd64/target/release/deps/libgdk4_sys-046e0fc5b7199f39.rmeta --extern gio=/usr/ports/pobj/vt017-proto-0.1.0/build-amd64/target/release/deps/libgio-704f080d126d8c3f.rmeta --extern glib=/usr/ports/pobj/vt017-proto-0.1.0/build-amd64/target/release/deps/libglib-b5e0df7533a87492.rmeta --extern libc=/usr/ports/pobj/vt017-proto-0.1.0/build-amd64/target/release/deps/liblibc-b3ed2b7d625607a9.rmeta --extern pango=/usr/ports/pobj/vt017-proto-0.1.0/build-amd64/target/release/deps/libpango-4612aa395c62427f.rmeta --cap-lints allow -L native=/usr/local/lib -L native=/usr/local/lib -L native=/usr/local/lib -L native=/usr/local/lib -L native=/usr/local/lib -L native=/usr/local/lib -L native=/usr/local/lib -L native=/usr/local/lib -L native=/usr/local/lib`
-  |      Running `/usr/ports/pobj/vt017-proto-0.1.0/build-amd64/target/release/build/field-offset-8661b5c55d020e6b/build-script-build`
   |    Compiling proc-macro-crate v3.5.0
   |      Running `/usr/local/bin/rustc --crate-name proc_macro_crate --edition=2021 /usr/ports/pobj/vt017-proto-0.1.0/vt017-proto-0.1.0/modcargo-crates/proc-macro-crate-3.5.0/src/lib.rs --error-format=json --json=diagnostic-rendered-ansi,artifacts,future-incompat --crate-type lib --emit=dep-info,metadata,link -C embed-bitcode=no -C debug-assertions=off --check-cfg 'cfg(docsrs,test)' --check-cfg 'cfg(feature, values())' -C metadata=35c56ca9f211a1b8 -C extra-filename=-b288df150a481bb8 --out-dir /usr/ports/pobj/vt017-proto-0.1.0/build-amd64/target/release/deps -C strip=debuginfo -L dependency=/usr/ports/pobj/vt017-proto-0.1.0/build-amd64/target/release/deps --extern toml_edit=/usr/ports/pobj/vt017-proto-0.1.0/build-amd64/target/release/deps/libtoml_edit-4277a9829db5a29b.rmeta --cap-lints allow`
+  |      Running `/usr/ports/pobj/vt017-proto-0.1.0/build-amd64/target/release/build/field-offset-8661b5c55d020e6b/build-script-build`
   |      Running `/usr/local/bin/rustc --crate-name memoffset --edition=2015 /usr/ports/pobj/vt017-proto-0.1.0/vt017-proto-0.1.0/modcargo-crates/memoffset-0.9.1/src/lib.rs --error-format=json --json=diagnostic-rendered-ansi,artifacts,future-incompat --crate-type lib --emit=dep-info,metadata,link -C opt-level=2 -C embed-bitcode=no -C codegen-units=4 --cfg 'feature="default"' --check-cfg 'cfg(docsrs,test)' --check-cfg 'cfg(feature, values("default", "unstable_const", "unstable_offset_of"))' -C metadata=e3b9cc87f7a6c093 -C extra-filename=-d86a37ce40530552 --out-dir /usr/ports/pobj/vt017-proto-0.1.0/build-amd64/target/release/deps -C strip=debuginfo -L dependency=/usr/ports/pobj/vt017-proto-0.1.0/build-amd64/target/release/deps --cap-lints allow --cfg tuple_ty --cfg allow_clippy --cfg maybe_uninit --cfg doctests --cfg raw_ref_macros --cfg stable_const --cfg stable_offset_of`
   |    Compiling graphene-rs v0.22.0
   |      Running `/usr/local/bin/rustc --crate-name graphene --edition=2024 /usr/ports/pobj/vt017-proto-0.1.0/vt017-proto-0.1.0/modcargo-crates/graphene-rs-0.22.0/src/lib.rs --error-format=json --json=diagnostic-rendered-ansi,artifacts,future-incompat --crate-type lib --emit=dep-info,metadata,link -C opt-level=2 -C embed-bitcode=no -C codegen-units=4 --check-cfg 'cfg(docsrs,test)' --check-cfg 'cfg(feature, values("v1_12"))' -C metadata=02b5a7ea8fba28c1 -C extra-filename=-f3375fac4a7e30ac --out-dir /usr/ports/pobj/vt017-proto-0.1.0/build-amd64/target/release/deps -C strip=debuginfo -L dependency=/usr/ports/pobj/vt017-proto-0.1.0/build-amd64/target/release/deps --extern glib=/usr/ports/pobj/vt017-proto-0.1.0/build-amd64/target/release/deps/libglib-b5e0df7533a87492.rmeta --extern graphene_sys=/usr/ports/pobj/vt017-proto-0.1.0/build-amd64/target/release/deps/libgraphene_sys-ffab935967f3e2ad.rmeta --extern libc=/usr/ports/pobj/vt017-proto-0.1.0/build-amd64/target/release/deps/liblibc-b3ed2b7d625607a9.rmeta --cap-lints allow -L native=/usr/local/lib -L native=/usr/local/lib -L native=/usr/local/lib -L native=/usr/local/lib -L native=/usr/local/lib`
@@ -637,29 +637,29 @@ Output of guest-port.sh:
   |      Running `/usr/local/bin/rustc --crate-name gtk4_sys --edition=2024 /usr/ports/pobj/vt017-proto-0.1.0/vt017-proto-0.1.0/modcargo-crates/gtk4-sys-0.11.3/src/lib.rs --error-format=json --json=diagnostic-rendered-ansi,artifacts,future-incompat --crate-type lib --emit=dep-info,metadata,link -C opt-level=2 -C embed-bitcode=no -C codegen-units=4 --cfg 'feature="v4_10"' --cfg 'feature="v4_12"' --cfg 'feature="v4_14"' --cfg 'feature="v4_2"' --cfg 'feature="v4_4"' --cfg 'feature="v4_6"' --cfg 'feature="v4_8"' --check-cfg 'cfg(docsrs,test)' --check-cfg 'cfg(feature, values("v4_10", "v4_12", "v4_14", "v4_16", "v4_18", "v4_2", "v4_20", "v4_22", "v4_24", "v4_4", "v4_6", "v4_8"))' -C metadata=42cf5d94ceafcf92 -C extra-filename=-d7201bd9c679b289 --out-dir /usr/ports/pobj/vt017-proto-0.1.0/build-amd64/target/release/deps -C strip=debuginfo -L dependency=/usr/ports/pobj/vt017-proto-0.1.0/build-amd64/target/release/deps --extern cairo_sys=/usr/ports/pobj/vt017-proto-0.1.0/build-amd64/target/release/deps/libcairo_sys-8135fc308bc822b2.rmeta --extern gdk_pixbuf_sys=/usr/ports/pobj/vt017-proto-0.1.0/build-amd64/target/release/deps/libgdk_pixbuf_sys-a45d8b790e1d7607.rmeta --extern gdk4_sys=/usr/ports/pobj/vt017-proto-0.1.0/build-amd64/target/release/deps/libgdk4_sys-046e0fc5b7199f39.rmeta --extern gio_sys=/usr/ports/pobj/vt017-proto-0.1.0/build-amd64/target/release/deps/libgio_sys-8fe891e866ec2403.rmeta --extern glib_sys=/usr/ports/pobj/vt017-proto-0.1.0/build-amd64/target/release/deps/libglib_sys-5c6c8582d98a8c78.rmeta --extern gobject_sys=/usr/ports/pobj/vt017-proto-0.1.0/build-amd64/target/release/deps/libgobject_sys-0fb8d429adfbfb2e.rmeta --extern graphene_sys=/usr/ports/pobj/vt017-proto-0.1.0/build-amd64/target/release/deps/libgraphene_sys-ffab935967f3e2ad.rmeta --extern gsk4_sys=/usr/ports/pobj/vt017-proto-0.1.0/build-amd64/target/release/deps/libgsk4_sys-d057fdf86348581d.rmeta --extern libc=/usr/ports/pobj/vt017-proto-0.1.0/build-amd64/target/release/deps/liblibc-b3ed2b7d625607a9.rmeta --extern pango_sys=/usr/ports/pobj/vt017-proto-0.1.0/build-amd64/target/release/deps/libpango_sys-237bfd730bd9bbbb.rmeta --cap-lints allow -L native=/usr/local/lib -L native=/usr/local/lib -L native=/usr/local/lib -L native=/usr/local/lib -L native=/usr/local/lib -L native=/usr/local/lib -L native=/usr/local/lib -L native=/usr/local/lib -L native=/usr/local/lib -L native=/usr/local/lib -L native=/usr/local/lib -L native=/usr/local/lib -l gtk-4 -l pangocairo-1.0 -l pango-1.0 -l harfbuzz -l gdk_pixbuf-2.0 -l cairo-gobject -l cairo -l vulkan -l graphene-1.0 -l gio-2.0 -l gobject-2.0 -l glib-2.0 -l intl -C link-arg=-Wl,-rpath-link,/usr/X11R6/lib --cfg system_deps_have_gtk4`
   |    Compiling gtk4 v0.11.3
   |      Running `/usr/local/bin/rustc --crate-name gtk4 --edition=2024 /usr/ports/pobj/vt017-proto-0.1.0/vt017-proto-0.1.0/modcargo-crates/gtk4-0.11.3/src/lib.rs --error-format=json --json=diagnostic-rendered-ansi,artifacts,future-incompat --crate-type lib --emit=dep-info,metadata,link -C opt-level=2 -C embed-bitcode=no -C codegen-units=4 --cfg 'feature="v4_10"' --cfg 'feature="v4_12"' --cfg 'feature="v4_14"' --cfg 'feature="v4_2"' --cfg 'feature="v4_4"' --cfg 'feature="v4_6"' --cfg 'feature="v4_8"' --check-cfg 'cfg(docsrs,test)' --check-cfg 'cfg(feature, values("blueprint", "gio_v2_80", "gnome_42", "gnome_43", "gnome_44", "gnome_45", "gnome_46", "gnome_47", "gnome_48", "gnome_49", "gnome_50", "unsafe-assume-initialized", "v4_10", "v4_12", "v4_14", "v4_16", "v4_18", "v4_2", "v4_20", "v4_22", "v4_24", "v4_4", "v4_6", "v4_8", "xml_validation"))' -C metadata=6180509a7c19eaaf -C extra-filename=-1f7932b85c891e7c --out-dir /usr/ports/pobj/vt017-proto-0.1.0/build-amd64/target/release/deps -C strip=debuginfo -L dependency=/usr/ports/pobj/vt017-proto-0.1.0/build-amd64/target/release/deps --extern cairo=/usr/ports/pobj/vt017-proto-0.1.0/build-amd64/target/release/deps/libcairo-889223a3f99a849f.rmeta --extern field_offset=/usr/ports/pobj/vt017-proto-0.1.0/build-amd64/target/release/deps/libfield_offset-0de8b5ceb3deba71.rmeta --extern futures_channel=/usr/ports/pobj/vt017-proto-0.1.0/build-amd64/target/release/deps/libfutures_channel-04f831b506f7170a.rmeta --extern gdk_pixbuf=/usr/ports/pobj/vt017-proto-0.1.0/build-amd64/target/release/deps/libgdk_pixbuf-5b2d05fa254a8103.rmeta --extern gdk=/usr/ports/pobj/vt017-proto-0.1.0/build-amd64/target/release/deps/libgdk4-b385ffa95d19dba9.rmeta --extern gio=/usr/ports/pobj/vt017-proto-0.1.0/build-amd64/target/release/deps/libgio-704f080d126d8c3f.rmeta --extern glib=/usr/ports/pobj/vt017-proto-0.1.0/build-amd64/target/release/deps/libglib-b5e0df7533a87492.rmeta --extern graphene=/usr/ports/pobj/vt017-proto-0.1.0/build-amd64/target/release/deps/libgraphene-f3375fac4a7e30ac.rmeta --extern gsk=/usr/ports/pobj/vt017-proto-0.1.0/build-amd64/target/release/deps/libgsk4-44a19a0cf3a04049.rmeta --extern gtk4_macros=/usr/ports/pobj/vt017-proto-0.1.0/build-amd64/target/release/deps/libgtk4_macros-791d7d5f8aa1617e.so --extern gtk4_sys=/usr/ports/pobj/vt017-proto-0.1.0/build-amd64/target/release/deps/libgtk4_sys-d7201bd9c679b289.rmeta --extern libc=/usr/ports/pobj/vt017-proto-0.1.0/build-amd64/target/release/deps/liblibc-b3ed2b7d625607a9.rmeta --extern pango=/usr/ports/pobj/vt017-proto-0.1.0/build-amd64/target/release/deps/libpango-4612aa395c62427f.rmeta --cap-lints allow -L native=/usr/local/lib -L native=/usr/local/lib -L native=/usr/local/lib -L native=/usr/local/lib -L native=/usr/local/lib -L native=/usr/local/lib -L native=/usr/local/lib -L native=/usr/local/lib -L native=/usr/local/lib -L native=/usr/local/lib -L native=/usr/local/lib -L native=/usr/local/lib`
-  |    Compiling pledge v0.4.2
-  |      Running `/usr/local/bin/rustc --crate-name pledge --edition=2015 /usr/ports/pobj/vt017-proto-0.1.0/vt017-proto-0.1.0/modcargo-crates/pledge-0.4.2/src/lib.rs --error-format=json --json=diagnostic-rendered-ansi,artifacts,future-incompat --crate-type lib --emit=dep-info,metadata,link -C opt-level=2 -C embed-bitcode=no -C codegen-units=4 --check-cfg 'cfg(docsrs,test)' --check-cfg 'cfg(feature, values())' -C metadata=2a81061aa58315d2 -C extra-filename=-d759d3ec1c9c094a --out-dir /usr/ports/pobj/vt017-proto-0.1.0/build-amd64/target/release/deps -C strip=debuginfo -L dependency=/usr/ports/pobj/vt017-proto-0.1.0/build-amd64/target/release/deps --extern libc=/usr/ports/pobj/vt017-proto-0.1.0/build-amd64/target/release/deps/liblibc-b3ed2b7d625607a9.rmeta --cap-lints allow`
   |    Compiling unveil v0.3.2
   |      Running `/usr/local/bin/rustc --crate-name unveil --edition=2015 /usr/ports/pobj/vt017-proto-0.1.0/vt017-proto-0.1.0/modcargo-crates/unveil-0.3.2/src/lib.rs --error-format=json --json=diagnostic-rendered-ansi,artifacts,future-incompat --crate-type lib --emit=dep-info,metadata,link -C opt-level=2 -C embed-bitcode=no -C codegen-units=4 --check-cfg 'cfg(docsrs,test)' --check-cfg 'cfg(feature, values())' -C metadata=c07e5c04ed31694f -C extra-filename=-7f9fd6a2c6d89982 --out-dir /usr/ports/pobj/vt017-proto-0.1.0/build-amd64/target/release/deps -C strip=debuginfo -L dependency=/usr/ports/pobj/vt017-proto-0.1.0/build-amd64/target/release/deps --extern libc=/usr/ports/pobj/vt017-proto-0.1.0/build-amd64/target/release/deps/liblibc-b3ed2b7d625607a9.rmeta --cap-lints allow`
+  |    Compiling pledge v0.4.2
+  |      Running `/usr/local/bin/rustc --crate-name pledge --edition=2015 /usr/ports/pobj/vt017-proto-0.1.0/vt017-proto-0.1.0/modcargo-crates/pledge-0.4.2/src/lib.rs --error-format=json --json=diagnostic-rendered-ansi,artifacts,future-incompat --crate-type lib --emit=dep-info,metadata,link -C opt-level=2 -C embed-bitcode=no -C codegen-units=4 --check-cfg 'cfg(docsrs,test)' --check-cfg 'cfg(feature, values())' -C metadata=2a81061aa58315d2 -C extra-filename=-d759d3ec1c9c094a --out-dir /usr/ports/pobj/vt017-proto-0.1.0/build-amd64/target/release/deps -C strip=debuginfo -L dependency=/usr/ports/pobj/vt017-proto-0.1.0/build-amd64/target/release/deps --extern libc=/usr/ports/pobj/vt017-proto-0.1.0/build-amd64/target/release/deps/liblibc-b3ed2b7d625607a9.rmeta --cap-lints allow`
   |    Compiling vt017-proto v0.1.0 (/usr/ports/pobj/vt017-proto-0.1.0/vt017-proto-0.1.0)
   |      Running `/usr/local/bin/rustc --crate-name vt017_proto --edition=2021 src/main.rs --error-format=json --json=diagnostic-rendered-ansi,artifacts,future-incompat --crate-type bin --emit=dep-info,link -C opt-level=2 -C embed-bitcode=no -C codegen-units=4 --check-cfg 'cfg(docsrs,test)' --check-cfg 'cfg(feature, values("inspect", "trial"))' -C metadata=db67a9df48ea9d7d -C extra-filename=-84dbc1b3cf893adb --out-dir /usr/ports/pobj/vt017-proto-0.1.0/build-amd64/target/release/deps -C strip=debuginfo -L dependency=/usr/ports/pobj/vt017-proto-0.1.0/build-amd64/target/release/deps --extern gtk=/usr/ports/pobj/vt017-proto-0.1.0/build-amd64/target/release/deps/libgtk4-1f7932b85c891e7c.rlib --extern pledge=/usr/ports/pobj/vt017-proto-0.1.0/build-amd64/target/release/deps/libpledge-d759d3ec1c9c094a.rlib --extern unveil=/usr/ports/pobj/vt017-proto-0.1.0/build-amd64/target/release/deps/libunveil-7f9fd6a2c6d89982.rlib -L native=/usr/local/lib -L native=/usr/local/lib -L native=/usr/local/lib -L native=/usr/local/lib -L native=/usr/local/lib -L native=/usr/local/lib -L native=/usr/local/lib -L native=/usr/local/lib -L native=/usr/local/lib -L native=/usr/local/lib -L native=/usr/local/lib -L native=/usr/local/lib`
-  |     Finished `release` profile [optimized] target(s) in 2m 30s
+  |     Finished `release` profile [optimized] target(s) in 2m 10s
   | make build as tester: status 0
-  | samples of rustc processes: 66 (pid, vsz KB, data size KB, rss KB, crate); the highest data size of each crate, the six highest:
-  |   | 17696 1704952 1704896 1698680 gtk4
-  |   | 46988 928128 928076 964628 gio
-  |   | 8417 516668 516616 575168 glib
-  |   | 64445 324808 324752 414008 gdk4
-  |   | 24568 205184 205128 285724 pango
-  |   | 32366 192672 192620 256464 syn
+  | samples of rustc processes: 61 (pid, vsz KB, data size KB, rss KB, crate); the highest data size of each crate, the six highest:
+  |   | 98742 1680916 1680864 1677008 gtk4
+  |   | 15947 911940 911884 950708 gio
+  |   | 74012 540728 540676 599900 glib
+  |   | 382 292296 292244 375072 gdk4
+  |   | 63430 227416 227364 289280 syn
+  |   | 62296 203168 203116 266504 glib_macros
   |   | Filesystem  1K-blocks      Used     Avail Capacity  Mounted on
-  |   | /dev/sd0f     4071582   2829902   1038102    74%    /usr
+  |   | /dev/sd0f     4071582   2829874   1038130    74%    /usr
   |   | /dev/sd0k     9157934         2   8700036     1%    /usr/obj
   |   | /dev/sd0h     4894334   1024164   3625454    23%    /usr/local
   |   | /dev/sd0d     2189102        50   2079598     1%    /tmp
   | crates compiled (lines 'Compiling' of the build log are above); the program:
-  | -rwxr-xr-x  2 _pbuild  _pbuild  870496 Dec 21 23:31 /usr/ports/pobj/vt017-proto-0.1.0/build-amd64/target/release/vt017-proto
-  | RIGSTEP test 1797895896
+  | -rwxr-xr-x  2 _pbuild  _pbuild  871488 Dec 22 14:53 /usr/ports/pobj/vt017-proto-0.1.0/build-amd64/target/release/vt017-proto
+  | RIGSTEP test 1797951220
   | --- test
   | ===>  Regression tests for vt017-proto-0.1.0
   | warning: `panic` setting is ignored for `bench` profile
@@ -684,9 +684,9 @@ Output of guest-port.sh:
   |        Fresh gio-sys v0.22.0
   |        Fresh futures-core v0.3.32
   |        Fresh futures-macro v0.3.32
-  |        Fresh pin-project-lite v0.2.17
   |        Fresh futures-task v0.3.32
   |        Fresh slab v0.4.12
+  |        Fresh pin-project-lite v0.2.17
   |        Fresh futures-util v0.3.32
   |        Fresh futures-executor v0.3.32
   |        Fresh futures-channel v0.3.32
@@ -695,44 +695,45 @@ Output of guest-port.sh:
   |        Fresh smallvec v1.15.1
   |        Fresh bitflags v2.11.1
   |        Fresh glib v0.22.7
-  |        Fresh gdk-pixbuf-sys v0.22.0
   |        Fresh cairo-sys-rs v0.22.0
+  |        Fresh gdk-pixbuf-sys v0.22.0
   |        Fresh pango-sys v0.22.0
   |        Fresh futures-io v0.3.32
   |        Fresh gio v0.22.6
   |        Fresh graphene-sys v0.22.0
   |        Fresh gdk4-sys v0.11.2
-  |        Fresh semver v1.0.28
   |        Fresh equivalent v1.0.2
   |        Fresh hashbrown v0.17.0
   |        Fresh autocfg v1.5.0
-  |        Fresh indexmap v2.14.0
+  |        Fresh semver v1.0.28
   |        Fresh rustc_version v0.4.1
+  |        Fresh indexmap v2.14.0
   |        Fresh gsk4-sys v0.11.1
   |        Fresh toml_edit v0.25.11+spec-1.1.0
-  |        Fresh gdk-pixbuf v0.22.0
   |        Fresh pango v0.22.6
+  |        Fresh gdk-pixbuf v0.22.0
   |        Fresh cairo-rs v0.22.0
   |        Fresh gdk4 v0.11.2
   |        Fresh memoffset v0.9.1
   |        Fresh proc-macro-crate v3.5.0
   |        Fresh graphene-rs v0.22.0
   |        Fresh gsk4 v0.11.1
-  |        Fresh field-offset v0.3.6
   |        Fresh gtk4-macros v0.11.0
+  |        Fresh field-offset v0.3.6
   |        Fresh gtk4-sys v0.11.3
   |        Fresh gtk4 v0.11.3
   |        Fresh pledge v0.4.2
   |        Fresh unveil v0.3.2
   |    Compiling vt017-proto v0.1.0 (/usr/ports/pobj/vt017-proto-0.1.0/vt017-proto-0.1.0)
   |      Running `/usr/local/bin/rustc --crate-name vt017_proto --edition=2021 src/main.rs --error-format=json --json=diagnostic-rendered-ansi,artifacts,future-incompat --emit=dep-info,link -C opt-level=2 -C embed-bitcode=no -C codegen-units=4 --test --check-cfg 'cfg(docsrs,test)' --check-cfg 'cfg(feature, values("inspect", "trial"))' -C metadata=676515b2df1ee649 -C extra-filename=-0591b9c629f095fc --out-dir /usr/ports/pobj/vt017-proto-0.1.0/build-amd64/target/release/deps -C strip=debuginfo -L dependency=/usr/ports/pobj/vt017-proto-0.1.0/build-amd64/target/release/deps --extern gtk=/usr/ports/pobj/vt017-proto-0.1.0/build-amd64/target/release/deps/libgtk4-1f7932b85c891e7c.rlib --extern pledge=/usr/ports/pobj/vt017-proto-0.1.0/build-amd64/target/release/deps/libpledge-d759d3ec1c9c094a.rlib --extern unveil=/usr/ports/pobj/vt017-proto-0.1.0/build-amd64/target/release/deps/libunveil-7f9fd6a2c6d89982.rlib -L native=/usr/local/lib -L native=/usr/local/lib -L native=/usr/local/lib -L native=/usr/local/lib -L native=/usr/local/lib -L native=/usr/local/lib -L native=/usr/local/lib -L native=/usr/local/lib -L native=/usr/local/lib -L native=/usr/local/lib -L native=/usr/local/lib -L native=/usr/local/lib`
-  |     Finished `release` profile [optimized] target(s) in 1.59s
+  |     Finished `release` profile [optimized] target(s) in 1.40s
   |      Running `/usr/ports/pobj/vt017-proto-0.1.0/build-amd64/target/release/deps/vt017_proto-0591b9c629f095fc`
-  | running 18 tests
-  | test core::tests::clear_removes_the_text_and_keeps_the_choices ... ok
+  | running 19 tests
+  | test core::tests::a_word_names_a_means ... ok
   | test core::tests::a_bus_address_gives_only_safe_paths ... ok
-  | test core::tests::data_dir_refuses_empty_and_relative_values ... ok
+  | test core::tests::clear_removes_the_text_and_keeps_the_choices ... ok
   | test core::tests::data_dir_prefers_the_data_home ... ok
+  | test core::tests::data_dir_refuses_empty_and_relative_values ... ok
   | test core::tests::every_entry_has_its_own_file ... ok
   | test core::tests::messages_name_the_bytes_and_the_file ... ok
   | test core::tests::probes_are_parsed_by_name ... ok
@@ -740,21 +741,21 @@ Output of guest-port.sh:
   | test core::tests::save_reports_a_missing_directory ... ok
   | test core::tests::save_replaces_and_appends ... ok
   | test core::tests::save_writes_the_text_exactly_in_utf8 ... ok
-  | test core::tests::session_paths_leave_out_what_is_not_usable ... ok
   | test core::tests::session_paths_follow_the_environment ... ok
+  | test core::tests::session_paths_leave_out_what_is_not_usable ... ok
   | test core::tests::the_file_of_ibus_names_the_address ... ok
   | test core::tests::the_final_paths_are_absolute_and_narrow ... ok
   | test core::tests::the_final_sets_hold_no_promise_to_start_a_program_or_for_a_network ... ok
   | test core::tests::the_later_promises_are_part_of_the_first ... ok
   | test core::tests::the_sockets_of_the_buses_are_paths_of_the_session ... ok
-  | test result: ok. 18 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.02s
+  | test result: ok. 19 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.02s
   | make test as tester: status 0
-  | RIGSTEP fake 1797895898
+  | RIGSTEP fake 1797951222
   | --- fake
   | ===>  Faking installation for vt017-proto-0.1.0
   | /usr/ports/pobj/vt017-proto-0.1.0/bin/install -c -s -m 755 /usr/ports/pobj/vt017-proto-0.1.0/build-amd64/target/release/vt017-proto /usr/ports/pobj/vt017-proto-0.1.0/fake-amd64/usr/local/bin/
   | make fake as tester: status 0
-  | RIGSTEP package 1797895898
+  | RIGSTEP package 1797951222
   | --- package
   | `/usr/ports/pobj/vt017-proto-0.1.0/fake-amd64/.fake_done' is up to date.
   | ===>  Building package for vt017-proto-0.1.0
@@ -786,9 +787,9 @@ Output of guest-port.sh:
   | ****************************************************************|100%
   | Link to /usr/ports/packages/amd64/ftp/vt017-proto-0.1.0.tgz
   | make package as tester: status 0
-  | -rw-r--r--  2 _pbuild  _pbuild  261501 Dec 21 23:31 /usr/ports/packages/amd64/all/vt017-proto-0.1.0.tgz
+  | -rw-r--r--  2 _pbuild  _pbuild  261269 Dec 22 14:53 /usr/ports/packages/amd64/all/vt017-proto-0.1.0.tgz
   | owner of the package file: _pbuild:_pbuild
-  | RIGSTEP checks 1797895903
+  | RIGSTEP checks 1797951227
   | --- checks
   | x11/vt017-proto
   | portcheck: status 0
@@ -797,9 +798,9 @@ Output of guest-port.sh:
   | Scanning: ok
   | make lib-depends-check as tester: status 0
   | files of the package:
-  |   | -r--r--r--  1 root     wheel          474 Dec 21 23:31 +CONTENTS
-  |   | -r--r--r--  1 root     wheel          408 Dec 21 23:31 +DESC
-  |   | -rwxr-xr-x  1 root     bin         585824 Jan  1  1970 bin/vt017-proto
+  |   | -r--r--r--  1 root     wheel          474 Dec 22 14:53 +CONTENTS
+  |   | -r--r--r--  1 root     wheel          408 Dec 22 14:53 +DESC
+  |   | -rwxr-xr-x  1 root     bin         586592 Jan  1  1970 bin/vt017-proto
   | packing list in the package (+CONTENTS):
   |   | @name vt017-proto-0.1.0
   |   | @version 44
@@ -818,143 +819,143 @@ Output of guest-port.sh:
   |   | @wantlib pthread.28.1
   |   | @cwd /usr/local
   |   | @bin bin/vt017-proto
-  |   | @sha TGjhS/0rPjYHLiqINLHom8lJYLH4mRRytJD/KhDpaoU=
-  |   | @size 585824
-  |   | @ts 1797895898
+  |   | @sha 4FBM02rDBIPcR5+ZxGT46UopVH5GeCScJwoj7+Kr9JU=
+  |   | @size 586592
+  |   | @ts 1797951222
   | libraries of the program (ldd):
   |   | /usr/ports/pobj/vt017-proto-0.1.0/build-amd64/target/release/vt017-proto:
   |   | 	Start            End              Type  Open Ref GrpRef Name
-  |   | 	00000f2bc73e5000 00000f2bc7477000 exe   2    0   0      /usr/ports/pobj/vt017-proto-0.1.0/build-amd64/target/release/vt017-proto
-  |   | 	00000f2df1beb000 00000f2df2827000 rlib  0    1   0      /usr/local/lib/libgtk-4.so.5.6
-  |   | 	00000f2ea0728000 00000f2ea0947000 rlib  0    5   0      /usr/local/lib/libgio-2.0.so.4200.23
-  |   | 	00000f2e4e640000 00000f2e4e6ab000 rlib  0    18   0      /usr/local/lib/libgobject-2.0.so.4200.23
-  |   | 	00000f2e0771a000 00000f2e07884000 rlib  0    21   0      /usr/local/lib/libglib-2.0.so.4201.16
-  |   | 	00000f2e197f7000 00000f2e19804000 rlib  0    28   0      /usr/lib/libpthread.so.28.1
-  |   | 	00000f2e03865000 00000f2e038b4000 rlib  0    5   0      /usr/lib/libc++abi.so.10.0
-  |   | 	00000f2ddd8f3000 00000f2ddd9fc000 rlib  0    1   0      /usr/lib/libc.so.104.0
-  |   | 	00000f2deb823000 00000f2deb82a000 rlib  0    5   0      /usr/local/lib/libgmodule-2.0.so.4200.23
-  |   | 	00000f2e31647000 00000f2e3167f000 rlib  0    10   0      /usr/local/lib/libintl.so.8.2
-  |   | 	00000f2dca32c000 00000f2dca341000 rlib  0    1   0      /usr/local/lib/libpangocairo-1.0.so.3801.4
-  |   | 	00000f2e0fd00000 00000f2e0fd80000 rlib  0    3   0      /usr/local/lib/libpango-1.0.so.3801.8
-  |   | 	00000f2e482b1000 00000f2e48400000 rlib  0    4   0      /usr/local/lib/libcairo.so.13.6
-  |   | 	00000f2e17326000 00000f2e17486000 rlib  0    5   0      /usr/local/lib/libharfbuzz.so.19.2
-  |   | 	00000f2e03a36000 00000f2e03bf0000 rlib  0    1   0      /usr/local/lib/libharfbuzz-subset.so.19.2
-  |   | 	00000f2ec5002000 00000f2ec5025000 rlib  0    2   0      /usr/local/lib/libfribidi.so.3.1
-  |   | 	00000f2e65b04000 00000f2e65b10000 rlib  0    1   0      /usr/local/lib/libcairo-gobject.so.2.2
-  |   | 	00000f2e72b4d000 00000f2e72ba2000 rlib  0    5   0      /usr/X11R6/lib/libfontconfig.so.14.1
-  |   | 	00000f2e621f4000 00000f2e62226000 rlib  0    1   0      /usr/local/lib/libgdk_pixbuf-2.0.so.3200.3
-  |   | 	00000f2ec1ea0000 00000f2ec1fc2000 rlib  0    1   0      /usr/X11R6/lib/libepoxy.so.4.1
-  |   | 	00000f2e22102000 00000f2e22133000 rlib  0    26   0      /usr/lib/libm.so.10.1
-  |   | 	00000f2ea3109000 00000f2ea3132000 rlib  0    1   0      /usr/local/lib/libgstplay-1.0.so.0.4
-  |   | 	00000f2dead22000 00000f2deae2c000 rlib  0    4   0      /usr/local/lib/libgstvideo-1.0.so.7.6
-  |   | 	00000f2e736aa000 00000f2e73831000 rlib  0    9   0      /usr/local/lib/libgstreamer-1.0.so.7.5
-  |   | 	00000f2e1e576000 00000f2e1e614000 rlib  0    1   0      /usr/local/lib/libgstgl-1.0.so.6.6
-  |   | 	00000f2e3d0d9000 00000f2e3d0e4000 rlib  0    2   0      /usr/local/lib/libgstallocators-1.0.so.6.6
-  |   | 	00000f2dcba15000 00000f2dcba3c000 rlib  0    1   0      /usr/local/lib/libgraphene-1.0.so.2.1
-  |   | 	00000f2e92962000 00000f2e92975000 rlib  0    1   0      /usr/X11R6/lib/libXi.so.12.2
-  |   | 	00000f2ea1c28000 00000f2ea1d7f000 rlib  0    13   0      /usr/X11R6/lib/libX11.so.19.0
-  |   | 	00000f2e57f3f000 00000f2e57f60000 rlib  0    2   0      /usr/local/lib/libpangoft2-1.0.so.3801.4
-  |   | 	00000f2eb416c000 00000f2eb4204000 rlib  0    1   0      /usr/local/lib/libvulkan.so.1.3
-  |   | 	00000f2e40530000 00000f2e40571000 rlib  0    3   0      /usr/local/lib/libpng.so.18.2
-  |   | 	00000f2e90ad3000 00000f2e90b6d000 rlib  0    1   0      /usr/local/lib/libtiff.so.42.3
-  |   | 	00000f2dfd50d000 00000f2dfd5d4000 rlib  0    3   0      /usr/local/lib/libjpeg.so.72.0
-  |   | 	00000f2dcf393000 00000f2dcf3f4000 rlib  0    1   0      /usr/local/lib/libxkbcommon.so.4.2
-  |   | 	00000f2dff280000 00000f2dff296000 rlib  0    3   0      /usr/local/lib/libwayland-client.so.0.4
-  |   | 	00000f2e1fea0000 00000f2e1fea4000 rlib  0    2   0      /usr/local/lib/libwayland-egl.so.0.0
-  |   | 	00000f2e457c1000 00000f2e457d7000 rlib  0    7   0      /usr/X11R6/lib/libXext.so.13.0
-  |   | 	00000f2eae316000 00000f2eae326000 rlib  0    1   0      /usr/X11R6/lib/libXcursor.so.5.1
-  |   | 	00000f2e3a604000 00000f2e3a609000 rlib  0    1   0      /usr/X11R6/lib/libXdamage.so.4.0
-  |   | 	00000f2ebe3d7000 00000f2ebe3e0000 rlib  0    4   0      /usr/X11R6/lib/libXfixes.so.6.1
-  |   | 	00000f2e3e16f000 00000f2e3e17d000 rlib  0    1   0      /usr/X11R6/lib/libXrandr.so.7.1
-  |   | 	00000f2e4a26e000 00000f2e4a273000 rlib  0    1   0      /usr/X11R6/lib/libXinerama.so.6.0
-  |   | 	00000f2dd0b0f000 00000f2dd0b3c000 rlib  0    1   0      /usr/local/lib/libcairo-script-interpreter.so.2.2
-  |   | 	00000f2dcec9f000 00000f2dced48000 rlib  0    1   0      /usr/local/lib/libcups.so.7.3
-  |   | 	00000f2e702fa000 00000f2e70318000 rlib  0    10   0      /usr/lib/libz.so.7.2
-  |   | 	00000f2e3cfc8000 00000f2e3cfd7000 rlib  0    2   0      /usr/local/lib/libffi.so.2.7
-  |   | 	00000f2e04e8b000 00000f2e04fa3000 rlib  0    5   0      /usr/local/lib/libiconv.so.7.2
-  |   | 	00000f2de44af000 00000f2de4519000 rlib  0    1   0      /usr/local/lib/libpcre2-8.so.0.9
-  |   | 	00000f2e7a208000 00000f2e7a30c000 rlib  0    5   0      /usr/X11R6/lib/libfreetype.so.31.1
-  |   | 	00000f2de9bac000 00000f2de9bb9000 rlib  0    3   0      /usr/X11R6/lib/libXrender.so.6.0
-  |   | 	00000f2e07c3d000 00000f2e07c6e000 rlib  0    24   0      /usr/X11R6/lib/libxcb.so.4.1
-  |   | 	00000f2e8eb7c000 00000f2e8eb8e000 rlib  0    1   0      /usr/X11R6/lib/libxcb-render.so.1.1
-  |   | 	00000f2e0d738000 00000f2e0d73e000 rlib  0    3   0      /usr/X11R6/lib/libxcb-shm.so.1.1
-  |   | 	00000f2de3f4b000 00000f2de4019000 rlib  0    1   0      /usr/X11R6/lib/libpixman-1.so.46.4
-  |   | 	00000f2eb2a83000 00000f2eb2ab3000 rlib  0    1   0      /usr/local/lib/libgraphite2.so.2.0
-  |   | 	00000f2e3cbbd000 00000f2e3cbf1000 rlib  0    3   0      /usr/lib/libexpat.so.17.1
-  |   | 	00000f2e36a00000 00000f2e36a44000 rlib  0    3   0      /usr/local/lib/libgsttag-1.0.so.7.6
-  |   | 	00000f2e164df000 00000f2e1652a000 rlib  0    1   0      /usr/local/lib/libgstpbutils-1.0.so.7.6
-  |   | 	00000f2e82ef1000 00000f2e82f7b000 rlib  0    5   0      /usr/local/lib/libgstbase-1.0.so.7.5
-  |   | 	00000f2df88a8000 00000f2df8a04000 rlib  0    2   0      /usr/local/lib/liborc-0.4.so.9.0
-  |   | 	00000f2e81c8c000 00000f2e81c99000 rlib  0    1   0      /usr/lib/libexecinfo.so.5.0
-  |   | 	00000f2e2b25d000 00000f2e2b31b000 rlib  0    1   0      /usr/X11R6/lib/libGL.so.19.2
-  |   | 	00000f2e19b94000 00000f2e19cd1000 rlib  0    1   0      /usr/X11R6/lib/libEGL.so.2.0
-  |   | 	00000f2e07c2a000 00000f2e07c34000 rlib  0    1   0      /usr/local/lib/libwayland-cursor.so.0.0
-  |   | 	00000f2de7663000 00000f2de7667000 rlib  0    4   0      /usr/X11R6/lib/libX11-xcb.so.2.0
-  |   | 	00000f2e81866000 00000f2e81880000 rlib  0    7   0      /usr/X11R6/lib/libdrm.so.7.13
-  |   | 	00000f2ebc413000 00000f2ebc4af000 rlib  0    1   0      /usr/local/lib/libLerc.so.1.1
-  |   | 	00000f2e66fd3000 00000f2e67009000 rlib  0    1   0      /usr/local/lib/liblzma.so.2.4
-  |   | 	00000f2ea7dec000 00000f2ea7ebc000 rlib  0    1   0      /usr/local/lib/libzstd.so.7.0
-  |   | 	00000f2e532b7000 00000f2e532c5000 rlib  0    1   0      /usr/local/lib/libepoll-shim.so.0.1
-  |   | 	00000f2dfe5b4000 00000f2dfe5e5000 rlib  0    1   0      /usr/local/lib/liblzo2.so.1.0
-  |   | 	00000f2e306cc000 00000f2e306dc000 rlib  0    2   0      /usr/local/lib/libavahi-common.so.0.3
-  |   | 	00000f2e2428f000 00000f2e242a2000 rlib  0    1   0      /usr/local/lib/libavahi-client.so.0.3
-  |   | 	00000f2e65e3e000 00000f2e65eae000 rlib  0    1   0      /usr/lib/libssl.so.60.2
-  |   | 	00000f2ec1fc2000 00000f2ec220b000 rlib  0    2   0      /usr/lib/libcrypto.so.57.2
-  |   | 	00000f2e92bba000 00000f2e92bc0000 rlib  0    1   0      /usr/X11R6/lib/libXau.so.10.0
-  |   | 	00000f2e7cb46000 00000f2e7cb4f000 rlib  0    1   0      /usr/X11R6/lib/libXdmcp.so.11.0
-  |   | 	00000f2dcc8b2000 00000f2dcc9e5000 rlib  0    3   0      /usr/lib/libc++.so.13.0
-  |   | 	00000f2dd3a93000 00000f2dd3b2b000 rlib  0    1   0      /usr/local/lib/libgstaudio-1.0.so.7.6
-  |   | 	00000f2e3c7d3000 00000f2e3c83b000 rlib  0    3   0      /usr/X11R6/lib/libglapi.so.2.0
-  |   | 	00000f2e3e326000 00000f2e3e347000 rlib  0    1   0      /usr/X11R6/lib/libxcb-glx.so.1.1
-  |   | 	00000f2e2c679000 00000f2e2c681000 rlib  0    1   0      /usr/X11R6/lib/libXxf86vm.so.6.0
-  |   | 	00000f2e7e326000 00000f2e7e331000 rlib  0    3   0      /usr/X11R6/lib/libxcb-xfixes.so.2.0
-  |   | 	00000f2dcb4ec000 00000f2dcb4f3000 rlib  0    1   0      /usr/X11R6/lib/libxcb-dri2.so.1.1
-  |   | 	00000f2dd75be000 00000f2dd998a000 rlib  0    2   0      /usr/X11R6/lib/libgallium_dri.so
-  |   | 	00000f2e11a85000 00000f2e11a8c000 rlib  0    3   0      /usr/X11R6/lib/libxcb-dri3.so.0.3
-  |   | 	00000f2e7ab93000 00000f2e7ab99000 rlib  0    3   0      /usr/X11R6/lib/libxcb-present.so.0.2
-  |   | 	00000f2df071c000 00000f2df0755000 rlib  0    1   0      /usr/X11R6/lib/libgbm.so.0.6
-  |   | 	00000f2ebad03000 00000f2ebad18000 rlib  0    2   0      /usr/X11R6/lib/libxcb-randr.so.2.3
-  |   | 	00000f2e66bdb000 00000f2e66c3e000 rlib  0    1   0      /usr/local/lib/libdbus-1.so.11.4
-  |   | 	00000f2e0e3f6000 00000f2e0e413000 rlib  0    1   0      /usr/lib/libelf.so.3.0
-  |   | 	00000f2e93a3f000 00000f2e99755000 rlib  0    1   0      /usr/lib/libLLVM.so.10.0
-  |   | 	00000f2e448f1000 00000f2e448fb000 rlib  0    1   0      /usr/X11R6/lib/libxcb-sync.so.1.2
-  |   | 	00000f2e91349000 00000f2e9134e000 rlib  0    1   0      /usr/X11R6/lib/libxshmfence.so.0.0
-  |   | 	00000f2e8c199000 00000f2e8c1c2000 rlib  0    1   0      /usr/X11R6/lib/libdrm_intel.so.5.4
-  |   | 	00000f2e9119a000 00000f2e911a9000 rlib  0    1   0      /usr/X11R6/lib/libdrm_amdgpu.so.1.15
-  |   | 	00000f2e907a5000 00000f2e907b1000 rlib  0    1   0      /usr/X11R6/lib/libpciaccess.so.2.2
-  |   | 	00000f2e38f41000 00000f2e38f41000 ld.so 0    1   0      /usr/libexec/ld.so
-  | RIGSTEP packet-filter 1797895923
+  |   | 	00000e7b7f61a000 00000e7b7f6ac000 exe   2    0   0      /usr/ports/pobj/vt017-proto-0.1.0/build-amd64/target/release/vt017-proto
+  |   | 	00000e7df0c48000 00000e7df1884000 rlib  0    1   0      /usr/local/lib/libgtk-4.so.5.6
+  |   | 	00000e7ddcd5e000 00000e7ddcf7d000 rlib  0    5   0      /usr/local/lib/libgio-2.0.so.4200.23
+  |   | 	00000e7e632a9000 00000e7e63314000 rlib  0    18   0      /usr/local/lib/libgobject-2.0.so.4200.23
+  |   | 	00000e7e5ebea000 00000e7e5ed54000 rlib  0    21   0      /usr/local/lib/libglib-2.0.so.4201.16
+  |   | 	00000e7dcc1d1000 00000e7dcc1de000 rlib  0    28   0      /usr/lib/libpthread.so.28.1
+  |   | 	00000e7e1cf78000 00000e7e1cfc7000 rlib  0    5   0      /usr/lib/libc++abi.so.10.0
+  |   | 	00000e7e6ce4b000 00000e7e6cf54000 rlib  0    1   0      /usr/lib/libc.so.104.0
+  |   | 	00000e7e51cbe000 00000e7e51cc5000 rlib  0    5   0      /usr/local/lib/libgmodule-2.0.so.4200.23
+  |   | 	00000e7e2b4c5000 00000e7e2b4fd000 rlib  0    10   0      /usr/local/lib/libintl.so.8.2
+  |   | 	00000e7e0a475000 00000e7e0a48a000 rlib  0    1   0      /usr/local/lib/libpangocairo-1.0.so.3801.4
+  |   | 	00000e7e2e4c2000 00000e7e2e542000 rlib  0    3   0      /usr/local/lib/libpango-1.0.so.3801.8
+  |   | 	00000e7e548fe000 00000e7e54a4d000 rlib  0    4   0      /usr/local/lib/libcairo.so.13.6
+  |   | 	00000e7e603b6000 00000e7e60516000 rlib  0    5   0      /usr/local/lib/libharfbuzz.so.19.2
+  |   | 	00000e7e1fd2e000 00000e7e1fee8000 rlib  0    1   0      /usr/local/lib/libharfbuzz-subset.so.19.2
+  |   | 	00000e7e3c30e000 00000e7e3c331000 rlib  0    2   0      /usr/local/lib/libfribidi.so.3.1
+  |   | 	00000e7dfb981000 00000e7dfb98d000 rlib  0    1   0      /usr/local/lib/libcairo-gobject.so.2.2
+  |   | 	00000e7e1d31a000 00000e7e1d36f000 rlib  0    5   0      /usr/X11R6/lib/libfontconfig.so.14.1
+  |   | 	00000e7d84499000 00000e7d844cb000 rlib  0    1   0      /usr/local/lib/libgdk_pixbuf-2.0.so.3200.3
+  |   | 	00000e7e3999a000 00000e7e39abc000 rlib  0    1   0      /usr/X11R6/lib/libepoxy.so.4.1
+  |   | 	00000e7dc8395000 00000e7dc83c6000 rlib  0    26   0      /usr/lib/libm.so.10.1
+  |   | 	00000e7e71384000 00000e7e713ad000 rlib  0    1   0      /usr/local/lib/libgstplay-1.0.so.0.4
+  |   | 	00000e7df6df1000 00000e7df6efb000 rlib  0    4   0      /usr/local/lib/libgstvideo-1.0.so.7.6
+  |   | 	00000e7de20c8000 00000e7de224f000 rlib  0    9   0      /usr/local/lib/libgstreamer-1.0.so.7.5
+  |   | 	00000e7d999c9000 00000e7d99a67000 rlib  0    1   0      /usr/local/lib/libgstgl-1.0.so.6.6
+  |   | 	00000e7d87203000 00000e7d8720e000 rlib  0    2   0      /usr/local/lib/libgstallocators-1.0.so.6.6
+  |   | 	00000e7da50a5000 00000e7da50cc000 rlib  0    1   0      /usr/local/lib/libgraphene-1.0.so.2.1
+  |   | 	00000e7d8a0bd000 00000e7d8a0d0000 rlib  0    1   0      /usr/X11R6/lib/libXi.so.12.2
+  |   | 	00000e7e18232000 00000e7e18389000 rlib  0    13   0      /usr/X11R6/lib/libX11.so.19.0
+  |   | 	00000e7e27751000 00000e7e27772000 rlib  0    2   0      /usr/local/lib/libpangoft2-1.0.so.3801.4
+  |   | 	00000e7e2d2c3000 00000e7e2d35b000 rlib  0    1   0      /usr/local/lib/libvulkan.so.1.3
+  |   | 	00000e7e48716000 00000e7e48757000 rlib  0    3   0      /usr/local/lib/libpng.so.18.2
+  |   | 	00000e7db3952000 00000e7db39ec000 rlib  0    1   0      /usr/local/lib/libtiff.so.42.3
+  |   | 	00000e7db4c65000 00000e7db4d2c000 rlib  0    3   0      /usr/local/lib/libjpeg.so.72.0
+  |   | 	00000e7df7771000 00000e7df77d2000 rlib  0    1   0      /usr/local/lib/libxkbcommon.so.4.2
+  |   | 	00000e7e10f78000 00000e7e10f8e000 rlib  0    3   0      /usr/local/lib/libwayland-client.so.0.4
+  |   | 	00000e7e370bf000 00000e7e370c3000 rlib  0    2   0      /usr/local/lib/libwayland-egl.so.0.0
+  |   | 	00000e7e0303c000 00000e7e03052000 rlib  0    7   0      /usr/X11R6/lib/libXext.so.13.0
+  |   | 	00000e7e2bda6000 00000e7e2bdb6000 rlib  0    1   0      /usr/X11R6/lib/libXcursor.so.5.1
+  |   | 	00000e7db1bf1000 00000e7db1bf6000 rlib  0    1   0      /usr/X11R6/lib/libXdamage.so.4.0
+  |   | 	00000e7dfef99000 00000e7dfefa2000 rlib  0    4   0      /usr/X11R6/lib/libXfixes.so.6.1
+  |   | 	00000e7e692d2000 00000e7e692e0000 rlib  0    1   0      /usr/X11R6/lib/libXrandr.so.7.1
+  |   | 	00000e7e5335c000 00000e7e53361000 rlib  0    1   0      /usr/X11R6/lib/libXinerama.so.6.0
+  |   | 	00000e7de6605000 00000e7de6632000 rlib  0    1   0      /usr/local/lib/libcairo-script-interpreter.so.2.2
+  |   | 	00000e7db39ec000 00000e7db3a95000 rlib  0    1   0      /usr/local/lib/libcups.so.7.3
+  |   | 	00000e7e43684000 00000e7e436a2000 rlib  0    10   0      /usr/lib/libz.so.7.2
+  |   | 	00000e7d99737000 00000e7d99746000 rlib  0    2   0      /usr/local/lib/libffi.so.2.7
+  |   | 	00000e7df544d000 00000e7df5565000 rlib  0    5   0      /usr/local/lib/libiconv.so.7.2
+  |   | 	00000e7dc57a6000 00000e7dc5810000 rlib  0    1   0      /usr/local/lib/libpcre2-8.so.0.9
+  |   | 	00000e7d92586000 00000e7d9268a000 rlib  0    5   0      /usr/X11R6/lib/libfreetype.so.31.1
+  |   | 	00000e7d846e3000 00000e7d846f0000 rlib  0    3   0      /usr/X11R6/lib/libXrender.so.6.0
+  |   | 	00000e7e0e093000 00000e7e0e0c4000 rlib  0    24   0      /usr/X11R6/lib/libxcb.so.4.1
+  |   | 	00000e7dab86c000 00000e7dab87e000 rlib  0    1   0      /usr/X11R6/lib/libxcb-render.so.1.1
+  |   | 	00000e7e2dc4a000 00000e7e2dc50000 rlib  0    3   0      /usr/X11R6/lib/libxcb-shm.so.1.1
+  |   | 	00000e7dfaf69000 00000e7dfb037000 rlib  0    1   0      /usr/X11R6/lib/libpixman-1.so.46.4
+  |   | 	00000e7e22ed7000 00000e7e22f07000 rlib  0    1   0      /usr/local/lib/libgraphite2.so.2.0
+  |   | 	00000e7dd9b87000 00000e7dd9bbb000 rlib  0    3   0      /usr/lib/libexpat.so.17.1
+  |   | 	00000e7d95ea5000 00000e7d95ee9000 rlib  0    3   0      /usr/local/lib/libgsttag-1.0.so.7.6
+  |   | 	00000e7dd2f35000 00000e7dd2f80000 rlib  0    1   0      /usr/local/lib/libgstpbutils-1.0.so.7.6
+  |   | 	00000e7e1c07d000 00000e7e1c107000 rlib  0    5   0      /usr/local/lib/libgstbase-1.0.so.7.5
+  |   | 	00000e7dd656f000 00000e7dd66cb000 rlib  0    2   0      /usr/local/lib/liborc-0.4.so.9.0
+  |   | 	00000e7dff2bd000 00000e7dff2ca000 rlib  0    1   0      /usr/lib/libexecinfo.so.5.0
+  |   | 	00000e7e5886d000 00000e7e5892b000 rlib  0    1   0      /usr/X11R6/lib/libGL.so.19.2
+  |   | 	00000e7e21255000 00000e7e21392000 rlib  0    1   0      /usr/X11R6/lib/libEGL.so.2.0
+  |   | 	00000e7e3be1b000 00000e7e3be25000 rlib  0    1   0      /usr/local/lib/libwayland-cursor.so.0.0
+  |   | 	00000e7dfca4c000 00000e7dfca50000 rlib  0    4   0      /usr/X11R6/lib/libX11-xcb.so.2.0
+  |   | 	00000e7e58f6d000 00000e7e58f87000 rlib  0    7   0      /usr/X11R6/lib/libdrm.so.7.13
+  |   | 	00000e7dac652000 00000e7dac6ee000 rlib  0    1   0      /usr/local/lib/libLerc.so.1.1
+  |   | 	00000e7dcf625000 00000e7dcf65b000 rlib  0    1   0      /usr/local/lib/liblzma.so.2.4
+  |   | 	00000e7e562c7000 00000e7e56397000 rlib  0    1   0      /usr/local/lib/libzstd.so.7.0
+  |   | 	00000e7dc9db4000 00000e7dc9dc2000 rlib  0    1   0      /usr/local/lib/libepoll-shim.so.0.1
+  |   | 	00000e7def973000 00000e7def9a4000 rlib  0    1   0      /usr/local/lib/liblzo2.so.1.0
+  |   | 	00000e7e60cdf000 00000e7e60cef000 rlib  0    2   0      /usr/local/lib/libavahi-common.so.0.3
+  |   | 	00000e7dafe3d000 00000e7dafe50000 rlib  0    1   0      /usr/local/lib/libavahi-client.so.0.3
+  |   | 	00000e7e6c5fc000 00000e7e6c66c000 rlib  0    1   0      /usr/lib/libssl.so.60.2
+  |   | 	00000e7e02758000 00000e7e029a1000 rlib  0    2   0      /usr/lib/libcrypto.so.57.2
+  |   | 	00000e7d9692c000 00000e7d96932000 rlib  0    1   0      /usr/X11R6/lib/libXau.so.10.0
+  |   | 	00000e7e2eb62000 00000e7e2eb6b000 rlib  0    1   0      /usr/X11R6/lib/libXdmcp.so.11.0
+  |   | 	00000e7deeed7000 00000e7def00a000 rlib  0    3   0      /usr/lib/libc++.so.13.0
+  |   | 	00000e7e62734000 00000e7e627cc000 rlib  0    1   0      /usr/local/lib/libgstaudio-1.0.so.7.6
+  |   | 	00000e7df1884000 00000e7df18ec000 rlib  0    3   0      /usr/X11R6/lib/libglapi.so.2.0
+  |   | 	00000e7e74d7b000 00000e7e74d9c000 rlib  0    1   0      /usr/X11R6/lib/libxcb-glx.so.1.1
+  |   | 	00000e7db3f3b000 00000e7db3f43000 rlib  0    1   0      /usr/X11R6/lib/libXxf86vm.so.6.0
+  |   | 	00000e7e6663d000 00000e7e66648000 rlib  0    3   0      /usr/X11R6/lib/libxcb-xfixes.so.2.0
+  |   | 	00000e7d90404000 00000e7d9040b000 rlib  0    1   0      /usr/X11R6/lib/libxcb-dri2.so.1.1
+  |   | 	00000e7e22f07000 00000e7e252d3000 rlib  0    2   0      /usr/X11R6/lib/libgallium_dri.so
+  |   | 	00000e7e47c6e000 00000e7e47c75000 rlib  0    3   0      /usr/X11R6/lib/libxcb-dri3.so.0.3
+  |   | 	00000e7e7cf39000 00000e7e7cf3f000 rlib  0    3   0      /usr/X11R6/lib/libxcb-present.so.0.2
+  |   | 	00000e7d8e067000 00000e7d8e0a0000 rlib  0    1   0      /usr/X11R6/lib/libgbm.so.0.6
+  |   | 	00000e7ddf864000 00000e7ddf879000 rlib  0    2   0      /usr/X11R6/lib/libxcb-randr.so.2.3
+  |   | 	00000e7e5773e000 00000e7e577a1000 rlib  0    1   0      /usr/local/lib/libdbus-1.so.11.4
+  |   | 	00000e7e2c98b000 00000e7e2c9a8000 rlib  0    1   0      /usr/lib/libelf.so.3.0
+  |   | 	00000e7e2eb6b000 00000e7e34881000 rlib  0    1   0      /usr/lib/libLLVM.so.10.0
+  |   | 	00000e7d8180c000 00000e7d81816000 rlib  0    1   0      /usr/X11R6/lib/libxcb-sync.so.1.2
+  |   | 	00000e7e2aa95000 00000e7e2aa9a000 rlib  0    1   0      /usr/X11R6/lib/libxshmfence.so.0.0
+  |   | 	00000e7d866e5000 00000e7d8670e000 rlib  0    1   0      /usr/X11R6/lib/libdrm_intel.so.5.4
+  |   | 	00000e7de3d08000 00000e7de3d17000 rlib  0    1   0      /usr/X11R6/lib/libdrm_amdgpu.so.1.15
+  |   | 	00000e7d84577000 00000e7d84583000 rlib  0    1   0      /usr/X11R6/lib/libpciaccess.so.2.2
+  |   | 	00000e7d8c85b000 00000e7d8c85b000 ld.so 0    1   0      /usr/libexec/ld.so
+  | RIGSTEP packet-filter 1797951246
   | --- packet-filter
   | counters of the rules after the build (pfctl -vvs rules):
   |   | @0 block return all
   |   |   [ Evaluations: 76        Packets: 0         Bytes: 0           States: 0     ]
-  |   |   [ Inserted: uid 0 pid 65418 State Creations: 0     ]
+  |   |   [ Inserted: uid 0 pid 56904 State Creations: 0     ]
   |   | @1 pass all flags S/SA
-  |   |   [ Evaluations: 76        Packets: 8780      Bytes: 7676153     States: 0     ]
-  |   |   [ Inserted: uid 0 pid 65418 State Creations: 75    ]
+  |   |   [ Evaluations: 76        Packets: 8845      Bytes: 7681677     States: 0     ]
+  |   |   [ Inserted: uid 0 pid 56904 State Creations: 75    ]
   |   | @2 block return in on ! lo0 proto tcp from any to any port 6000:6010
   |   |   [ Evaluations: 76        Packets: 0         Bytes: 0           States: 0     ]
-  |   |   [ Inserted: uid 0 pid 65418 State Creations: 0     ]
+  |   |   [ Inserted: uid 0 pid 56904 State Creations: 0     ]
   |   | @3 block return out log proto tcp all user = 55
   |   |   [ Evaluations: 75        Packets: 0         Bytes: 0           States: 0     ]
-  |   |   [ Inserted: uid 0 pid 65418 State Creations: 0     ]
+  |   |   [ Inserted: uid 0 pid 56904 State Creations: 0     ]
   |   | @4 block return out log proto udp all user = 55
   |   |   [ Evaluations: 76        Packets: 0         Bytes: 0           States: 0     ]
-  |   |   [ Inserted: uid 0 pid 65418 State Creations: 0     ]
+  |   |   [ Inserted: uid 0 pid 56904 State Creations: 0     ]
   | pf state counters (pfctl -s info):
-  |   | Status: Enabled for 0 days 00:04:20              Debug: err
+  |   | Status: Enabled for 0 days 00:03:56              Debug: err
   |   | 
   | the log of pf (tcpdump -n -e -ttt -r /var/log/pflog), lines: 1
   |   | tcpdump: WARNING: snaplen raised from 116 to 160
   | free space at the end:
   |   | Filesystem  1K-blocks      Used     Avail Capacity  Mounted on
-  |   | /dev/sd0f     4071582   2832126   1035878    74%    /usr
+  |   | /dev/sd0f     4071582   2832098   1035906    74%    /usr
   |   | /dev/sd0k     9157934         2   8700036     1%    /usr/obj
   |   | /dev/sd0h     4894334   1024164   3625454    23%    /usr/local
   |   | /dev/sd0d     2189102        66   2079582     1%    /tmp
-  | RIGSTEP end 1797895923
+  | RIGSTEP end 1797951246
   | --- end
   | RIGFILE out 9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa status
-  | RIGFILE out 368a2b1aa331d0a2aad8479acb214378d30e2c052310d907bc5147576ef0a88d vt017-proto-0.1.0.tgz
+  | RIGFILE out 35deabd343fc026400d6bff4f35354ae5ea344ba57a6b7d5911066c530b38d27 vt017-proto-0.1.0.tgz
   | archive written to /dev/rsd1c
   | === guest-port end 0

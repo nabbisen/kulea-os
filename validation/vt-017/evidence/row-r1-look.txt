@@ -1,0 +1,307 @@
+Row R-1: what the window shows on the display with each renderer, 30 s after the start and after input from the keyboard
+
+=== vt017-g-lookd-1
+--- result-2
+  | 14:38:21 started /tmp/vt017-bin/vt017-proto, process 90876, environment [('GSK_DEBUG', 'renderer'), ('G_MESSAGES_DEBUG', 'all'), ('VT017_ONLY', 'none')]
+  | 14:38:23 the window is in the tree after 1.6 s
+  | 14:38:23 ok: the text field is in the tree
+  | 14:38:53 summary: 30 s after the start: the picture of the window (420 x 176) has 1 colours
+  | 14:38:54 capture of the display: look-start
+  | 14:38:56 text typed by the host: abc
+  | 14:39:00 key pressed by the host: tab
+  | 14:39:03 key pressed by the host: tab
+  | 14:39:06 key pressed by the host: spc
+  | 14:39:17 summary: after the keys: the text field holds 'abc'; the check box is checked: True
+  | 14:39:17 summary: after the keys: the picture of the window (420 x 176) has 1 colours
+  | 14:39:19 capture of the display: look-after-keys
+  | 14:39:19 summary: messages of the program: 245 lines, of which 239 say 'Failed to attach to x11 shm'
+  | 14:39:19 message of the program: Not using GL: renderer is llvmpipe
+  | 14:39:19 message of the program: Using renderer 'GskGLRenderer' for surface 'GdkX11Toplevel'
+  | 14:39:19 the program ended with status -15
+  | 14:39:19 the program ended with status -15
+  | 14:39:19 orca ended with status None
+--- result-3
+  | (vt017-proto:90876): GLib-GIO-DEBUG: 14:38:21.993: _g_io_module_get_default: Found default implementation gvfs (GDaemonVfs) for ‘gio-vfs’
+  | Not using Vulkan: platform is not Wayland
+  | Not using GL: renderer is llvmpipe
+  | Not using Vulkan as fallback: Could not create a Vulkan instance: The requested version of Vulkan is not supported by the driver or is otherwise incompatible for implementation-specific reasons. (VK_ERROR_INCOMPATIBLE_DRIVER)
+  | Using renderer 'GskGLRenderer' for surface 'GdkX11Toplevel'
+  | (vt017-proto:90876): Gtk-DEBUG: 14:38:22.083: snapshot symbolic icon as recolored node
+  | MESA: error: Failed to attach to x11 shm
+  | MESA: error: Failed to attach to x11 shm
+  | MESA: error: Failed to attach to x11 shm
+  | MESA: error: Failed to attach to x11 shm
+  | MESA: error: Failed to attach to x11 shm
+  | MESA: error: Failed to attach to x11 shm
+  | MESA: error: Failed to attach to x11 shm
+  | MESA: error: Failed to attach to x11 shm
+  | MESA: error: Failed to attach to x11 shm
+  | MESA: error: Failed to attach to x11 shm
+  | MESA: error: Failed to attach to x11 shm
+  | MESA: error: Failed to attach to x11 shm
+  | MESA: error: Failed to attach to x11 shm
+  | MESA: error: Failed to attach to x11 shm
+  | MESA: error: Failed to attach to x11 shm
+  | MESA: error: Failed to attach to x11 shm
+  | MESA: error: Failed to attach to x11 shm
+  | MESA: error: Failed to attach to x11 shm
+  | MESA: error: Failed to attach to x11 shm
+  | MESA: error: Failed to attach to x11 shm
+  | MESA: error: Failed to attach to x11 shm
+  | MESA: error: Failed to attach to x11 shm
+  | MESA: error: Failed to attach to x11 shm
+  | MESA: error: Failed to attach to x11 shm
+  | MESA: error: Failed to attach to x11 shm
+  | MESA: error: Failed to attach to x11 shm
+  | MESA: error: Failed to attach to x11 shm
+  | MESA: error: Failed to attach to x11 shm
+  | MESA: error: Failed to attach to x11 shm
+  | MESA: error: Failed to attach to x11 shm
+  | MESA: error: Failed to attach to x11 shm
+  | MESA: error: Failed to attach to x11 shm
+  | MESA: error: Failed to attach to x11 shm
+  | MESA: error: Failed to attach to x11 shm
+  | MESA: error: Failed to attach to x11 shm
+  | MESA: error: Failed to attach to x11 shm
+  | MESA: error: Failed to attach to x11 shm
+  | MESA: error: Failed to attach to x11 shm
+  | MESA: error: Failed to attach to x11 shm
+  | MESA: error: Failed to attach to x11 shm
+  | MESA: error: Failed to attach to x11 shm
+  | MESA: error: Failed to attach to x11 shm
+  | MESA: error: Failed to attach to x11 shm
+  | MESA: error: Failed to attach to x11 shm
+  | MESA: error: Failed to attach to x11 shm
+  | MESA: error: Failed to attach to x11 shm
+  | MESA: error: Failed to attach to x11 shm
+  | MESA: error: Failed to attach to x11 shm
+  | MESA: error: Failed to attach to x11 shm
+  | MESA: error: Failed to attach to x11 shm
+  | MESA: error: Failed to attach to x11 shm
+  | MESA: error: Failed to attach to x11 shm
+  | MESA: error: Failed to attach to x11 shm
+  | MESA: error: Failed to attach to x11 shm
+  | MESA: error: Failed to attach to x11 shm
+  | MESA: error: Failed to attach to x11 shm
+  | MESA: error: Failed to attach to x11 shm
+  | MESA: error: Failed to attach to x11 shm
+  | MESA: error: Failed to attach to x11 shm
+  | MESA: error: Failed to attach to x11 shm
+  | MESA: error: Failed to attach to x11 shm
+  | MESA: error: Failed to attach to x11 shm
+  | MESA: error: Failed to attach to x11 shm
+  | MESA: error: Failed to attach to x11 shm
+  | MESA: error: Failed to attach to x11 shm
+  | MESA: error: Failed to attach to x11 shm
+  | MESA: error: Failed to attach to x11 shm
+  | MESA: error: Failed to attach to x11 shm
+  | MESA: error: Failed to attach to x11 shm
+  | MESA: error: Failed to attach to x11 shm
+  | MESA: error: Failed to attach to x11 shm
+  | MESA: error: Failed to attach to x11 shm
+  | MESA: error: Failed to attach to x11 shm
+  | MESA: error: Failed to attach to x11 shm
+  | MESA: error: Failed to attach to x11 shm
+  | MESA: error: Failed to attach to x11 shm
+  | MESA: error: Failed to attach to x11 shm
+  | MESA: error: Failed to attach to x11 shm
+  | MESA: error: Failed to attach to x11 shm
+  | MESA: error: Failed to attach to x11 shm
+  | MESA: error: Failed to attach to x11 shm
+  | MESA: error: Failed to attach to x11 shm
+  | MESA: error: Failed to attach to x11 shm
+  | MESA: error: Failed to attach to x11 shm
+  | MESA: error: Failed to attach to x11 shm
+  | MESA: error: Failed to attach to x11 shm
+  | MESA: error: Failed to attach to x11 shm
+  | MESA: error: Failed to attach to x11 shm
+  | MESA: error: Failed to attach to x11 shm
+  | MESA: error: Failed to attach to x11 shm
+  | MESA: error: Failed to attach to x11 shm
+  | MESA: error: Failed to attach to x11 shm
+  | MESA: error: Failed to attach to x11 shm
+  | MESA: error: Failed to attach to x11 shm
+  | MESA: error: Failed to attach to x11 shm
+  | MESA: error: Failed to attach to x11 shm
+  | MESA: error: Failed to attach to x11 shm
+  | MESA: error: Failed to attach to x11 shm
+  | MESA: error: Failed to attach to x11 shm
+  | MESA: error: Failed to attach to x11 shm
+  | MESA: error: Failed to attach to x11 shm
+  | MESA: error: Failed to attach to x11 shm
+  | MESA: error: Failed to attach to x11 shm
+  | MESA: error: Failed to attach to x11 shm
+  | MESA: error: Failed to attach to x11 shm
+  | MESA: error: Failed to attach to x11 shm
+  | MESA: error: Failed to attach to x11 shm
+  | MESA: error: Failed to attach to x11 shm
+  | MESA: error: Failed to attach to x11 shm
+  | MESA: error: Failed to attach to x11 shm
+  | MESA: error: Failed to attach to x11 shm
+  | MESA: error: Failed to attach to x11 shm
+  | MESA: error: Failed to attach to x11 shm
+  | MESA: error: Failed to attach to x11 shm
+  | MESA: error: Failed to attach to x11 shm
+  | MESA: error: Failed to attach to x11 shm
+  | MESA: error: Failed to attach to x11 shm
+  | MESA: error: Failed to attach to x11 shm
+  | MESA: error: Failed to attach to x11 shm
+  | MESA: error: Failed to attach to x11 shm
+  | MESA: error: Failed to attach to x11 shm
+  | MESA: error: Failed to attach to x11 shm
+  | MESA: error: Failed to attach to x11 shm
+  | MESA: error: Failed to attach to x11 shm
+  | MESA: error: Failed to attach to x11 shm
+  | MESA: error: Failed to attach to x11 shm
+  | MESA: error: Failed to attach to x11 shm
+  | MESA: error: Failed to attach to x11 shm
+  | MESA: error: Failed to attach to x11 shm
+  | MESA: error: Failed to attach to x11 shm
+  | MESA: error: Failed to attach to x11 shm
+  | MESA: error: Failed to attach to x11 shm
+  | MESA: error: Failed to attach to x11 shm
+  | MESA: error: Failed to attach to x11 shm
+  | MESA: error: Failed to attach to x11 shm
+  | MESA: error: Failed to attach to x11 shm
+  | MESA: error: Failed to attach to x11 shm
+  | MESA: error: Failed to attach to x11 shm
+  | MESA: error: Failed to attach to x11 shm
+  | MESA: error: Failed to attach to x11 shm
+  | MESA: error: Failed to attach to x11 shm
+  | MESA: error: Failed to attach to x11 shm
+  | MESA: error: Failed to attach to x11 shm
+  | MESA: error: Failed to attach to x11 shm
+  | MESA: error: Failed to attach to x11 shm
+  | MESA: error: Failed to attach to x11 shm
+  | MESA: error: Failed to attach to x11 shm
+  | MESA: error: Failed to attach to x11 shm
+  | MESA: error: Failed to attach to x11 shm
+  | MESA: error: Failed to attach to x11 shm
+  | MESA: error: Failed to attach to x11 shm
+  | MESA: error: Failed to attach to x11 shm
+  | MESA: error: Failed to attach to x11 shm
+  | MESA: error: Failed to attach to x11 shm
+  | MESA: error: Failed to attach to x11 shm
+  | MESA: error: Failed to attach to x11 shm
+  | MESA: error: Failed to attach to x11 shm
+  | MESA: error: Failed to attach to x11 shm
+  | MESA: error: Failed to attach to x11 shm
+  | MESA: error: Failed to attach to x11 shm
+  | MESA: error: Failed to attach to x11 shm
+  | MESA: error: Failed to attach to x11 shm
+  | MESA: error: Failed to attach to x11 shm
+  | MESA: error: Failed to attach to x11 shm
+  | MESA: error: Failed to attach to x11 shm
+  | MESA: error: Failed to attach to x11 shm
+  | MESA: error: Failed to attach to x11 shm
+  | MESA: error: Failed to attach to x11 shm
+  | MESA: error: Failed to attach to x11 shm
+  | MESA: error: Failed to attach to x11 shm
+  | MESA: error: Failed to attach to x11 shm
+  | MESA: error: Failed to attach to x11 shm
+  | MESA: error: Failed to attach to x11 shm
+  | MESA: error: Failed to attach to x11 shm
+  | MESA: error: Failed to attach to x11 shm
+  | MESA: error: Failed to attach to x11 shm
+  | MESA: error: Failed to attach to x11 shm
+  | MESA: error: Failed to attach to x11 shm
+  | MESA: error: Failed to attach to x11 shm
+  | MESA: error: Failed to attach to x11 shm
+  | MESA: error: Failed to attach to x11 shm
+  | MESA: error: Failed to attach to x11 shm
+  | MESA: error: Failed to attach to x11 shm
+  | MESA: error: Failed to attach to x11 shm
+  | MESA: error: Failed to attach to x11 shm
+  | MESA: error: Failed to attach to x11 shm
+  | MESA: error: Failed to attach to x11 shm
+  | MESA: error: Failed to attach to x11 shm
+  | MESA: error: Failed to attach to x11 shm
+  | MESA: error: Failed to attach to x11 shm
+  | MESA: error: Failed to attach to x11 shm
+  | MESA: error: Failed to attach to x11 shm
+  | MESA: error: Failed to attach to x11 shm
+  | MESA: error: Failed to attach to x11 shm
+  | MESA: error: Failed to attach to x11 shm
+  | MESA: error: Failed to attach to x11 shm
+  | MESA: error: Failed to attach to x11 shm
+  | MESA: error: Failed to attach to x11 shm
+  | MESA: error: Failed to attach to x11 shm
+  | MESA: error: Failed to attach to x11 shm
+  | MESA: error: Failed to attach to x11 shm
+  | MESA: error: Failed to attach to x11 shm
+  | MESA: error: Failed to attach to x11 shm
+  | MESA: error: Failed to attach to x11 shm
+  | MESA: error: Failed to attach to x11 shm
+  | MESA: error: Failed to attach to x11 shm
+  | MESA: error: Failed to attach to x11 shm
+  | MESA: error: Failed to attach to x11 shm
+  | MESA: error: Failed to attach to x11 shm
+  | MESA: error: Failed to attach to x11 shm
+  | MESA: error: Failed to attach to x11 shm
+  | MESA: error: Failed to attach to x11 shm
+  | MESA: error: Failed to attach to x11 shm
+  | MESA: error: Failed to attach to x11 shm
+  | MESA: error: Failed to attach to x11 shm
+  | MESA: error: Failed to attach to x11 shm
+  | MESA: error: Failed to attach to x11 shm
+  | MESA: error: Failed to attach to x11 shm
+  | MESA: error: Failed to attach to x11 shm
+  | MESA: error: Failed to attach to x11 shm
+  | MESA: error: Failed to attach to x11 shm
+  | MESA: error: Failed to attach to x11 shm
+  | MESA: error: Failed to attach to x11 shm
+  | MESA: error: Failed to attach to x11 shm
+  | MESA: error: Failed to attach to x11 shm
+  | MESA: error: Failed to attach to x11 shm
+  | MESA: error: Failed to attach to x11 shm
+  | MESA: error: Failed to attach to x11 shm
+  | MESA: error: Failed to attach to x11 shm
+  | MESA: error: Failed to attach to x11 shm
+  | MESA: error: Failed to attach to x11 shm
+  | MESA: error: Failed to attach to x11 shm
+  | MESA: error: Failed to attach to x11 shm
+  | MESA: error: Failed to attach to x11 shm
+  | MESA: error: Failed to attach to x11 shm
+  | MESA: error: Failed to attach to x11 shm
+  | MESA: error: Failed to attach to x11 shm
+  | MESA: error: Failed to attach to x11 shm
+  | MESA: error: Failed to attach to x11 shm
+--- result-5
+  | python: /usr/local/bin/python3; mode look; program trial; environment VT017_ONLY=none G_MESSAGES_DEBUG=all GSK_DEBUG=renderer
+  | program: /tmp/vt017-bin/vt017-proto bc286c7dad477e81a4f22edd31a9f5ff2477aed13f67ac464303250af4017e20
+  | (process:62784): dbind-WARNING **: 14:38:22.356: AT-SPI: Error in GetItems, sender=:1.20, error=Object does not exist at path “/org/a11y/atspi/cache”
+  | t-vt017.py status 0
+
+=== vt017-g-lookc-1
+--- result-2
+  | 14:40:34 started /usr/local/bin/vt017-proto, process 8385, environment [('GSK_DEBUG', 'renderer'), ('G_MESSAGES_DEBUG', 'all')]
+  | 14:40:35 the window is in the tree after 0.6 s
+  | 14:40:35 ok: the text field is in the tree
+  | 14:41:05 summary: 30 s after the start: the picture of the window (420 x 176) has 193 colours
+  | 14:41:07 capture of the display: look-start
+  | 14:41:09 text typed by the host: abc
+  | 14:41:13 key pressed by the host: tab
+  | 14:41:16 key pressed by the host: tab
+  | 14:41:19 key pressed by the host: spc
+  | 14:41:30 summary: after the keys: the text field holds 'abc'; the check box is checked: True
+  | 14:41:30 summary: after the keys: the picture of the window (420 x 176) has 206 colours
+  | 14:41:32 capture of the display: look-after-keys
+  | 14:41:32 summary: messages of the program: 7 lines, of which 0 say 'Failed to attach to x11 shm'
+  | 14:41:32 message of the program: Environment variable GSK_RENDERER=cairo set, trying GskCairoRenderer
+  | 14:41:32 message of the program: Using renderer 'GskCairoRenderer' for surface 'GdkX11Toplevel'
+  | 14:41:32 the program ended with status -15
+  | 14:41:32 the program ended with status -15
+  | 14:41:32 orca ended with status None
+--- result-3
+  | (process:8385): Gtk-WARNING **: 14:40:34.917: Locale not supported by C library.
+  | 	Using the fallback 'C' locale.
+  | (vt017-proto:8385): GLib-GIO-DEBUG: 14:40:35.010: _g_io_module_get_default: Found default implementation local (GLocalVfs) for ‘gio-vfs’
+  | Environment variable GSK_RENDERER=cairo set, trying GskCairoRenderer
+  | Using renderer 'GskCairoRenderer' for surface 'GdkX11Toplevel'
+  | (vt017-proto:8385): IBUS-WARNING **: 14:40:35.061: Failed to mkdir /home/tester/.rig/out/scratch/config/ibus/bus: No such file or directory
+  | (vt017-proto:8385): Gtk-DEBUG: 14:40:35.086: snapshot symbolic icon as recolored node
+--- result-5
+  | python: /usr/local/bin/python3; mode look; program package; environment G_MESSAGES_DEBUG=all GSK_DEBUG=renderer
+  | program: /usr/local/bin/vt017-proto e0504cd36ac30483dc479f99c464f8e94a29547e4678249c270a23efe2abf495
+  | t-vt017.py status 0
+

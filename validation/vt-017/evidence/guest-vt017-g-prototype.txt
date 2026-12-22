@@ -1,10 +1,10 @@
 Stage prototype of the guest vt017-g (VT-017, H-003-05)
 
-=== vt017-g-prototype-2
+=== vt017-g-prototype-3
   | === job-prototype-g begin
   | --- the package file
-  | -rw-r--r--  1 root  wheel  261501 Jan  1  1970 /tmp/job.ii8DRuHx/vt017-proto-0.1.0.tgz
-  | SHA-256 368a2b1aa331d0a2aad8479acb214378d30e2c052310d907bc5147576ef0a88d
+  | -rw-r--r--  1 root  wheel  261276 Jan  1  1970 /tmp/job.uODEnHd5/vt017-proto-0.1.0.tgz
+  | SHA-256 2ee58d34c96f90b7dd71af3c10dbde389ba89a9d14493b049ec6622617ffa9e0
   | --- before: inst:vt017-proto-0.1.0 
   | --- pkg_add -D unsigned -v vt017-proto-0.1.0.tgz
   | --- exit status of pkg_add: 0
@@ -12,20 +12,21 @@ Stage prototype of the guest vt017-g (VT-017, H-003-05)
   | --- files (pkg_info -L)
   | /usr/local/bin/vt017-proto
   | --- the program
-  | -rwxr-xr-x  1 root  bin  585824 Dec 21 23:31 /usr/local/bin/vt017-proto
+  | -rwxr-xr-x  1 root  bin  586592 Dec 22 12:04 /usr/local/bin/vt017-proto
   | --- ldd
   | /usr/local/bin/vt017-proto:
   | 	Start            End              Type  Open Ref GrpRef Name
-  | 	00000b1dba47f000 00000b1dba511000 exe   2    0   0      /usr/local/bin/vt017-proto
-  | 	00000b20a2f0b000 00000b20a3b47000 rlib  0    1   0      /usr/local/lib/libgtk-4.so.5.6
-  | 	00000b1ff68f0000 00000b1ff6b0f000 rlib  0    5   0      /usr/local/lib/libgio-2.0.so.4200.23
-  | 	00000b20aa2f3000 00000b20aa35e000 rlib  0    18   0      /usr/local/lib/libgobject-2.0.so.4200.23
-  | 	00000b1fe22c8000 00000b1fe2432000 rlib  0    21   0      /usr/local/lib/libglib-2.0.so.4201.16
-  | 	00000b20a694a000 00000b20a6957000 rlib  0    28   0      /usr/lib/libpthread.so.28.1
-  | 	00000b2026b5a000 00000b2026ba9000 rlib  0    5   0      /usr/lib/libc++abi.so.10.0
-  | 	00000b20a9efa000 00000b20aa003000 rlib  0    1   0      /usr/lib/libc.so.104.0
-  | 	00000b20186a1000 00000b20186a8000 rlib  0    5   0      /usr/local/lib/libgmodule-2.0.so.4200.23
-  | 	00000b2047563000 00000b204759b000 rlib  0    10   0      /usr/local/lib/libintl.so.8.2
+  | 	00000a5656553000 00000a56565e5000 exe   2    0   0      /usr/local/bin/vt017-proto
+  | 	00000a58aba8b000 00000a58ac6c7000 rlib  0    1   0      /usr/local/lib/libgtk-4.so.5.6
+  | 	00000a590d535000 00000a590d754000 rlib  0    5   0      /usr/local/lib/libgio-2.0.so.4200.23
+  | 	00000a5874cee000 00000a5874d59000 rlib  0    18   0      /usr/local/lib/libgobject-2.0.so.4200.23
+  | 	00000a594c037000 00000a594c1a1000 rlib  0    21   0      /usr/local/lib/libglib-2.0.so.4201.16
+  | 	00000a58e9b35000 00000a58e9b42000 rlib  0    28   0      /usr/lib/libpthread.so.28.1
+  | 	00000a58ded01000 00000a58ded50000 rlib  0    5   0      /usr/lib/libc++abi.so.10.0
+  | 	00000a58dab9b000 00000a58daca4000 rlib  0    1   0      /usr/lib/libc.so.104.0
+  | 	00000a58dd9be000 00000a58dd9c5000 rlib  0    5   0      /usr/local/lib/libgmodule-2.0.so.4200.23
+  | 	00000a58a4c97000 00000a58a4ccf000 rlib  0    10   0      /usr/local/lib/libintl.so.8.2
+  | /usr/local/bin/vt017-proto: signal 13
   | --- the program with a wrong argument (no window, no display)
   | usage: vt017-proto [read|write|exec|network]
   | status 64

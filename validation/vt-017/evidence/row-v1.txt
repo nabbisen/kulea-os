@@ -1,0 +1,403 @@
+Row V-1: a text size of 200 %, by the font of the interface and by the resolution, while the program runs and before its start (the final package; level 2 with the build of the feature inspect)
+
+=== vt017-g-v1f-1
+--- result-3
+  | python: /usr/local/bin/python3; mode v1; program package; environment
+  | program: /usr/local/bin/vt017-proto e0504cd36ac30483dc479f99c464f8e94a29547e4678249c270a23efe2abf495
+  | t-vt017.py status 0
+--- result-4
+  | 13:08:22 --- level 2, default: status -6
+  | 13:08:22   level2 default: inspect: program text 0 %, window asked 420 px, status 100 %
+  | 13:08:22   level2 default: settings that GTK reads: theme Some("Greybird"), font Some("Sans 12"), xft-dpi 98304, animations true; GTK_THEME None
+  | 13:08:22   level2 default: --- name and role
+  | 13:08:22   level2 default: control GtkText        role None name readable through the toolkit: no
+  | 13:08:22   level2 default: control GtkToggleButton role ToggleButton name readable through the toolkit: no
+  | 13:08:22   level2 default: control GtkCheckButton role Checkbox name readable through the toolkit: yes, "Append to the file"
+  | 13:08:22   level2 default: control GtkButton      role Button name readable through the toolkit: yes, "Save"
+  | 13:08:22   level2 default: control GtkButton      role Button name readable through the toolkit: yes, "Clear"
+  | 13:08:22   level2 default: --- text cut off
+  | 13:08:22   level2 default: text GtkLabel layout 33 x 19 in 60 x 30: ellipsized false, wider false, higher false
+  | 13:08:22   level2 default: text GtkText  layout 0 x 19 in 320 x 28: ellipsized false, wider false, higher false
+  | 13:08:22   level2 default: text GtkLabel layout 27 x 19 in 60 x 28: ellipsized false, wider false, higher false
+  | 13:08:22   level2 default: text GtkLabel layout 54 x 19 in 54 x 24: ellipsized false, wider false, higher false
+  | 13:08:22   level2 default: text GtkLabel layout 144 x 19 in 366 x 19: ellipsized false, wider false, higher false
+  | 13:08:22   level2 default: text GtkLabel layout 40 x 19 in 40 x 24: ellipsized false, wider false, higher false
+  | 13:08:22   level2 default: text GtkLabel layout 42 x 19 in 42 x 24: ellipsized false, wider false, higher false
+  | 13:08:22   level2 default: text GtkLabel layout 250 x 19 in 396 x 19: ellipsized false, wider false, higher false
+  | 13:08:22   level2 default: RESULT text cut off: 0
+  | 13:08:22   level2 default: --- overlap
+  | 13:08:22   level2 default: RESULT overlapping controls and texts: 0
+  | 13:08:22   level2 default: window 420 x 176; display 1366 x 768; window fits the display: true
+  | 13:08:22   level2 default: RESULT controls and texts outside the window: 0
+  | 13:08:22   level2 default: --- size of a target
+  | 13:08:22   level2 default: target GtkText        320 x 28
+  | 13:08:22   level2 default: target GtkToggleButton 330 x 28
+  | 13:08:22   level2 default: target GtkCheckButton 396 x 23  BELOW 24 x 24
+  | 13:08:22   level2 default: target GtkButton      58 x 28
+  | 13:08:22   level2 default: target GtkButton      60 x 28
+  | 13:08:22   level2 default: RESULT targets below 24 x 24: 1
+  | 13:08:22   level2 default: --- contrast
+  | 13:08:22 === the setting /Gtk/FontName = Sans 24, while the program runs
+  | 13:08:22 started /usr/local/bin/vt017-proto, process 76260, environment []
+  | 13:08:23 the window is in the tree after 0.6 s
+  | 13:08:29 ok: the text field is in the tree
+  | 13:08:29 layout font default: window 420 x 176 pixels; status line reads 'Ready'
+  | 13:08:29 layout font default: label Text 60x30 at 12,12; text field 330x30 at 78,12; label File 60x28 at 12,48; drop-down 330x28 at 78,48; check box 396x23 at 12,82; Save 58x28 at 12,111; Clear 60x28 at 76,111; status line 396x19 at 12,145
+  | 13:08:29 summary: layout font default: window 420 x 176; 8 of 8 read; outside the window: none; overlapping: none
+  | 13:08:30 capture of the display: v1-font-default
+  | 13:08:30 setting /Gtk/FontName: before 'Sans 12', now 'Sans 24'
+  | 13:08:40 the program after /Gtk/FontName = Sans 24: runs
+  | 13:08:40 ok: the program runs after the change of the setting
+  | 13:08:40 ok: the text field is in the tree
+  | 13:08:40 layout font changed while running: window 420 x 252 pixels; status line reads 'Ready'
+  | 13:08:40 layout font changed while running: label Text 120x40 at 12,12; text field 270x40 at 138,12; label File 120x42 at 12,58; drop-down 270x42 at 138,58; check box 396x42 at 12,106; Save 97x42 at 12,154; Clear 102x42 at 115,154; status line 396x38 at 12,202
+  | 13:08:40 summary: layout font changed while running: window 420 x 252; 8 of 8 read; outside the window: none; overlapping: none
+  | 13:08:42 capture of the display: v1-font-running
+  | 13:08:42 summary: font: the window changed while running: YES ((420, 176) to (420, 252))
+  | 13:08:42 ok: the text field is in the tree
+  | 13:08:42 ok: the text field holds the text
+  | 13:08:42 ok: Save (at the larger text) offers actions ['click']
+  | 13:08:42 performed 'click' of Save (at the larger text)
+  | 13:08:42 ok: the file holds the text
+  | 13:08:42 the program ended with status -15
+  | 13:08:42 === the setting /Gtk/FontName = Sans 24, before the start
+  | 13:08:42 started /usr/local/bin/vt017-proto, process 84373, environment []
+  | 13:08:43 the window is in the tree after 0.5 s
+  | 13:08:49 ok: the text field is in the tree
+  | 13:08:49 layout font set before the start: window 420 x 252 pixels; status line reads 'Ready'
+  | 13:08:49 layout font set before the start: label Text 120x40 at 12,12; text field 270x40 at 138,12; label File 120x42 at 12,58; drop-down 270x42 at 138,58; check box 396x42 at 12,106; Save 97x42 at 12,154; Clear 102x42 at 115,154; status line 396x38 at 12,202
+  | 13:08:49 summary: layout font set before the start: window 420 x 252; 8 of 8 read; outside the window: none; overlapping: none
+  | 13:08:51 capture of the display: v1-font-start
+  | 13:08:51 ok: the text field is in the tree
+  | 13:08:51 ok: the text field holds the text
+  | 13:08:51 ok: Save (at the larger text) offers actions ['click']
+  | 13:08:51 performed 'click' of Save (at the larger text)
+  | 13:08:52 ok: the file holds the text
+  | 13:08:52 the program ended with status -15
+  | 13:08:53 --- level 2, /Gtk/FontName Sans 24: status -6
+  | 13:08:53   level2 /Gtk/FontName Sans 24: inspect: program text 0 %, window asked 420 px, status 100 %
+  | 13:08:53   level2 /Gtk/FontName Sans 24: settings that GTK reads: theme Some("Greybird"), font Some("Sans 24"), xft-dpi 98304, animations true; GTK_THEME None
+  | 13:08:53   level2 /Gtk/FontName Sans 24: --- name and role
+  | 13:08:53   level2 /Gtk/FontName Sans 24: control GtkText        role None name readable through the toolkit: no
+  | 13:08:53   level2 /Gtk/FontName Sans 24: control GtkToggleButton role ToggleButton name readable through the toolkit: no
+  | 13:08:53   level2 /Gtk/FontName Sans 24: control GtkCheckButton role Checkbox name readable through the toolkit: yes, "Append to the file"
+  | 13:08:53   level2 /Gtk/FontName Sans 24: control GtkButton      role Button name readable through the toolkit: yes, "Save"
+  | 13:08:53   level2 /Gtk/FontName Sans 24: control GtkButton      role Button name readable through the toolkit: yes, "Clear"
+  | 13:08:53   level2 /Gtk/FontName Sans 24: --- text cut off
+  | 13:08:53   level2 /Gtk/FontName Sans 24: text GtkLabel layout 65 x 38 in 120 x 40: ellipsized false, wider false, higher false
+  | 13:08:53   level2 /Gtk/FontName Sans 24: text GtkText  layout 0 x 38 in 260 x 38: ellipsized false, wider false, higher false
+  | 13:08:53   level2 /Gtk/FontName Sans 24: text GtkLabel layout 54 x 38 in 120 x 42: ellipsized false, wider false, higher false
+  | 13:08:53   level2 /Gtk/FontName Sans 24: text GtkLabel layout 107 x 38 in 107 x 38: ellipsized false, wider false, higher false
+  | 13:08:53   level2 /Gtk/FontName Sans 24: text GtkLabel layout 287 x 38 in 366 x 38: ellipsized false, wider false, higher false
+  | 13:08:53   level2 /Gtk/FontName Sans 24: text GtkLabel layout 79 x 38 in 79 x 38: ellipsized false, wider false, higher false
+  | 13:08:53   level2 /Gtk/FontName Sans 24: text GtkLabel layout 84 x 38 in 84 x 38: ellipsized false, wider false, higher false
+  | 13:08:53   level2 /Gtk/FontName Sans 24: text GtkLabel layout 332 x 75 in 396 x 75: ellipsized false, wider false, higher false
+  | 13:08:53   level2 /Gtk/FontName Sans 24: RESULT text cut off: 0
+  | 13:08:53   level2 /Gtk/FontName Sans 24: --- overlap
+  | 13:08:53   level2 /Gtk/FontName Sans 24: RESULT overlapping controls and texts: 0
+  | 13:08:53   level2 /Gtk/FontName Sans 24: window 420 x 289; display 1366 x 768; window fits the display: true
+  | 13:08:53   level2 /Gtk/FontName Sans 24: RESULT controls and texts outside the window: 0
+  | 13:08:53   level2 /Gtk/FontName Sans 24: --- size of a target
+  | 13:08:53   level2 /Gtk/FontName Sans 24: target GtkText        260 x 38
+  | 13:08:53   level2 /Gtk/FontName Sans 24: target GtkToggleButton 270 x 42
+  | 13:08:53   level2 /Gtk/FontName Sans 24: target GtkCheckButton 396 x 42
+  | 13:08:53   level2 /Gtk/FontName Sans 24: target GtkButton      97 x 42
+  | 13:08:53   level2 /Gtk/FontName Sans 24: target GtkButton      102 x 42
+  | 13:08:53   level2 /Gtk/FontName Sans 24: RESULT targets below 24 x 24: 0
+  | 13:08:53   level2 /Gtk/FontName Sans 24: --- contrast
+  | 13:08:53 setting /Gtk/FontName restored: 'Sans 12'
+  | 13:08:58 === the setting /Xft/DPI = 192, while the program runs
+  | 13:08:58 started /usr/local/bin/vt017-proto, process 42242, environment []
+  | 13:08:59 the window is in the tree after 0.5 s
+  | 13:09:05 ok: the text field is in the tree
+  | 13:09:05 layout dpi default: window 420 x 176 pixels; status line reads 'Ready'
+  | 13:09:05 layout dpi default: label Text 60x30 at 12,12; text field 330x30 at 78,12; label File 60x28 at 12,48; drop-down 330x28 at 78,48; check box 396x23 at 12,82; Save 58x28 at 12,111; Clear 60x28 at 76,111; status line 396x19 at 12,145
+  | 13:09:05 summary: layout dpi default: window 420 x 176; 8 of 8 read; outside the window: none; overlapping: none
+  | 13:09:06 capture of the display: v1-dpi-default
+  | 13:09:06 setting /Xft/DPI: before '96', now '192'
+  | 13:09:16 the program after /Xft/DPI = 192: runs
+  | 13:09:16 ok: the program runs after the change of the setting
+  | 13:09:16 ok: the text field is in the tree
+  | 13:09:16 layout dpi changed while running: window 420 x 252 pixels; status line reads 'Ready'
+  | 13:09:16 layout dpi changed while running: label Text 120x40 at 12,12; text field 270x40 at 138,12; label File 120x42 at 12,58; drop-down 270x42 at 138,58; check box 396x42 at 12,106; Save 97x42 at 12,154; Clear 102x42 at 115,154; status line 396x38 at 12,202
+  | 13:09:16 summary: layout dpi changed while running: window 420 x 252; 8 of 8 read; outside the window: none; overlapping: none
+  | 13:09:18 capture of the display: v1-dpi-running
+  | 13:09:18 summary: dpi: the window changed while running: YES ((420, 176) to (420, 252))
+  | 13:09:19 ok: the text field is in the tree
+  | 13:09:19 ok: the text field holds the text
+  | 13:09:19 ok: Save (at the larger text) offers actions ['click']
+  | 13:09:19 performed 'click' of Save (at the larger text)
+  | 13:09:19 ok: the file holds the text
+  | 13:09:19 the program ended with status -15
+  | 13:09:19 === the setting /Xft/DPI = 192, before the start
+  | 13:09:19 started /usr/local/bin/vt017-proto, process 64881, environment []
+  | 13:09:19 the window is in the tree after 0.5 s
+  | 13:09:25 ok: the text field is in the tree
+  | 13:09:26 layout dpi set before the start: window 420 x 252 pixels; status line reads 'Ready'
+  | 13:09:26 layout dpi set before the start: label Text 120x40 at 12,12; text field 270x40 at 138,12; label File 120x42 at 12,58; drop-down 270x42 at 138,58; check box 396x42 at 12,106; Save 97x42 at 12,154; Clear 102x42 at 115,154; status line 396x38 at 12,202
+  | 13:09:26 summary: layout dpi set before the start: window 420 x 252; 8 of 8 read; outside the window: none; overlapping: none
+  | 13:09:27 capture of the display: v1-dpi-start
+  | 13:09:27 ok: the text field is in the tree
+  | 13:09:28 ok: the text field holds the text
+  | 13:09:28 ok: Save (at the larger text) offers actions ['click']
+  | 13:09:28 performed 'click' of Save (at the larger text)
+  | 13:09:28 ok: the file holds the text
+  | 13:09:28 the program ended with status -15
+  | 13:09:30 --- level 2, /Xft/DPI 192: status -6
+  | 13:09:30   level2 /Xft/DPI 192: inspect: program text 0 %, window asked 420 px, status 100 %
+  | 13:09:30   level2 /Xft/DPI 192: settings that GTK reads: theme Some("Greybird"), font Some("Sans 12"), xft-dpi 196608, animations true; GTK_THEME None
+  | 13:09:30   level2 /Xft/DPI 192: --- name and role
+  | 13:09:30   level2 /Xft/DPI 192: control GtkText        role None name readable through the toolkit: no
+  | 13:09:30   level2 /Xft/DPI 192: control GtkToggleButton role ToggleButton name readable through the toolkit: no
+  | 13:09:30   level2 /Xft/DPI 192: control GtkCheckButton role Checkbox name readable through the toolkit: yes, "Append to the file"
+  | 13:09:30   level2 /Xft/DPI 192: control GtkButton      role Button name readable through the toolkit: yes, "Save"
+  | 13:09:30   level2 /Xft/DPI 192: control GtkButton      role Button name readable through the toolkit: yes, "Clear"
+  | 13:09:30   level2 /Xft/DPI 192: --- text cut off
+  | 13:09:30   level2 /Xft/DPI 192: text GtkLabel layout 65 x 38 in 120 x 40: ellipsized false, wider false, higher false
+  | 13:09:30   level2 /Xft/DPI 192: text GtkText  layout 0 x 38 in 260 x 38: ellipsized false, wider false, higher false
+  | 13:09:30   level2 /Xft/DPI 192: text GtkLabel layout 54 x 38 in 120 x 42: ellipsized false, wider false, higher false
+  | 13:09:30   level2 /Xft/DPI 192: text GtkLabel layout 107 x 38 in 107 x 38: ellipsized false, wider false, higher false
+  | 13:09:30   level2 /Xft/DPI 192: text GtkLabel layout 287 x 38 in 366 x 38: ellipsized false, wider false, higher false
+  | 13:09:30   level2 /Xft/DPI 192: text GtkLabel layout 79 x 38 in 79 x 38: ellipsized false, wider false, higher false
+  | 13:09:30   level2 /Xft/DPI 192: text GtkLabel layout 84 x 38 in 84 x 38: ellipsized false, wider false, higher false
+  | 13:09:30   level2 /Xft/DPI 192: text GtkLabel layout 332 x 75 in 396 x 75: ellipsized false, wider false, higher false
+  | 13:09:30   level2 /Xft/DPI 192: RESULT text cut off: 0
+  | 13:09:30   level2 /Xft/DPI 192: --- overlap
+  | 13:09:30   level2 /Xft/DPI 192: RESULT overlapping controls and texts: 0
+  | 13:09:30   level2 /Xft/DPI 192: window 420 x 289; display 1366 x 768; window fits the display: true
+  | 13:09:30   level2 /Xft/DPI 192: RESULT controls and texts outside the window: 0
+  | 13:09:30   level2 /Xft/DPI 192: --- size of a target
+  | 13:09:30   level2 /Xft/DPI 192: target GtkText        260 x 38
+  | 13:09:30   level2 /Xft/DPI 192: target GtkToggleButton 270 x 42
+  | 13:09:30   level2 /Xft/DPI 192: target GtkCheckButton 396 x 42
+  | 13:09:30   level2 /Xft/DPI 192: target GtkButton      97 x 42
+  | 13:09:30   level2 /Xft/DPI 192: target GtkButton      102 x 42
+  | 13:09:30   level2 /Xft/DPI 192: RESULT targets below 24 x 24: 0
+  | 13:09:30   level2 /Xft/DPI 192: --- contrast
+  | 13:09:30 setting /Xft/DPI restored: '96'
+  | 13:09:35 the program ended with status -15
+  | 13:09:35 orca ended with status None
+
+=== vt017-g-v1f-2
+--- result-3
+  | python: /usr/local/bin/python3; mode v1; program package; environment
+  | program: /usr/local/bin/vt017-proto e0504cd36ac30483dc479f99c464f8e94a29547e4678249c270a23efe2abf495
+  | t-vt017.py status 0
+--- result-4
+  | 15:03:42 --- level 2, default: status 0
+  | 15:03:42   level2 default: inspect: program text 0 %, window asked 420 px, status 100 %
+  | 15:03:42   level2 default: settings that GTK reads: theme Some("Greybird"), font Some("Sans 12"), xft-dpi 98304, animations true; GTK_THEME None
+  | 15:03:42   level2 default: --- name and role
+  | 15:03:42   level2 default: control GtkText        role None name readable through the toolkit: no
+  | 15:03:42   level2 default: control GtkToggleButton role ToggleButton name readable through the toolkit: no
+  | 15:03:42   level2 default: control GtkCheckButton role Checkbox name readable through the toolkit: yes, "Append to the file"
+  | 15:03:42   level2 default: control GtkButton      role Button name readable through the toolkit: yes, "Save"
+  | 15:03:42   level2 default: control GtkButton      role Button name readable through the toolkit: yes, "Clear"
+  | 15:03:42   level2 default: --- text cut off
+  | 15:03:42   level2 default: text GtkLabel layout 33 x 19 in 60 x 30: ellipsized false, wider false, higher false
+  | 15:03:42   level2 default: text GtkText  layout 0 x 19 in 320 x 28: ellipsized false, wider false, higher false
+  | 15:03:42   level2 default: text GtkLabel layout 27 x 19 in 60 x 28: ellipsized false, wider false, higher false
+  | 15:03:42   level2 default: text GtkLabel layout 54 x 19 in 54 x 24: ellipsized false, wider false, higher false
+  | 15:03:42   level2 default: text GtkLabel layout 144 x 19 in 366 x 19: ellipsized false, wider false, higher false
+  | 15:03:42   level2 default: text GtkLabel layout 40 x 19 in 40 x 24: ellipsized false, wider false, higher false
+  | 15:03:42   level2 default: text GtkLabel layout 42 x 19 in 42 x 24: ellipsized false, wider false, higher false
+  | 15:03:42   level2 default: text GtkLabel layout 250 x 19 in 396 x 19: ellipsized false, wider false, higher false
+  | 15:03:42   level2 default: RESULT text cut off: 0
+  | 15:03:42   level2 default: --- overlap
+  | 15:03:42   level2 default: RESULT overlapping controls and texts: 0
+  | 15:03:42   level2 default: window 420 x 176; display 1366 x 768; window fits the display: true
+  | 15:03:42   level2 default: RESULT controls and texts outside the window: 0
+  | 15:03:42   level2 default: --- size of a target
+  | 15:03:42   level2 default: target GtkText        320 x 28
+  | 15:03:42   level2 default: target GtkToggleButton 330 x 28
+  | 15:03:42   level2 default: target GtkCheckButton 396 x 23  BELOW 24 x 24
+  | 15:03:42   level2 default: target GtkButton      58 x 28
+  | 15:03:42   level2 default: target GtkButton      60 x 28
+  | 15:03:42   level2 default: RESULT targets below 24 x 24: 1
+  | 15:03:42   level2 default: --- contrast
+  | 15:03:42   level2 default: contrast GtkLabel       text 7.01 to 1 against color node of the window (limit 4.5)
+  | 15:03:42   level2 default: contrast GtkText        text color or background not read (0 text nodes, 1 background nodes)
+  | 15:03:42   level2 default: contrast GtkLabel       text 7.01 to 1 against color node of the window (limit 4.5)
+  | 15:03:42   level2 default: contrast GtkToggleButton component: fill 7.01 to 1, border 0.00 to 1 against the window (limit 3)
+  | 15:03:42   level2 default: contrast GtkLabel       text 7.01 to 1 against color node of the window (limit 4.5)
+  | 15:03:42   level2 default: contrast GtkCheckButton component: fill 1.28 to 1, border 1.77 to 1 against the window (limit 3)
+  | 15:03:42   level2 default: contrast GtkLabel       text 7.01 to 1 against color node of the window (limit 4.5)
+  | 15:03:42   level2 default: contrast GtkButton      component color not read (0 background nodes)
+  | 15:03:42   level2 default: contrast GtkLabel       text 7.01 to 1 against color node of the window (limit 4.5)
+  | 15:03:42   level2 default: contrast GtkButton      component color not read (0 background nodes)
+  | 15:03:42   level2 default: contrast GtkLabel       text 7.01 to 1 against color node of the window (limit 4.5)
+  | 15:03:42   level2 default: contrast GtkLabel       text 7.01 to 1 against color node of the window (limit 4.5)
+  | 15:03:42   level2 default: RESULT contrast below its limit: 1; not read: 3
+  | 15:03:42 === the setting /Gtk/FontName = Sans 24, while the program runs
+  | 15:03:42 started /usr/local/bin/vt017-proto, process 67891, environment []
+  | 15:03:43 the window is in the tree after 0.6 s
+  | 15:03:49 ok: the text field is in the tree
+  | 15:03:49 layout font default: window 420 x 176 pixels; status line reads 'Ready'
+  | 15:03:49 layout font default: label Text 60x30 at 12,12; text field 330x30 at 78,12; label File 60x28 at 12,48; drop-down 330x28 at 78,48; check box 396x23 at 12,82; Save 58x28 at 12,111; Clear 60x28 at 76,111; status line 396x19 at 12,145
+  | 15:03:49 summary: layout font default: window 420 x 176; 8 of 8 read; outside the window: none; overlapping: none
+  | 15:03:49 summary: layout font default: on the display of 1360 x 768 the window is at 470,323, 420 x 176; below the lower edge: 0 pixels
+  | 15:03:50 capture of the display: v1-font-default
+  | 15:03:50 setting /Gtk/FontName: before 'Sans 12', now 'Sans 24'
+  | 15:04:00 the program after /Gtk/FontName = Sans 24: runs
+  | 15:04:00 ok: the program runs after the change of the setting
+  | 15:04:00 ok: the text field is in the tree
+  | 15:04:00 layout font changed while running: window 420 x 252 pixels; status line reads 'Ready'
+  | 15:04:00 layout font changed while running: label Text 120x40 at 12,12; text field 270x40 at 138,12; label File 120x42 at 12,58; drop-down 270x42 at 138,58; check box 396x42 at 12,106; Save 97x42 at 12,154; Clear 102x42 at 115,154; status line 396x38 at 12,202
+  | 15:04:00 summary: layout font changed while running: window 420 x 252; 8 of 8 read; outside the window: none; overlapping: none
+  | 15:04:00 summary: layout font changed while running: on the display of 1360 x 768 the window is at 500,497, 420 x 252; below the lower edge: 0 pixels
+  | 15:04:02 capture of the display: v1-font-running
+  | 15:04:02 summary: font: the window changed while running: YES ((420, 176) to (420, 252))
+  | 15:04:02 ok: the text field is in the tree
+  | 15:04:02 ok: the text field holds the text
+  | 15:04:02 ok: Save (at the larger text) offers actions ['click']
+  | 15:04:02 performed 'click' of Save (at the larger text)
+  | 15:04:03 ok: the file holds the text
+  | 15:04:03 the program ended with status -15
+  | 15:04:03 === the setting /Gtk/FontName = Sans 24, before the start
+  | 15:04:03 started /usr/local/bin/vt017-proto, process 86676, environment []
+  | 15:04:03 the window is in the tree after 0.5 s
+  | 15:04:09 ok: the text field is in the tree
+  | 15:04:09 layout font set before the start: window 420 x 252 pixels; status line reads 'Ready'
+  | 15:04:09 layout font set before the start: label Text 120x40 at 12,12; text field 270x40 at 138,12; label File 120x42 at 12,58; drop-down 270x42 at 138,58; check box 396x42 at 12,106; Save 97x42 at 12,154; Clear 102x42 at 115,154; status line 396x38 at 12,202
+  | 15:04:09 summary: layout font set before the start: window 420 x 252; 8 of 8 read; outside the window: none; overlapping: none
+  | 15:04:09 summary: layout font set before the start: on the display of 1360 x 768 the window is at 470,285, 420 x 252; below the lower edge: 0 pixels
+  | 15:04:11 capture of the display: v1-font-start
+  | 15:04:11 ok: the text field is in the tree
+  | 15:04:11 ok: the text field holds the text
+  | 15:04:11 ok: Save (at the larger text) offers actions ['click']
+  | 15:04:11 performed 'click' of Save (at the larger text)
+  | 15:04:12 ok: the file holds the text
+  | 15:04:12 the program ended with status -15
+  | 15:04:13 --- level 2, /Gtk/FontName Sans 24: status 0
+  | 15:04:13   level2 /Gtk/FontName Sans 24: inspect: program text 0 %, window asked 420 px, status 100 %
+  | 15:04:13   level2 /Gtk/FontName Sans 24: settings that GTK reads: theme Some("Greybird"), font Some("Sans 24"), xft-dpi 98304, animations true; GTK_THEME None
+  | 15:04:13   level2 /Gtk/FontName Sans 24: --- name and role
+  | 15:04:13   level2 /Gtk/FontName Sans 24: control GtkText        role None name readable through the toolkit: no
+  | 15:04:13   level2 /Gtk/FontName Sans 24: control GtkToggleButton role ToggleButton name readable through the toolkit: no
+  | 15:04:13   level2 /Gtk/FontName Sans 24: control GtkCheckButton role Checkbox name readable through the toolkit: yes, "Append to the file"
+  | 15:04:13   level2 /Gtk/FontName Sans 24: control GtkButton      role Button name readable through the toolkit: yes, "Save"
+  | 15:04:13   level2 /Gtk/FontName Sans 24: control GtkButton      role Button name readable through the toolkit: yes, "Clear"
+  | 15:04:13   level2 /Gtk/FontName Sans 24: --- text cut off
+  | 15:04:13   level2 /Gtk/FontName Sans 24: text GtkLabel layout 65 x 38 in 120 x 40: ellipsized false, wider false, higher false
+  | 15:04:13   level2 /Gtk/FontName Sans 24: text GtkText  layout 0 x 38 in 260 x 38: ellipsized false, wider false, higher false
+  | 15:04:13   level2 /Gtk/FontName Sans 24: text GtkLabel layout 54 x 38 in 120 x 42: ellipsized false, wider false, higher false
+  | 15:04:13   level2 /Gtk/FontName Sans 24: text GtkLabel layout 107 x 38 in 107 x 38: ellipsized false, wider false, higher false
+  | 15:04:13   level2 /Gtk/FontName Sans 24: text GtkLabel layout 287 x 38 in 366 x 38: ellipsized false, wider false, higher false
+  | 15:04:13   level2 /Gtk/FontName Sans 24: text GtkLabel layout 79 x 38 in 79 x 38: ellipsized false, wider false, higher false
+  | 15:04:13   level2 /Gtk/FontName Sans 24: text GtkLabel layout 84 x 38 in 84 x 38: ellipsized false, wider false, higher false
+  | 15:04:13   level2 /Gtk/FontName Sans 24: text GtkLabel layout 332 x 75 in 396 x 75: ellipsized false, wider false, higher false
+  | 15:04:13   level2 /Gtk/FontName Sans 24: RESULT text cut off: 0
+  | 15:04:13   level2 /Gtk/FontName Sans 24: --- overlap
+  | 15:04:13   level2 /Gtk/FontName Sans 24: RESULT overlapping controls and texts: 0
+  | 15:04:13   level2 /Gtk/FontName Sans 24: window 420 x 289; display 1366 x 768; window fits the display: true
+  | 15:04:13   level2 /Gtk/FontName Sans 24: RESULT controls and texts outside the window: 0
+  | 15:04:13   level2 /Gtk/FontName Sans 24: --- size of a target
+  | 15:04:13   level2 /Gtk/FontName Sans 24: target GtkText        260 x 38
+  | 15:04:13   level2 /Gtk/FontName Sans 24: target GtkToggleButton 270 x 42
+  | 15:04:13   level2 /Gtk/FontName Sans 24: target GtkCheckButton 396 x 42
+  | 15:04:13   level2 /Gtk/FontName Sans 24: target GtkButton      97 x 42
+  | 15:04:13   level2 /Gtk/FontName Sans 24: target GtkButton      102 x 42
+  | 15:04:13   level2 /Gtk/FontName Sans 24: RESULT targets below 24 x 24: 0
+  | 15:04:13   level2 /Gtk/FontName Sans 24: --- contrast
+  | 15:04:13   level2 /Gtk/FontName Sans 24: contrast GtkLabel       text 7.01 to 1 against color node of the window (limit 4.5)
+  | 15:04:13   level2 /Gtk/FontName Sans 24: contrast GtkText        text color or background not read (0 text nodes, 1 background nodes)
+  | 15:04:13   level2 /Gtk/FontName Sans 24: contrast GtkLabel       text 7.01 to 1 against color node of the window (limit 4.5)
+  | 15:04:13   level2 /Gtk/FontName Sans 24: contrast GtkToggleButton component: fill 7.01 to 1, border 0.00 to 1 against the window (limit 3)
+  | 15:04:13   level2 /Gtk/FontName Sans 24: contrast GtkLabel       text 7.01 to 1 against color node of the window (limit 4.5)
+  | 15:04:13   level2 /Gtk/FontName Sans 24: contrast GtkCheckButton component: fill 1.28 to 1, border 1.77 to 1 against the window (limit 3)
+  | 15:04:13   level2 /Gtk/FontName Sans 24: contrast GtkLabel       text 7.01 to 1 against color node of the window (limit 4.5)
+  | 15:04:13   level2 /Gtk/FontName Sans 24: contrast GtkButton      component color not read (0 background nodes)
+  | 15:04:13   level2 /Gtk/FontName Sans 24: contrast GtkLabel       text 7.01 to 1 against color node of the window (limit 4.5)
+  | 15:04:13   level2 /Gtk/FontName Sans 24: contrast GtkButton      component color not read (0 background nodes)
+  | 15:04:13   level2 /Gtk/FontName Sans 24: contrast GtkLabel       text 7.01 to 1 against color node of the window (limit 4.5)
+  | 15:04:13   level2 /Gtk/FontName Sans 24: contrast GtkLabel       text 7.01 to 1 against color node of the window (limit 4.5)
+  | 15:04:13   level2 /Gtk/FontName Sans 24: RESULT contrast below its limit: 1; not read: 3
+  | 15:04:14 setting /Gtk/FontName restored: 'Sans 12'
+  | 15:04:19 === the setting /Xft/DPI = 192, while the program runs
+  | 15:04:19 started /usr/local/bin/vt017-proto, process 74622, environment []
+  | 15:04:19 the window is in the tree after 0.5 s
+  | 15:04:25 ok: the text field is in the tree
+  | 15:04:25 layout dpi default: window 420 x 176 pixels; status line reads 'Ready'
+  | 15:04:25 layout dpi default: label Text 60x30 at 12,12; text field 330x30 at 78,12; label File 60x28 at 12,48; drop-down 330x28 at 78,48; check box 396x23 at 12,82; Save 58x28 at 12,111; Clear 60x28 at 76,111; status line 396x19 at 12,145
+  | 15:04:25 summary: layout dpi default: window 420 x 176; 8 of 8 read; outside the window: none; overlapping: none
+  | 15:04:25 summary: layout dpi default: on the display of 1360 x 768 the window is at 470,323, 420 x 176; below the lower edge: 0 pixels
+  | 15:04:26 capture of the display: v1-dpi-default
+  | 15:04:27 setting /Xft/DPI: before '96', now '192'
+  | 15:04:37 the program after /Xft/DPI = 192: runs
+  | 15:04:37 ok: the program runs after the change of the setting
+  | 15:04:37 ok: the text field is in the tree
+  | 15:04:37 layout dpi changed while running: window 420 x 252 pixels; status line reads 'Ready'
+  | 15:04:37 layout dpi changed while running: label Text 120x40 at 12,12; text field 270x40 at 138,12; label File 120x42 at 12,58; drop-down 270x42 at 138,58; check box 396x42 at 12,106; Save 97x42 at 12,154; Clear 102x42 at 115,154; status line 396x38 at 12,202
+  | 15:04:37 summary: layout dpi changed while running: window 420 x 252; 8 of 8 read; outside the window: none; overlapping: none
+  | 15:04:37 summary: layout dpi changed while running: on the display of 1360 x 768 the window is at 510,555, 420 x 252; below the lower edge: 39 pixels
+  | 15:04:39 capture of the display: v1-dpi-running
+  | 15:04:39 summary: dpi: the window changed while running: YES ((420, 176) to (420, 252))
+  | 15:04:39 ok: the text field is in the tree
+  | 15:04:39 ok: the text field holds the text
+  | 15:04:39 ok: Save (at the larger text) offers actions ['click']
+  | 15:04:39 performed 'click' of Save (at the larger text)
+  | 15:04:39 ok: the file holds the text
+  | 15:04:39 the program ended with status -15
+  | 15:04:39 === the setting /Xft/DPI = 192, before the start
+  | 15:04:39 started /usr/local/bin/vt017-proto, process 1287, environment []
+  | 15:04:40 the window is in the tree after 0.5 s
+  | 15:04:46 ok: the text field is in the tree
+  | 15:04:46 layout dpi set before the start: window 420 x 252 pixels; status line reads 'Ready'
+  | 15:04:46 layout dpi set before the start: label Text 120x40 at 12,12; text field 270x40 at 138,12; label File 120x42 at 12,58; drop-down 270x42 at 138,58; check box 396x42 at 12,106; Save 97x42 at 12,154; Clear 102x42 at 115,154; status line 396x38 at 12,202
+  | 15:04:46 summary: layout dpi set before the start: window 420 x 252; 8 of 8 read; outside the window: none; overlapping: none
+  | 15:04:46 summary: layout dpi set before the start: on the display of 1360 x 768 the window is at 470,285, 420 x 252; below the lower edge: 0 pixels
+  | 15:04:48 capture of the display: v1-dpi-start
+  | 15:04:48 ok: the text field is in the tree
+  | 15:04:48 ok: the text field holds the text
+  | 15:04:48 ok: Save (at the larger text) offers actions ['click']
+  | 15:04:48 performed 'click' of Save (at the larger text)
+  | 15:04:48 ok: the file holds the text
+  | 15:04:48 the program ended with status -15
+  | 15:04:50 --- level 2, /Xft/DPI 192: status 0
+  | 15:04:50   level2 /Xft/DPI 192: inspect: program text 0 %, window asked 420 px, status 100 %
+  | 15:04:50   level2 /Xft/DPI 192: settings that GTK reads: theme Some("Greybird"), font Some("Sans 12"), xft-dpi 196608, animations true; GTK_THEME None
+  | 15:04:50   level2 /Xft/DPI 192: --- name and role
+  | 15:04:50   level2 /Xft/DPI 192: control GtkText        role None name readable through the toolkit: no
+  | 15:04:50   level2 /Xft/DPI 192: control GtkToggleButton role ToggleButton name readable through the toolkit: no
+  | 15:04:50   level2 /Xft/DPI 192: control GtkCheckButton role Checkbox name readable through the toolkit: yes, "Append to the file"
+  | 15:04:50   level2 /Xft/DPI 192: control GtkButton      role Button name readable through the toolkit: yes, "Save"
+  | 15:04:50   level2 /Xft/DPI 192: control GtkButton      role Button name readable through the toolkit: yes, "Clear"
+  | 15:04:50   level2 /Xft/DPI 192: --- text cut off
+  | 15:04:50   level2 /Xft/DPI 192: text GtkLabel layout 65 x 38 in 120 x 40: ellipsized false, wider false, higher false
+  | 15:04:50   level2 /Xft/DPI 192: text GtkText  layout 0 x 38 in 260 x 38: ellipsized false, wider false, higher false
+  | 15:04:50   level2 /Xft/DPI 192: text GtkLabel layout 54 x 38 in 120 x 42: ellipsized false, wider false, higher false
+  | 15:04:50   level2 /Xft/DPI 192: text GtkLabel layout 107 x 38 in 107 x 38: ellipsized false, wider false, higher false
+  | 15:04:50   level2 /Xft/DPI 192: text GtkLabel layout 287 x 38 in 366 x 38: ellipsized false, wider false, higher false
+  | 15:04:50   level2 /Xft/DPI 192: text GtkLabel layout 79 x 38 in 79 x 38: ellipsized false, wider false, higher false
+  | 15:04:50   level2 /Xft/DPI 192: text GtkLabel layout 84 x 38 in 84 x 38: ellipsized false, wider false, higher false
+  | 15:04:50   level2 /Xft/DPI 192: text GtkLabel layout 332 x 75 in 396 x 75: ellipsized false, wider false, higher false
+  | 15:04:50   level2 /Xft/DPI 192: RESULT text cut off: 0
+  | 15:04:50   level2 /Xft/DPI 192: --- overlap
+  | 15:04:50   level2 /Xft/DPI 192: RESULT overlapping controls and texts: 0
+  | 15:04:50   level2 /Xft/DPI 192: window 420 x 289; display 1366 x 768; window fits the display: true
+  | 15:04:50   level2 /Xft/DPI 192: RESULT controls and texts outside the window: 0
+  | 15:04:50   level2 /Xft/DPI 192: --- size of a target
+  | 15:04:50   level2 /Xft/DPI 192: target GtkText        260 x 38
+  | 15:04:50   level2 /Xft/DPI 192: target GtkToggleButton 270 x 42
+  | 15:04:50   level2 /Xft/DPI 192: target GtkCheckButton 396 x 42
+  | 15:04:50   level2 /Xft/DPI 192: target GtkButton      97 x 42
+  | 15:04:50   level2 /Xft/DPI 192: target GtkButton      102 x 42
+  | 15:04:50   level2 /Xft/DPI 192: RESULT targets below 24 x 24: 0
+  | 15:04:50   level2 /Xft/DPI 192: --- contrast
+  | 15:04:50   level2 /Xft/DPI 192: contrast GtkLabel       text 7.01 to 1 against color node of the window (limit 4.5)
+  | 15:04:50   level2 /Xft/DPI 192: contrast GtkText        text color or background not read (0 text nodes, 1 background nodes)
+  | 15:04:50   level2 /Xft/DPI 192: contrast GtkLabel       text 7.01 to 1 against color node of the window (limit 4.5)
+  | 15:04:50   level2 /Xft/DPI 192: contrast GtkToggleButton component: fill 7.01 to 1, border 0.00 to 1 against the window (limit 3)
+  | 15:04:50   level2 /Xft/DPI 192: contrast GtkLabel       text 7.01 to 1 against color node of the window (limit 4.5)
+  | 15:04:50   level2 /Xft/DPI 192: contrast GtkCheckButton component: fill 1.28 to 1, border 1.77 to 1 against the window (limit 3)
+  | 15:04:50   level2 /Xft/DPI 192: contrast GtkLabel       text 7.01 to 1 against color node of the window (limit 4.5)
+  | 15:04:50   level2 /Xft/DPI 192: contrast GtkButton      component color not read (0 background nodes)
+  | 15:04:50   level2 /Xft/DPI 192: contrast GtkLabel       text 7.01 to 1 against color node of the window (limit 4.5)
+  | 15:04:50   level2 /Xft/DPI 192: contrast GtkButton      component color not read (0 background nodes)
+  | 15:04:50   level2 /Xft/DPI 192: contrast GtkLabel       text 7.01 to 1 against color node of the window (limit 4.5)
+  | 15:04:50   level2 /Xft/DPI 192: contrast GtkLabel       text 7.01 to 1 against color node of the window (limit 4.5)
+  | 15:04:50   level2 /Xft/DPI 192: RESULT contrast below its limit: 1; not read: 3
+  | 15:04:50 setting /Xft/DPI restored: '96'
+  | 15:04:55 the program ended with status -15
+  | 15:04:55 orca ended with status None
+

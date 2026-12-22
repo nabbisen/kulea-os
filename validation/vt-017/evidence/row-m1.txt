@@ -1,0 +1,646 @@
+Row M-1: resident memory, three runs with the final package (Cairo renderer) and three with the trial program and the renderer that GTK chooses
+
+=== vt017-g-m1c1-1
+--- result-2
+  | 13:18:17 memory without the program: top: Memory: Real: 329M/1860M act/tot Free: 2054M Cache: 692M Swap: 0K/2690M
+  | 13:18:17 memory without the program: vmstat avm 329M;
+  | 13:18:17 summary: memory without the program: resident sizes added up: 80 processes 667288 kB; of tester: 34 processes 521204 kB
+  | 13:18:27 memory without the program, 10 s later: top: Memory: Real: 329M/1860M act/tot Free: 2054M Cache: 692M Swap: 0K/2690M
+  | 13:18:27 memory without the program, 10 s later: vmstat avm 329M;
+  | 13:18:27 summary: memory without the program, 10 s later: resident sizes added up: 80 processes 667296 kB; of tester: 34 processes 521204 kB
+  | 13:18:57 ok: the program runs 30 s after its start
+  | 13:18:57 summary: the program after 30 s: resident 67976 kB, virtual 48680 kB
+  | 13:18:57 memory with the program: top: Memory: Real: 367M/1929M act/tot Free: 1985M Cache: 720M Swap: 0K/2690M
+  | 13:18:57 memory with the program: vmstat avm 367M;
+  | 13:18:57 summary: memory with the program: resident sizes added up: 80 processes 668896 kB; of tester: 34 processes 522104 kB
+  | 13:19:07 memory with the program, 10 s later: top: Memory: Real: 367M/1929M act/tot Free: 1985M Cache: 720M Swap: 0K/2690M
+  | 13:19:07 memory with the program, 10 s later: vmstat avm 367M;
+  | 13:19:07 summary: memory with the program, 10 s later: resident sizes added up: 80 processes 668940 kB; of tester: 34 processes 522156 kB
+  | 13:19:07 the program after all readings: resident and virtual 67976 48680 kB
+  | 13:19:07 message of the program: Environment variable GSK_RENDERER=cairo set, trying GskCairoRenderer
+  | 13:19:07 message of the program: Using renderer 'GskCairoRenderer' for surface 'GdkX11Toplevel'
+  | 13:19:07 the program ended with status None
+  | 13:19:07 orca ended with status None
+--- result-3
+  | (process:81167): Gtk-WARNING **: 13:18:27.940: Locale not supported by C library.
+  | 	Using the fallback 'C' locale.
+  | (vt017-proto:81167): GLib-GIO-DEBUG: 13:18:28.014: _g_io_module_get_default: Found default implementation local (GLocalVfs) for ‘gio-vfs’
+  | Environment variable GSK_RENDERER=cairo set, trying GskCairoRenderer
+  | Using renderer 'GskCairoRenderer' for surface 'GdkX11Toplevel'
+  | (vt017-proto:81167): Gtk-DEBUG: 13:18:28.087: snapshot symbolic icon as recolored node
+--- result-5
+  | python: /usr/local/bin/python3; mode m1; program package; environment G_MESSAGES_DEBUG=all GSK_DEBUG=renderer
+  | program: /usr/local/bin/vt017-proto e0504cd36ac30483dc479f99c464f8e94a29547e4678249c270a23efe2abf495
+  | t-vt017.py status 0
+
+=== vt017-g-m1c2-1
+--- result-2
+  | 13:26:25 memory without the program: top: Memory: Real: 330M/1861M act/tot Free: 2053M Cache: 692M Swap: 0K/2690M
+  | 13:26:25 memory without the program: vmstat avm 330M;
+  | 13:26:25 summary: memory without the program: resident sizes added up: 80 processes 670884 kB; of tester: 34 processes 523496 kB
+  | 13:26:35 memory without the program, 10 s later: top: Memory: Real: 330M/1861M act/tot Free: 2053M Cache: 692M Swap: 0K/2690M
+  | 13:26:35 memory without the program, 10 s later: vmstat avm 330M;
+  | 13:26:35 summary: memory without the program, 10 s later: resident sizes added up: 80 processes 670888 kB; of tester: 34 processes 523500 kB
+  | 13:27:05 ok: the program runs 30 s after its start
+  | 13:27:05 summary: the program after 30 s: resident 68040 kB, virtual 48208 kB
+  | 13:27:05 memory with the program: top: Memory: Real: 368M/1930M act/tot Free: 1984M Cache: 720M Swap: 0K/2690M
+  | 13:27:05 memory with the program: vmstat avm 368M;
+  | 13:27:05 summary: memory with the program: resident sizes added up: 80 processes 672528 kB; of tester: 34 processes 524384 kB
+  | 13:27:15 memory with the program, 10 s later: top: Memory: Real: 368M/1930M act/tot Free: 1984M Cache: 720M Swap: 0K/2690M
+  | 13:27:15 memory with the program, 10 s later: vmstat avm 368M;
+  | 13:27:15 summary: memory with the program, 10 s later: resident sizes added up: 80 processes 672640 kB; of tester: 34 processes 524476 kB
+  | 13:27:15 the program after all readings: resident and virtual 68040 48208 kB
+  | 13:27:15 message of the program: Environment variable GSK_RENDERER=cairo set, trying GskCairoRenderer
+  | 13:27:15 message of the program: Using renderer 'GskCairoRenderer' for surface 'GdkX11Toplevel'
+  | 13:27:15 the program ended with status None
+  | 13:27:15 orca ended with status None
+--- result-3
+  | (process:53097): Gtk-WARNING **: 13:26:35.683: Locale not supported by C library.
+  | 	Using the fallback 'C' locale.
+  | (vt017-proto:53097): GLib-GIO-DEBUG: 13:26:35.761: _g_io_module_get_default: Found default implementation local (GLocalVfs) for ‘gio-vfs’
+  | Environment variable GSK_RENDERER=cairo set, trying GskCairoRenderer
+  | Using renderer 'GskCairoRenderer' for surface 'GdkX11Toplevel'
+  | (vt017-proto:53097): Gtk-DEBUG: 13:26:35.834: snapshot symbolic icon as recolored node
+--- result-5
+  | python: /usr/local/bin/python3; mode m1; program package; environment G_MESSAGES_DEBUG=all GSK_DEBUG=renderer
+  | program: /usr/local/bin/vt017-proto e0504cd36ac30483dc479f99c464f8e94a29547e4678249c270a23efe2abf495
+  | t-vt017.py status 0
+
+=== vt017-g-m1c3-1
+--- result-2
+  | 13:45:22 memory without the program: top: Memory: Real: 330M/1861M act/tot Free: 2053M Cache: 692M Swap: 0K/2690M
+  | 13:45:22 memory without the program: vmstat avm 329M;
+  | 13:45:22 summary: memory without the program: resident sizes added up: 80 processes 668144 kB; of tester: 34 processes 519440 kB
+  | 13:45:32 memory without the program, 10 s later: top: Memory: Real: 330M/1861M act/tot Free: 2053M Cache: 692M Swap: 0K/2690M
+  | 13:45:32 memory without the program, 10 s later: vmstat avm 329M;
+  | 13:45:32 summary: memory without the program, 10 s later: resident sizes added up: 80 processes 668148 kB; of tester: 34 processes 519440 kB
+  | 13:46:02 ok: the program runs 30 s after its start
+  | 13:46:02 summary: the program after 30 s: resident 67864 kB, virtual 47720 kB
+  | 13:46:02 memory with the program: top: Memory: Real: 368M/1930M act/tot Free: 1984M Cache: 720M Swap: 0K/2690M
+  | 13:46:02 memory with the program: vmstat avm 367M;
+  | 13:46:02 summary: memory with the program: resident sizes added up: 80 processes 669884 kB; of tester: 34 processes 520372 kB
+  | 13:46:12 memory with the program, 10 s later: top: Memory: Real: 368M/1930M act/tot Free: 1984M Cache: 720M Swap: 0K/2690M
+  | 13:46:12 memory with the program, 10 s later: vmstat avm 367M;
+  | 13:46:12 summary: memory with the program, 10 s later: resident sizes added up: 80 processes 669976 kB; of tester: 34 processes 520460 kB
+  | 13:46:12 the program after all readings: resident and virtual 67864 47720 kB
+  | 13:46:12 message of the program: Environment variable GSK_RENDERER=cairo set, trying GskCairoRenderer
+  | 13:46:12 message of the program: Using renderer 'GskCairoRenderer' for surface 'GdkX11Toplevel'
+  | 13:46:12 the program ended with status None
+  | 13:46:12 orca ended with status None
+--- result-3
+  | (process:50753): Gtk-WARNING **: 13:45:32.746: Locale not supported by C library.
+  | 	Using the fallback 'C' locale.
+  | (vt017-proto:50753): GLib-GIO-DEBUG: 13:45:32.822: _g_io_module_get_default: Found default implementation local (GLocalVfs) for ‘gio-vfs’
+  | Environment variable GSK_RENDERER=cairo set, trying GskCairoRenderer
+  | Using renderer 'GskCairoRenderer' for surface 'GdkX11Toplevel'
+  | (vt017-proto:50753): Gtk-DEBUG: 13:45:32.893: snapshot symbolic icon as recolored node
+--- result-5
+  | python: /usr/local/bin/python3; mode m1; program package; environment G_MESSAGES_DEBUG=all GSK_DEBUG=renderer
+  | program: /usr/local/bin/vt017-proto e0504cd36ac30483dc479f99c464f8e94a29547e4678249c270a23efe2abf495
+  | t-vt017.py status 0
+
+=== vt017-g-m1d1-1
+--- result-2
+  | 13:22:30 memory without the program: top: Memory: Real: 331M/1864M act/tot Free: 2050M Cache: 693M Swap: 0K/2690M
+  | 13:22:30 memory without the program: vmstat avm 330M;
+  | 13:22:30 summary: memory without the program: resident sizes added up: 80 processes 672516 kB; of tester: 34 processes 522196 kB
+  | 13:22:40 memory without the program, 10 s later: top: Memory: Real: 331M/1864M act/tot Free: 2050M Cache: 693M Swap: 0K/2690M
+  | 13:22:40 memory without the program, 10 s later: vmstat avm 330M;
+  | 13:22:40 summary: memory without the program, 10 s later: resident sizes added up: 80 processes 672508 kB; of tester: 34 processes 522196 kB
+  | 13:23:10 ok: the program runs 30 s after its start
+  | 13:23:10 summary: the program after 30 s: resident 135684 kB, virtual 127868 kB
+  | 13:23:10 memory with the program: top: Memory: Real: 432M/2013M act/tot Free: 1901M Cache: 734M Swap: 0K/2690M
+  | 13:23:10 memory with the program: vmstat avm 431M;
+  | 13:23:10 summary: memory with the program: resident sizes added up: 80 processes 674332 kB; of tester: 34 processes 523168 kB
+  | 13:23:20 memory with the program, 10 s later: top: Memory: Real: 432M/2013M act/tot Free: 1901M Cache: 734M Swap: 0K/2690M
+  | 13:23:20 memory with the program, 10 s later: vmstat avm 431M;
+  | 13:23:20 summary: memory with the program, 10 s later: resident sizes added up: 80 processes 674396 kB; of tester: 34 processes 523224 kB
+  | 13:23:20 the program after all readings: resident and virtual 135684 127868 kB
+  | 13:23:20 message of the program: Not using GL: renderer is llvmpipe
+  | 13:23:20 message of the program: Using renderer 'GskGLRenderer' for surface 'GdkX11Toplevel'
+  | 13:23:20 the program ended with status None
+  | 13:23:20 orca ended with status None
+--- result-3
+  | (vt017-proto:71973): GLib-GIO-DEBUG: 13:22:40.940: _g_io_module_get_default: Found default implementation gvfs (GDaemonVfs) for ‘gio-vfs’
+  | Not using Vulkan: platform is not Wayland
+  | Not using GL: renderer is llvmpipe
+  | Not using Vulkan as fallback: Could not create a Vulkan instance: The requested version of Vulkan is not supported by the driver or is otherwise incompatible for implementation-specific reasons. (VK_ERROR_INCOMPATIBLE_DRIVER)
+  | Using renderer 'GskGLRenderer' for surface 'GdkX11Toplevel'
+  | (vt017-proto:71973): Gtk-DEBUG: 13:22:41.031: snapshot symbolic icon as recolored node
+  | MESA: error: Failed to attach to x11 shm
+  | MESA: error: Failed to attach to x11 shm
+  | MESA: error: Failed to attach to x11 shm
+  | MESA: error: Failed to attach to x11 shm
+  | MESA: error: Failed to attach to x11 shm
+  | MESA: error: Failed to attach to x11 shm
+  | MESA: error: Failed to attach to x11 shm
+  | MESA: error: Failed to attach to x11 shm
+  | MESA: error: Failed to attach to x11 shm
+  | MESA: error: Failed to attach to x11 shm
+  | MESA: error: Failed to attach to x11 shm
+  | MESA: error: Failed to attach to x11 shm
+  | MESA: error: Failed to attach to x11 shm
+  | MESA: error: Failed to attach to x11 shm
+  | MESA: error: Failed to attach to x11 shm
+  | MESA: error: Failed to attach to x11 shm
+  | MESA: error: Failed to attach to x11 shm
+  | MESA: error: Failed to attach to x11 shm
+  | MESA: error: Failed to attach to x11 shm
+  | MESA: error: Failed to attach to x11 shm
+  | MESA: error: Failed to attach to x11 shm
+  | MESA: error: Failed to attach to x11 shm
+  | MESA: error: Failed to attach to x11 shm
+  | MESA: error: Failed to attach to x11 shm
+  | MESA: error: Failed to attach to x11 shm
+  | MESA: error: Failed to attach to x11 shm
+  | MESA: error: Failed to attach to x11 shm
+  | MESA: error: Failed to attach to x11 shm
+  | MESA: error: Failed to attach to x11 shm
+  | MESA: error: Failed to attach to x11 shm
+  | MESA: error: Failed to attach to x11 shm
+  | MESA: error: Failed to attach to x11 shm
+  | MESA: error: Failed to attach to x11 shm
+  | MESA: error: Failed to attach to x11 shm
+  | MESA: error: Failed to attach to x11 shm
+  | MESA: error: Failed to attach to x11 shm
+  | MESA: error: Failed to attach to x11 shm
+  | MESA: error: Failed to attach to x11 shm
+  | MESA: error: Failed to attach to x11 shm
+  | MESA: error: Failed to attach to x11 shm
+  | MESA: error: Failed to attach to x11 shm
+  | MESA: error: Failed to attach to x11 shm
+  | MESA: error: Failed to attach to x11 shm
+  | MESA: error: Failed to attach to x11 shm
+  | MESA: error: Failed to attach to x11 shm
+  | MESA: error: Failed to attach to x11 shm
+  | MESA: error: Failed to attach to x11 shm
+  | MESA: error: Failed to attach to x11 shm
+  | MESA: error: Failed to attach to x11 shm
+  | MESA: error: Failed to attach to x11 shm
+  | MESA: error: Failed to attach to x11 shm
+  | MESA: error: Failed to attach to x11 shm
+  | MESA: error: Failed to attach to x11 shm
+  | MESA: error: Failed to attach to x11 shm
+  | MESA: error: Failed to attach to x11 shm
+  | MESA: error: Failed to attach to x11 shm
+  | MESA: error: Failed to attach to x11 shm
+  | MESA: error: Failed to attach to x11 shm
+  | MESA: error: Failed to attach to x11 shm
+  | MESA: error: Failed to attach to x11 shm
+  | MESA: error: Failed to attach to x11 shm
+  | MESA: error: Failed to attach to x11 shm
+  | MESA: error: Failed to attach to x11 shm
+  | MESA: error: Failed to attach to x11 shm
+  | MESA: error: Failed to attach to x11 shm
+  | MESA: error: Failed to attach to x11 shm
+  | MESA: error: Failed to attach to x11 shm
+  | MESA: error: Failed to attach to x11 shm
+  | MESA: error: Failed to attach to x11 shm
+  | MESA: error: Failed to attach to x11 shm
+  | MESA: error: Failed to attach to x11 shm
+  | MESA: error: Failed to attach to x11 shm
+  | MESA: error: Failed to attach to x11 shm
+  | MESA: error: Failed to attach to x11 shm
+  | MESA: error: Failed to attach to x11 shm
+  | MESA: error: Failed to attach to x11 shm
+  | MESA: error: Failed to attach to x11 shm
+  | MESA: error: Failed to attach to x11 shm
+  | MESA: error: Failed to attach to x11 shm
+  | MESA: error: Failed to attach to x11 shm
+  | MESA: error: Failed to attach to x11 shm
+  | MESA: error: Failed to attach to x11 shm
+  | MESA: error: Failed to attach to x11 shm
+  | MESA: error: Failed to attach to x11 shm
+  | MESA: error: Failed to attach to x11 shm
+  | MESA: error: Failed to attach to x11 shm
+  | MESA: error: Failed to attach to x11 shm
+  | MESA: error: Failed to attach to x11 shm
+  | MESA: error: Failed to attach to x11 shm
+  | MESA: error: Failed to attach to x11 shm
+  | MESA: error: Failed to attach to x11 shm
+  | MESA: error: Failed to attach to x11 shm
+  | MESA: error: Failed to attach to x11 shm
+  | MESA: error: Failed to attach to x11 shm
+  | MESA: error: Failed to attach to x11 shm
+  | MESA: error: Failed to attach to x11 shm
+  | MESA: error: Failed to attach to x11 shm
+  | MESA: error: Failed to attach to x11 shm
+  | MESA: error: Failed to attach to x11 shm
+  | MESA: error: Failed to attach to x11 shm
+  | MESA: error: Failed to attach to x11 shm
+  | MESA: error: Failed to attach to x11 shm
+  | MESA: error: Failed to attach to x11 shm
+  | MESA: error: Failed to attach to x11 shm
+  | MESA: error: Failed to attach to x11 shm
+  | MESA: error: Failed to attach to x11 shm
+  | MESA: error: Failed to attach to x11 shm
+  | MESA: error: Failed to attach to x11 shm
+  | MESA: error: Failed to attach to x11 shm
+  | MESA: error: Failed to attach to x11 shm
+  | MESA: error: Failed to attach to x11 shm
+  | MESA: error: Failed to attach to x11 shm
+  | MESA: error: Failed to attach to x11 shm
+  | MESA: error: Failed to attach to x11 shm
+  | MESA: error: Failed to attach to x11 shm
+  | MESA: error: Failed to attach to x11 shm
+  | MESA: error: Failed to attach to x11 shm
+  | MESA: error: Failed to attach to x11 shm
+  | MESA: error: Failed to attach to x11 shm
+  | MESA: error: Failed to attach to x11 shm
+  | MESA: error: Failed to attach to x11 shm
+  | MESA: error: Failed to attach to x11 shm
+  | MESA: error: Failed to attach to x11 shm
+  | MESA: error: Failed to attach to x11 shm
+  | MESA: error: Failed to attach to x11 shm
+  | MESA: error: Failed to attach to x11 shm
+  | MESA: error: Failed to attach to x11 shm
+  | MESA: error: Failed to attach to x11 shm
+  | MESA: error: Failed to attach to x11 shm
+  | MESA: error: Failed to attach to x11 shm
+  | MESA: error: Failed to attach to x11 shm
+  | MESA: error: Failed to attach to x11 shm
+  | MESA: error: Failed to attach to x11 shm
+  | MESA: error: Failed to attach to x11 shm
+  | MESA: error: Failed to attach to x11 shm
+  | MESA: error: Failed to attach to x11 shm
+  | MESA: error: Failed to attach to x11 shm
+  | MESA: error: Failed to attach to x11 shm
+  | MESA: error: Failed to attach to x11 shm
+  | MESA: error: Failed to attach to x11 shm
+  | MESA: error: Failed to attach to x11 shm
+  | MESA: error: Failed to attach to x11 shm
+  | MESA: error: Failed to attach to x11 shm
+  | MESA: error: Failed to attach to x11 shm
+  | MESA: error: Failed to attach to x11 shm
+  | MESA: error: Failed to attach to x11 shm
+  | MESA: error: Failed to attach to x11 shm
+  | MESA: error: Failed to attach to x11 shm
+  | MESA: error: Failed to attach to x11 shm
+  | MESA: error: Failed to attach to x11 shm
+  | MESA: error: Failed to attach to x11 shm
+  | MESA: error: Failed to attach to x11 shm
+  | MESA: error: Failed to attach to x11 shm
+  | MESA: error: Failed to attach to x11 shm
+  | MESA: error: Failed to attach to x11 shm
+  | MESA: error: Failed to attach to x11 shm
+--- result-5
+  | python: /usr/local/bin/python3; mode m1; program trial; environment VT017_ONLY=none G_MESSAGES_DEBUG=all GSK_DEBUG=renderer
+  | program: /tmp/vt017-bin/vt017-proto bc286c7dad477e81a4f22edd31a9f5ff2477aed13f67ac464303250af4017e20
+  | t-vt017.py status 0
+
+=== vt017-g-m1d2-1
+--- result-2
+  | 13:30:39 memory without the program: top: Memory: Real: 331M/1864M act/tot Free: 2050M Cache: 693M Swap: 0K/2690M
+  | 13:30:39 memory without the program: vmstat avm 330M;
+  | 13:30:39 summary: memory without the program: resident sizes added up: 80 processes 671080 kB; of tester: 34 processes 523232 kB
+  | 13:30:49 memory without the program, 10 s later: top: Memory: Real: 331M/1864M act/tot Free: 2050M Cache: 693M Swap: 0K/2690M
+  | 13:30:49 memory without the program, 10 s later: vmstat avm 330M;
+  | 13:30:49 summary: memory without the program, 10 s later: resident sizes added up: 80 processes 671080 kB; of tester: 34 processes 523232 kB
+  | 13:31:19 ok: the program runs 30 s after its start
+  | 13:31:19 summary: the program after 30 s: resident 135988 kB, virtual 126972 kB
+  | 13:31:19 memory with the program: top: Memory: Real: 433M/2013M act/tot Free: 1901M Cache: 734M Swap: 0K/2690M
+  | 13:31:19 memory with the program: vmstat avm 432M;
+  | 13:31:19 summary: memory with the program: resident sizes added up: 80 processes 672796 kB; of tester: 34 processes 524160 kB
+  | 13:31:29 memory with the program, 10 s later: top: Memory: Real: 433M/2013M act/tot Free: 1901M Cache: 734M Swap: 0K/2690M
+  | 13:31:29 memory with the program, 10 s later: vmstat avm 432M;
+  | 13:31:29 summary: memory with the program, 10 s later: resident sizes added up: 80 processes 672884 kB; of tester: 34 processes 524244 kB
+  | 13:31:29 the program after all readings: resident and virtual 135988 126972 kB
+  | 13:31:29 message of the program: Not using GL: renderer is llvmpipe
+  | 13:31:29 message of the program: Using renderer 'GskGLRenderer' for surface 'GdkX11Toplevel'
+  | 13:31:29 the program ended with status None
+  | 13:31:29 orca ended with status None
+--- result-3
+  | (vt017-proto:84364): GLib-GIO-DEBUG: 13:30:49.340: _g_io_module_get_default: Found default implementation gvfs (GDaemonVfs) for ‘gio-vfs’
+  | Not using Vulkan: platform is not Wayland
+  | Not using GL: renderer is llvmpipe
+  | Not using Vulkan as fallback: Could not create a Vulkan instance: The requested version of Vulkan is not supported by the driver or is otherwise incompatible for implementation-specific reasons. (VK_ERROR_INCOMPATIBLE_DRIVER)
+  | Using renderer 'GskGLRenderer' for surface 'GdkX11Toplevel'
+  | (vt017-proto:84364): Gtk-DEBUG: 13:30:49.431: snapshot symbolic icon as recolored node
+  | MESA: error: Failed to attach to x11 shm
+  | MESA: error: Failed to attach to x11 shm
+  | MESA: error: Failed to attach to x11 shm
+  | MESA: error: Failed to attach to x11 shm
+  | MESA: error: Failed to attach to x11 shm
+  | MESA: error: Failed to attach to x11 shm
+  | MESA: error: Failed to attach to x11 shm
+  | MESA: error: Failed to attach to x11 shm
+  | MESA: error: Failed to attach to x11 shm
+  | MESA: error: Failed to attach to x11 shm
+  | MESA: error: Failed to attach to x11 shm
+  | MESA: error: Failed to attach to x11 shm
+  | MESA: error: Failed to attach to x11 shm
+  | MESA: error: Failed to attach to x11 shm
+  | MESA: error: Failed to attach to x11 shm
+  | MESA: error: Failed to attach to x11 shm
+  | MESA: error: Failed to attach to x11 shm
+  | MESA: error: Failed to attach to x11 shm
+  | MESA: error: Failed to attach to x11 shm
+  | MESA: error: Failed to attach to x11 shm
+  | MESA: error: Failed to attach to x11 shm
+  | MESA: error: Failed to attach to x11 shm
+  | MESA: error: Failed to attach to x11 shm
+  | MESA: error: Failed to attach to x11 shm
+  | MESA: error: Failed to attach to x11 shm
+  | MESA: error: Failed to attach to x11 shm
+  | MESA: error: Failed to attach to x11 shm
+  | MESA: error: Failed to attach to x11 shm
+  | MESA: error: Failed to attach to x11 shm
+  | MESA: error: Failed to attach to x11 shm
+  | MESA: error: Failed to attach to x11 shm
+  | MESA: error: Failed to attach to x11 shm
+  | MESA: error: Failed to attach to x11 shm
+  | MESA: error: Failed to attach to x11 shm
+  | MESA: error: Failed to attach to x11 shm
+  | MESA: error: Failed to attach to x11 shm
+  | MESA: error: Failed to attach to x11 shm
+  | MESA: error: Failed to attach to x11 shm
+  | MESA: error: Failed to attach to x11 shm
+  | MESA: error: Failed to attach to x11 shm
+  | MESA: error: Failed to attach to x11 shm
+  | MESA: error: Failed to attach to x11 shm
+  | MESA: error: Failed to attach to x11 shm
+  | MESA: error: Failed to attach to x11 shm
+  | MESA: error: Failed to attach to x11 shm
+  | MESA: error: Failed to attach to x11 shm
+  | MESA: error: Failed to attach to x11 shm
+  | MESA: error: Failed to attach to x11 shm
+  | MESA: error: Failed to attach to x11 shm
+  | MESA: error: Failed to attach to x11 shm
+  | MESA: error: Failed to attach to x11 shm
+  | MESA: error: Failed to attach to x11 shm
+  | MESA: error: Failed to attach to x11 shm
+  | MESA: error: Failed to attach to x11 shm
+  | MESA: error: Failed to attach to x11 shm
+  | MESA: error: Failed to attach to x11 shm
+  | MESA: error: Failed to attach to x11 shm
+  | MESA: error: Failed to attach to x11 shm
+  | MESA: error: Failed to attach to x11 shm
+  | MESA: error: Failed to attach to x11 shm
+  | MESA: error: Failed to attach to x11 shm
+  | MESA: error: Failed to attach to x11 shm
+  | MESA: error: Failed to attach to x11 shm
+  | MESA: error: Failed to attach to x11 shm
+  | MESA: error: Failed to attach to x11 shm
+  | MESA: error: Failed to attach to x11 shm
+  | MESA: error: Failed to attach to x11 shm
+  | MESA: error: Failed to attach to x11 shm
+  | MESA: error: Failed to attach to x11 shm
+  | MESA: error: Failed to attach to x11 shm
+  | MESA: error: Failed to attach to x11 shm
+  | MESA: error: Failed to attach to x11 shm
+  | MESA: error: Failed to attach to x11 shm
+  | MESA: error: Failed to attach to x11 shm
+  | MESA: error: Failed to attach to x11 shm
+  | MESA: error: Failed to attach to x11 shm
+  | MESA: error: Failed to attach to x11 shm
+  | MESA: error: Failed to attach to x11 shm
+  | MESA: error: Failed to attach to x11 shm
+  | MESA: error: Failed to attach to x11 shm
+  | MESA: error: Failed to attach to x11 shm
+  | MESA: error: Failed to attach to x11 shm
+  | MESA: error: Failed to attach to x11 shm
+  | MESA: error: Failed to attach to x11 shm
+  | MESA: error: Failed to attach to x11 shm
+  | MESA: error: Failed to attach to x11 shm
+  | MESA: error: Failed to attach to x11 shm
+  | MESA: error: Failed to attach to x11 shm
+  | MESA: error: Failed to attach to x11 shm
+  | MESA: error: Failed to attach to x11 shm
+  | MESA: error: Failed to attach to x11 shm
+  | MESA: error: Failed to attach to x11 shm
+  | MESA: error: Failed to attach to x11 shm
+  | MESA: error: Failed to attach to x11 shm
+  | MESA: error: Failed to attach to x11 shm
+  | MESA: error: Failed to attach to x11 shm
+  | MESA: error: Failed to attach to x11 shm
+  | MESA: error: Failed to attach to x11 shm
+  | MESA: error: Failed to attach to x11 shm
+  | MESA: error: Failed to attach to x11 shm
+  | MESA: error: Failed to attach to x11 shm
+  | MESA: error: Failed to attach to x11 shm
+  | MESA: error: Failed to attach to x11 shm
+  | MESA: error: Failed to attach to x11 shm
+  | MESA: error: Failed to attach to x11 shm
+  | MESA: error: Failed to attach to x11 shm
+  | MESA: error: Failed to attach to x11 shm
+  | MESA: error: Failed to attach to x11 shm
+  | MESA: error: Failed to attach to x11 shm
+  | MESA: error: Failed to attach to x11 shm
+  | MESA: error: Failed to attach to x11 shm
+  | MESA: error: Failed to attach to x11 shm
+  | MESA: error: Failed to attach to x11 shm
+  | MESA: error: Failed to attach to x11 shm
+  | MESA: error: Failed to attach to x11 shm
+  | MESA: error: Failed to attach to x11 shm
+  | MESA: error: Failed to attach to x11 shm
+  | MESA: error: Failed to attach to x11 shm
+  | MESA: error: Failed to attach to x11 shm
+  | MESA: error: Failed to attach to x11 shm
+  | MESA: error: Failed to attach to x11 shm
+  | MESA: error: Failed to attach to x11 shm
+  | MESA: error: Failed to attach to x11 shm
+  | MESA: error: Failed to attach to x11 shm
+  | MESA: error: Failed to attach to x11 shm
+  | MESA: error: Failed to attach to x11 shm
+  | MESA: error: Failed to attach to x11 shm
+  | MESA: error: Failed to attach to x11 shm
+  | MESA: error: Failed to attach to x11 shm
+  | MESA: error: Failed to attach to x11 shm
+  | MESA: error: Failed to attach to x11 shm
+  | MESA: error: Failed to attach to x11 shm
+  | MESA: error: Failed to attach to x11 shm
+  | MESA: error: Failed to attach to x11 shm
+  | MESA: error: Failed to attach to x11 shm
+  | MESA: error: Failed to attach to x11 shm
+  | MESA: error: Failed to attach to x11 shm
+  | MESA: error: Failed to attach to x11 shm
+  | MESA: error: Failed to attach to x11 shm
+  | MESA: error: Failed to attach to x11 shm
+  | MESA: error: Failed to attach to x11 shm
+  | MESA: error: Failed to attach to x11 shm
+--- result-5
+  | python: /usr/local/bin/python3; mode m1; program trial; environment VT017_ONLY=none G_MESSAGES_DEBUG=all GSK_DEBUG=renderer
+  | program: /tmp/vt017-bin/vt017-proto bc286c7dad477e81a4f22edd31a9f5ff2477aed13f67ac464303250af4017e20
+  | t-vt017.py status 0
+
+=== vt017-g-m1d3-1
+--- result-2
+  | 13:48:51 memory without the program: top: Memory: Real: 331M/1864M act/tot Free: 2050M Cache: 693M Swap: 0K/2690M
+  | 13:48:51 memory without the program: vmstat avm 330M;
+  | 13:48:51 summary: memory without the program: resident sizes added up: 80 processes 671096 kB; of tester: 34 processes 523024 kB
+  | 13:49:01 memory without the program, 10 s later: top: Memory: Real: 331M/1864M act/tot Free: 2050M Cache: 693M Swap: 0K/2690M
+  | 13:49:01 memory without the program, 10 s later: vmstat avm 330M;
+  | 13:49:01 summary: memory without the program, 10 s later: resident sizes added up: 80 processes 671096 kB; of tester: 34 processes 523024 kB
+  | 13:49:31 ok: the program runs 30 s after its start
+  | 13:49:31 summary: the program after 30 s: resident 135948 kB, virtual 127916 kB
+  | 13:49:31 memory with the program: top: Memory: Real: 433M/2014M act/tot Free: 1900M Cache: 734M Swap: 0K/2690M
+  | 13:49:31 memory with the program: vmstat avm 432M;
+  | 13:49:31 summary: memory with the program: resident sizes added up: 80 processes 672828 kB; of tester: 34 processes 523916 kB
+  | 13:49:41 memory with the program, 10 s later: top: Memory: Real: 433M/2014M act/tot Free: 1900M Cache: 734M Swap: 0K/2690M
+  | 13:49:41 memory with the program, 10 s later: vmstat avm 432M;
+  | 13:49:41 summary: memory with the program, 10 s later: resident sizes added up: 80 processes 672924 kB; of tester: 34 processes 524012 kB
+  | 13:49:41 the program after all readings: resident and virtual 135948 127916 kB
+  | 13:49:41 message of the program: Not using GL: renderer is llvmpipe
+  | 13:49:41 message of the program: Using renderer 'GskGLRenderer' for surface 'GdkX11Toplevel'
+  | 13:49:41 the program ended with status None
+  | 13:49:41 orca ended with status None
+--- result-3
+  | (vt017-proto:13655): GLib-GIO-DEBUG: 13:49:01.704: _g_io_module_get_default: Found default implementation gvfs (GDaemonVfs) for ‘gio-vfs’
+  | Not using Vulkan: platform is not Wayland
+  | Not using GL: renderer is llvmpipe
+  | Not using Vulkan as fallback: Could not create a Vulkan instance: The requested version of Vulkan is not supported by the driver or is otherwise incompatible for implementation-specific reasons. (VK_ERROR_INCOMPATIBLE_DRIVER)
+  | Using renderer 'GskGLRenderer' for surface 'GdkX11Toplevel'
+  | (vt017-proto:13655): Gtk-DEBUG: 13:49:01.785: snapshot symbolic icon as recolored node
+  | MESA: error: Failed to attach to x11 shm
+  | MESA: error: Failed to attach to x11 shm
+  | MESA: error: Failed to attach to x11 shm
+  | MESA: error: Failed to attach to x11 shm
+  | MESA: error: Failed to attach to x11 shm
+  | MESA: error: Failed to attach to x11 shm
+  | MESA: error: Failed to attach to x11 shm
+  | MESA: error: Failed to attach to x11 shm
+  | MESA: error: Failed to attach to x11 shm
+  | MESA: error: Failed to attach to x11 shm
+  | MESA: error: Failed to attach to x11 shm
+  | MESA: error: Failed to attach to x11 shm
+  | MESA: error: Failed to attach to x11 shm
+  | MESA: error: Failed to attach to x11 shm
+  | MESA: error: Failed to attach to x11 shm
+  | MESA: error: Failed to attach to x11 shm
+  | MESA: error: Failed to attach to x11 shm
+  | MESA: error: Failed to attach to x11 shm
+  | MESA: error: Failed to attach to x11 shm
+  | MESA: error: Failed to attach to x11 shm
+  | MESA: error: Failed to attach to x11 shm
+  | MESA: error: Failed to attach to x11 shm
+  | MESA: error: Failed to attach to x11 shm
+  | MESA: error: Failed to attach to x11 shm
+  | MESA: error: Failed to attach to x11 shm
+  | MESA: error: Failed to attach to x11 shm
+  | MESA: error: Failed to attach to x11 shm
+  | MESA: error: Failed to attach to x11 shm
+  | MESA: error: Failed to attach to x11 shm
+  | MESA: error: Failed to attach to x11 shm
+  | MESA: error: Failed to attach to x11 shm
+  | MESA: error: Failed to attach to x11 shm
+  | MESA: error: Failed to attach to x11 shm
+  | MESA: error: Failed to attach to x11 shm
+  | MESA: error: Failed to attach to x11 shm
+  | MESA: error: Failed to attach to x11 shm
+  | MESA: error: Failed to attach to x11 shm
+  | MESA: error: Failed to attach to x11 shm
+  | MESA: error: Failed to attach to x11 shm
+  | MESA: error: Failed to attach to x11 shm
+  | MESA: error: Failed to attach to x11 shm
+  | MESA: error: Failed to attach to x11 shm
+  | MESA: error: Failed to attach to x11 shm
+  | MESA: error: Failed to attach to x11 shm
+  | MESA: error: Failed to attach to x11 shm
+  | MESA: error: Failed to attach to x11 shm
+  | MESA: error: Failed to attach to x11 shm
+  | MESA: error: Failed to attach to x11 shm
+  | MESA: error: Failed to attach to x11 shm
+  | MESA: error: Failed to attach to x11 shm
+  | MESA: error: Failed to attach to x11 shm
+  | MESA: error: Failed to attach to x11 shm
+  | MESA: error: Failed to attach to x11 shm
+  | MESA: error: Failed to attach to x11 shm
+  | MESA: error: Failed to attach to x11 shm
+  | MESA: error: Failed to attach to x11 shm
+  | MESA: error: Failed to attach to x11 shm
+  | MESA: error: Failed to attach to x11 shm
+  | MESA: error: Failed to attach to x11 shm
+  | MESA: error: Failed to attach to x11 shm
+  | MESA: error: Failed to attach to x11 shm
+  | MESA: error: Failed to attach to x11 shm
+  | MESA: error: Failed to attach to x11 shm
+  | MESA: error: Failed to attach to x11 shm
+  | MESA: error: Failed to attach to x11 shm
+  | MESA: error: Failed to attach to x11 shm
+  | MESA: error: Failed to attach to x11 shm
+  | MESA: error: Failed to attach to x11 shm
+  | MESA: error: Failed to attach to x11 shm
+  | MESA: error: Failed to attach to x11 shm
+  | MESA: error: Failed to attach to x11 shm
+  | MESA: error: Failed to attach to x11 shm
+  | MESA: error: Failed to attach to x11 shm
+  | MESA: error: Failed to attach to x11 shm
+  | MESA: error: Failed to attach to x11 shm
+  | MESA: error: Failed to attach to x11 shm
+  | MESA: error: Failed to attach to x11 shm
+  | MESA: error: Failed to attach to x11 shm
+  | MESA: error: Failed to attach to x11 shm
+  | MESA: error: Failed to attach to x11 shm
+  | MESA: error: Failed to attach to x11 shm
+  | MESA: error: Failed to attach to x11 shm
+  | MESA: error: Failed to attach to x11 shm
+  | MESA: error: Failed to attach to x11 shm
+  | MESA: error: Failed to attach to x11 shm
+  | MESA: error: Failed to attach to x11 shm
+  | MESA: error: Failed to attach to x11 shm
+  | MESA: error: Failed to attach to x11 shm
+  | MESA: error: Failed to attach to x11 shm
+  | MESA: error: Failed to attach to x11 shm
+  | MESA: error: Failed to attach to x11 shm
+  | MESA: error: Failed to attach to x11 shm
+  | MESA: error: Failed to attach to x11 shm
+  | MESA: error: Failed to attach to x11 shm
+  | MESA: error: Failed to attach to x11 shm
+  | MESA: error: Failed to attach to x11 shm
+  | MESA: error: Failed to attach to x11 shm
+  | MESA: error: Failed to attach to x11 shm
+  | MESA: error: Failed to attach to x11 shm
+  | MESA: error: Failed to attach to x11 shm
+  | MESA: error: Failed to attach to x11 shm
+  | MESA: error: Failed to attach to x11 shm
+  | MESA: error: Failed to attach to x11 shm
+  | MESA: error: Failed to attach to x11 shm
+  | MESA: error: Failed to attach to x11 shm
+  | MESA: error: Failed to attach to x11 shm
+  | MESA: error: Failed to attach to x11 shm
+  | MESA: error: Failed to attach to x11 shm
+  | MESA: error: Failed to attach to x11 shm
+  | MESA: error: Failed to attach to x11 shm
+  | MESA: error: Failed to attach to x11 shm
+  | MESA: error: Failed to attach to x11 shm
+  | MESA: error: Failed to attach to x11 shm
+  | MESA: error: Failed to attach to x11 shm
+  | MESA: error: Failed to attach to x11 shm
+  | MESA: error: Failed to attach to x11 shm
+  | MESA: error: Failed to attach to x11 shm
+  | MESA: error: Failed to attach to x11 shm
+  | MESA: error: Failed to attach to x11 shm
+  | MESA: error: Failed to attach to x11 shm
+  | MESA: error: Failed to attach to x11 shm
+  | MESA: error: Failed to attach to x11 shm
+  | MESA: error: Failed to attach to x11 shm
+  | MESA: error: Failed to attach to x11 shm
+  | MESA: error: Failed to attach to x11 shm
+  | MESA: error: Failed to attach to x11 shm
+  | MESA: error: Failed to attach to x11 shm
+  | MESA: error: Failed to attach to x11 shm
+  | MESA: error: Failed to attach to x11 shm
+  | MESA: error: Failed to attach to x11 shm
+  | MESA: error: Failed to attach to x11 shm
+  | MESA: error: Failed to attach to x11 shm
+  | MESA: error: Failed to attach to x11 shm
+  | MESA: error: Failed to attach to x11 shm
+  | MESA: error: Failed to attach to x11 shm
+  | MESA: error: Failed to attach to x11 shm
+  | MESA: error: Failed to attach to x11 shm
+  | MESA: error: Failed to attach to x11 shm
+  | MESA: error: Failed to attach to x11 shm
+  | MESA: error: Failed to attach to x11 shm
+  | MESA: error: Failed to attach to x11 shm
+  | MESA: error: Failed to attach to x11 shm
+  | MESA: error: Failed to attach to x11 shm
+  | MESA: error: Failed to attach to x11 shm
+  | MESA: error: Failed to attach to x11 shm
+  | MESA: error: Failed to attach to x11 shm
+  | MESA: error: Failed to attach to x11 shm
+  | MESA: error: Failed to attach to x11 shm
+--- result-5
+  | python: /usr/local/bin/python3; mode m1; program trial; environment VT017_ONLY=none G_MESSAGES_DEBUG=all GSK_DEBUG=renderer
+  | program: /tmp/vt017-bin/vt017-proto bc286c7dad477e81a4f22edd31a9f5ff2477aed13f67ac464303250af4017e20
+  | t-vt017.py status 0
+

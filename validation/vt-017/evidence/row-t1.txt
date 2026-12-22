@@ -1,407 +1,407 @@
 Row T-1: the test through AT-SPI, five runs with the final package, each from the recorded state
 
-=== vt017-g-operate-p-b1-1
+=== vt017-g-t1f1-1
 --- result-2
-  | 00:02:55 started /usr/local/bin/vt017-proto, process 16616, environment []
-  | 00:02:56 the window is in the tree after 0.6 s
-  | 00:02:59 ok: the text field is in the tree
-  | 00:02:59 ok: every control is in the tree
-  | 00:02:59 ok: the status line reads 'Ready'
-  | 00:02:59 ok: the text field is empty
-  | 00:02:59 ok: the check box is not checked
-  | 00:02:59 ok: the data directory has no file
-  | 00:02:59 ok: the text field holds the text that was set
-  | 00:02:59 ok: the toggle button of the drop-down offers actions ['click']
-  | 00:02:59 performed 'click' of the toggle button of the drop-down
-  | 00:02:59 ok: the list is open
-  | 00:02:59 ok: the list is in the tree
-  | 00:02:59 ok: Selection.selectChild(1) returned true
-  | 00:02:59 ok: the second item is selected
-  | 00:02:59 ok: the list box offers ['default.activate']
-  | 00:02:59 ok: the list box of the open list (activates the selected item) offers actions ['default.activate']
-  | 00:02:59 performed 'default.activate' of the list box of the open list (activates the selected item)
-  | 00:02:59 ok: the list is closed
-  | 00:03:00 ok: the drop-down shows the second entry
-  | 00:03:00 ok: Save offers actions ['click']
-  | 00:03:00 performed 'click' of Save
-  | 00:03:00 ok: the status line reads 'Saved 35 bytes to note-2.txt'
-  | 00:03:00 ok: the file note-2.txt holds the text exactly (35 bytes)
-  | 00:03:00 ok: no other file is in the data directory
-  | 00:03:00 ok: Clear offers actions ['click']
-  | 00:03:00 performed 'click' of Clear
-  | 00:03:00 ok: the dialog is in the tree
-  | 00:03:00 ok: the dialog asks 'Clear the text?'
-  | 00:03:00 ok: Cancel of the dialog offers actions ['click']
-  | 00:03:00 performed 'click' of Cancel of the dialog
-  | 00:03:01 ok: the dialog is gone
-  | 00:03:01 ok: after Cancel the text field still holds the text
-  | 00:03:01 ok: Clear offers actions ['click']
-  | 00:03:01 performed 'click' of Clear
-  | 00:03:01 ok: the dialog is in the tree
-  | 00:03:01 ok: Clear of the dialog offers actions ['click']
-  | 00:03:01 performed 'click' of Clear of the dialog
-  | 00:03:02 ok: the dialog is gone
-  | 00:03:02 ok: the text field is empty
-  | 00:03:02 ok: the status line is unchanged (the message of Clear is an announcement)
-  | 00:03:02 ok: the saved file is unchanged
-  | 00:03:02 STOP of the rule of T-1: the check box offers no action (nActions 0)
-  | 00:03:02 step outside the rule of T-1: the focus to the check box through AT-SPI, then the key Space from the keyboard of the rig
-  | 00:03:02 ok: the text field holds the text again
-  | 00:03:02 interfaces of the check box: ['Accessible', 'Action', 'Component']
-  | 00:03:02 Component.grabFocus() of the check box raised Error: atspi_error:  (1)
-  | 00:03:02 the focus did not reach the check box through AT-SPI; states: checkable, focusable, sensitive, showing, visible
-  | 00:03:02 Component.grabFocus() of the text field raised Error: atspi_error:  (1)
-  | 00:03:02 Component.grabFocus() of the save raised Error: atspi_error:  (1)
-  | 00:03:02 the focus is moved with the keys Shift+Tab of the keyboard of the rig
-  | 00:03:03 key pressed by the host: shifttab
-  | 00:03:07 key pressed by the host: shifttab
-  | 00:03:09 key pressed by the host: shifttab
-  | 00:03:11 key pressed by the host: shifttab
-  | 00:03:11 the check box has the focus after 4 presses of Shift+Tab
-  | 00:03:11 ok: the check box has the focus
-  | 00:03:13 key pressed by the host: spc
-  | 00:03:13 ok: the check box is checked
-  | 00:03:13 ok: Save (the second save, with the check box checked) offers actions ['click']
-  | 00:03:13 performed 'click' of Save (the second save, with the check box checked)
-  | 00:03:13 ok: the file holds the text twice
-  | 00:03:13 ok: the file note-2.txt holds the text twice (70 bytes)
-  | 00:03:13 ok: no other file is in the data directory
-  | 00:03:13 message of the program: (process:16616): Gtk-WARNING **: 00:02:55.952: Locale not supported by C library.
-  | 00:03:13 message of the program: 	Using the fallback 'C' locale.
-  | 00:03:13 message of the program: (vt017-proto:16616): IBUS-WARNING **: 00:02:56.080: Failed to mkdir /home/tester/.rig/out/scratch/config/ibus/bus: No such file or directory
-  | 00:03:13 ok: the program wrote no message that makes it unusable (3 other messages are recorded)
-  | 00:03:13 the program ended with status -15
-  | 00:03:13 orca ended with status None
+  | 12:23:33 started /usr/local/bin/vt017-proto, process 14745, environment []
+  | 12:23:34 the window is in the tree after 0.6 s
+  | 12:23:37 ok: the text field is in the tree
+  | 12:23:37 ok: every control is in the tree
+  | 12:23:37 ok: the status line reads 'Ready'
+  | 12:23:37 ok: the text field is empty
+  | 12:23:37 ok: the check box is not checked
+  | 12:23:37 ok: the data directory has no file
+  | 12:23:37 ok: the text field holds the text that was set
+  | 12:23:37 ok: the toggle button of the drop-down offers actions ['click']
+  | 12:23:37 performed 'click' of the toggle button of the drop-down
+  | 12:23:37 ok: the list is open
+  | 12:23:37 ok: the list is in the tree
+  | 12:23:37 ok: Selection.selectChild(1) returned true
+  | 12:23:37 ok: the second item is selected
+  | 12:23:37 ok: the list box offers ['default.activate']
+  | 12:23:37 ok: the list box of the open list (activates the selected item) offers actions ['default.activate']
+  | 12:23:37 performed 'default.activate' of the list box of the open list (activates the selected item)
+  | 12:23:37 ok: the list is closed
+  | 12:23:37 ok: the drop-down shows the second entry
+  | 12:23:37 ok: Save offers actions ['click']
+  | 12:23:37 performed 'click' of Save
+  | 12:23:37 ok: the status line reads 'Saved 35 bytes to note-2.txt'
+  | 12:23:37 ok: the file note-2.txt holds the text exactly (35 bytes)
+  | 12:23:37 ok: no other file is in the data directory
+  | 12:23:37 ok: Clear offers actions ['click']
+  | 12:23:37 performed 'click' of Clear
+  | 12:23:38 ok: the dialog is in the tree
+  | 12:23:38 ok: the dialog asks 'Clear the text?'
+  | 12:23:38 ok: Cancel of the dialog offers actions ['click']
+  | 12:23:38 performed 'click' of Cancel of the dialog
+  | 12:23:38 ok: the dialog is gone
+  | 12:23:38 ok: after Cancel the text field still holds the text
+  | 12:23:38 ok: Clear offers actions ['click']
+  | 12:23:38 performed 'click' of Clear
+  | 12:23:39 ok: the dialog is in the tree
+  | 12:23:39 ok: Clear of the dialog offers actions ['click']
+  | 12:23:39 performed 'click' of Clear of the dialog
+  | 12:23:39 ok: the dialog is gone
+  | 12:23:39 ok: the text field is empty
+  | 12:23:39 ok: the status line is unchanged (the message of Clear is an announcement)
+  | 12:23:39 ok: the saved file is unchanged
+  | 12:23:39 STOP of the rule of T-1: the check box offers no action (nActions 0)
+  | 12:23:39 step outside the rule of T-1: the focus to the check box through AT-SPI, then the key Space from the keyboard of the rig
+  | 12:23:39 ok: the text field holds the text again
+  | 12:23:39 interfaces of the check box: ['Accessible', 'Action', 'Component']
+  | 12:23:39 Component.grabFocus() of the check box raised Error: atspi_error:  (1)
+  | 12:23:39 the focus did not reach the check box through AT-SPI; states: checkable, focusable, sensitive, showing, visible
+  | 12:23:39 Component.grabFocus() of the text field raised Error: atspi_error:  (1)
+  | 12:23:39 Component.grabFocus() of the save raised Error: atspi_error:  (1)
+  | 12:23:39 the focus is moved with the keys Shift+Tab of the keyboard of the rig
+  | 12:23:41 key pressed by the host: shifttab
+  | 12:23:43 key pressed by the host: shifttab
+  | 12:23:45 key pressed by the host: shifttab
+  | 12:23:47 key pressed by the host: shifttab
+  | 12:23:48 the check box has the focus after 4 presses of Shift+Tab
+  | 12:23:48 ok: the check box has the focus
+  | 12:23:49 key pressed by the host: spc
+  | 12:23:49 ok: the check box is checked
+  | 12:23:49 ok: Save (the second save, with the check box checked) offers actions ['click']
+  | 12:23:49 performed 'click' of Save (the second save, with the check box checked)
+  | 12:23:49 ok: the file holds the text twice
+  | 12:23:49 ok: the file note-2.txt holds the text twice (70 bytes)
+  | 12:23:49 ok: no other file is in the data directory
+  | 12:23:49 message of the program: (process:14745): Gtk-WARNING **: 12:23:33.627: Locale not supported by C library.
+  | 12:23:49 message of the program: 	Using the fallback 'C' locale.
+  | 12:23:49 message of the program: (vt017-proto:14745): IBUS-WARNING **: 12:23:33.760: Failed to mkdir /home/tester/.rig/out/scratch/config/ibus/bus: No such file or directory
+  | 12:23:49 ok: the program wrote no message that makes it unusable (3 other messages are recorded)
+  | 12:23:49 the program ended with status -15
+  | 12:23:49 orca ended with status None
 --- result-3
-  | (process:16616): Gtk-WARNING **: 00:02:55.952: Locale not supported by C library.
+  | (process:14745): Gtk-WARNING **: 12:23:33.627: Locale not supported by C library.
   | 	Using the fallback 'C' locale.
-  | (vt017-proto:16616): IBUS-WARNING **: 00:02:56.080: Failed to mkdir /home/tester/.rig/out/scratch/config/ibus/bus: No such file or directory
+  | (vt017-proto:14745): IBUS-WARNING **: 12:23:33.760: Failed to mkdir /home/tester/.rig/out/scratch/config/ibus/bus: No such file or directory
 --- result-5
   | python: /usr/local/bin/python3; mode operate; program package; environment
-  | program: /usr/local/bin/vt017-proto 4c68e14bfd2b3e36072e2a8834b1e89bc94960b1f8991472b490ff2a10e96a85
+  | program: /usr/local/bin/vt017-proto e0504cd36ac30483dc479f99c464f8e94a29547e4678249c270a23efe2abf495
   | t-vt017.py status 1
 
-=== vt017-g-operate-p-b2-1
+=== vt017-g-t1f2-1
 --- result-2
-  | 00:04:47 started /usr/local/bin/vt017-proto, process 51840, environment []
-  | 00:04:48 the window is in the tree after 0.6 s
-  | 00:04:51 ok: the text field is in the tree
-  | 00:04:51 ok: every control is in the tree
-  | 00:04:51 ok: the status line reads 'Ready'
-  | 00:04:51 ok: the text field is empty
-  | 00:04:51 ok: the check box is not checked
-  | 00:04:51 ok: the data directory has no file
-  | 00:04:51 ok: the text field holds the text that was set
-  | 00:04:51 ok: the toggle button of the drop-down offers actions ['click']
-  | 00:04:51 performed 'click' of the toggle button of the drop-down
-  | 00:04:51 ok: the list is open
-  | 00:04:51 ok: the list is in the tree
-  | 00:04:51 ok: Selection.selectChild(1) returned true
-  | 00:04:51 ok: the second item is selected
-  | 00:04:51 ok: the list box offers ['default.activate']
-  | 00:04:51 ok: the list box of the open list (activates the selected item) offers actions ['default.activate']
-  | 00:04:51 performed 'default.activate' of the list box of the open list (activates the selected item)
-  | 00:04:51 ok: the list is closed
-  | 00:04:51 ok: the drop-down shows the second entry
-  | 00:04:51 ok: Save offers actions ['click']
-  | 00:04:51 performed 'click' of Save
-  | 00:04:52 ok: the status line reads 'Saved 35 bytes to note-2.txt'
-  | 00:04:52 ok: the file note-2.txt holds the text exactly (35 bytes)
-  | 00:04:52 ok: no other file is in the data directory
-  | 00:04:52 ok: Clear offers actions ['click']
-  | 00:04:52 performed 'click' of Clear
-  | 00:04:52 ok: the dialog is in the tree
-  | 00:04:52 ok: the dialog asks 'Clear the text?'
-  | 00:04:52 ok: Cancel of the dialog offers actions ['click']
-  | 00:04:52 performed 'click' of Cancel of the dialog
-  | 00:04:53 ok: the dialog is gone
-  | 00:04:53 ok: after Cancel the text field still holds the text
-  | 00:04:53 ok: Clear offers actions ['click']
-  | 00:04:53 performed 'click' of Clear
-  | 00:04:53 ok: the dialog is in the tree
-  | 00:04:53 ok: Clear of the dialog offers actions ['click']
-  | 00:04:53 performed 'click' of Clear of the dialog
-  | 00:04:53 ok: the dialog is gone
-  | 00:04:53 ok: the text field is empty
-  | 00:04:53 ok: the status line is unchanged (the message of Clear is an announcement)
-  | 00:04:53 ok: the saved file is unchanged
-  | 00:04:53 STOP of the rule of T-1: the check box offers no action (nActions 0)
-  | 00:04:53 step outside the rule of T-1: the focus to the check box through AT-SPI, then the key Space from the keyboard of the rig
-  | 00:04:53 ok: the text field holds the text again
-  | 00:04:53 interfaces of the check box: ['Accessible', 'Action', 'Component']
-  | 00:04:53 Component.grabFocus() of the check box raised Error: atspi_error:  (1)
-  | 00:04:53 the focus did not reach the check box through AT-SPI; states: checkable, focusable, sensitive, showing, visible
-  | 00:04:53 Component.grabFocus() of the text field raised Error: atspi_error:  (1)
-  | 00:04:53 Component.grabFocus() of the save raised Error: atspi_error:  (1)
-  | 00:04:53 the focus is moved with the keys Shift+Tab of the keyboard of the rig
-  | 00:04:55 key pressed by the host: shifttab
-  | 00:04:57 key pressed by the host: shifttab
-  | 00:04:59 key pressed by the host: shifttab
-  | 00:05:02 key pressed by the host: shifttab
-  | 00:05:02 the check box has the focus after 4 presses of Shift+Tab
-  | 00:05:02 ok: the check box has the focus
-  | 00:05:04 key pressed by the host: spc
-  | 00:05:04 ok: the check box is checked
-  | 00:05:04 ok: Save (the second save, with the check box checked) offers actions ['click']
-  | 00:05:04 performed 'click' of Save (the second save, with the check box checked)
-  | 00:05:04 ok: the file holds the text twice
-  | 00:05:04 ok: the file note-2.txt holds the text twice (70 bytes)
-  | 00:05:04 ok: no other file is in the data directory
-  | 00:05:04 message of the program: (process:51840): Gtk-WARNING **: 00:04:47.933: Locale not supported by C library.
-  | 00:05:04 message of the program: 	Using the fallback 'C' locale.
-  | 00:05:04 message of the program: (vt017-proto:51840): IBUS-WARNING **: 00:04:48.067: Failed to mkdir /home/tester/.rig/out/scratch/config/ibus/bus: No such file or directory
-  | 00:05:04 ok: the program wrote no message that makes it unusable (3 other messages are recorded)
-  | 00:05:04 the program ended with status -15
-  | 00:05:04 orca ended with status None
+  | 12:25:59 started /usr/local/bin/vt017-proto, process 45650, environment []
+  | 12:26:00 the window is in the tree after 0.6 s
+  | 12:26:03 ok: the text field is in the tree
+  | 12:26:03 ok: every control is in the tree
+  | 12:26:03 ok: the status line reads 'Ready'
+  | 12:26:03 ok: the text field is empty
+  | 12:26:03 ok: the check box is not checked
+  | 12:26:03 ok: the data directory has no file
+  | 12:26:03 ok: the text field holds the text that was set
+  | 12:26:03 ok: the toggle button of the drop-down offers actions ['click']
+  | 12:26:03 performed 'click' of the toggle button of the drop-down
+  | 12:26:03 ok: the list is open
+  | 12:26:03 ok: the list is in the tree
+  | 12:26:03 ok: Selection.selectChild(1) returned true
+  | 12:26:03 ok: the second item is selected
+  | 12:26:03 ok: the list box offers ['default.activate']
+  | 12:26:03 ok: the list box of the open list (activates the selected item) offers actions ['default.activate']
+  | 12:26:03 performed 'default.activate' of the list box of the open list (activates the selected item)
+  | 12:26:03 ok: the list is closed
+  | 12:26:03 ok: the drop-down shows the second entry
+  | 12:26:03 ok: Save offers actions ['click']
+  | 12:26:03 performed 'click' of Save
+  | 12:26:04 ok: the status line reads 'Saved 35 bytes to note-2.txt'
+  | 12:26:04 ok: the file note-2.txt holds the text exactly (35 bytes)
+  | 12:26:04 ok: no other file is in the data directory
+  | 12:26:04 ok: Clear offers actions ['click']
+  | 12:26:04 performed 'click' of Clear
+  | 12:26:04 ok: the dialog is in the tree
+  | 12:26:04 ok: the dialog asks 'Clear the text?'
+  | 12:26:04 ok: Cancel of the dialog offers actions ['click']
+  | 12:26:04 performed 'click' of Cancel of the dialog
+  | 12:26:04 ok: the dialog is gone
+  | 12:26:04 ok: after Cancel the text field still holds the text
+  | 12:26:04 ok: Clear offers actions ['click']
+  | 12:26:04 performed 'click' of Clear
+  | 12:26:05 ok: the dialog is in the tree
+  | 12:26:05 ok: Clear of the dialog offers actions ['click']
+  | 12:26:05 performed 'click' of Clear of the dialog
+  | 12:26:05 ok: the dialog is gone
+  | 12:26:05 ok: the text field is empty
+  | 12:26:05 ok: the status line is unchanged (the message of Clear is an announcement)
+  | 12:26:05 ok: the saved file is unchanged
+  | 12:26:05 STOP of the rule of T-1: the check box offers no action (nActions 0)
+  | 12:26:05 step outside the rule of T-1: the focus to the check box through AT-SPI, then the key Space from the keyboard of the rig
+  | 12:26:05 ok: the text field holds the text again
+  | 12:26:05 interfaces of the check box: ['Accessible', 'Action', 'Component']
+  | 12:26:05 Component.grabFocus() of the check box raised Error: atspi_error:  (1)
+  | 12:26:05 the focus did not reach the check box through AT-SPI; states: checkable, focusable, sensitive, showing, visible
+  | 12:26:05 Component.grabFocus() of the text field raised Error: atspi_error:  (1)
+  | 12:26:05 Component.grabFocus() of the save raised Error: atspi_error:  (1)
+  | 12:26:05 the focus is moved with the keys Shift+Tab of the keyboard of the rig
+  | 12:26:07 key pressed by the host: shifttab
+  | 12:26:08 key pressed by the host: shifttab
+  | 12:26:10 key pressed by the host: shifttab
+  | 12:26:13 key pressed by the host: shifttab
+  | 12:26:13 the check box has the focus after 4 presses of Shift+Tab
+  | 12:26:13 ok: the check box has the focus
+  | 12:26:15 key pressed by the host: spc
+  | 12:26:15 ok: the check box is checked
+  | 12:26:15 ok: Save (the second save, with the check box checked) offers actions ['click']
+  | 12:26:15 performed 'click' of Save (the second save, with the check box checked)
+  | 12:26:15 ok: the file holds the text twice
+  | 12:26:15 ok: the file note-2.txt holds the text twice (70 bytes)
+  | 12:26:15 ok: no other file is in the data directory
+  | 12:26:15 message of the program: (process:45650): Gtk-WARNING **: 12:25:59.712: Locale not supported by C library.
+  | 12:26:15 message of the program: 	Using the fallback 'C' locale.
+  | 12:26:15 message of the program: (vt017-proto:45650): IBUS-WARNING **: 12:25:59.860: Failed to mkdir /home/tester/.rig/out/scratch/config/ibus/bus: No such file or directory
+  | 12:26:15 ok: the program wrote no message that makes it unusable (3 other messages are recorded)
+  | 12:26:15 the program ended with status -15
+  | 12:26:15 orca ended with status None
 --- result-3
-  | (process:51840): Gtk-WARNING **: 00:04:47.933: Locale not supported by C library.
+  | (process:45650): Gtk-WARNING **: 12:25:59.712: Locale not supported by C library.
   | 	Using the fallback 'C' locale.
-  | (vt017-proto:51840): IBUS-WARNING **: 00:04:48.067: Failed to mkdir /home/tester/.rig/out/scratch/config/ibus/bus: No such file or directory
+  | (vt017-proto:45650): IBUS-WARNING **: 12:25:59.860: Failed to mkdir /home/tester/.rig/out/scratch/config/ibus/bus: No such file or directory
 --- result-5
   | python: /usr/local/bin/python3; mode operate; program package; environment
-  | program: /usr/local/bin/vt017-proto 4c68e14bfd2b3e36072e2a8834b1e89bc94960b1f8991472b490ff2a10e96a85
+  | program: /usr/local/bin/vt017-proto e0504cd36ac30483dc479f99c464f8e94a29547e4678249c270a23efe2abf495
   | t-vt017.py status 1
 
-=== vt017-g-operate-p-b3-1
+=== vt017-g-t1f3-1
 --- result-2
-  | 00:06:43 started /usr/local/bin/vt017-proto, process 81529, environment []
-  | 00:06:43 the window is in the tree after 0.6 s
-  | 00:06:46 ok: the text field is in the tree
-  | 00:06:46 ok: every control is in the tree
-  | 00:06:46 ok: the status line reads 'Ready'
-  | 00:06:46 ok: the text field is empty
-  | 00:06:46 ok: the check box is not checked
-  | 00:06:46 ok: the data directory has no file
-  | 00:06:46 ok: the text field holds the text that was set
-  | 00:06:46 ok: the toggle button of the drop-down offers actions ['click']
-  | 00:06:46 performed 'click' of the toggle button of the drop-down
-  | 00:06:47 ok: the list is open
-  | 00:06:47 ok: the list is in the tree
-  | 00:06:47 ok: Selection.selectChild(1) returned true
-  | 00:06:47 ok: the second item is selected
-  | 00:06:47 ok: the list box offers ['default.activate']
-  | 00:06:47 ok: the list box of the open list (activates the selected item) offers actions ['default.activate']
-  | 00:06:47 performed 'default.activate' of the list box of the open list (activates the selected item)
-  | 00:06:47 ok: the list is closed
-  | 00:06:47 ok: the drop-down shows the second entry
-  | 00:06:47 ok: Save offers actions ['click']
-  | 00:06:47 performed 'click' of Save
-  | 00:06:47 ok: the status line reads 'Saved 35 bytes to note-2.txt'
-  | 00:06:47 ok: the file note-2.txt holds the text exactly (35 bytes)
-  | 00:06:47 ok: no other file is in the data directory
-  | 00:06:47 ok: Clear offers actions ['click']
-  | 00:06:47 performed 'click' of Clear
-  | 00:06:48 ok: the dialog is in the tree
-  | 00:06:48 ok: the dialog asks 'Clear the text?'
-  | 00:06:48 ok: Cancel of the dialog offers actions ['click']
-  | 00:06:48 performed 'click' of Cancel of the dialog
-  | 00:06:48 ok: the dialog is gone
-  | 00:06:48 ok: after Cancel the text field still holds the text
-  | 00:06:48 ok: Clear offers actions ['click']
-  | 00:06:48 performed 'click' of Clear
-  | 00:06:48 ok: the dialog is in the tree
-  | 00:06:48 ok: Clear of the dialog offers actions ['click']
-  | 00:06:48 performed 'click' of Clear of the dialog
-  | 00:06:49 ok: the dialog is gone
-  | 00:06:49 ok: the text field is empty
-  | 00:06:49 ok: the status line is unchanged (the message of Clear is an announcement)
-  | 00:06:49 ok: the saved file is unchanged
-  | 00:06:49 STOP of the rule of T-1: the check box offers no action (nActions 0)
-  | 00:06:49 step outside the rule of T-1: the focus to the check box through AT-SPI, then the key Space from the keyboard of the rig
-  | 00:06:49 ok: the text field holds the text again
-  | 00:06:49 interfaces of the check box: ['Accessible', 'Action', 'Component']
-  | 00:06:49 Component.grabFocus() of the check box raised Error: atspi_error:  (1)
-  | 00:06:49 the focus did not reach the check box through AT-SPI; states: checkable, focusable, sensitive, showing, visible
-  | 00:06:49 Component.grabFocus() of the text field raised Error: atspi_error:  (1)
-  | 00:06:49 Component.grabFocus() of the save raised Error: atspi_error:  (1)
-  | 00:06:49 the focus is moved with the keys Shift+Tab of the keyboard of the rig
-  | 00:06:51 key pressed by the host: shifttab
-  | 00:06:53 key pressed by the host: shifttab
-  | 00:06:55 key pressed by the host: shifttab
-  | 00:06:57 key pressed by the host: shifttab
-  | 00:06:58 the check box has the focus after 4 presses of Shift+Tab
-  | 00:06:58 ok: the check box has the focus
-  | 00:06:59 key pressed by the host: spc
-  | 00:06:59 ok: the check box is checked
-  | 00:06:59 ok: Save (the second save, with the check box checked) offers actions ['click']
-  | 00:06:59 performed 'click' of Save (the second save, with the check box checked)
-  | 00:07:00 ok: the file holds the text twice
-  | 00:07:00 ok: the file note-2.txt holds the text twice (70 bytes)
-  | 00:07:00 ok: no other file is in the data directory
-  | 00:07:00 message of the program: (process:81529): Gtk-WARNING **: 00:06:43.355: Locale not supported by C library.
-  | 00:07:00 message of the program: 	Using the fallback 'C' locale.
-  | 00:07:00 message of the program: (vt017-proto:81529): IBUS-WARNING **: 00:06:43.556: Failed to mkdir /home/tester/.rig/out/scratch/config/ibus/bus: No such file or directory
-  | 00:07:00 ok: the program wrote no message that makes it unusable (3 other messages are recorded)
-  | 00:07:00 the program ended with status -15
-  | 00:07:00 orca ended with status None
+  | 12:29:41 started /usr/local/bin/vt017-proto, process 29808, environment []
+  | 12:29:42 the window is in the tree after 0.6 s
+  | 12:29:45 ok: the text field is in the tree
+  | 12:29:45 ok: every control is in the tree
+  | 12:29:45 ok: the status line reads 'Ready'
+  | 12:29:45 ok: the text field is empty
+  | 12:29:45 ok: the check box is not checked
+  | 12:29:45 ok: the data directory has no file
+  | 12:29:45 ok: the text field holds the text that was set
+  | 12:29:45 ok: the toggle button of the drop-down offers actions ['click']
+  | 12:29:45 performed 'click' of the toggle button of the drop-down
+  | 12:29:45 ok: the list is open
+  | 12:29:45 ok: the list is in the tree
+  | 12:29:45 ok: Selection.selectChild(1) returned true
+  | 12:29:45 ok: the second item is selected
+  | 12:29:45 ok: the list box offers ['default.activate']
+  | 12:29:45 ok: the list box of the open list (activates the selected item) offers actions ['default.activate']
+  | 12:29:45 performed 'default.activate' of the list box of the open list (activates the selected item)
+  | 12:29:45 ok: the list is closed
+  | 12:29:45 ok: the drop-down shows the second entry
+  | 12:29:45 ok: Save offers actions ['click']
+  | 12:29:45 performed 'click' of Save
+  | 12:29:45 ok: the status line reads 'Saved 35 bytes to note-2.txt'
+  | 12:29:45 ok: the file note-2.txt holds the text exactly (35 bytes)
+  | 12:29:45 ok: no other file is in the data directory
+  | 12:29:45 ok: Clear offers actions ['click']
+  | 12:29:45 performed 'click' of Clear
+  | 12:29:46 ok: the dialog is in the tree
+  | 12:29:46 ok: the dialog asks 'Clear the text?'
+  | 12:29:46 ok: Cancel of the dialog offers actions ['click']
+  | 12:29:46 performed 'click' of Cancel of the dialog
+  | 12:29:46 ok: the dialog is gone
+  | 12:29:46 ok: after Cancel the text field still holds the text
+  | 12:29:46 ok: Clear offers actions ['click']
+  | 12:29:46 performed 'click' of Clear
+  | 12:29:46 ok: the dialog is in the tree
+  | 12:29:46 ok: Clear of the dialog offers actions ['click']
+  | 12:29:46 performed 'click' of Clear of the dialog
+  | 12:29:47 ok: the dialog is gone
+  | 12:29:47 ok: the text field is empty
+  | 12:29:47 ok: the status line is unchanged (the message of Clear is an announcement)
+  | 12:29:47 ok: the saved file is unchanged
+  | 12:29:47 STOP of the rule of T-1: the check box offers no action (nActions 0)
+  | 12:29:47 step outside the rule of T-1: the focus to the check box through AT-SPI, then the key Space from the keyboard of the rig
+  | 12:29:47 ok: the text field holds the text again
+  | 12:29:47 interfaces of the check box: ['Accessible', 'Action', 'Component']
+  | 12:29:47 Component.grabFocus() of the check box raised Error: atspi_error:  (1)
+  | 12:29:47 the focus did not reach the check box through AT-SPI; states: checkable, focusable, sensitive, showing, visible
+  | 12:29:47 Component.grabFocus() of the text field raised Error: atspi_error:  (1)
+  | 12:29:47 Component.grabFocus() of the save raised Error: atspi_error:  (1)
+  | 12:29:47 the focus is moved with the keys Shift+Tab of the keyboard of the rig
+  | 12:29:49 key pressed by the host: shifttab
+  | 12:29:51 key pressed by the host: shifttab
+  | 12:29:53 key pressed by the host: shifttab
+  | 12:29:55 key pressed by the host: shifttab
+  | 12:29:55 the check box has the focus after 4 presses of Shift+Tab
+  | 12:29:55 ok: the check box has the focus
+  | 12:29:57 key pressed by the host: spc
+  | 12:29:57 ok: the check box is checked
+  | 12:29:57 ok: Save (the second save, with the check box checked) offers actions ['click']
+  | 12:29:57 performed 'click' of Save (the second save, with the check box checked)
+  | 12:29:57 ok: the file holds the text twice
+  | 12:29:57 ok: the file note-2.txt holds the text twice (70 bytes)
+  | 12:29:57 ok: no other file is in the data directory
+  | 12:29:57 message of the program: (process:29808): Gtk-WARNING **: 12:29:41.530: Locale not supported by C library.
+  | 12:29:57 message of the program: 	Using the fallback 'C' locale.
+  | 12:29:57 message of the program: (vt017-proto:29808): IBUS-WARNING **: 12:29:41.645: Failed to mkdir /home/tester/.rig/out/scratch/config/ibus/bus: No such file or directory
+  | 12:29:57 ok: the program wrote no message that makes it unusable (3 other messages are recorded)
+  | 12:29:57 the program ended with status -15
+  | 12:29:57 orca ended with status None
 --- result-3
-  | (process:81529): Gtk-WARNING **: 00:06:43.355: Locale not supported by C library.
+  | (process:29808): Gtk-WARNING **: 12:29:41.530: Locale not supported by C library.
   | 	Using the fallback 'C' locale.
-  | (vt017-proto:81529): IBUS-WARNING **: 00:06:43.556: Failed to mkdir /home/tester/.rig/out/scratch/config/ibus/bus: No such file or directory
+  | (vt017-proto:29808): IBUS-WARNING **: 12:29:41.645: Failed to mkdir /home/tester/.rig/out/scratch/config/ibus/bus: No such file or directory
 --- result-5
   | python: /usr/local/bin/python3; mode operate; program package; environment
-  | program: /usr/local/bin/vt017-proto 4c68e14bfd2b3e36072e2a8834b1e89bc94960b1f8991472b490ff2a10e96a85
+  | program: /usr/local/bin/vt017-proto e0504cd36ac30483dc479f99c464f8e94a29547e4678249c270a23efe2abf495
   | t-vt017.py status 1
 
-=== vt017-g-operate-p-b4-1
+=== vt017-g-t1f4-1
 --- result-2
-  | 00:10:00 started /usr/local/bin/vt017-proto, process 91931, environment []
-  | 00:10:00 the window is in the tree after 0.6 s
-  | 00:10:03 ok: the text field is in the tree
-  | 00:10:04 ok: every control is in the tree
-  | 00:10:04 ok: the status line reads 'Ready'
-  | 00:10:04 ok: the text field is empty
-  | 00:10:04 ok: the check box is not checked
-  | 00:10:04 ok: the data directory has no file
-  | 00:10:04 ok: the text field holds the text that was set
-  | 00:10:04 ok: the toggle button of the drop-down offers actions ['click']
-  | 00:10:04 performed 'click' of the toggle button of the drop-down
-  | 00:10:04 ok: the list is open
-  | 00:10:04 ok: the list is in the tree
-  | 00:10:04 ok: Selection.selectChild(1) returned true
-  | 00:10:04 ok: the second item is selected
-  | 00:10:04 ok: the list box offers ['default.activate']
-  | 00:10:04 ok: the list box of the open list (activates the selected item) offers actions ['default.activate']
-  | 00:10:04 performed 'default.activate' of the list box of the open list (activates the selected item)
-  | 00:10:04 ok: the list is closed
-  | 00:10:04 ok: the drop-down shows the second entry
-  | 00:10:04 ok: Save offers actions ['click']
-  | 00:10:04 performed 'click' of Save
-  | 00:10:04 ok: the status line reads 'Saved 35 bytes to note-2.txt'
-  | 00:10:04 ok: the file note-2.txt holds the text exactly (35 bytes)
-  | 00:10:04 ok: no other file is in the data directory
-  | 00:10:04 ok: Clear offers actions ['click']
-  | 00:10:04 performed 'click' of Clear
-  | 00:10:05 ok: the dialog is in the tree
-  | 00:10:05 ok: the dialog asks 'Clear the text?'
-  | 00:10:05 ok: Cancel of the dialog offers actions ['click']
-  | 00:10:05 performed 'click' of Cancel of the dialog
-  | 00:10:05 ok: the dialog is gone
-  | 00:10:05 ok: after Cancel the text field still holds the text
-  | 00:10:05 ok: Clear offers actions ['click']
-  | 00:10:05 performed 'click' of Clear
-  | 00:10:05 ok: the dialog is in the tree
-  | 00:10:05 ok: Clear of the dialog offers actions ['click']
-  | 00:10:05 performed 'click' of Clear of the dialog
-  | 00:10:06 ok: the dialog is gone
-  | 00:10:06 ok: the text field is empty
-  | 00:10:06 ok: the status line is unchanged (the message of Clear is an announcement)
-  | 00:10:06 ok: the saved file is unchanged
-  | 00:10:06 STOP of the rule of T-1: the check box offers no action (nActions 0)
-  | 00:10:06 step outside the rule of T-1: the focus to the check box through AT-SPI, then the key Space from the keyboard of the rig
-  | 00:10:06 ok: the text field holds the text again
-  | 00:10:06 interfaces of the check box: ['Accessible', 'Action', 'Component']
-  | 00:10:06 Component.grabFocus() of the check box raised Error: atspi_error:  (1)
-  | 00:10:06 the focus did not reach the check box through AT-SPI; states: checkable, focusable, sensitive, showing, visible
-  | 00:10:06 Component.grabFocus() of the text field raised Error: atspi_error:  (1)
-  | 00:10:06 Component.grabFocus() of the save raised Error: atspi_error:  (1)
-  | 00:10:06 the focus is moved with the keys Shift+Tab of the keyboard of the rig
-  | 00:10:07 key pressed by the host: shifttab
-  | 00:10:10 key pressed by the host: shifttab
-  | 00:10:12 key pressed by the host: shifttab
-  | 00:10:14 key pressed by the host: shifttab
-  | 00:10:14 the check box has the focus after 4 presses of Shift+Tab
-  | 00:10:14 ok: the check box has the focus
-  | 00:10:16 key pressed by the host: spc
-  | 00:10:16 ok: the check box is checked
-  | 00:10:16 ok: Save (the second save, with the check box checked) offers actions ['click']
-  | 00:10:16 performed 'click' of Save (the second save, with the check box checked)
-  | 00:10:16 ok: the file holds the text twice
-  | 00:10:16 ok: the file note-2.txt holds the text twice (70 bytes)
-  | 00:10:16 ok: no other file is in the data directory
-  | 00:10:16 message of the program: (process:91931): Gtk-WARNING **: 00:10:00.408: Locale not supported by C library.
-  | 00:10:16 message of the program: 	Using the fallback 'C' locale.
-  | 00:10:16 message of the program: (vt017-proto:91931): IBUS-WARNING **: 00:10:00.532: Failed to mkdir /home/tester/.rig/out/scratch/config/ibus/bus: No such file or directory
-  | 00:10:16 ok: the program wrote no message that makes it unusable (3 other messages are recorded)
-  | 00:10:16 the program ended with status -15
-  | 00:10:16 orca ended with status None
+  | 12:31:17 started /usr/local/bin/vt017-proto, process 59563, environment []
+  | 12:31:18 the window is in the tree after 0.7 s
+  | 12:31:21 ok: the text field is in the tree
+  | 12:31:21 ok: every control is in the tree
+  | 12:31:21 ok: the status line reads 'Ready'
+  | 12:31:21 ok: the text field is empty
+  | 12:31:21 ok: the check box is not checked
+  | 12:31:21 ok: the data directory has no file
+  | 12:31:21 ok: the text field holds the text that was set
+  | 12:31:21 ok: the toggle button of the drop-down offers actions ['click']
+  | 12:31:21 performed 'click' of the toggle button of the drop-down
+  | 12:31:21 ok: the list is open
+  | 12:31:21 ok: the list is in the tree
+  | 12:31:21 ok: Selection.selectChild(1) returned true
+  | 12:31:21 ok: the second item is selected
+  | 12:31:22 ok: the list box offers ['default.activate']
+  | 12:31:22 ok: the list box of the open list (activates the selected item) offers actions ['default.activate']
+  | 12:31:22 performed 'default.activate' of the list box of the open list (activates the selected item)
+  | 12:31:22 ok: the list is closed
+  | 12:31:22 ok: the drop-down shows the second entry
+  | 12:31:22 ok: Save offers actions ['click']
+  | 12:31:22 performed 'click' of Save
+  | 12:31:22 ok: the status line reads 'Saved 35 bytes to note-2.txt'
+  | 12:31:22 ok: the file note-2.txt holds the text exactly (35 bytes)
+  | 12:31:22 ok: no other file is in the data directory
+  | 12:31:22 ok: Clear offers actions ['click']
+  | 12:31:22 performed 'click' of Clear
+  | 12:31:22 ok: the dialog is in the tree
+  | 12:31:22 ok: the dialog asks 'Clear the text?'
+  | 12:31:22 ok: Cancel of the dialog offers actions ['click']
+  | 12:31:22 performed 'click' of Cancel of the dialog
+  | 12:31:23 ok: the dialog is gone
+  | 12:31:23 ok: after Cancel the text field still holds the text
+  | 12:31:23 ok: Clear offers actions ['click']
+  | 12:31:23 performed 'click' of Clear
+  | 12:31:23 ok: the dialog is in the tree
+  | 12:31:23 ok: Clear of the dialog offers actions ['click']
+  | 12:31:23 performed 'click' of Clear of the dialog
+  | 12:31:23 ok: the dialog is gone
+  | 12:31:23 ok: the text field is empty
+  | 12:31:23 ok: the status line is unchanged (the message of Clear is an announcement)
+  | 12:31:23 ok: the saved file is unchanged
+  | 12:31:23 STOP of the rule of T-1: the check box offers no action (nActions 0)
+  | 12:31:23 step outside the rule of T-1: the focus to the check box through AT-SPI, then the key Space from the keyboard of the rig
+  | 12:31:23 ok: the text field holds the text again
+  | 12:31:23 interfaces of the check box: ['Accessible', 'Action', 'Component']
+  | 12:31:23 Component.grabFocus() of the check box raised Error: atspi_error:  (1)
+  | 12:31:23 the focus did not reach the check box through AT-SPI; states: checkable, focusable, sensitive, showing, visible
+  | 12:31:23 Component.grabFocus() of the text field raised Error: atspi_error:  (1)
+  | 12:31:23 Component.grabFocus() of the save raised Error: atspi_error:  (1)
+  | 12:31:23 the focus is moved with the keys Shift+Tab of the keyboard of the rig
+  | 12:31:25 key pressed by the host: shifttab
+  | 12:31:27 key pressed by the host: shifttab
+  | 12:31:29 key pressed by the host: shifttab
+  | 12:31:31 key pressed by the host: shifttab
+  | 12:31:32 the check box has the focus after 4 presses of Shift+Tab
+  | 12:31:32 ok: the check box has the focus
+  | 12:31:34 key pressed by the host: spc
+  | 12:31:34 ok: the check box is checked
+  | 12:31:34 ok: Save (the second save, with the check box checked) offers actions ['click']
+  | 12:31:34 performed 'click' of Save (the second save, with the check box checked)
+  | 12:31:34 ok: the file holds the text twice
+  | 12:31:34 ok: the file note-2.txt holds the text twice (70 bytes)
+  | 12:31:34 ok: no other file is in the data directory
+  | 12:31:34 message of the program: (process:59563): Gtk-WARNING **: 12:31:17.932: Locale not supported by C library.
+  | 12:31:34 message of the program: 	Using the fallback 'C' locale.
+  | 12:31:34 message of the program: (vt017-proto:59563): IBUS-WARNING **: 12:31:18.071: Failed to mkdir /home/tester/.rig/out/scratch/config/ibus/bus: No such file or directory
+  | 12:31:34 ok: the program wrote no message that makes it unusable (3 other messages are recorded)
+  | 12:31:34 the program ended with status -15
+  | 12:31:34 orca ended with status None
 --- result-3
-  | (process:91931): Gtk-WARNING **: 00:10:00.408: Locale not supported by C library.
+  | (process:59563): Gtk-WARNING **: 12:31:17.932: Locale not supported by C library.
   | 	Using the fallback 'C' locale.
-  | (vt017-proto:91931): IBUS-WARNING **: 00:10:00.532: Failed to mkdir /home/tester/.rig/out/scratch/config/ibus/bus: No such file or directory
+  | (vt017-proto:59563): IBUS-WARNING **: 12:31:18.071: Failed to mkdir /home/tester/.rig/out/scratch/config/ibus/bus: No such file or directory
 --- result-5
   | python: /usr/local/bin/python3; mode operate; program package; environment
-  | program: /usr/local/bin/vt017-proto 4c68e14bfd2b3e36072e2a8834b1e89bc94960b1f8991472b490ff2a10e96a85
+  | program: /usr/local/bin/vt017-proto e0504cd36ac30483dc479f99c464f8e94a29547e4678249c270a23efe2abf495
   | t-vt017.py status 1
 
-=== vt017-g-operate-p-b5-1
+=== vt017-g-t1f5-1
 --- result-2
-  | 00:19:21 started /usr/local/bin/vt017-proto, process 50394, environment []
-  | 00:19:21 the window is in the tree after 0.6 s
-  | 00:19:24 ok: the text field is in the tree
-  | 00:19:24 ok: every control is in the tree
-  | 00:19:24 ok: the status line reads 'Ready'
-  | 00:19:24 ok: the text field is empty
-  | 00:19:24 ok: the check box is not checked
-  | 00:19:24 ok: the data directory has no file
-  | 00:19:24 ok: the text field holds the text that was set
-  | 00:19:24 ok: the toggle button of the drop-down offers actions ['click']
-  | 00:19:24 performed 'click' of the toggle button of the drop-down
-  | 00:19:25 ok: the list is open
-  | 00:19:25 ok: the list is in the tree
-  | 00:19:25 ok: Selection.selectChild(1) returned true
-  | 00:19:25 ok: the second item is selected
-  | 00:19:25 ok: the list box offers ['default.activate']
-  | 00:19:25 ok: the list box of the open list (activates the selected item) offers actions ['default.activate']
-  | 00:19:25 performed 'default.activate' of the list box of the open list (activates the selected item)
-  | 00:19:25 ok: the list is closed
-  | 00:19:25 ok: the drop-down shows the second entry
-  | 00:19:25 ok: Save offers actions ['click']
-  | 00:19:25 performed 'click' of Save
-  | 00:19:25 ok: the status line reads 'Saved 35 bytes to note-2.txt'
-  | 00:19:25 ok: the file note-2.txt holds the text exactly (35 bytes)
-  | 00:19:25 ok: no other file is in the data directory
-  | 00:19:25 ok: Clear offers actions ['click']
-  | 00:19:25 performed 'click' of Clear
-  | 00:19:26 ok: the dialog is in the tree
-  | 00:19:26 ok: the dialog asks 'Clear the text?'
-  | 00:19:26 ok: Cancel of the dialog offers actions ['click']
-  | 00:19:26 performed 'click' of Cancel of the dialog
-  | 00:19:26 ok: the dialog is gone
-  | 00:19:26 ok: after Cancel the text field still holds the text
-  | 00:19:26 ok: Clear offers actions ['click']
-  | 00:19:26 performed 'click' of Clear
-  | 00:19:26 ok: the dialog is in the tree
-  | 00:19:26 ok: Clear of the dialog offers actions ['click']
-  | 00:19:26 performed 'click' of Clear of the dialog
-  | 00:19:27 ok: the dialog is gone
-  | 00:19:27 ok: the text field is empty
-  | 00:19:27 ok: the status line is unchanged (the message of Clear is an announcement)
-  | 00:19:27 ok: the saved file is unchanged
-  | 00:19:27 STOP of the rule of T-1: the check box offers no action (nActions 0)
-  | 00:19:27 step outside the rule of T-1: the focus to the check box through AT-SPI, then the key Space from the keyboard of the rig
-  | 00:19:27 ok: the text field holds the text again
-  | 00:19:27 interfaces of the check box: ['Accessible', 'Action', 'Component']
-  | 00:19:27 Component.grabFocus() of the check box raised Error: atspi_error:  (1)
-  | 00:19:27 the focus did not reach the check box through AT-SPI; states: checkable, focusable, sensitive, showing, visible
-  | 00:19:27 Component.grabFocus() of the text field raised Error: atspi_error:  (1)
-  | 00:19:27 Component.grabFocus() of the save raised Error: atspi_error:  (1)
-  | 00:19:27 the focus is moved with the keys Shift+Tab of the keyboard of the rig
-  | 00:19:29 key pressed by the host: shifttab
-  | 00:19:31 key pressed by the host: shifttab
-  | 00:19:33 key pressed by the host: shifttab
-  | 00:19:35 key pressed by the host: shifttab
-  | 00:19:35 the check box has the focus after 4 presses of Shift+Tab
-  | 00:19:35 ok: the check box has the focus
-  | 00:19:37 key pressed by the host: spc
-  | 00:19:37 ok: the check box is checked
-  | 00:19:37 ok: Save (the second save, with the check box checked) offers actions ['click']
-  | 00:19:37 performed 'click' of Save (the second save, with the check box checked)
-  | 00:19:37 ok: the file holds the text twice
-  | 00:19:37 ok: the file note-2.txt holds the text twice (70 bytes)
-  | 00:19:37 ok: no other file is in the data directory
-  | 00:19:37 message of the program: (process:50394): Gtk-WARNING **: 00:19:21.347: Locale not supported by C library.
-  | 00:19:37 message of the program: 	Using the fallback 'C' locale.
-  | 00:19:37 message of the program: (vt017-proto:50394): IBUS-WARNING **: 00:19:21.483: Failed to mkdir /home/tester/.rig/out/scratch/config/ibus/bus: No such file or directory
-  | 00:19:37 ok: the program wrote no message that makes it unusable (3 other messages are recorded)
-  | 00:19:37 the program ended with status -15
-  | 00:19:37 orca ended with status None
+  | 12:33:09 started /usr/local/bin/vt017-proto, process 65986, environment []
+  | 12:33:10 the window is in the tree after 0.6 s
+  | 12:33:13 ok: the text field is in the tree
+  | 12:33:13 ok: every control is in the tree
+  | 12:33:13 ok: the status line reads 'Ready'
+  | 12:33:13 ok: the text field is empty
+  | 12:33:13 ok: the check box is not checked
+  | 12:33:13 ok: the data directory has no file
+  | 12:33:13 ok: the text field holds the text that was set
+  | 12:33:13 ok: the toggle button of the drop-down offers actions ['click']
+  | 12:33:13 performed 'click' of the toggle button of the drop-down
+  | 12:33:13 ok: the list is open
+  | 12:33:13 ok: the list is in the tree
+  | 12:33:13 ok: Selection.selectChild(1) returned true
+  | 12:33:13 ok: the second item is selected
+  | 12:33:13 ok: the list box offers ['default.activate']
+  | 12:33:13 ok: the list box of the open list (activates the selected item) offers actions ['default.activate']
+  | 12:33:13 performed 'default.activate' of the list box of the open list (activates the selected item)
+  | 12:33:13 ok: the list is closed
+  | 12:33:13 ok: the drop-down shows the second entry
+  | 12:33:13 ok: Save offers actions ['click']
+  | 12:33:13 performed 'click' of Save
+  | 12:33:14 ok: the status line reads 'Saved 35 bytes to note-2.txt'
+  | 12:33:14 ok: the file note-2.txt holds the text exactly (35 bytes)
+  | 12:33:14 ok: no other file is in the data directory
+  | 12:33:14 ok: Clear offers actions ['click']
+  | 12:33:14 performed 'click' of Clear
+  | 12:33:14 ok: the dialog is in the tree
+  | 12:33:14 ok: the dialog asks 'Clear the text?'
+  | 12:33:14 ok: Cancel of the dialog offers actions ['click']
+  | 12:33:14 performed 'click' of Cancel of the dialog
+  | 12:33:14 ok: the dialog is gone
+  | 12:33:14 ok: after Cancel the text field still holds the text
+  | 12:33:14 ok: Clear offers actions ['click']
+  | 12:33:14 performed 'click' of Clear
+  | 12:33:15 ok: the dialog is in the tree
+  | 12:33:15 ok: Clear of the dialog offers actions ['click']
+  | 12:33:15 performed 'click' of Clear of the dialog
+  | 12:33:15 ok: the dialog is gone
+  | 12:33:15 ok: the text field is empty
+  | 12:33:15 ok: the status line is unchanged (the message of Clear is an announcement)
+  | 12:33:15 ok: the saved file is unchanged
+  | 12:33:15 STOP of the rule of T-1: the check box offers no action (nActions 0)
+  | 12:33:15 step outside the rule of T-1: the focus to the check box through AT-SPI, then the key Space from the keyboard of the rig
+  | 12:33:15 ok: the text field holds the text again
+  | 12:33:15 interfaces of the check box: ['Accessible', 'Action', 'Component']
+  | 12:33:15 Component.grabFocus() of the check box raised Error: atspi_error:  (1)
+  | 12:33:15 the focus did not reach the check box through AT-SPI; states: checkable, focusable, sensitive, showing, visible
+  | 12:33:15 Component.grabFocus() of the text field raised Error: atspi_error:  (1)
+  | 12:33:15 Component.grabFocus() of the save raised Error: atspi_error:  (1)
+  | 12:33:15 the focus is moved with the keys Shift+Tab of the keyboard of the rig
+  | 12:33:17 key pressed by the host: shifttab
+  | 12:33:19 key pressed by the host: shifttab
+  | 12:33:21 key pressed by the host: shifttab
+  | 12:33:23 key pressed by the host: shifttab
+  | 12:33:24 the check box has the focus after 4 presses of Shift+Tab
+  | 12:33:24 ok: the check box has the focus
+  | 12:33:25 key pressed by the host: spc
+  | 12:33:25 ok: the check box is checked
+  | 12:33:25 ok: Save (the second save, with the check box checked) offers actions ['click']
+  | 12:33:25 performed 'click' of Save (the second save, with the check box checked)
+  | 12:33:25 ok: the file holds the text twice
+  | 12:33:25 ok: the file note-2.txt holds the text twice (70 bytes)
+  | 12:33:25 ok: no other file is in the data directory
+  | 12:33:25 message of the program: (process:65986): Gtk-WARNING **: 12:33:09.696: Locale not supported by C library.
+  | 12:33:25 message of the program: 	Using the fallback 'C' locale.
+  | 12:33:25 message of the program: (vt017-proto:65986): IBUS-WARNING **: 12:33:09.830: Failed to mkdir /home/tester/.rig/out/scratch/config/ibus/bus: No such file or directory
+  | 12:33:25 ok: the program wrote no message that makes it unusable (3 other messages are recorded)
+  | 12:33:25 the program ended with status -15
+  | 12:33:25 orca ended with status None
 --- result-3
-  | (process:50394): Gtk-WARNING **: 00:19:21.347: Locale not supported by C library.
+  | (process:65986): Gtk-WARNING **: 12:33:09.696: Locale not supported by C library.
   | 	Using the fallback 'C' locale.
-  | (vt017-proto:50394): IBUS-WARNING **: 00:19:21.483: Failed to mkdir /home/tester/.rig/out/scratch/config/ibus/bus: No such file or directory
+  | (vt017-proto:65986): IBUS-WARNING **: 12:33:09.830: Failed to mkdir /home/tester/.rig/out/scratch/config/ibus/bus: No such file or directory
 --- result-5
   | python: /usr/local/bin/python3; mode operate; program package; environment
-  | program: /usr/local/bin/vt017-proto 4c68e14bfd2b3e36072e2a8834b1e89bc94960b1f8991472b490ff2a10e96a85
+  | program: /usr/local/bin/vt017-proto e0504cd36ac30483dc479f99c464f8e94a29547e4678249c270a23efe2abf495
   | t-vt017.py status 1
 

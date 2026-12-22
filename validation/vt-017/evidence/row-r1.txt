@@ -1,119 +1,121 @@
 Row R-1: start and rest of the program on the display without acceleration
 
-=== vt017-g-rest-default-final-1
+=== vt017-g-r1c-1
 --- result-2
-  | 00:26:56 environment of the run: [('GSK_DEBUG', 'renderer'), ('G_MESSAGES_DEBUG', 'all'), ('VT017_ONLY', 'none')]
-  | 00:26:56 started /tmp/vt017-bin/vt017-proto, process 13733, environment [('GSK_DEBUG', 'renderer'), ('G_MESSAGES_DEBUG', 'all'), ('VT017_ONLY', 'none')]
-  | 00:26:57 the window is in the tree after 1.6 s
-  | 00:26:57 start 1: 1.60 s from the start of the process to the window in the tree
-  | 00:26:57 the program ended with status -15
-  | 00:26:57 messages of the program in start 1 (18 lines; the first 25; GSK_DEBUG=renderer names the renderer):
-  | 00:26:57   program: (vt017-proto:13733): GLib-GIO-DEBUG: 00:26:56.337: _g_io_module_get_default: Found default implementation gvfs (GDaemonVfs) for ‘gio-vfs’
-  | 00:26:57   program: Not using Vulkan: platform is not Wayland
-  | 00:26:57   program: Not using GL: renderer is llvmpipe
-  | 00:26:57   program: Not using Vulkan as fallback: Could not create a Vulkan instance: The requested version of Vulkan is not supported by the driver or is otherwise incompatible for implementation-specific reasons. (VK_E
-  | 00:26:57   program: Using renderer 'GskGLRenderer' for surface 'GdkX11Toplevel'
-  | 00:26:57   program: (vt017-proto:13733): Gtk-DEBUG: 00:26:56.425: snapshot symbolic icon as recolored node
-  | 00:26:57   program: MESA: error: Failed to attach to x11 shm
-  | 00:26:57   program: MESA: error: Failed to attach to x11 shm
-  | 00:26:57   program: MESA: error: Failed to attach to x11 shm
-  | 00:26:57   program: MESA: error: Failed to attach to x11 shm
-  | 00:26:57   program: MESA: error: Failed to attach to x11 shm
-  | 00:26:57   program: MESA: error: Failed to attach to x11 shm
-  | 00:26:57   program: MESA: error: Failed to attach to x11 shm
-  | 00:26:57   program: MESA: error: Failed to attach to x11 shm
-  | 00:26:57   program: MESA: error: Failed to attach to x11 shm
-  | 00:26:57   program: MESA: error: Failed to attach to x11 shm
-  | 00:26:57   program: MESA: error: Failed to attach to x11 shm
-  | 00:26:57   program: MESA: error: Failed to attach to x11 shm
-  | 00:27:00 started /tmp/vt017-bin/vt017-proto, process 76780, environment [('GSK_DEBUG', 'renderer'), ('G_MESSAGES_DEBUG', 'all'), ('VT017_ONLY', 'none')]
-  | 00:27:01 the window is in the tree after 1.0 s
-  | 00:27:01 start 2: 1.04 s from the start of the process to the window in the tree
-  | 00:27:01 the program ended with status -15
-  | 00:27:04 started /tmp/vt017-bin/vt017-proto, process 27944, environment [('GSK_DEBUG', 'renderer'), ('G_MESSAGES_DEBUG', 'all'), ('VT017_ONLY', 'none')]
-  | 00:27:05 the window is in the tree after 1.0 s
-  | 00:27:05 start 3: 1.04 s from the start of the process to the window in the tree
-  | 00:27:05 the program ended with status -15
-  | 00:27:08 times to the window: 1.60, 1.04, 1.04 s; median 1.04 s
-  | 00:27:08 started /tmp/vt017-bin/vt017-proto, process 91789, environment [('GSK_DEBUG', 'renderer'), ('G_MESSAGES_DEBUG', 'all'), ('VT017_ONLY', 'none')]
-  | 00:27:09 the window is in the tree after 1.0 s
-  | 00:27:09 the window is up; 30 s of settling
-  | 00:27:39 cputime at the start of the rest: 1.13 s
-  | 00:28:39 after 1 min at rest: cputime 1.13 s
-  | 00:29:40 after 2 min at rest: cputime 1.13 s
-  | 00:30:40 after 3 min at rest: cputime 1.13 s
-  | 00:31:40 after 4 min at rest: cputime 1.13 s
-  | 00:32:40 after 5 min at rest: cputime 1.13 s
-  | 00:33:40 after 6 min at rest: cputime 1.14 s
-  | 00:34:40 after 7 min at rest: cputime 1.14 s
-  | 00:35:40 after 8 min at rest: cputime 1.14 s
-  | 00:36:40 after 9 min at rest: cputime 1.14 s
-  | 00:37:40 after 10 min at rest: cputime 1.49 s
-  | 00:37:40 the processor time in ten minutes at rest: 0.36 s (of 600 s)
-  | 00:37:40 resident and virtual size at the end (kB): 140896 133412
-  | 00:37:40 ok: the program still runs after the ten minutes
-  | 00:37:40 ok: the text field is in the tree
-  | 00:37:40 ok: the window still answers through AT-SPI
-  | 00:37:40 the program was not operated during the rest
-  | 00:37:40 the program ended with status -15
-  | 00:37:40 orca ended with status None
---- result-4
-  | python: /usr/local/bin/python3; mode rest; program trial; environment VT017_ONLY=none G_MESSAGES_DEBUG=all GSK_DEBUG=renderer
-  | program: /tmp/vt017-bin/vt017-proto 493de36841aa108a184f5c5a89cf228d8923fa991fca2834e15e5c1ad2e30fc8
-  | (process:2773): dbind-WARNING **: 00:26:56.700: AT-SPI: Error in GetItems, sender=:1.20, error=Object does not exist at path “/org/a11y/atspi/cache”
-  | (process:2773): dbind-WARNING **: 00:27:01.300: AT-SPI: Error in GetItems, sender=:1.21, error=Object does not exist at path “/org/a11y/atspi/cache”
-  | (process:2773): dbind-WARNING **: 00:27:05.380: AT-SPI: Error in GetItems, sender=:1.22, error=Object does not exist at path “/org/a11y/atspi/cache”
-  | (process:2773): dbind-WARNING **: 00:27:09.459: AT-SPI: Error in GetItems, sender=:1.23, error=Object does not exist at path “/org/a11y/atspi/cache”
-  | t-vt017.py status 0
-
-=== vt017-g-rest-cairo-p-final-1
---- result-2
-  | 00:38:58 environment of the run: [('GSK_DEBUG', 'renderer'), ('G_MESSAGES_DEBUG', 'all')]
-  | 00:38:58 started /usr/local/bin/vt017-proto, process 79961, environment [('GSK_DEBUG', 'renderer'), ('G_MESSAGES_DEBUG', 'all')]
-  | 00:38:58 the window is in the tree after 0.6 s
-  | 00:38:58 start 1: 0.60 s from the start of the process to the window in the tree
-  | 00:38:58 the program ended with status -15
-  | 00:38:58 messages of the program in start 1 (7 lines; the first 25; GSK_DEBUG=renderer names the renderer):
-  | 00:38:58   program: (process:79961): Gtk-WARNING **: 00:38:58.134: Locale not supported by C library.
-  | 00:38:58   program: 	Using the fallback 'C' locale.
-  | 00:38:58   program: (vt017-proto:79961): GLib-GIO-DEBUG: 00:38:58.232: _g_io_module_get_default: Found default implementation local (GLocalVfs) for ‘gio-vfs’
-  | 00:38:58   program: Environment variable GSK_RENDERER=cairo set, trying GskCairoRenderer
-  | 00:38:58   program: Using renderer 'GskCairoRenderer' for surface 'GdkX11Toplevel'
-  | 00:38:58   program: (vt017-proto:79961): IBUS-WARNING **: 00:38:58.282: Failed to mkdir /home/tester/.rig/out/start1/scratch/config/ibus/bus: No such file or directory
-  | 00:38:58   program: (vt017-proto:79961): Gtk-DEBUG: 00:38:58.302: snapshot symbolic icon as recolored node
-  | 00:39:01 started /usr/local/bin/vt017-proto, process 86169, environment [('GSK_DEBUG', 'renderer'), ('G_MESSAGES_DEBUG', 'all')]
-  | 00:39:02 the window is in the tree after 0.5 s
-  | 00:39:02 start 2: 0.53 s from the start of the process to the window in the tree
-  | 00:39:02 the program ended with status -15
-  | 00:39:05 started /usr/local/bin/vt017-proto, process 75130, environment [('GSK_DEBUG', 'renderer'), ('G_MESSAGES_DEBUG', 'all')]
-  | 00:39:05 the window is in the tree after 0.5 s
-  | 00:39:05 start 3: 0.53 s from the start of the process to the window in the tree
-  | 00:39:05 the program ended with status -15
-  | 00:39:08 times to the window: 0.60, 0.53, 0.53 s; median 0.53 s
-  | 00:39:08 started /usr/local/bin/vt017-proto, process 36117, environment [('GSK_DEBUG', 'renderer'), ('G_MESSAGES_DEBUG', 'all')]
-  | 00:39:09 the window is in the tree after 0.5 s
-  | 00:39:09 the window is up; 30 s of settling
-  | 00:39:39 cputime at the start of the rest: 0.24 s
-  | 00:40:39 after 1 min at rest: cputime 0.24 s
-  | 00:41:39 after 2 min at rest: cputime 0.24 s
-  | 00:42:39 after 3 min at rest: cputime 0.24 s
-  | 00:43:39 after 4 min at rest: cputime 0.24 s
-  | 00:44:39 after 5 min at rest: cputime 0.24 s
-  | 00:45:39 after 6 min at rest: cputime 0.24 s
-  | 00:46:39 after 7 min at rest: cputime 0.25 s
-  | 00:47:39 after 8 min at rest: cputime 0.25 s
-  | 00:48:39 after 9 min at rest: cputime 0.25 s
-  | 00:49:39 after 10 min at rest: cputime 0.26 s
-  | 00:49:39 the processor time in ten minutes at rest: 0.02 s (of 600 s)
-  | 00:49:39 resident and virtual size at the end (kB): 68100 47108
-  | 00:49:39 ok: the program still runs after the ten minutes
-  | 00:49:39 ok: the text field is in the tree
-  | 00:49:39 ok: the window still answers through AT-SPI
-  | 00:49:39 the program was not operated during the rest
-  | 00:49:39 the program ended with status -15
-  | 00:49:39 orca ended with status None
+  | 13:53:59 environment of the run: [('GSK_DEBUG', 'renderer'), ('G_MESSAGES_DEBUG', 'all')]
+  | 13:53:59 started /usr/local/bin/vt017-proto, process 24479, environment [('GSK_DEBUG', 'renderer'), ('G_MESSAGES_DEBUG', 'all')]
+  | 13:53:59 the window is in the tree after 0.6 s
+  | 13:53:59 start 1: 0.57 s from the start of the process to the window in the tree
+  | 13:53:59 the program ended with status -15
+  | 13:53:59 messages of the program in start 1 (7 lines; the first 25; GSK_DEBUG=renderer names the renderer):
+  | 13:53:59   program: (process:24479): Gtk-WARNING **: 13:53:59.447: Locale not supported by C library.
+  | 13:53:59   program: 	Using the fallback 'C' locale.
+  | 13:53:59   program: (vt017-proto:24479): GLib-GIO-DEBUG: 13:53:59.527: _g_io_module_get_default: Found default implementation local (GLocalVfs) for ‘gio-vfs’
+  | 13:53:59   program: Environment variable GSK_RENDERER=cairo set, trying GskCairoRenderer
+  | 13:53:59   program: Using renderer 'GskCairoRenderer' for surface 'GdkX11Toplevel'
+  | 13:53:59   program: (vt017-proto:24479): IBUS-WARNING **: 13:53:59.582: Failed to mkdir /home/tester/.rig/out/start1/scratch/config/ibus/bus: No such file or directory
+  | 13:53:59   program: (vt017-proto:24479): Gtk-DEBUG: 13:53:59.603: snapshot symbolic icon as recolored node
+  | 13:54:02 started /usr/local/bin/vt017-proto, process 24016, environment [('GSK_DEBUG', 'renderer'), ('G_MESSAGES_DEBUG', 'all')]
+  | 13:54:03 the window is in the tree after 0.5 s
+  | 13:54:03 start 2: 0.53 s from the start of the process to the window in the tree
+  | 13:54:03 the program ended with status -15
+  | 13:54:06 started /usr/local/bin/vt017-proto, process 62319, environment [('GSK_DEBUG', 'renderer'), ('G_MESSAGES_DEBUG', 'all')]
+  | 13:54:07 the window is in the tree after 0.5 s
+  | 13:54:07 start 3: 0.53 s from the start of the process to the window in the tree
+  | 13:54:07 the program ended with status -15
+  | 13:54:10 times to the window: 0.57, 0.53, 0.53 s; median 0.53 s
+  | 13:54:10 started /usr/local/bin/vt017-proto, process 94375, environment [('GSK_DEBUG', 'renderer'), ('G_MESSAGES_DEBUG', 'all')]
+  | 13:54:10 the window is in the tree after 0.5 s
+  | 13:54:10 the window is up; 30 s of settling
+  | 13:54:41 capture of the display: r1-window
+  | 13:54:41 cputime at the start of the rest: 0.18 s
+  | 13:55:41 after 1 min at rest: cputime 0.18 s
+  | 13:56:41 after 2 min at rest: cputime 0.19 s
+  | 13:57:41 after 3 min at rest: cputime 0.19 s
+  | 13:58:41 after 4 min at rest: cputime 0.19 s
+  | 13:59:41 after 5 min at rest: cputime 0.19 s
+  | 14:00:41 after 6 min at rest: cputime 0.19 s
+  | 14:01:41 after 7 min at rest: cputime 0.19 s
+  | 14:02:41 after 8 min at rest: cputime 0.20 s
+  | 14:03:41 after 9 min at rest: cputime 0.20 s
+  | 14:04:41 after 10 min at rest: cputime 0.21 s
+  | 14:04:41 the processor time in ten minutes at rest: 0.03 s (of 600 s)
+  | 14:04:41 resident and virtual size at the end (kB): 68064 47548
+  | 14:04:41 ok: the program still runs after the ten minutes
+  | 14:04:42 ok: the text field is in the tree
+  | 14:04:42 ok: the window still answers through AT-SPI
+  | 14:04:42 the program was not operated during the rest
+  | 14:04:42 the program ended with status -15
+  | 14:04:42 orca ended with status None
 --- result-4
   | python: /usr/local/bin/python3; mode rest; program package; environment G_MESSAGES_DEBUG=all GSK_DEBUG=renderer
-  | program: /usr/local/bin/vt017-proto 4c68e14bfd2b3e36072e2a8834b1e89bc94960b1f8991472b490ff2a10e96a85
+  | program: /usr/local/bin/vt017-proto e0504cd36ac30483dc479f99c464f8e94a29547e4678249c270a23efe2abf495
+  | t-vt017.py status 0
+
+=== vt017-g-r1d-1
+--- result-2
+  | 14:06:17 environment of the run: [('GSK_DEBUG', 'renderer'), ('G_MESSAGES_DEBUG', 'all'), ('VT017_ONLY', 'none')]
+  | 14:06:17 started /tmp/vt017-bin/vt017-proto, process 7113, environment [('GSK_DEBUG', 'renderer'), ('G_MESSAGES_DEBUG', 'all'), ('VT017_ONLY', 'none')]
+  | 14:06:19 the window is in the tree after 1.6 s
+  | 14:06:19 start 1: 1.60 s from the start of the process to the window in the tree
+  | 14:06:19 the program ended with status -15
+  | 14:06:19 messages of the program in start 1 (18 lines; the first 25; GSK_DEBUG=renderer names the renderer):
+  | 14:06:19   program: (vt017-proto:7113): GLib-GIO-DEBUG: 14:06:18.002: _g_io_module_get_default: Found default implementation gvfs (GDaemonVfs) for ‘gio-vfs’
+  | 14:06:19   program: Not using Vulkan: platform is not Wayland
+  | 14:06:19   program: Not using GL: renderer is llvmpipe
+  | 14:06:19   program: Not using Vulkan as fallback: Could not create a Vulkan instance: The requested version of Vulkan is not supported by the driver or is otherwise incompatible for implementation-specific reasons. (VK_E
+  | 14:06:19   program: Using renderer 'GskGLRenderer' for surface 'GdkX11Toplevel'
+  | 14:06:19   program: (vt017-proto:7113): Gtk-DEBUG: 14:06:18.081: snapshot symbolic icon as recolored node
+  | 14:06:19   program: MESA: error: Failed to attach to x11 shm
+  | 14:06:19   program: MESA: error: Failed to attach to x11 shm
+  | 14:06:19   program: MESA: error: Failed to attach to x11 shm
+  | 14:06:19   program: MESA: error: Failed to attach to x11 shm
+  | 14:06:19   program: MESA: error: Failed to attach to x11 shm
+  | 14:06:19   program: MESA: error: Failed to attach to x11 shm
+  | 14:06:19   program: MESA: error: Failed to attach to x11 shm
+  | 14:06:19   program: MESA: error: Failed to attach to x11 shm
+  | 14:06:19   program: MESA: error: Failed to attach to x11 shm
+  | 14:06:19   program: MESA: error: Failed to attach to x11 shm
+  | 14:06:19   program: MESA: error: Failed to attach to x11 shm
+  | 14:06:19   program: MESA: error: Failed to attach to x11 shm
+  | 14:06:22 started /tmp/vt017-bin/vt017-proto, process 22396, environment [('GSK_DEBUG', 'renderer'), ('G_MESSAGES_DEBUG', 'all'), ('VT017_ONLY', 'none')]
+  | 14:06:23 the window is in the tree after 1.0 s
+  | 14:06:23 start 2: 1.04 s from the start of the process to the window in the tree
+  | 14:06:23 the program ended with status -15
+  | 14:06:26 started /tmp/vt017-bin/vt017-proto, process 1088, environment [('GSK_DEBUG', 'renderer'), ('G_MESSAGES_DEBUG', 'all'), ('VT017_ONLY', 'none')]
+  | 14:06:28 the window is in the tree after 1.5 s
+  | 14:06:28 start 3: 1.55 s from the start of the process to the window in the tree
+  | 14:06:28 the program ended with status -15
+  | 14:06:31 times to the window: 1.60, 1.04, 1.55 s; median 1.55 s
+  | 14:06:31 started /tmp/vt017-bin/vt017-proto, process 44558, environment [('GSK_DEBUG', 'renderer'), ('G_MESSAGES_DEBUG', 'all'), ('VT017_ONLY', 'none')]
+  | 14:06:32 the window is in the tree after 1.5 s
+  | 14:06:32 the window is up; 30 s of settling
+  | 14:07:04 capture of the display: r1-window
+  | 14:07:04 cputime at the start of the rest: 1.21 s
+  | 14:08:04 after 1 min at rest: cputime 1.21 s
+  | 14:09:04 after 2 min at rest: cputime 1.21 s
+  | 14:10:04 after 3 min at rest: cputime 1.21 s
+  | 14:11:04 after 4 min at rest: cputime 1.21 s
+  | 14:12:04 after 5 min at rest: cputime 1.21 s
+  | 14:13:04 after 6 min at rest: cputime 1.22 s
+  | 14:14:04 after 7 min at rest: cputime 1.22 s
+  | 14:15:04 after 8 min at rest: cputime 1.22 s
+  | 14:16:04 after 9 min at rest: cputime 1.22 s
+  | 14:17:04 after 10 min at rest: cputime 1.57 s
+  | 14:17:04 the processor time in ten minutes at rest: 0.36 s (of 600 s)
+  | 14:17:04 resident and virtual size at the end (kB): 140752 132000
+  | 14:17:04 ok: the program still runs after the ten minutes
+  | 14:17:04 ok: the text field is in the tree
+  | 14:17:05 ok: the window still answers through AT-SPI
+  | 14:17:05 the program was not operated during the rest
+  | 14:17:05 the program ended with status -15
+  | 14:17:05 orca ended with status None
+--- result-4
+  | python: /usr/local/bin/python3; mode rest; program trial; environment VT017_ONLY=none G_MESSAGES_DEBUG=all GSK_DEBUG=renderer
+  | program: /tmp/vt017-bin/vt017-proto bc286c7dad477e81a4f22edd31a9f5ff2477aed13f67ac464303250af4017e20
+  | (process:54714): dbind-WARNING **: 14:06:18.398: AT-SPI: Error in GetItems, sender=:1.20, error=Object does not exist at path “/org/a11y/atspi/cache”
+  | (process:54714): dbind-WARNING **: 14:06:22.998: AT-SPI: Error in GetItems, sender=:1.21, error=Object does not exist at path “/org/a11y/atspi/cache”
+  | (process:54714): dbind-WARNING **: 14:06:27.078: AT-SPI: Error in GetItems, sender=:1.22, error=Object does not exist at path “/org/a11y/atspi/cache”
+  | (process:54714): dbind-WARNING **: 14:06:31.668: AT-SPI: Error in GetItems, sender=:1.23, error=Object does not exist at path “/org/a11y/atspi/cache”
   | t-vt017.py status 0
 

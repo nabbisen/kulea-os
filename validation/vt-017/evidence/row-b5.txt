@@ -1,6 +1,6 @@
 Row B-5 for the final source: the means of level 2, in the build host vt017-b from its recorded state (VT-017)
 
-Run vt017-b-b5-2; guest-dev.sh ended with status 0
+Run vt017-b-b5-4; guest-dev.sh ended with status 0
 The guest vt017-b (the build host) was started with snapshot; its recorded disk state is unchanged after the run:
   recorded vt017-b.qcow2 f64682f9298eb6180674f287cd4e528b1f6ff15a24d1fa3c9bad6a6e23c5cf28
   recorded vt017-b.vars.fd 7722fa3cffd615e6c3bf72f0b5569ec33f97fc83e39f33b12789f0454a90fd8a
@@ -11,20 +11,20 @@ The guest vt017-b (the build host) was started with snapshot; its recorded disk 
   | mode: inspect
   | crates retrieved, checked, and put in the directory: 66; failed: 0
   | mode: inspect
-  | start 1797900757
+  | start 1797951623
   |    Compiling winnow v1.0.2
   |    Compiling toml_datetime v1.1.1+spec-1.1.0
   |    Compiling target-lexicon v0.13.3
   |    Compiling smallvec v1.15.1
   |    Compiling toml_parser v1.1.2+spec-1.1.0
-  |    Compiling heck v0.5.0
   |    Compiling serde_spanned v1.1.1
+  |    Compiling heck v0.5.0
   |    Compiling cfg-expr v0.20.7
   |    Compiling toml v1.1.2+spec-1.1.0
-  |    Compiling pkg-config v0.3.33
   |    Compiling version-compare v0.2.1
-  |    Compiling system-deps v7.0.8
+  |    Compiling pkg-config v0.3.33
   |    Compiling libc v0.2.186
+  |    Compiling system-deps v7.0.8
   |    Compiling proc-macro2 v1.0.106
   |    Compiling glib-sys v0.22.6
   |    Compiling gobject-sys v0.22.6
@@ -38,49 +38,50 @@ The guest vt017-b (the build host) was started with snapshot; its recorded disk 
   |    Compiling slab v0.4.12
   |    Compiling futures-channel v0.3.32
   |    Compiling pango-sys v0.22.0
-  |    Compiling gdk-pixbuf-sys v0.22.0
+  |    Compiling cairo-sys-rs v0.22.0
   |    Compiling futures-macro v0.3.32
   |    Compiling glib-macros v0.22.6
   |    Compiling futures-util v0.3.32
   |    Compiling futures-executor v0.3.32
-  |    Compiling cairo-sys-rs v0.22.0
-  |    Compiling bitflags v2.11.1
+  |    Compiling gdk-pixbuf-sys v0.22.0
   |    Compiling memchr v2.8.0
+  |    Compiling bitflags v2.11.1
   |    Compiling glib v0.22.7
-  |    Compiling gdk4-sys v0.11.2
   |    Compiling graphene-sys v0.22.0
+  |    Compiling gdk4-sys v0.11.2
   |    Compiling futures-io v0.3.32
   |    Compiling gsk4-sys v0.11.1
   |    Compiling equivalent v1.0.2
-  |    Compiling hashbrown v0.17.0
   |    Compiling autocfg v1.5.0
   |    Compiling semver v1.0.28
+  |    Compiling hashbrown v0.17.0
+  |    Compiling indexmap v2.14.0
   |    Compiling rustc_version v0.4.1
   |    Compiling memoffset v0.9.1
-  |    Compiling indexmap v2.14.0
-  |    Compiling toml_edit v0.25.11+spec-1.1.0
   |    Compiling field-offset v0.3.6
+  |    Compiling toml_edit v0.25.11+spec-1.1.0
   |    Compiling gtk4-sys v0.11.3
   |    Compiling proc-macro-crate v3.5.0
   |    Compiling gtk4-macros v0.11.0
   |    Compiling gio v0.22.6
   |    Compiling cairo-rs v0.22.0
   |    Compiling graphene-rs v0.22.0
-  |    Compiling unveil v0.3.2
   |    Compiling pledge v0.4.2
+  |    Compiling unveil v0.3.2
   |    Compiling gdk-pixbuf v0.22.0
   |    Compiling pango v0.22.6
   |    Compiling gdk4 v0.11.2
   |    Compiling gsk4 v0.11.1
   |    Compiling gtk4 v0.11.3
   |    Compiling vt017-proto v0.1.0 (/home/tester/dev/prototype)
-  |     Finished `release` profile [optimized] target(s) in 1m 22s
-  | end 1797900840
+  |     Finished `release` profile [optimized] target(s) in 1m 23s
+  | end 1797951707
   | cargo status: 0
-  | -rwxr-xr-x  2 tester  tester  992136 Dec 22 00:54 /home/tester/dev/target/release/vt017-proto
-  | Xvfb: 42021 Xvfb 
+  | -rwxr-xr-x  2 tester  tester  1003584 Dec 22 15:01 /home/tester/dev/target/release/vt017-proto
+  | Xvfb: 99422 Xvfb 
   | === inspect 100 420 100
   | inspect: program text 100 %, window asked 420 px, status 100 %
+  | settings that GTK reads: theme Some("Default"), font Some("Sans 10"), xft-dpi 98304, animations true; GTK_THEME None
   | widget 0   GtkApplicationWindow   css window role Window     at     0     0 size  420 x  190 focusable false 
   | widget 1   GtkBox                 css box role Generic    at    12    12 size  396 x  166 focusable false 
   | widget 2   GtkBox                 css box role Generic    at    12    12 size  396 x   34 focusable false 
@@ -278,6 +279,7 @@ The guest vt017-b (the build host) was started with snapshot; its recorded disk 
   | status of the program: 0
   | === inspect 200 420 100
   | inspect: program text 200 %, window asked 420 px, status 100 %
+  | settings that GTK reads: theme Some("Default"), font Some("Sans 10"), xft-dpi 196608, animations true; GTK_THEME None
   | widget 0   GtkApplicationWindow   css window role Window     at     0     0 size  420 x  269 focusable false 
   | widget 1   GtkBox                 css box role Generic    at    12    12 size  396 x  245 focusable false 
   | widget 2   GtkBox                 css box role Generic    at    12    12 size  396 x   34 focusable false 
@@ -347,6 +349,7 @@ The guest vt017-b (the build host) was started with snapshot; its recorded disk 
   | status of the program: 0
   | === inspect 200 420 140
   | inspect: program text 200 %, window asked 420 px, status 140 %
+  | settings that GTK reads: theme Some("Default"), font Some("Sans 10"), xft-dpi 196608, animations true; GTK_THEME None
   | widget 0   GtkApplicationWindow   css window role Window     at     0     0 size  420 x  269 focusable false 
   | widget 1   GtkBox                 css box role Generic    at    12    12 size  396 x  245 focusable false 
   | widget 2   GtkBox                 css box role Generic    at    12    12 size  396 x   34 focusable false 
@@ -416,6 +419,7 @@ The guest vt017-b (the build host) was started with snapshot; its recorded disk 
   | status of the program: 0
   | === inspect 200 1366 140
   | inspect: program text 200 %, window asked 1366 px, status 140 %
+  | settings that GTK reads: theme Some("Default"), font Some("Sans 10"), xft-dpi 196608, animations true; GTK_THEME None
   | widget 0   GtkApplicationWindow   css window role Window     at     0     0 size 1366 x  238 focusable false 
   | widget 1   GtkBox                 css box role Generic    at    12    12 size 1342 x  214 focusable false 
   | widget 2   GtkBox                 css box role Generic    at    12    12 size 1342 x   34 focusable false 
@@ -485,6 +489,7 @@ The guest vt017-b (the build host) was started with snapshot; its recorded disk 
   | status of the program: 0
   | === control 100 300 100
   | inspect: control text 100 %, window asked 300 px, status 100 %
+  | settings that GTK reads: theme Some("Default"), font Some("Sans 10"), xft-dpi 98304, animations true; GTK_THEME None
   | widget 0   GtkApplicationWindow   css window role Window     at     0     0 size  300 x  200 focusable false 
   | widget 1   GtkScrolledWindow      css scrolledwindow role Generic    at     0     0 size  300 x  200 focusable true 
   | widget 2   GtkViewport            css viewport role Generic    at     0     0 size  300 x  200 focusable false 
@@ -536,4 +541,6 @@ The guest vt017-b (the build host) was started with snapshot; its recorded disk 
   | contrast GtkLabel       text 1.92 to 1 against color or gradient nodes of the widget (limit 4.5)
   | RESULT contrast below its limit: 5; not read: 0
   | status of the program: 0
+  | RIGFILE out c4a410beb5f0b129a059052436105cd7630a5b40e0ac2f409d1acd8279de1eb8 vt017-proto-inspect
+  | archive written to /dev/rsd1c
   | === guest-dev end 0

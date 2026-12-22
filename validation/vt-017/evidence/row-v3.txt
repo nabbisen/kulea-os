@@ -1,0 +1,118 @@
+Row V-3: animations switched off, while the program runs and before its start (the final package; level 2 with the build of the feature inspect)
+
+=== vt017-g-v3f-1
+--- result-3
+  | python: /usr/local/bin/python3; mode v3; program package; environment
+  | program: /usr/local/bin/vt017-proto e0504cd36ac30483dc479f99c464f8e94a29547e4678249c270a23efe2abf495
+  | t-vt017.py status 0
+--- result-4
+  | 13:13:21 names of the setting in libgtk: Gtk/EnableAnimations
+  | 13:13:23 --- level 2, default: status -6
+  | 13:13:23   level2 default: inspect: program text 0 %, window asked 420 px, status 100 %
+  | 13:13:23   level2 default: settings that GTK reads: theme Some("Greybird"), font Some("Sans 12"), xft-dpi 98304, animations true; GTK_THEME None
+  | 13:13:23   level2 default: --- name and role
+  | 13:13:23   level2 default: control GtkText        role None name readable through the toolkit: no
+  | 13:13:23   level2 default: control GtkToggleButton role ToggleButton name readable through the toolkit: no
+  | 13:13:23   level2 default: control GtkCheckButton role Checkbox name readable through the toolkit: yes, "Append to the file"
+  | 13:13:23   level2 default: control GtkButton      role Button name readable through the toolkit: yes, "Save"
+  | 13:13:23   level2 default: control GtkButton      role Button name readable through the toolkit: yes, "Clear"
+  | 13:13:23   level2 default: --- text cut off
+  | 13:13:23   level2 default: text GtkLabel layout 33 x 19 in 60 x 30: ellipsized false, wider false, higher false
+  | 13:13:23   level2 default: text GtkText  layout 0 x 19 in 320 x 28: ellipsized false, wider false, higher false
+  | 13:13:23   level2 default: text GtkLabel layout 27 x 19 in 60 x 28: ellipsized false, wider false, higher false
+  | 13:13:23   level2 default: text GtkLabel layout 54 x 19 in 54 x 24: ellipsized false, wider false, higher false
+  | 13:13:23   level2 default: text GtkLabel layout 144 x 19 in 366 x 19: ellipsized false, wider false, higher false
+  | 13:13:23   level2 default: text GtkLabel layout 40 x 19 in 40 x 24: ellipsized false, wider false, higher false
+  | 13:13:23   level2 default: text GtkLabel layout 42 x 19 in 42 x 24: ellipsized false, wider false, higher false
+  | 13:13:23   level2 default: text GtkLabel layout 250 x 19 in 396 x 19: ellipsized false, wider false, higher false
+  | 13:13:23   level2 default: RESULT text cut off: 0
+  | 13:13:23   level2 default: --- overlap
+  | 13:13:23   level2 default: RESULT overlapping controls and texts: 0
+  | 13:13:23   level2 default: window 420 x 176; display 1366 x 768; window fits the display: true
+  | 13:13:23   level2 default: RESULT controls and texts outside the window: 0
+  | 13:13:23   level2 default: --- size of a target
+  | 13:13:23   level2 default: target GtkText        320 x 28
+  | 13:13:23   level2 default: target GtkToggleButton 330 x 28
+  | 13:13:23   level2 default: target GtkCheckButton 396 x 23  BELOW 24 x 24
+  | 13:13:23   level2 default: target GtkButton      58 x 28
+  | 13:13:23   level2 default: target GtkButton      60 x 28
+  | 13:13:23   level2 default: RESULT targets below 24 x 24: 1
+  | 13:13:23   level2 default: --- contrast
+  | 13:13:23 started /usr/local/bin/vt017-proto, process 31720, environment []
+  | 13:13:24 the window is in the tree after 0.6 s
+  | 13:13:30 ok: the text field is in the tree
+  | 13:13:31 key pressed by the host: tab
+  | 13:13:37 key pressed by the host: tab
+  | 13:13:39 summary: animations on: focus to the check box: 582 pictures (114 a second); before and after are the same; pictures between the two: 0 (from the first change to the last 0 ms)
+  | 13:13:43 key pressed by the host: spc
+  | 13:13:45 summary: animations on: Space checks the check box: 556 pictures (113 a second); before and after differ; pictures between the two: 13 (from the first change to the last 392 ms)
+  | 13:13:49 key pressed by the host: tab
+  | 13:13:51 summary: animations on: focus from the check box to Save: 575 pictures (112 a second); before and after are the same; pictures between the two: 0 (from the first change to the last 0 ms)
+  | 13:13:55 key pressed by the host: spc
+  | 13:13:57 summary: animations on: Space presses Save: 530 pictures (104 a second); before and after are the same; pictures between the two: 0 (from the first change to the last 0 ms)
+  | 13:14:02 setting /Gtk/EnableAnimations: before '', now '0'
+  | 13:14:10 the program after animations were switched off: runs
+  | 13:14:10 ok: the program runs after the change of the setting
+  | 13:14:10 ok: the text field is in the tree
+  | 13:14:12 key pressed by the host: tab
+  | 13:14:15 key pressed by the host: tab
+  | 13:14:18 key pressed by the host: tab
+  | 13:14:24 key pressed by the host: tab
+  | 13:14:26 summary: animations switched off while running: focus to the check box: 571 pictures (111 a second); before and after are the same; pictures between the two: 0 (from the first change to the last 0 ms)
+  | 13:14:30 key pressed by the host: spc
+  | 13:14:32 summary: animations switched off while running: Space checks the check box: 541 pictures (110 a second); before and after differ; pictures between the two: 0 (from the first change to the last 0 ms)
+  | 13:14:36 key pressed by the host: tab
+  | 13:14:38 summary: animations switched off while running: focus from the check box to Save: 548 pictures (107 a second); before and after are the same; pictures between the two: 0 (from the first change to the last 0 ms)
+  | 13:14:42 key pressed by the host: spc
+  | 13:14:44 summary: animations switched off while running: Space presses Save: 560 pictures (109 a second); before and after are the same; pictures between the two: 0 (from the first change to the last 0 ms)
+  | 13:14:47 capture of the display: v3-off-running
+  | 13:14:47 the program ended with status -15
+  | 13:14:47 started /usr/local/bin/vt017-proto, process 96421, environment []
+  | 13:14:48 the window is in the tree after 0.5 s
+  | 13:14:54 ok: the text field is in the tree
+  | 13:14:55 key pressed by the host: tab
+  | 13:15:01 key pressed by the host: tab
+  | 13:15:04 summary: animations off before the start: focus to the check box: 555 pictures (108 a second); before and after are the same; pictures between the two: 0 (from the first change to the last 0 ms)
+  | 13:15:07 key pressed by the host: spc
+  | 13:15:09 summary: animations off before the start: Space checks the check box: 522 pictures (106 a second); before and after differ; pictures between the two: 0 (from the first change to the last 0 ms)
+  | 13:15:14 key pressed by the host: tab
+  | 13:15:16 summary: animations off before the start: focus from the check box to Save: 543 pictures (106 a second); before and after are the same; pictures between the two: 0 (from the first change to the last 0 ms)
+  | 13:15:20 key pressed by the host: spc
+  | 13:15:22 summary: animations off before the start: Space presses Save: 551 pictures (108 a second); before and after are the same; pictures between the two: 0 (from the first change to the last 0 ms)
+  | 13:15:25 capture of the display: v3-off-start
+  | 13:15:25 the program ended with status -15
+  | 13:15:26 --- level 2, animations off: status -6
+  | 13:15:26   level2 animations off: inspect: program text 0 %, window asked 420 px, status 100 %
+  | 13:15:26   level2 animations off: settings that GTK reads: theme Some("Greybird"), font Some("Sans 12"), xft-dpi 98304, animations false; GTK_THEME None
+  | 13:15:26   level2 animations off: --- name and role
+  | 13:15:26   level2 animations off: control GtkText        role None name readable through the toolkit: no
+  | 13:15:26   level2 animations off: control GtkToggleButton role ToggleButton name readable through the toolkit: no
+  | 13:15:26   level2 animations off: control GtkCheckButton role Checkbox name readable through the toolkit: yes, "Append to the file"
+  | 13:15:26   level2 animations off: control GtkButton      role Button name readable through the toolkit: yes, "Save"
+  | 13:15:26   level2 animations off: control GtkButton      role Button name readable through the toolkit: yes, "Clear"
+  | 13:15:26   level2 animations off: --- text cut off
+  | 13:15:26   level2 animations off: text GtkLabel layout 33 x 19 in 60 x 30: ellipsized false, wider false, higher false
+  | 13:15:26   level2 animations off: text GtkText  layout 0 x 19 in 320 x 28: ellipsized false, wider false, higher false
+  | 13:15:26   level2 animations off: text GtkLabel layout 27 x 19 in 60 x 28: ellipsized false, wider false, higher false
+  | 13:15:26   level2 animations off: text GtkLabel layout 54 x 19 in 54 x 24: ellipsized false, wider false, higher false
+  | 13:15:26   level2 animations off: text GtkLabel layout 144 x 19 in 366 x 19: ellipsized false, wider false, higher false
+  | 13:15:26   level2 animations off: text GtkLabel layout 40 x 19 in 40 x 24: ellipsized false, wider false, higher false
+  | 13:15:26   level2 animations off: text GtkLabel layout 42 x 19 in 42 x 24: ellipsized false, wider false, higher false
+  | 13:15:26   level2 animations off: text GtkLabel layout 250 x 19 in 396 x 19: ellipsized false, wider false, higher false
+  | 13:15:26   level2 animations off: RESULT text cut off: 0
+  | 13:15:26   level2 animations off: --- overlap
+  | 13:15:26   level2 animations off: RESULT overlapping controls and texts: 0
+  | 13:15:26   level2 animations off: window 420 x 176; display 1366 x 768; window fits the display: true
+  | 13:15:26   level2 animations off: RESULT controls and texts outside the window: 0
+  | 13:15:26   level2 animations off: --- size of a target
+  | 13:15:26   level2 animations off: target GtkText        320 x 28
+  | 13:15:26   level2 animations off: target GtkToggleButton 330 x 28
+  | 13:15:26   level2 animations off: target GtkCheckButton 396 x 23  BELOW 24 x 24
+  | 13:15:26   level2 animations off: target GtkButton      58 x 28
+  | 13:15:26   level2 animations off: target GtkButton      60 x 28
+  | 13:15:26   level2 animations off: RESULT targets below 24 x 24: 1
+  | 13:15:26   level2 animations off: --- contrast
+  | 13:15:26 setting /Gtk/EnableAnimations restored: 'Property "/Gtk/EnableAnimations" does not exist on channel "xsettings".'
+  | 13:15:26 the program ended with status -15
+  | 13:15:26 orca ended with status None
+

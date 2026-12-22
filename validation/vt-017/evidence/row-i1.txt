@@ -1,56 +1,56 @@
 Row I-1: hiragana and kanji with IBus and anthy (the final package)
 
-=== vt017-g-i1-p-1
+=== vt017-g-i1f-1
 --- result-1
-  | 23:52:18 stop fcitx5: none
-  | 23:52:18 input mode of anthy (0: hiragana): 0
-  | 23:52:26 ibus-daemon: 37534
-  | 23:52:26 ok: ibus answers
-  | 23:52:30 ibus engine anthy: anthy
-  | 23:52:30 the input method ibus; GTK_IM_MODULE=ibus XMODIFIERS=@im=ibus
-  | 23:52:30 versions: ibus-anthy-* ibus-gtk4-* fcitx-* fcitx-anthy-* fcitx-gtk-* gtk+4-* inst:ibus-1.5.34
-  | 23:52:30 started /usr/local/bin/vt017-proto, process 98444, environment [('GTK_IM_MODULE', 'ibus'), ('VT017_IM', 'ibus'), ('XDG_CONFIG_HOME', '/home/tester/.config'), ('XMODIFIERS', '@im=ibus')]
-  | 23:52:30 the window is in the tree after 0.6 s
-  | 23:52:34 ok: the text field is in the tree
-  | 23:52:37 text typed by the host: nihongo
-  | 23:52:42 capture of the display: hiragana-preedit
-  | 23:52:44 key pressed by the host: ret
-  | 23:52:49 capture of the display: hiragana-committed
-  | 23:52:49 ok: the text field holds the hiragana
-  | 23:52:49 hiragana: the text field holds 'にほんご' (read through AT-SPI)
-  | 23:52:49 ok: Save offers actions ['click']
-  | 23:52:49 performed 'click' of Save
-  | 23:52:50 ok: the file holds the hiragana
-  | 23:52:50 hiragana: the file note-1.txt holds b'\xe3\x81\xab\xe3\x81\xbb\xe3\x82\x93\xe3\x81\x94'
-  | 23:52:50 ok: the text field is empty
-  | 23:52:54 text typed by the host: nihongo
-  | 23:52:59 capture of the display: kanji-preedit
-  | 23:53:01 key pressed by the host: spc
-  | 23:53:06 key pressed by the host: ret
-  | 23:53:12 capture of the display: kanji-committed
-  | 23:53:12 ok: the text field holds the kanji
-  | 23:53:12 kanji: the text field holds '日本語' (read through AT-SPI)
-  | 23:53:12 ok: Save offers actions ['click']
-  | 23:53:12 performed 'click' of Save
-  | 23:53:12 ok: the file holds the kanji
-  | 23:53:12 kanji: the file note-1.txt holds b'\xe6\x97\xa5\xe6\x9c\xac\xe8\xaa\x9e'
-  | 23:53:12 ok: the text field is empty
-  | 23:53:16 text typed by the host: nihongo
-  | 23:53:20 key pressed by the host: spc
-  | 23:53:24 key pressed by the host: spc
-  | 23:53:29 capture of the display: candidates
-  | 23:53:31 key pressed by the host: esc
-  | 23:53:34 key pressed by the host: esc
-  | 23:53:37 key pressed by the host: esc
-  | 23:53:38 message of the program: (process:98444): Gtk-WARNING **: 23:52:30.379: Locale not supported by C library.
-  | 23:53:38 message of the program: 	Using the fallback 'C' locale.
-  | 23:53:38 the program ended with status -15
-  | 23:53:38 orca ended with status None
+  | 12:40:17 stop fcitx5: none
+  | 12:40:17 input mode of anthy (0: hiragana): 0
+  | 12:40:25 ibus-daemon: 79858
+  | 12:40:25 ok: ibus answers
+  | 12:40:28 ibus engine anthy: anthy
+  | 12:40:28 the input method ibus; GTK_IM_MODULE=ibus XMODIFIERS=@im=ibus
+  | 12:40:28 versions: ibus-anthy-* ibus-gtk4-* fcitx-* fcitx-anthy-* fcitx-gtk-* gtk+4-* inst:ibus-1.5.34
+  | 12:40:28 started /usr/local/bin/vt017-proto, process 56438, environment [('GTK_IM_MODULE', 'ibus'), ('VT017_IM', 'ibus'), ('XDG_CONFIG_HOME', '/home/tester/.config'), ('XMODIFIERS', '@im=ibus')]
+  | 12:40:29 the window is in the tree after 0.6 s
+  | 12:40:33 ok: the text field is in the tree
+  | 12:40:37 text typed by the host: nihongo
+  | 12:40:41 capture of the display: hiragana-preedit
+  | 12:40:43 key pressed by the host: ret
+  | 12:40:48 capture of the display: hiragana-committed
+  | 12:40:48 ok: the text field holds the hiragana
+  | 12:40:48 hiragana: the text field holds 'にほんご' (read through AT-SPI)
+  | 12:40:48 ok: Save offers actions ['click']
+  | 12:40:48 performed 'click' of Save
+  | 12:40:48 ok: the file holds the hiragana
+  | 12:40:48 hiragana: the file note-1.txt holds b'\xe3\x81\xab\xe3\x81\xbb\xe3\x82\x93\xe3\x81\x94'
+  | 12:40:48 ok: the text field is empty
+  | 12:40:53 text typed by the host: nihongo
+  | 12:40:58 capture of the display: kanji-preedit
+  | 12:41:00 key pressed by the host: spc
+  | 12:41:05 key pressed by the host: ret
+  | 12:41:09 capture of the display: kanji-committed
+  | 12:41:09 ok: the text field holds the kanji
+  | 12:41:09 kanji: the text field holds '日本語' (read through AT-SPI)
+  | 12:41:09 ok: Save offers actions ['click']
+  | 12:41:09 performed 'click' of Save
+  | 12:41:10 ok: the file holds the kanji
+  | 12:41:10 kanji: the file note-1.txt holds b'\xe6\x97\xa5\xe6\x9c\xac\xe8\xaa\x9e'
+  | 12:41:10 ok: the text field is empty
+  | 12:41:14 text typed by the host: nihongo
+  | 12:41:18 key pressed by the host: spc
+  | 12:41:22 key pressed by the host: spc
+  | 12:41:27 capture of the display: candidates
+  | 12:41:29 key pressed by the host: esc
+  | 12:41:32 key pressed by the host: esc
+  | 12:41:35 key pressed by the host: esc
+  | 12:41:36 message of the program: (process:56438): Gtk-WARNING **: 12:40:28.859: Locale not supported by C library.
+  | 12:41:36 message of the program: 	Using the fallback 'C' locale.
+  | 12:41:36 the program ended with status -15
+  | 12:41:36 orca ended with status None
 --- result-3
-  | (process:98444): Gtk-WARNING **: 23:52:30.379: Locale not supported by C library.
+  | (process:56438): Gtk-WARNING **: 12:40:28.859: Locale not supported by C library.
   | 	Using the fallback 'C' locale.
 --- result-5
   | python: /usr/local/bin/python3; mode imrow; program package; environment VT017_IM=ibus GTK_IM_MODULE=ibus XMODIFIERS=@im=ibus XDG_CONFIG_HOME=/home/tester/.config
-  | program: /usr/local/bin/vt017-proto 4c68e14bfd2b3e36072e2a8834b1e89bc94960b1f8991472b490ff2a10e96a85
+  | program: /usr/local/bin/vt017-proto e0504cd36ac30483dc479f99c464f8e94a29547e4678249c270a23efe2abf495
   | t-vt017.py status 0
 

@@ -1,0 +1,140 @@
+Row S-7 with the final package: Orca, IBus, and fcitx5 started, or started again, after the second call of pledge(2)
+
+=== vt017-g-s7f-orca-1
+--- result-3
+  | (process:33972): Gtk-WARNING **: 12:54:39.112: Locale not supported by C library.
+  | 	Using the fallback 'C' locale.
+  | (vt017-proto:33972): IBUS-WARNING **: 12:54:39.244: Failed to mkdir /home/tester/.rig/out/scratch/config/ibus/bus: No such file or directory
+--- result-4
+  | 12:54:39 started /usr/local/bin/vt017-proto, process 33972, environment []
+  | 12:54:39 the window is in the tree after 0.6 s
+  | 12:54:49 ok: the text field is in the tree
+  | 12:54:49 the program after the window and the second call: runs
+  | 12:54:50 orca --version: Orca version 50.2, AT-SPI2 version: 2.60.6
+  | 12:54:50 the debug file of Orca is the terminal /dev/ttyp0
+  | 12:54:50 started orca, process 97713
+  | 12:54:51 ok: the log of Orca has speech output
+  | 12:55:06 the program after Orca was started: runs
+  | 12:55:08 key pressed by the host: tab
+  | 12:55:13 Tab: focus on toggle button 'File'; Orca said ['tab', 'VT-017 prototype', 'File', 'combo box', 'Note 1.', 'opens popup']
+  | 12:55:15 key pressed by the host: tab
+  | 12:55:20 Tab: focus on check box 'Append to the file'; Orca said ['tab', 'Append to the file', 'check box not checked.']
+  | 12:55:20 all speech of Orca: ['Screen reader on.', 'tab', 'VT-017 prototype', 'File', 'combo box', 'Note 1.', 'opens popup', 'tab', 'Append to the file', 'check box not checked.']
+  | 12:55:20 the program after two presses of Tab with Orca: runs
+  | 12:55:20 summary: orca: the program lives: YES; the service works for it afterwards: YES
+  | 12:55:20 messages of the program: 3 lines
+  | 12:55:20 message of the program: (process:33972): Gtk-WARNING **: 12:54:39.112: Locale not supported by C library.
+  | 12:55:20 message of the program: 	Using the fallback 'C' locale.
+  | 12:55:20 message of the program: (vt017-proto:33972): IBUS-WARNING **: 12:54:39.244: Failed to mkdir /home/tester/.rig/out/scratch/config/ibus/bus: No such file or directory
+  | 12:55:20 the program ended with status -15
+  | 12:55:21 ktrace, the last sockets of the program: 33972 vt017-proto STRU struct sockaddr { AF_UNIX, "/tmp/run/user/1000/wayland-0" }
+  | 12:55:21 ktrace, the last sockets of the program: 33972 vt017-proto STRU struct sockaddr { AF_UNIX, "/tmp/.X11-unix/X0" }
+  | 12:55:21 ktrace, the last sockets of the program: 33972 vt017-proto STRU struct sockaddr { AF_UNIX, "/tmp/.X11-unix/X0" }
+  | 12:55:21 ktrace, the last sockets of the program: 33972 vt017-proto STRU struct sockaddr { AF_UNIX, "" }
+  | 12:55:21 ktrace, the last sockets of the program: 33972 vt017-proto STRU struct sockaddr { AF_UNIX, "/tmp/dbus-A7KEjBO6bO" }
+  | 12:55:21 ktrace, the last sockets of the program: 33972 vt017-proto STRU struct sockaddr { AF_UNIX, "/tmp/run/user/1000/at-spi/bus_0" }
+  | 12:55:21 the program ended with status -15
+  | 12:55:21 orca ended with status 0
+--- result-6
+  | python: /usr/local/bin/python3; mode s7; program package; environment VT017_SERVICE=orca
+  | program: /usr/local/bin/vt017-proto e0504cd36ac30483dc479f99c464f8e94a29547e4678249c270a23efe2abf495
+  | t-vt017.py status 0
+
+=== vt017-g-s7f-ibus-1
+--- result-2
+  | (process:92662): Gtk-WARNING **: 13:02:30.590: Locale not supported by C library.
+  | 	Using the fallback 'C' locale.
+--- result-3
+  | 13:02:19 stop fcitx5: none
+  | 13:02:19 input mode of anthy (0: hiragana): 0
+  | 13:02:27 ibus-daemon: 29348
+  | 13:02:27 ok: ibus answers
+  | 13:02:30 ibus engine anthy: anthy
+  | 13:02:30 started /usr/local/bin/vt017-proto, process 92662, environment [('GTK_IM_MODULE', 'ibus'), ('XDG_CONFIG_HOME', '/home/tester/.config'), ('XMODIFIERS', '@im=ibus')]
+  | 13:02:31 the window is in the tree after 0.6 s
+  | 13:02:41 ok: the text field is in the tree
+  | 13:02:41 the program after the window and the second call: runs
+  | 13:02:48 text typed by the host: nihongo
+  | 13:02:52 key pressed by the host: spc
+  | 13:02:56 key pressed by the host: ret
+  | 13:03:00 before the restart: the text field holds '日本語'
+  | 13:03:00 ok: the input method works before the restart
+  | 13:03:00 ok: the text field holds the test text
+  | 13:03:04 stop ibus-daemon: none
+  | 13:03:04 the program after ibus-daemon was stopped: runs
+  | 13:03:15 start ibus-daemon again: 22035 anthy
+  | 13:03:20 the program after ibus-daemon was started again: ended with status -6
+  | 13:03:25 core file: -rw-------  1 tester  tester  28281008 Dec 22 13:03 ./vt017-proto.core
+  | 13:03:25 core file: the whole test text (UTF-8) occurs 3 times in 28281008 bytes
+  | 13:03:25 core file: its ASCII beginning occurs 3 times in 28281008 bytes
+  | 13:03:25 summary: ibus: the program lives: NO; the service works for it afterwards: NO
+  | 13:03:25 messages of the program: 2 lines
+  | 13:03:25 message of the program: (process:92662): Gtk-WARNING **: 13:02:30.590: Locale not supported by C library.
+  | 13:03:25 message of the program: 	Using the fallback 'C' locale.
+  | 13:03:25 the program ended with status -6
+  | 13:03:26 ktrace: 92662 vt017-proto PLDG kill, "proc", errno 1 Operation not permitted
+  | 13:03:26 ktrace: 92662 vt017-proto PSIG SIGABRT SIG_DFL
+  | 13:03:26 ktrace, the last sockets of the program: 92662 vt017-proto STRU struct sockaddr { AF_UNIX, "/tmp/.X11-unix/X0" }
+  | 13:03:26 ktrace, the last sockets of the program: 92662 vt017-proto STRU struct sockaddr { AF_UNIX, "/tmp/.X11-unix/X0" }
+  | 13:03:26 ktrace, the last sockets of the program: 92662 vt017-proto STRU struct sockaddr { AF_UNIX, "" }
+  | 13:03:26 ktrace, the last sockets of the program: 92662 vt017-proto STRU struct sockaddr { AF_UNIX, "/tmp/dbus-eGezAJJVbM" }
+  | 13:03:26 ktrace, the last sockets of the program: 92662 vt017-proto STRU struct sockaddr { AF_UNIX, "/tmp/run/user/1000/at-spi/bus_0" }
+  | 13:03:26 ktrace, the last sockets of the program: 92662 vt017-proto STRU struct sockaddr { AF_UNIX, "/tmp/dbus-ln2w4Bs8" }
+  | 13:03:26 the program ended with status -6
+  | 13:03:26 orca ended with status None
+--- result-5
+  | python: /usr/local/bin/python3; mode s7; program package; environment VT017_SERVICE=ibus GTK_IM_MODULE=ibus XMODIFIERS=@im=ibus XDG_CONFIG_HOME=/home/tester/.config
+  | program: /usr/local/bin/vt017-proto e0504cd36ac30483dc479f99c464f8e94a29547e4678249c270a23efe2abf495
+  | t-vt017.py status 0
+
+=== vt017-g-s7f-fcitx-1
+--- result-2
+  | (process:92266): Gtk-WARNING **: 13:05:53.734: Locale not supported by C library.
+  | 	Using the fallback 'C' locale.
+--- result-3
+  | 13:05:40 stop ibus:
+  | 13:05:43 stop fcitx5: none
+  | 13:05:51 fcitx5 -d: 33405
+  | 13:05:51 fcitx5 output: I2026-12-22 13:05:43.621432 inputmethodmanager.cpp:209] Found 617 input method(s) in addon keyboard | I2026-12-22 13:05:43.635280 addonmanager.cpp:205] Loaded addon kimpanel | I2026-12-22 13:05:43.635763 addonmanager.cpp:205] Loaded addon virtualkeyboard | I2026-12-22 13:05:43.664690 classicui.cpp:64] Created classicui for x11 display::0.0 | I2026-12-22 13:05:43.664790 addo
+  | 13:05:51 fcitx5-remote: 0 |  |  |  | Usage: fcitx5-remote [OPTION] | 	-c		inactivate input method | 	-o		activate input method | 	-r		reload fcitx config | 	-t,-T		switch Active/Inactive | 	-e		Request fcitx to exit | 	-a		print fcitx's dbus address | 	-m <imname>	print corresponding addon name for im | 	-g <group>	set current input method group | 	-q		Get current input method group name | 	-n		Ge
+  | 13:05:53 fcitx5-remote -s anthy:
+  | 13:05:53 started /usr/local/bin/vt017-proto, process 92266, environment [('GTK_IM_MODULE', 'fcitx'), ('XDG_CONFIG_HOME', '/home/tester/.config'), ('XMODIFIERS', '@im=fcitx')]
+  | 13:05:54 the window is in the tree after 0.6 s
+  | 13:06:04 ok: the text field is in the tree
+  | 13:06:04 the program after the window and the second call: runs
+  | 13:06:05 key pressed by the host: ctrlspc
+  | 13:06:11 text typed by the host: nihongo
+  | 13:06:15 key pressed by the host: spc
+  | 13:06:19 key pressed by the host: ret
+  | 13:06:23 before the restart: the text field holds '日本語'
+  | 13:06:23 ok: the input method works before the restart
+  | 13:06:23 ok: the text field holds the test text
+  | 13:06:27 stop fcitx5: none
+  | 13:06:27 the program after fcitx5 was stopped: runs
+  | 13:06:35 start fcitx5 again: 80000 keyboard-us
+  | 13:06:40 the program after fcitx5 was started again: runs
+  | 13:06:41 key pressed by the host: ctrlspc
+  | 13:06:44 fcitx5-remote -n after Ctrl+Space: anthy
+  | 13:06:48 text typed by the host: nihongo
+  | 13:06:53 key pressed by the host: spc
+  | 13:06:58 key pressed by the host: ret
+  | 13:07:02 after the restart: the text field holds '日本語'
+  | 13:07:02 the program after the input of the second conversion: runs
+  | 13:07:02 summary: fcitx: the program lives: YES; the service works for it afterwards: YES
+  | 13:07:02 messages of the program: 2 lines
+  | 13:07:02 message of the program: (process:92266): Gtk-WARNING **: 13:05:53.734: Locale not supported by C library.
+  | 13:07:02 message of the program: 	Using the fallback 'C' locale.
+  | 13:07:02 the program ended with status -15
+  | 13:07:03 ktrace, the last sockets of the program: 92266 vt017-proto STRU struct sockaddr { AF_UNIX, "/tmp/.X11-unix/X0" }
+  | 13:07:03 ktrace, the last sockets of the program: 92266 vt017-proto STRU struct sockaddr { AF_UNIX, "/tmp/.X11-unix/X0" }
+  | 13:07:03 ktrace, the last sockets of the program: 92266 vt017-proto STRU struct sockaddr { AF_UNIX, "" }
+  | 13:07:03 ktrace, the last sockets of the program: 92266 vt017-proto STRU struct sockaddr { AF_UNIX, "/tmp/dbus-7B33L5pf0Z" }
+  | 13:07:03 ktrace, the last sockets of the program: 92266 vt017-proto STRU struct sockaddr { AF_UNIX, "/tmp/run/user/1000/at-spi/bus_0" }
+  | 13:07:03 ktrace, the last sockets of the program: 92266 vt017-proto STRU struct sockaddr { AF_UNIX, "/tmp/dbus-7B33L5pf0Z" }
+  | 13:07:03 the program ended with status -15
+  | 13:07:03 orca ended with status None
+--- result-5
+  | python: /usr/local/bin/python3; mode s7; program package; environment VT017_SERVICE=fcitx GTK_IM_MODULE=fcitx XMODIFIERS=@im=fcitx XDG_CONFIG_HOME=/home/tester/.config
+  | program: /usr/local/bin/vt017-proto e0504cd36ac30483dc479f99c464f8e94a29547e4678249c270a23efe2abf495
+  | t-vt017.py status 0
+

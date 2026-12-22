@@ -20,7 +20,16 @@ H-003-05 turns it into the rows of its WP-3: B-1 to B-5 for the build, and R-1, 
 
 ## 2. Result
 
-Not yet stated. This is Part 5a: the trials of section 4.13 are done; the final source and package wait for an answer about S-7. Parts 1 to 3 (accepted) gave the inputs, the program and its port, the rows B, and the first session rows. Part 4 ran the searches with the screen reader and both input methods, fixed the sets, built the final package once, and ran every row with it (sections 4.11 and 4.12): the accessibility tree, the screen reader, both input methods, confinement, and the rows B. Two results do not hold: the screen reader does not say the status message of the label (A-4), and the check box cannot be operated through AT-SPI (T-1). V-1 to V-3 and M-1 follow in Part 5. The coverage of the rows is in section 9; the facts that the documents need are in section 6.
+**The means exist and work for this window, with these exceptions.** The program is built as a package from pinned crates with the network blocked, refuses `unsafe` code, is tested without a screen, appears in the accessibility tree with its names, is read by Orca, takes Japanese text through IBus and fcitx5, and runs confined by `unveil(2)` and `pledge(2)` (sections 4.11, 4.12, 4.14). What does not hold or is restricted:
+
+1. The status message of the label with the role of status is not spoken (A-4); the announce call is, and the final package uses both.
+2. The check box cannot be operated through AT-SPI (T-1).
+3. With the renderer that GTK chooses on this display, the window shows nothing; the package sets the Cairo renderer (R-1).
+4. With the theme of the session, keyboard focus on "Save" is not visible, and the check box is below the contrast and target limits (V-2).
+5. A change of the resolution to 200 % while the program runs leaves the lower part of the window below the display (V-1).
+6. A restart of IBus ends the confined program; a restart of fcitx5 does not (S-7).
+
+All rows of Parts 1 to 5 have been run; the coverage is in section 9, the facts that the documents need are in section 6.
 
 ## 3. Environment
 
@@ -29,7 +38,7 @@ The host, QEMU, the firmware, and the display of the guests are those of VT-032 
 | Guest | Made from | Used for | State |
 |---|---|---|---|
 | `vt017-b` | An image whose base is `vt032-build` (VT-032, step 3): the installed system with the ports tree of the release | The build (rows B) | After the stage `packages`: `rust`, `cargo-generate-vendor`, `gtk+4`, and what they need, 76 packages in all |
-| `vt017-g` | An image whose base is `vt015-d` (VT-015), the Xfce session with the default service set; its base is `vt032-g` | The program in the session (all other rows) | After the stage `prototype` (Part 3): the package of the final source on top of the 281 packages of the stage `packages`, 282 packages in all; the recorded state is the one of section 4.7 |
+| `vt017-g` | An image whose base is `vt015-d` (VT-015), the Xfce session with the default service set; its base is `vt032-g` | The program in the session (all other rows) | After the stage `prototype` (Part 3): the package of the final source on top of the 281 packages of the stage `packages`, 282 packages in all; the recorded state is the one of section 4.14 |
 
 `10-guest.py --make NAME` makes a guest, and `10-guest.py NAME STAGE` runs a stage. The bases are never written to: the checksums of the images of the guest and of its bases are recorded (`guests/NAME.state`, in the work area) and compared before and after every stage; a stage that changes the guest saves the recorded state first and puts it back when it fails. The session guest is driven through the agent and the jobs of VT-015 (its `flows.py` and `job-lib.sh`, imported unchanged); the build host is driven through the console, as VT-032 did (`rig.py`, imported unchanged).
 
@@ -260,7 +269,7 @@ Every row of this section ran once with the final package of section 4.11 (`368a
 
 **S-5** (`vt017-g-probes-p-final-1`, `vt017-g-s5-entry-1`, `evidence/row-s5.txt`). With the package: `read`, `write`, and `exec` are refused with "No such file or directory", `network` ends the process (`pledge "inet"`, status 134). The variants "both calls", "`unveil` only", "`pledge` only" use the sets of section 4.9 (not those of the package): they show which of the two calls refuses. The probes run after the first call and before the second, so the first set of the package still allows `proc`; `execve` needs `exec`, which no set has. **Started without a terminal** by two autostart entries of the Xfce session (`network`, and `read` as a sign that the entries run): **the user sees nothing**: no window, no notification (the capture of the display), no line in `~/.xsession-errors`; the administrator finds nothing in `dmesg` or `/var/log/messages`. What remains is the file `vt017-proto.core` (about 22 MB) in the home directory of the user. The output of the `read` probe does not appear in a file that was looked at.
 
-**R-1** (`vt017-g-rest-default-final-1`, `rest-cairo-p-final-1`, `evidence/row-r1.txt`). Cairo (package): window after 0.5 to 0.6 s, 0.02 s of processor time in ten minutes at rest, 68,100 kB resident. Default renderer (GL on `llvmpipe`, trial program, unconfined): 1.0 to 1.6 s, 0.36 s, 140,896 kB resident. These hold for a display without acceleration; a display with acceleration is not observable in the rig.
+**R-1** (`vt017-g-rest-default-final-1`, `rest-cairo-p-final-1`, `evidence/row-r1.txt`). Cairo (package): window after 0.5 to 0.6 s, 0.02 s of processor time in ten minutes at rest, 68,100 kB resident. Default renderer (GL on `llvmpipe`, trial program, unconfined): 1.0 to 1.6 s, 0.36 s, 140,896 kB resident. These hold for a display without acceleration; a display with acceleration is not observable in the rig. **Added in Part 5:** with this default renderer the window shows nothing on the display (section 4.14); no capture was looked at in this part.
 
 **A-2** (`vt017-g-a2-p-1`, `evidence/row-a2.txt`; Orca 50.2 on the session of section 4.11). Tab goes through Text, File, the check box, Save, Clear, and back to Text; Shift+Tab goes back. Orca says for each: "Text text.", "File combo box Note 1. opens popup", "Append to the file check box not checked.", "Save button.", "Clear button.".
 
@@ -306,6 +315,14 @@ These ran with the **trial program** of the committed source (the five means of 
 
 The daemon of the release, as the session starts it, puts its socket below `/tmp` under a new name at each start. To keep IBus the program therefore needs `proc` and `unix` in the second set **and** either all of `/tmp` or a session that fixes the directory. The first set already holds `proc` and `unix`; the paths are fixed at the first call and cannot be added later.
 
+**The finding, and the three ways** (decided in the review of Part 5a: the final package takes (c)):
+
+| Way | What the program keeps | What it costs |
+|---|---|---|
+| (a) `proc unix` in the second set, `/tmp` `rw` | lives through a restart of IBus | the second call removes only `prot_exec` and `flock`; every file and socket below `/tmp` that the account may open is open to the program from the first call on |
+| (b) `proc unix` in the second set, one directory `rw`, which the session fixes for the daemon | the same | the same for the promises; the paths stay narrow; it rests on a setting of the session that no document specifies |
+| (c) the sets as they are | — | a restart of `ibus-daemon` ends the program without a message and leaves a core file that holds what was typed |
+
 **S-5, the promise `error`** (`vt017-g-probe-error-1`, `evidence/row-s5-error.txt`): with `error` added to the first set, the probe `network` receives "Function not implemented" (`ENOSYS`) from `socket(2)`, the program prints it and ends with status 0; no core file.
 
 **What a kill leaves** (`vt017-g-core-1`, in `evidence/row-s7.txt`: the IBus restart with the test text in the field): a file `vt017-proto.core` in the working directory of the program, mode `-rw-------`, owner `tester`, 27,925,664 bytes. **The text that was in the field can be read in it**: one search finds the test text (UTF-8) 3 times. (The S-5 runs of section 4.12 typed no text.)
@@ -313,6 +330,137 @@ The daemon of the release, as the session starts it, puts its socket below `/tmp
 **The build in the class `staff`** (`vt017-b-port-staff-1`, `evidence/port-staff.txt`): the port without privilege separation, so that `make build` runs as `tester` in `staff` with the command and the environment of the module. **It fails**: "memory allocation of 96 bytes failed" while `rustc` compiles `gtk4`; the highest sampled data size is 1,568,992 kB, the limit of the class 1,572,864 kB (1536M).
 
 **The captures** of the candidate windows of I-1 and I-2 (runs of section 4.12, the guest only, viewed): `evidence/i1-candidates.png`, `evidence/i2-candidates.png`. The runs of R-1 took no capture of the window; the next run of R-1 takes one.
+
+### 4.14 Part 5b: the final package and every row with it
+
+**What changed for the final package** (answer (c) of the review of Part 5a). "Save" sets the status label and also makes the announce call with medium priority (rows A-5). Nothing else of the program changes; the sets are those of Part 4. The other means of A-5 are compiled only into the trial program and the tests. The source was committed before the build (`f7803f0`). A fault of the level-2 program, found during the rows V (below), was fixed after them in `inspect.rs` (`443e8c5`); that file is compiled only with the feature `inspect` and is part of the dist file.
+
+**The package.** The session rows ran with the package of run `vt017-b-port-build-6` (261,276 bytes, SHA-256 `2ee58d34…`, from `f7803f0`), installed by the stage `prototype` (`evidence/guest-vt017-g-prototype.txt`): the program is `/usr/local/bin/vt017-proto`, 586,592 bytes, SHA-256 `e0504cd3…`; the recorded state is `vt017-g.qcow2` `6cbea91f…`, `vt017-g.vars.fd` `a558abb7…`, and every session row started from it with `snapshot`. The fix of level 2 changed the dist file, so the package was built again from `443e8c5` (run `vt017-b-port-build-7`, 261,269 bytes, SHA-256 `35deabd3…`). **It holds the same files as the package that the session rows ran with:** the program is byte-identical (`e0504cd3…`), so is `+DESC`, and `+CONTENTS` differs in its time stamp (`@ts`) alone. I did not run the session rows again for this package.
+
+**Rows B** (`evidence/port-build.txt`, `port-unsafe.txt`, `row-b5.txt`; the build host from `vt017-b.qcow2` `f64682f9…`, `vt017-b.vars.fd` `7722fa3c…`). Run `vt017-b-port-build-7`: the dist file (21,869 bytes) and the 66 crates retrieved from the service of the rig only; `build` 133 s of the clock of the rig; `test`: 19 passed; `portcheck` status 0; the two rules that block TCP and UDP of uid 55 count 0 packets; the highest data size of `rustc` was 1,680,864 kB, in `gtk4` (above 1536M, as in section 4.11). B-3: `vt017-b-port-unsafe-8`, the added `unsafe` line is refused. B-5: `vt017-b-b5-4`, on `Xvfb` with the default theme of GTK: in each variant no text cut off, no overlap, nothing outside the window, no small target; 3 contrast values below the limit and 1 not read. B-6: run `vt017-g-b6f-1` (`evidence/row-b6.txt`), the package on `Xvfb` with the address of the accessibility bus handed to it (section 4.10); its summary lines are the same as those of A-1.
+
+**Rows that read as in Part 4.** A-1 (`vt017-g-a1f-1`), A-2 (`a2f`), T-1 (five runs `t1f1` to `t1f5`), S-5 (`s5f`, `s5e`), I-1 (`i1f`), I-2 (`i2f`): the assertions, refusals, spoken texts, and results are those of section 4.12, line for line (times and process numbers aside). The dialog has no name; the check box has no action, so T-1 stops at it and the added step with the keyboard passes outside the rule.
+
+**A-3 and A-4** (`vt017-g-a34f-1`, `evidence/row-a34.txt`; the message lines read whole). Space on "Save", the focus on "Save": Orca says "space", **"Saved 35 bytes to note-1.txt"**, once. After "Clear" of the dialog Orca says **"The text was cleared"**. So the final package gives the message of "Save" with the focus unmoved, by the announce call (A-3). This run cannot say anything about A-4: both means are in the package, and what is spoken is the announcement. The result of A-4 (the label with the role of status is not spoken) rests on the runs with the label alone: the trial program with the final sets (section 4.13) and the package of Part 4.
+
+**S-7 with the final package** (`s7f-orca`, `s7f-ibus`, `s7f-fcitx`; `evidence/row-s7-package.txt`; the window shown, the second call made).
+
+| Service | The program lives | The service works for it afterwards | What ktrace shows |
+|---|---|---|---|
+| Orca, started | yes | yes (says the controls at Tab) | no refusal |
+| IBus, daemon stopped and started again | **no** (SIGABRT) | — | `pledge`: `kill`, "proc". A core file of 28,281,008 bytes, readable by its owner only, holds the test text three times |
+| fcitx5, stopped and started again | yes | yes (converts again) | no refusal |
+
+**S-7 with the promise `error`** (H-003-05, section 14.5; trial program; `s7e-1`, `s7e-2`, `evidence/row-s7-error.txt`). The sets of the package, except that both calls also have `error`. **A difference from the words of section 14.5:** `error` must be in the first set too, because the second call can only reduce (`pledge(2)` answers `EPERM` otherwise), and `GSK_RENDERER=cairo` and the trial switch `VT017_FIXED=1` are set.
+
+| Question | Result (`s7e-2`) |
+|---|---|
+| Does the program live? | Yes, through the stop and the new start of `ibus-daemon` |
+| What does the client library do with the refusal? | `kill(2)` is refused three times within 33 ms (the record of ktrace), and nothing is refused after that; the program used 0.00 s of processor time in the next 60 s. The library wrote no message |
+| Does the window still take text from the keyboard without the input method? | Yes: "abc" arrives. A second "nihongo", Space, Return arrives as `nihongo ` without a conversion: the input method does not come back |
+| Is a core file written? | No |
+
+`_NET_ACTIVE_WINDOW` read 0 after the restart in both runs, although the typed text reached the field; the cause is not determined. The first run (`s7e-1`) got as far as the 60 s after the restart (the program lived, 0.00 s) and then failed because of my test, which asked `xwininfo` for the window 0; `xwininfo` waits for a click then. I changed the test and ran it once more. The final package does not use `error`.
+
+**R-1** (`r1c`, `r1d`, `evidence/row-r1.txt`; `lookd`, `lookc`, `evidence/row-r1-look.txt`; captures `evidence/r1-cairo.png`, `r1-default.png`).
+
+| | Package: Cairo renderer, confined | Trial program, not confined: the renderer that GTK chooses (`GskGLRenderer` on `llvmpipe`) |
+|---|---|---|
+| Time to the window in the tree, three starts | 0.57, 0.53, 0.53 s | 1.60, 1.04, 1.55 s |
+| Processor time in ten minutes at rest | 0.03 s | 0.36 s |
+| Resident size at the end of the rest | 68,064 kB | 140,752 kB |
+| **What the window shows** | the controls (the picture of the window has 193 colours) | **nothing** (one colour, 30 s after the start and after input) |
+
+**With the renderer that GTK chooses, the program draws nothing on this display.** It still works: text typed with the keyboard is in the field, the check box is checked by Space, and AT-SPI answers with the whole tree. 239 of its 245 messages are `MESA: error: Failed to attach to x11 shm`; that the two are connected is my inference. The same message is in the runs of Parts 3 and 4, and no capture was looked at then. The times and sizes of the right column are therefore those of a program that shows no content. **It follows for testing that a test that reads AT-SPI only passes on a window that shows nothing.**
+
+**V-1: a text size of 200 %** (`v1f`, `evidence/row-v1.txt`; captures `evidence/v1-*.png`). Two settings of the Xfce profile (channel `xsettings`), each on its own: the font of the interface (`/Gtk/FontName`, "Sans 12" to "Sans 24") and the resolution (`/Xft/DPI`, 96 to 192). 
+
+| | While the program runs | Before the start |
+|---|---|---|
+| Window, font "Sans 24" | grows from 420 × 176 to 420 × 252 pixels | 420 × 252 |
+| Window, resolution 192 | the same | 420 × 252 |
+| Controls and labels in the tree (8) | all inside the window, none on another | the same |
+| "Save" | writes the file | writes the file |
+| Window on the display | **with the resolution, moved down: 39 pixels, with the status line, below the lower edge** (both runs; measured in the second); with the font it moved down too and stayed on the display | wholly on the display |
+
+Level 2 in the session, with each of the two settings: no text cut off, no overlap, nothing outside the window, no target below 24 × 24. Why the window is placed lower after a change while it runs is not determined. **The display of the guest is 1360 by 768**, not the 1366 by 768 of AX-003 (level 2 assumes 1366). **What else shows at 200 %,** outside the program: the names of the desktop icons are cut off ("Ho", "File"), the title in the panel is cut off, and with the resolution the two lines of the panel clock touch.
+
+**V-2: the high contrast theme** (`v2f`, `evidence/row-v2.txt`; captures `evidence/v2-*.png`). Set with `/Net/ThemeName` of the same channel; no `GTK_THEME`. GTK reads the theme name `Greybird` under the profile as it is and `HighContrast` after the setting. The window takes the theme while the program runs and before its start (the picture differs in 100 % of its pixels), has its eight controls and labels inside the window, none on another (420 × 196 pixels under `HighContrast`, 420 × 176 before), and "Save" works.
+
+| Level 2 in the session, contrast against the window (limit 4.5 for text, 3 for a component) | `Greybird` | `HighContrast` |
+|---|---|---|
+| Text of the labels | 7.01 to 1 | 13.88 to 1 |
+| Check box: border, fill | **1.77**, 1.28 | 5.68, 1.02 |
+| Buttons "Save" and "Clear": border | not read (no color node) | 4.05 |
+| Drop-down: border, "fill" | 0.00, 7.01 (the fill reads as the color of text: it is probably the arrow) | 4.05, 13.88 |
+| Components below the limit / not read | 1 / 3 | 0 / 1 |
+| Targets below 24 × 24 (AX-012) | **1: the check box, 396 × 23** | 0 |
+
+The text of the text field is not read: the field is empty. GTK prints parser errors for the style sheet of `Greybird` at each start.
+
+**The focus indicator** (judged from the pixels around "Save" in the captures of four runs of V-2: `v2f-1`, `v2x`, `v2y`, `v2f-2`; the runs `v2x` and `v2y` read the error of level 2):
+
+| "Save" has the keyboard focus | Runs with a visible ring |
+|---|---|
+| Theme of the session (`Greybird`) | **0 of 4** |
+| `HighContrast`, set while the program runs | **0 of 4** |
+| `HighContrast`, set before the start | 3 of 4 |
+
+Under `Greybird` the check box also looks the same before and after it gets the focus (V-3, the pictures of "Focus to the check box"). Why one run under `HighContrast` shows no ring is not determined.
+
+**V-3: animations switched off** (`v3f`, `evidence/row-v3.txt`; captures `evidence/v3-*.png`). The setting is `/Gtk/EnableAnimations` = 0 (the property does not exist in the profile and was created; the name is in `libgtk`); GTK then reads "animations false". The means: `xwd` of the window as fast as it returns (about 110 pictures a second), from 1 s before a key to 2 s after it; the pictures of one control that are neither the first nor the last are counted.
+
+| Transition | Animations on | Off, set while running | Off, set before the start |
+|---|---|---|---|
+| Space checks the check box | **13 pictures between, 392 ms** | 0 | 0 |
+| Focus to the check box, focus away from it, Space on "Save" | 0 | 0 | 0 |
+
+The check box is the one place where this window animates, and the setting stops it, in a running program too. The other transitions show no animation in any setting. A dialog, the list of the drop-down, and scrolling were not recorded, and an animation shorter than about 10 ms would be missed.
+
+**M-1: resident memory** (`m1c1` to `m1d3`, `evidence/row-m1.txt`; each run a first start from the recorded state, the program read 30 s after its start; the range of three runs).
+
+| Reading | Cairo renderer (package) | Default renderer (trial program, not confined; shows nothing, see R-1) |
+|---|---|---|
+| The program, resident size (`ps`) | 67,864 to 68,040 kB | 135,684 to 135,988 kB |
+| Active real memory of the session (`top`), without the program | 329 to 330 MB | 331 MB |
+| The same, with the program | 367 to 368 MB (**38 MB more**) | 432 to 433 MB (**101 to 102 MB more**) |
+| `vmstat` avm, without and with | 329 to 330, and 367 to 368 MB | 330, and 431 to 432 MB |
+| Resident sizes of the other processes added up (80 processes), without the program | 667,288 to 670,884 kB | 671,080 to 672,516 kB |
+
+The sum of resident sizes leaves out the processes of the test, and by a mistake of mine also their children, of which the program is one: the sum read "with the program" (668,896 to 674,332 kB) does not hold the program and is not the memory of the session with it.
+
+**The final sets** (rows S-1 to S-4 and S-6; `source/src/core.rs`, `confine.rs`).
+
+| Promise | First call | Second call | The row that needs it |
+|---|---|---|---|
+| `stdio` | yes | yes | S-1: every row |
+| `rpath` | yes | yes | S-1: A-1, T-1; after the window too (S-6) |
+| `wpath`, `cpath` | yes | yes | S-1: T-1 ("Save", the data directory) |
+| `unix` | yes | no | S-1: the X server and the accessibility bus; S-3, S-4: the buses |
+| `prot_exec` | yes | no | S-1, S-3, S-4 |
+| `flock` | yes | no | S-1 |
+| `proc` | yes | no | S-3: the client library of IBus (`kill(pid, 0)`) |
+
+| Path | Permission | The row that needs it |
+|---|---|---|
+| `/tmp/.X11-unix/X<n>` (from `DISPLAY`) | `rw` | S-1: every row |
+| `$XAUTHORITY`, else `$HOME/.Xauthority` | `r` | S-1 |
+| `$XDG_RUNTIME_DIR/at-spi` | `rw` | S-1: A-1, T-1; S-2 |
+| the data directory `$XDG_DATA_HOME/vt017-proto` | `rwc` | T-1 |
+| `/etc/fonts/fonts.conf`, `/etc/fonts/conf.d`, `/etc/fonts/conf.avail` | `r` | S-1 |
+| `/usr/X11R6/lib` | `r` | S-1 |
+| `/usr/local/share/themes` | `r` | S-1, V-2 |
+| `/usr/local/share/fonts` | `r` | I-1, I-2: Japanese text |
+| the socket of `DBUS_SESSION_BUS_ADDRESS` | `rw` | S-3, S-4 |
+| the socket of the bus of IBus (from its file) | `rw` | S-3 |
+| the directory `ibus/bus` of the configuration | `r` | S-3 |
+| `/usr/local/lib/gtk-4.0/4.0.0/immodules` | `r` | S-3, S-4 |
+| `/usr/local/lib/libibus-1.0.so.4.5` | `r` | S-3 |
+| `/usr/local/lib/libFcitx5GClient.so.0.0` | `r` | S-4 |
+| `/etc/machine-id` | `r` | S-3 |
+| `/var/cache/fontconfig` | `rw` | S-4 |
+
+**Runs that were repeated, and why.** (1) `s7e`: above. (2) `v1` and `v2`: in the first runs the level-2 program stopped with a panic under `Greybird` (status -6) before it printed the contrast; two further runs of `v2` (`v2x`, `v2y`) read the error: `src/inspect.rs:441`, a byte range that starts after its end. The reader of colours took the next `(` and the next `)` after the letters `rgb`; it now reads a colour only where `(` follows `rgb` or `rgba`. V-1 and V-2 ran again with the fixed program, and B-5 too. The assertions of the first runs had passed; their evidence is kept beside the new runs.
 
 ## 5. Procedure
 
@@ -335,6 +483,7 @@ The daemon of the release, as the session starts it, puts its socket below `/tmp
 | 15 | `python3 -I -B validation/vt-017/70-evidence.py NAME RUN…` | Writes `evidence/row-NAME.txt` (NAME: `a1 t1 r1 s1 s5 b6`) from the stored runs, without the empty lines and the lines of the theme parser |
 | 16 | `python3 -I -B validation/vt-017/60-rows.py vt017-g RUN` with RUN `scene-NAME`, `later-NAME`, `cost-NAME` | The searches of section 4.11 (they give no result of a row) |
 | 17 | `60-rows.py vt017-g a2-p`, `a34-p`, `i1-p`, `i2-p`, `s5-entry` (`job-s5.sh`), and the runs of rows 13 and 14 again | The rows of section 4.12; `70-evidence.py` writes `row-a2`, `a34`, `i1`, `i2` too |
+| 18 | `60-rows.py vt017-g RUN LABEL` with RUN `tree-p`, `b6-p-env`, `operate-p` (five times), `a2-p`, `a34-p`, `i1-p`, `i2-p`, `probes-p`, `s5-entry`, `s7p-orca`, `s7p-ibus`, `s7p-fcitx`, `v1-p`, `v2-p`, `v3-p`, `m1-cairo` and `m1-default` (three times each), `rest-cairo-p`, `rest-default`, `look-cairo`, `look-default`, `s7-ibus-error` | The rows of section 4.14, each from the recorded state; the rows V and the runs `rest-default`, `m1-default`, and `s7-ibus-error` need the programs that step 9 makes (`inspect`, `trial`) |
 
 Every run of a guest goes through the heat guard (`python3 -I -B validation/vt-027/guard.py LABEL -- COMMAND`), at the lowest priority, one guest at a time. The files of the guest are `guest-*.sh` (console) and `job-*.sh` (agent).
 
@@ -366,13 +515,20 @@ What this shows: the compilation of `gtk4` in the class `staff` **passed in both
 | Fact | Statement of a document | Correction asked |
 |---|---|---|
 | Two paths of the sets are libraries with their version in the name (`libibus-1.0.so.4.5`, `libFcitx5GClient.so.0.0`). The source leaves a path that is absent out, so after a release that changes such a name the input method fails for the program without a message (what the source does; not observed) | KOS-SEC-05, section 2.3, the rules for the sets | The documents say how the sets of a component follow the versions of the libraries of a release |
-| The package build needs 1,704,896 kB of data size in `gtk4` (section 4.11), above 1536M, and in the class `staff` as it is the build fails (section 4.13); `cargo check` needs 1.47 to 1.55 GB (observation 1) | KOS-SEC-03, section 2.2: the class `kulea` has the data size `default`, upper value 1536 MB since version 0.12.0, and it cannot be raised | A developer account in that class may fail to compile `gtk4` by a few percent; either the class for builds has a higher value, or the statement says that the build of a GTK 4 program is not done in the class |
-| The default theme of GTK (the one that the means of level 2 read on Xvfb) has contrast values of 1.05 to 1 and 1.09 to 1 for the fill of a button and a check box against the window, and 1.54 to 1 and 1.80 to 1 for their borders (level 2, `evidence/row-b5.txt`; the limit of the component is 3 to 1) | AX-004 and the theme of the profile | V-2 (Part 5) states the theme and the values under the default and the high contrast setting; the correction is stated there |
+| The package build needs 1,704,896 kB of data size in `gtk4` (section 4.11), above 1536M, and in the class `staff` as it is the build fails (section 4.13); `cargo check` needs 1.47 to 1.55 GB (observation 1) | KOS-SEC-03, section 2.2: the class `kulea` has the data size `default`, upper value 1536 MB since version 0.12.0, and it cannot be raised | In that class the package build of `gtk4` fails (run `vt017-b-port-staff-1`, 3,872 kB below the limit); either the class for builds has a higher value, or the statement says that the build of a GTK 4 program is not done in the class |
+| The default theme of GTK (the one that the means of level 2 read on Xvfb) has contrast values of 1.05 to 1 and 1.09 to 1 for the fill of a button and a check box against the window, and 1.54 to 1 and 1.80 to 1 for their borders (level 2, `evidence/row-b5.txt`; the limit of the component is 3 to 1) | AX-004 and the theme of the profile | Under the theme of the session the border of the check box is 1.77 to 1 and under `HighContrast` 5.68 to 1 (V-2): the documents name the theme of the profile by the values that it must reach, and a check reads them under that theme, not under the default of GTK |
 | The check box of GTK 4.22.5 has no action in AT-SPI and `grabFocus` fails; the dialog of `GtkAlertDialog` has no name; the drop-down needs a related visible label | KOS-SEC-05, section 2.3, the rules of the test through AT-SPI | A test through AT-SPI states which controls it cannot operate and that the keyboard is used there; the component rules ask for a related visible label |
-| Orca 50.2 does not say the status message of the label with the role of status (A-4); it says the message of the announce call after a dialog (A-3) | ADR-0007, section 8.2; AX-002 | A product component does not rely on the label with the role of status to tell a user a result; rows A-5 show which means is spoken |
-| A program started without a terminal that `pledge` kills leaves only a core file in the home directory (S-5); the file is readable by its owner only and holds the text that the user had typed (section 4.13) | NFR-SEC-006, the logging statements, and the login class (KOS-SEC-03), which can set the size of a core file | The documents state whether a refusal must be reported, by what, and whether a component may leave a core file with the data of the user |\n| After a second call of `pledge(2)` without `proc` and `unix`, a restart of IBus kills the program; keeping it needs both promises and either `/tmp` or a fixed directory for the socket of the daemon (S-7) | KOS-SEC-05, the rules for the sets; ADR-0007, section 8.4; the session profile | The documents choose: the program may end, or the session starts the input method with a socket in a directory that the sets can name |
-| The renderer that GTK chooses on a display without acceleration calls `shmget(2)`, which no promise allows | RFC 003, the statement that a GTK 4 program runs under `pledge` | The statement adds that the program sets the Cairo renderer, and says what that costs (R-1) |
+| Orca 50.2 does not say the status message of the label with the role of status (A-4); it says the message of the announce call, after a dialog and with the focus unmoved (A-3) | ADR-0007, section 8.2; AX-002 | A product component does not rely on the label with the role of status to tell a user a result; rows A-5 show which means is spoken |
+| A program started without a terminal that `pledge` kills leaves only a core file in the home directory (S-5); the file is readable by its owner only and holds the text that the user had typed (section 4.13) | NFR-SEC-006, the logging statements, and the login class (KOS-SEC-03), which can set the size of a core file | The documents state whether a refusal must be reported, by what, and whether a component may leave a core file with the data of the user |
+| A confined program survives a restart of fcitx5 with the four promises of the second call. With IBus it needs `proc`, `unix`, and a directory for the socket of the daemon that it can know before it confines itself (S-7) | ADR-0025 and VT-019, the choice of the input method framework | That is a criterion for the choice of the framework |
+| With IBus and the session as the release starts it, the daemon puts its socket below `/tmp` under a new name at each start; started with a fixed directory (`--address=unix:dir=...`), the program survived a restart with `proc`, `unix`, and that directory alone (S-7, the trial program) | KOS-ARC-04, the session profile | If IBus is used, the session starts its daemon with a fixed directory for the socket |
+| The renderer that GTK chooses on a display without acceleration calls `shmget(2)`, which no promise allows | RFC 003, the statement that a GTK 4 program runs under `pledge` | The statement adds that the program sets the Cairo renderer, and says what that costs (R-1). The same choice is needed without `pledge`: on this display the other renderer shows nothing |
 | Level 2 reads each property as "yes" or "partly" (section 4.6), the names through AT-SPI (A-1), and the program runs on Xvfb with the buses that a test starts (B-6) | KOS-SEC-05, section 2.3 | The wording of level 2 names, for each property, whether the means reads it, and that the names are read through AT-SPI |
+| A window that shows nothing passes every check that reads AT-SPI only: all controls are in the tree and can be operated (R-1) | KOS-SEC-05, section 2.4, the test through AT-SPI | A level of test includes a picture of the window |
+| With the theme of the session, keyboard focus on "Save" and on the check box changes no pixel (V-2, V-3); under `HighContrast` the ring is there after a start, not after a change while the program runs | AX-004 and the keyboard requirements; KOS-ARC-04, the theme of the profile | The profile names a theme whose focus indicator is visible under GTK 4, or the components draw their own; a check looks at the pixels |
+| With the theme of the session the check box is 23 pixels high (V-2) | AX-012, targets of 24 by 24 | The theme or the component rules give the height |
+| After a change of the resolution to 192 while the program runs, the lower part of the window was below the display; the names of the desktop icons and the title in the panel are cut off at 200 % (V-1) | AX-003, "fully operable at 200 %" on 1366 by 768; AT-AX-03 | The acceptance test says whether a setting changed in a running session counts, and it covers the desktop too |
+| The display of the session guest is 1360 by 768 (V-1) | AT-AX-03, 1366 by 768 | The rig states the width that it gives, or the test uses another display mode |
 
 ## 7. Differences
 
@@ -394,36 +550,44 @@ What this shows: the compilation of `gtk4` in the class `staff` **passed in both
 14. **The rows B ran again once**, for the source of `7959d74` (section 7, item 6): `vt017-b-port-build-4`, `vt017-b-port-unsafe-5`, and `vt017-b-b5-1`; the earlier ones are the Part 2 runs. In the run `vt017-d-dev-inspect-31` (the scratch guest) the guard paused the guest 13 times, and the rig did not read the line `RIGSHA` within 120 s; the repeat `-32` ended with status 0. The scratch guest is not a recorded state; the rerun of B-5 is the run `vt017-b-b5-1` (the build host, from its recorded state, as the review asks).
 15. **The sets of S-1 are those of A-1 and T-1.** The rows I-1, I-2, and S-2 to S-4 may need more paths (the input method modules; section 4.9). A change of the sets makes a new package; the rows of this part that run with the package (R-1, A-1, T-1, S-5, B-6) then run again for it, and the rows B too. I ask whether the architect wants those rows run again at the end of Part 4 for the final package, or only when a set changed (Question 3 of the review request).
 
+16. **Part 5b.** (a) The other means of A-5 are now compiled only with the feature `trial` or in the tests. (b) `error` is in the first set of the S-7 variant too (section 4.14). (c) The session rows ran with the package of `f7803f0`; the final package of `443e8c5` holds the same files and the rows were not run again for it. (d) V-1 has two settings (font and resolution) where the row names "a larger text size". (e) V-3 reads pictures of the window, which the Handoff does not name as a means. (f) The captures of the look at the renderers (`lookd`, `lookc`) stay in the work area.
+17. **Repeats in Part 5b:** `s7e` (a fault of my test), `v1` and `v2` (a fault of the level-2 program), both in section 4.14.
+
 ## 8. Limits
 
 The crate list is the result of one resolution of cargo from the candidate crates; a change of a feature of `gtk4` or of a dependency of the prototype can change it. One window with a few controls is not a component of the product: the build, the package, and level 2 show that the means exist and work for this window; they do not show that a window with many screens, with a list or a text view, or with a language that is longer than English by 40 % has none of the breaks that the means looks for. The variants of the text size, the width, and the length of the message are those of section 4.6 (two sizes, two widths, two lengths); the matrix of KOS-SEC-05, section 2.3, rule 2, that asks every combination, is not run. The means of level 2 runs on `Xvfb` with the renderer Cairo and without the accessibility bus; the rows of the session read the same window on the display of the Xfce session, and B-6 shows that the program runs on `Xvfb` with the buses that a test starts and gives the same tree.
 
 **Of Part 3.** (1) **R-1** is one run of each program on one display without acceleration: the time to the window is measured by the poll of the test (0.5 s), as the moment that the window is in the AT-SPI tree and not as the moment that its pixels are drawn; the rest is ten minutes without input; the resident size is the one of `ps`; the speed of drawing is not measured, so the cost of the Cairo renderer in a window with much to draw is not stated. (2) **A-1 and T-1** read one window and one dialog; T-1 operates every control through the actions of AT-SPI except the check box, which has none, and so the behavior of "Save" with the check box set (append) is **not run through the interface** (the unit tests of `core` cover it; B-4). The screen reader (Orca) is not used in these rows (A-2 to A-4, Part 4). (3) **S-1:** the sets are the smallest that pass a criterion (the tree, the messages, the picture within 2 %); a path that the program needs in a situation that the run did not make (another locale, another theme, a document opened from another directory, the input method) is not in them; the first phase of the search depends on the order of the refusals and a different order may end in a different set; the sets are those of the Xfce session of the guest (the theme `Greybird`, the display `:0`). The `unveil` search with the renderer of GTK ended in a set only with the seed of the Cairo paths. (4) **S-5:** each probe is one call at one place (`/etc/hosts`, `/tmp/vt017-probe`, `/usr/bin/id`, the loopback port 9); it shows that the two calls refuse these four things for the sets of the package, not that no other way exists. A program started without a terminal was not run (section 4.10). (5) **B-6:** one run; the test hands the address of the accessibility bus to the program; whether the build host has the packages that the test needs is **Not determined** (section 4.10). (6) **The font for Japanese glyphs** is not in the session guest; the stage `noto-cjk` (Part 4) adds it, and the rows of Part 4 run in the state after it (section 4.7). (7) **The runs are on one machine and one clock**: the figures of R-1 are what this guest did, and the heat guard paused some runs (the time of the rig does not count the pauses).
 
-## 9. Coverage of the rows (state after Part 4)
+**Of Part 5.** (1) The rows V are one window on one theme pair and one display without acceleration; the focus indicator is judged from captures of one button (and the check box under one theme), the counts are of four runs. (2) The contrast means reads colour nodes: a component drawn with an image is not read. (3) V-3 sees what differs between pictures taken about every 9 ms; a dialog, the list of the drop-down, and scrolling were not recorded. (4) M-1 is three first starts for each renderer; memory after long use is not measured. (5) The S-7 variant with `error` is one complete run.
+
+## 9. Coverage of the rows (state after Part 5)
 
 | Row | Result word | State |
 |---|---|---|
-| B-1 | Shown | Sections 4.5 and 4.12: the lock file of 66 crates, unchanged |
-| B-2 | Shown | Section 4.12: the final package |
-| B-3 | Shown | Section 4.12 |
-| B-4 | Shown | Section 4.12: 18 tests |
-| B-5 | Shown | Section 4.12: from the recorded state of the build host; the properties of the table in section 4.6; the names of the entry and drop-down and the contrast against neighbors other than the window are not read by the means |
-| B-6 | Shown | Section 4.12; the build host lacks `at-spi2-core`, `py3-atspi`, `py3-gobject3` |
-| R-1 | Shown | Section 4.12: display without acceleration only; the speed of drawing is not measured |
-| A-1 | Shown | Section 4.12: the dialog has no name; the check box has no action |
-| A-2 | Shown | Section 4.12: every control is spoken |
-| A-3 | Shown | Section 4.12: the message of the announce call is spoken after the dialog closes; the focus returns from the dialog by the design, so the row's "focus unmoved" is not met (row A-5 measures that) |
-| A-4 | Shown not to hold | The message of the status line is not in the transcript, the focus unmoved (one run, and the same without confinement) |
+| B-1 | Shown | Sections 4.5, 4.12, and 4.14: the lock file of 66 crates, unchanged |
+| B-2 | Shown | Section 4.14: the final package |
+| B-3 | Shown | Section 4.14 |
+| B-4 | Shown | Section 4.14: 19 tests |
+| B-5 | Shown | Section 4.14: from the recorded state of the build host; the properties of the table in section 4.6; the names of the entry and drop-down and the contrast against neighbors other than the window are not read by the means |
+| B-6 | Shown | Section 4.14; the build host lacks `at-spi2-core`, `py3-atspi`, `py3-gobject3` |
+| R-1 | Shown not to hold | Section 4.14: the program starts and is operated with both renderers, but with the one that GTK selects the window shows nothing; display without acceleration only |
+| A-1 | Shown | Section 4.14: the dialog has no name; the check box has no action |
+| A-2 | Shown | Section 4.14: every control is spoken |
+| A-3 | Shown | Section 4.14: the announce call of "Save" is spoken with the focus unmoved on the button; so is that of "Clear" after its dialog |
+| A-4 | Shown not to hold | The message of the label is not in the transcript, the focus unmoved (the package of section 4.12, and the label alone in section 4.13); the final package cannot show it, because it also announces |
 | A-5 | Shown | Section 4.13 (trial program): the announce call at both priorities and a notification are spoken; the status label and an alert label are not |
 | T-1 | Shown not to hold | For the check box (no action in AT-SPI); every other control in five runs; the added step with the keyboard passes, outside the rule |
 | S-1 | Shown | Sections 4.9 and 4.11: the sets of the package and the place `Start` |
 | S-2 | Shown | Section 4.11: Orca needs no more |
 | S-3 | Shown | Section 4.11: IBus |
 | S-4 | Shown | Section 4.11: fcitx5 |
-| S-5 | Shown | Section 4.12; a refusal of a program without a terminal leaves only a core file |
+| S-5 | Shown | Section 4.14; a refusal of a program without a terminal leaves only a core file |
 | S-6 | Shown | Section 4.11: `stdio rpath wpath cpath` after the window is shown |
-| S-7 | Shown | Section 4.13 (trial program): Orca and fcitx5 need nothing; IBus kills the program on its restart unless the sets are widened |
-| I-1 | Shown | Section 4.12 |
-| I-2 | Shown | Section 4.12 |
-| V-1 to V-3, M-1 | Not yet run | Part 5 |
+| S-7 | Shown | Sections 4.13 and 4.14: Orca and fcitx5 need nothing; IBus kills the program on its restart unless the sets are widened |
+| I-1 | Shown | Section 4.14 |
+| I-2 | Shown | Section 4.14 |
+| V-1 | Shown | Section 4.14: the program's layout holds at 200 %; after a change of the resolution while it runs, part of the window is below the display |
+| V-2 | Shown | Section 4.14: the theme is followed; under `Greybird` the focus is not visible and the check box is below the limits |
+| V-3 | Shown | Section 4.14: the one animation of the window stops |
+| M-1 | Shown | Section 4.14 |

@@ -1,42 +1,40 @@
 Row A-2: the focus through every control by the keyboard with Orca running (the final package)
 
-=== vt017-g-a2-p-1
+=== vt017-g-a2f-1
 --- result-1
-  | 23:47:27 orca --version: Orca version 50.2, AT-SPI2 version: 2.60.6
-  | 23:47:27 the debug file of Orca is the terminal /dev/ttyp0
-  | 23:47:27 started orca, process 9696
-  | 23:47:28 ok: the log of Orca has speech output
-  | 23:47:33 started /usr/local/bin/vt017-proto, process 64486, environment []
-  | 23:47:34 the window is in the tree after 0.5 s
-  | 23:47:42 at the start: focus on text 'Text'; Orca said ["Screen reader on.' {'established': False}", "VT-017 prototype' {'established': False, 'family': {'name': '', 'gender': None, 'lang': 'C', 'dialect': '', 'variant': None}}", "frame' {'established': False}", "Text' {'established': False, 'family': {'name': '', 'gender': None, 'lang': 'C', 'dialect': '', 'variant': None}}", "text.' {'establishe
-  | 23:47:44 key pressed by the host: tab
-  | 23:47:47 Tab 1: focus on toggle button 'File'; Orca said ["tab' {'established': False, 'family': {'name': '', 'gender': None, 'lang': 'C', 'dialect': '', 'variant': None}}", "File' {'established': False, 'family': {'name': '', 'gender': None, 'lang': 'C', 'dialect': '', 'variant': None}}", "combo box' {'established': False}", "Note 1.' {'established': False, 'family': {'name': '', 'gender': None, 
-  | 23:47:49 key pressed by the host: tab
-  | 23:47:52 Tab 2: focus on check box 'Append to the file'; Orca said ["tab' {'established': False, 'family': {'name': '', 'gender': None, 'lang': 'C', 'dialect': '', 'variant': None}}", "Append to the file' {'established': False, 'family': {'name': '', 'gender': None, 'lang': 'C', 'dialect': '', 'variant': None}}", "check box not checked.' {'established': False}"]
-  | 23:47:54 key pressed by the host: tab
-  | 23:47:57 Tab 3: focus on button 'Save'; Orca said ["tab' {'established': False, 'family': {'name': '', 'gender': None, 'lang': 'C', 'dialect': '', 'variant': None}}", "Save' {'established': False, 'family': {'name': '', 'gender': None, 'lang': 'C', 'dialect': '', 'variant': None}}", "button.' {'established': False}"]
-  | 23:47:59 key pressed by the host: tab
-  | 23:48:02 Tab 4: focus on button 'Clear'; Orca said ["tab' {'established': False, 'family': {'name': '', 'gender': None, 'lang': 'C', 'dialect': '', 'variant': None}}", "Clear' {'established': False, 'family': {'name': '', 'gender': None, 'lang': 'C', 'dialect': '', 'variant': None}}", "button.' {'established': False}"]
-  | 23:48:04 key pressed by the host: tab
-  | 23:48:07 Tab 5: focus on text 'Text'; Orca said ["tab' {'established': False, 'family': {'name': '', 'gender': None, 'lang': 'C', 'dialect': '', 'variant': None}}", "Text' {'established': False, 'family': {'name': '', 'gender': None, 'lang': 'C', 'dialect': '', 'variant': None}}", "text.' {'established': False}", "opens popup' {'established': False}"]
-  | 23:48:09 key pressed by the host: tab
-  | 23:48:12 Tab 6: focus on toggle button 'File'; Orca said ["tab' {'established': False, 'family': {'name': '', 'gender': None, 'lang': 'C', 'dialect': '', 'variant': None}}", "File' {'established': False, 'family': {'name': '', 'gender': None, 'lang': 'C', 'dialect': '', 'variant': None}}", "combo box' {'established': False}", "Note 1.' {'established': False, 'family': {'name': '', 'gender': None, 
-  | 23:48:14 key pressed by the host: tab
-  | 23:48:17 Tab 7: focus on check box 'Append to the file'; Orca said ["tab' {'established': False, 'family': {'name': '', 'gender': None, 'lang': 'C', 'dialect': '', 'variant': None}}", "Append to the file' {'established': False, 'family': {'name': '', 'gender': None, 'lang': 'C', 'dialect': '', 'variant': None}}", "check box not checked.' {'established': False}"]
-  | 23:48:19 key pressed by the host: shifttab
-  | 23:48:26 Shift+Tab 1: focus on toggle button 'File'; Orca said ["left shift' {'established': False, 'family': {'name': '', 'gender': None, 'lang': 'C', 'dialect': '', 'variant': None}}", "File' {'established': False, 'family': {'name': '', 'gender': None, 'lang': 'C', 'dialect': '', 'variant': None}}", "combo box' {'established': False}", "Note 1.' {'established': False, 'family': {'name': '', 'ge
-  | 23:48:28 key pressed by the host: shifttab
-  | 23:48:31 Shift+Tab 2: focus on text 'Text'; Orca said ["left shift' {'established': False, 'family': {'name': '', 'gender': None, 'lang': 'C', 'dialect': '', 'variant': None}}", "Text' {'established': False, 'family': {'name': '', 'gender': None, 'lang': 'C', 'dialect': '', 'variant': None}}", "text.' {'established': False}", "opens popup' {'established': False}"]
-  | 23:48:31 the program ended with status -15
-  | 23:48:31 orca ended with status 0
---- result-3
-  | (orca:9696): dbind-WARNING **: 23:47:33.707: AT-SPI: Error in GetItems, sender=:1.22, error=Object does not exist at path “/org/a11y/atspi/cache”
+  | 12:34:44 orca --version: Orca version 50.2, AT-SPI2 version: 2.60.6
+  | 12:34:44 the debug file of Orca is the terminal /dev/ttyp0
+  | 12:34:44 started orca, process 29408
+  | 12:34:45 ok: the log of Orca has speech output
+  | 12:34:50 started /usr/local/bin/vt017-proto, process 54840, environment []
+  | 12:34:51 the window is in the tree after 0.5 s
+  | 12:34:59 at the start: focus on text 'Text'; Orca said ['Screen reader on.', 'VT-017 prototype', 'frame', 'Text', 'text.', 'opens popup']
+  | 12:35:00 key pressed by the host: tab
+  | 12:35:03 Tab 1: focus on toggle button 'File'; Orca said ['tab', 'File', 'combo box', 'Note 1.', 'opens popup']
+  | 12:35:05 key pressed by the host: tab
+  | 12:35:08 Tab 2: focus on check box 'Append to the file'; Orca said ['tab', 'Append to the file', 'check box not checked.']
+  | 12:35:11 key pressed by the host: tab
+  | 12:35:14 Tab 3: focus on button 'Save'; Orca said ['tab', 'Save', 'button.']
+  | 12:35:15 key pressed by the host: tab
+  | 12:35:19 Tab 4: focus on button 'Clear'; Orca said ['tab', 'Clear', 'button.']
+  | 12:35:21 key pressed by the host: tab
+  | 12:35:24 Tab 5: focus on text 'Text'; Orca said ['tab', 'Text', 'text.', 'opens popup']
+  | 12:35:26 key pressed by the host: tab
+  | 12:35:29 Tab 6: focus on toggle button 'File'; Orca said ['tab', 'File', 'combo box', 'Note 1.', 'opens popup']
+  | 12:35:31 key pressed by the host: tab
+  | 12:35:34 Tab 7: focus on check box 'Append to the file'; Orca said ['tab', 'Append to the file', 'check box not checked.']
+  | 12:35:36 key pressed by the host: shifttab
+  | 12:35:39 Shift+Tab 1: focus on toggle button 'File'; Orca said ['left shift', 'File', 'combo box', 'Note 1.', 'opens popup']
+  | 12:35:41 key pressed by the host: shifttab
+  | 12:35:44 Shift+Tab 2: focus on text 'Text'; Orca said ['left shift', 'Text', 'text.', 'opens popup']
+  | 12:35:44 the program ended with status -15
+  | 12:35:44 orca ended with status 0
 --- result-4
-  | (process:64486): Gtk-WARNING **: 23:47:33.534: Locale not supported by C library.
+  | (process:54840): Gtk-WARNING **: 12:34:51.015: Locale not supported by C library.
   | 	Using the fallback 'C' locale.
-  | (vt017-proto:64486): IBUS-WARNING **: 23:47:33.661: Failed to mkdir /home/tester/.rig/out/scratch/config/ibus/bus: No such file or directory
+  | (vt017-proto:54840): IBUS-WARNING **: 12:34:51.144: Failed to mkdir /home/tester/.rig/out/scratch/config/ibus/bus: No such file or directory
 --- result-6
   | python: /usr/local/bin/python3; mode a2; program package; environment
-  | program: /usr/local/bin/vt017-proto 4c68e14bfd2b3e36072e2a8834b1e89bc94960b1f8991472b490ff2a10e96a85
+  | program: /usr/local/bin/vt017-proto e0504cd36ac30483dc479f99c464f8e94a29547e4678249c270a23efe2abf495
   | t-vt017.py status 0
 

@@ -1,0 +1,101 @@
+Row S-7, one more variant (trial program): IBus restarted with the promise error in the second set (H-003-05, section 14.5); the first run ended at a fault of the test (it asked xwininfo for the window 0x0)
+
+=== vt017-g-s7e-1
+--- result-2
+  | vt017-proto: sets: promises "stdio rpath wpath cpath unix prot_exec flock proc error" later "stdio rpath wpath cpath error" paths [("/etc/fonts/fonts.conf", "r"), ("/etc/fonts/conf.d", "r"), ("/etc/fonts/conf.avail", "r"), ("/usr/X11R6/lib", "r"), ("/usr/local/share/themes", "r"), ("/usr/local/share/fonts", "r"), ("/usr/local/lib/gtk-4.0/4.0.0/immodules", "r"), ("/usr/local/lib/libibus-1.0.so.4.5"
+  | (process:86501): Gtk-WARNING **: 14:22:43.973: Locale not supported by C library.
+  | 	Using the fallback 'C' locale.
+--- result-3
+  | 14:22:32 stop fcitx5: none
+  | 14:22:32 input mode of anthy (0: hiragana): 0
+  | 14:22:40 ibus-daemon: 88396
+  | 14:22:40 ok: ibus answers
+  | 14:22:43 ibus engine anthy: anthy
+  | 14:22:43 started /tmp/vt017-bin/vt017-proto, process 86501, environment [('GSK_RENDERER', 'cairo'), ('GTK_IM_MODULE', 'ibus'), ('VT017_FIXED', '1'), ('VT017_PROMISES', 'stdio rpath wpath cpath unix prot_exec flock proc error'), ('VT017_PROMISES2', 'stdio rpath wpath cpath error'), ('XDG_CONFIG_HOME', '/home/tester/.config'), ('XMODIFIERS', '@im=ibus')]
+  | 14:22:44 the window is in the tree after 0.6 s
+  | 14:22:54 ok: the text field is in the tree
+  | 14:22:54 the program after the window and the second call: runs
+  | 14:22:58 text typed by the host: nihongo
+  | 14:23:03 key pressed by the host: spc
+  | 14:23:08 key pressed by the host: ret
+  | 14:23:12 before the restart: the text field holds '日本語'
+  | 14:23:12 ok: the input method works before the restart
+  | 14:23:12 ok: the text field holds the test text
+  | 14:23:16 stop ibus-daemon: none
+  | 14:23:16 the program after ibus-daemon was stopped: runs
+  | 14:23:26 start ibus-daemon again: 93711 anthy
+  | 14:23:31 the program after ibus-daemon was started again: runs
+  | 14:24:31 processor time of the program in 60 s after the restart: 0.00 s
+  | 14:25:02 the test failed: TimeoutExpired: Command 'xwininfo -id 0x0 2>&1 | grep 'xwininfo:'' timed out after 30 seconds
+  | 14:25:02 the program ended with status -15
+  | 14:25:02 orca ended with status None
+--- result-4
+  | 3
+--- result-5
+  | python: /usr/local/bin/python3; mode s7; program trial; environment VT017_FIXED=1 GSK_RENDERER=cairo VT017_SERVICE=ibus GTK_IM_MODULE=ibus XMODIFIERS=@im=ibus XDG_CONFIG_HOME=/home/tester/.config VT017_PROMISES=stdio,rpath,wpath,cpath,unix,prot_exec,flock,proc,error VT017_PROMISES2=stdio,rpath,wpath,cpath,error
+  | program: /tmp/vt017-bin/vt017-proto bc286c7dad477e81a4f22edd31a9f5ff2477aed13f67ac464303250af4017e20
+  | t-vt017.py status 3
+
+=== vt017-g-s7e-2
+--- result-2
+  | vt017-proto: sets: promises "stdio rpath wpath cpath unix prot_exec flock proc error" later "stdio rpath wpath cpath error" paths [("/etc/fonts/fonts.conf", "r"), ("/etc/fonts/conf.d", "r"), ("/etc/fonts/conf.avail", "r"), ("/usr/X11R6/lib", "r"), ("/usr/local/share/themes", "r"), ("/usr/local/share/fonts", "r"), ("/usr/local/lib/gtk-4.0/4.0.0/immodules", "r"), ("/usr/local/lib/libibus-1.0.so.4.5"
+  | (process:48719): Gtk-WARNING **: 14:29:28.062: Locale not supported by C library.
+  | 	Using the fallback 'C' locale.
+--- result-3
+  | 14:29:16 stop fcitx5: none
+  | 14:29:16 input mode of anthy (0: hiragana): 0
+  | 14:29:24 ibus-daemon: 58623
+  | 14:29:24 ok: ibus answers
+  | 14:29:27 ibus engine anthy: anthy
+  | 14:29:27 started /tmp/vt017-bin/vt017-proto, process 48719, environment [('GSK_RENDERER', 'cairo'), ('GTK_IM_MODULE', 'ibus'), ('VT017_FIXED', '1'), ('VT017_PROMISES', 'stdio rpath wpath cpath unix prot_exec flock proc error'), ('VT017_PROMISES2', 'stdio rpath wpath cpath error'), ('XDG_CONFIG_HOME', '/home/tester/.config'), ('XMODIFIERS', '@im=ibus')]
+  | 14:29:28 the window is in the tree after 0.6 s
+  | 14:29:38 ok: the text field is in the tree
+  | 14:29:38 the program after the window and the second call: runs
+  | 14:29:41 text typed by the host: nihongo
+  | 14:29:46 key pressed by the host: spc
+  | 14:29:51 key pressed by the host: ret
+  | 14:29:55 before the restart: the text field holds '日本語'
+  | 14:29:55 ok: the input method works before the restart
+  | 14:29:55 ok: the text field holds the test text
+  | 14:29:59 stop ibus-daemon: none
+  | 14:29:59 the program after ibus-daemon was stopped: runs
+  | 14:30:10 start ibus-daemon again: 13635 anthy
+  | 14:30:16 the program after ibus-daemon was started again: runs
+  | 14:31:16 processor time of the program in 60 s after the restart: 0.00 s
+  | 14:31:17 before typing: the focus is on text 'Text'; the active window: none (_NET_ACTIVE_WINDOW reads 0x0)
+  | 14:31:19 text typed by the host: abc
+  | 14:31:24 key pressed by the host: ret
+  | 14:31:27 typed 'abc' and Return: the text field holds 'abc'
+  | 14:31:27 the program after the typing without a conversion: runs
+  | 14:31:31 text typed by the host: nihongo
+  | 14:31:36 key pressed by the host: spc
+  | 14:31:41 key pressed by the host: ret
+  | 14:31:45 after the restart: the text field holds 'nihongo '
+  | 14:31:45 the program after the input of the second conversion: runs
+  | 14:31:51 core file: none
+  | 14:31:51 summary: ibus: the program lives: YES; the service works for it afterwards: NO
+  | 14:31:51 messages of the program: 3 lines
+  | 14:31:51 message of the program: vt017-proto: sets: promises "stdio rpath wpath cpath unix prot_exec flock proc error" later "stdio rpath wpath cpath error" paths [("/etc/fonts/fonts.conf", "r"), ("/etc/fonts/conf.d", "r"), ("/etc/fonts/conf.avail", "r"), ("/usr/X11R6/lib", "r"), ("/usr/local/share/themes", "r"), ("/usr/local/share/fonts", "r"), ("/usr/local/lib/gtk-4.0/4.0.0/immodules", "r"), ("/
+  | 14:31:51 message of the program: (process:48719): Gtk-WARNING **: 14:29:28.062: Locale not supported by C library.
+  | 14:31:51 message of the program: 	Using the fallback 'C' locale.
+  | 14:31:51 message of the client library, 1 times: vtN-proto: sets: promises "stdio rpath wpath cpath unix prot_exec flock proc error" later "stdio rpath wpath cpath error" paths [("/etc/fonts/fonts.conf", "r"),
+  | 14:31:51 the program ended with status -15
+  | 14:31:52 ktrace: refusals by pledge(2): 3
+  | 14:31:52 ktrace: 3 times 'kill, "proc", errno 1 Operation not permitted', the first at 1797949799.866037, the last at 1797949799.898820 (seconds of the guest)
+  | 14:31:52 ktrace: calls of kill(2): 5
+  | 14:31:52 ktrace: 48719 vt017-proto PLDG kill, "proc", errno 1 Operation not permitted
+  | 14:31:52 ktrace: 48719 vt017-proto PLDG kill, "proc", errno 1 Operation not permitted
+  | 14:31:52 ktrace: 48719 vt017-proto PLDG kill, "proc", errno 1 Operation not permitted
+  | 14:31:52 ktrace, the last sockets of the program: 48719 vt017-proto STRU struct sockaddr { AF_UNIX, "/tmp/.X11-unix/X0" }
+  | 14:31:52 ktrace, the last sockets of the program: 48719 vt017-proto STRU struct sockaddr { AF_UNIX, "/tmp/.X11-unix/X0" }
+  | 14:31:52 ktrace, the last sockets of the program: 48719 vt017-proto STRU struct sockaddr { AF_UNIX, "" }
+  | 14:31:52 ktrace, the last sockets of the program: 48719 vt017-proto STRU struct sockaddr { AF_UNIX, "/tmp/dbus-bCrnX57Lsa" }
+  | 14:31:52 ktrace, the last sockets of the program: 48719 vt017-proto STRU struct sockaddr { AF_UNIX, "/tmp/run/user/1000/at-spi/bus_0" }
+  | 14:31:52 ktrace, the last sockets of the program: 48719 vt017-proto STRU struct sockaddr { AF_UNIX, "/tmp/dbus-YocrJBdY" }
+  | 14:31:52 the program ended with status -15
+  | 14:31:52 orca ended with status None
+--- result-5
+  | python: /usr/local/bin/python3; mode s7; program trial; environment VT017_FIXED=1 GSK_RENDERER=cairo VT017_SERVICE=ibus GTK_IM_MODULE=ibus XMODIFIERS=@im=ibus XDG_CONFIG_HOME=/home/tester/.config VT017_PROMISES=stdio,rpath,wpath,cpath,unix,prot_exec,flock,proc,error VT017_PROMISES2=stdio,rpath,wpath,cpath,error
+  | program: /tmp/vt017-bin/vt017-proto bc286c7dad477e81a4f22edd31a9f5ff2477aed13f67ac464303250af4017e20
+  | t-vt017.py status 0
+
