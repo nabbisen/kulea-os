@@ -1,6 +1,6 @@
 Row B-5 for the final source: the means of level 2, in the build host vt017-b from its recorded state (VT-017)
 
-Run vt017-b-b5-1; guest-dev.sh ended with status 0
+Run vt017-b-b5-2; guest-dev.sh ended with status 0
 The guest vt017-b (the build host) was started with snapshot; its recorded disk state is unchanged after the run:
   recorded vt017-b.qcow2 f64682f9298eb6180674f287cd4e528b1f6ff15a24d1fa3c9bad6a6e23c5cf28
   recorded vt017-b.vars.fd 7722fa3cffd615e6c3bf72f0b5569ec33f97fc83e39f33b12789f0454a90fd8a
@@ -11,39 +11,39 @@ The guest vt017-b (the build host) was started with snapshot; its recorded disk 
   | mode: inspect
   | crates retrieved, checked, and put in the directory: 66; failed: 0
   | mode: inspect
-  | start 1797846423
+  | start 1797900757
   |    Compiling winnow v1.0.2
   |    Compiling toml_datetime v1.1.1+spec-1.1.0
   |    Compiling target-lexicon v0.13.3
   |    Compiling smallvec v1.15.1
-  |    Compiling serde_spanned v1.1.1
-  |    Compiling heck v0.5.0
   |    Compiling toml_parser v1.1.2+spec-1.1.0
+  |    Compiling heck v0.5.0
+  |    Compiling serde_spanned v1.1.1
   |    Compiling cfg-expr v0.20.7
   |    Compiling toml v1.1.2+spec-1.1.0
   |    Compiling pkg-config v0.3.33
   |    Compiling version-compare v0.2.1
-  |    Compiling libc v0.2.186
   |    Compiling system-deps v7.0.8
+  |    Compiling libc v0.2.186
   |    Compiling proc-macro2 v1.0.106
   |    Compiling glib-sys v0.22.6
   |    Compiling gobject-sys v0.22.6
-  |    Compiling quote v1.0.45
   |    Compiling unicode-ident v1.0.24
+  |    Compiling quote v1.0.45
   |    Compiling gio-sys v0.22.0
   |    Compiling syn v2.0.117
   |    Compiling futures-core v0.3.32
-  |    Compiling slab v0.4.12
   |    Compiling pin-project-lite v0.2.17
   |    Compiling futures-task v0.3.32
+  |    Compiling slab v0.4.12
   |    Compiling futures-channel v0.3.32
-  |    Compiling cairo-sys-rs v0.22.0
   |    Compiling pango-sys v0.22.0
+  |    Compiling gdk-pixbuf-sys v0.22.0
   |    Compiling futures-macro v0.3.32
   |    Compiling glib-macros v0.22.6
   |    Compiling futures-util v0.3.32
   |    Compiling futures-executor v0.3.32
-  |    Compiling gdk-pixbuf-sys v0.22.0
+  |    Compiling cairo-sys-rs v0.22.0
   |    Compiling bitflags v2.11.1
   |    Compiling memchr v2.8.0
   |    Compiling glib v0.22.7
@@ -51,15 +51,15 @@ The guest vt017-b (the build host) was started with snapshot; its recorded disk 
   |    Compiling graphene-sys v0.22.0
   |    Compiling futures-io v0.3.32
   |    Compiling gsk4-sys v0.11.1
-  |    Compiling semver v1.0.28
+  |    Compiling equivalent v1.0.2
   |    Compiling hashbrown v0.17.0
   |    Compiling autocfg v1.5.0
-  |    Compiling equivalent v1.0.2
-  |    Compiling indexmap v2.14.0
-  |    Compiling memoffset v0.9.1
+  |    Compiling semver v1.0.28
   |    Compiling rustc_version v0.4.1
-  |    Compiling field-offset v0.3.6
+  |    Compiling memoffset v0.9.1
+  |    Compiling indexmap v2.14.0
   |    Compiling toml_edit v0.25.11+spec-1.1.0
+  |    Compiling field-offset v0.3.6
   |    Compiling gtk4-sys v0.11.3
   |    Compiling proc-macro-crate v3.5.0
   |    Compiling gtk4-macros v0.11.0
@@ -68,31 +68,35 @@ The guest vt017-b (the build host) was started with snapshot; its recorded disk 
   |    Compiling graphene-rs v0.22.0
   |    Compiling unveil v0.3.2
   |    Compiling pledge v0.4.2
-  |    Compiling pango v0.22.6
   |    Compiling gdk-pixbuf v0.22.0
+  |    Compiling pango v0.22.6
   |    Compiling gdk4 v0.11.2
   |    Compiling gsk4 v0.11.1
   |    Compiling gtk4 v0.11.3
   |    Compiling vt017-proto v0.1.0 (/home/tester/dev/prototype)
-  |     Finished `release` profile [optimized] target(s) in 1m 45s
-  | end 1797846528
+  |     Finished `release` profile [optimized] target(s) in 1m 22s
+  | end 1797900840
   | cargo status: 0
-  | -rwxr-xr-x  2 tester  tester  963552 Dec 21 09:48 /home/tester/dev/target/release/vt017-proto
-  | Xvfb: 95000 Xvfb 
+  | -rwxr-xr-x  2 tester  tester  992136 Dec 22 00:54 /home/tester/dev/target/release/vt017-proto
+  | Xvfb: 42021 Xvfb 
   | === inspect 100 420 100
   | inspect: program text 100 %, window asked 420 px, status 100 %
   | widget 0   GtkApplicationWindow   css window role Window     at     0     0 size  420 x  190 focusable false 
   | widget 1   GtkBox                 css box role Generic    at    12    12 size  396 x  166 focusable false 
-  | widget 2   GtkEntry               css entry role TextBox    at    12    12 size  396 x   34 focusable false 
-  | widget 3   GtkText                css text role None       at    21    13 size  378 x   32 focusable true 
-  | widget 2   GtkDropDown            css dropdown role ComboBox   at    12    52 size  396 x   34 focusable false 
-  | widget 3   GtkToggleButton        css button role ToggleButton at    12    52 size  396 x   34 focusable true label None
-  | widget 4   GtkBox                 css box role Generic    at    22    57 size  376 x   24 focusable false 
-  | widget 5   GtkStack               css stack role Generic    at    22    57 size  354 x   24 focusable false 
-  | widget 6   GtkListItemWidget      css row role Generic    at    22    57 size  354 x   24 focusable true 
-  | widget 7   GtkBox                 css box role Generic    at    22    57 size  354 x   24 focusable false 
-  | widget 8   GtkLabel               css label role Label      at    22    57 size   45 x   24 focusable false text "Note 1"
-  | widget 5   GtkBuiltinIcon         css arrow role Presentation at   382    57 size   16 x   24 focusable false 
+  | widget 2   GtkBox                 css box role Generic    at    12    12 size  396 x   34 focusable false 
+  | widget 3   GtkLabel               css label role Label      at    12    12 size   48 x   34 focusable false text "Text"
+  | widget 3   GtkEntry               css entry role TextBox    at    66    12 size  342 x   34 focusable false 
+  | widget 4   GtkText                css text role None       at    75    13 size  324 x   32 focusable true 
+  | widget 2   GtkBox                 css box role Generic    at    12    52 size  396 x   34 focusable false 
+  | widget 3   GtkLabel               css label role Label      at    12    52 size   48 x   34 focusable false text "File"
+  | widget 3   GtkDropDown            css dropdown role ComboBox   at    66    52 size  342 x   34 focusable false 
+  | widget 4   GtkToggleButton        css button role ToggleButton at    66    52 size  342 x   34 focusable true label None
+  | widget 5   GtkBox                 css box role Generic    at    76    57 size  322 x   24 focusable false 
+  | widget 6   GtkStack               css stack role Generic    at    76    57 size  300 x   24 focusable false 
+  | widget 7   GtkListItemWidget      css row role Generic    at    76    57 size  300 x   24 focusable true 
+  | widget 8   GtkBox                 css box role Generic    at    76    57 size  300 x   24 focusable false 
+  | widget 9   GtkLabel               css label role Label      at    76    57 size   45 x   24 focusable false text "Note 1"
+  | widget 6   GtkBuiltinIcon         css arrow role Presentation at   382    57 size   16 x   24 focusable false 
   | widget 2   GtkCheckButton         css checkbutton role Checkbox   at    12    92 size  396 x   24 focusable true 
   | widget 3   GtkBuiltinIcon         css check role Generic    at    16    96 size   16 x   16 focusable false 
   | widget 3   GtkLabel               css label role Label      at    36    96 size  368 x   16 focusable false text "Append to the file"
@@ -109,7 +113,9 @@ The guest vt017-b (the build host) was started with snapshot; its recorded disk 
   | control GtkButton      role Button name readable through the toolkit: yes, "Save"
   | control GtkButton      role Button name readable through the toolkit: yes, "Clear"
   | --- text cut off
-  | text GtkText  layout 0 x 16 in 378 x 32: ellipsized false, wider false, higher false
+  | text GtkLabel layout 27 x 16 in 48 x 34: ellipsized false, wider false, higher false
+  | text GtkText  layout 0 x 16 in 324 x 32: ellipsized false, wider false, higher false
+  | text GtkLabel layout 23 x 16 in 48 x 34: ellipsized false, wider false, higher false
   | text GtkLabel layout 45 x 16 in 45 x 24: ellipsized false, wider false, higher false
   | text GtkLabel layout 120 x 16 in 368 x 16: ellipsized false, wider false, higher false
   | text GtkLabel layout 33 x 16 in 33 x 24: ellipsized false, wider false, higher false
@@ -121,17 +127,19 @@ The guest vt017-b (the build host) was started with snapshot; its recorded disk 
   | window 420 x 190; display 1366 x 768; window fits the display: true
   | RESULT controls and texts outside the window: 0
   | --- size of a target
-  | target GtkText        378 x 32
-  | target GtkToggleButton 396 x 34
+  | target GtkText        324 x 32
+  | target GtkToggleButton 342 x 34
   | target GtkCheckButton 396 x 24
   | target GtkButton      67 x 34
   | target GtkButton      69 x 34
   | RESULT targets below 24 x 24: 0
   | --- contrast
+  | contrast GtkLabel       text 11.61 to 1 against color node of the window (limit 4.5)
   | contrast GtkText        text color or background not read (0 text nodes, 1 background nodes)
+  | contrast GtkLabel       text 11.61 to 1 against color node of the window (limit 4.5)
   | render nodes of GtkToggleButton:
   | clip {
-  |   clip: 0 0 396 34;
+  |   clip: 0 0 342 34;
   |   child: transform {
   |     transform: translate(10, 5);
   |     child: container {
@@ -139,20 +147,20 @@ The guest vt017-b (the build host) was started with snapshot; its recorded disk 
   |         blur: 2;
   |         color: rgba(0,0,0,0.07);
   |         dx: 0;
-  |         outline: -10 -5 396 34 / 5;
+  |         outline: -10 -5 342 34 / 5;
   |       }
   |       rounded-clip {
-  |         clip: -10 -5 396 34 / 5;
+  |         clip: -10 -5 342 34 / 5;
   |         child: linear-gradient {
-  |           bounds: -9 -4 394 32;
-  |           start: 188 28;
-  |           end: 188 -4;
+  |           bounds: -9 -4 340 32;
+  |           start: 161 28;
+  |           end: 161 -4;
   |           stops: 0.0625 rgb(246,245,244), 1 rgb(251,250,250);
   |         }
   |       }
   |       border {
   |         colors: rgb(205,199,194);
-  |         outline: -10 -5 396 34 / 5;
+  |         outline: -10 -5 342 34 / 5;
   |       }
   |       text {
   |         color: rgb(46,52,54);
@@ -161,7 +169,7 @@ The guest vt017-b (the build host) was started with snapshot; its recorded disk 
   |         offset: 0 16.376;
   |       }
   |       transform {
-  |         transform: translate(360, 0);
+  |         transform: translate(306, 0);
   |         child: transform {
   |           transform: translate(0, 4);
   |           child: fill {
@@ -272,16 +280,20 @@ The guest vt017-b (the build host) was started with snapshot; its recorded disk 
   | inspect: program text 200 %, window asked 420 px, status 100 %
   | widget 0   GtkApplicationWindow   css window role Window     at     0     0 size  420 x  269 focusable false 
   | widget 1   GtkBox                 css box role Generic    at    12    12 size  396 x  245 focusable false 
-  | widget 2   GtkEntry               css entry role TextBox    at    12    12 size  396 x   34 focusable false 
-  | widget 3   GtkText                css text role None       at    21    13 size  378 x   32 focusable true 
-  | widget 2   GtkDropDown            css dropdown role ComboBox   at    12    52 size  396 x   42 focusable false 
-  | widget 3   GtkToggleButton        css button role ToggleButton at    12    52 size  396 x   42 focusable true label None
-  | widget 4   GtkBox                 css box role Generic    at    22    57 size  376 x   32 focusable false 
-  | widget 5   GtkStack               css stack role Generic    at    22    57 size  354 x   32 focusable false 
-  | widget 6   GtkListItemWidget      css row role Generic    at    22    57 size  354 x   32 focusable true 
-  | widget 7   GtkBox                 css box role Generic    at    22    57 size  354 x   32 focusable false 
-  | widget 8   GtkLabel               css label role Label      at    22    57 size   89 x   32 focusable false text "Note 1"
-  | widget 5   GtkBuiltinIcon         css arrow role Presentation at   382    57 size   16 x   32 focusable false 
+  | widget 2   GtkBox                 css box role Generic    at    12    12 size  396 x   34 focusable false 
+  | widget 3   GtkLabel               css label role Label      at    12    12 size  102 x   34 focusable false text "Text"
+  | widget 3   GtkEntry               css entry role TextBox    at   120    12 size  288 x   34 focusable false 
+  | widget 4   GtkText                css text role None       at   129    13 size  270 x   32 focusable true 
+  | widget 2   GtkBox                 css box role Generic    at    12    52 size  396 x   42 focusable false 
+  | widget 3   GtkLabel               css label role Label      at    12    52 size  102 x   42 focusable false text "File"
+  | widget 3   GtkDropDown            css dropdown role ComboBox   at   120    52 size  288 x   42 focusable false 
+  | widget 4   GtkToggleButton        css button role ToggleButton at   120    52 size  288 x   42 focusable true label None
+  | widget 5   GtkBox                 css box role Generic    at   130    57 size  268 x   32 focusable false 
+  | widget 6   GtkStack               css stack role Generic    at   130    57 size  246 x   32 focusable false 
+  | widget 7   GtkListItemWidget      css row role Generic    at   130    57 size  246 x   32 focusable true 
+  | widget 8   GtkBox                 css box role Generic    at   130    57 size  246 x   32 focusable false 
+  | widget 9   GtkLabel               css label role Label      at   130    57 size   89 x   32 focusable false text "Note 1"
+  | widget 6   GtkBuiltinIcon         css arrow role Presentation at   382    57 size   16 x   32 focusable false 
   | widget 2   GtkCheckButton         css checkbutton role Checkbox   at    12   100 size  396 x   40 focusable true 
   | widget 3   GtkBuiltinIcon         css check role Generic    at    16   112 size   16 x   16 focusable false 
   | widget 3   GtkLabel               css label role Label      at    36   104 size  368 x   32 focusable false text "Append to the file"
@@ -298,7 +310,9 @@ The guest vt017-b (the build host) was started with snapshot; its recorded disk 
   | control GtkButton      role Button name readable through the toolkit: yes, "Save"
   | control GtkButton      role Button name readable through the toolkit: yes, "Clear"
   | --- text cut off
-  | text GtkText  layout 0 x 32 in 378 x 32: ellipsized false, wider false, higher false
+  | text GtkLabel layout 54 x 32 in 102 x 34: ellipsized false, wider false, higher false
+  | text GtkText  layout 0 x 32 in 270 x 32: ellipsized false, wider false, higher false
+  | text GtkLabel layout 45 x 32 in 102 x 42: ellipsized false, wider false, higher false
   | text GtkLabel layout 89 x 32 in 89 x 32: ellipsized false, wider false, higher false
   | text GtkLabel layout 239 x 32 in 368 x 32: ellipsized false, wider false, higher false
   | text GtkLabel layout 66 x 32 in 66 x 32: ellipsized false, wider false, higher false
@@ -310,14 +324,16 @@ The guest vt017-b (the build host) was started with snapshot; its recorded disk 
   | window 420 x 269; display 1366 x 768; window fits the display: true
   | RESULT controls and texts outside the window: 0
   | --- size of a target
-  | target GtkText        378 x 32
-  | target GtkToggleButton 396 x 42
+  | target GtkText        270 x 32
+  | target GtkToggleButton 288 x 42
   | target GtkCheckButton 396 x 40
   | target GtkButton      100 x 42
   | target GtkButton      104 x 42
   | RESULT targets below 24 x 24: 0
   | --- contrast
+  | contrast GtkLabel       text 11.61 to 1 against color node of the window (limit 4.5)
   | contrast GtkText        text color or background not read (0 text nodes, 1 background nodes)
+  | contrast GtkLabel       text 11.61 to 1 against color node of the window (limit 4.5)
   | contrast GtkToggleButton component: fill 11.61 to 1, border 1.54 to 1 against the window (limit 3)
   | contrast GtkLabel       text 11.61 to 1 against color node of the window (limit 4.5)
   | contrast GtkCheckButton component: fill 1.09 to 1, border 1.80 to 1 against the window (limit 3)
@@ -333,16 +349,20 @@ The guest vt017-b (the build host) was started with snapshot; its recorded disk 
   | inspect: program text 200 %, window asked 420 px, status 140 %
   | widget 0   GtkApplicationWindow   css window role Window     at     0     0 size  420 x  269 focusable false 
   | widget 1   GtkBox                 css box role Generic    at    12    12 size  396 x  245 focusable false 
-  | widget 2   GtkEntry               css entry role TextBox    at    12    12 size  396 x   34 focusable false 
-  | widget 3   GtkText                css text role None       at    21    13 size  378 x   32 focusable true 
-  | widget 2   GtkDropDown            css dropdown role ComboBox   at    12    52 size  396 x   42 focusable false 
-  | widget 3   GtkToggleButton        css button role ToggleButton at    12    52 size  396 x   42 focusable true label None
-  | widget 4   GtkBox                 css box role Generic    at    22    57 size  376 x   32 focusable false 
-  | widget 5   GtkStack               css stack role Generic    at    22    57 size  354 x   32 focusable false 
-  | widget 6   GtkListItemWidget      css row role Generic    at    22    57 size  354 x   32 focusable true 
-  | widget 7   GtkBox                 css box role Generic    at    22    57 size  354 x   32 focusable false 
-  | widget 8   GtkLabel               css label role Label      at    22    57 size   89 x   32 focusable false text "Note 1"
-  | widget 5   GtkBuiltinIcon         css arrow role Presentation at   382    57 size   16 x   32 focusable false 
+  | widget 2   GtkBox                 css box role Generic    at    12    12 size  396 x   34 focusable false 
+  | widget 3   GtkLabel               css label role Label      at    12    12 size  102 x   34 focusable false text "Text"
+  | widget 3   GtkEntry               css entry role TextBox    at   120    12 size  288 x   34 focusable false 
+  | widget 4   GtkText                css text role None       at   129    13 size  270 x   32 focusable true 
+  | widget 2   GtkBox                 css box role Generic    at    12    52 size  396 x   42 focusable false 
+  | widget 3   GtkLabel               css label role Label      at    12    52 size  102 x   42 focusable false text "File"
+  | widget 3   GtkDropDown            css dropdown role ComboBox   at   120    52 size  288 x   42 focusable false 
+  | widget 4   GtkToggleButton        css button role ToggleButton at   120    52 size  288 x   42 focusable true label None
+  | widget 5   GtkBox                 css box role Generic    at   130    57 size  268 x   32 focusable false 
+  | widget 6   GtkStack               css stack role Generic    at   130    57 size  246 x   32 focusable false 
+  | widget 7   GtkListItemWidget      css row role Generic    at   130    57 size  246 x   32 focusable true 
+  | widget 8   GtkBox                 css box role Generic    at   130    57 size  246 x   32 focusable false 
+  | widget 9   GtkLabel               css label role Label      at   130    57 size   89 x   32 focusable false text "Note 1"
+  | widget 6   GtkBuiltinIcon         css arrow role Presentation at   382    57 size   16 x   32 focusable false 
   | widget 2   GtkCheckButton         css checkbutton role Checkbox   at    12   100 size  396 x   40 focusable true 
   | widget 3   GtkBuiltinIcon         css check role Generic    at    16   112 size   16 x   16 focusable false 
   | widget 3   GtkLabel               css label role Label      at    36   104 size  368 x   32 focusable false text "Append to the file"
@@ -359,7 +379,9 @@ The guest vt017-b (the build host) was started with snapshot; its recorded disk 
   | control GtkButton      role Button name readable through the toolkit: yes, "Save"
   | control GtkButton      role Button name readable through the toolkit: yes, "Clear"
   | --- text cut off
-  | text GtkText  layout 0 x 32 in 378 x 32: ellipsized false, wider false, higher false
+  | text GtkLabel layout 54 x 32 in 102 x 34: ellipsized false, wider false, higher false
+  | text GtkText  layout 0 x 32 in 270 x 32: ellipsized false, wider false, higher false
+  | text GtkLabel layout 45 x 32 in 102 x 42: ellipsized false, wider false, higher false
   | text GtkLabel layout 89 x 32 in 89 x 32: ellipsized false, wider false, higher false
   | text GtkLabel layout 239 x 32 in 368 x 32: ellipsized false, wider false, higher false
   | text GtkLabel layout 66 x 32 in 66 x 32: ellipsized false, wider false, higher false
@@ -371,14 +393,16 @@ The guest vt017-b (the build host) was started with snapshot; its recorded disk 
   | window 420 x 269; display 1366 x 768; window fits the display: true
   | RESULT controls and texts outside the window: 0
   | --- size of a target
-  | target GtkText        378 x 32
-  | target GtkToggleButton 396 x 42
+  | target GtkText        270 x 32
+  | target GtkToggleButton 288 x 42
   | target GtkCheckButton 396 x 40
   | target GtkButton      100 x 42
   | target GtkButton      104 x 42
   | RESULT targets below 24 x 24: 0
   | --- contrast
+  | contrast GtkLabel       text 11.61 to 1 against color node of the window (limit 4.5)
   | contrast GtkText        text color or background not read (0 text nodes, 1 background nodes)
+  | contrast GtkLabel       text 11.61 to 1 against color node of the window (limit 4.5)
   | contrast GtkToggleButton component: fill 11.61 to 1, border 1.54 to 1 against the window (limit 3)
   | contrast GtkLabel       text 11.61 to 1 against color node of the window (limit 4.5)
   | contrast GtkCheckButton component: fill 1.09 to 1, border 1.80 to 1 against the window (limit 3)
@@ -394,16 +418,20 @@ The guest vt017-b (the build host) was started with snapshot; its recorded disk 
   | inspect: program text 200 %, window asked 1366 px, status 140 %
   | widget 0   GtkApplicationWindow   css window role Window     at     0     0 size 1366 x  238 focusable false 
   | widget 1   GtkBox                 css box role Generic    at    12    12 size 1342 x  214 focusable false 
-  | widget 2   GtkEntry               css entry role TextBox    at    12    12 size 1342 x   34 focusable false 
-  | widget 3   GtkText                css text role None       at    21    13 size 1324 x   32 focusable true 
-  | widget 2   GtkDropDown            css dropdown role ComboBox   at    12    52 size 1342 x   42 focusable false 
-  | widget 3   GtkToggleButton        css button role ToggleButton at    12    52 size 1342 x   42 focusable true label None
-  | widget 4   GtkBox                 css box role Generic    at    22    57 size 1322 x   32 focusable false 
-  | widget 5   GtkStack               css stack role Generic    at    22    57 size 1300 x   32 focusable false 
-  | widget 6   GtkListItemWidget      css row role Generic    at    22    57 size 1300 x   32 focusable true 
-  | widget 7   GtkBox                 css box role Generic    at    22    57 size 1300 x   32 focusable false 
-  | widget 8   GtkLabel               css label role Label      at    22    57 size   89 x   32 focusable false text "Note 1"
-  | widget 5   GtkBuiltinIcon         css arrow role Presentation at  1328    57 size   16 x   32 focusable false 
+  | widget 2   GtkBox                 css box role Generic    at    12    12 size 1342 x   34 focusable false 
+  | widget 3   GtkLabel               css label role Label      at    12    12 size  102 x   34 focusable false text "Text"
+  | widget 3   GtkEntry               css entry role TextBox    at   120    12 size 1234 x   34 focusable false 
+  | widget 4   GtkText                css text role None       at   129    13 size 1216 x   32 focusable true 
+  | widget 2   GtkBox                 css box role Generic    at    12    52 size 1342 x   42 focusable false 
+  | widget 3   GtkLabel               css label role Label      at    12    52 size  102 x   42 focusable false text "File"
+  | widget 3   GtkDropDown            css dropdown role ComboBox   at   120    52 size 1234 x   42 focusable false 
+  | widget 4   GtkToggleButton        css button role ToggleButton at   120    52 size 1234 x   42 focusable true label None
+  | widget 5   GtkBox                 css box role Generic    at   130    57 size 1214 x   32 focusable false 
+  | widget 6   GtkStack               css stack role Generic    at   130    57 size 1192 x   32 focusable false 
+  | widget 7   GtkListItemWidget      css row role Generic    at   130    57 size 1192 x   32 focusable true 
+  | widget 8   GtkBox                 css box role Generic    at   130    57 size 1192 x   32 focusable false 
+  | widget 9   GtkLabel               css label role Label      at   130    57 size   89 x   32 focusable false text "Note 1"
+  | widget 6   GtkBuiltinIcon         css arrow role Presentation at  1328    57 size   16 x   32 focusable false 
   | widget 2   GtkCheckButton         css checkbutton role Checkbox   at    12   100 size 1342 x   40 focusable true 
   | widget 3   GtkBuiltinIcon         css check role Generic    at    16   112 size   16 x   16 focusable false 
   | widget 3   GtkLabel               css label role Label      at    36   104 size 1314 x   32 focusable false text "Append to the file"
@@ -420,7 +448,9 @@ The guest vt017-b (the build host) was started with snapshot; its recorded disk 
   | control GtkButton      role Button name readable through the toolkit: yes, "Save"
   | control GtkButton      role Button name readable through the toolkit: yes, "Clear"
   | --- text cut off
-  | text GtkText  layout 0 x 32 in 1324 x 32: ellipsized false, wider false, higher false
+  | text GtkLabel layout 54 x 32 in 102 x 34: ellipsized false, wider false, higher false
+  | text GtkText  layout 0 x 32 in 1216 x 32: ellipsized false, wider false, higher false
+  | text GtkLabel layout 45 x 32 in 102 x 42: ellipsized false, wider false, higher false
   | text GtkLabel layout 89 x 32 in 89 x 32: ellipsized false, wider false, higher false
   | text GtkLabel layout 239 x 32 in 1314 x 32: ellipsized false, wider false, higher false
   | text GtkLabel layout 66 x 32 in 66 x 32: ellipsized false, wider false, higher false
@@ -432,14 +462,16 @@ The guest vt017-b (the build host) was started with snapshot; its recorded disk 
   | window 1366 x 238; display 1366 x 768; window fits the display: true
   | RESULT controls and texts outside the window: 0
   | --- size of a target
-  | target GtkText        1324 x 32
-  | target GtkToggleButton 1342 x 42
+  | target GtkText        1216 x 32
+  | target GtkToggleButton 1234 x 42
   | target GtkCheckButton 1342 x 40
   | target GtkButton      100 x 42
   | target GtkButton      104 x 42
   | RESULT targets below 24 x 24: 0
   | --- contrast
+  | contrast GtkLabel       text 11.61 to 1 against color node of the window (limit 4.5)
   | contrast GtkText        text color or background not read (0 text nodes, 1 background nodes)
+  | contrast GtkLabel       text 11.61 to 1 against color node of the window (limit 4.5)
   | contrast GtkToggleButton component: fill 11.61 to 1, border 1.54 to 1 against the window (limit 3)
   | contrast GtkLabel       text 11.61 to 1 against color node of the window (limit 4.5)
   | contrast GtkCheckButton component: fill 1.09 to 1, border 1.80 to 1 against the window (limit 3)

@@ -72,6 +72,15 @@ RUNS = {
     "operate-p": ("operate", "package", "", 600),
     "rest-cairo-p": ("rest", "package", "G_MESSAGES_DEBUG=all GSK_DEBUG=renderer", 1500),
     "probes-p": ("probes", "package", "", 900),
+    # Part 4b, with the final package
+    "a2-p": ("a2", "package", "", 900),
+    "a34-p": ("a34", "package", "", 900),
+    # a comparison for A-3 and A-4 (no row): the program without confinement
+    "a34-x": ("a34", "trial", "VT017_ONLY=none GSK_RENDERER=cairo", 900),
+    "i1-p": ("imrow", "package", "VT017_IM=ibus GTK_IM_MODULE=ibus XMODIFIERS=@im=ibus XDG_CONFIG_HOME=/home/tester/.config", 900),
+    "i2-p": ("imrow", "package", "VT017_IM=fcitx GTK_IM_MODULE=fcitx XMODIFIERS=@im=fcitx XDG_CONFIG_HOME=/home/tester/.config", 900),
+    # S-5: the probes started by an autostart entry of the session, without a terminal
+    "s5-entry": ("s5", "package", "", 600),
     "b6-p": ("b6", "package", "", 600),
     "b6-p-env": ("b6", "package", "B6_ENV", 600),
     # A-2 to A-4 and S-2: Orca (exploratory form first)
@@ -157,7 +166,7 @@ def main():
             words = words[:at]
         if len(words) > 3:
             params += 'SETS_PROMISES="' + " ".join(words[3:]) + '"\n'
-    job = "job-b6.sh" if mode == "b6" else "job-run.sh"
+    job = {"b6": "job-b6.sh", "s5": "job-s5.sh"}.get(mode, "job-run.sh")
     files = [("job.sh", read(os.path.join(HERE, job))),
              ("t-b6.sh", read(os.path.join(HERE, "t-b6.sh"))),
              ("job-lib.sh", read(os.path.join(TOP, "vt-015", "job-lib.sh"))),

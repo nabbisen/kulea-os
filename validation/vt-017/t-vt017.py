@@ -451,28 +451,31 @@ def operate(outdir, program, env):
     until("the text field is empty", lambda: text_of(entry) == "")
     check(text_of(status) == expected, "the status line is unchanged (the message of Clear is an announcement)")
     check(os.path.exists(path) and open(path, "rb").read() == TEXT.encode("utf-8"), "the saved file is unchanged")
-    # 7. the check box, a step of its own, outside the rule of T-1 (no key, no
-    # pointer instead of an action): the check box offers no action in AT-SPI, so
-    # the focus goes to it through AT-SPI, the key Space comes from the keyboard of
-    # the rig, and the file is saved with the append path
+    # 7. the check box by the rule of T-1 (an action of AT-SPI)
+    status7 = 0
+    if not SKIP_CHECK:
+        action = append.queryAction()
+        if action.nActions > 0:
+            action.doAction(0)
+            until("the check box is checked", lambda: "checked" in states(append))
+            action.doAction(0)
+            until("the check box is not checked again", lambda: "checked" not in states(append))
+        else:
+            log(f"STOP of the rule of T-1: the check box offers no action (nActions {action.nActions})")
+            status7 = 1
+    # 8. a step of its own, outside the rule of T-1: the check box with a key
     if APPEND_STEP or not SKIP_CHECK:
         append_step(entry, save, append, status, data, path)
     if SKIP_CHECK:
-        log("the check box is left out of this run (SKIP_CHECK)")
-        extra = messages(outdir, program)
-        for line in extra:
-            log(f"message of the program: {line[:200]}")
-        bad = [l for l in extra if FATAL.search(l)]
-        check(not bad, f"the program wrote no message that makes it unusable ({len(extra)} other messages are recorded)")
-        return 0
-    action = append.queryAction()
-    check(action.nActions > 0, f"the check box offers an action (nActions {action.nActions})")
-    action.doAction(0)
-    until("the check box is checked", lambda: "checked" in states(append))
-    log("every control was operated")
-    for line in messages(outdir, program):
+        log("the check box is left out of the rule in this run (SKIP_CHECK)")
+    elif status7 == 0:
+        log("every control was operated")
+    extra = messages(outdir, program)
+    for line in extra:
         log(f"message of the program: {line[:200]}")
-    return 0
+    bad = [l for l in extra if FATAL.search(l)]
+    check(not bad, f"the program wrote no message that makes it unusable ({len(extra)} other messages are recorded)")
+    return status7
 
 
 def cputime(pid):
@@ -762,6 +765,140 @@ def orca(outdir, program, env):
     return 0
 
 
+def focused_in(node):
+    """The deepest element with the state focused, or None."""
+    for child in node:
+        if child is None:
+            continue
+        found = focused_in(child)
+        if found is not None:
+            return found
+    return node if "focused" in states(node) else None
+
+
+def described(node):
+    if node is None:
+        return "nothing"
+    return f"{node.getRoleName()} {node.name!r}"
+
+
+def step(label, key, mark, seconds=3):
+    """One key of the keyboard of the rig; logs the focus and what Orca said."""
+    host_key(key)
+    time.sleep(seconds)
+    log(f"{label}: focus on {described(focused_in(application()))}; Orca said {speech_lines(mark)}")
+    return len(debug_text())
+
+
+def a2(outdir, program, env):
+    """Row A-2: the focus through every control by the keyboard, with Orca."""
+    start_orca()
+    app, window, data = start(outdir, program, env)
+    time.sleep(8)
+    log(f"at the start: focus on {described(focused_in(application()))}; Orca said {speech_lines(0)[-8:]}")
+    mark = len(debug_text())
+    for number in range(1, 8):
+        mark = step(f"Tab {number}", "tab", mark)
+    for number in range(1, 3):
+        mark = step(f"Shift+Tab {number}", "shifttab", mark)
+    return 0
+
+
+def tab_to(name, mark, limit=8):
+    """Tab until the element with the focus has this name."""
+    for number in range(limit):
+        node = focused_in(application())
+        if node is not None and node.name == name:
+            return mark
+        mark = step(f"Tab to {name}", "tab", mark, 2)
+    raise Anomaly(f"the focus did not reach {name!r}")
+
+
+def a34(outdir, program, env):
+    """Rows A-4 and A-3: the message of the status line after Save, and the
+    message of the announce call after Clear, by the keyboard, with Orca."""
+    start_orca()
+    app, window, data = start(outdir, program, env)
+    time.sleep(8)
+    entry, save, clear, append, combo, status = controls(window)
+    entry.queryEditableText().setTextContents(TEXT)
+    until("the text field holds the text", lambda: text_of(entry) == TEXT)
+    time.sleep(3)
+    mark = len(debug_text())
+    mark = tab_to("Save", mark)
+    log(f"--- A-4: Space on Save; before: focus on {described(focused_in(application()))}")
+    mark = step("A-4 Space on Save", "spc", mark, 6)
+    log(f"A-4: the status line reads {text_of(status)!r}")
+    mark = tab_to("Clear", mark)
+    log("--- A-3: Space on Clear")
+    mark = step("A-3 Space on Clear", "spc", mark, 5)
+    until("the dialog is in the tree", lambda: dialog_of(application()) is not None)
+    for number in range(4):
+        node = focused_in(application())
+        if node is not None and node.name == "Clear" and dialog_of(application()) is not None:
+            break
+        mark = step("A-3 Tab in the dialog", "tab", mark, 2)
+    mark = step("A-3 Space on Clear of the dialog", "spc", mark, 8)
+    until("the dialog is gone", lambda: dialog_of(application()) is None)
+    until("the text field is empty", lambda: text_of(entry) == "")
+    log(f"A-3: the focus after the dialog is on {described(focused_in(application()))}; the status line reads {text_of(status)!r}")
+    time.sleep(5)
+    log(f"A-3: what Orca said later: {speech_lines(mark)}")
+    return 0
+
+
+HIRAGANA = "\u306b\u307b\u3093\u3054"
+KANJI = "\u65e5\u672c\u8a9e"
+
+
+def imrow(outdir, program, env):
+    """Rows I-1 and I-2: hiragana and kanji entered with the keyboard of the
+    rig into the confined program, read through AT-SPI and from the saved file."""
+    kind = env.get("VT017_IM")
+    start_im(kind)
+    log(f"the input method {kind}; GTK_IM_MODULE={env.get('GTK_IM_MODULE')} XMODIFIERS={env.get('XMODIFIERS')}")
+    log("versions: " + sh("pkg_info -e 'ibus-*' 'ibus-anthy-*' 'ibus-gtk4-*' 'fcitx-*' 'fcitx-anthy-*' 'fcitx-gtk-*' 'gtk+4-*' 2>&1").replace("\n", " "))
+    app, window, data = start(outdir, program, env)
+    time.sleep(4)
+    entry, save, clear, append, combo, status = controls(window)
+    if kind == "fcitx":
+        host_key("ctrlspc")
+        time.sleep(3)
+        log("fcitx5-remote -n after Ctrl+Space: " + sh("fcitx5-remote -n"))
+    path = os.path.join(data, "note-1.txt")
+    for label, keys, want in (("hiragana", ("ret",), HIRAGANA), ("kanji", ("spc", "ret"), KANJI)):
+        host_text("nihongo")
+        time.sleep(3)
+        host_capture(f"{label}-preedit")
+        for n, key in enumerate(keys):
+            host_key(key)
+            time.sleep(3)
+        host_capture(f"{label}-committed")
+        until(f"the text field holds the {label}", lambda: text_of(entry) == want, limit=20)
+        log(f"{label}: the text field holds {text_of(entry)!r} (read through AT-SPI)")
+        press(save, "Save")
+        until(f"the file holds the {label}", lambda: os.path.exists(path) and open(path, "rb").read() == want.encode("utf-8"))
+        log(f"{label}: the file note-1.txt holds {open(path, 'rb').read()!r}")
+        entry.queryEditableText().setTextContents("")
+        until("the text field is empty", lambda: text_of(entry) == "")
+        time.sleep(2)
+    # the candidate window, for a person to judge (captures)
+    entry.queryComponent()
+    host_text("nihongo")
+    time.sleep(2)
+    host_key("spc")
+    time.sleep(2)
+    host_key("spc")
+    time.sleep(3)
+    host_capture("candidates")
+    for key in ("esc", "esc", "esc"):
+        host_key(key)
+        time.sleep(1)
+    for line in messages(outdir, program):
+        log(f"message of the program: {line[:200]}")
+    return 0
+
+
 def host_capture(name, limit=60):
     """Ask the host for a capture of the display (a file of the run in the
     work area; it is looked at by a person and is not in the results)."""
@@ -944,7 +1081,7 @@ def scene_check(entry):
 
 def main():
     global log_file, OUT
-    if len(sys.argv) < 4 or sys.argv[1] not in ("explore", "tree", "operate", "rest", "orca", "im"):
+    if len(sys.argv) < 4 or sys.argv[1] not in ("explore", "tree", "operate", "rest", "orca", "im", "a2", "a34", "imrow"):
         print(__doc__, file=sys.stderr)
         return 2
     mode, outdir, program = sys.argv[1:4]
@@ -957,7 +1094,7 @@ def main():
     signal.alarm(1300 if mode == "rest" else HARD_LIMIT)
     status = 0
     try:
-        status = {"explore": explore, "tree": tree, "operate": operate, "rest": rest, "orca": orca, "im": im}[mode](outdir, program, env)
+        status = {"explore": explore, "tree": tree, "operate": operate, "rest": rest, "orca": orca, "im": im, "a2": a2, "a34": a34, "imrow": imrow}[mode](outdir, program, env)
     except Anomaly as error:
         log(f"STOP at the first anomaly: {error}")
         status = 1

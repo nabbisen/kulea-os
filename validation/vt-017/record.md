@@ -20,7 +20,7 @@ H-003-05 turns it into the rows of its WP-3: B-1 to B-5 for the build, and R-1, 
 
 ## 2. Result
 
-Not yet stated. This is Part 3 of five. Parts 1 and 2 (accepted) gave the inputs, the program and its port, and the rows B-1 to B-5. Part 3 runs the rows B again for the package that the confinement of the session needs (section 4.5), and the rows R-1, S-1, S-5, A-1, T-1, and B-6 with that package in the Xfce session (sections 4.7 to 4.10). The rows A-2 to A-4, I-1, I-2, S-2 to S-4, V-1 to V-3, and M-1 follow in Parts 4 and 5. The coverage of the rows is in section 9; the facts that the later parts and the documents need are in section 6.
+Not yet stated. This is Part 4 of five. Parts 1 to 3 (accepted) gave the inputs, the program and its port, the rows B, and the first session rows. Part 4 ran the searches with the screen reader and both input methods, fixed the sets, built the final package once, and ran every row with it (sections 4.11 and 4.12): the accessibility tree, the screen reader, both input methods, confinement, and the rows B. Two results do not hold: the screen reader does not say the status message of the label (A-4), and the check box cannot be operated through AT-SPI (T-1); one is not determined (A-3). V-1 to V-3 and M-1 follow in Part 5. The coverage of the rows is in section 9; the facts that the documents need are in section 6.
 
 ## 3. Environment
 
@@ -246,6 +246,28 @@ The pictures of the first scene searches were cut from the root window, which di
 
 **Runs that were repeated.** The host was restarted during one cost run, which was deleted and run again. One cost run (`vt017-g-cost-ibus-9`) failed in its unconfined reference run, because the heat guard paused the guest while the host typed; it was run once more and passed.
 
+### 4.12 Part 4b: the rows with the final package
+
+Every row of this section ran once with the final package of section 4.11 (`368a2b1a…`; the session rows from the recorded state `vt017-g.qcow2` `a8766860…`, `vt017-g.vars.fd` `ccbbf291…`). Its results replace those of sections 4.5, 4.8, and 4.10 for this package.
+
+**Rows B.** B-2 and B-4: the build of section 4.11 (`evidence/port-build.txt`): the dist file (20,854 bytes) and the 66 crates retrieved from the service of the rig only; `build` 145 s of the clock of the rig, all targets and checks about three minutes; the two rules that block TCP and UDP of uid 55 count 0 packets; `test`: 18 passed; `portcheck` status 0. B-3: `evidence/port-unsafe.txt`, "error: usage of an `unsafe` block". B-5: `evidence/row-b5.txt`, run `vt017-b-b5-2`, the build host from its recorded state (`vt017-b.qcow2` `f64682f9…`); the widget tree now holds the two visible labels beside the text field and the drop-down. B-6: run `vt017-g-b6-p-final-1` (`evidence/row-b6.txt`), the package on `Xvfb` with the address of the accessibility bus handed to it as in section 4.10; the names are the same as in A-1. The build host lacks `at-spi2-core`, `py3-atspi`, and `py3-gobject3` for this run.
+
+**A-1** (`vt017-g-tree-p-2`, `evidence/row-a1.txt`). The names in the tree are the names that the program gives for the text field, the check box, the two buttons, the status line, **and the drop-down, "File"** (the relation with its visible label; in section 4.10 it was named by the selected item). The dialog of "Clear" still has the empty name; the check box still has the interface Action and no action.
+
+**T-1** (five runs `vt017-g-operate-p-b1-1` to `b5-1`, `evidence/row-t1.txt`). In all five every control but the check box is operated through AT-SPI, asserted, and the saved text confirmed by the file; the rule of the row stops at the check box (no action). **The step outside the rule**, in all five: `Component.grabFocus()` raises an AT-SPI error for every element, so the focus goes to the check box with Shift+Tab of the keyboard of the rig; Space checks it; the second Save appends, and the file holds the text twice (70 bytes).
+
+**S-5** (`vt017-g-probes-p-final-1`, `vt017-g-s5-entry-1`, `evidence/row-s5.txt`). With the package: `read`, `write`, and `exec` are refused with "No such file or directory", `network` ends the process (`pledge "inet"`, status 134). The variants "both calls", "`unveil` only", "`pledge` only" use the sets of section 4.9 (not those of the package): they show which of the two calls refuses. The probes run after the first call and before the second, so the first set of the package still allows `proc`; `execve` needs `exec`, which no set has. **Started without a terminal** by two autostart entries of the Xfce session (`network`, and `read` as a sign that the entries run): **the user sees nothing**: no window, no notification (the capture of the display), no line in `~/.xsession-errors`; the administrator finds nothing in `dmesg` or `/var/log/messages`. What remains is the file `vt017-proto.core` (about 22 MB) in the home directory of the user. The output of the `read` probe does not appear in a file that was looked at.
+
+**R-1** (`vt017-g-rest-default-final-1`, `rest-cairo-p-final-1`, `evidence/row-r1.txt`). Cairo (package): window after 0.5 to 0.6 s, 0.02 s of processor time in ten minutes at rest, 68,100 kB resident. Default renderer (GL on `llvmpipe`, trial program, unconfined): 1.0 to 1.6 s, 0.36 s, 140,896 kB resident. These hold for a display without acceleration; a display with acceleration is not observable in the rig.
+
+**A-2** (`vt017-g-a2-p-1`, `evidence/row-a2.txt`; Orca 50.2 on the session of section 4.11). Tab goes through Text, File, the check box, Save, Clear, and back to Text; Shift+Tab goes back. Orca says for each: "Text text.", "File combo box Note 1. opens popup", "Append to the file check box not checked.", "Save button.", "Clear button.".
+
+**A-3 and A-4** (`vt017-g-a34-p-1`, `evidence/row-a34.txt`; keyboard only). **A-4:** Space on "Save": the status line reads "Saved 35 bytes to note-1.txt" and Orca says only "space"; the message is not in the transcript, with the focus unmoved. **A-3:** Space on "Clear" opens the dialog (Orca says the question, the text, and "Cancel button"); Space on "Clear" of the dialog: Orca says the window title, "frame", and "Clear button." (the focus returns to the button); "The text was cleared" is not in the transcript. A missing message after a dialog closes is not by itself a result of the announce call. The comparison without confinement (`vt017-g-a34-x-1`, no result of a row) shows the same silence for both, so the sets are not the cause.
+
+**I-1 and I-2** (`vt017-g-i1-p-1`, `vt017-g-i2-p-1`, `evidence/row-i1.txt`, `row-i2.txt`). In the Xfce session, the package confined, with `GTK_IM_MODULE` and `XMODIFIERS` set for the method: IBus (ibus-anthy 1.5.17, anthy 9100h, module `libim-ibus.so`) and fcitx5 5.1.11 (fcitx-anthy 5.1.5, fcitx-gtk 5.1.3, module `libim-fcitx5.so`; the session starts `fcitx5` by itself, and Ctrl+Space selects the engine). Typed "nihongo" with the keyboard of the rig: with Enter, "にほんご", with Space and Enter, "日本語"; both read through AT-SPI and from `note-1.txt` (UTF-8). The captures of the candidate window (kept in the work area) show the candidates 日本語, にほんご, ニホンゴ with Japanese glyphs for both methods.
+
+**S-2 to S-4 and S-6** are the table of section 4.11; A-2, I-1, and I-2 ran confined with those sets and the second call.
+
 ## 5. Procedure
 
 | Step | Command | What it does |
@@ -266,6 +288,7 @@ The pictures of the first scene searches were cut from the root window, which di
 | 14 | `python3 -I -B validation/vt-017/25-dev.py b5` | Row B-5 in the build host from its recorded state (`evidence/row-b5.txt`) |
 | 15 | `python3 -I -B validation/vt-017/70-evidence.py NAME RUN…` | Writes `evidence/row-NAME.txt` (NAME: `a1 t1 r1 s1 s5 b6`) from the stored runs, without the empty lines and the lines of the theme parser |
 | 16 | `python3 -I -B validation/vt-017/60-rows.py vt017-g RUN` with RUN `scene-NAME`, `later-NAME`, `cost-NAME` | The searches of section 4.11 (they give no result of a row) |
+| 17 | `60-rows.py vt017-g a2-p`, `a34-p`, `i1-p`, `i2-p`, `s5-entry` (`job-s5.sh`), and the runs of rows 13 and 14 again | The rows of section 4.12; `70-evidence.py` writes `row-a2`, `a34`, `i1`, `i2` too |
 
 Every run of a guest goes through the heat guard (`python3 -I -B validation/vt-027/guard.py LABEL -- COMMAND`), at the lowest priority, one guest at a time. The files of the guest are `guest-*.sh` (console) and `job-*.sh` (agent).
 
@@ -286,7 +309,7 @@ What this shows: the compilation of `gtk4` in the class `staff` **passed in both
 4. **The time of the build is short.** 160 seconds in all in the build host in the final run (the compilation 131 s), against the two hours of the limit; risk 11 of the Handoff (a build that cannot end within two hours) did not occur.
 5. **Two properties of the toolkit that level 2 cannot read** (section 4.6): the name of a control that the program sets with the accessibility property, and the contrast of a control against neighbors other than the window. Level 2 of KOS-SEC-05, section 2.3, is therefore established for the properties that the table names as "Yes", and the others are checked through AT-SPI (Part 3).
 
-6. **The names, the roles, and the actions that AT-SPI presents** (A-1, section 4.10; this reads what level 2 could not, row B-5, section 4.6). For the text field, the check box, the two buttons, and the status line the name in the tree is the name that the program gives. **The drop-down is named by its selected item** ("Note 1"), and the name "File" that the program sets is not in the tree: a screen reader says the entry, not the purpose of the control. **The dialog of "Clear" has the empty name.** **The check box has the interface Action and no action** (`nActions` 0), so a test that operates controls through actions (T-1) cannot set it, and a program of the product that a screen reader's user operates with keys is not affected by this. The list of the open drop-down and the dialog are in the tree only while they are shown.
+6. **The names, the roles, and the actions that AT-SPI presents** (A-1, sections 4.10 and 4.12). The name in the tree is the name that the program gives for every control once the control is related to a visible label; without that relation the drop-down was named by its selected item. **The dialog of "Clear" has the empty name.** **The check box has the interface Action and no action** (`nActions` 0), and `Component.grabFocus()` raises an error for every element, so a test that uses AT-SPI only cannot operate the check box. Orca speaks its name and state, and Space on the focused check box operates it (A-2, T-1 step).
 7. **The renderer decides whether the program can be pledged** (section 4.9). The renderer that GTK 4.22.5 chose in the session guest is the GL renderer on Mesa `llvmpipe`; its first call that no promise allows is `shmget(2)`. With the Cairo renderer the sets of the package are the seven promises of section 4.9. R-1 shows the Cairo renderer uses less processor time and memory at rest; the speed of drawing was not measured (section 8).
 8. **The two calls stop different things** (S-5, section 4.10). `unveil` stops the files (read, write, exec) and `pledge` stops the network; `pledge` alone lets the program read and write any file that `rpath wpath cpath` allow, and `unveil` alone lets it connect to the network. A refusal by `pledge` ends the process (SIGABRT, status 134, one line on its terminal); a refusal by `unveil` is an error of the call.
 9. **The session bus is not needed, and the program does not reach it.** The confined program runs with the message "Unable to acquire session bus"; it finds the accessibility bus through the X server (the property `AT_SPI_BUS` of the root window), as the test of B-6 shows by the case in which that property is not there. Whatever needs the session bus (the portals of GTK, a unique application) is not available to the package with these sets; the program of the task does not use it.
@@ -296,9 +319,11 @@ What this shows: the compilation of `gtk4` in the class `staff` **passed in both
 
 | Fact | Statement of a document | Correction asked |
 |---|---|---|
-| The compilation of `gtk4` needs about 1.5 GB of data size, 94 to 98 % of 1536M (observation 1) | KOS-SEC-03, section 2.2: the class `kulea` has the data size `default`, upper value 1536 MB since version 0.12.0, and it cannot be raised | A developer account in that class may fail to compile `gtk4` by a few percent; either the class for builds has a higher value, or the statement says that the build of a GTK 4 program is not done in the class |
+| The package build needs 1,704,896 kB of data size in `gtk4` (section 4.11), above 1536M; `cargo check` needs 1.47 to 1.55 GB (observation 1) | KOS-SEC-03, section 2.2: the class `kulea` has the data size `default`, upper value 1536 MB since version 0.12.0, and it cannot be raised | A developer account in that class may fail to compile `gtk4` by a few percent; either the class for builds has a higher value, or the statement says that the build of a GTK 4 program is not done in the class |
 | The default theme of GTK (the one that the means of level 2 read on Xvfb) has contrast values of 1.05 to 1 and 1.09 to 1 for the fill of a button and a check box against the window, and 1.54 to 1 and 1.80 to 1 for their borders (level 2, `evidence/row-b5.txt`; the limit of the component is 3 to 1) | AX-004 and the theme of the profile | V-2 (Part 5) states the theme and the values under the default and the high contrast setting; the correction is stated there |
-| The check box of GTK 4.22.5 has no action in AT-SPI; the drop-down is named by its selected item; the dialog of `GtkAlertDialog` has no name | KOS-SEC-05, section 2.3, the rules of the test through AT-SPI | A test that operates the controls through actions needs a statement of the controls that it cannot operate and of the names that it must expect |
+| The check box of GTK 4.22.5 has no action in AT-SPI and `grabFocus` fails; the dialog of `GtkAlertDialog` has no name; the drop-down needs a related visible label | KOS-SEC-05, section 2.3, the rules of the test through AT-SPI | A test through AT-SPI states which controls it cannot operate and that the keyboard is used there; the component rules ask for a related visible label |
+| Orca 50.2 does not say the status message of the label with the role of status, nor the message of the announce call after a dialog (A-3, A-4) | ADR-0007, section 8.2; AX-002 | A product component does not rely on these two ways to tell a user a result; it moves the focus or shows a dialog that takes focus, or the toolkit is corrected |
+| A program started without a terminal that `pledge` kills leaves only a core file in the home directory (S-5) | NFR-SEC-006 and the logging statements | The documents state whether a refusal must be reported to a user or an administrator, and by what |
 | The renderer that GTK chooses on a display without acceleration calls `shmget(2)`, which no promise allows | RFC 003, the statement that a GTK 4 program runs under `pledge` | The statement adds that the program sets the Cairo renderer, and says what that costs (R-1) |
 | Level 2 reads each property as "yes" or "partly" (section 4.6), the names through AT-SPI (A-1), and the program runs on Xvfb with the buses that a test starts (B-6) | KOS-SEC-05, section 2.3 | The wording of level 2 names, for each property, whether the means reads it, and that the names are read through AT-SPI |
 
@@ -328,19 +353,28 @@ The crate list is the result of one resolution of cargo from the candidate crate
 
 **Of Part 3.** (1) **R-1** is one run of each program on one display without acceleration: the time to the window is measured by the poll of the test (0.5 s), as the moment that the window is in the AT-SPI tree and not as the moment that its pixels are drawn; the rest is ten minutes without input; the resident size is the one of `ps`; the speed of drawing is not measured, so the cost of the Cairo renderer in a window with much to draw is not stated. (2) **A-1 and T-1** read one window and one dialog; T-1 operates every control through the actions of AT-SPI except the check box, which has none, and so the behavior of "Save" with the check box set (append) is **not run through the interface** (the unit tests of `core` cover it; B-4). The screen reader (Orca) is not used in these rows (A-2 to A-4, Part 4). (3) **S-1:** the sets are the smallest that pass a criterion (the tree, the messages, the picture within 2 %); a path that the program needs in a situation that the run did not make (another locale, another theme, a document opened from another directory, the input method) is not in them; the first phase of the search depends on the order of the refusals and a different order may end in a different set; the sets are those of the Xfce session of the guest (the theme `Greybird`, the display `:0`). The `unveil` search with the renderer of GTK ended in a set only with the seed of the Cairo paths. (4) **S-5:** each probe is one call at one place (`/etc/hosts`, `/tmp/vt017-probe`, `/usr/bin/id`, the loopback port 9); it shows that the two calls refuse these four things for the sets of the package, not that no other way exists. A program started without a terminal was not run (section 4.10). (5) **B-6:** one run; the test hands the address of the accessibility bus to the program; whether the build host has the packages that the test needs is **Not determined** (section 4.10). (6) **The font for Japanese glyphs** is not in the session guest; the stage `noto-cjk` (Part 4) adds it, and the rows of Part 4 run in the state after it (section 4.7). (7) **The runs are on one machine and one clock**: the figures of R-1 are what this guest did, and the heat guard paused some runs (the time of the rig does not count the pauses).
 
-## 9. Coverage of the rows (state after Part 3; Part 4a changes no result word)
+## 9. Coverage of the rows (state after Part 4)
 
 | Row | Result word | State |
 |---|---|---|
-| B-1 | Shown | Part 3: the rerun for the final source (section 4.5) |
-| B-2 | Shown | Part 3: the rerun; the package of section 4.7 |
-| B-3 | Shown | Part 3: the rerun |
-| B-4 | Shown | Part 3: the rerun, 14 tests |
-| B-5 | Shown | Part 3: from the recorded state of the build host (`evidence/row-b5.txt`); for the properties of the table in section 4.6; the name of the entry and of the drop-down, and the contrast against neighbors other than the window, are not read by the means (the names are read through AT-SPI in A-1) |
-| B-6 | Shown | Part 3: one run, the same tree as A-1; **Not determined:** the packages of the build host (section 4.10) |
-| R-1 | Shown | Part 3: the figures of section 4.8; the speed of drawing is not measured |
-| A-1 | Shown | Part 3: the tree of section 4.10; three findings (the name of the drop-down, the dialog without a name, the check box without an action) |
-| T-1 | Shown not to hold | Part 3: for the check box (no action in AT-SPI; key and pointer are prohibited in the row). Every other control was operated and read in five runs; what is missing for the check box: an action in the tree, or the permission of a key |
-| S-1 | Shown | Part 3: the earliest place `Start`, the promises and the paths of section 4.9, for the window and the operations of A-1 and T-1; **not** for the input method (I-1, I-2) and not for the other rows of Parts 4 and 5 |
-| S-5 | Shown | Part 3: which call refused each probe (section 4.10); the report of a refusal for a program without a terminal is **Not determined** |
-| A-2 to A-4, I-1, I-2, S-2 to S-4, V-1 to V-3, M-1 | Not yet run | Parts 4 and 5 |
+| B-1 | Shown | Sections 4.5 and 4.12: the lock file of 66 crates, unchanged |
+| B-2 | Shown | Section 4.12: the final package |
+| B-3 | Shown | Section 4.12 |
+| B-4 | Shown | Section 4.12: 18 tests |
+| B-5 | Shown | Section 4.12: from the recorded state of the build host; the properties of the table in section 4.6; the names of the entry and drop-down and the contrast against neighbors other than the window are not read by the means |
+| B-6 | Shown | Section 4.12; the build host lacks `at-spi2-core`, `py3-atspi`, `py3-gobject3` |
+| R-1 | Shown | Section 4.12: display without acceleration only; the speed of drawing is not measured |
+| A-1 | Shown | Section 4.12: the dialog has no name; the check box has no action |
+| A-2 | Shown | Section 4.12: every control is spoken |
+| A-3 | Not determined | The message "The text was cleared" is not in the transcript; what Orca said instead is in section 4.12; the focus returns from the dialog, so the row's "focus unmoved" cannot be met by the design |
+| A-4 | Shown not to hold | The message of the status line is not in the transcript, the focus unmoved (one run, and the same without confinement) |
+| T-1 | Shown not to hold | For the check box (no action in AT-SPI); every other control in five runs; the added step with the keyboard passes, outside the rule |
+| S-1 | Shown | Sections 4.9 and 4.11: the sets of the package and the place `Start` |
+| S-2 | Shown | Section 4.11: Orca needs no more |
+| S-3 | Shown | Section 4.11: IBus |
+| S-4 | Shown | Section 4.11: fcitx5 |
+| S-5 | Shown | Section 4.12; a refusal of a program without a terminal leaves only a core file |
+| S-6 | Shown | Section 4.11: `stdio rpath wpath cpath` after the window is shown |
+| I-1 | Shown | Section 4.12 |
+| I-2 | Shown | Section 4.12 |
+| V-1 to V-3, M-1 | Not yet run | Part 5 |

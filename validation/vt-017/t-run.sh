@@ -33,6 +33,29 @@ if [ -f "$in/t-proto-trial" ] && [ "$PROGRAM" != trial ]; then
 fi
 trialbin=/tmp/vt017-bin/vt017-proto
 echo "program: $prog $(sha256 -q "$prog")"
+if [ "$MODE" = s5 ]; then
+	sleep 30
+	echo "--- the autostart entries"
+	for f in "$HOME"/.config/autostart/vt017-*.desktop; do echo "$f"; grep '^Exec' "$f"; done
+	echo "--- instances of the program now"
+	pgrep -lf vt017-proto || echo none
+	echo "--- core files of the program"
+	ls -l "$HOME"/vt017-proto.core /tmp/vt017-proto.core /vt017-proto.core 2>&1
+	echo "--- files of the session in the home directory that name the program or a probe"
+	ls -la "$HOME" | head -n 30
+	for f in "$HOME"/.xsession-errors "$HOME"/.cache/xfce4/*.log "$HOME"/.cache/sessions/*; do
+		[ -f "$f" ] || continue
+		n=$(grep -a -c 'vt017\|probe \|Abort' "$f")
+		echo "$f: $n lines"
+		grep -a 'vt017\|probe \|Abort' "$f" | tail -n 10 | cut -c1-200
+	done
+	echo "--- dmesg and /var/log/messages"
+	dmesg | grep -a 'vt017\|pledge' | tail -n 5
+	grep -a 'vt017\|pledge' /var/log/messages 2>&1 | tail -n 5
+	: >"$out/signal-capture-s5"
+	i=0; while [ ! -e "$out/ack-capture-s5" ] && [ $i -lt 120 ]; do sleep 1; i=$((i+1)); done
+	exit 0
+fi
 if [ "$MODE" = themediag ]; then
 	echo "--- themes with a GTK 4 part"
 	for d in /usr/local/share/themes /usr/share/themes "$HOME/.themes" "$HOME/.local/share/themes"; do

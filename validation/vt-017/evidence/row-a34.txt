@@ -1,0 +1,91 @@
+Rows A-4 and A-3: the message of the status line after Save and of the announce call after Clear (the final package); the last run is the comparison without confinement and is no result
+
+=== vt017-g-a34-p-1
+--- result-1
+  | 23:49:53 orca --version: Orca version 50.2, AT-SPI2 version: 2.60.6
+  | 23:49:53 the debug file of Orca is the terminal /dev/ttyp0
+  | 23:49:53 started orca, process 54755
+  | 23:49:54 ok: the log of Orca has speech output
+  | 23:49:59 started /usr/local/bin/vt017-proto, process 19009, environment []
+  | 23:49:59 the window is in the tree after 0.5 s
+  | 23:50:07 ok: the text field is in the tree
+  | 23:50:07 ok: the text field holds the text
+  | 23:50:12 key pressed by the host: tab
+  | 23:50:14 Tab to Save: focus on toggle button 'File'; Orca said ["tab' {'established': False, 'family': {'name': '', 'gender': None, 'lang': 'C', 'dialect': '', 'variant': None}}", "File' {'established': False, 'family': {'name': '', 'gender': None, 'lang': 'C', 'dialect': '', 'variant': None}}", "combo box' {'established': False}", "Note 1.' {'established': False, 'family': {'name': '', 'gender': 
+  | 23:50:16 key pressed by the host: tab
+  | 23:50:18 Tab to Save: focus on check box 'Append to the file'; Orca said ["tab' {'established': False, 'family': {'name': '', 'gender': None, 'lang': 'C', 'dialect': '', 'variant': None}}", "Append to the file' {'established': False, 'family': {'name': '', 'gender': None, 'lang': 'C', 'dialect': '', 'variant': None}}", "check box not checked.' {'established': False}"]
+  | 23:50:20 key pressed by the host: tab
+  | 23:50:22 Tab to Save: focus on button 'Save'; Orca said ["tab' {'established': False, 'family': {'name': '', 'gender': None, 'lang': 'C', 'dialect': '', 'variant': None}}", "Save' {'established': False, 'family': {'name': '', 'gender': None, 'lang': 'C', 'dialect': '', 'variant': None}}", "button.' {'established': False}"]
+  | 23:50:22 --- A-4: Space on Save; before: focus on button 'Save'
+  | 23:50:24 key pressed by the host: spc
+  | 23:50:30 A-4 Space on Save: focus on button 'Save'; Orca said ["space' {'established': False, 'family': {'name': '', 'gender': None, 'lang': 'C', 'dialect': '', 'variant': None}}"]
+  | 23:50:30 A-4: the status line reads 'Saved 35 bytes to note-1.txt'
+  | 23:50:32 key pressed by the host: tab
+  | 23:50:34 Tab to Clear: focus on button 'Clear'; Orca said ["tab' {'established': False, 'family': {'name': '', 'gender': None, 'lang': 'C', 'dialect': '', 'variant': None}}", "Clear' {'established': False, 'family': {'name': '', 'gender': None, 'lang': 'C', 'dialect': '', 'variant': None}}", "button.' {'established': False}"]
+  | 23:50:34 --- A-3: Space on Clear
+  | 23:50:36 key pressed by the host: spc
+  | 23:50:42 A-3 Space on Clear: focus on button 'Cancel'; Orca said ["space' {'established': False, 'family': {'name': '', 'gender': None, 'lang': 'C', 'dialect': '', 'variant': None}}", "Clear the text? The text in the field is removed. The saved files stay.' {'established': False, 'family': {'name': '', 'gender': None, 'lang': 'C', 'dialect': '', 'variant': None}}", "Cancel' {'established': False, 
+  | 23:50:42 ok: the dialog is in the tree
+  | 23:50:44 key pressed by the host: tab
+  | 23:50:46 A-3 Tab in the dialog: focus on button 'Clear'; Orca said ["tab' {'established': False, 'family': {'name': '', 'gender': None, 'lang': 'C', 'dialect': '', 'variant': None}}", "Clear' {'established': False, 'family': {'name': '', 'gender': None, 'lang': 'C', 'dialect': '', 'variant': None}}", "button.' {'established': False}"]
+  | 23:50:46 key pressed by the host: spc
+  | 23:50:55 A-3 Space on Clear of the dialog: focus on button 'Clear'; Orca said ["space' {'established': False, 'family': {'name': '', 'gender': None, 'lang': 'C', 'dialect': '', 'variant': None}}", "VT-017 prototype' {'established': False, 'family': {'name': '', 'gender': None, 'lang': 'C', 'dialect': '', 'variant': None}}", "frame' {'established': False}", "The text was cleared' {'established': Fa
+  | 23:50:55 ok: the dialog is gone
+  | 23:50:55 ok: the text field is empty
+  | 23:50:55 A-3: the focus after the dialog is on button 'Clear'; the status line reads 'Saved 35 bytes to note-1.txt'
+  | 23:51:00 A-3: what Orca said later: []
+  | 23:51:00 the program ended with status -15
+  | 23:51:00 orca ended with status 0
+--- result-3
+  | (orca:54755): dbind-WARNING **: 23:49:59.382: AT-SPI: Error in GetItems, sender=:1.22, error=Object does not exist at path “/org/a11y/atspi/cache”
+--- result-4
+  | (process:19009): Gtk-WARNING **: 23:49:59.174: Locale not supported by C library.
+  | 	Using the fallback 'C' locale.
+  | (vt017-proto:19009): IBUS-WARNING **: 23:49:59.324: Failed to mkdir /home/tester/.rig/out/scratch/config/ibus/bus: No such file or directory
+--- result-6
+  | python: /usr/local/bin/python3; mode a34; program package; environment
+  | program: /usr/local/bin/vt017-proto 4c68e14bfd2b3e36072e2a8834b1e89bc94960b1f8991472b490ff2a10e96a85
+  | t-vt017.py status 0
+
+=== vt017-g-a34-x-1
+--- result-1
+  | 23:58:35 orca --version: Orca version 50.2, AT-SPI2 version: 2.60.6
+  | 23:58:35 the debug file of Orca is the terminal /dev/ttyp0
+  | 23:58:35 started orca, process 76670
+  | 23:58:36 ok: the log of Orca has speech output
+  | 23:58:41 started /tmp/vt017-bin/vt017-proto, process 48598, environment [('GSK_RENDERER', 'cairo'), ('VT017_ONLY', 'none')]
+  | 23:58:42 the window is in the tree after 0.6 s
+  | 23:58:50 ok: the text field is in the tree
+  | 23:58:50 ok: the text field holds the text
+  | 23:58:54 key pressed by the host: tab
+  | 23:58:56 Tab to Save: focus on toggle button 'File'; Orca said ["tab' {'established': False, 'family': {'name': '', 'gender': None, 'lang': 'C', 'dialect': '', 'variant': None}}", "File' {'established': False, 'family': {'name': '', 'gender': None, 'lang': 'C', 'dialect': '', 'variant': None}}", "combo box' {'established': False}", "Note 1.' {'established': False, 'family': {'name': '', 'gender': 
+  | 23:58:58 key pressed by the host: tab
+  | 23:59:00 Tab to Save: focus on check box 'Append to the file'; Orca said ["tab' {'established': False, 'family': {'name': '', 'gender': None, 'lang': 'C', 'dialect': '', 'variant': None}}", "Append to the file' {'established': False, 'family': {'name': '', 'gender': None, 'lang': 'C', 'dialect': '', 'variant': None}}", "check box not checked.' {'established': False}"]
+  | 23:59:02 key pressed by the host: tab
+  | 23:59:04 Tab to Save: focus on button 'Save'; Orca said ["tab' {'established': False, 'family': {'name': '', 'gender': None, 'lang': 'C', 'dialect': '', 'variant': None}}", "Save' {'established': False, 'family': {'name': '', 'gender': None, 'lang': 'C', 'dialect': '', 'variant': None}}", "button.' {'established': False}"]
+  | 23:59:04 --- A-4: Space on Save; before: focus on button 'Save'
+  | 23:59:06 key pressed by the host: spc
+  | 23:59:12 A-4 Space on Save: focus on button 'Save'; Orca said ["space' {'established': False, 'family': {'name': '', 'gender': None, 'lang': 'C', 'dialect': '', 'variant': None}}"]
+  | 23:59:12 A-4: the status line reads 'Saved 35 bytes to note-1.txt'
+  | 23:59:14 key pressed by the host: tab
+  | 23:59:16 Tab to Clear: focus on button 'Clear'; Orca said ["tab' {'established': False, 'family': {'name': '', 'gender': None, 'lang': 'C', 'dialect': '', 'variant': None}}", "Clear' {'established': False, 'family': {'name': '', 'gender': None, 'lang': 'C', 'dialect': '', 'variant': None}}", "button.' {'established': False}"]
+  | 23:59:17 --- A-3: Space on Clear
+  | 23:59:18 key pressed by the host: spc
+  | 23:59:23 A-3 Space on Clear: focus on button 'Cancel'; Orca said ["space' {'established': False, 'family': {'name': '', 'gender': None, 'lang': 'C', 'dialect': '', 'variant': None}}", "Clear the text? The text in the field is removed. The saved files stay.' {'established': False, 'family': {'name': '', 'gender': None, 'lang': 'C', 'dialect': '', 'variant': None}}", "Cancel' {'established': False, 
+  | 23:59:23 ok: the dialog is in the tree
+  | 23:59:26 key pressed by the host: tab
+  | 23:59:28 A-3 Tab in the dialog: focus on button 'Clear'; Orca said ["tab' {'established': False, 'family': {'name': '', 'gender': None, 'lang': 'C', 'dialect': '', 'variant': None}}", "Clear' {'established': False, 'family': {'name': '', 'gender': None, 'lang': 'C', 'dialect': '', 'variant': None}}", "button.' {'established': False}"]
+  | 23:59:30 key pressed by the host: spc
+  | 23:59:38 A-3 Space on Clear of the dialog: focus on button 'Clear'; Orca said ["space' {'established': False, 'family': {'name': '', 'gender': None, 'lang': 'C', 'dialect': '', 'variant': None}}", "VT-017 prototype' {'established': False, 'family': {'name': '', 'gender': None, 'lang': 'C', 'dialect': '', 'variant': None}}", "frame' {'established': False}", "The text was cleared' {'established': Fa
+  | 23:59:38 ok: the dialog is gone
+  | 23:59:38 ok: the text field is empty
+  | 23:59:38 A-3: the focus after the dialog is on button 'Clear'; the status line reads 'Saved 35 bytes to note-1.txt'
+  | 23:59:43 A-3: what Orca said later: []
+  | 23:59:43 the program ended with status -15
+  | 23:59:43 orca ended with status 0
+--- result-4
+--- result-6
+  | python: /usr/local/bin/python3; mode a34; program trial; environment VT017_ONLY=none GSK_RENDERER=cairo
+  | program: /tmp/vt017-bin/vt017-proto 493de36841aa108a184f5c5a89cf228d8923fa991fca2834e15e5c1ad2e30fc8
+  | t-vt017.py status 0
+

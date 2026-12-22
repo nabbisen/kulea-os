@@ -1,0 +1,59 @@
+Row I-2: hiragana and kanji with fcitx5 and anthy (the final package)
+
+=== vt017-g-i2-p-1
+--- result-1
+  | 23:54:56 stop ibus:
+  | 23:54:59 stop fcitx5: none
+  | 23:55:07 fcitx5 -d: 12532
+  | 23:55:07 fcitx5 output: I2026-12-21 23:55:00.018562 inputmethodmanager.cpp:209] Found 617 input method(s) in addon keyboard | I2026-12-21 23:55:00.044217 addonmanager.cpp:205] Loaded addon kimpanel | I2026-12-21 23:55:00.045030 addonmanager.cpp:205] Loaded addon virtualkeyboard | I2026-12-21 23:55:00.099466 classicui.cpp:64] Created classicui for x11 display::0.0 | I2026-12-21 23:55:00.099673 addo
+  | 23:55:07 fcitx5-remote: 0 |  |  |  | Usage: fcitx5-remote [OPTION] | 	-c		inactivate input method | 	-o		activate input method | 	-r		reload fcitx config | 	-t,-T		switch Active/Inactive | 	-e		Request fcitx to exit | 	-a		print fcitx's dbus address | 	-m <imname>	print corresponding addon name for im | 	-g <group>	set current input method group | 	-q		Get current input method group name | 	-n		Ge
+  | 23:55:09 fcitx5-remote -s anthy:
+  | 23:55:09 the input method fcitx; GTK_IM_MODULE=fcitx XMODIFIERS=@im=fcitx
+  | 23:55:10 versions: ibus-anthy-* ibus-gtk4-* fcitx-* fcitx-anthy-* fcitx-gtk-* gtk+4-* inst:ibus-1.5.34
+  | 23:55:10 started /usr/local/bin/vt017-proto, process 99252, environment [('GTK_IM_MODULE', 'fcitx'), ('VT017_IM', 'fcitx'), ('XDG_CONFIG_HOME', '/home/tester/.config'), ('XMODIFIERS', '@im=fcitx')]
+  | 23:55:10 the window is in the tree after 0.6 s
+  | 23:55:14 ok: the text field is in the tree
+  | 23:55:16 key pressed by the host: ctrlspc
+  | 23:55:19 fcitx5-remote -n after Ctrl+Space: anthy
+  | 23:55:22 text typed by the host: nihongo
+  | 23:55:27 capture of the display: hiragana-preedit
+  | 23:55:29 key pressed by the host: ret
+  | 23:55:34 capture of the display: hiragana-committed
+  | 23:55:34 ok: the text field holds the hiragana
+  | 23:55:34 hiragana: the text field holds 'にほんご' (read through AT-SPI)
+  | 23:55:34 ok: Save offers actions ['click']
+  | 23:55:34 performed 'click' of Save
+  | 23:55:35 ok: the file holds the hiragana
+  | 23:55:35 hiragana: the file note-1.txt holds b'\xe3\x81\xab\xe3\x81\xbb\xe3\x82\x93\xe3\x81\x94'
+  | 23:55:35 ok: the text field is empty
+  | 23:55:38 text typed by the host: nihongo
+  | 23:55:44 capture of the display: kanji-preedit
+  | 23:55:45 key pressed by the host: spc
+  | 23:55:51 key pressed by the host: ret
+  | 23:55:56 capture of the display: kanji-committed
+  | 23:55:56 ok: the text field holds the kanji
+  | 23:55:56 kanji: the text field holds '日本語' (read through AT-SPI)
+  | 23:55:56 ok: Save offers actions ['click']
+  | 23:55:56 performed 'click' of Save
+  | 23:55:56 ok: the file holds the kanji
+  | 23:55:56 kanji: the file note-1.txt holds b'\xe6\x97\xa5\xe6\x9c\xac\xe8\xaa\x9e'
+  | 23:55:56 ok: the text field is empty
+  | 23:56:00 text typed by the host: nihongo
+  | 23:56:04 key pressed by the host: spc
+  | 23:56:08 key pressed by the host: spc
+  | 23:56:13 capture of the display: candidates
+  | 23:56:15 key pressed by the host: esc
+  | 23:56:18 key pressed by the host: esc
+  | 23:56:21 key pressed by the host: esc
+  | 23:56:22 message of the program: (process:99252): Gtk-WARNING **: 23:55:10.125: Locale not supported by C library.
+  | 23:56:22 message of the program: 	Using the fallback 'C' locale.
+  | 23:56:22 the program ended with status -15
+  | 23:56:22 orca ended with status None
+--- result-3
+  | (process:99252): Gtk-WARNING **: 23:55:10.125: Locale not supported by C library.
+  | 	Using the fallback 'C' locale.
+--- result-5
+  | python: /usr/local/bin/python3; mode imrow; program package; environment VT017_IM=fcitx GTK_IM_MODULE=fcitx XMODIFIERS=@im=fcitx XDG_CONFIG_HOME=/home/tester/.config
+  | program: /usr/local/bin/vt017-proto 4c68e14bfd2b3e36072e2a8834b1e89bc94960b1f8991472b490ff2a10e96a85
+  | t-vt017.py status 0
+

@@ -1,244 +1,285 @@
 Row S-5: the probes of the fixed design
 
-=== vt017-g-probes-p-6
+=== vt017-g-probes-p-final-1
 --- result-2
   | python: /usr/local/bin/python3; mode probes; program package; environment
-  | program: /usr/local/bin/vt017-proto b81dc0f89fd879c59a7ff6d50229e717db17a6acdd7239f8b74ac50296b13b97
+  | program: /usr/local/bin/vt017-proto 4c68e14bfd2b3e36072e2a8834b1e89bc94960b1f8991472b490ff2a10e96a85
   | === probe package-read
   | command: env XDG_DATA_HOME=/tmp/vt017-probe-data /usr/local/bin/vt017-proto read
   | exit status of the program: 0 (128 + the number of a signal, when a signal ended it)
   | --- what the program printed
   | probe ReadOutside: refused: No such file or directory (os error 2)
   | --- ktrace: the refusal by pledge(2) and the signal, if any
-  |  22772 sh       PSIG  SIGCHLD caught handler=0x32480eda9e0 mask=0x80000<SIGCHLD> status=SIG 0 pid=0 uid=0<"root">
+  |  84308 sh       PSIG  SIGCHLD caught handler=0xc9abca129e0 mask=0x80000<SIGCHLD> status=SIG 0 pid=0 uid=0<"root">
   | --- ktrace: the calls with the path or the address of the probe, with the result
-  |  28708 vt017-proto NAMI  "/etc/hosts"
-  |  28708 vt017-proto CALL  munmap(0x375453ee000,0x13a3)
+  |  95859 vt017-proto NAMI  "/etc/hosts"
+  |  95859 vt017-proto RET   open -1 errno 2 No such file or directory
   | --- file /tmp/vt017-probe: ls: /tmp/vt017-probe: No such file or directory
   | --- what the terminal of the process received (script(1), a second run)
-  | Script started on Mon Dec 21 09:56:42 2026
+  | Script started on Tue Dec 22 00:23:53 2026
   | probe ReadOutside: refused: No such file or directory (os error 2)
-  | Script done on Mon Dec 21 09:56:42 2026
+  | Script done on Tue Dec 22 00:23:53 2026
   | === probe package-write
   | command: env XDG_DATA_HOME=/tmp/vt017-probe-data /usr/local/bin/vt017-proto write
   | exit status of the program: 0 (128 + the number of a signal, when a signal ended it)
   | --- what the program printed
   | probe WriteOutside: refused: No such file or directory (os error 2)
   | --- ktrace: the refusal by pledge(2) and the signal, if any
-  |  86371 sh       PSIG  SIGCHLD caught handler=0xcd85d3a19e0 mask=0x80000<SIGCHLD> status=SIG 0 pid=0 uid=0<"root">
+  |  87971 sh       PSIG  SIGCHLD caught handler=0x81d7de2e9e0 mask=0x80000<SIGCHLD> status=SIG 0 pid=0 uid=0<"root">
   | --- ktrace: the calls with the path or the address of the probe, with the result
-  |  46075 vt017-proto NAMI  "/tmp/vt017-probe"
-  |  46075 vt017-proto RET   open -1 errno 2 No such file or directory
+  |  31776 vt017-proto NAMI  "/tmp/vt017-probe"
+  |  31776 vt017-proto RET   open -1 errno 2 No such file or directory
   | --- file /tmp/vt017-probe: ls: /tmp/vt017-probe: No such file or directory
   | --- what the terminal of the process received (script(1), a second run)
-  | Script started on Mon Dec 21 09:56:48 2026
+  | Script started on Tue Dec 22 00:23:59 2026
   | probe WriteOutside: refused: No such file or directory (os error 2)
-  | Script done on Mon Dec 21 09:56:48 2026
+  | Script done on Tue Dec 22 00:23:59 2026
   | === probe package-exec
   | command: env XDG_DATA_HOME=/tmp/vt017-probe-data /usr/local/bin/vt017-proto exec
   | exit status of the program: 0 (128 + the number of a signal, when a signal ended it)
   | --- what the program printed
   | probe Exec: refused: No such file or directory (os error 2)
   | --- ktrace: the refusal by pledge(2) and the signal, if any
-  |  49855 sh       PSIG  SIGCHLD caught handler=0x72b615c39e0 mask=0x80000<SIGCHLD> status=SIG 0 pid=0 uid=0<"root">
+  |   8626 sh       PSIG  SIGCHLD caught handler=0xe79369b59e0 mask=0x80000<SIGCHLD> status=SIG 0 pid=0 uid=0<"root">
   | --- ktrace: the calls with the path or the address of the probe, with the result
   | --- file /tmp/vt017-probe: ls: /tmp/vt017-probe: No such file or directory
   | --- what the terminal of the process received (script(1), a second run)
-  | Script started on Mon Dec 21 09:56:55 2026
+  | Script started on Tue Dec 22 00:24:06 2026
   | probe Exec: refused: No such file or directory (os error 2)
-  | Script done on Mon Dec 21 09:56:55 2026
+  | Script done on Tue Dec 22 00:24:06 2026
   | === probe package-network
   | command: env XDG_DATA_HOME=/tmp/vt017-probe-data /usr/local/bin/vt017-proto network
   | exit status of the program: 134 (128 + the number of a signal, when a signal ended it)
   | --- what the program printed
   | Abort trap (core dumped)
   | --- ktrace: the refusal by pledge(2) and the signal, if any
-  |  70535 vt017-proto PLDG  socket, "inet", errno 1 Operation not permitted
-  |  70535 vt017-proto PSIG  SIGABRT SIG_DFL
-  |  76314 sh       PSIG  SIGCHLD caught handler=0x7f84035d9e0 mask=0x80000<SIGCHLD> status=SIG 0 pid=0 uid=0<"root">
+  |  11056 vt017-proto PLDG  socket, "inet", errno 1 Operation not permitted
+  |  11056 vt017-proto PSIG  SIGABRT SIG_DFL
+  |  22933 sh       PSIG  SIGCHLD caught handler=0x89947a529e0 mask=0x80000<SIGCHLD> status=SIG 0 pid=0 uid=0<"root">
   | --- ktrace: the calls with the path or the address of the probe, with the result
   | --- file /tmp/vt017-probe: ls: /tmp/vt017-probe: No such file or directory
   | --- what the terminal of the process received (script(1), a second run)
-  | Script started on Mon Dec 21 09:57:01 2026
-  | vt017-proto[69175]: pledge "inet", syscall 97
+  | Script started on Tue Dec 22 00:24:12 2026
+  | vt017-proto[68262]: pledge "inet", syscall 97
   | Abort trap (core dumped)
-  | Script done on Mon Dec 21 09:57:02 2026
+  | Script done on Tue Dec 22 00:24:13 2026
   | === probe both-read
   | command: env XDG_DATA_HOME=/tmp/vt017-probe-data GSK_RENDERER=cairo VT017_ONLY= VT017_PATHS=/etc/fonts/fonts.conf:r,/etc/fonts/conf.d:r,/etc/fonts/conf.avail:r,/usr/X11R6/lib:r,/usr/local/share/themes/Greybird:r,/tmp/.X11-unix/X0:rw,/home/tester/.Xauthority:r,/tmp/run/user/1000/at-spi:rw,/tmp/vt017-probe-data/vt017-proto:rwc VT017_PLACE=start VT017_PROMISES='stdio rpath wpath cpath unix prot_exec 
   | exit status of the program: 0 (128 + the number of a signal, when a signal ended it)
   | --- what the program printed
   | probe ReadOutside: refused: No such file or directory (os error 2)
   | --- ktrace: the refusal by pledge(2) and the signal, if any
-  |  57287 sh       PSIG  SIGCHLD caught handler=0xae95bfa29e0 mask=0x80000<SIGCHLD> status=SIG 0 pid=0 uid=0<"root">
+  |  37609 sh       PSIG  SIGCHLD caught handler=0x80337b0f9e0 mask=0x80000<SIGCHLD> status=SIG 0 pid=0 uid=0<"root">
   | --- ktrace: the calls with the path or the address of the probe, with the result
-  |   2665 vt017-proto NAMI  "/etc/hosts"
-  |   2665 vt017-proto RET   futex -1 errno 88 Operation canceled
+  |  26200 vt017-proto NAMI  "/etc/hosts"
+  |  26200 vt017-proto RET   open -1 errno 2 No such file or directory
   | --- file /tmp/vt017-probe: ls: /tmp/vt017-probe: No such file or directory
   | --- what the terminal of the process received (script(1), a second run)
-  | Script started on Mon Dec 21 09:57:08 2026
+  | Script started on Tue Dec 22 00:24:19 2026
   | probe ReadOutside: refused: No such file or directory (os error 2)
-  | Script done on Mon Dec 21 09:57:08 2026
+  | Script done on Tue Dec 22 00:24:19 2026
   | === probe both-write
   | command: env XDG_DATA_HOME=/tmp/vt017-probe-data GSK_RENDERER=cairo VT017_ONLY= VT017_PATHS=/etc/fonts/fonts.conf:r,/etc/fonts/conf.d:r,/etc/fonts/conf.avail:r,/usr/X11R6/lib:r,/usr/local/share/themes/Greybird:r,/tmp/.X11-unix/X0:rw,/home/tester/.Xauthority:r,/tmp/run/user/1000/at-spi:rw,/tmp/vt017-probe-data/vt017-proto:rwc VT017_PLACE=start VT017_PROMISES='stdio rpath wpath cpath unix prot_exec 
   | exit status of the program: 0 (128 + the number of a signal, when a signal ended it)
   | --- what the program printed
   | probe WriteOutside: refused: No such file or directory (os error 2)
   | --- ktrace: the refusal by pledge(2) and the signal, if any
-  |  18104 sh       PSIG  SIGCHLD caught handler=0x84d887aa9e0 mask=0x80000<SIGCHLD> status=SIG 0 pid=0 uid=0<"root">
+  |  99808 sh       PSIG  SIGCHLD caught handler=0xf857300f9e0 mask=0x80000<SIGCHLD> status=SIG 0 pid=0 uid=0<"root">
   | --- ktrace: the calls with the path or the address of the probe, with the result
-  |  34179 vt017-proto NAMI  "/tmp/vt017-probe"
-  |  34179 vt017-proto CALL  futex(0x1d763245cc0,0x81<FUTEX_WAIT|FUTEX_PRIVATE_FLAG>,0,0,0)
+  |  86374 vt017-proto NAMI  "/tmp/vt017-probe"
+  |  86374 vt017-proto CALL  fstat(9,0x7b3c52837c0)
   | --- file /tmp/vt017-probe: ls: /tmp/vt017-probe: No such file or directory
   | --- what the terminal of the process received (script(1), a second run)
-  | Script started on Mon Dec 21 09:57:15 2026
+  | Script started on Tue Dec 22 00:24:26 2026
   | probe WriteOutside: refused: No such file or directory (os error 2)
-  | Script done on Mon Dec 21 09:57:15 2026
+  | Script done on Tue Dec 22 00:24:26 2026
   | === probe both-exec
   | command: env XDG_DATA_HOME=/tmp/vt017-probe-data GSK_RENDERER=cairo VT017_ONLY= VT017_PATHS=/etc/fonts/fonts.conf:r,/etc/fonts/conf.d:r,/etc/fonts/conf.avail:r,/usr/X11R6/lib:r,/usr/local/share/themes/Greybird:r,/tmp/.X11-unix/X0:rw,/home/tester/.Xauthority:r,/tmp/run/user/1000/at-spi:rw,/tmp/vt017-probe-data/vt017-proto:rwc VT017_PLACE=start VT017_PROMISES='stdio rpath wpath cpath unix prot_exec 
   | exit status of the program: 0 (128 + the number of a signal, when a signal ended it)
   | --- what the program printed
   | probe Exec: refused: No such file or directory (os error 2)
   | --- ktrace: the refusal by pledge(2) and the signal, if any
-  |  41190 sh       PSIG  SIGCHLD caught handler=0x9c0668d39e0 mask=0x80000<SIGCHLD> status=SIG 0 pid=0 uid=0<"root">
+  |  56437 sh       PSIG  SIGCHLD caught handler=0x332051ed9e0 mask=0x80000<SIGCHLD> status=SIG 0 pid=0 uid=0<"root">
   | --- ktrace: the calls with the path or the address of the probe, with the result
   | --- file /tmp/vt017-probe: ls: /tmp/vt017-probe: No such file or directory
   | --- what the terminal of the process received (script(1), a second run)
-  | Script started on Mon Dec 21 09:57:21 2026
+  | Script started on Tue Dec 22 00:24:33 2026
   | probe Exec: refused: No such file or directory (os error 2)
-  | Script done on Mon Dec 21 09:57:21 2026
+  | Script done on Tue Dec 22 00:24:33 2026
   | === probe both-network
   | command: env XDG_DATA_HOME=/tmp/vt017-probe-data GSK_RENDERER=cairo VT017_ONLY= VT017_PATHS=/etc/fonts/fonts.conf:r,/etc/fonts/conf.d:r,/etc/fonts/conf.avail:r,/usr/X11R6/lib:r,/usr/local/share/themes/Greybird:r,/tmp/.X11-unix/X0:rw,/home/tester/.Xauthority:r,/tmp/run/user/1000/at-spi:rw,/tmp/vt017-probe-data/vt017-proto:rwc VT017_PLACE=start VT017_PROMISES='stdio rpath wpath cpath unix prot_exec 
   | exit status of the program: 134 (128 + the number of a signal, when a signal ended it)
   | --- what the program printed
   | Abort trap (core dumped)
   | --- ktrace: the refusal by pledge(2) and the signal, if any
-  |  28627 vt017-proto PLDG  socket, "inet", errno 1 Operation not permitted
-  |  28627 vt017-proto PSIG  SIGABRT SIG_DFL
-  |  49236 sh       PSIG  SIGCHLD caught handler=0xc33809f59e0 mask=0x80000<SIGCHLD> status=SIG 0 pid=0 uid=0<"root">
+  |  91887 vt017-proto PLDG  socket, "inet", errno 1 Operation not permitted
+  |  91887 vt017-proto PSIG  SIGABRT SIG_DFL
+  |  24996 sh       PSIG  SIGCHLD caught handler=0xd41741109e0 mask=0x80000<SIGCHLD> status=SIG 0 pid=0 uid=0<"root">
   | --- ktrace: the calls with the path or the address of the probe, with the result
   | --- file /tmp/vt017-probe: ls: /tmp/vt017-probe: No such file or directory
   | --- what the terminal of the process received (script(1), a second run)
-  | Script started on Mon Dec 21 09:57:28 2026
-  | vt017-proto[88134]: pledge "inet", syscall 97
+  | Script started on Tue Dec 22 00:24:39 2026
+  | vt017-proto[47681]: pledge "inet", syscall 97
   | Abort trap (core dumped)
-  | Script done on Mon Dec 21 09:57:28 2026
+  | Script done on Tue Dec 22 00:24:39 2026
   | === probe unveil-read
   | command: env XDG_DATA_HOME=/tmp/vt017-probe-data GSK_RENDERER=cairo VT017_ONLY=unveil VT017_PATHS=/etc/fonts/fonts.conf:r,/etc/fonts/conf.d:r,/etc/fonts/conf.avail:r,/usr/X11R6/lib:r,/usr/local/share/themes/Greybird:r,/tmp/.X11-unix/X0:rw,/home/tester/.Xauthority:r,/tmp/run/user/1000/at-spi:rw,/tmp/vt017-probe-data/vt017-proto:rwc VT017_PLACE=start VT017_PROMISES='stdio rpath wpath cpath unix prot
   | exit status of the program: 0 (128 + the number of a signal, when a signal ended it)
   | --- what the program printed
   | probe ReadOutside: refused: No such file or directory (os error 2)
   | --- ktrace: the refusal by pledge(2) and the signal, if any
-  |  95278 sh       PSIG  SIGCHLD caught handler=0xe6650289e0 mask=0x80000<SIGCHLD> status=SIG 0 pid=0 uid=0<"root">
+  |  50351 sh       PSIG  SIGCHLD caught handler=0x5e795cfe9e0 mask=0x80000<SIGCHLD> status=SIG 0 pid=0 uid=0<"root">
   | --- ktrace: the calls with the path or the address of the probe, with the result
-  |  90015 vt017-proto NAMI  "/etc/hosts"
-  |  90015 vt017-proto RET   ppoll -1 errno 4 Interrupted system call
+  |  76770 vt017-proto NAMI  "/etc/hosts"
+  |  76770 vt017-proto RET   open -1 errno 2 No such file or directory
   | --- file /tmp/vt017-probe: ls: /tmp/vt017-probe: No such file or directory
   | --- what the terminal of the process received (script(1), a second run)
-  | Script started on Mon Dec 21 09:57:34 2026
+  | Script started on Tue Dec 22 00:24:46 2026
   | probe ReadOutside: refused: No such file or directory (os error 2)
-  | Script done on Mon Dec 21 09:57:34 2026
+  | Script done on Tue Dec 22 00:24:46 2026
   | === probe unveil-write
   | command: env XDG_DATA_HOME=/tmp/vt017-probe-data GSK_RENDERER=cairo VT017_ONLY=unveil VT017_PATHS=/etc/fonts/fonts.conf:r,/etc/fonts/conf.d:r,/etc/fonts/conf.avail:r,/usr/X11R6/lib:r,/usr/local/share/themes/Greybird:r,/tmp/.X11-unix/X0:rw,/home/tester/.Xauthority:r,/tmp/run/user/1000/at-spi:rw,/tmp/vt017-probe-data/vt017-proto:rwc VT017_PLACE=start VT017_PROMISES='stdio rpath wpath cpath unix prot
   | exit status of the program: 0 (128 + the number of a signal, when a signal ended it)
   | --- what the program printed
   | probe WriteOutside: refused: No such file or directory (os error 2)
   | --- ktrace: the refusal by pledge(2) and the signal, if any
-  |  56635 sh       PSIG  SIGCHLD caught handler=0xeb1fdff9e0 mask=0x80000<SIGCHLD> status=SIG 0 pid=0 uid=0<"root">
+  |  41520 sh       PSIG  SIGCHLD caught handler=0x9638aa889e0 mask=0x80000<SIGCHLD> status=SIG 0 pid=0 uid=0<"root">
   | --- ktrace: the calls with the path or the address of the probe, with the result
-  |  50190 vt017-proto NAMI  "/tmp/vt017-probe"
-  |  50190 vt017-proto RET   open -1 errno 2 No such file or directory
+  |  71302 vt017-proto NAMI  "/tmp/vt017-probe"
+  |  71302 vt017-proto RET   open -1 errno 2 No such file or directory
   | --- file /tmp/vt017-probe: ls: /tmp/vt017-probe: No such file or directory
   | --- what the terminal of the process received (script(1), a second run)
-  | Script started on Mon Dec 21 09:57:41 2026
+  | Script started on Tue Dec 22 00:24:53 2026
   | probe WriteOutside: refused: No such file or directory (os error 2)
-  | Script done on Mon Dec 21 09:57:41 2026
+  | Script done on Tue Dec 22 00:24:53 2026
   | === probe unveil-exec
   | command: env XDG_DATA_HOME=/tmp/vt017-probe-data GSK_RENDERER=cairo VT017_ONLY=unveil VT017_PATHS=/etc/fonts/fonts.conf:r,/etc/fonts/conf.d:r,/etc/fonts/conf.avail:r,/usr/X11R6/lib:r,/usr/local/share/themes/Greybird:r,/tmp/.X11-unix/X0:rw,/home/tester/.Xauthority:r,/tmp/run/user/1000/at-spi:rw,/tmp/vt017-probe-data/vt017-proto:rwc VT017_PLACE=start VT017_PROMISES='stdio rpath wpath cpath unix prot
   | exit status of the program: 0 (128 + the number of a signal, when a signal ended it)
   | --- what the program printed
   | probe Exec: refused: No such file or directory (os error 2)
   | --- ktrace: the refusal by pledge(2) and the signal, if any
-  |   3291 sh       PSIG  SIGCHLD caught handler=0x24cb75d39e0 mask=0x80000<SIGCHLD> status=SIG 0 pid=0 uid=0<"root">
+  |  24407 sh       PSIG  SIGCHLD caught handler=0x803c3c0b9e0 mask=0x80000<SIGCHLD> status=SIG 0 pid=0 uid=0<"root">
   | --- ktrace: the calls with the path or the address of the probe, with the result
   | --- file /tmp/vt017-probe: ls: /tmp/vt017-probe: No such file or directory
   | --- what the terminal of the process received (script(1), a second run)
-  | Script started on Mon Dec 21 09:57:47 2026
+  | Script started on Tue Dec 22 00:24:59 2026
   | probe Exec: refused: No such file or directory (os error 2)
-  | Script done on Mon Dec 21 09:57:47 2026
+  | Script done on Tue Dec 22 00:25:00 2026
   | === probe unveil-network
   | command: env XDG_DATA_HOME=/tmp/vt017-probe-data GSK_RENDERER=cairo VT017_ONLY=unveil VT017_PATHS=/etc/fonts/fonts.conf:r,/etc/fonts/conf.d:r,/etc/fonts/conf.avail:r,/usr/X11R6/lib:r,/usr/local/share/themes/Greybird:r,/tmp/.X11-unix/X0:rw,/home/tester/.Xauthority:r,/tmp/run/user/1000/at-spi:rw,/tmp/vt017-probe-data/vt017-proto:rwc VT017_PLACE=start VT017_PROMISES='stdio rpath wpath cpath unix prot
   | exit status of the program: 0 (128 + the number of a signal, when a signal ended it)
   | --- what the program printed
   | probe Network: NOT refused: connected to 127.0.0.1 port 9
   | --- ktrace: the refusal by pledge(2) and the signal, if any
-  |  88919 sh       PSIG  SIGCHLD caught handler=0xb08155789e0 mask=0x80000<SIGCHLD> status=SIG 0 pid=0 uid=0<"root">
+  |  74585 sh       PSIG  SIGCHLD caught handler=0x386f71a19e0 mask=0x80000<SIGCHLD> status=SIG 0 pid=0 uid=0<"root">
   | --- ktrace: the calls with the path or the address of the probe, with the result
-  |  33468 vt017-proto STRU  struct sockaddr { AF_INET, 127.0.0.1:9 }
+  |  41759 vt017-proto STRU  struct sockaddr { AF_INET, 127.0.0.1:9 }
   | --- file /tmp/vt017-probe: ls: /tmp/vt017-probe: No such file or directory
   | --- what the terminal of the process received (script(1), a second run)
-  | Script started on Mon Dec 21 09:57:54 2026
+  | Script started on Tue Dec 22 00:25:06 2026
   | probe Network: NOT refused: connected to 127.0.0.1 port 9
-  | Script done on Mon Dec 21 09:57:54 2026
+  | Script done on Tue Dec 22 00:25:06 2026
   | === probe pledge-read
   | command: env XDG_DATA_HOME=/tmp/vt017-probe-data GSK_RENDERER=cairo VT017_ONLY=pledge VT017_PATHS=/etc/fonts/fonts.conf:r,/etc/fonts/conf.d:r,/etc/fonts/conf.avail:r,/usr/X11R6/lib:r,/usr/local/share/themes/Greybird:r,/tmp/.X11-unix/X0:rw,/home/tester/.Xauthority:r,/tmp/run/user/1000/at-spi:rw,/tmp/vt017-probe-data/vt017-proto:rwc VT017_PLACE=start VT017_PROMISES='stdio rpath wpath cpath unix prot
   | exit status of the program: 0 (128 + the number of a signal, when a signal ended it)
   | --- what the program printed
   | probe ReadOutside: NOT refused: read 35 bytes of /etc/hosts
   | --- ktrace: the refusal by pledge(2) and the signal, if any
-  |  26854 sh       PSIG  SIGCHLD caught handler=0x90df5969e0 mask=0x80000<SIGCHLD> status=SIG 0 pid=0 uid=0<"root">
+  |  12940 sh       PSIG  SIGCHLD caught handler=0xdff6cb969e0 mask=0x80000<SIGCHLD> status=SIG 0 pid=0 uid=0<"root">
   | --- ktrace: the calls with the path or the address of the probe, with the result
-  |  41763 vt017-proto NAMI  "/etc/hosts"
-  |  41763 vt017-proto RET   open 10/0xa
+  |  36636 vt017-proto NAMI  "/etc/hosts"
+  |  36636 vt017-proto RET   open 7
   | --- file /tmp/vt017-probe: ls: /tmp/vt017-probe: No such file or directory
   | --- what the terminal of the process received (script(1), a second run)
-  | Script started on Mon Dec 21 09:58:00 2026
+  | Script started on Tue Dec 22 00:25:13 2026
   | probe ReadOutside: NOT refused: read 35 bytes of /etc/hosts
-  | Script done on Mon Dec 21 09:58:00 2026
+  | Script done on Tue Dec 22 00:25:13 2026
   | === probe pledge-write
   | command: env XDG_DATA_HOME=/tmp/vt017-probe-data GSK_RENDERER=cairo VT017_ONLY=pledge VT017_PATHS=/etc/fonts/fonts.conf:r,/etc/fonts/conf.d:r,/etc/fonts/conf.avail:r,/usr/X11R6/lib:r,/usr/local/share/themes/Greybird:r,/tmp/.X11-unix/X0:rw,/home/tester/.Xauthority:r,/tmp/run/user/1000/at-spi:rw,/tmp/vt017-probe-data/vt017-proto:rwc VT017_PLACE=start VT017_PROMISES='stdio rpath wpath cpath unix prot
   | exit status of the program: 0 (128 + the number of a signal, when a signal ended it)
   | --- what the program printed
   | probe WriteOutside: NOT refused: wrote /tmp/vt017-probe
   | --- ktrace: the refusal by pledge(2) and the signal, if any
-  |  49383 sh       PSIG  SIGCHLD caught handler=0x361291d69e0 mask=0x80000<SIGCHLD> status=SIG 0 pid=0 uid=0<"root">
+  |  33983 sh       PSIG  SIGCHLD caught handler=0x27644d449e0 mask=0x80000<SIGCHLD> status=SIG 0 pid=0 uid=0<"root">
   | --- ktrace: the calls with the path or the address of the probe, with the result
-  |  44791 vt017-proto NAMI  "/tmp/vt017-probe"
-  |  44791 vt017-proto RET   open 10/0xa
-  | --- file /tmp/vt017-probe: -rw-r--r--  1 tester  wheel  5 Dec 21 09:58 /tmp/vt017-probe
+  |  34263 vt017-proto NAMI  "/tmp/vt017-probe"
+  |  34263 vt017-proto RET   open 10/0xa
+  | --- file /tmp/vt017-probe: -rw-r--r--  1 tester  wheel  5 Dec 22 00:25 /tmp/vt017-probe
   | --- what the terminal of the process received (script(1), a second run)
-  | Script started on Mon Dec 21 09:58:07 2026
+  | Script started on Tue Dec 22 00:25:19 2026
   | probe WriteOutside: NOT refused: wrote /tmp/vt017-probe
-  | Script done on Mon Dec 21 09:58:07 2026
+  | Script done on Tue Dec 22 00:25:19 2026
   | === probe pledge-exec
   | command: env XDG_DATA_HOME=/tmp/vt017-probe-data GSK_RENDERER=cairo VT017_ONLY=pledge VT017_PATHS=/etc/fonts/fonts.conf:r,/etc/fonts/conf.d:r,/etc/fonts/conf.avail:r,/usr/X11R6/lib:r,/usr/local/share/themes/Greybird:r,/tmp/.X11-unix/X0:rw,/home/tester/.Xauthority:r,/tmp/run/user/1000/at-spi:rw,/tmp/vt017-probe-data/vt017-proto:rwc VT017_PLACE=start VT017_PROMISES='stdio rpath wpath cpath unix prot
   | exit status of the program: 134 (128 + the number of a signal, when a signal ended it)
   | --- what the program printed
   | Abort trap (core dumped)
   | --- ktrace: the refusal by pledge(2) and the signal, if any
-  |  96489 vt017-proto PLDG  fork, "proc", errno 1 Operation not permitted
-  |  96489 vt017-proto PSIG  SIGABRT SIG_DFL
-  |  30710 sh       PSIG  SIGCHLD caught handler=0x2af47f789e0 mask=0x80000<SIGCHLD> status=SIG 0 pid=0 uid=0<"root">
+  |  33223 vt017-proto PLDG  fork, "proc", errno 1 Operation not permitted
+  |  33223 vt017-proto PSIG  SIGABRT SIG_DFL
+  |  39324 sh       PSIG  SIGCHLD caught handler=0xae49995f9e0 mask=0x80000<SIGCHLD> status=SIG 0 pid=0 uid=0<"root">
   | --- ktrace: the calls with the path or the address of the probe, with the result
   | --- file /tmp/vt017-probe: ls: /tmp/vt017-probe: No such file or directory
   | --- what the terminal of the process received (script(1), a second run)
-  | Script started on Mon Dec 21 09:58:13 2026
-  | vt017-proto[71877]: pledge "proc", syscall 2
+  | Script started on Tue Dec 22 00:25:26 2026
+  | vt017-proto[49472]: pledge "proc", syscall 2
   | Abort trap (core dumped)
-  | Script done on Mon Dec 21 09:58:13 2026
+  | Script done on Tue Dec 22 00:25:26 2026
   | === probe pledge-network
   | command: env XDG_DATA_HOME=/tmp/vt017-probe-data GSK_RENDERER=cairo VT017_ONLY=pledge VT017_PATHS=/etc/fonts/fonts.conf:r,/etc/fonts/conf.d:r,/etc/fonts/conf.avail:r,/usr/X11R6/lib:r,/usr/local/share/themes/Greybird:r,/tmp/.X11-unix/X0:rw,/home/tester/.Xauthority:r,/tmp/run/user/1000/at-spi:rw,/tmp/vt017-probe-data/vt017-proto:rwc VT017_PLACE=start VT017_PROMISES='stdio rpath wpath cpath unix prot
   | exit status of the program: 134 (128 + the number of a signal, when a signal ended it)
   | --- what the program printed
   | Abort trap (core dumped)
   | --- ktrace: the refusal by pledge(2) and the signal, if any
-  |  73549 vt017-proto PLDG  socket, "inet", errno 1 Operation not permitted
-  |  73549 vt017-proto PSIG  SIGABRT SIG_DFL
-  |  19184 sh       PSIG  SIGCHLD caught handler=0x3aedeef79e0 mask=0x80000<SIGCHLD> status=SIG 0 pid=0 uid=0<"root">
+  |  72063 vt017-proto PLDG  socket, "inet", errno 1 Operation not permitted
+  |  72063 vt017-proto PSIG  SIGABRT SIG_DFL
+  |  31982 sh       PSIG  SIGCHLD caught handler=0x3915f6919e0 mask=0x80000<SIGCHLD> status=SIG 0 pid=0 uid=0<"root">
   | --- ktrace: the calls with the path or the address of the probe, with the result
   | --- file /tmp/vt017-probe: ls: /tmp/vt017-probe: No such file or directory
   | --- what the terminal of the process received (script(1), a second run)
-  | Script started on Mon Dec 21 09:58:20 2026
-  | vt017-proto[91176]: pledge "inet", syscall 97
+  | Script started on Tue Dec 22 00:25:32 2026
+  | vt017-proto[84287]: pledge "inet", syscall 97
   | Abort trap (core dumped)
-  | Script done on Mon Dec 21 09:58:20 2026
+  | Script done on Tue Dec 22 00:25:33 2026
+
+=== vt017-g-s5-entry-1
+--- result-2
+  | python: /usr/local/bin/python3; mode s5; program package; environment
+  | program: /usr/local/bin/vt017-proto 4c68e14bfd2b3e36072e2a8834b1e89bc94960b1f8991472b490ff2a10e96a85
+  | --- the autostart entries
+  | /home/tester/.config/autostart/vt017-network.desktop
+  | Exec=/usr/local/bin/vt017-proto network
+  | /home/tester/.config/autostart/vt017-read.desktop
+  | Exec=/usr/local/bin/vt017-proto read
+  | --- instances of the program now
+  | none
+  | --- core files of the program
+  | ls: /tmp/vt017-proto.core: No such file or directory
+  | ls: /vt017-proto.core: No such file or directory
+  | -rw-------  1 tester  tester  22981360 Dec 22 00:21 /home/tester/vt017-proto.core
+  | --- files of the session in the home directory that name the program or a probe
+  | total 45008
+  | drwxr-xr-x  11 tester  tester       512 Dec 22 00:21 .
+  | drwxr-xr-x   4 root    wheel        512 Dec 14 04:22 ..
+  | -rw-------   1 tester  tester         0 Dec 14 04:12 .ICEauthority
+  | -rw-------   1 tester  tester        58 Dec 22 00:21 .Xauthority
+  | -rw-r--r--   1 tester  tester        87 Oct  7 04:39 .Xdefaults
+  | drwxr-xr-x   5 tester  tester       512 Dec 22 00:21 .cache
+  | drwx------  10 tester  tester       512 Dec 22 00:21 .config
+  | -rw-r--r--   1 tester  tester       761 Oct  7 04:39 .cshrc
+  | -rw-r--r--   1 tester  tester       101 Oct  7 04:39 .cvsrc
+  | drwx------   3 tester  tester       512 Dec 14 04:12 .dbus
+  | drwx------   3 tester  tester       512 Dec 22 00:21 .gnupg
+  | drwxr-xr-x   3 tester  tester       512 Dec 14 04:12 .local
+  | -rw-r--r--   1 tester  tester       281 Oct  7 04:39 .login
+  | -rw-r--r--   1 tester  tester       175 Oct  7 04:39 .mailrc
+  | -rw-r--r--   1 tester  tester       199 Oct  7 04:39 .profile
+  | drwx------   4 tester  tester       512 Dec 22 00:21 .rig
+  | drwx------   2 tester  tester       512 Dec 22 00:21 .sndio
+  | drwx------   3 tester  tester       512 Dec 14 04:12 .ssh
+  | -rw-------   1 tester  tester      3871 Dec 22 00:21 .xsession-errors
+  | drwxr-xr-x   2 tester  tester       512 Dec 14 04:12 Desktop
+  | -rw-------   1 tester  tester  22981360 Dec 22 00:21 vt017-proto.core
+  | /home/tester/.xsession-errors: 0 lines
+  | --- dmesg and /var/log/messages
 
