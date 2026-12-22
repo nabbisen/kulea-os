@@ -13,12 +13,20 @@
 //!   VT017_PATHS     path:permissions pairs, separated by commas
 //!   VT017_MEANS     how "Save" gives its message: label, medium, high, alert,
 //!                   or notification (row A-5); unset: as the package
+//!   VT017_WINDOW    "password": the window of row A-6 instead of the window of
+//!                   the prototype, with the sets and the calls given above
+//!   VT017_EXPECT    row A-6: the test text of the password field; the program
+//!                   writes whether the field holds it, never the text
 //! The data directory is added with "rwc".
 
 use std::path::Path;
+use std::rc::Rc;
+
+use gtk::glib;
+use gtk::prelude::*;
 
 use crate::confine::Sets;
-use crate::core::{Means, Place};
+use crate::core::{self, text, Means, Place};
 
 pub fn means() -> Vec<Means> {
     match std::env::var("VT017_MEANS").ok().and_then(|w| crate::core::means_of(&w)) {
@@ -27,7 +35,19 @@ pub fn means() -> Vec<Means> {
     }
 }
 
+/// The place and the sets of a run; for row A-6, the run of its window.
 pub fn chosen(data_dir: &Path) -> (Place, Sets) {
+    let (place, sets) = of_environment(data_dir);
+    // The window of row A-6 is started here and not in main.rs: no line of the
+    // code of the package moves, and the row asks that the program of the
+    // package stays byte for byte the same.
+    if std::env::var("VT017_WINDOW").as_deref() == Ok("password") {
+        std::process::exit(password_window(place, sets));
+    }
+    (place, sets)
+}
+
+fn of_environment(data_dir: &Path) -> (Place, Sets) {
     let fixed = std::env::var("VT017_FIXED").is_ok();
     let place = match std::env::var("VT017_PLACE").as_deref() {
         Ok("start") => Place::Start,
@@ -72,4 +92,71 @@ pub fn chosen(data_dir: &Path) -> (Place, Sets) {
     let only = std::env::var("VT017_ONLY").unwrap_or_default();
     let (unveil, pledge) = (only != "pledge" && only != "none", only != "unveil" && only != "none");
     (place, Sets { promises, paths, unveil, pledge, later })
+}
+
+/// Row A-6 (H-003-05, section 14.6; ADR-0024, section 8, item 4): a window with
+/// an ordinary text field and a password field of GTK 4, each with a visible
+/// label related to it as its label. The two calls are made at the places of the
+/// package: before the toolkit exists, and once when the window is shown.
+fn password_window(place: Place, sets: Sets) -> i32 {
+    assert!(place == core::PLACE && place == Place::Start, "row A-6 runs with the place of the package");
+    let sets = Rc::new(sets);
+    crate::confine::apply(&sets);
+    gtk::init().expect("the toolkit could not be initialized");
+    let app = gtk::Application::builder()
+        .application_id("org.example.vt017proto")
+        .flags(gtk::gio::ApplicationFlags::NON_UNIQUE)
+        .build();
+    app.connect_activate(move |app| {
+        let window = password_form(app);
+        let (sets, called) = (sets.clone(), std::cell::Cell::new(false));
+        window.connect_map(move |_| {
+            if !called.replace(true) {
+                let sets = sets.clone();
+                glib::idle_add_local_once(move || crate::confine::apply_later(&sets));
+            }
+        });
+        window.present();
+    });
+    i32::from(app.run().get())
+}
+
+fn password_form(app: &gtk::Application) -> gtk::ApplicationWindow {
+    let name = gtk::Entry::builder().hexpand(true).build();
+    let password = gtk::PasswordEntry::builder().show_peek_icon(true).hexpand(true).build();
+
+    let content = gtk::Box::new(gtk::Orientation::Vertical, 6);
+    content.set_margin_top(12);
+    content.set_margin_bottom(12);
+    content.set_margin_start(12);
+    content.set_margin_end(12);
+    for (words, field) in [("Name", name.upcast_ref::<gtk::Widget>()), ("Password", password.upcast_ref())] {
+        let label = gtk::Label::builder().label(words).xalign(0.0).width_chars(8).build();
+        label.set_mnemonic_widget(Some(field));
+        field.update_relation(&[gtk::accessible::Relation::LabelledBy(&[label.upcast_ref()])]);
+        let row = gtk::Box::new(gtk::Orientation::Horizontal, 6);
+        row.append(&label);
+        row.append(field);
+        content.append(&row);
+    }
+
+    // The proof that the field holds what was typed while its content is hidden:
+    // the number of characters and whether they are the expected ones. The text
+    // itself is never written.
+    let expected = std::env::var("VT017_EXPECT").unwrap_or_default();
+    password.connect_changed(move |field| {
+        let held = field.text();
+        eprintln!(
+            "vt017-proto: password field: {} characters; the expected text: {}",
+            held.chars().count(),
+            if held == expected { "yes" } else { "no" }
+        );
+    });
+
+    gtk::ApplicationWindow::builder()
+        .application(app)
+        .title(text::TITLE)
+        .default_width(420)
+        .child(&content)
+        .build()
 }
