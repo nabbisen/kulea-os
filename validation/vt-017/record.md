@@ -20,7 +20,7 @@ H-003-05 turns it into the rows of its WP-3: B-1 to B-5 for the build, and R-1, 
 
 ## 2. Result
 
-Not yet stated. This is Part 4 of five. Parts 1 to 3 (accepted) gave the inputs, the program and its port, the rows B, and the first session rows. Part 4 ran the searches with the screen reader and both input methods, fixed the sets, built the final package once, and ran every row with it (sections 4.11 and 4.12): the accessibility tree, the screen reader, both input methods, confinement, and the rows B. Two results do not hold: the screen reader does not say the status message of the label (A-4), and the check box cannot be operated through AT-SPI (T-1). V-1 to V-3 and M-1 follow in Part 5. The coverage of the rows is in section 9; the facts that the documents need are in section 6.
+Not yet stated. This is Part 5a: the trials of section 4.13 are done; the final source and package wait for an answer about S-7. Parts 1 to 3 (accepted) gave the inputs, the program and its port, the rows B, and the first session rows. Part 4 ran the searches with the screen reader and both input methods, fixed the sets, built the final package once, and ran every row with it (sections 4.11 and 4.12): the accessibility tree, the screen reader, both input methods, confinement, and the rows B. Two results do not hold: the screen reader does not say the status message of the label (A-4), and the check box cannot be operated through AT-SPI (T-1). V-1 to V-3 and M-1 follow in Part 5. The coverage of the rows is in section 9; the facts that the documents need are in section 6.
 
 ## 3. Environment
 
@@ -215,6 +215,8 @@ The order was: every search with the trial program first, then one fix of the se
 
 **What the package fixes, and why** (`source/src/core.rs`). The first call of `pledge(2)` has `stdio rpath wpath cpath unix prot_exec flock proc`: the union of S-1 and the scenes (`proc` is for the client library of IBus, which checks with `kill(pid, 0)` that the daemon lives; `flock` is from S-1). The paths differ from what the searches found as follows:
 
+**What `proc` allows** (pledge(2) of the release) beside the call that needs it: `fork` and `vfork`, `kill` of other processes of the user, `getpriority` and `setpriority`, `setrlimit`, `setpgid`, and `setsid`. It does not allow `execve`, which needs `exec`. The second call of `pledge(2)` removes it.
+
 | The search found | The package names | Why |
 |---|---|---|
 | `/usr/local/share/themes/Greybird` | `/usr/local/share/themes` | The user chooses the theme; the program cannot know its name when it is built |
@@ -270,6 +272,48 @@ Every row of this section ran once with the final package of section 4.11 (`368a
 
 **S-2 to S-4 and S-6** are the table of section 4.11; A-2, I-1, and I-2 ran confined with those sets and the second call.
 
+### 4.13 Part 5a: status messages (A-5), services after the second call (S-7), and two trials
+
+These ran with the **trial program** of the committed source (the five means of "Save" chosen by `VT017_MEANS`; the package keeps the label only). No result of this section is a result of the package.
+
+**A-5** (`vt017-g-a5-conf-2`, confined with the sets of the package and both calls; `vt017-g-a5-free-1`, without confinement; `evidence/row-a5.txt`). Orca 50.2 runs, the focus is on "Save" and stays there, Space. The listener is a process of the test that registers for the object events and the window events of AT-SPI. Both runs give the same:
+
+| Means | Event of AT-SPI that the listener receives | In the transcript of Orca |
+|---|---|---|
+| The label with the role of a status, its text changed | `object:property-change:accessible-name` (and `children-changed:add`); no `text-changed` event | **no** (only "space") |
+| The announce call, medium priority | `object:announcement`, priority 1, with the message | **yes** |
+| The announce call, high priority | `object:announcement`, priority 2, with the message | **yes** |
+| A label with the role of an alert, its text changed | as for the status label | **no** |
+| A desktop notification of the application (the one further means: the help of Orca names notifications) | events of the window of `xfce4-notifyd` | **yes** ("Notification Saved 35 bytes to note-1.txt") |
+
+**The settings of Orca.** Live region support is on by default (`live-regions`, `enableLiveRegions`, default true, from `live_region_presenter.py`); the account has no settings of its own (nothing below `/org/gnome/orca/` in dconf, no `~/.local/share/orca`). No setting was changed. From the sources of the package: an announcement event is spoken as it comes (`scripts/default.py`); a change of a live region is spoken only for a `text-changed:insert` event of an object that has the attribute `container-live` (`live_region_presenter.py`, `ax_utilities_role.py`). The events above show that GTK 4.22.5 sends no `text-changed` event for the label; that the label also lacks `container-live` was not read.
+
+**What it gives to A-3 and A-4** (H-003-05, section 14.4, item 1): with the focus unmoved, the status label is not spoken (A-4 stays "Shown not to hold") and the announce call is spoken.
+
+`Component.grabFocus()` raises the same error **without confinement** (`vt017-g-a5-free-1`: the text field, the check box, "Save").
+
+**S-7** (`vt017-g-s7-*`, `evidence/row-s7.txt`; the trial program with the sets of the package, under `ktrace`).
+
+| Service | The program | The service for it afterwards |
+|---|---|---|
+| Orca started with the window shown | lives | works (the controls are spoken) |
+| fcitx5 stopped and started again | lives | works (hiragana to kanji) |
+| IBus (`ibus-daemon`) stopped and started again, sets of the package | **killed**: `pledge "proc"`, `kill(2)` | — |
+| the same, second set + `proc` | **killed**: `pledge "inet"` | — |
+| the same, second set + `proc unix` | lives | **no**: "Could not connect: No such file or directory" (the new socket is not unveiled) |
+| the same, second set + `proc unix`, path `/tmp` `rw` | lives | works |
+| the same, second set + `proc unix`, the daemon started with a fixed directory for its socket (`--address=unix:dir=...`, at both starts) and that directory `rw` | lives | works |
+
+The daemon of the release, as the session starts it, puts its socket below `/tmp` under a new name at each start. To keep IBus the program therefore needs `proc` and `unix` in the second set **and** either all of `/tmp` or a session that fixes the directory. The first set already holds `proc` and `unix`; the paths are fixed at the first call and cannot be added later.
+
+**S-5, the promise `error`** (`vt017-g-probe-error-1`, `evidence/row-s5-error.txt`): with `error` added to the first set, the probe `network` receives "Function not implemented" (`ENOSYS`) from `socket(2)`, the program prints it and ends with status 0; no core file.
+
+**What a kill leaves** (`vt017-g-core-1`, in `evidence/row-s7.txt`: the IBus restart with the test text in the field): a file `vt017-proto.core` in the working directory of the program, mode `-rw-------`, owner `tester`, 27,925,664 bytes. **The text that was in the field can be read in it**: one search finds the test text (UTF-8) 3 times. (The S-5 runs of section 4.12 typed no text.)
+
+**The build in the class `staff`** (`vt017-b-port-staff-1`, `evidence/port-staff.txt`): the port without privilege separation, so that `make build` runs as `tester` in `staff` with the command and the environment of the module. **It fails**: "memory allocation of 96 bytes failed" while `rustc` compiles `gtk4`; the highest sampled data size is 1,568,992 kB, the limit of the class 1,572,864 kB (1536M).
+
+**The captures** of the candidate windows of I-1 and I-2 (runs of section 4.12, the guest only, viewed): `evidence/i1-candidates.png`, `evidence/i2-candidates.png`. The runs of R-1 took no capture of the window; the next run of R-1 takes one.
+
 ## 5. Procedure
 
 | Step | Command | What it does |
@@ -321,11 +365,12 @@ What this shows: the compilation of `gtk4` in the class `staff` **passed in both
 
 | Fact | Statement of a document | Correction asked |
 |---|---|---|
-| The package build needs 1,704,896 kB of data size in `gtk4` (section 4.11), above 1536M; `cargo check` needs 1.47 to 1.55 GB (observation 1) | KOS-SEC-03, section 2.2: the class `kulea` has the data size `default`, upper value 1536 MB since version 0.12.0, and it cannot be raised | A developer account in that class may fail to compile `gtk4` by a few percent; either the class for builds has a higher value, or the statement says that the build of a GTK 4 program is not done in the class |
+| Two paths of the sets are libraries with their version in the name (`libibus-1.0.so.4.5`, `libFcitx5GClient.so.0.0`). The source leaves a path that is absent out, so after a release that changes such a name the input method fails for the program without a message (what the source does; not observed) | KOS-SEC-05, section 2.3, the rules for the sets | The documents say how the sets of a component follow the versions of the libraries of a release |
+| The package build needs 1,704,896 kB of data size in `gtk4` (section 4.11), above 1536M, and in the class `staff` as it is the build fails (section 4.13); `cargo check` needs 1.47 to 1.55 GB (observation 1) | KOS-SEC-03, section 2.2: the class `kulea` has the data size `default`, upper value 1536 MB since version 0.12.0, and it cannot be raised | A developer account in that class may fail to compile `gtk4` by a few percent; either the class for builds has a higher value, or the statement says that the build of a GTK 4 program is not done in the class |
 | The default theme of GTK (the one that the means of level 2 read on Xvfb) has contrast values of 1.05 to 1 and 1.09 to 1 for the fill of a button and a check box against the window, and 1.54 to 1 and 1.80 to 1 for their borders (level 2, `evidence/row-b5.txt`; the limit of the component is 3 to 1) | AX-004 and the theme of the profile | V-2 (Part 5) states the theme and the values under the default and the high contrast setting; the correction is stated there |
 | The check box of GTK 4.22.5 has no action in AT-SPI and `grabFocus` fails; the dialog of `GtkAlertDialog` has no name; the drop-down needs a related visible label | KOS-SEC-05, section 2.3, the rules of the test through AT-SPI | A test through AT-SPI states which controls it cannot operate and that the keyboard is used there; the component rules ask for a related visible label |
 | Orca 50.2 does not say the status message of the label with the role of status (A-4); it says the message of the announce call after a dialog (A-3) | ADR-0007, section 8.2; AX-002 | A product component does not rely on the label with the role of status to tell a user a result; rows A-5 show which means is spoken |
-| A program started without a terminal that `pledge` kills leaves only a core file in the home directory (S-5) | NFR-SEC-006 and the logging statements | The documents state whether a refusal must be reported to a user or an administrator, and by what |
+| A program started without a terminal that `pledge` kills leaves only a core file in the home directory (S-5); the file is readable by its owner only and holds the text that the user had typed (section 4.13) | NFR-SEC-006, the logging statements, and the login class (KOS-SEC-03), which can set the size of a core file | The documents state whether a refusal must be reported, by what, and whether a component may leave a core file with the data of the user |\n| After a second call of `pledge(2)` without `proc` and `unix`, a restart of IBus kills the program; keeping it needs both promises and either `/tmp` or a fixed directory for the socket of the daemon (S-7) | KOS-SEC-05, the rules for the sets; ADR-0007, section 8.4; the session profile | The documents choose: the program may end, or the session starts the input method with a socket in a directory that the sets can name |
 | The renderer that GTK chooses on a display without acceleration calls `shmget(2)`, which no promise allows | RFC 003, the statement that a GTK 4 program runs under `pledge` | The statement adds that the program sets the Cairo renderer, and says what that costs (R-1) |
 | Level 2 reads each property as "yes" or "partly" (section 4.6), the names through AT-SPI (A-1), and the program runs on Xvfb with the buses that a test starts (B-6) | KOS-SEC-05, section 2.3 | The wording of level 2 names, for each property, whether the means reads it, and that the names are read through AT-SPI |
 
@@ -370,6 +415,7 @@ The crate list is the result of one resolution of cargo from the candidate crate
 | A-2 | Shown | Section 4.12: every control is spoken |
 | A-3 | Shown | Section 4.12: the message of the announce call is spoken after the dialog closes; the focus returns from the dialog by the design, so the row's "focus unmoved" is not met (row A-5 measures that) |
 | A-4 | Shown not to hold | The message of the status line is not in the transcript, the focus unmoved (one run, and the same without confinement) |
+| A-5 | Shown | Section 4.13 (trial program): the announce call at both priorities and a notification are spoken; the status label and an alert label are not |
 | T-1 | Shown not to hold | For the check box (no action in AT-SPI); every other control in five runs; the added step with the keyboard passes, outside the rule |
 | S-1 | Shown | Sections 4.9 and 4.11: the sets of the package and the place `Start` |
 | S-2 | Shown | Section 4.11: Orca needs no more |
@@ -377,6 +423,7 @@ The crate list is the result of one resolution of cargo from the candidate crate
 | S-4 | Shown | Section 4.11: fcitx5 |
 | S-5 | Shown | Section 4.12; a refusal of a program without a terminal leaves only a core file |
 | S-6 | Shown | Section 4.11: `stdio rpath wpath cpath` after the window is shown |
+| S-7 | Shown | Section 4.13 (trial program): Orca and fcitx5 need nothing; IBus kills the program on its restart unless the sets are widened |
 | I-1 | Shown | Section 4.12 |
 | I-2 | Shown | Section 4.12 |
 | V-1 to V-3, M-1 | Not yet run | Part 5 |

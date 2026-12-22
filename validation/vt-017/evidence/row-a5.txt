@@ -1,0 +1,467 @@
+Row A-5 (trial program): each means of the message of Save with the focus unmoved; confined with the sets of the package, and the last run without confinement
+
+=== vt017-g-a5-conf-2
+--- result-1
+  | 10:15:22 settings of Orca: dconf below /org/gnome/orca/: ''; files of the user: ls: /home/tester/.local/share/orca: No such file or directory
+  | 10:15:23 orca --version: Orca version 50.2, AT-SPI2 version: 2.60.6
+  | 10:15:23 the debug file of Orca is the terminal /dev/ttyp0
+  | 10:15:23 started orca, process 19681
+  | 10:15:24 ok: the log of Orca has speech output
+  | 10:15:29 ok: the listener listens
+  | 10:15:29 === means label: the label with the role of a status, its text changed
+  | 10:15:29 started /tmp/vt017-bin/vt017-proto, process 77323, environment [('GSK_RENDERER', 'cairo'), ('VT017_FIXED', '1'), ('VT017_MEANS', 'label')]
+  | 10:15:29 the window is in the tree after 0.5 s
+  | 10:15:38 ok: the text field is in the tree
+  | 10:15:38 ok: the text field holds the text
+  | 10:15:42 key pressed by the host: tab
+  | 10:15:44 Tab to Save: focus on toggle button 'File'; Orca said ['tab', 'File', 'combo box', 'Note 1.', 'opens popup']
+  | 10:15:46 key pressed by the host: tab
+  | 10:15:48 Tab to Save: focus on check box 'Append to the file'; Orca said ['tab', 'Append to the file', 'check box not checked.']
+  | 10:15:50 key pressed by the host: tab
+  | 10:15:52 Tab to Save: focus on button 'Save'; Orca said ['tab', 'Save', 'button.']
+  | 10:15:57 key pressed by the host: spc
+  | 10:16:09 ok: the file was saved
+  | 10:16:09 focus after Save: button 'Save'
+  | 10:16:09 event: vt017-proto: object:children-changed:add source=panel '' detail1=4 any_data='[status bar | Ready]'
+  | 10:16:09 event: vt017-proto: object:property-change:accessible-name source=status bar 'Saved 35 bytes to note-1.txt' detail1=0 any_data='Saved 35 bytes to note-1.txt'
+  | 10:16:09 Orca said: ['space']
+  | 10:16:09 summary: means label: events 2; the message spoken: NO
+  | 10:16:09 the program ended with status -15
+  | 10:16:09 message of the program: vt017-proto: sets: promises "stdio rpath wpath cpath unix prot_exec flock proc" later "stdio rpath wpath cpath" paths [("/etc/fonts/fonts.conf", "r"), ("/etc/fonts/conf.d", "r"), ("/etc/fonts/conf.avail", "r"), ("/usr/X11R6/lib", "r"), ("/usr/local/share/themes", "r"), ("/usr/local/share/fonts", "r"), ("/usr/local/lib/gtk-4.0/4.0.0/immodules", "r"), ("/usr/local/li
+  | 10:16:09 message of the program: (process:77323): Gtk-WARNING **: 10:15:29.489: Locale not supported by C library.
+  | 10:16:09 message of the program: 	Using the fallback 'C' locale.
+  | 10:16:09 message of the program: (vt017-proto:77323): IBUS-WARNING **: 10:15:29.639: Failed to mkdir /home/tester/.rig/out/label/scratch/config/ibus/bus: No such file or directory
+  | 10:16:13 === means medium: the announce call, medium priority
+  | 10:16:13 started /tmp/vt017-bin/vt017-proto, process 82140, environment [('GSK_RENDERER', 'cairo'), ('VT017_FIXED', '1'), ('VT017_MEANS', 'medium')]
+  | 10:16:14 the window is in the tree after 0.5 s
+  | 10:16:22 ok: the text field is in the tree
+  | 10:16:22 ok: the text field holds the text
+  | 10:16:27 key pressed by the host: tab
+  | 10:16:29 Tab to Save: focus on toggle button 'File'; Orca said ['tab', 'File', 'combo box', 'Note 1.', 'opens popup']
+  | 10:16:31 key pressed by the host: tab
+  | 10:16:33 Tab to Save: focus on check box 'Append to the file'; Orca said ['tab', 'Append to the file', 'check box not checked.']
+  | 10:16:35 key pressed by the host: tab
+  | 10:16:37 Tab to Save: focus on button 'Save'; Orca said ['tab', 'Save', 'button.']
+  | 10:16:42 key pressed by the host: spc
+  | 10:16:54 ok: the file was saved
+  | 10:16:54 focus after Save: button 'Save'
+  | 10:16:54 event: vt017-proto: object:announcement source=status bar 'Ready' detail1=1 any_data='Saved 35 bytes to note-1.txt'
+  | 10:16:54 Orca said: ['space', 'Saved 35 bytes to note-1.txt']
+  | 10:16:54 summary: means medium: events 1; the message spoken: YES
+  | 10:16:54 the program ended with status -15
+  | 10:16:54 message of the program: vt017-proto: sets: promises "stdio rpath wpath cpath unix prot_exec flock proc" later "stdio rpath wpath cpath" paths [("/etc/fonts/fonts.conf", "r"), ("/etc/fonts/conf.d", "r"), ("/etc/fonts/conf.avail", "r"), ("/usr/X11R6/lib", "r"), ("/usr/local/share/themes", "r"), ("/usr/local/share/fonts", "r"), ("/usr/local/lib/gtk-4.0/4.0.0/immodules", "r"), ("/usr/local/li
+  | 10:16:54 message of the program: (process:82140): Gtk-WARNING **: 10:16:13.814: Locale not supported by C library.
+  | 10:16:54 message of the program: 	Using the fallback 'C' locale.
+  | 10:16:54 message of the program: (vt017-proto:82140): IBUS-WARNING **: 10:16:13.890: Failed to mkdir /home/tester/.rig/out/medium/scratch/config/ibus/bus: No such file or directory
+  | 10:16:58 === means high: the announce call, high priority
+  | 10:16:58 started /tmp/vt017-bin/vt017-proto, process 73649, environment [('GSK_RENDERER', 'cairo'), ('VT017_FIXED', '1'), ('VT017_MEANS', 'high')]
+  | 10:16:58 the window is in the tree after 0.5 s
+  | 10:17:06 ok: the text field is in the tree
+  | 10:17:06 ok: the text field holds the text
+  | 10:17:11 key pressed by the host: tab
+  | 10:17:13 Tab to Save: focus on toggle button 'File'; Orca said ['tab', 'File', 'combo box', 'Note 1.', 'opens popup']
+  | 10:17:15 key pressed by the host: tab
+  | 10:17:17 Tab to Save: focus on check box 'Append to the file'; Orca said ['tab', 'Append to the file', 'check box not checked.']
+  | 10:17:19 key pressed by the host: tab
+  | 10:17:21 Tab to Save: focus on button 'Save'; Orca said ['tab', 'Save', 'button.']
+  | 10:17:26 key pressed by the host: spc
+  | 10:17:38 ok: the file was saved
+  | 10:17:38 focus after Save: button 'Save'
+  | 10:17:38 event: vt017-proto: object:announcement source=status bar 'Ready' detail1=2 any_data='Saved 35 bytes to note-1.txt'
+  | 10:17:38 Orca said: ['space', 'Saved 35 bytes to note-1.txt']
+  | 10:17:38 summary: means high: events 1; the message spoken: YES
+  | 10:17:38 the program ended with status -15
+  | 10:17:38 message of the program: vt017-proto: sets: promises "stdio rpath wpath cpath unix prot_exec flock proc" later "stdio rpath wpath cpath" paths [("/etc/fonts/fonts.conf", "r"), ("/etc/fonts/conf.d", "r"), ("/etc/fonts/conf.avail", "r"), ("/usr/X11R6/lib", "r"), ("/usr/local/share/themes", "r"), ("/usr/local/share/fonts", "r"), ("/usr/local/lib/gtk-4.0/4.0.0/immodules", "r"), ("/usr/local/li
+  | 10:17:38 message of the program: (process:73649): Gtk-WARNING **: 10:16:58.363: Locale not supported by C library.
+  | 10:17:38 message of the program: 	Using the fallback 'C' locale.
+  | 10:17:38 message of the program: (vt017-proto:73649): IBUS-WARNING **: 10:16:58.440: Failed to mkdir /home/tester/.rig/out/high/scratch/config/ibus/bus: No such file or directory
+  | 10:17:42 === means alert: a label with the role of an alert, its text changed
+  | 10:17:42 started /tmp/vt017-bin/vt017-proto, process 90100, environment [('GSK_RENDERER', 'cairo'), ('VT017_FIXED', '1'), ('VT017_MEANS', 'alert')]
+  | 10:17:43 the window is in the tree after 0.5 s
+  | 10:17:51 ok: the text field is in the tree
+  | 10:17:51 ok: the text field holds the text
+  | 10:17:56 key pressed by the host: tab
+  | 10:17:58 Tab to Save: focus on toggle button 'File'; Orca said ['tab', 'File', 'combo box', 'Note 1.', 'opens popup']
+  | 10:18:00 key pressed by the host: tab
+  | 10:18:02 Tab to Save: focus on check box 'Append to the file'; Orca said ['tab', 'Append to the file', 'check box not checked.']
+  | 10:18:04 key pressed by the host: tab
+  | 10:18:06 Tab to Save: focus on button 'Save'; Orca said ['tab', 'Save', 'button.']
+  | 10:18:11 key pressed by the host: spc
+  | 10:18:23 ok: the file was saved
+  | 10:18:23 focus after Save: button 'Save'
+  | 10:18:23 event: vt017-proto: object:children-changed:add source=panel '' detail1=4 any_data='[alert | Ready]'
+  | 10:18:23 event: vt017-proto: object:property-change:accessible-name source=alert 'Saved 35 bytes to note-1.txt' detail1=0 any_data='Saved 35 bytes to note-1.txt'
+  | 10:18:23 Orca said: ['space']
+  | 10:18:23 summary: means alert: events 2; the message spoken: NO
+  | 10:18:23 the program ended with status -15
+  | 10:18:23 message of the program: vt017-proto: sets: promises "stdio rpath wpath cpath unix prot_exec flock proc" later "stdio rpath wpath cpath" paths [("/etc/fonts/fonts.conf", "r"), ("/etc/fonts/conf.d", "r"), ("/etc/fonts/conf.avail", "r"), ("/usr/X11R6/lib", "r"), ("/usr/local/share/themes", "r"), ("/usr/local/share/fonts", "r"), ("/usr/local/lib/gtk-4.0/4.0.0/immodules", "r"), ("/usr/local/li
+  | 10:18:23 message of the program: (process:90100): Gtk-WARNING **: 10:17:42.933: Locale not supported by C library.
+  | 10:18:23 message of the program: 	Using the fallback 'C' locale.
+  | 10:18:23 message of the program: (vt017-proto:90100): IBUS-WARNING **: 10:17:43.011: Failed to mkdir /home/tester/.rig/out/alert/scratch/config/ibus/bus: No such file or directory
+  | 10:18:27 === means notification: a desktop notification of the application
+  | 10:18:27 started /tmp/vt017-bin/vt017-proto, process 94318, environment [('GSK_RENDERER', 'cairo'), ('VT017_FIXED', '1'), ('VT017_MEANS', 'notification')]
+  | 10:18:28 the window is in the tree after 0.5 s
+  | 10:18:36 ok: the text field is in the tree
+  | 10:18:36 ok: the text field holds the text
+  | 10:18:40 key pressed by the host: tab
+  | 10:18:42 Tab to Save: focus on toggle button 'File'; Orca said ['tab', 'File', 'combo box', 'Note 1.', 'opens popup']
+  | 10:18:44 key pressed by the host: tab
+  | 10:18:46 Tab to Save: focus on check box 'Append to the file'; Orca said ['tab', 'Append to the file', 'check box not checked.']
+  | 10:18:48 key pressed by the host: tab
+  | 10:18:50 Tab to Save: focus on button 'Save'; Orca said ['tab', 'Save', 'button.']
+  | 10:18:55 key pressed by the host: spc
+  | 10:19:07 ok: the file was saved
+  | 10:19:07 focus after Save: button 'Save'
+  | 10:19:07 event: xfce4-notifyd: object:property-change:widget source=frame '' detail1=0 any_data='0'
+  | 10:19:07 event: xfce4-notifyd: object:property-change:accessible-parent source=frame '' detail1=0 any_data='[application | xfce4-notifyd]'
+  | 10:19:07 event: xfce4-notifyd: object:children-changed:add source=application 'xfce4-notifyd' detail1=0 any_data='[frame | ]'
+  | 10:19:07 event: xfce4-notifyd: window:create source=frame '' detail1=0 any_data=''
+  | 10:19:07 event: xfce4-notifyd: object:property-change:widget source=filler '' detail1=0 any_data='0'
+  | 10:19:07 event: xfce4-notifyd: object:property-change:accessible-role source=filler '' detail1=0 any_data='0'
+  | 10:19:07 event: xfce4-notifyd: object:property-change:widget source=icon '' detail1=0 any_data='0'
+  | 10:19:07 event: xfce4-notifyd: object:property-change:widget source=label 'Saved 35 bytes to note-1.txt' detail1=0 any_data='0'
+  | 10:19:07 event: xfce4-notifyd: object:property-change:widget source=label '' detail1=0 any_data='0'
+  | 10:19:07 event: xfce4-notifyd: object:property-change:widget source=progress bar '' detail1=0 any_data='0'
+  | 10:19:07 event: xfce4-notifyd: object:state-changed:showing source=label 'Saved 35 bytes to note-1.txt' detail1=0 any_data='0'
+  | 10:19:07 event: xfce4-notifyd: object:state-changed:showing source=filler '' detail1=0 any_data='0'
+  | 10:19:07 event: xfce4-notifyd: object:state-changed:showing source=frame '' detail1=0 any_data='0'
+  | 10:19:07 event: xfce4-notifyd: object:children-changed:remove source=application 'xfce4-notifyd' detail1=0 any_data='[frame | ]'
+  | 10:19:07 Orca said: ['space', 'Notification Saved 35 bytes to note-1.txt ']
+  | 10:19:07 summary: means notification: events 20; the message spoken: YES
+  | 10:19:07 the program ended with status -15
+  | 10:19:07 message of the program: vt017-proto: sets: promises "stdio rpath wpath cpath unix prot_exec flock proc" later "stdio rpath wpath cpath" paths [("/etc/fonts/fonts.conf", "r"), ("/etc/fonts/conf.d", "r"), ("/etc/fonts/conf.avail", "r"), ("/usr/X11R6/lib", "r"), ("/usr/local/share/themes", "r"), ("/usr/local/share/fonts", "r"), ("/usr/local/lib/gtk-4.0/4.0.0/immodules", "r"), ("/usr/local/li
+  | 10:19:07 message of the program: (process:94318): Gtk-WARNING **: 10:18:27.526: Locale not supported by C library.
+  | 10:19:07 message of the program: 	Using the fallback 'C' locale.
+  | 10:19:07 message of the program: (vt017-proto:94318): IBUS-WARNING **: 10:18:27.606: Failed to mkdir /home/tester/.rig/out/notification/scratch/config/ibus/bus: No such file or directory
+  | 10:19:11 the program ended with status -15
+  | 10:19:12 orca ended with status 0
+--- result-2
+  | listening
+  | 1797934529.69	vt017-proto	object:state-changed:showing	source=frame 'VT-017 prototype' detail1=0 any_data='0'
+  | 1797934529.69	vt017-proto	object:children-changed:add	source=frame 'VT-017 prototype' detail1=1 any_data='[panel | ]'
+  | 1797934529.72	None	object:children-changed:add	source=desktop frame 'main' detail1=16 any_data='[application | vt017-proto]'
+  | 1797934538.14	vt017-proto	object:text-changed:delete	source=text 'Text' detail1=0 any_data=''
+  | 1797934538.16	vt017-proto	object:text-changed:insert	source=text 'Text' detail1=0 any_data='Note from the test: café 日本語'
+  | 1797934541.94	vt017-proto	object:children-changed:add	source=combo box 'File' detail1=0 any_data='[toggle button | File]'
+  | 1797934545.94	vt017-proto	object:children-changed:add	source=panel '' detail1=2 any_data='[check box | Append to the file]'
+  | 1797934549.94	vt017-proto	object:children-changed:add	source=panel '' detail1=0 any_data='[button | Save]'
+  | 1797934556.98	vt017-proto	object:children-changed:add	source=panel '' detail1=4 any_data='[status bar | Ready]'
+  | 1797934556.98	vt017-proto	object:property-change:accessible-name	source=status bar 'Saved 35 bytes to note-1.txt' detail1=0 any_data='Saved 35 bytes to note-1.txt'
+  | 1797934569.78	None	object:children-changed:remove	source=desktop frame 'main' detail1=16 any_data='[DEAD]'
+  | 1797934573.94	vt017-proto	object:state-changed:showing	source=frame 'VT-017 prototype' detail1=0 any_data='0'
+  | 1797934573.95	vt017-proto	object:children-changed:add	source=frame 'VT-017 prototype' detail1=1 any_data='[panel | ]'
+  | 1797934573.97	None	object:children-changed:add	source=desktop frame 'main' detail1=16 any_data='[application | vt017-proto]'
+  | 1797934582.45	vt017-proto	object:text-changed:delete	source=text 'Text' detail1=0 any_data=''
+  | 1797934582.45	vt017-proto	object:text-changed:insert	source=text 'Text' detail1=0 any_data='Note from the test: café 日本語'
+  | 1797934586.95	vt017-proto	object:children-changed:add	source=combo box 'File' detail1=0 any_data='[toggle button | File]'
+  | 1797934590.95	vt017-proto	object:children-changed:add	source=panel '' detail1=2 any_data='[check box | Append to the file]'
+  | 1797934594.95	vt017-proto	object:children-changed:add	source=panel '' detail1=0 any_data='[button | Save]'
+  | 1797934601.99	vt017-proto	object:announcement	source=status bar 'Ready' detail1=1 any_data='Saved 35 bytes to note-1.txt'
+  | 1797934614.33	None	object:children-changed:remove	source=desktop frame 'main' detail1=16 any_data='[DEAD]'
+  | 1797934618.49	vt017-proto	object:state-changed:showing	source=frame 'VT-017 prototype' detail1=0 any_data='0'
+  | 1797934618.49	vt017-proto	object:children-changed:add	source=frame 'VT-017 prototype' detail1=1 any_data='[panel | ]'
+  | 1797934618.51	None	object:children-changed:add	source=desktop frame 'main' detail1=16 any_data='[application | vt017-proto]'
+  | 1797934627.01	vt017-proto	object:text-changed:delete	source=text 'Text' detail1=0 any_data=''
+  | 1797934627.01	vt017-proto	object:text-changed:insert	source=text 'Text' detail1=0 any_data='Note from the test: café 日本語'
+  | 1797934630.97	vt017-proto	object:children-changed:add	source=combo box 'File' detail1=0 any_data='[toggle button | File]'
+  | 1797934634.97	vt017-proto	object:children-changed:add	source=panel '' detail1=2 any_data='[check box | Append to the file]'
+  | 1797934638.97	vt017-proto	object:children-changed:add	source=panel '' detail1=0 any_data='[button | Save]'
+  | 1797934646.01	vt017-proto	object:announcement	source=status bar 'Ready' detail1=2 any_data='Saved 35 bytes to note-1.txt'
+  | 1797934658.91	None	object:children-changed:remove	source=desktop frame 'main' detail1=16 any_data='[DEAD]'
+  | 1797934663.07	vt017-proto	object:state-changed:showing	source=frame 'VT-017 prototype' detail1=0 any_data='0'
+  | 1797934663.07	vt017-proto	object:children-changed:add	source=frame 'VT-017 prototype' detail1=1 any_data='[panel | ]'
+  | 1797934663.07	None	object:children-changed:add	source=desktop frame 'main' detail1=16 any_data='[application | vt017-proto]'
+  | 1797934671.63	vt017-proto	object:text-changed:delete	source=text 'Text' detail1=0 any_data=''
+  | 1797934671.63	vt017-proto	object:text-changed:insert	source=text 'Text' detail1=0 any_data='Note from the test: café 日本語'
+  | 1797934675.97	vt017-proto	object:children-changed:add	source=combo box 'File' detail1=0 any_data='[toggle button | File]'
+  | 1797934679.97	vt017-proto	object:children-changed:add	source=panel '' detail1=2 any_data='[check box | Append to the file]'
+  | 1797934683.97	vt017-proto	object:children-changed:add	source=panel '' detail1=0 any_data='[button | Save]'
+  | 1797934691.01	vt017-proto	object:children-changed:add	source=panel '' detail1=4 any_data='[alert | Ready]'
+  | 1797934691.01	vt017-proto	object:property-change:accessible-name	source=alert 'Saved 35 bytes to note-1.txt' detail1=0 any_data='Saved 35 bytes to note-1.txt'
+  | 1797934703.49	None	object:children-changed:remove	source=desktop frame 'main' detail1=16 any_data='[DEAD]'
+  | 1797934707.67	vt017-proto	object:state-changed:showing	source=frame 'VT-017 prototype' detail1=0 any_data='0'
+  | 1797934707.67	vt017-proto	object:children-changed:add	source=frame 'VT-017 prototype' detail1=1 any_data='[panel | ]'
+  | 1797934707.69	None	object:children-changed:add	source=desktop frame 'main' detail1=16 any_data='[application | vt017-proto]'
+  | 1797934716.15	vt017-proto	object:text-changed:delete	source=text 'Text' detail1=0 any_data=''
+  | 1797934716.15	vt017-proto	object:text-changed:insert	source=text 'Text' detail1=0 any_data='Note from the test: café 日本語'
+  | 1797934719.99	vt017-proto	object:children-changed:add	source=combo box 'File' detail1=0 any_data='[toggle button | File]'
+  | 1797934723.99	vt017-proto	object:children-changed:add	source=panel '' detail1=2 any_data='[check box | Append to the file]'
+  | 1797934727.99	vt017-proto	object:children-changed:add	source=panel '' detail1=0 any_data='[button | Save]'
+  | 1797934735.11	xfce4-notifyd	object:property-change:widget	source=frame '' detail1=0 any_data='0'
+  | 1797934735.11	xfce4-notifyd	object:property-change:accessible-parent	source=frame '' detail1=0 any_data='[application | xfce4-notifyd]'
+  | 1797934735.11	xfce4-notifyd	object:children-changed:add	source=application 'xfce4-notifyd' detail1=0 any_data='[frame | ]'
+  | 1797934735.11	xfce4-notifyd	window:create	source=frame '' detail1=0 any_data=''
+  | 1797934735.11	xfce4-notifyd	object:property-change:widget	source=filler '' detail1=0 any_data='0'
+  | 1797934735.11	xfce4-notifyd	object:property-change:accessible-role	source=filler '' detail1=0 any_data='0'
+  | 1797934735.11	xfce4-notifyd	object:property-change:widget	source=filler '' detail1=0 any_data='0'
+  | 1797934735.11	xfce4-notifyd	object:property-change:accessible-role	source=filler '' detail1=0 any_data='0'
+  | 1797934735.11	xfce4-notifyd	object:property-change:widget	source=filler '' detail1=0 any_data='0'
+  | 1797934735.11	xfce4-notifyd	object:property-change:accessible-role	source=filler '' detail1=0 any_data='0'
+  | 1797934735.11	xfce4-notifyd	object:property-change:widget	source=filler '' detail1=0 any_data='0'
+  | 1797934735.11	xfce4-notifyd	object:property-change:accessible-role	source=filler '' detail1=0 any_data='0'
+  | 1797934735.12	xfce4-notifyd	object:property-change:widget	source=filler '' detail1=0 any_data='0'
+  | 1797934735.12	xfce4-notifyd	object:property-change:accessible-role	source=filler '' detail1=0 any_data='0'
+  | 1797934735.12	xfce4-notifyd	object:property-change:widget	source=icon '' detail1=0 any_data='0'
+  | 1797934735.12	xfce4-notifyd	object:property-change:widget	source=label 'Saved 35 bytes to note-1.txt' detail1=0 any_data='0'
+  | 1797934735.12	xfce4-notifyd	object:property-change:widget	source=label '' detail1=0 any_data='0'
+  | 1797934735.12	xfce4-notifyd	object:property-change:widget	source=filler '' detail1=0 any_data='0'
+  | 1797934735.12	xfce4-notifyd	object:property-change:accessible-role	source=filler '' detail1=0 any_data='0'
+  | 1797934735.12	xfce4-notifyd	object:property-change:widget	source=progress bar '' detail1=0 any_data='0'
+  | 1797934745.34	xfce4-notifyd	object:state-changed:showing	source=label 'Saved 35 bytes to note-1.txt' detail1=0 any_data='0'
+  | 1797934745.34	xfce4-notifyd	object:state-changed:showing	source=filler '' detail1=0 any_data='0'
+  | 1797934745.34	xfce4-notifyd	object:state-changed:showing	source=filler '' detail1=0 any_data='0'
+  | 1797934745.34	xfce4-notifyd	object:state-changed:showing	source=filler '' detail1=0 any_data='0'
+  | 1797934745.34	xfce4-notifyd	object:state-changed:showing	source=frame '' detail1=0 any_data='0'
+  | 1797934745.34	xfce4-notifyd	object:children-changed:remove	source=application 'xfce4-notifyd' detail1=0 any_data='[frame | ]'
+  | 1797934745.34	xfce4-notifyd	object:children-changed:remove	source=frame '' detail1=0 any_data='[filler | ]'
+  | 1797934745.34	xfce4-notifyd	object:children-changed:remove	source=filler '' detail1=0 any_data='[filler | ]'
+  | 1797934745.34	xfce4-notifyd	object:children-changed:remove	source=filler '' detail1=0 any_data='[filler | ]'
+  | 1797934745.34	xfce4-notifyd	object:children-changed:remove	source=filler '' detail1=0 any_data='[icon | ]'
+  | 1797934745.34	?	object:property-change:widget	(unreadable: Error)
+  | 1797934745.34	?	object:property-change:widget	(unreadable: Error)
+  | 1797934745.34	xfce4-notifyd	object:children-changed:remove	source=filler '' detail1=0 any_data='[filler | ]'
+  | 1797934745.34	xfce4-notifyd	object:children-changed:remove	source=filler '' detail1=0 any_data='[label | Saved 35 bytes to note-1.txt]'
+  | 1797934745.34	?	object:property-change:widget	(unreadable: Error)
+  | 1797934745.34	xfce4-notifyd	object:children-changed:remove	source=filler '' detail1=0 any_data='[label | ]'
+  | 1797934745.34	?	object:property-change:widget	(unreadable: Error)
+  | 1797934745.34	xfce4-notifyd	object:children-changed:remove	source=filler '' detail1=0 any_data='[filler | ]'
+  | 1797934745.34	xfce4-notifyd	object:children-changed:remove	source=filler '' detail1=0 any_data='[progress bar | ]'
+  | 1797934745.34	?	object:property-change:widget	(unreadable: Error)
+  | 1797934745.34	?	object:property-change:widget	(unreadable: Error)
+  | 1797934745.34	?	object:property-change:widget	(unreadable: Error)
+  | 1797934745.34	?	object:property-change:widget	(unreadable: Error)
+  | 1797934745.34	xfce4-notifyd	object:children-changed:remove	source=filler '' detail1=0 any_data='[filler | ]'
+  | 1797934745.35	?	object:property-change:widget	(unreadable: Error)
+  | 1797934745.35	?	object:property-change:widget	(unreadable: Error)
+  | 1797934745.35	?	object:property-change:widget	(unreadable: Error)
+  | 1797934747.98	None	object:children-changed:remove	source=desktop frame 'main' detail1=16 any_data='[DEAD]'
+--- result-4
+  | (orca:19681): dbind-WARNING **: 10:15:29.667: AT-SPI: Error in GetItems, sender=:1.23, error=Object does not exist at path “/org/a11y/atspi/cache”
+--- result-6
+  | python: /usr/local/bin/python3; mode a5; program trial; environment VT017_FIXED=1 GSK_RENDERER=cairo
+  | program: /tmp/vt017-bin/vt017-proto 965c81b8a5556e84df0f9f22e97f42a18db725810fa50461fe1d680c9ba7f351
+  | t-vt017.py status 0
+
+=== vt017-g-a5-free-1
+--- result-1
+  | 10:20:30 settings of Orca: dconf below /org/gnome/orca/: ''; files of the user: ls: /home/tester/.local/share/orca: No such file or directory
+  | 10:20:31 orca --version: Orca version 50.2, AT-SPI2 version: 2.60.6
+  | 10:20:31 the debug file of Orca is the terminal /dev/ttyp0
+  | 10:20:31 started orca, process 88981
+  | 10:20:32 ok: the log of Orca has speech output
+  | 10:20:37 ok: the listener listens
+  | 10:20:37 === means label: the label with the role of a status, its text changed
+  | 10:20:37 started /tmp/vt017-bin/vt017-proto, process 28929, environment [('GSK_RENDERER', 'cairo'), ('VT017_MEANS', 'label'), ('VT017_ONLY', 'none')]
+  | 10:20:40 the window is in the tree after 3.1 s
+  | 10:20:48 ok: the text field is in the tree
+  | 10:20:48 grabFocus without confinement, text field: raised Error: atspi_error:  (1)
+  | 10:20:48 grabFocus without confinement, check box: raised Error: atspi_error:  (1)
+  | 10:20:48 grabFocus without confinement, button Save: raised Error: atspi_error:  (1)
+  | 10:20:48 ok: the text field holds the text
+  | 10:20:53 key pressed by the host: tab
+  | 10:20:55 Tab to Save: focus on toggle button 'File'; Orca said ['tab', 'File', 'combo box', 'Note 1.', 'opens popup']
+  | 10:20:57 key pressed by the host: tab
+  | 10:20:59 Tab to Save: focus on check box 'Append to the file'; Orca said ['tab', 'Append to the file', 'check box not checked.']
+  | 10:21:01 key pressed by the host: tab
+  | 10:21:03 Tab to Save: focus on button 'Save'; Orca said ['tab', 'Save', 'button.']
+  | 10:21:08 key pressed by the host: spc
+  | 10:21:20 ok: the file was saved
+  | 10:21:20 focus after Save: button 'Save'
+  | 10:21:20 event: vt017-proto: object:children-changed:add source=panel '' detail1=4 any_data='[status bar | Ready]'
+  | 10:21:20 event: vt017-proto: object:property-change:accessible-name source=status bar 'Saved 35 bytes to note-1.txt' detail1=0 any_data='Saved 35 bytes to note-1.txt'
+  | 10:21:20 Orca said: ['space']
+  | 10:21:20 summary: means label: events 2; the message spoken: NO
+  | 10:21:20 the program ended with status -15
+  | 10:21:24 === means medium: the announce call, medium priority
+  | 10:21:24 started /tmp/vt017-bin/vt017-proto, process 46015, environment [('GSK_RENDERER', 'cairo'), ('VT017_MEANS', 'medium'), ('VT017_ONLY', 'none')]
+  | 10:21:25 the window is in the tree after 0.5 s
+  | 10:21:33 ok: the text field is in the tree
+  | 10:21:33 ok: the text field holds the text
+  | 10:21:38 key pressed by the host: tab
+  | 10:21:40 Tab to Save: focus on toggle button 'File'; Orca said ['tab', 'File', 'combo box', 'Note 1.', 'opens popup']
+  | 10:21:42 key pressed by the host: tab
+  | 10:21:44 Tab to Save: focus on check box 'Append to the file'; Orca said ['tab', 'Append to the file', 'check box not checked.']
+  | 10:21:47 key pressed by the host: tab
+  | 10:21:49 Tab to Save: focus on button 'Save'; Orca said ['tab', 'Save', 'button.']
+  | 10:21:55 key pressed by the host: spc
+  | 10:22:07 ok: the file was saved
+  | 10:22:07 focus after Save: button 'Save'
+  | 10:22:07 event: vt017-proto: object:announcement source=status bar 'Ready' detail1=1 any_data='Saved 35 bytes to note-1.txt'
+  | 10:22:07 Orca said: ['space', 'Saved 35 bytes to note-1.txt']
+  | 10:22:07 summary: means medium: events 1; the message spoken: YES
+  | 10:22:07 the program ended with status -15
+  | 10:22:12 === means high: the announce call, high priority
+  | 10:22:12 started /tmp/vt017-bin/vt017-proto, process 84345, environment [('GSK_RENDERER', 'cairo'), ('VT017_MEANS', 'high'), ('VT017_ONLY', 'none')]
+  | 10:22:12 the window is in the tree after 0.5 s
+  | 10:22:20 ok: the text field is in the tree
+  | 10:22:20 ok: the text field holds the text
+  | 10:22:25 key pressed by the host: tab
+  | 10:22:27 Tab to Save: focus on toggle button 'File'; Orca said ['tab', 'File', 'combo box', 'Note 1.', 'opens popup']
+  | 10:22:29 key pressed by the host: tab
+  | 10:22:31 Tab to Save: focus on check box 'Append to the file'; Orca said ['tab', 'Append to the file', 'check box not checked.']
+  | 10:22:33 key pressed by the host: tab
+  | 10:22:35 Tab to Save: focus on button 'Save'; Orca said ['tab', 'Save', 'button.']
+  | 10:22:40 key pressed by the host: spc
+  | 10:22:52 ok: the file was saved
+  | 10:22:52 focus after Save: button 'Save'
+  | 10:22:52 event: vt017-proto: object:announcement source=status bar 'Ready' detail1=2 any_data='Saved 35 bytes to note-1.txt'
+  | 10:22:52 Orca said: ['space', 'Saved 35 bytes to note-1.txt']
+  | 10:22:52 summary: means high: events 1; the message spoken: YES
+  | 10:22:52 the program ended with status -15
+  | 10:22:56 === means alert: a label with the role of an alert, its text changed
+  | 10:22:56 started /tmp/vt017-bin/vt017-proto, process 23330, environment [('GSK_RENDERER', 'cairo'), ('VT017_MEANS', 'alert'), ('VT017_ONLY', 'none')]
+  | 10:22:57 the window is in the tree after 0.5 s
+  | 10:23:05 ok: the text field is in the tree
+  | 10:23:05 ok: the text field holds the text
+  | 10:23:10 key pressed by the host: tab
+  | 10:23:12 Tab to Save: focus on toggle button 'File'; Orca said ['tab', 'File', 'combo box', 'Note 1.', 'opens popup']
+  | 10:23:14 key pressed by the host: tab
+  | 10:23:16 Tab to Save: focus on check box 'Append to the file'; Orca said ['tab', 'Append to the file', 'check box not checked.']
+  | 10:23:18 key pressed by the host: tab
+  | 10:23:20 Tab to Save: focus on button 'Save'; Orca said ['tab', 'Save', 'button.']
+  | 10:23:25 key pressed by the host: spc
+  | 10:23:37 ok: the file was saved
+  | 10:23:37 focus after Save: button 'Save'
+  | 10:23:37 event: vt017-proto: object:children-changed:add source=panel '' detail1=4 any_data='[alert | Ready]'
+  | 10:23:37 event: vt017-proto: object:property-change:accessible-name source=alert 'Saved 35 bytes to note-1.txt' detail1=0 any_data='Saved 35 bytes to note-1.txt'
+  | 10:23:37 Orca said: ['space']
+  | 10:23:37 summary: means alert: events 2; the message spoken: NO
+  | 10:23:37 the program ended with status -15
+  | 10:23:41 === means notification: a desktop notification of the application
+  | 10:23:41 started /tmp/vt017-bin/vt017-proto, process 15320, environment [('GSK_RENDERER', 'cairo'), ('VT017_MEANS', 'notification'), ('VT017_ONLY', 'none')]
+  | 10:23:41 the window is in the tree after 0.5 s
+  | 10:23:49 ok: the text field is in the tree
+  | 10:23:49 ok: the text field holds the text
+  | 10:23:54 key pressed by the host: tab
+  | 10:23:56 Tab to Save: focus on toggle button 'File'; Orca said ['tab', 'File', 'combo box', 'Note 1.', 'opens popup']
+  | 10:23:58 key pressed by the host: tab
+  | 10:24:00 Tab to Save: focus on check box 'Append to the file'; Orca said ['tab', 'Append to the file', 'check box not checked.']
+  | 10:24:02 key pressed by the host: tab
+  | 10:24:04 Tab to Save: focus on button 'Save'; Orca said ['tab', 'Save', 'button.']
+  | 10:24:09 key pressed by the host: spc
+  | 10:24:21 ok: the file was saved
+  | 10:24:21 focus after Save: button 'Save'
+  | 10:24:21 event: xfce4-notifyd: object:property-change:widget source=frame '' detail1=0 any_data='0'
+  | 10:24:21 event: xfce4-notifyd: object:property-change:accessible-parent source=frame '' detail1=0 any_data='[application | xfce4-notifyd]'
+  | 10:24:21 event: xfce4-notifyd: object:children-changed:add source=application 'xfce4-notifyd' detail1=0 any_data='[frame | ]'
+  | 10:24:21 event: xfce4-notifyd: window:create source=frame '' detail1=0 any_data=''
+  | 10:24:21 event: xfce4-notifyd: object:property-change:widget source=filler '' detail1=0 any_data='0'
+  | 10:24:21 event: xfce4-notifyd: object:property-change:accessible-role source=filler '' detail1=0 any_data='0'
+  | 10:24:21 event: xfce4-notifyd: object:property-change:widget source=icon '' detail1=0 any_data='0'
+  | 10:24:21 event: xfce4-notifyd: object:property-change:widget source=label 'Saved 35 bytes to note-1.txt' detail1=0 any_data='0'
+  | 10:24:21 event: xfce4-notifyd: object:property-change:widget source=label '' detail1=0 any_data='0'
+  | 10:24:21 event: xfce4-notifyd: object:property-change:widget source=progress bar '' detail1=0 any_data='0'
+  | 10:24:21 event: xfce4-notifyd: object:state-changed:showing source=label 'Saved 35 bytes to note-1.txt' detail1=0 any_data='0'
+  | 10:24:21 event: xfce4-notifyd: object:state-changed:showing source=filler '' detail1=0 any_data='0'
+  | 10:24:21 event: xfce4-notifyd: object:state-changed:showing source=frame '' detail1=0 any_data='0'
+  | 10:24:21 event: xfce4-notifyd: object:children-changed:remove source=application 'xfce4-notifyd' detail1=0 any_data='[frame | ]'
+  | 10:24:21 Orca said: ['space', 'Notification Saved 35 bytes to note-1.txt ']
+  | 10:24:21 summary: means notification: events 20; the message spoken: YES
+  | 10:24:21 the program ended with status -15
+  | 10:24:25 the program ended with status -15
+  | 10:24:26 orca ended with status 0
+--- result-2
+  | listening
+  | 1797934840.45	vt017-proto	object:state-changed:showing	source=frame 'VT-017 prototype' detail1=0 any_data='0'
+  | 1797934840.46	vt017-proto	object:children-changed:add	source=frame 'VT-017 prototype' detail1=1 any_data='[panel | ]'
+  | 1797934840.46	None	object:children-changed:add	source=desktop frame 'main' detail1=16 any_data='[application | vt017-proto]'
+  | 1797934848.82	vt017-proto	object:text-changed:delete	source=text 'Text' detail1=0 any_data=''
+  | 1797934848.82	vt017-proto	object:text-changed:insert	source=text 'Text' detail1=0 any_data='Note from the test: café 日本語'
+  | 1797934853.18	vt017-proto	object:children-changed:add	source=combo box 'File' detail1=0 any_data='[toggle button | File]'
+  | 1797934857.18	vt017-proto	object:children-changed:add	source=panel '' detail1=2 any_data='[check box | Append to the file]'
+  | 1797934861.18	vt017-proto	object:children-changed:add	source=panel '' detail1=0 any_data='[button | Save]'
+  | 1797934868.22	vt017-proto	object:children-changed:add	source=panel '' detail1=4 any_data='[status bar | Ready]'
+  | 1797934868.22	vt017-proto	object:property-change:accessible-name	source=status bar 'Saved 35 bytes to note-1.txt' detail1=0 any_data='Saved 35 bytes to note-1.txt'
+  | 1797934880.64	None	object:children-changed:remove	source=desktop frame 'main' detail1=16 any_data='[DEAD]'
+  | 1797934884.80	vt017-proto	object:state-changed:showing	source=frame 'VT-017 prototype' detail1=0 any_data='0'
+  | 1797934884.82	vt017-proto	object:children-changed:add	source=frame 'VT-017 prototype' detail1=1 any_data='[panel | ]'
+  | 1797934884.82	None	object:children-changed:add	source=desktop frame 'main' detail1=16 any_data='[application | vt017-proto]'
+  | 1797934893.30	vt017-proto	object:text-changed:delete	source=text 'Text' detail1=0 any_data=''
+  | 1797934893.30	vt017-proto	object:text-changed:insert	source=text 'Text' detail1=0 any_data='Note from the test: café 日本語'
+  | 1797934897.20	vt017-proto	object:children-changed:add	source=combo box 'File' detail1=0 any_data='[toggle button | File]'
+  | 1797934901.20	vt017-proto	object:children-changed:add	source=panel '' detail1=2 any_data='[check box | Append to the file]'
+  | 1797934907.20	vt017-proto	object:children-changed:add	source=panel '' detail1=0 any_data='[button | Save]'
+  | 1797934914.84	vt017-proto	object:announcement	source=status bar 'Ready' detail1=1 any_data='Saved 35 bytes to note-1.txt'
+  | 1797934927.37	None	object:children-changed:remove	source=desktop frame 'main' detail1=16 any_data='[DEAD]'
+  | 1797934932.44	vt017-proto	object:state-changed:showing	source=frame 'VT-017 prototype' detail1=0 any_data='0'
+  | 1797934932.44	vt017-proto	object:children-changed:add	source=frame 'VT-017 prototype' detail1=1 any_data='[panel | ]'
+  | 1797934932.46	None	object:children-changed:add	source=desktop frame 'main' detail1=16 any_data='[application | vt017-proto]'
+  | 1797934940.90	vt017-proto	object:text-changed:delete	source=text 'Text' detail1=0 any_data=''
+  | 1797934940.90	vt017-proto	object:text-changed:insert	source=text 'Text' detail1=0 any_data='Note from the test: café 日本語'
+  | 1797934945.28	vt017-proto	object:children-changed:add	source=combo box 'File' detail1=0 any_data='[toggle button | File]'
+  | 1797934949.28	vt017-proto	object:children-changed:add	source=panel '' detail1=2 any_data='[check box | Append to the file]'
+  | 1797934953.28	vt017-proto	object:children-changed:add	source=panel '' detail1=0 any_data='[button | Save]'
+  | 1797934960.32	vt017-proto	object:announcement	source=status bar 'Ready' detail1=2 any_data='Saved 35 bytes to note-1.txt'
+  | 1797934972.74	None	object:children-changed:remove	source=desktop frame 'main' detail1=16 any_data='[DEAD]'
+  | 1797934976.94	vt017-proto	object:state-changed:showing	source=frame 'VT-017 prototype' detail1=0 any_data='0'
+  | 1797934976.94	vt017-proto	object:children-changed:add	source=frame 'VT-017 prototype' detail1=1 any_data='[panel | ]'
+  | 1797934976.96	None	object:children-changed:add	source=desktop frame 'main' detail1=16 any_data='[application | vt017-proto]'
+  | 1797934985.46	vt017-proto	object:text-changed:delete	source=text 'Text' detail1=0 any_data=''
+  | 1797934985.46	vt017-proto	object:text-changed:insert	source=text 'Text' detail1=0 any_data='Note from the test: café 日本語'
+  | 1797934989.28	vt017-proto	object:children-changed:add	source=combo box 'File' detail1=0 any_data='[toggle button | File]'
+  | 1797934993.28	vt017-proto	object:children-changed:add	source=panel '' detail1=2 any_data='[check box | Append to the file]'
+  | 1797934997.28	vt017-proto	object:children-changed:add	source=panel '' detail1=0 any_data='[button | Save]'
+  | 1797935004.32	vt017-proto	object:children-changed:add	source=panel '' detail1=4 any_data='[alert | Ready]'
+  | 1797935004.32	vt017-proto	object:property-change:accessible-name	source=alert 'Saved 35 bytes to note-1.txt' detail1=0 any_data='Saved 35 bytes to note-1.txt'
+  | 1797935017.34	None	object:children-changed:remove	source=desktop frame 'main' detail1=16 any_data='[DEAD]'
+  | 1797935021.54	vt017-proto	object:state-changed:showing	source=frame 'VT-017 prototype' detail1=0 any_data='0'
+  | 1797935021.54	vt017-proto	object:children-changed:add	source=frame 'VT-017 prototype' detail1=1 any_data='[panel | ]'
+  | 1797935021.56	None	object:children-changed:add	source=desktop frame 'main' detail1=16 any_data='[application | vt017-proto]'
+  | 1797935030.02	vt017-proto	object:text-changed:delete	source=text 'Text' detail1=0 any_data=''
+  | 1797935030.02	vt017-proto	object:text-changed:insert	source=text 'Text' detail1=0 any_data='Note from the test: café 日本語'
+  | 1797935034.30	vt017-proto	object:children-changed:add	source=combo box 'File' detail1=0 any_data='[toggle button | File]'
+  | 1797935038.30	vt017-proto	object:children-changed:add	source=panel '' detail1=2 any_data='[check box | Append to the file]'
+  | 1797935042.30	vt017-proto	object:children-changed:add	source=panel '' detail1=0 any_data='[button | Save]'
+  | 1797935049.44	xfce4-notifyd	object:property-change:widget	source=frame '' detail1=0 any_data='0'
+  | 1797935049.44	xfce4-notifyd	object:property-change:accessible-parent	source=frame '' detail1=0 any_data='[application | xfce4-notifyd]'
+  | 1797935049.44	xfce4-notifyd	object:children-changed:add	source=application 'xfce4-notifyd' detail1=0 any_data='[frame | ]'
+  | 1797935049.44	xfce4-notifyd	window:create	source=frame '' detail1=0 any_data=''
+  | 1797935049.44	xfce4-notifyd	object:property-change:widget	source=filler '' detail1=0 any_data='0'
+  | 1797935049.44	xfce4-notifyd	object:property-change:accessible-role	source=filler '' detail1=0 any_data='0'
+  | 1797935049.44	xfce4-notifyd	object:property-change:widget	source=filler '' detail1=0 any_data='0'
+  | 1797935049.44	xfce4-notifyd	object:property-change:accessible-role	source=filler '' detail1=0 any_data='0'
+  | 1797935049.44	xfce4-notifyd	object:property-change:widget	source=filler '' detail1=0 any_data='0'
+  | 1797935049.44	xfce4-notifyd	object:property-change:accessible-role	source=filler '' detail1=0 any_data='0'
+  | 1797935049.44	xfce4-notifyd	object:property-change:widget	source=filler '' detail1=0 any_data='0'
+  | 1797935049.45	xfce4-notifyd	object:property-change:accessible-role	source=filler '' detail1=0 any_data='0'
+  | 1797935049.45	xfce4-notifyd	object:property-change:widget	source=filler '' detail1=0 any_data='0'
+  | 1797935049.45	xfce4-notifyd	object:property-change:accessible-role	source=filler '' detail1=0 any_data='0'
+  | 1797935049.45	xfce4-notifyd	object:property-change:widget	source=icon '' detail1=0 any_data='0'
+  | 1797935049.45	xfce4-notifyd	object:property-change:widget	source=label 'Saved 35 bytes to note-1.txt' detail1=0 any_data='0'
+  | 1797935049.45	xfce4-notifyd	object:property-change:widget	source=label '' detail1=0 any_data='0'
+  | 1797935049.45	xfce4-notifyd	object:property-change:widget	source=filler '' detail1=0 any_data='0'
+  | 1797935049.45	xfce4-notifyd	object:property-change:accessible-role	source=filler '' detail1=0 any_data='0'
+  | 1797935049.45	xfce4-notifyd	object:property-change:widget	source=progress bar '' detail1=0 any_data='0'
+  | 1797935059.67	xfce4-notifyd	object:state-changed:showing	source=label 'Saved 35 bytes to note-1.txt' detail1=0 any_data='0'
+  | 1797935059.67	xfce4-notifyd	object:state-changed:showing	source=filler '' detail1=0 any_data='0'
+  | 1797935059.67	xfce4-notifyd	object:state-changed:showing	source=filler '' detail1=0 any_data='0'
+  | 1797935059.67	xfce4-notifyd	object:state-changed:showing	source=filler '' detail1=0 any_data='0'
+  | 1797935059.67	xfce4-notifyd	object:state-changed:showing	source=frame '' detail1=0 any_data='0'
+  | 1797935059.67	xfce4-notifyd	object:children-changed:remove	source=application 'xfce4-notifyd' detail1=0 any_data='[frame | ]'
+  | 1797935059.67	xfce4-notifyd	object:children-changed:remove	source=frame '' detail1=0 any_data='[filler | ]'
+  | 1797935059.67	xfce4-notifyd	object:children-changed:remove	source=filler '' detail1=0 any_data='[filler | ]'
+  | 1797935059.67	xfce4-notifyd	object:children-changed:remove	source=filler '' detail1=0 any_data='[filler | ]'
+  | 1797935059.67	xfce4-notifyd	object:children-changed:remove	source=filler '' detail1=0 any_data='[icon | ]'
+  | 1797935059.67	?	object:property-change:widget	(unreadable: Error)
+  | 1797935059.67	?	object:property-change:widget	(unreadable: Error)
+  | 1797935059.67	xfce4-notifyd	object:children-changed:remove	source=filler '' detail1=0 any_data='[filler | ]'
+  | 1797935059.67	xfce4-notifyd	object:children-changed:remove	source=filler '' detail1=0 any_data='[label | Saved 35 bytes to note-1.txt]'
+  | 1797935059.67	?	object:property-change:widget	(unreadable: Error)
+  | 1797935059.67	xfce4-notifyd	object:children-changed:remove	source=filler '' detail1=0 any_data='[label | ]'
+  | 1797935059.67	?	object:property-change:widget	(unreadable: Error)
+  | 1797935059.67	xfce4-notifyd	object:children-changed:remove	source=filler '' detail1=0 any_data='[filler | ]'
+  | 1797935059.67	xfce4-notifyd	object:children-changed:remove	source=filler '' detail1=0 any_data='[progress bar | ]'
+  | 1797935059.68	?	object:property-change:widget	(unreadable: Error)
+  | 1797935059.68	?	object:property-change:widget	(unreadable: Error)
+  | 1797935059.68	?	object:property-change:widget	(unreadable: Error)
+  | 1797935059.68	?	object:property-change:widget	(unreadable: Error)
+  | 1797935059.68	xfce4-notifyd	object:children-changed:remove	source=filler '' detail1=0 any_data='[filler | ]'
+  | 1797935059.68	?	object:property-change:widget	(unreadable: Error)
+  | 1797935059.68	?	object:property-change:widget	(unreadable: Error)
+  | 1797935059.68	?	object:property-change:widget	(unreadable: Error)
+  | 1797935061.92	None	object:children-changed:remove	source=desktop frame 'main' detail1=16 any_data='[DEAD]'
+--- result-6
+  | python: /usr/local/bin/python3; mode a5; program trial; environment VT017_ONLY=none GSK_RENDERER=cairo
+  | program: /tmp/vt017-bin/vt017-proto 965c81b8a5556e84df0f9f22e97f42a18db725810fa50461fe1d680c9ba7f351
+  | t-vt017.py status 0
+

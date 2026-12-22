@@ -29,7 +29,7 @@ WRK=/usr/ports/pobj/vt017-proto-0.1.0
 PKG=/usr/ports/packages/amd64/all/vt017-proto-0.1.0.tgz
 CRATES=http://10.0.2.100/vt-017/crates-io/
 case $MODE in
-build | unsafe) echo "mode: $MODE" ;;
+build | unsafe | staff) echo "mode: $MODE" ;;
 *) echo "unknown mode"; echo "=== guest-port end 2"; exit 2 ;;
 esac
 
@@ -63,6 +63,14 @@ su -c pbuild tester -c 'ulimit -d; ulimit -n'
 step setup
 mkdir -p /usr/ports/mystuff/x11
 tar -xf /tmp/rig-port.tar -C /usr/ports/mystuff/x11 || { echo "=== guest-port end 1"; exit 1; }
+if [ "$MODE" = staff ]; then
+	# H-003-05 14.4 item 4: the build of the program as tester in the class
+	# staff as it is. No privilege separation, so that "make build" of the
+	# port runs as tester with the command and the environment of the module;
+	# tester owns the directories that the framework writes.
+	printf '%s\n' "PROGRESS_METER=No" "SITE_OPENBSD=" >/etc/mk.conf
+	for d in distfiles pobj packages plist; do mkdir -p /usr/ports/$d; chown -R tester /usr/ports/$d; done
+else
 printf '%s\n' "PORTS_PRIVSEP=Yes" "PROGRESS_METER=No" "SITE_OPENBSD=" >/etc/mk.conf
 cat >/etc/doas.conf <<-'EOF'
 permit nopass keepenv tester as _pbuild
@@ -71,6 +79,7 @@ permit nopass setenv { TRUSTED_PKG_PATH } tester as root cmd /usr/sbin/pkg_add
 permit nopass tester as root cmd /usr/sbin/pkg_delete
 EOF
 (cd $PORT && make fix-permissions) || { echo "=== guest-port end 1"; exit 1; }
+fi
 echo "what the framework reports, as tester:"
 su tester -c "cd $PORT && make show='PORTS_PRIVSEP FETCH_USER BUILD_USER DISTDIR WRKOBJDIR PACKAGE_REPOSITORY MODCARGO_TARGET_DIR'"
 echo "SHA-256 of /etc/pf.conf: $(sha256 -q /etc/pf.conf)"
@@ -133,6 +142,29 @@ if [ "$MODE" = build ]; then
 		echo "libraries of the program (ldd):"
 		ldd $WRK/build-*/target/release/vt017-proto 2>&1 | sed 's/^/  | /'
 	fi
+elif [ "$MODE" = staff ]; then
+	echo "the login class of tester: $(userinfo tester | grep '^class')"
+	echo "limits of tester (data size in KB, soft and hard): $(su tester -c 'ulimit -d; ulimit -Hd' | tr '\n' ' ')"
+	for target in fetch checksum extract configure; do
+		step "$target"
+		tmake "$target" || { fail=1; break; }
+	done
+	echo "the command of the target build (make -n build):"
+	su tester -c "cd $PORT && make -n build" | tr -s ' \t' ' ' | grep -E 'cargo|CARGO|RUSTFLAGS' | cut -c1-900 | head -n 5 | sed 's/^/  | /'
+	step build
+	: >/tmp/rig-sample.txt
+	( while :; do ps -axww -o pid,vsz,dsiz,rss,args | sed -n 's/^ *\([0-9]*\) *\([0-9]*\) *\([0-9]*\) *\([0-9]*\) .*--crate-name \([a-z0-9_-]*\) .*/\1 \2 \3 \4 \5/p' >>/tmp/rig-sample.txt; sleep 2; done ) &
+	sampler=$!
+	tmake build >/tmp/rig-build.txt 2>&1
+	st=$?
+	kill $sampler 2>/dev/null; wait $sampler 2>/dev/null
+	echo "make build as tester in the class staff: status $st"
+	echo "lines of the output that name an error or memory:"
+	grep -n -i -E 'error|memory|alloc|SIG|Compiling gtk4 |make: |\*\*\*' /tmp/rig-build.txt | cut -c1-300 | head -n 40 | sed 's/^/  | /'
+	echo "the last lines of the output:"
+	tail -n 25 /tmp/rig-build.txt | cut -c1-300 | sed 's/^/  | /'
+	echo "the highest data size of each crate, the six highest (pid, vsz KB, data size KB, rss KB, crate):"
+	sort -k3,3nr /tmp/rig-sample.txt | awk '!seen[$5]++' | head -n 6 | sed 's/^/  | /'
 else
 	# B-3: a line of unsafe code that a trial adds. The sources are extracted by
 	# the framework; the line is appended as the build account; the build must

@@ -3,7 +3,7 @@
 
 usage: python3 -I -B validation/vt-017/70-evidence.py NAME RUN [RUN ...]
 
-NAME is one of: a1 a2 a34 i1 i2 t1 r1 s1 s5 b6. The runs are the names of the directories in the
+NAME is one of: a1 a2 a34 a5 s7 s5-error i1 i2 t1 r1 s1 s5 b6. The runs are the names of the directories in the
 work area (runs/RUN), in the order in which they are to appear. For each run the
 evidence holds the files of its results that the test wrote (the log of the test and
 the text that the runner printed), without the status files. Nothing of the host is
@@ -23,6 +23,9 @@ TITLES = {
     "r1": "Row R-1: start and rest of the program on the display without acceleration",
     "s1": "Row S-1: the search for the sets of unveil(2) and pledge(2)",
     "s5": "Row S-5: the probes of the fixed design",
+    "a5": "Row A-5 (trial program): each means of the message of Save with the focus unmoved; confined with the sets of the package, and the last run without confinement",
+    "s7": "Row S-7 (trial program, the sets of the package and variants): a service that starts, or starts again, after the second call of pledge(2)",
+    "s5-error": "Row S-5, one more variant (trial program): the probe network with the promise error in the set",
     "a2": "Row A-2: the focus through every control by the keyboard with Orca running (the final package)",
     "a34": "Rows A-4 and A-3: the message of the status line after Save and of the announce call after Clear (the final package); the last run is the comparison without confinement and is no result",
     "i1": "Row I-1: hiragana and kanji with IBus and anthy (the final package)",
@@ -42,6 +45,8 @@ def results(run):
             text = f.read()
         if text.strip() in ("0", "1", ""):
             continue            # the status file of the job
+        if "\0" in text:
+            continue            # a binary file (a ktrace record) stays in the work area
         out.append((n, text))
     return out
 

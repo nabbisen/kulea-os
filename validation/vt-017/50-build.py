@@ -10,6 +10,9 @@ usage: python3 -I -B validation/vt-017/50-build.py vt017-b MODE
                    package of the port, then the checks of the framework
                    (B-2, B-4)
            unsafe  extract, a line of unsafe code added to the source, build (B-3)
+           staff   without privilege separation: make build of the port as
+                   tester in the login class staff; the output is kept, whether
+                   it passes or fails
 
 What the service of the rig offers for the run (40-port.py): the distribution
 file vt-017/distfiles/vt017-proto-0.1.0.tar.gz and the crates below
@@ -44,7 +47,7 @@ import rig  # noqa: E402  (procedure files of the rig, imported unchanged)
 import transfer  # noqa: E402
 
 ROOT_PASSWORD = "rig-root-password"     # test account, as in install.conf
-MODES = ("build", "unsafe")
+MODES = ("build", "unsafe", "staff")
 PORT = os.path.join(HERE, "port", "vt017-proto")
 ESCAPE = re.compile(r"\x1b\[[0-9;=?]*[A-Za-z]")
 CONTROL = re.compile(r"[\x00-\x08\x0b-\x1f\x7f]")

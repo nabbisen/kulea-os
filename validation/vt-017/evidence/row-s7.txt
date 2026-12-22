@@ -1,0 +1,373 @@
+Row S-7 (trial program, the sets of the package and variants): a service that starts, or starts again, after the second call of pledge(2)
+
+=== vt017-g-s7-orca-1
+--- result-3
+  | vt017-proto: sets: promises "stdio rpath wpath cpath unix prot_exec flock proc" later "stdio rpath wpath cpath" paths [("/etc/fonts/fonts.conf", "r"), ("/etc/fonts/conf.d", "r"), ("/etc/fonts/conf.avail", "r"), ("/usr/X11R6/lib", "r"), ("/usr/local/share/themes", "r"), ("/usr/local/share/fonts", "r"), ("/usr/local/lib/gtk-4.0/4.0.0/immodules", "r"), ("/usr/local/lib/libibus-1.0.so.4.5", "r"), ("/u
+  | (process:48356): Gtk-WARNING **: 10:27:09.712: Locale not supported by C library.
+  | 	Using the fallback 'C' locale.
+  | (vt017-proto:48356): IBUS-WARNING **: 10:27:09.863: Failed to mkdir /home/tester/.rig/out/scratch/config/ibus/bus: No such file or directory
+--- result-4
+  | 10:27:09 started /tmp/vt017-bin/vt017-proto, process 48356, environment [('GSK_RENDERER', 'cairo'), ('VT017_FIXED', '1')]
+  | 10:27:10 the window is in the tree after 0.6 s
+  | 10:27:20 ok: the text field is in the tree
+  | 10:27:20 the program after the window and the second call: runs
+  | 10:27:20 orca --version: Orca version 50.2, AT-SPI2 version: 2.60.6
+  | 10:27:20 the debug file of Orca is the terminal /dev/ttyp0
+  | 10:27:20 started orca, process 9000
+  | 10:27:21 ok: the log of Orca has speech output
+  | 10:27:36 the program after Orca was started: runs
+  | 10:27:38 key pressed by the host: tab
+  | 10:27:43 Tab: focus on toggle button 'File'; Orca said ['tab', 'VT-017 prototype', 'File', 'combo box', 'Note 1.', 'opens popup']
+  | 10:27:45 key pressed by the host: tab
+  | 10:27:50 Tab: focus on check box 'Append to the file'; Orca said ['tab', 'Append to the file', 'check box not checked.']
+  | 10:27:50 all speech of Orca: ['Screen reader on.', 'tab', 'VT-017 prototype', 'File', 'combo box', 'Note 1.', 'opens popup', 'tab', 'Append to the file', 'check box not checked.']
+  | 10:27:50 the program after two presses of Tab with Orca: runs
+  | 10:27:50 summary: orca: the program lives: YES; the service works for it afterwards: YES
+  | 10:27:50 message of the program: vt017-proto: sets: promises "stdio rpath wpath cpath unix prot_exec flock proc" later "stdio rpath wpath cpath" paths [("/etc/fonts/fonts.conf", "r"), ("/etc/fonts/conf.d", "r"), ("/etc/fonts/conf.avail", "r"), ("/usr/X11R6/lib", "r"), ("/usr/local/share/themes", "r"), ("/usr/local/share/fonts", "r"), ("/usr/local/lib/gtk-4.0/4.0.0/immodules", "r"), ("/usr/local/li
+  | 10:27:50 message of the program: (process:48356): Gtk-WARNING **: 10:27:09.712: Locale not supported by C library.
+  | 10:27:50 message of the program: 	Using the fallback 'C' locale.
+  | 10:27:50 message of the program: (vt017-proto:48356): IBUS-WARNING **: 10:27:09.863: Failed to mkdir /home/tester/.rig/out/scratch/config/ibus/bus: No such file or directory
+  | 10:27:50 the program ended with status -15
+  | 10:27:51 ktrace, the last sockets of the program: 48356 vt017-proto STRU struct sockaddr { AF_UNIX, "/tmp/run/user/1000/wayland-0" }
+  | 10:27:51 ktrace, the last sockets of the program: 48356 vt017-proto STRU struct sockaddr { AF_UNIX, "/tmp/.X11-unix/X0" }
+  | 10:27:51 ktrace, the last sockets of the program: 48356 vt017-proto STRU struct sockaddr { AF_UNIX, "/tmp/.X11-unix/X0" }
+  | 10:27:51 ktrace, the last sockets of the program: 48356 vt017-proto STRU struct sockaddr { AF_UNIX, "" }
+  | 10:27:51 ktrace, the last sockets of the program: 48356 vt017-proto STRU struct sockaddr { AF_UNIX, "/tmp/dbus-4HKDdilY0u" }
+  | 10:27:51 ktrace, the last sockets of the program: 48356 vt017-proto STRU struct sockaddr { AF_UNIX, "/tmp/run/user/1000/at-spi/bus_0" }
+  | 10:27:51 the program ended with status -15
+  | 10:27:51 orca ended with status 0
+--- result-6
+  | python: /usr/local/bin/python3; mode s7; program trial; environment VT017_FIXED=1 GSK_RENDERER=cairo VT017_SERVICE=orca
+  | program: /tmp/vt017-bin/vt017-proto 965c81b8a5556e84df0f9f22e97f42a18db725810fa50461fe1d680c9ba7f351
+  | t-vt017.py status 0
+
+=== vt017-g-s7-ibus-1
+--- result-2
+  | vt017-proto: sets: promises "stdio rpath wpath cpath unix prot_exec flock proc" later "stdio rpath wpath cpath" paths [("/etc/fonts/fonts.conf", "r"), ("/etc/fonts/conf.d", "r"), ("/etc/fonts/conf.avail", "r"), ("/usr/X11R6/lib", "r"), ("/usr/local/share/themes", "r"), ("/usr/local/share/fonts", "r"), ("/usr/local/lib/gtk-4.0/4.0.0/immodules", "r"), ("/usr/local/lib/libibus-1.0.so.4.5", "r"), ("/u
+  | (process:19464): Gtk-WARNING **: 10:29:29.223: Locale not supported by C library.
+  | 	Using the fallback 'C' locale.
+--- result-3
+  | 10:29:17 stop fcitx5: none
+  | 10:29:17 input mode of anthy (0: hiragana): 0
+  | 10:29:25 ibus-daemon: 98024
+  | 10:29:25 ok: ibus answers
+  | 10:29:29 ibus engine anthy: anthy
+  | 10:29:29 started /tmp/vt017-bin/vt017-proto, process 19464, environment [('GSK_RENDERER', 'cairo'), ('GTK_IM_MODULE', 'ibus'), ('VT017_FIXED', '1'), ('XDG_CONFIG_HOME', '/home/tester/.config'), ('XMODIFIERS', '@im=ibus')]
+  | 10:29:29 the window is in the tree after 0.6 s
+  | 10:29:39 ok: the text field is in the tree
+  | 10:29:39 the program after the window and the second call: runs
+  | 10:29:43 text typed by the host: nihongo
+  | 10:29:48 key pressed by the host: spc
+  | 10:29:53 key pressed by the host: ret
+  | 10:29:57 before the restart: the text field holds '日本語'
+  | 10:29:57 ok: the input method works before the restart
+  | 10:30:01 stop ibus-daemon: none
+  | 10:30:01 the program after ibus-daemon was stopped: runs
+  | 10:30:12 start ibus-daemon again: 85772 anthy
+  | 10:30:17 the program after ibus-daemon was started again: ended with status -6
+  | 10:30:17 summary: ibus: the program lives: NO; the service works for it afterwards: NO
+  | 10:30:17 message of the program: vt017-proto: sets: promises "stdio rpath wpath cpath unix prot_exec flock proc" later "stdio rpath wpath cpath" paths [("/etc/fonts/fonts.conf", "r"), ("/etc/fonts/conf.d", "r"), ("/etc/fonts/conf.avail", "r"), ("/usr/X11R6/lib", "r"), ("/usr/local/share/themes", "r"), ("/usr/local/share/fonts", "r"), ("/usr/local/lib/gtk-4.0/4.0.0/immodules", "r"), ("/usr/local/li
+  | 10:30:17 message of the program: (process:19464): Gtk-WARNING **: 10:29:29.223: Locale not supported by C library.
+  | 10:30:17 message of the program: 	Using the fallback 'C' locale.
+  | 10:30:17 the program ended with status -6
+  | 10:30:18 ktrace: 19464 vt017-proto PLDG kill, "proc", errno 1 Operation not permitted
+  | 10:30:18 ktrace: 19464 vt017-proto PSIG SIGABRT SIG_DFL
+  | 10:30:18 ktrace, the last sockets of the program: 19464 vt017-proto STRU struct sockaddr { AF_UNIX, "/tmp/.X11-unix/X0" }
+  | 10:30:18 ktrace, the last sockets of the program: 19464 vt017-proto STRU struct sockaddr { AF_UNIX, "/tmp/.X11-unix/X0" }
+  | 10:30:18 ktrace, the last sockets of the program: 19464 vt017-proto STRU struct sockaddr { AF_UNIX, "" }
+  | 10:30:18 ktrace, the last sockets of the program: 19464 vt017-proto STRU struct sockaddr { AF_UNIX, "/tmp/dbus-JIIZOKecYX" }
+  | 10:30:18 ktrace, the last sockets of the program: 19464 vt017-proto STRU struct sockaddr { AF_UNIX, "/tmp/run/user/1000/at-spi/bus_0" }
+  | 10:30:18 ktrace, the last sockets of the program: 19464 vt017-proto STRU struct sockaddr { AF_UNIX, "/tmp/dbus-qNbm2Wm4" }
+  | 10:30:18 the program ended with status -6
+  | 10:30:18 orca ended with status None
+--- result-5
+  | python: /usr/local/bin/python3; mode s7; program trial; environment VT017_FIXED=1 GSK_RENDERER=cairo VT017_SERVICE=ibus GTK_IM_MODULE=ibus XMODIFIERS=@im=ibus XDG_CONFIG_HOME=/home/tester/.config
+  | program: /tmp/vt017-bin/vt017-proto 965c81b8a5556e84df0f9f22e97f42a18db725810fa50461fe1d680c9ba7f351
+  | t-vt017.py status 0
+
+=== vt017-g-s7-ibus-proc-1
+--- result-2
+  | vt017-proto: sets: promises "stdio rpath wpath cpath unix prot_exec flock proc" later "stdio rpath wpath cpath proc" paths [("/etc/fonts/fonts.conf", "r"), ("/etc/fonts/conf.d", "r"), ("/etc/fonts/conf.avail", "r"), ("/usr/X11R6/lib", "r"), ("/usr/local/share/themes", "r"), ("/usr/local/share/fonts", "r"), ("/usr/local/lib/gtk-4.0/4.0.0/immodules", "r"), ("/usr/local/lib/libibus-1.0.so.4.5", "r"),
+  | (process:12115): Gtk-WARNING **: 10:34:41.259: Locale not supported by C library.
+  | 	Using the fallback 'C' locale.
+--- result-3
+  | 10:34:29 stop fcitx5: none
+  | 10:34:29 input mode of anthy (0: hiragana): 0
+  | 10:34:37 ibus-daemon: 96324
+  | 10:34:37 ok: ibus answers
+  | 10:34:41 ibus engine anthy: anthy
+  | 10:34:41 started /tmp/vt017-bin/vt017-proto, process 12115, environment [('GSK_RENDERER', 'cairo'), ('GTK_IM_MODULE', 'ibus'), ('VT017_FIXED', '1'), ('VT017_PROMISES2', 'stdio rpath wpath cpath proc'), ('XDG_CONFIG_HOME', '/home/tester/.config'), ('XMODIFIERS', '@im=ibus')]
+  | 10:34:41 the window is in the tree after 0.6 s
+  | 10:34:51 ok: the text field is in the tree
+  | 10:34:51 the program after the window and the second call: runs
+  | 10:34:54 text typed by the host: nihongo
+  | 10:34:59 key pressed by the host: spc
+  | 10:35:04 key pressed by the host: ret
+  | 10:35:08 before the restart: the text field holds '日本語'
+  | 10:35:08 ok: the input method works before the restart
+  | 10:35:12 stop ibus-daemon: none
+  | 10:35:12 the program after ibus-daemon was stopped: runs
+  | 10:35:23 start ibus-daemon again: 1012 anthy
+  | 10:35:28 the program after ibus-daemon was started again: ended with status -6
+  | 10:35:28 summary: ibus: the program lives: NO; the service works for it afterwards: NO
+  | 10:35:28 message of the program: vt017-proto: sets: promises "stdio rpath wpath cpath unix prot_exec flock proc" later "stdio rpath wpath cpath proc" paths [("/etc/fonts/fonts.conf", "r"), ("/etc/fonts/conf.d", "r"), ("/etc/fonts/conf.avail", "r"), ("/usr/X11R6/lib", "r"), ("/usr/local/share/themes", "r"), ("/usr/local/share/fonts", "r"), ("/usr/local/lib/gtk-4.0/4.0.0/immodules", "r"), ("/usr/loc
+  | 10:35:28 message of the program: (process:12115): Gtk-WARNING **: 10:34:41.259: Locale not supported by C library.
+  | 10:35:28 message of the program: 	Using the fallback 'C' locale.
+  | 10:35:28 the program ended with status -6
+  | 10:35:29 ktrace: 12115 vt017-proto PLDG socket, "inet", errno 1 Operation not permitted
+  | 10:35:29 ktrace: 12115 vt017-proto PSIG SIGABRT SIG_DFL
+  | 10:35:29 ktrace, the last sockets of the program: 12115 vt017-proto STRU struct sockaddr { AF_UNIX, "/tmp/.X11-unix/X0" }
+  | 10:35:29 ktrace, the last sockets of the program: 12115 vt017-proto STRU struct sockaddr { AF_UNIX, "/tmp/.X11-unix/X0" }
+  | 10:35:29 ktrace, the last sockets of the program: 12115 vt017-proto STRU struct sockaddr { AF_UNIX, "" }
+  | 10:35:29 ktrace, the last sockets of the program: 12115 vt017-proto STRU struct sockaddr { AF_UNIX, "/tmp/dbus-U6aTYbL87r" }
+  | 10:35:29 ktrace, the last sockets of the program: 12115 vt017-proto STRU struct sockaddr { AF_UNIX, "/tmp/run/user/1000/at-spi/bus_0" }
+  | 10:35:29 ktrace, the last sockets of the program: 12115 vt017-proto STRU struct sockaddr { AF_UNIX, "/tmp/dbus-70brDa3w" }
+  | 10:35:29 the program ended with status -6
+  | 10:35:29 orca ended with status None
+--- result-5
+  | python: /usr/local/bin/python3; mode s7; program trial; environment VT017_FIXED=1 GSK_RENDERER=cairo VT017_SERVICE=ibus GTK_IM_MODULE=ibus XMODIFIERS=@im=ibus XDG_CONFIG_HOME=/home/tester/.config VT017_PROMISES2=stdio,rpath,wpath,cpath,proc
+  | program: /tmp/vt017-bin/vt017-proto 965c81b8a5556e84df0f9f22e97f42a18db725810fa50461fe1d680c9ba7f351
+  | t-vt017.py status 0
+
+=== vt017-g-s7-ibus-unix-1
+--- result-2
+  | vt017-proto: sets: promises "stdio rpath wpath cpath unix prot_exec flock proc" later "stdio rpath wpath cpath proc unix" paths [("/etc/fonts/fonts.conf", "r"), ("/etc/fonts/conf.d", "r"), ("/etc/fonts/conf.avail", "r"), ("/usr/X11R6/lib", "r"), ("/usr/local/share/themes", "r"), ("/usr/local/share/fonts", "r"), ("/usr/local/lib/gtk-4.0/4.0.0/immodules", "r"), ("/usr/local/lib/libibus-1.0.so.4.5", 
+  | (process:75034): Gtk-WARNING **: 10:37:00.205: Locale not supported by C library.
+  | 	Using the fallback 'C' locale.
+  | (vt017-proto:75034): IBUS-WARNING **: 10:37:34.509: Unable to connect to ibus: Could not connect: No such file or directory
+--- result-3
+  | 10:36:48 stop fcitx5: none
+  | 10:36:48 input mode of anthy (0: hiragana): 0
+  | 10:36:56 ibus-daemon: 87265
+  | 10:36:56 ok: ibus answers
+  | 10:37:00 ibus engine anthy: anthy
+  | 10:37:00 started /tmp/vt017-bin/vt017-proto, process 75034, environment [('GSK_RENDERER', 'cairo'), ('GTK_IM_MODULE', 'ibus'), ('VT017_FIXED', '1'), ('VT017_PROMISES2', 'stdio rpath wpath cpath proc unix'), ('XDG_CONFIG_HOME', '/home/tester/.config'), ('XMODIFIERS', '@im=ibus')]
+  | 10:37:00 the window is in the tree after 0.6 s
+  | 10:37:10 ok: the text field is in the tree
+  | 10:37:10 the program after the window and the second call: runs
+  | 10:37:17 text typed by the host: nihongo
+  | 10:37:22 key pressed by the host: spc
+  | 10:37:26 key pressed by the host: ret
+  | 10:37:30 before the restart: the text field holds '日本語'
+  | 10:37:30 ok: the input method works before the restart
+  | 10:37:34 stop ibus-daemon: none
+  | 10:37:34 the program after ibus-daemon was stopped: runs
+  | 10:37:44 start ibus-daemon again: 93484 anthy
+  | 10:37:49 the program after ibus-daemon was started again: runs
+  | 10:37:53 text typed by the host: nihongo
+  | 10:37:58 key pressed by the host: spc
+  | 10:38:04 key pressed by the host: ret
+  | 10:38:08 after the restart: the text field holds ''
+  | 10:38:08 the program after the input of the second conversion: runs
+  | 10:38:08 summary: ibus: the program lives: YES; the service works for it afterwards: NO
+  | 10:38:08 message of the program: vt017-proto: sets: promises "stdio rpath wpath cpath unix prot_exec flock proc" later "stdio rpath wpath cpath proc unix" paths [("/etc/fonts/fonts.conf", "r"), ("/etc/fonts/conf.d", "r"), ("/etc/fonts/conf.avail", "r"), ("/usr/X11R6/lib", "r"), ("/usr/local/share/themes", "r"), ("/usr/local/share/fonts", "r"), ("/usr/local/lib/gtk-4.0/4.0.0/immodules", "r"), ("/us
+  | 10:38:08 message of the program: (process:75034): Gtk-WARNING **: 10:37:00.205: Locale not supported by C library.
+  | 10:38:08 message of the program: 	Using the fallback 'C' locale.
+  | 10:38:08 message of the program: (vt017-proto:75034): IBUS-WARNING **: 10:37:34.509: Unable to connect to ibus: Could not connect: No such file or directory
+  | 10:38:08 the program ended with status -15
+  | 10:38:09 ktrace, the last sockets of the program: 75034 vt017-proto STRU struct sockaddr { AF_UNIX, "/tmp/.X11-unix/X0" }
+  | 10:38:09 ktrace, the last sockets of the program: 75034 vt017-proto STRU struct sockaddr { AF_UNIX, "" }
+  | 10:38:09 ktrace, the last sockets of the program: 75034 vt017-proto STRU struct sockaddr { AF_UNIX, "/tmp/dbus-gjJY9ZbCPW" }
+  | 10:38:09 ktrace, the last sockets of the program: 75034 vt017-proto STRU struct sockaddr { AF_UNIX, "/tmp/run/user/1000/at-spi/bus_0" }
+  | 10:38:09 ktrace, the last sockets of the program: 75034 vt017-proto STRU struct sockaddr { AF_UNIX, "/tmp/dbus-y8PieTlQ" }
+  | 10:38:09 ktrace, the last sockets of the program: 75034 vt017-proto STRU struct sockaddr { AF_UNIX, "/tmp/dbus-fvV7kUTw" }
+  | 10:38:09 the program ended with status -15
+  | 10:38:09 orca ended with status None
+--- result-5
+  | python: /usr/local/bin/python3; mode s7; program trial; environment VT017_FIXED=1 GSK_RENDERER=cairo VT017_SERVICE=ibus GTK_IM_MODULE=ibus XMODIFIERS=@im=ibus XDG_CONFIG_HOME=/home/tester/.config VT017_PROMISES2=stdio,rpath,wpath,cpath,proc,unix
+  | program: /tmp/vt017-bin/vt017-proto 965c81b8a5556e84df0f9f22e97f42a18db725810fa50461fe1d680c9ba7f351
+  | t-vt017.py status 0
+
+=== vt017-g-s7-ibus-tmp-1
+--- result-2
+  | vt017-proto: sets: promises "stdio rpath wpath cpath unix prot_exec flock proc" later "stdio rpath wpath cpath proc unix" paths [("/etc/fonts/fonts.conf", "r"), ("/etc/fonts/conf.d", "r"), ("/etc/fonts/conf.avail", "r"), ("/usr/X11R6/lib", "r"), ("/usr/local/share/themes", "r"), ("/usr/local/share/fonts", "r"), ("/usr/local/lib/gtk-4.0/4.0.0/immodules", "r"), ("/usr/local/lib/libibus-1.0.so.4.5", 
+  | (process:67450): Gtk-WARNING **: 10:39:43.814: Locale not supported by C library.
+  | 	Using the fallback 'C' locale.
+--- result-3
+  | 10:39:31 stop fcitx5: none
+  | 10:39:32 input mode of anthy (0: hiragana): 0
+  | 10:39:40 ibus-daemon: 99277
+  | 10:39:40 ok: ibus answers
+  | 10:39:43 ibus engine anthy: anthy
+  | 10:39:43 started /tmp/vt017-bin/vt017-proto, process 67450, environment [('GSK_RENDERER', 'cairo'), ('GTK_IM_MODULE', 'ibus'), ('VT017_FIXED', '1'), ('VT017_PATHS', '/tmp:rw'), ('VT017_PROMISES2', 'stdio rpath wpath cpath proc unix'), ('XDG_CONFIG_HOME', '/home/tester/.config'), ('XMODIFIERS', '@im=ibus')]
+  | 10:39:44 the window is in the tree after 0.6 s
+  | 10:39:54 ok: the text field is in the tree
+  | 10:39:54 the program after the window and the second call: runs
+  | 10:39:58 text typed by the host: nihongo
+  | 10:40:04 key pressed by the host: spc
+  | 10:40:09 key pressed by the host: ret
+  | 10:40:13 before the restart: the text field holds '日本語'
+  | 10:40:13 ok: the input method works before the restart
+  | 10:40:17 stop ibus-daemon: none
+  | 10:40:17 the program after ibus-daemon was stopped: runs
+  | 10:40:27 start ibus-daemon again: 31354 anthy
+  | 10:40:32 the program after ibus-daemon was started again: runs
+  | 10:40:36 text typed by the host: nihongo
+  | 10:40:42 key pressed by the host: spc
+  | 10:40:47 key pressed by the host: ret
+  | 10:40:51 after the restart: the text field holds '日本語'
+  | 10:40:51 the program after the input of the second conversion: runs
+  | 10:40:51 summary: ibus: the program lives: YES; the service works for it afterwards: YES
+  | 10:40:51 message of the program: vt017-proto: sets: promises "stdio rpath wpath cpath unix prot_exec flock proc" later "stdio rpath wpath cpath proc unix" paths [("/etc/fonts/fonts.conf", "r"), ("/etc/fonts/conf.d", "r"), ("/etc/fonts/conf.avail", "r"), ("/usr/X11R6/lib", "r"), ("/usr/local/share/themes", "r"), ("/usr/local/share/fonts", "r"), ("/usr/local/lib/gtk-4.0/4.0.0/immodules", "r"), ("/us
+  | 10:40:51 message of the program: (process:67450): Gtk-WARNING **: 10:39:43.814: Locale not supported by C library.
+  | 10:40:51 message of the program: 	Using the fallback 'C' locale.
+  | 10:40:51 the program ended with status -15
+  | 10:40:52 ktrace, the last sockets of the program: 67450 vt017-proto STRU struct sockaddr { AF_UNIX, "/tmp/.X11-unix/X0" }
+  | 10:40:52 ktrace, the last sockets of the program: 67450 vt017-proto STRU struct sockaddr { AF_UNIX, "" }
+  | 10:40:52 ktrace, the last sockets of the program: 67450 vt017-proto STRU struct sockaddr { AF_UNIX, "/tmp/dbus-ULWO2itJDu" }
+  | 10:40:52 ktrace, the last sockets of the program: 67450 vt017-proto STRU struct sockaddr { AF_UNIX, "/tmp/run/user/1000/at-spi/bus_0" }
+  | 10:40:52 ktrace, the last sockets of the program: 67450 vt017-proto STRU struct sockaddr { AF_UNIX, "/tmp/dbus-KQXlg8LS" }
+  | 10:40:52 ktrace, the last sockets of the program: 67450 vt017-proto STRU struct sockaddr { AF_UNIX, "/tmp/dbus-7KR87eCk" }
+  | 10:40:52 the program ended with status -15
+  | 10:40:52 orca ended with status None
+--- result-5
+  | python: /usr/local/bin/python3; mode s7; program trial; environment VT017_FIXED=1 GSK_RENDERER=cairo VT017_SERVICE=ibus GTK_IM_MODULE=ibus XMODIFIERS=@im=ibus XDG_CONFIG_HOME=/home/tester/.config VT017_PROMISES2=stdio,rpath,wpath,cpath,proc,unix VT017_PATHS=/tmp:rw
+  | program: /tmp/vt017-bin/vt017-proto 965c81b8a5556e84df0f9f22e97f42a18db725810fa50461fe1d680c9ba7f351
+  | t-vt017.py status 0
+
+=== vt017-g-s7-ibus-dir-1
+--- result-2
+  | vt017-proto: sets: promises "stdio rpath wpath cpath unix prot_exec flock proc" later "stdio rpath wpath cpath proc unix" paths [("/etc/fonts/fonts.conf", "r"), ("/etc/fonts/conf.d", "r"), ("/etc/fonts/conf.avail", "r"), ("/usr/X11R6/lib", "r"), ("/usr/local/share/themes", "r"), ("/usr/local/share/fonts", "r"), ("/usr/local/lib/gtk-4.0/4.0.0/immodules", "r"), ("/usr/local/lib/libibus-1.0.so.4.5", 
+  | (process:12895): Gtk-WARNING **: 10:46:22.810: Locale not supported by C library.
+  | 	Using the fallback 'C' locale.
+--- result-3
+  | 10:46:11 stop fcitx5: none
+  | 10:46:11 input mode of anthy (0: hiragana): 0
+  | 10:46:19 ibus-daemon: 17746
+  | 10:46:19 ok: ibus answers
+  | 10:46:22 ibus engine anthy: anthy
+  | 10:46:22 started /tmp/vt017-bin/vt017-proto, process 12895, environment [('GSK_RENDERER', 'cairo'), ('GTK_IM_MODULE', 'ibus'), ('VT017_FIXED', '1'), ('VT017_PATHS', '/tmp/run/user/1000/ibus-fixed:rw'), ('VT017_PROMISES2', 'stdio rpath wpath cpath proc unix'), ('XDG_CONFIG_HOME', '/home/tester/.config'), ('XMODIFIERS', '@im=ibus')]
+  | 10:46:23 the window is in the tree after 0.6 s
+  | 10:46:34 ok: the text field is in the tree
+  | 10:46:34 the program after the window and the second call: runs
+  | 10:46:38 text typed by the host: nihongo
+  | 10:46:43 key pressed by the host: spc
+  | 10:46:48 key pressed by the host: ret
+  | 10:46:53 before the restart: the text field holds '日本語'
+  | 10:46:53 ok: the input method works before the restart
+  | 10:46:57 stop ibus-daemon: none
+  | 10:46:57 the program after ibus-daemon was stopped: runs
+  | 10:47:07 start ibus-daemon again: 14891 anthy
+  | 10:47:12 the program after ibus-daemon was started again: runs
+  | 10:47:15 text typed by the host: nihongo
+  | 10:47:20 key pressed by the host: spc
+  | 10:47:25 key pressed by the host: ret
+  | 10:47:29 after the restart: the text field holds '日本語'
+  | 10:47:29 the program after the input of the second conversion: runs
+  | 10:47:29 summary: ibus: the program lives: YES; the service works for it afterwards: YES
+  | 10:47:29 message of the program: vt017-proto: sets: promises "stdio rpath wpath cpath unix prot_exec flock proc" later "stdio rpath wpath cpath proc unix" paths [("/etc/fonts/fonts.conf", "r"), ("/etc/fonts/conf.d", "r"), ("/etc/fonts/conf.avail", "r"), ("/usr/X11R6/lib", "r"), ("/usr/local/share/themes", "r"), ("/usr/local/share/fonts", "r"), ("/usr/local/lib/gtk-4.0/4.0.0/immodules", "r"), ("/us
+  | 10:47:29 message of the program: (process:12895): Gtk-WARNING **: 10:46:22.810: Locale not supported by C library.
+  | 10:47:29 message of the program: 	Using the fallback 'C' locale.
+  | 10:47:29 the program ended with status -15
+  | 10:47:30 ktrace, the last sockets of the program: 12895 vt017-proto STRU struct sockaddr { AF_UNIX, "/tmp/.X11-unix/X0" }
+  | 10:47:30 ktrace, the last sockets of the program: 12895 vt017-proto STRU struct sockaddr { AF_UNIX, "" }
+  | 10:47:30 ktrace, the last sockets of the program: 12895 vt017-proto STRU struct sockaddr { AF_UNIX, "/tmp/dbus-NyTh7C9oGI" }
+  | 10:47:30 ktrace, the last sockets of the program: 12895 vt017-proto STRU struct sockaddr { AF_UNIX, "/tmp/run/user/1000/at-spi/bus_0" }
+  | 10:47:30 ktrace, the last sockets of the program: 12895 vt017-proto STRU struct sockaddr { AF_UNIX, "/tmp/run/user/1000/ibus-fixed/dbus-fGa7kI16" }
+  | 10:47:30 ktrace, the last sockets of the program: 12895 vt017-proto STRU struct sockaddr { AF_UNIX, "/tmp/run/user/1000/ibus-fixed/dbus-naCgXoSu" }
+  | 10:47:30 the program ended with status -15
+  | 10:47:30 orca ended with status None
+--- result-5
+  | python: /usr/local/bin/python3; mode s7; program trial; environment VT017_FIXED=1 GSK_RENDERER=cairo VT017_SERVICE=ibus GTK_IM_MODULE=ibus XMODIFIERS=@im=ibus XDG_CONFIG_HOME=/home/tester/.config VT017_PROMISES2=stdio,rpath,wpath,cpath,proc,unix VT017_IBUS_DIR=/tmp/run/user/1000/ibus-fixed VT017_PATHS=/tmp/run/user/1000/ibus-fixed:rw
+  | program: /tmp/vt017-bin/vt017-proto 965c81b8a5556e84df0f9f22e97f42a18db725810fa50461fe1d680c9ba7f351
+  | t-vt017.py status 0
+
+=== vt017-g-s7-fcitx-1
+--- result-2
+  | vt017-proto: sets: promises "stdio rpath wpath cpath unix prot_exec flock proc" later "stdio rpath wpath cpath" paths [("/etc/fonts/fonts.conf", "r"), ("/etc/fonts/conf.d", "r"), ("/etc/fonts/conf.avail", "r"), ("/usr/X11R6/lib", "r"), ("/usr/local/share/themes", "r"), ("/usr/local/share/fonts", "r"), ("/usr/local/lib/gtk-4.0/4.0.0/immodules", "r"), ("/usr/local/lib/libibus-1.0.so.4.5", "r"), ("/u
+  | (process:50166): Gtk-WARNING **: 10:31:50.059: Locale not supported by C library.
+  | 	Using the fallback 'C' locale.
+--- result-3
+  | 10:31:36 stop ibus:
+  | 10:31:39 stop fcitx5: none
+  | 10:31:47 fcitx5 -d: 91938
+  | 10:31:47 fcitx5 output: I2026-12-22 10:31:39.959392 inputmethodmanager.cpp:209] Found 617 input method(s) in addon keyboard | I2026-12-22 10:31:39.975798 addonmanager.cpp:205] Loaded addon kimpanel | I2026-12-22 10:31:39.976285 addonmanager.cpp:205] Loaded addon virtualkeyboard | I2026-12-22 10:31:40.008481 classicui.cpp:64] Created classicui for x11 display::0.0 | I2026-12-22 10:31:40.008596 addo
+  | 10:31:47 fcitx5-remote: 0 |  |  |  | Usage: fcitx5-remote [OPTION] | 	-c		inactivate input method | 	-o		activate input method | 	-r		reload fcitx config | 	-t,-T		switch Active/Inactive | 	-e		Request fcitx to exit | 	-a		print fcitx's dbus address | 	-m <imname>	print corresponding addon name for im | 	-g <group>	set current input method group | 	-q		Get current input method group name | 	-n		Ge
+  | 10:31:49 fcitx5-remote -s anthy:
+  | 10:31:49 started /tmp/vt017-bin/vt017-proto, process 50166, environment [('GSK_RENDERER', 'cairo'), ('GTK_IM_MODULE', 'fcitx'), ('VT017_FIXED', '1'), ('XDG_CONFIG_HOME', '/home/tester/.config'), ('XMODIFIERS', '@im=fcitx')]
+  | 10:31:50 the window is in the tree after 0.6 s
+  | 10:32:00 ok: the text field is in the tree
+  | 10:32:00 the program after the window and the second call: runs
+  | 10:32:02 key pressed by the host: ctrlspc
+  | 10:32:08 text typed by the host: nihongo
+  | 10:32:13 key pressed by the host: spc
+  | 10:32:18 key pressed by the host: ret
+  | 10:32:22 before the restart: the text field holds '日本語'
+  | 10:32:22 ok: the input method works before the restart
+  | 10:32:26 stop fcitx5: none
+  | 10:32:26 the program after fcitx5 was stopped: runs
+  | 10:32:34 start fcitx5 again: 13396 keyboard-us
+  | 10:32:40 the program after fcitx5 was started again: runs
+  | 10:32:41 key pressed by the host: ctrlspc
+  | 10:32:44 fcitx5-remote -n after Ctrl+Space: anthy
+  | 10:32:46 text typed by the host: nihongo
+  | 10:32:50 key pressed by the host: spc
+  | 10:32:54 key pressed by the host: ret
+  | 10:32:58 after the restart: the text field holds '日本語'
+  | 10:32:58 the program after the input of the second conversion: runs
+  | 10:32:58 summary: fcitx: the program lives: YES; the service works for it afterwards: YES
+  | 10:32:58 message of the program: vt017-proto: sets: promises "stdio rpath wpath cpath unix prot_exec flock proc" later "stdio rpath wpath cpath" paths [("/etc/fonts/fonts.conf", "r"), ("/etc/fonts/conf.d", "r"), ("/etc/fonts/conf.avail", "r"), ("/usr/X11R6/lib", "r"), ("/usr/local/share/themes", "r"), ("/usr/local/share/fonts", "r"), ("/usr/local/lib/gtk-4.0/4.0.0/immodules", "r"), ("/usr/local/li
+  | 10:32:58 message of the program: (process:50166): Gtk-WARNING **: 10:31:50.059: Locale not supported by C library.
+  | 10:32:58 message of the program: 	Using the fallback 'C' locale.
+  | 10:32:58 the program ended with status -15
+  | 10:32:59 ktrace, the last sockets of the program: 50166 vt017-proto STRU struct sockaddr { AF_UNIX, "/tmp/.X11-unix/X0" }
+  | 10:32:59 ktrace, the last sockets of the program: 50166 vt017-proto STRU struct sockaddr { AF_UNIX, "/tmp/.X11-unix/X0" }
+  | 10:32:59 ktrace, the last sockets of the program: 50166 vt017-proto STRU struct sockaddr { AF_UNIX, "" }
+  | 10:32:59 ktrace, the last sockets of the program: 50166 vt017-proto STRU struct sockaddr { AF_UNIX, "/tmp/dbus-TB9eVE7ESJ" }
+  | 10:32:59 ktrace, the last sockets of the program: 50166 vt017-proto STRU struct sockaddr { AF_UNIX, "/tmp/run/user/1000/at-spi/bus_0" }
+  | 10:32:59 ktrace, the last sockets of the program: 50166 vt017-proto STRU struct sockaddr { AF_UNIX, "/tmp/dbus-TB9eVE7ESJ" }
+  | 10:32:59 the program ended with status -15
+  | 10:32:59 orca ended with status None
+--- result-5
+  | python: /usr/local/bin/python3; mode s7; program trial; environment VT017_FIXED=1 GSK_RENDERER=cairo VT017_SERVICE=fcitx GTK_IM_MODULE=fcitx XMODIFIERS=@im=fcitx XDG_CONFIG_HOME=/home/tester/.config
+  | program: /tmp/vt017-bin/vt017-proto 965c81b8a5556e84df0f9f22e97f42a18db725810fa50461fe1d680c9ba7f351
+  | t-vt017.py status 0
+
+=== vt017-g-core-1
+--- result-2
+  | vt017-proto: sets: promises "stdio rpath wpath cpath unix prot_exec flock proc" later "stdio rpath wpath cpath" paths [("/etc/fonts/fonts.conf", "r"), ("/etc/fonts/conf.d", "r"), ("/etc/fonts/conf.avail", "r"), ("/usr/X11R6/lib", "r"), ("/usr/local/share/themes", "r"), ("/usr/local/share/fonts", "r"), ("/usr/local/lib/gtk-4.0/4.0.0/immodules", "r"), ("/usr/local/lib/libibus-1.0.so.4.5", "r"), ("/u
+  | (process:37239): Gtk-WARNING **: 11:16:57.283: Locale not supported by C library.
+  | 	Using the fallback 'C' locale.
+--- result-3
+  | 11:16:45 stop fcitx5: none
+  | 11:16:45 input mode of anthy (0: hiragana): 0
+  | 11:16:53 ibus-daemon: 80443
+  | 11:16:53 ok: ibus answers
+  | 11:16:57 ibus engine anthy: anthy
+  | 11:16:57 started /tmp/vt017-bin/vt017-proto, process 37239, environment [('GSK_RENDERER', 'cairo'), ('GTK_IM_MODULE', 'ibus'), ('VT017_FIXED', '1'), ('XDG_CONFIG_HOME', '/home/tester/.config'), ('XMODIFIERS', '@im=ibus')]
+  | 11:16:57 the window is in the tree after 0.6 s
+  | 11:17:07 ok: the text field is in the tree
+  | 11:17:07 the program after the window and the second call: runs
+  | 11:17:12 text typed by the host: nihongo
+  | 11:17:17 key pressed by the host: spc
+  | 11:17:21 key pressed by the host: ret
+  | 11:17:25 before the restart: the text field holds '日本語'
+  | 11:17:25 ok: the input method works before the restart
+  | 11:17:25 ok: the text field holds the test text
+  | 11:17:29 stop ibus-daemon: none
+  | 11:17:29 the program after ibus-daemon was stopped: runs
+  | 11:17:40 start ibus-daemon again: 34879 anthy
+  | 11:17:45 the program after ibus-daemon was started again: ended with status -6
+  | 11:17:50 core file: -rw-------  1 tester  tester  27925664 Dec 22 11:17 ./vt017-proto.core
+  | 11:17:50 core file: the whole test text (UTF-8) occurs 3 times in 27925664 bytes
+  | 11:17:50 core file: its ASCII beginning occurs 3 times in 27925664 bytes
+  | 11:17:50 summary: ibus: the program lives: NO; the service works for it afterwards: NO
+  | 11:17:50 message of the program: vt017-proto: sets: promises "stdio rpath wpath cpath unix prot_exec flock proc" later "stdio rpath wpath cpath" paths [("/etc/fonts/fonts.conf", "r"), ("/etc/fonts/conf.d", "r"), ("/etc/fonts/conf.avail", "r"), ("/usr/X11R6/lib", "r"), ("/usr/local/share/themes", "r"), ("/usr/local/share/fonts", "r"), ("/usr/local/lib/gtk-4.0/4.0.0/immodules", "r"), ("/usr/local/li
+  | 11:17:50 message of the program: (process:37239): Gtk-WARNING **: 11:16:57.283: Locale not supported by C library.
+  | 11:17:50 message of the program: 	Using the fallback 'C' locale.
+  | 11:17:50 the program ended with status -6
+  | 11:17:51 ktrace: 37239 vt017-proto PLDG kill, "proc", errno 1 Operation not permitted
+  | 11:17:51 ktrace: 37239 vt017-proto PSIG SIGABRT SIG_DFL
+  | 11:17:51 ktrace, the last sockets of the program: 37239 vt017-proto STRU struct sockaddr { AF_UNIX, "/tmp/.X11-unix/X0" }
+  | 11:17:51 ktrace, the last sockets of the program: 37239 vt017-proto STRU struct sockaddr { AF_UNIX, "/tmp/.X11-unix/X0" }
+  | 11:17:51 ktrace, the last sockets of the program: 37239 vt017-proto STRU struct sockaddr { AF_UNIX, "" }
+  | 11:17:51 ktrace, the last sockets of the program: 37239 vt017-proto STRU struct sockaddr { AF_UNIX, "/tmp/dbus-mMvFwprOjv" }
+  | 11:17:51 ktrace, the last sockets of the program: 37239 vt017-proto STRU struct sockaddr { AF_UNIX, "/tmp/run/user/1000/at-spi/bus_0" }
+  | 11:17:51 ktrace, the last sockets of the program: 37239 vt017-proto STRU struct sockaddr { AF_UNIX, "/tmp/dbus-8hBRLdUy" }
+  | 11:17:51 the program ended with status -6
+  | 11:17:51 orca ended with status None
+--- result-5
+  | python: /usr/local/bin/python3; mode s7; program trial; environment VT017_FIXED=1 GSK_RENDERER=cairo VT017_SERVICE=ibus GTK_IM_MODULE=ibus XMODIFIERS=@im=ibus XDG_CONFIG_HOME=/home/tester/.config
+  | program: /tmp/vt017-bin/vt017-proto 965c81b8a5556e84df0f9f22e97f42a18db725810fa50461fe1d680c9ba7f351
+  | t-vt017.py status 0
+

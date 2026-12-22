@@ -106,6 +106,20 @@ RUNS = {
     "cost-fonts": ("sets", "trial", "cairo start cost stdio scene=ibus variants=control=;fonts=-/usr/local/share/fonts;fontcache=-/usr/local/share/fonts,-/var/cache/fontconfig", 1500),
     "cost-ibus": ("sets", "trial", "cairo start cost stdio scene=ibus variants=control=;fonts=-/usr/local/share/fonts;themes=-/usr/local/share/themes;icons=+/usr/local/share/icons;locale=+/usr/local/share/locale,+/usr/share/locale;nosocket=-/etc/machine-id", 3000),
     "diag": ("diag", "trial", "VT017_ONLY=none", 300),
+    # A-5 (trials): each means, confined with the sets of the package, and without
+    "a5-conf": ("a5", "trial", "VT017_FIXED=1 GSK_RENDERER=cairo", 1200),
+    "a5-free": ("a5", "trial", "VT017_ONLY=none GSK_RENDERER=cairo", 1200),
+    # S-7 (trials): the sets of the package; a service starts after the second call
+    "s7-orca": ("s7", "trial", "VT017_FIXED=1 GSK_RENDERER=cairo VT017_SERVICE=orca", 900),
+    "s7-ibus": ("s7", "trial", "VT017_FIXED=1 GSK_RENDERER=cairo VT017_SERVICE=ibus GTK_IM_MODULE=ibus XMODIFIERS=@im=ibus XDG_CONFIG_HOME=/home/tester/.config", 900),
+    "s7-fcitx": ("s7", "trial", "VT017_FIXED=1 GSK_RENDERER=cairo VT017_SERVICE=fcitx GTK_IM_MODULE=fcitx XMODIFIERS=@im=fcitx XDG_CONFIG_HOME=/home/tester/.config", 900),
+    "s7-ibus-proc": ("s7", "trial", "VT017_FIXED=1 GSK_RENDERER=cairo VT017_SERVICE=ibus GTK_IM_MODULE=ibus XMODIFIERS=@im=ibus XDG_CONFIG_HOME=/home/tester/.config VT017_PROMISES2=stdio,rpath,wpath,cpath,proc", 900),
+    "s7-ibus-unix": ("s7", "trial", "VT017_FIXED=1 GSK_RENDERER=cairo VT017_SERVICE=ibus GTK_IM_MODULE=ibus XMODIFIERS=@im=ibus XDG_CONFIG_HOME=/home/tester/.config VT017_PROMISES2=stdio,rpath,wpath,cpath,proc,unix", 900),
+    "s7-ibus-tmp": ("s7", "trial", "VT017_FIXED=1 GSK_RENDERER=cairo VT017_SERVICE=ibus GTK_IM_MODULE=ibus XMODIFIERS=@im=ibus XDG_CONFIG_HOME=/home/tester/.config VT017_PROMISES2=stdio,rpath,wpath,cpath,proc,unix VT017_PATHS=/tmp:rw", 900),
+    "s7-ibus-dir": ("s7", "trial", "VT017_FIXED=1 GSK_RENDERER=cairo VT017_SERVICE=ibus GTK_IM_MODULE=ibus XMODIFIERS=@im=ibus XDG_CONFIG_HOME=/home/tester/.config VT017_PROMISES2=stdio,rpath,wpath,cpath,proc,unix VT017_IBUS_DIR=/tmp/run/user/1000/ibus-fixed VT017_PATHS=/tmp/run/user/1000/ibus-fixed:rw", 900),
+    # S-5, the promise "error" (trial)
+    "probe-error": ("probeerror", "trial", "", 600),
+    "meansdiag": ("meansdiag", "trial", "VT017_ONLY=none", 300),
     # S-1: the search for the sets; env = renderer and place
     "sets-default": ("sets", "trial", "default start", 3000),
     "sets-cairo": ("sets", "trial", "cairo start", 3000),

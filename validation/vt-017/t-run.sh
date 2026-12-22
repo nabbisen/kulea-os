@@ -155,6 +155,47 @@ if [ "$MODE" = orcadiag ]; then
 	ls -la "$HOME/.local/share/orca" 2>&1 | head
 	exit 0
 fi
+if [ "$MODE" = meansdiag ]; then
+	# Row A-5: what the documentation in the guest names for a status message, and
+	# the settings of Orca that concern such messages (from the files of the package).
+	gir=$(find /usr/local/share -name 'Gtk-4.0.gir' 2>/dev/null | head -n 1)
+	echo "--- documentation of GTK in the guest: ${gir:-no introspection file}; html: $(find /usr/local/share/doc /usr/local/share/gtk-doc -maxdepth 2 -name '*gtk4*' 2>/dev/null | tr '\n' ' ')"
+	if [ -n "$gir" ]; then
+		grep -n -i -E 'announc|live region|status message|role_(alert|log|status|timer|marquee|notification)' "$gir" | cut -c1-200 | head -n 70
+	fi
+	od=$(find /usr/local/lib/python3* -type d -name orca 2>/dev/null | head -n 1)
+	echo "--- Orca in $od"
+	echo "--- settings (settings.py)"
+	grep -n -i -E 'live|announc|alert|status|notif|presentmessages|messagesaredetailed|verbosity' "$od/settings.py" | head -n 60
+	echo "--- the places of the sources that handle announcements and live regions"
+	grep -rn -i -E 'def .*(announcement|live_region|liveregion|alert|notification)|object:announcement|is_status_bar' "$od" | grep '\.py:' | cut -c1-200 | head -n 80
+	echo "--- gsettings schemas of Orca"
+	gsettings list-schemas 2>/dev/null | grep -i orca | head
+	for s in $(gsettings list-schemas 2>/dev/null | grep -i orca); do gsettings list-recursively "$s" 2>/dev/null | grep -i -E 'live|announc|alert|status|notif|messages'; done | cut -c1-200 | head -n 40
+	echo "--- the documentation of the call and of the roles in the introspection file"
+	for r in 2235,2262 2991,3030 4375,4384 4647,4672 4945,4956 5028,5036; do echo "[lines $r]"; sed -n "${r}p" "$gir" | grep -v -E '<(type|source-position|doc-version)|c:(identifier|type)=|glib:' | cut -c1-200; done
+	echo "--- Orca: the announcement handlers"
+	sed -n '215,232p' "$od/script.py"
+	sed -n '987,1010p' "$od/scripts/default.py"
+	echo "--- Orca: settings of the live region presenter and of its test of an event"
+	grep -n -E 'present_live_regions|PresentLiveRegions|presentLiveRegions|def is_presentable_live_region_event|_politeness|def get_present|default=' "$od/live_region_presenter.py" | cut -c1-180 | head -n 30
+	sed -n '326,436p' "$od/live_region_presenter.py"
+	echo "--- Orca: what a live region and an alert are, and the settings with their defaults"
+	for f in is_live_region is_aria_alert is_alert; do grep -n -A14 "def $f(" "$od/ax_utilities_role.py" | head -n 18; done
+	sed -n '185,200p;540,577p' "$od/live_region_presenter.py"
+	grep -rn -E 'ROLE_ALERT|ROLE_NOTIFICATION|is_alert\(|is_notification\(' "$od/scripts/default.py" "$od/event_manager.py" "$od/script_manager.py" "$od/focus_manager.py" "$od/ax_utilities_event.py" | head
+	grep -rn -E 'def .*showing_changed|def _on_window_created|def _on_children_added' "$od/scripts/default.py" | head
+	echo "--- Orca: what is done with a text change in a status bar, and the role alert"
+	sed -n '1075,1100p' "$od/ax_utilities_event.py"
+	grep -rn -E 'is_alert\(|is_status_bar\(' "$od/scripts/default.py" "$od/script_utilities.py" "$od/focus_manager.py" 2>/dev/null | head
+	echo "--- Orca: the help page on live regions and notifications (text)"
+	for f in howto_live_regions howto_notifications; do sed -n 's/<[^>]*>//g;/^[[:space:]]*$/d;p' /usr/local/share/help/C/orca/$f.page | head -n 30; done
+	echo "--- settings files of Orca in the home directory"
+	ls "$HOME/.local/share/orca" 2>&1 | head
+	echo "--- the help of Orca that names them"
+	grep -rl -i -E 'live region|announcement' /usr/local/share/help/C/orca 2>/dev/null | head
+	exit 0
+fi
 if [ "$MODE" = diag ]; then
 	# Which library calls shmget(2)? Which switches does GTK know?
 	echo "--- environment variables that libcairo, libgdk (in libgtk-4) and libX11 read"
@@ -187,6 +228,25 @@ if [ "$MODE" = diag ]; then
 	GTK_DEBUG=help VT017_ONLY=none timeout 8 "$prog" 2>&1 | grep -v 'Theme parser' | head -30
 	echo "--- the renderer that GTK selects"
 	GSK_DEBUG=renderer VT017_ONLY=none timeout 8 "$prog" 2>&1 | grep -v 'Theme parser' | head -10
+	exit 0
+fi
+if [ "$MODE" = probeerror ]; then
+	# Row S-5, one more variant: the sets of the package with the promise "error"
+	# added, the probe network (the trial build).
+	data=/tmp/vt017-probe-data
+	rm -rf "$data"; mkdir -p "$data" "$out"
+	k=$data/probe.ktrace
+	command="env XDG_DATA_HOME=$data GSK_RENDERER=cairo VT017_FIXED=1 VT017_PROMISES='error stdio rpath wpath cpath unix prot_exec flock proc' $trialbin network"
+	echo "command: $command"
+	rm -f "$HOME"/vt017-proto.core
+	(cd "$HOME" && ktrace -di -f "$k" sh -c "$command") >"$out/stdout" 2>&1
+	echo "exit status of the program: $?"
+	echo "--- what the program printed"
+	grep -a -v 'vt017-proto: sets:' "$out/stdout" | cut -c1-200 | head -n 8
+	grep -a 'vt017-proto: sets:' "$out/stdout" | cut -c1-200
+	echo "--- ktrace: refusals, signals, and the socket calls"
+	kdump -f "$k" | grep -E 'PLDG|PSIG|CALL +socket\(|RET +socket |CALL +connect' | tail -n 8 | cut -c1-160
+	echo "--- core file: $(ls -l "$HOME"/vt017-proto.core 2>&1)"
 	exit 0
 fi
 if [ "$MODE" = probes ]; then

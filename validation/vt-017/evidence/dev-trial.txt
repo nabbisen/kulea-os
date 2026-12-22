@@ -1,23 +1,23 @@
 A development build of the prototype, mode trial (VT-017)
 
-Run vt017-d-dev-51; guest-dev.sh ended with status 0
+Run vt017-d-dev-53; guest-dev.sh ended with status 0
 
   | === guest-dev begin
   | mode: trial
   | mode: trial
-  | start 1797895555
+  | start 1797934114
   |    Compiling vt017-proto v0.1.0 (/home/tester/dev/prototype)
   | warning: constant `RENDERER` is never used
-  |    --> src/core.rs:148:11
+  |    --> src/core.rs:179:11
   |     |
-  | 148 | pub const RENDERER: &str = "cairo";
+  | 179 | pub const RENDERER: &str = "cairo";
   |     |           ^^^^^^^^
   |     |
   |     = note: `#[warn(dead_code)]` (part of `#[warn(unused)]`) on by default
   | warning: `vt017-proto` (bin "vt017-proto") generated 1 warning
-  |     Finished `release` profile [optimized] target(s) in 2.16s
-  | end 1797895557
+  |     Finished `release` profile [optimized] target(s) in 2.50s
+  | end 1797934117
   | cargo status: 0
-  | RIGFILE out 493de36841aa108a184f5c5a89cf228d8923fa991fca2834e15e5c1ad2e30fc8 vt017-proto-trial
+  | RIGFILE out 965c81b8a5556e84df0f9f22e97f42a18db725810fa50461fe1d680c9ba7f351 vt017-proto-trial
   | archive written to /dev/rsd1c
   | === guest-dev end 0

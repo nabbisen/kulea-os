@@ -1,0 +1,25 @@
+Row S-5, one more variant (trial program): the probe network with the promise error in the set
+
+=== vt017-g-probe-error-1
+--- result-3
+  | vt017-proto: sets: promises "error stdio rpath wpath cpath unix prot_exec flock proc" later "stdio rpath wpath cpath" paths [("/etc/fonts/fonts.conf", "r"), ("/etc/fonts/conf.d", "r"), ("/etc/fonts/conf.avail", "r"), ("/usr/X11R6/lib", "r"), ("/usr/local/share/themes", "r"), ("/usr/local/share/fonts", "r"), ("/usr/local/lib/gtk-4.0/4.0.0/immodules", "r"), ("/usr/local/lib/libibus-1.0.so.4.5", "r")
+  | probe Network: refused: Function not implemented (os error 78)
+--- result-4
+  | python: /usr/local/bin/python3; mode probeerror; program trial; environment
+  | program: /tmp/vt017-bin/vt017-proto 965c81b8a5556e84df0f9f22e97f42a18db725810fa50461fe1d680c9ba7f351
+  | command: env XDG_DATA_HOME=/tmp/vt017-probe-data GSK_RENDERER=cairo VT017_FIXED=1 VT017_PROMISES='error stdio rpath wpath cpath unix prot_exec flock proc' /tmp/vt017-bin/vt017-proto network
+  | exit status of the program: 0
+  | --- what the program printed
+  | probe Network: refused: Function not implemented (os error 78)
+  | vt017-proto: sets: promises "error stdio rpath wpath cpath unix prot_exec flock proc" later "stdio rpath wpath cpath" paths [("/etc/fonts/fonts.conf", "r"), ("/etc/fonts/conf.d", "r"), ("/etc/fonts/co
+  | --- ktrace: refusals, signals, and the socket calls
+  |  14325 vt017-proto CALL  connect(10,0x7ba535c67620,31)
+  |  14325 vt017-proto CALL  socket(AF_UNIX,0x8001<SOCK_STREAM|SOCK_CLOEXEC>,0)
+  |  14325 vt017-proto RET   socket 11/0xb
+  |  14325 vt017-proto CALL  connect(11,0x7ba535c67430,106)
+  |  14325 vt017-proto CALL  socket(AF_INET,0x8001<SOCK_STREAM|SOCK_CLOEXEC>,0)
+  |  14325 vt017-proto PLDG  socket, "inet", errno 1 Operation not permitted
+  |  14325 vt017-proto RET   socket -1 errno 78 Function not implemented
+  |  68733 sh       PSIG  SIGCHLD caught handler=0x11ae942f9e0 mask=0x80000<SIGCHLD> status=SIG 0 pid=0 uid=0<"root">
+  | --- core file: ls: /home/tester/vt017-proto.core: No such file or directory
+

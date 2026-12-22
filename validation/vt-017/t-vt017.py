@@ -733,7 +733,9 @@ def debug_text():
         return []
 
 
-SPEECH = re.compile(r"SPEECH OUTPUT: ['\"]?(.*?)['\"]?\s*$")
+# The text only: Orca writes the voice after the text, and a long line was
+# read to its first part only once (the correction of row A-3, 2026-12-22).
+SPEECH = re.compile(r"""SPEECH OUTPUT: (['"])(.*?)\1(?: \{.*)?\s*$""")
 
 
 def speech_lines(since):
@@ -744,7 +746,7 @@ def speech_lines(since):
     for line in lines[since:]:
         if "SPEECH OUTPUT" in line:
             m = SPEECH.search(line)
-            result.append(m.group(1) if m else line)
+            result.append(m.group(2) if m else line)
     return result
 
 
@@ -847,6 +849,193 @@ def a34(outdir, program, env):
     return 0
 
 
+# A listener of its own process, so that events arrive while the test waits.
+LISTENER = r"""
+import sys, time, pyatspi
+out = open(sys.argv[1], "a", buffering=1)
+def on(e):
+    try:
+        s = e.source
+        app = s.getApplication()
+        print(f"{time.time():.2f}\t{app.name if app else None}\t{e.type}\tsource={s.getRoleName()} {s.name!r} "
+              f"detail1={e.detail1} any_data={str(e.any_data)[:60]!r}", file=out)
+    except Exception as x:
+        print(f"{time.time():.2f}\t?\t{e.type}\t(unreadable: {type(x).__name__})", file=out)
+pyatspi.Registry.registerEventListener(on, "object:announcement", "object:text-changed", "object:property-change",
+                                       "object:state-changed:showing", "object:children-changed", "window:create")
+print("listening", file=out)
+pyatspi.Registry.start()
+"""
+
+MEANS = (("label", "the label with the role of a status, its text changed"),
+         ("medium", "the announce call, medium priority"),
+         ("high", "the announce call, high priority"),
+         ("alert", "a label with the role of an alert, its text changed"),
+         ("notification", "a desktop notification of the application"))
+
+
+def events_since(path, when):
+    with open(path, errors="replace") as f:
+        lines = [l.rstrip("\n").split("\t", 3) for l in f]
+    seen, result = set(), []
+    for parts in lines:
+        if len(parts) == 4 and float(parts[0]) >= when:
+            what = f"{parts[1]}: {parts[2]} {parts[3]}"
+            if what not in seen and ("vt017" in parts[1] or "notify" in parts[1] or "announcement" in parts[2]):
+                seen.add(what)
+                result.append(what)
+    return result
+
+
+def a5(outdir, program, env):
+    """Row A-5: each means of giving the message of "Save", with the focus on
+    "Save" and unmoved: the events that a listener receives, and what Orca says."""
+    log("settings of Orca: dconf below /org/gnome/orca/: " + repr(sh("dconf dump /org/gnome/orca/ 2>&1")) +
+        "; files of the user: " + sh("ls ~/.local/share/orca 2>&1"))
+    start_orca()
+    events = os.path.join(outdir, "events.txt")
+    listener = subprocess.Popen([sys.executable, "-c", LISTENER, events])
+    until("the listener listens", lambda: os.path.exists(events) and "listening" in open(events).read())
+    message = f"Saved {len(TEXT.encode('utf-8'))} bytes to note-1.txt"
+    for word, what in MEANS:
+        log(f"=== means {word}: {what}")
+        app, window, data = start(os.path.join(outdir, word), program, dict(env, VT017_MEANS=word))
+        time.sleep(8)
+        entry, save, clear, append, combo, status = controls(window)
+        if env.get("VT017_ONLY") == "none" and word == "label":
+            for name, node in (("text field", entry), ("check box", append), ("button Save", save)):
+                try:
+                    log(f"grabFocus without confinement, {name}: returned {node.queryComponent().grabFocus()}")
+                except Exception as error:
+                    log(f"grabFocus without confinement, {name}: raised {type(error).__name__}: {str(error)[:80]}")
+        entry.queryEditableText().setTextContents(TEXT)
+        until("the text field holds the text", lambda: text_of(entry) == TEXT)
+        time.sleep(3)
+        mark = tab_to("Save", len(debug_text()))
+        time.sleep(3)
+        mark, when = len(debug_text()), time.time()
+        host_key("spc")
+        time.sleep(12)
+        said = speech_lines(mark)
+        path = os.path.join(data, "note-1.txt")
+        check(os.path.exists(path) and open(path, "rb").read() == TEXT.encode("utf-8"), "the file was saved")
+        log(f"focus after Save: {described(focused_in(application()))}")
+        seen = events_since(events, when)
+        for line in seen[:14]:
+            log(f"event: {line}")
+        log(f"Orca said: {said}")
+        log(f"summary: means {word}: events {len(seen)}; the message spoken: {'YES' if any(message in s for s in said) else 'NO'}")
+        stop()
+        for line in messages(os.path.join(outdir, word), program)[:6]:
+            log(f"message of the program: {line[:600]}")
+        time.sleep(4)
+    listener.kill()
+    return 0
+
+
+def convert(entry, label):
+    """Type "nihongo", convert, commit: does the field hold the Japanese text?"""
+    entry.queryEditableText().setTextContents("")
+    time.sleep(1)
+    host_text("nihongo")
+    time.sleep(3)
+    host_key("spc")
+    time.sleep(3)
+    host_key("ret")
+    time.sleep(4)
+    got = text_of(entry)
+    log(f"{label}: the text field holds {got!r}")
+    return got == KANJI
+
+
+def alive(when):
+    code = process.poll()
+    log(f"the program {when}: " + ("runs" if code is None else f"ended with status {code}"))
+    return code is None
+
+
+def core_file(text):
+    """What a refusal by pledge(2) leaves: the core file, its mode and owner, and
+    whether the text of the field can be read in it (one search)."""
+    time.sleep(5)
+    found = sh("find \"$HOME\" /tmp . -name vt017-proto.core 2>/dev/null | sort -u").split("\n")[0]
+    if not found:
+        log("core file: none")
+        return
+    log("core file: " + sh(f"ls -l '{found}'"))
+    with open(found, "rb") as f:
+        data = f.read()
+    for label, needle in (("the whole test text (UTF-8)", text.encode("utf-8")), ("its ASCII beginning", b"Note from the test: ")):
+        log(f"core file: {label} occurs {data.count(needle)} times in {len(data)} bytes")
+
+
+def s7(outdir, program, env):
+    """Row S-7: a service that starts, or starts again, after the second call."""
+    global PREFIX
+    kind = env.pop("VT017_SERVICE")
+    if "VT017_IBUS_DIR" in env:
+        os.environ["VT017_IBUS_DIR"] = env.pop("VT017_IBUS_DIR")
+    trace = "/tmp/vt017-s7.k"
+    PREFIX = ["ktrace", "-di", "-f", trace]
+    if kind in ("ibus", "fcitx"):
+        start_im(kind)
+    app, window, data = start(outdir, program, env)
+    time.sleep(10)
+    entry = controls(window)[0]
+    lives = alive("after the window and the second call")
+    works = False
+    if kind == "orca":
+        start_orca()
+        time.sleep(10)
+        lives = alive("after Orca was started")
+        if lives:
+            mark = len(debug_text())
+            mark = step("Tab", "tab", mark, 5)
+            mark = step("Tab", "tab", mark, 5)
+            said = [s for s in speech_lines(0)]
+            log(f"all speech of Orca: {said[:20]}")
+            works = any("Append to the file" in s for s in said) or any(s in ("File", "Save") for s in said)
+            lives = alive("after two presses of Tab with Orca")
+    else:
+        daemon = "ibus-daemon" if kind == "ibus" else "fcitx5"
+        if kind == "fcitx":
+            host_key("ctrlspc")
+            time.sleep(3)
+        check(convert(entry, "before the restart"), "the input method works before the restart")
+        entry.queryEditableText().setTextContents(TEXT)
+        until("the text field holds the test text", lambda: text_of(entry) == TEXT)
+        log(f"stop {daemon}: " + sh(f"pkill -x {daemon}; sleep 4; pgrep -x {daemon} || echo none"))
+        lives = alive(f"after {daemon} was stopped")
+        if kind == "ibus":
+            log("start ibus-daemon again: " + sh(f"ibus-daemon -d -x -r {ibus_address_option()}; sleep 8; pgrep -x ibus-daemon; ibus engine anthy; sleep 2; ibus engine").replace("\n", " "))
+        else:
+            log("start fcitx5 again: " + sh("fcitx5 -d >/tmp/fcitx5-out.txt 2>&1; sleep 8; pgrep -x fcitx5; fcitx5-remote -n").replace("\n", " "))
+        time.sleep(5)
+        lives = alive(f"after {daemon} was started again")
+        if lives:
+            if kind == "fcitx" and sh("fcitx5-remote -n") != "anthy":
+                host_key("ctrlspc")
+                time.sleep(3)
+                log("fcitx5-remote -n after Ctrl+Space: " + sh("fcitx5-remote -n"))
+            works = convert(entry, "after the restart")
+            lives = alive("after the input of the second conversion")
+    if process.poll() is not None:
+        core_file(TEXT)
+    log(f"summary: {kind}: the program lives: {'YES' if lives else 'NO'}; the service works for it afterwards: {'YES' if works else 'NO'}")
+    for line in messages(outdir, program)[:8]:
+        log(f"message of the program: {line[:400]}")
+    stop()
+    time.sleep(1)
+    dump = subprocess.run(["kdump", "-f", trace], capture_output=True, text=True, errors="replace").stdout
+    dump = re.sub(r"\\\n\s*", "", dump).splitlines()
+    for line in [" ".join(l.split())[:200] for l in dump if re.search(r"PLDG|PSIG.*SIGABRT", l)][:6]:
+        log(f"ktrace: {line}")
+    sockets = [" ".join(l.split())[:200] for l in dump if re.search(r"sockaddr.*AF_(UNIX|LOCAL)", l)]
+    for line in sockets[-6:]:
+        log(f"ktrace, the last sockets of the program: {line}")
+    return 0
+
+
 HIRAGANA = "\u306b\u307b\u3093\u3054"
 KANJI = "\u65e5\u672c\u8a9e"
 
@@ -935,6 +1124,16 @@ def sh(command, limit=30):
     return (done.stdout + done.stderr).strip()
 
 
+def ibus_address_option():
+    """The trial of row S-7 with a fixed directory for the socket of IBus: the
+    option of the daemon, else nothing (the daemon chooses a name below /tmp)."""
+    directory = os.environ.get("VT017_IBUS_DIR")
+    if not directory:
+        return ""
+    os.makedirs(directory, mode=0o700, exist_ok=True)
+    return f"--address=unix:dir={directory}"
+
+
 def start_im(kind):
     """The input method of the run. The session starts fcitx5 by itself (an entry
     of the autostart); the run stops what it does not use and starts the one that
@@ -942,7 +1141,7 @@ def start_im(kind):
     if kind == "ibus":
         log("stop fcitx5: " + sh("pkill -x fcitx5; sleep 2; pgrep -x fcitx5 || echo none"))
         log("input mode of anthy (0: hiragana): " + sh("gsettings set org.freedesktop.ibus.engine.anthy.common input-mode 0; gsettings get org.freedesktop.ibus.engine.anthy.common input-mode"))
-        log("ibus-daemon: " + sh("ibus-daemon -d -x -r; sleep 8; pgrep -x ibus-daemon || echo none"))
+        log("ibus-daemon: " + sh(f"ibus-daemon -d -x -r {ibus_address_option()}; sleep 8; pgrep -x ibus-daemon || echo none"))
         until("ibus answers", lambda: sh("ibus engine").strip() != "", limit=40)
         log("ibus engine anthy: " + sh("ibus engine anthy; sleep 3; ibus engine"))
     elif kind == "fcitx":
@@ -1081,20 +1280,21 @@ def scene_check(entry):
 
 def main():
     global log_file, OUT
-    if len(sys.argv) < 4 or sys.argv[1] not in ("explore", "tree", "operate", "rest", "orca", "im", "a2", "a34", "imrow"):
+    if len(sys.argv) < 4 or sys.argv[1] not in ("explore", "tree", "operate", "rest", "orca", "im", "a2", "a34", "imrow", "a5", "s7"):
         print(__doc__, file=sys.stderr)
         return 2
     mode, outdir, program = sys.argv[1:4]
     env = dict(a.split("=", 1) for a in sys.argv[4:])
-    if "VT017_PROMISES" in env:
-        env["VT017_PROMISES"] = env["VT017_PROMISES"].replace(",", " ")      # a word of the parameters has no blank
+    for key in ("VT017_PROMISES", "VT017_PROMISES2"):
+        if key in env:
+            env[key] = env[key].replace(",", " ")      # a word of the parameters has no blank
     os.makedirs(outdir, exist_ok=True)
     OUT = outdir
     log_file = open(os.path.join(outdir, f"{mode}.log"), "w")
-    signal.alarm(1300 if mode == "rest" else HARD_LIMIT)
+    signal.alarm({"rest": 1300, "a5": 900, "s7": 600}.get(mode, HARD_LIMIT))
     status = 0
     try:
-        status = {"explore": explore, "tree": tree, "operate": operate, "rest": rest, "orca": orca, "im": im, "a2": a2, "a34": a34, "imrow": imrow}[mode](outdir, program, env)
+        status = {"explore": explore, "tree": tree, "operate": operate, "rest": rest, "orca": orca, "im": im, "a2": a2, "a34": a34, "imrow": imrow, "a5": a5, "s7": s7}[mode](outdir, program, env)
     except Anomaly as error:
         log(f"STOP at the first anomaly: {error}")
         status = 1
