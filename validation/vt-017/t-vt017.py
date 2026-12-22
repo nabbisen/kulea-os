@@ -964,6 +964,9 @@ def alive(when):
 
 def active_window():
     ident = sh("xprop -root _NET_ACTIVE_WINDOW | awk '{print $NF}'")
+    if not re.fullmatch(r"0x0*[1-9a-fA-F][0-9a-fA-F]*", ident):
+        # with the id 0, xwininfo(1) waits for a click on a window
+        return f"none (_NET_ACTIVE_WINDOW reads {ident})"
     return sh(f"xwininfo -id {ident} 2>&1 | grep 'xwininfo:'")
 
 
