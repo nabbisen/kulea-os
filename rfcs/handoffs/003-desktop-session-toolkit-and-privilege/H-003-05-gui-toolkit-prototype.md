@@ -228,3 +228,21 @@ Changes of rows:
 5. **The package forces the Cairo renderer.** The renderer that GTK selects on the display of the rig calls `shmget(2)`, which no promise allows.
 6. **The order:** every search is made with the trial program first; then the sets are fixed, the final package is built once, and every row runs with it once.
 7. **The parts:** Part 4 is reported as Part 4a (the searches, the final sets, the final package) and Part 4b (every row with the final package).
+
+### 14.4 After the review of Parts 4a and 4b (2026-12-22)
+
+With the final package of Part 4, Orca did not speak the status message of the label (A-4), and the announce call could not be judged, because the fixed design placed it behind a dialog (A-3). ADR-0007, section 8, names the reading of a status message as necessary. The rows below are found with the trial program first.
+
+| Row | What is shown | Asked by |
+|---|---|---|
+| A-5 | With Orca running and the focus unmoved on "Save": for each means of giving a status message, whether an event of AT-SPI arrives at a listener of the test, and whether the message is in the transcript. The means: the label with the role of a status; the announce call with medium and with high priority; a label with the role of an alert; one further means that the documentation in the guest names. Confined with the final sets, and once without confinement. The settings of Orca that concern such messages are stated | ADR-0007 §8.2; AX-002 |
+| S-7 | With the window shown and the second call of `pledge(2)` made: Orca is started; the daemon of each input method is stopped and started again. For each, whether the program lives and whether the service works for it afterwards, and what the second set or the paths need to keep it | ADR-0007 §8.4; NFR-SEC-006 |
+
+Changes of rows:
+
+1. **A-3 and A-4** take their results from the variants of A-5 with the focus unmoved. The run of the final package states whether the message of "Save" is in the transcript.
+2. **The fixed design, item 5:** "Save" changes the label and also gives its message by the first means of A-5 that is spoken, if the label alone is not. "Clear" stays as it is.
+3. **S-5** has one more variant: the network probe with the promise `error` in the set.
+4. **The build under the limit of the class:** one build of the program as `tester` in the class `staff` as it is. The output is kept, whether it passes or fails.
+5. **If no means of A-5 is spoken,** the work stops and is reported at once (section 12, item 2).
+6. **The parts:** Part 5a holds the trials of this section and the final package. Part 5b holds every row once with the final package, V-1 to V-3 and M-1 among them. If the program of the final package has the checksum of the one of Part 4, the rows of Part 4b stand.
