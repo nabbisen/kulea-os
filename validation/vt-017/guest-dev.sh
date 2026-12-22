@@ -210,14 +210,15 @@ if [ "$MODE" = inspect ] && [ "$status" = 0 ]; then
 	cat "$W/xvfb.log" | head -n 20
 	pkill Xvfb
 fi
-if [ "$MODE" = trial ] && [ "$status" = 0 ]; then
-	# The program of the trials of S-1 to S-5 goes to the host on the second
-	# disk (it is the build of the feature trial, never a package).
+if { [ "$MODE" = trial ] || [ "$MODE" = inspect ]; } && [ "$status" = 0 ]; then
+	# The program of the trials of S-1 to S-5 (the build of the feature trial)
+	# and that of level 2 (the feature inspect, run in the session for the rows
+	# V) go to the host on the second disk; neither is ever a package.
 	out=$(mktemp -d /tmp/out.XXXXXXXX)
-	cp "$W/target/release/vt017-proto" "$out/vt017-proto-trial"
+	cp "$W/target/release/vt017-proto" "$out/vt017-proto-$MODE"
 	disks=$(sysctl -n hw.disknames | tr ',' '\n' | sed 's/:.*//' | grep -v '^sd0$')
 	dev=/dev/r${disks}c
-	echo "RIGFILE out $(sha256 -q "$out/vt017-proto-trial") vt017-proto-trial"
+	echo "RIGFILE out $(sha256 -q "$out/vt017-proto-$MODE") vt017-proto-$MODE"
 	(cd "$out" && tar -cf "$dev" -- *) && echo "archive written to $dev"
 fi
 echo "=== guest-dev end $status"

@@ -23,6 +23,7 @@ import flows  # noqa: E402  (procedure file of VT-015, imported unchanged)
 import rig  # noqa: E402  (procedure file of the rig, imported unchanged)
 
 TRIAL = os.path.join(rig.WORK, "vt017-proto-trial")      # made by 25-dev.py trial
+INSPECT = os.path.join(rig.WORK, "vt017-proto-inspect")  # made by 25-dev.py inspect (the rows V)
 
 
 def load_guest_module():
@@ -119,6 +120,18 @@ RUNS = {
     "s7-ibus-dir": ("s7", "trial", "VT017_FIXED=1 GSK_RENDERER=cairo VT017_SERVICE=ibus GTK_IM_MODULE=ibus XMODIFIERS=@im=ibus XDG_CONFIG_HOME=/home/tester/.config VT017_PROMISES2=stdio,rpath,wpath,cpath,proc,unix VT017_IBUS_DIR=/tmp/run/user/1000/ibus-fixed VT017_PATHS=/tmp/run/user/1000/ibus-fixed:rw", 900),
     # S-5, the promise "error" (trial)
     "probe-error": ("probeerror", "trial", "", 600),
+    # Part 5b: S-7 with the final package, the rows V, and M-1
+    "s7p-orca": ("s7", "package", "VT017_SERVICE=orca", 900),
+    "s7p-ibus": ("s7", "package", "VT017_SERVICE=ibus GTK_IM_MODULE=ibus XMODIFIERS=@im=ibus XDG_CONFIG_HOME=/home/tester/.config", 900),
+    "s7p-fcitx": ("s7", "package", "VT017_SERVICE=fcitx GTK_IM_MODULE=fcitx XMODIFIERS=@im=fcitx XDG_CONFIG_HOME=/home/tester/.config", 900),
+    "v1-p": ("v1", "package", "", 1200),
+    "v2-p": ("v2", "package", "", 1200),
+    "v3-p": ("v3", "package", "", 1200),
+    "m1-cairo": ("m1", "package", "G_MESSAGES_DEBUG=all GSK_DEBUG=renderer", 600),
+    "m1-default": ("m1", "trial", "VT017_ONLY=none G_MESSAGES_DEBUG=all GSK_DEBUG=renderer", 600),
+    # S-7, one more variant (trial; H-003-05 14.5): the promise error in the
+    # second call, so also in the first: a later call cannot add a promise
+    "s7-ibus-error": ("s7", "trial", "VT017_FIXED=1 GSK_RENDERER=cairo VT017_SERVICE=ibus GTK_IM_MODULE=ibus XMODIFIERS=@im=ibus XDG_CONFIG_HOME=/home/tester/.config VT017_PROMISES=stdio,rpath,wpath,cpath,unix,prot_exec,flock,proc,error VT017_PROMISES2=stdio,rpath,wpath,cpath,error", 900),
     "meansdiag": ("meansdiag", "trial", "VT017_ONLY=none", 300),
     # S-1: the search for the sets; env = renderer and place
     "sets-default": ("sets", "trial", "default start", 3000),
@@ -191,6 +204,8 @@ def main():
              ("limit", f"{limit}\n".encode())]
     if program == "trial" or mode == "probes":
         files.append(("t-proto-trial", read(TRIAL)))
+    if mode in ("v1", "v2", "v3"):
+        files.append(("t-proto-inspect", read(INSPECT)))
     result = flows.run_job(name, label, files, mode="agent", flow=flow_nosign if mode == "b6" else flow_session,
                            actions={"key-*": send_keys, "text-*": type_text},
                            limit=limit + 900, options=["snapshot"])

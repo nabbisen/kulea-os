@@ -505,6 +505,7 @@ def rest(outdir, program, env):
     app, window, data = start(os.path.join(outdir, "rest"), program, env)
     log("the window is up; 30 s of settling")
     time.sleep(30)
+    host_capture("r1-window")
     pid = process.pid
     t0, wall0 = cputime(pid), time.monotonic()
     log(f"cputime at the start of the rest: {t0:.2f} s")
@@ -829,7 +830,11 @@ def a34(outdir, program, env):
     mark = len(debug_text())
     mark = tab_to("Save", mark)
     log(f"--- A-4: Space on Save; before: focus on {described(focused_in(application()))}")
+    before = mark
     mark = step("A-4 Space on Save", "spc", mark, 6)
+    message = f"Saved {len(TEXT.encode('utf-8'))} bytes to note-1.txt"
+    log(f"summary: the message of Save {message!r} in the transcript: "
+        f"{'YES' if any(message in s for s in speech_lines(before)) else 'NO'}")
     log(f"A-4: the status line reads {text_of(status)!r}")
     mark = tab_to("Clear", mark)
     log("--- A-3: Space on Clear")
@@ -840,7 +845,10 @@ def a34(outdir, program, env):
         if node is not None and node.name == "Clear" and dialog_of(application()) is not None:
             break
         mark = step("A-3 Tab in the dialog", "tab", mark, 2)
+    before = mark
     mark = step("A-3 Space on Clear of the dialog", "spc", mark, 8)
+    log(f"summary: the message of Clear 'The text was cleared' in the transcript: "
+        f"{'YES' if any('The text was cleared' in s for s in speech_lines(before)) else 'NO'}")
     until("the dialog is gone", lambda: dialog_of(application()) is None)
     until("the text field is empty", lambda: text_of(entry) == "")
     log(f"A-3: the focus after the dialog is on {described(focused_in(application()))}; the status line reads {text_of(status)!r}")
@@ -954,6 +962,28 @@ def alive(when):
     return code is None
 
 
+def active_window():
+    ident = sh("xprop -root _NET_ACTIVE_WINDOW | awk '{print $NF}'")
+    return sh(f"xwininfo -id {ident} 2>&1 | grep 'xwininfo:'")
+
+
+def after_error(entry):
+    """After the restart in the variant with the promise error: the processor
+    time in one minute (a loop that tries again would show), and whether the
+    window takes plain text from the keyboard."""
+    first_time = cputime(process.pid)
+    time.sleep(60)
+    log(f"processor time of the program in 60 s after the restart: {cputime(process.pid) - first_time:.2f} s")
+    entry.queryEditableText().setTextContents("")
+    time.sleep(1)
+    log(f"before typing: the focus is on {described(focused_in(application()))}; the active window: {active_window()}")
+    host_text("abc")
+    time.sleep(3)
+    host_key("ret")
+    time.sleep(3)
+    log(f"typed 'abc' and Return: the text field holds {text_of(entry)!r}")
+
+
 def core_file(text):
     """What a refusal by pledge(2) leaves: the core file, its mode and owner, and
     whether the text of the field can be read in it (one search)."""
@@ -973,6 +1003,7 @@ def s7(outdir, program, env):
     """Row S-7: a service that starts, or starts again, after the second call."""
     global PREFIX
     kind = env.pop("VT017_SERVICE")
+    error_variant = "error" in env.get("VT017_PROMISES2", "")
     if "VT017_IBUS_DIR" in env:
         os.environ["VT017_IBUS_DIR"] = env.pop("VT017_IBUS_DIR")
     trace = "/tmp/vt017-s7.k"
@@ -1012,6 +1043,9 @@ def s7(outdir, program, env):
             log("start fcitx5 again: " + sh("fcitx5 -d >/tmp/fcitx5-out.txt 2>&1; sleep 8; pgrep -x fcitx5; fcitx5-remote -n").replace("\n", " "))
         time.sleep(5)
         lives = alive(f"after {daemon} was started again")
+        if lives and error_variant:
+            after_error(entry)
+            lives = alive("after the typing without a conversion")
         if lives:
             if kind == "fcitx" and sh("fcitx5-remote -n") != "anthy":
                 host_key("ctrlspc")
@@ -1019,20 +1053,334 @@ def s7(outdir, program, env):
                 log("fcitx5-remote -n after Ctrl+Space: " + sh("fcitx5-remote -n"))
             works = convert(entry, "after the restart")
             lives = alive("after the input of the second conversion")
-    if process.poll() is not None:
+    if process.poll() is not None or error_variant:
         core_file(TEXT)
     log(f"summary: {kind}: the program lives: {'YES' if lives else 'NO'}; the service works for it afterwards: {'YES' if works else 'NO'}")
-    for line in messages(outdir, program)[:8]:
+    said = messages(outdir, program)
+    log(f"messages of the program: {len(said)} lines")
+    for line in said[:8]:
         log(f"message of the program: {line[:400]}")
+    if error_variant:
+        kinds = {}
+        for line in said:
+            if "IBUS" in line or "ibus" in line:
+                key = re.sub(r"\d+", "N", line)[:160]
+                kinds[key] = kinds.get(key, 0) + 1
+        for key, n in sorted(kinds.items(), key=lambda k: -k[1])[:8]:
+            log(f"message of the client library, {n} times: {key}")
     stop()
     time.sleep(1)
     dump = subprocess.run(["kdump", "-f", trace], capture_output=True, text=True, errors="replace").stdout
     dump = re.sub(r"\\\n\s*", "", dump).splitlines()
+    if error_variant:
+        timed = subprocess.run(["kdump", "-T", "-f", trace], capture_output=True, text=True, errors="replace").stdout.splitlines()
+        refused = [" ".join(l.split()) for l in timed if " PLDG " in l]
+        kinds = {}
+        for line in refused:
+            what = line.split(" PLDG ", 1)[1].strip()
+            stamp = line.split()[2]
+            first_stamp, _, n = kinds.get(what, (stamp, stamp, 0))
+            kinds[what] = (first_stamp, stamp, n + 1)
+        log(f"ktrace: refusals by pledge(2): {len(refused)}")
+        for what, (a, b, n) in sorted(kinds.items(), key=lambda k: -k[1][2]):
+            log(f"ktrace: {n} times {what!r}, the first at {a}, the last at {b} (seconds of the guest)")
+        log(f"ktrace: calls of kill(2): {sum(1 for l in timed if ' CALL  kill(' in l)}")
     for line in [" ".join(l.split())[:200] for l in dump if re.search(r"PLDG|PSIG.*SIGABRT", l)][:6]:
         log(f"ktrace: {line}")
     sockets = [" ".join(l.split())[:200] for l in dump if re.search(r"sockaddr.*AF_(UNIX|LOCAL)", l)]
     for line in sockets[-6:]:
         log(f"ktrace, the last sockets of the program: {line}")
+    return 0
+
+
+XSETTING = {}           # the values of the session before a row changed them
+
+
+def xset(prop, value, kind="string"):
+    """A setting of the Xfce profile: the channel xsettings of xfconf, which
+    xfsettingsd passes to the toolkit."""
+    if prop not in XSETTING:
+        before = sh(f"xfconf-query -c xsettings -p {prop} 2>/dev/null")
+        XSETTING[prop] = before
+    done = sh(f"xfconf-query -c xsettings -p {prop} -n -t {kind} -s '{value}' 2>&1 || "
+              f"xfconf-query -c xsettings -p {prop} -s '{value}' 2>&1")
+    log(f"setting {prop}: before {XSETTING[prop]!r}, now {sh(f'xfconf-query -c xsettings -p {prop} 2>&1')!r} {done}")
+
+
+def xrestore(prop, kind="string"):
+    before = XSETTING.pop(prop, None)
+    if before is None:
+        return
+    if before == "":
+        sh(f"xfconf-query -c xsettings -p {prop} -r 2>&1")
+    else:
+        sh(f"xfconf-query -c xsettings -p {prop} -s '{before}' 2>&1")
+    log(f"setting {prop} restored: {sh(f'xfconf-query -c xsettings -p {prop} 2>&1')!r}")
+
+
+def rect(node, coords=None):
+    e = node.queryComponent().getExtents(pyatspi.WINDOW_COORDS if coords is None else coords)
+    return (e.x, e.y, e.width, e.height)
+
+
+def layout(label, window):
+    """The sizes and places of the window and of its controls and labels, as
+    AT-SPI gives them; controls outside the window and on one another."""
+    entry, save, clear, append, combo, status = controls(window)
+    items = [("label Text", by_role_name(window, pyatspi.ROLE_LABEL, "Text")), ("text field", entry),
+             ("label File", by_role_name(window, pyatspi.ROLE_LABEL, "File")), ("drop-down", combo),
+             ("check box", append), ("Save", save), ("Clear", clear), ("status line", status)]
+    w, h = rect(window)[2:]
+    log(f"layout {label}: window {w} x {h} pixels; status line reads {text_of(status)!r}")
+    places = [(name, rect(node)) for name, node in items if node is not None]
+    log(f"layout {label}: " + "; ".join(f"{n} {r[2]}x{r[3]} at {r[0]},{r[1]}" for n, r in places))
+    outside = [n for n, (x, y, cw, ch) in places if x < 0 or y < 0 or x + cw > w or y + ch > h]
+    over = []
+    for i, (n, (x, y, cw, ch)) in enumerate(places):
+        for m, (x2, y2, cw2, ch2) in places[i + 1:]:
+            if min(x + cw, x2 + cw2) > max(x, x2) and min(y + ch, y2 + ch2) > max(y, y2):
+                over.append(f"{n} on {m}")
+    log(f"summary: layout {label}: window {w} x {h}; {len(places)} of 8 read; outside the window: {outside or 'none'}; "
+        f"overlapping: {over or 'none'}")
+    return (w, h)
+
+
+def inspect(outdir, label):
+    """The means of level 2 (the build with the feature inspect) in the session,
+    with the settings of the session: text cut off, overlap, targets, contrast."""
+    program = os.environ["VT017_INSPECT"]
+    data = os.path.join(outdir, "inspect-data")
+    os.makedirs(data, exist_ok=True)
+    done = subprocess.run([program, "inspect", "0", "420", "100"], capture_output=True, text=True, timeout=90,
+                          env=dict(os.environ, XDG_DATA_HOME=data, GTK_A11Y="none", GSK_RENDERER="cairo"))
+    log(f"--- level 2, {label}: status {done.returncode}")
+    for line in done.stdout.splitlines():
+        if not line.startswith("widget "):
+            log(f"  level2 {label}: {line[:220]}")
+
+
+def save_works(window, data, label):
+    entry, save, clear, append, combo, status = controls(window)
+    path = os.path.join(data, "note-1.txt")
+    if os.path.exists(path):
+        os.unlink(path)
+    entry.queryEditableText().setTextContents(TEXT)
+    until("the text field holds the text", lambda: text_of(entry) == TEXT)
+    press(save, f"Save ({label})")
+    until("the file holds the text", lambda: os.path.exists(path) and open(path, "rb").read() == TEXT.encode("utf-8"))
+
+
+def v1(outdir, program, env):
+    """Row V-1: a larger text size (200 %), before the start and while the
+    program runs; two settings give it: the font of the interface, and the
+    resolution."""
+    inspect(outdir, "default")
+    for word, prop, value, kind in (("font", "/Gtk/FontName", "Sans 24", "string"), ("dpi", "/Xft/DPI", "192", "int")):
+        log(f"=== the setting {prop} = {value}, while the program runs")
+        app, window, data = start(os.path.join(outdir, word + "-running"), program, env)
+        time.sleep(6)
+        first_size = layout(f"{word} default", window)
+        host_capture(f"v1-{word}-default")
+        xset(prop, value, kind)
+        time.sleep(10)
+        check(alive(f"after {prop} = {value}"), "the program runs after the change of the setting")
+        second_size = layout(f"{word} changed while running", window)
+        host_capture(f"v1-{word}-running")
+        log(f"summary: {word}: the window changed while running: {'YES' if second_size != first_size else 'NO'} "
+            f"({first_size} to {second_size})")
+        save_works(window, data, "at the larger text")
+        stop()
+        log(f"=== the setting {prop} = {value}, before the start")
+        app, window, data = start(os.path.join(outdir, word + "-start"), program, env)
+        time.sleep(6)
+        layout(f"{word} set before the start", window)
+        host_capture(f"v1-{word}-start")
+        save_works(window, data, "at the larger text")
+        stop()
+        inspect(outdir, f"{prop} {value}")
+        xrestore(prop)
+        time.sleep(5)
+    return 0
+
+
+def focus_save():
+    for _ in range(3):
+        host_key("tab")
+        time.sleep(1)
+    log(f"the focus is on {described(focused_in(application()))}")
+
+
+def v2(outdir, program, env):
+    """Row V-2: the high contrast theme, while the program runs and before the
+    start; the theme that GTK reads and the contrast values of level 2."""
+    inspect(outdir, "theme of the session")
+    app, window, data = start(os.path.join(outdir, "running"), program, env)
+    time.sleep(6)
+    host_capture("v2-default")
+    first_picture = picture(outdir, window)
+    focus_save()
+    host_capture("v2-default-focus")
+    xset("/Net/ThemeName", "HighContrast")
+    time.sleep(10)
+    check(alive("after the theme HighContrast"), "the program runs after the change of the theme")
+    host_capture("v2-hc-running-focus")
+    share = compare(first_picture, picture(outdir, window))
+    log(f"summary: the picture of the window differs from the one of the session's theme in {share * 100:.1f} % of its pixels")
+    layout("HighContrast changed while running", window)
+    save_works(window, data, "high contrast")
+    stop()
+    app, window, data = start(os.path.join(outdir, "start"), program, env)
+    time.sleep(6)
+    host_capture("v2-hc-start")
+    share = compare(first_picture, picture(outdir, window))
+    log(f"summary: set before the start: the picture differs from the one of the session's theme in {share * 100:.1f} %")
+    focus_save()
+    host_capture("v2-hc-start-focus")
+    layout("HighContrast set before the start", window)
+    save_works(window, data, "high contrast")
+    stop()
+    inspect(outdir, "HighContrast")
+    xrestore("/Net/ThemeName")
+    return 0
+
+
+def window_pixels(ident):
+    """One picture of the window: (width, height, bytes per pixel, bytes per
+    line, pixel data) of xwd(1)."""
+    import struct
+    data = subprocess.run(["xwd", "-id", ident, "-silent"], capture_output=True, check=True).stdout
+    head = struct.unpack(">25I", data[:100])
+    header_size, width, height, bpp, per_line, ncolors = head[0], head[4], head[5], head[11], head[12], head[19]
+    return (width, height, bpp // 8, per_line, data[header_size + ncolors * 12:])
+
+
+def crop(shot, area):
+    width, height, step, per_line, pixels = shot
+    x, y, w, h = area
+    x0, y0, x1, y1 = max(x - 4, 0), max(y - 4, 0), min(x + w + 4, width), min(y + h + 4, height)
+    return b"".join(pixels[row * per_line + x0 * step: row * per_line + x1 * step] for row in range(y0, y1))
+
+
+def transition(label, ident, area, key):
+    """Pictures of one control as fast as xwd gives them, from before a key of
+    the keyboard of the rig until 2 s after it; the pictures that are neither the
+    first nor the last one are the frames of an animation."""
+    stop_flag = threading.Event()
+    frames = []
+
+    def record():
+        while not stop_flag.is_set():
+            frames.append((time.monotonic(), crop(window_pixels(ident), area)))
+
+    thread = threading.Thread(target=record, daemon=True)
+    thread.start()
+    time.sleep(1)
+    host_key(key)
+    time.sleep(2)
+    stop_flag.set()
+    thread.join(30)
+    changes = [frames[0]]
+    for when, pixels in frames[1:]:
+        if pixels != changes[-1][1]:
+            changes.append((when, pixels))
+    first_shot, last_shot = frames[0][1], frames[-1][1]
+    between = {p for _, p in changes if p != first_shot and p != last_shot}
+    span = changes[-1][0] - changes[1][0] if len(changes) > 2 else 0.0
+    rate = (len(frames) - 1) / (frames[-1][0] - frames[0][0])
+    log(f"summary: {label}: {len(frames)} pictures ({rate:.0f} a second); before and after "
+        f"{'differ' if first_shot != last_shot else 'are the same'}; pictures between the two: {len(between)} "
+        f"(from the first change to the last {span * 1000:.0f} ms)")
+
+
+def transitions(label, window):
+    entry, save, clear, append, combo, status = controls(window)
+    info = subprocess.run(["xwininfo", "-name", WINDOW], capture_output=True, text=True).stdout
+    ident = re.search(r"Window id: (0x[0-9a-fA-F]+)", info).group(1)
+    for _ in range(8):                  # to the drop-down, the control before the check box
+        if focused_in(application()) is not None and focused_in(application()).name == "File":
+            break
+        host_key("tab")
+        time.sleep(1)
+    time.sleep(2)
+    transition(f"{label}: focus to the check box", ident, rect(append), "tab")
+    time.sleep(1)
+    transition(f"{label}: Space checks the check box", ident, rect(append), "spc")
+    time.sleep(1)
+    transition(f"{label}: focus from the check box to Save", ident, rect(append), "tab")
+    time.sleep(1)
+    transition(f"{label}: Space presses Save", ident, rect(save), "spc")
+    time.sleep(1)
+
+
+def v3(outdir, program, env):
+    """Row V-3: animations switched off, before the start and while the program
+    runs; animations on are the control that shows that the means sees frames."""
+    log("names of the setting in libgtk: " + sh("strings /usr/local/lib/libgtk-4.so.* | grep -i 'EnableAnimations' | sort -u").replace("\n", " "))
+    inspect(outdir, "default")
+    app, window, data = start(os.path.join(outdir, "running"), program, env)
+    time.sleep(6)
+    transitions("animations on", window)
+    xset("/Gtk/EnableAnimations", "0", "int")
+    time.sleep(8)
+    check(alive("after animations were switched off"), "the program runs after the change of the setting")
+    transitions("animations switched off while running", window)
+    host_capture("v3-off-running")
+    stop()
+    app, window, data = start(os.path.join(outdir, "start"), program, env)
+    time.sleep(6)
+    transitions("animations off before the start", window)
+    host_capture("v3-off-start")
+    stop()
+    inspect(outdir, "animations off")
+    xrestore("/Gtk/EnableAnimations")
+    return 0
+
+
+def memory_reading(label):
+    """The readings of VT-015 (top, vmstat, uvmexp, resident sizes added up),
+    without the processes of this test."""
+    rows = subprocess.run(["ps", "-axo", "pid=,ppid=,user=,rss="], capture_output=True, text=True).stdout.split("\n")
+    mine = os.getpid()
+    total = count = user_total = user_count = 0
+    for row in rows:
+        parts = row.split()
+        if len(parts) != 4 or int(parts[0]) == mine or int(parts[1]) == mine:
+            continue
+        total, count = total + int(parts[3]), count + 1
+        if parts[2] == "tester":
+            user_total, user_count = user_total + int(parts[3]), user_count + 1
+    top = sh("top -b -d1 2>/dev/null | grep -E '^Memory|^Swap'").replace("\n", " | ")
+    avm = sh("vmstat 2>&1 | tail -n 1").split()
+    log(f"memory {label}: top: {top}")
+    log(f"memory {label}: vmstat avm {avm[2] if len(avm) > 3 else avm}; "
+        + sh("sysctl vm.uvmexp 2>&1 | tr ' ' '\\n' | grep -E '^(npages|free|active|inactive|wired|swpginuse)=' | tr '\\n' ' '"))
+    log(f"summary: memory {label}: resident sizes added up: {count} processes {total} kB; of tester: {user_count} processes {user_total} kB")
+
+
+def m1(outdir, program, env):
+    """Row M-1: the resident memory of the program and of the session with and
+    without it. One first start in a run; three runs for each renderer."""
+    time.sleep(60)
+    memory_reading("without the program")
+    time.sleep(10)
+    memory_reading("without the program, 10 s later")
+    data = os.path.join(outdir, "data")
+    os.makedirs(data, exist_ok=True)
+    err = open(os.path.join(outdir, "program.err"), "w")
+    started = subprocess.Popen([program], env=dict(os.environ, XDG_DATA_HOME=data, **env), stdout=err, stderr=err)
+    time.sleep(30)
+    check(started.poll() is None, "the program runs 30 s after its start")
+    one = sh(f"ps -o rss=,vsz= -p {started.pid}").split()
+    log(f"summary: the program after 30 s: resident {one[0]} kB, virtual {one[1]} kB")
+    memory_reading("with the program")
+    time.sleep(10)
+    memory_reading("with the program, 10 s later")
+    log(f"the program after all readings: resident and virtual {sh(f'ps -o rss=,vsz= -p {started.pid}')} kB")
+    started.terminate()
+    started.wait(30)
+    for line in messages(outdir, program):
+        if "renderer" in line.lower():
+            log(f"message of the program: {line[:200]}")
     return 0
 
 
@@ -1280,7 +1628,7 @@ def scene_check(entry):
 
 def main():
     global log_file, OUT
-    if len(sys.argv) < 4 or sys.argv[1] not in ("explore", "tree", "operate", "rest", "orca", "im", "a2", "a34", "imrow", "a5", "s7"):
+    if len(sys.argv) < 4 or sys.argv[1] not in ("explore", "tree", "operate", "rest", "orca", "im", "a2", "a34", "imrow", "a5", "s7", "v1", "v2", "v3", "m1"):
         print(__doc__, file=sys.stderr)
         return 2
     mode, outdir, program = sys.argv[1:4]
@@ -1291,10 +1639,10 @@ def main():
     os.makedirs(outdir, exist_ok=True)
     OUT = outdir
     log_file = open(os.path.join(outdir, f"{mode}.log"), "w")
-    signal.alarm({"rest": 1300, "a5": 900, "s7": 600}.get(mode, HARD_LIMIT))
+    signal.alarm({"rest": 1300, "a5": 900, "s7": 900, "v1": 900, "v2": 900, "v3": 900}.get(mode, HARD_LIMIT))
     status = 0
     try:
-        status = {"explore": explore, "tree": tree, "operate": operate, "rest": rest, "orca": orca, "im": im, "a2": a2, "a34": a34, "imrow": imrow, "a5": a5, "s7": s7}[mode](outdir, program, env)
+        status = {"explore": explore, "tree": tree, "operate": operate, "rest": rest, "orca": orca, "im": im, "a2": a2, "a34": a34, "imrow": imrow, "a5": a5, "s7": s7, "v1": v1, "v2": v2, "v3": v3, "m1": m1}[mode](outdir, program, env)
     except Anomaly as error:
         log(f"STOP at the first anomaly: {error}")
         status = 1

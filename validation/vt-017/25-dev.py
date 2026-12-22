@@ -122,16 +122,17 @@ def main():
         return 1
     if snapshot and guest17.check_state("vt017-b") != before:
         rig.fail("the disk state of the guest changed during the run")
-    if mode == "trial" and result["status"] == 0:
-        # the program of the trials, read as data (design rule 2 of the rig)
+    if mode in ("trial", "inspect") and not snapshot and result["status"] == 0:
+        # the program of the trials, and that of level 2 (for the rows V in the
+        # session), read as data (design rule 2 of the rig)
         members = dict(transfer.read_archive(image))
-        data = members["vt017-proto-trial"]
-        target = os.path.join(rig.WORK, "vt017-proto-trial")
+        data = members[f"vt017-proto-{mode}"]
+        target = os.path.join(rig.WORK, f"vt017-proto-{mode}")
         with open(target + ".new", "wb") as f:
             f.write(data)
         os.chmod(target + ".new", 0o600)
         os.replace(target + ".new", target)
-        print(f"program of the trials: {len(data)} bytes, SHA-256 {transfer.sha256(data)}")
+        print(f"program of the mode {mode}: {len(data)} bytes, SHA-256 {transfer.sha256(data)}")
     with open(os.path.join(run, "serial.log"), encoding="utf-8", errors="replace") as f:
         text = CONTROL.sub("", ESCAPE.sub("", f.read().replace("\r", "")))
     part = text[text.rindex("=== guest-dev begin"):]

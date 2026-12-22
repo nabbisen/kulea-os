@@ -32,6 +32,13 @@ if [ -f "$in/t-proto-trial" ] && [ "$PROGRAM" != trial ]; then
 	chmod 700 "$bin/vt017-proto"
 fi
 trialbin=/tmp/vt017-bin/vt017-proto
+if [ -f "$in/t-proto-inspect" ]; then
+	# the build with the feature inspect (level 2), for the rows V
+	mkdir -p -m 700 /tmp/vt017-bin
+	cp "$in/t-proto-inspect" /tmp/vt017-bin/vt017-inspect
+	chmod 700 /tmp/vt017-bin/vt017-inspect
+	export VT017_INSPECT=/tmp/vt017-bin/vt017-inspect
+fi
 echo "program: $prog $(sha256 -q "$prog")"
 if [ "$MODE" = s5 ]; then
 	sleep 30
