@@ -8,7 +8,8 @@
 //! program; `vt017-proto control` reads a window that is made to break each
 //! property, so that the report shows that the means can find a break.
 //! PERCENT is the text size (100 is the default; the setting of the resolution
-//! of the desktop), WIDTH the width that the window is asked for in pixels, and
+//! of the desktop; 0 keeps the settings of the session, for the runs of the
+//! rows V in the session), WIDTH the width that the window is asked for in pixels, and
 //! LONGER the length of the status message in percent of the English text.
 
 use std::cell::Cell;
@@ -38,8 +39,10 @@ pub fn run(arguments: &[String], data_dir: PathBuf) -> ExitCode {
     let longer = number(3, 100).max(100) as usize;
 
     gtk::init().expect("the toolkit could not be initialized");
-    if let Some(settings) = gtk::Settings::default() {
-        settings.set_gtk_xft_dpi(98304 * percent / 100);
+    if percent > 0 {
+        if let Some(settings) = gtk::Settings::default() {
+            settings.set_gtk_xft_dpi(98304 * percent / 100);
+        }
     }
     let app = gtk::Application::builder()
         .application_id("org.example.vt017inspect")
@@ -67,6 +70,16 @@ pub fn run(arguments: &[String], data_dir: PathBuf) -> ExitCode {
                 "inspect: {} text {percent} %, window asked {width} px, status {longer} %",
                 if control { "control" } else { "program" }
             );
+            if let Some(s) = gtk::Settings::default() {
+                println!(
+                    "settings that GTK reads: theme {:?}, font {:?}, xft-dpi {}, animations {}; GTK_THEME {:?}",
+                    s.gtk_theme_name(),
+                    s.gtk_font_name(),
+                    s.gtk_xft_dpi(),
+                    s.is_gtk_enable_animations(),
+                    std::env::var("GTK_THEME").ok()
+                );
+            }
             report(window.upcast_ref());
             done.set(true);
             app.quit();

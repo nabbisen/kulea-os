@@ -64,7 +64,7 @@ SHA256 (cargo/version-compare-0.2.1.tar.gz) = A8KFaDfvePVzgvBrK4VjovUS9xhdcyYI/Z
 SHA256 (cargo/windows-link-0.2.1.tar.gz) = 8IBSIuV/dSHWpi42+pFjvIkazUIvlx3v6X1k5w0KT+U=
 SHA256 (cargo/windows-sys-0.61.2.tar.gz) = rhNyKby9bN8Pe4CjHfYXZhRQd930lBanKLAss5If8/w=
 SHA256 (cargo/winnow-1.0.2.tar.gz) = LuFwi+8UcWoRuuF19XkGLUVU2VvixoKfUY34R7ez/dA=
-SHA256 (vt017-proto-0.1.0.tar.gz) = AXAGnL1W9PngFYn3KdRhYVl2Td4eycWtaqQbq80oQMU=
+SHA256 (vt017-proto-0.1.0.tar.gz) = T4O5i8r8naD7CjGl1bQ4juYznxkCnFAZa+7Ipj7ex/M=
 SIZE (cargo/autocfg-1.5.0.tar.gz) = 18729
 SIZE (cargo/bitflags-2.11.1.tar.gz) = 49082
 SIZE (cargo/cairo-rs-0.22.0.tar.gz) = 58860
@@ -131,4 +131,4 @@ SIZE (cargo/version-compare-0.2.1.tar.gz) = 14245
 SIZE (cargo/windows-link-0.2.1.tar.gz) = 6133
 SIZE (cargo/windows-sys-0.61.2.tar.gz) = 2517186
 SIZE (cargo/winnow-1.0.2.tar.gz) = 188047
-SIZE (vt017-proto-0.1.0.tar.gz) = 21501
+SIZE (vt017-proto-0.1.0.tar.gz) = 21811

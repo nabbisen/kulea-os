@@ -30,16 +30,22 @@ pub enum Means {
     Label,
     /// The announce call of the accessibility interface, medium priority.
     AnnounceMedium,
-    /// The announce call, high priority.
+    /// The announce call, high priority (the trials of row A-5 only, as the
+    /// two means below).
+    #[cfg(any(test, feature = "trial"))]
     AnnounceHigh,
     /// The text of the line, a label that has the role of an alert.
+    #[cfg(any(test, feature = "trial"))]
     Alert,
     /// A desktop notification of the application.
+    #[cfg(any(test, feature = "trial"))]
     Notification,
 }
 
-/// The means of the final package.
-pub const SAVE_MEANS: &[Means] = &[Means::Label];
+/// The means of the final package: the status line changes, and the announce
+/// call gives the same message with medium priority, because the screen reader
+/// does not speak the change of the line (rows A-4 and A-5).
+pub const SAVE_MEANS: &[Means] = &[Means::Label, Means::AnnounceMedium];
 
 /// The means that a word names (the trials of row A-5).
 #[cfg(any(test, feature = "trial"))]
@@ -309,7 +315,7 @@ mod tests {
         assert_eq!(means_of("label"), Some(Means::Label));
         assert_eq!(means_of("notification"), Some(Means::Notification));
         assert_eq!(means_of("other"), None);
-        assert_eq!(SAVE_MEANS, &[Means::Label]);
+        assert_eq!(SAVE_MEANS, &[Means::Label, Means::AnnounceMedium]);
     }
 
     #[test]

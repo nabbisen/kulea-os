@@ -77,16 +77,21 @@ pub(crate) fn build(app: &gtk::Application, data_dir: PathBuf, means: &[Means]) 
     let list_label = gtk::Label::builder().label(text::FILE_LIST).xalign(0.0).width_chars(6).build();
     list_label.set_mnemonic_widget(Some(&list));
     list.update_relation(&[gtk::accessible::Relation::LabelledBy(&[list_label.upcast_ref()])]);
+    // the role of the line: a status (an alert only in a trial of row A-5)
+    #[cfg(any(test, feature = "trial"))]
+    let role = if means.contains(&Means::Alert) {
+        gtk::AccessibleRole::Alert
+    } else {
+        gtk::AccessibleRole::Status
+    };
+    #[cfg(not(any(test, feature = "trial")))]
+    let role = gtk::AccessibleRole::Status;
     let status = gtk::Label::builder()
         .label(text::READY)
         .xalign(0.0)
         .wrap(true)
         .max_width_chars(40)
-        .accessible_role(if means.contains(&Means::Alert) {
-            gtk::AccessibleRole::Alert
-        } else {
-            gtk::AccessibleRole::Status
-        })
+        .accessible_role(role)
         .build();
 
     let buttons = gtk::Box::new(gtk::Orientation::Horizontal, 6);
@@ -132,14 +137,20 @@ pub(crate) fn build(app: &gtk::Application, data_dir: PathBuf, means: &[Means]) 
         // Save: the result is given by the means of the package (row A-5); the
         // status line is a label whose text changes.
         let (form, status) = (form.clone(), status.clone());
-        let (means, app) = (means.to_vec(), app.clone());
+        let means = means.to_vec();
+        #[cfg(any(test, feature = "trial"))]
+        let app = app.clone();
         save.connect_clicked(move |_| {
             let message = core::saved_message(&core::save(&data_dir, &form.borrow()));
             for means in &means {
                 match means {
-                    Means::Label | Means::Alert => status.set_label(&message),
+                    Means::Label => status.set_label(&message),
                     Means::AnnounceMedium => status.announce(&message, gtk::AccessibleAnnouncementPriority::Medium),
+                    #[cfg(any(test, feature = "trial"))]
                     Means::AnnounceHigh => status.announce(&message, gtk::AccessibleAnnouncementPriority::High),
+                    #[cfg(any(test, feature = "trial"))]
+                    Means::Alert => status.set_label(&message),
+                    #[cfg(any(test, feature = "trial"))]
                     Means::Notification => {
                         app.send_notification(Some("saved"), &gtk::gio::Notification::new(&message));
                     }
