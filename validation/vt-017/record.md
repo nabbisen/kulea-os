@@ -4,11 +4,11 @@
 |---|---|
 | Task | VT-017 ([KOS-PMG-04](../../docs/src/project/backlog.md), section 3.4) |
 | RFC and Handoff | [RFC 003](../../rfcs/accepted/003-desktop-session-toolkit-and-privilege.md), sections 5.2, 5.3, 5.5, 5.7, and 7; [H-003-05](../../rfcs/handoffs/003-desktop-session-toolkit-and-privilege/H-003-05-gui-toolkit-prototype.md) |
-| Date | 2026-12-21 (Parts 1 to 3). The clock of the guest reads UTC. |
+| Date | 2026-12-21 to 2026-12-23. The clock of the guest reads UTC. |
 | Baseline release | OpenBSD 8.0, amd64, as released. No patch is applied. |
 | Carried out by | The developer role |
-| State | In progress: Part 3 (the rows B again for the final package, and the rows R-1, S-1, S-5, A-1, T-1, and B-6, on the source and the port of the commits named in section 4.3). The other rows of the session follow in Parts 4 and 5. |
-| Result | Not yet stated |
+| State | Every row has a result (section 9). Parts 1 to 5 reviewed and accepted; Part 6 (row A-6) to be reviewed. |
+| Result | The means exist and work for this window, with the exceptions of section 2. The most serious one: the content of a hidden password field of GTK 4 is exposed through the accessibility interface (A-6; how, is withheld for now, section 4.15). R-1, A-4, A-6, and T-1 are Shown not to hold; every other row is Shown |
 
 ## 1. Question
 
@@ -28,8 +28,10 @@ H-003-05 turns it into the rows of its WP-3: B-1 to B-5 for the build, and R-1, 
 4. With the theme of the session, keyboard focus on "Save" is not visible, and the check box is below the contrast and target limits (V-2).
 5. A change of the resolution to 200 % while the program runs leaves the lower part of the window below the display (V-1).
 6. A restart of IBus ends the confined program; a restart of fcitx5 does not (S-7).
+7. **The content of a hidden password field is not protected from a client of the accessibility interface.** The events and the screen reader give bullets. How the content is obtained is withheld for now (section 4.15) (A-6).
+8. **A program under `pledge(2)` ends at the first character that is typed into a password field of GTK 4** (`mlock(2)`, which no promise allows), so the row A-6 ran without `pledge` (A-6).
 
-All rows of Parts 1 to 5 have been run; the coverage is in section 9, the facts that the documents need are in section 6.
+All rows of Parts 1 to 6 have been run; the coverage is in section 9, the facts that the documents need are in section 6.
 
 ## 3. Environment
 
@@ -462,6 +464,22 @@ The sum of resident sizes leaves out the processes of the test, and by a mistake
 
 **Runs that were repeated, and why.** (1) `s7e`: above. (2) `v1` and `v2`: in the first runs the level-2 program stopped with a panic under `Greybird` (status -6) before it printed the contrast; two further runs of `v2` (`v2x`, `v2y`) read the error: `src/inspect.rs:441`, a byte range that starts after its end. The reader of colours took the next `(` and the next `)` after the letters `rgb`; it now reads a colour only where `(` follows `rgb` or `rgba`. V-1 and V-2 ran again with the fixed program, and B-5 too. The assertions of the first runs had passed; their evidence is kept beside the new runs.
 
+### 4.15 Part 6: the password field (A-6)
+
+**The window and the build.** The window of the row is in `source/src/trial.rs`, which only the feature `trial` compiles (commit `3e25724`): an ordinary text field and a `GtkPasswordEntry` with its icon that shows the text, each with a visible label related to it. The environment variable `VT017_WINDOW=password` selects it. **The package is not changed:** one build of the port from that commit (run `vt017-b-port-build-8`, `evidence/port-build-a6.txt`; the dist file 22,729 bytes, 19 tests passed, `portcheck` status 0, the two block rules 0 packets) gives the program `e0504cd36ac30483dc479f99c464f8e94a29547e4678249c270a23efe2abf495`, the one of section 4.14; the package holds the same files as that of run `vt017-b-port-build-7`, and `+CONTENTS` differs in `@ts` alone. The program of the row is the trial program, 892,496 bytes, SHA-256 `863fab4b…` (`evidence/dev-trial-a6.txt`).
+
+**The sets of the package do not allow the field** (run `vt017-g-a6k-1`, `evidence/row-a6-pledge.txt`; both calls, traced with `ktrace`). The program starts and shows the window; at the first letter typed into the password field it maps 16 KiB and calls `mlock(2)` on them, `pledge(2)` refuses (`PLDG mlock, ""`), and the program ends with SIGABRT. It leaves a core file of 27,395,432 bytes, mode 600, in the home directory. No promise allows the call: the table `pledge_syscalls` of `sys/kern/kern_pledge.c` of the release has no entry for `mlock`, and `pledge_syscall` refuses a call without one. That GTK makes the call to hold the text of the password field in locked memory is my reading of the trace; the source of GTK is not in the release tree. So the row ran under `unveil(2)` with the paths of the package and **without `pledge(2)`**.
+
+**The row** (run `vt017-g-a6g-1`; Orca 50.2 running, the account without settings of its own; from `vt017-g.qcow2` `6cbea91f…`, unchanged after the run). The host types one text into the ordinary field and another into the password field with the keyboard of the rig; neither is a password of the rig. The text is shown and hidden again. What the row found, in short:
+
+- The field is marked as a password field: role `password text`, name `Password` (from the related label).
+- While the text is hidden, the events of a change of text carry bullets, and Orca speaks bullets, while the text is typed and when the focus comes back to the field. While it is shown, both give the text.
+- While the text is hidden, a client of the accessibility bus of the session nevertheless obtains the content, in more than one way. A second client, which shares no library with the first and was started after the text was typed, obtains it too (run `vt017-g-a6d-1`).
+
+**Result: Shown not to hold.** The field is marked as a password field, and the screen reader does not speak its hidden content. Its content is nevertheless exposed, while hidden, to a client of the accessibility bus of the session.
+
+**What this record withholds.** The fault is one of GTK, not of the prototype. The project owner decided on 2026-12-23 that it is reported to the maintainers of GTK in private before the way is published. Until they have corrected it or agreed to its publication, or until a date that the project owner sets, this record does not state how the content is obtained, and three things stay unpublished: the full text of this section, the procedures of the row (the additions to `60-rows.py`, `70-evidence.py`, and `t-vt017.py`), and the evidence of the row (`evidence/row-a6.txt`). They are kept and are published in this place afterwards. This shortened text was written by the architecture role from the full section of the developer role. The two captures (`evidence/a6-hidden.png`, `evidence/a6-shown.png`) show the window in both states.
+
 ## 5. Procedure
 
 | Step | Command | What it does |
@@ -484,6 +502,7 @@ The sum of resident sizes leaves out the processes of the test, and by a mistake
 | 16 | `python3 -I -B validation/vt-017/60-rows.py vt017-g RUN` with RUN `scene-NAME`, `later-NAME`, `cost-NAME` | The searches of section 4.11 (they give no result of a row) |
 | 17 | `60-rows.py vt017-g a2-p`, `a34-p`, `i1-p`, `i2-p`, `s5-entry` (`job-s5.sh`), and the runs of rows 13 and 14 again | The rows of section 4.12; `70-evidence.py` writes `row-a2`, `a34`, `i1`, `i2` too |
 | 18 | `60-rows.py vt017-g RUN LABEL` with RUN `tree-p`, `b6-p-env`, `operate-p` (five times), `a2-p`, `a34-p`, `i1-p`, `i2-p`, `probes-p`, `s5-entry`, `s7p-orca`, `s7p-ibus`, `s7p-fcitx`, `v1-p`, `v2-p`, `v3-p`, `m1-cairo` and `m1-default` (three times each), `rest-cairo-p`, `rest-default`, `look-cairo`, `look-default`, `s7-ibus-error` | The rows of section 4.14, each from the recorded state; the rows V and the runs `rest-default`, `m1-default`, and `s7-ibus-error` need the programs that step 9 makes (`inspect`, `trial`) |
+| 19 | `25-dev.py trial`, `40-port.py`, `50-build.py vt017-b build`; the procedures of the row, withheld for now (section 4.15) | Row A-6 (section 4.15) |
 
 Every run of a guest goes through the heat guard (`python3 -I -B validation/vt-027/guard.py LABEL -- COMMAND`), at the lowest priority, one guest at a time. The files of the guest are `guest-*.sh` (console) and `job-*.sh` (agent).
 
@@ -528,6 +547,9 @@ What this shows: the compilation of `gtk4` in the class `staff` **passed in both
 | With the theme of the session, keyboard focus on "Save" and on the check box changes no pixel (V-2, V-3); under `HighContrast` the ring is there after a start, not after a change while the program runs | AX-004 and the keyboard requirements; KOS-ARC-04, the theme of the profile | The profile names a theme whose focus indicator is visible under GTK 4, or the components draw their own; a check looks at the pixels |
 | With the theme of the session the check box is 23 pixels high (V-2) | AX-012, targets of 24 by 24 | The theme or the component rules give the height |
 | After a change of the resolution to 192 while the program runs, the lower part of the window was below the display; the names of the desktop icons and the title in the panel are cut off at 200 % (V-1) | AX-003, "fully operable at 200 %" on 1366 by 768; AT-AX-03 | The acceptance test says whether a setting changed in a running session counts, and it covers the desktop too |
+| GTK 4.22.5 exposes the content of a hidden password field to a client of the accessibility bus; its events and Orca give bullets (A-6) | ADR-0024, section 8, item 4, and its security aspect 2; AX-002 | The statement that a GTK 4 component does not expose the content of a password field does not hold. The mark as a password field keeps the content from the speech, not from a client of the bus. The documents state what a component that takes a password does, and whether the fault is reported to GTK |
+| A client of the accessibility bus reads a password that it did not see being typed (one typed before it started: the second look of section 4.15); the pictures of the window show bullets only | ADR-0024, security aspect 1: "In an X11 session this adds no capability that programs of the session do not already have" | The sentence is checked against this case |
+| A program under `pledge(2)` ends with SIGABRT at the first character typed into a `GtkPasswordEntry` (`mlock(2)`, which no promise allows), and leaves a core file (A-6) | NFR-SEC-006; ADR-0007, section 8.4; the authentication dialog of ADR-0008 | A component that takes a password cannot both use this control and call `pledge`. The documents state which gives way, before such a component is designed |
 | The display of the session guest is 1360 by 768 (V-1) | AT-AX-03, 1366 by 768 | The rig states the width that it gives, or the test uses another display mode |
 
 ## 7. Differences
@@ -552,6 +574,7 @@ What this shows: the compilation of `gtk4` in the class `staff` **passed in both
 
 16. **Part 5b.** (a) The other means of A-5 are now compiled only with the feature `trial` or in the tests. (b) `error` is in the first set of the S-7 variant too (section 4.14). (c) The session rows ran with the package of `f7803f0`; the final package of `443e8c5` holds the same files and the rows were not run again for it. (d) V-1 has two settings (font and resolution) where the row names "a larger text size". (e) V-3 reads pictures of the window, which the Handoff does not name as a means. (f) The captures of the look at the renderers (`lookd`, `lookc`) stay in the work area.
 17. **Repeats in Part 5b:** `s7e` (a fault of my test), `v1` and `v2` (a fault of the level-2 program), both in section 4.14.
+18. **Part 6.** (a) The row ran under `unveil(2)` without `pledge(2)`, as section 4.15 explains. (b) The window is compiled with the feature `trial`, not with a feature of its own, so that neither `Cargo.toml` nor a line of the code of the package changes. (c) One more difference concerns the procedure of the row and is withheld with it (section 4.15). (d) Repeats: section 4.15.
 
 ## 8. Limits
 
@@ -561,7 +584,9 @@ The crate list is the result of one resolution of cargo from the candidate crate
 
 **Of Part 5.** (1) The rows V are one window on one theme pair and one display without acceleration; the focus indicator is judged from captures of one button (and the check box under one theme), the counts are of four runs. (2) The contrast means reads colour nodes: a component drawn with an image is not read. (3) V-3 sees what differs between pictures taken about every 9 ms; a dialog, the list of the drop-down, and scrolling were not recorded. (4) M-1 is three first starts for each renderer; memory after long use is not measured. (5) The S-7 variant with `error` is one complete run.
 
-## 9. Coverage of the rows (state after Part 5)
+**Of Part 6.** (1) The row is one run of one control of one version of the toolkit, in the X11 session. A `GtkEntry` with its visibility off was not tried, neither for what AT-SPI returns nor under `pledge`. The promise `error`, under which the refused `mlock` would be an error and not the end of the program, was not tried. (2) The search looks for two texts of letters; the settings of Orca for echo are the defaults. (3) The events that the test listens to are those of text, its selection and caret, properties, states, announcements, children, values, attributes, focus, and windows. (4) Whether GTK knows of the fault or has changed it in a later version is not established from the release.
+
+## 9. Coverage of the rows (state after Part 6)
 
 | Row | Result word | State |
 |---|---|---|
@@ -577,6 +602,7 @@ The crate list is the result of one resolution of cargo from the candidate crate
 | A-3 | Shown | Section 4.14: the announce call of "Save" is spoken with the focus unmoved on the button; so is that of "Clear" after its dialog |
 | A-4 | Shown not to hold | The message of the label is not in the transcript, the focus unmoved (the package of section 4.12, and the label alone in section 4.13); the final package cannot show it, because it also announces |
 | A-5 | Shown | Section 4.13 (trial program): the announce call at both priorities and a notification are spoken; the status label and an alert label are not |
+| A-6 | Shown not to hold | Section 4.15: marked as a password field, and Orca does not speak the hidden content; a client of the accessibility bus obtains it nevertheless (how, is withheld for now); without `pledge`, which ends the program |
 | T-1 | Shown not to hold | For the check box (no action in AT-SPI); every other control in five runs; the added step with the keyboard passes, outside the rule |
 | S-1 | Shown | Sections 4.9 and 4.11: the sets of the package and the place `Start` |
 | S-2 | Shown | Section 4.11: Orca needs no more |

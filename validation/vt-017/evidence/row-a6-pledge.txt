@@ -1,0 +1,44 @@
+Row A-6, the window under both calls with the sets of the package: one letter typed into the password field, the calls traced (no result of the row)
+
+=== vt017-g-a6k-1
+--- result-1
+  | 23:05:51 started /tmp/vt017-bin/vt017-proto, process 95742, environment [('GSK_RENDERER', 'cairo'), ('VT017_EXPECT', 'violetharbor'), ('VT017_FIXED', '1'), ('VT017_WINDOW', 'password')]
+  | 23:05:51 the window is in the tree after 0.6 s
+  | 23:06:01 ok: the password field is in the tree
+  | 23:06:04 key pressed by the host: tab
+  | 23:06:07 focus after Tab: password text 'Password'
+  | 23:06:07 the program before the first letter in the password field: runs
+  | 23:06:09 text typed by the host: v
+  | 23:06:17 the program after one letter in the password field: ended with status -6
+  | 23:06:17 lines of the program on its field: []
+  | 23:06:22 core file: -rw-------  1 tester  tester  27395432 Dec 22 23:06 ./vt017-proto.core
+  | -rw-------  1 tester  tester  27395432 Dec 22 23:06 /home/tester/vt017-proto.core
+  | 23:06:22 the program ended with status -6
+  | 23:06:23 ktrace: refusals by pledge(2): 1
+  | 23:06:23 ktrace: 95742 vt017-proto RET recvmsg -1 errno 35 Resource temporarily unavailable
+  | 23:06:23 ktrace: 95742 vt017-proto CALL clock_gettime(CLOCK_MONOTONIC,0x7547fcb852f8)
+  | 23:06:23 ktrace: 95742 vt017-proto STRU struct timespec { 70.234713687 }
+  | 23:06:23 ktrace: 95742 vt017-proto RET clock_gettime 0
+  | 23:06:23 ktrace: 95742 vt017-proto CALL clock_gettime(CLOCK_MONOTONIC,0x7547fcb85278)
+  | 23:06:23 ktrace: 95742 vt017-proto STRU struct timespec { 70.234716694 }
+  | 23:06:23 ktrace: 95742 vt017-proto RET clock_gettime 0
+  | 23:06:23 ktrace: 95742 vt017-proto CALL mmap(0,0x2000,0x3<PROT_READ|PROT_WRITE>,0x1002<MAP_PRIVATE|MAP_ANON>,-1,0)
+  | 23:06:23 ktrace: 95742 vt017-proto RET mmap 3090864861184/0x2cfa5e6f000
+  | 23:06:23 ktrace: 95742 vt017-proto CALL mmap(0,0x4000,0x3<PROT_READ|PROT_WRITE>,0x1002<MAP_PRIVATE|MAP_ANON>,-1,0)
+  | 23:06:23 ktrace: 95742 vt017-proto RET mmap 3090262753280/0x2cf82038000
+  | 23:06:23 ktrace: 95742 vt017-proto CALL mlock(0x2cf82038000,0x4000)
+  | 23:06:23 ktrace: 95742 vt017-proto PLDG mlock, "", errno 1 Operation not permitted
+  | 23:06:23 ktrace: 95742 vt017-proto STRU struct pollfd [3] { fd=7, events=0x1<POLLIN>, revents=0<> } { fd=8, events=0x1<POLLIN>, revents=0<> } { fd=10, events=0x1<POLLIN>, revents=0<> }
+  | 23:06:23 ktrace: 95742 vt017-proto STRU struct pollfd [2] { fd=3, events=0x1<POLLIN>, revents=0<> } { fd=12, events=0x1<POLLIN>, revents=0<> }
+  | 23:06:23 the program ended with status -6
+  | 23:06:23 orca ended with status None
+--- result-3
+  | vt017-proto: sets: promises "stdio rpath wpath cpath unix prot_exec flock proc" later "stdio rpath wpath cpath" paths [("/etc/fonts/fonts.conf", "r"), ("/etc/fonts/conf.d", "r"), ("/etc/fonts/conf.avail", "r"), ("/usr/X11R6/lib", "r"), ("/usr/local/share/themes", "r"), ("/usr/local/share/fonts", "r"), ("/usr/local/lib/gtk-4.0/4.0.0/immodules", "r"), ("/usr/local/lib/libibus-1.0.so.4.5", "r"), ("/u
+  | (process:95742): Gtk-WARNING **: 23:05:51.436: Locale not supported by C library.
+  | 	Using the fallback 'C' locale.
+  | (vt017-proto:95742): IBUS-WARNING **: 23:05:51.599: Failed to mkdir /home/tester/.rig/out/scratch/config/ibus/bus: No such file or directory
+--- result-5
+  | python: /usr/local/bin/python3; mode a6k; program trial; environment VT017_FIXED=1 GSK_RENDERER=cairo VT017_WINDOW=password VT017_EXPECT=violetharbor
+  | program: /tmp/vt017-bin/vt017-proto 863fab4bd7508c177827d2c267b446d44ce0fc58e96beb558a353ab3a347c5c5
+  | t-vt017.py status 0
+

@@ -1,0 +1,23 @@
+A development build of the trial program with the window of row A-6 (VT-017)
+
+Run vt017-d-dev-60; guest-dev.sh ended with status 0
+
+  | === guest-dev begin
+  | mode: trial
+  | mode: trial
+  | start 1797979071
+  |    Compiling vt017-proto v0.1.0 (/home/tester/dev/prototype)
+  | warning: constant `RENDERER` is never used
+  |    --> src/core.rs:185:11
+  |     |
+  | 185 | pub const RENDERER: &str = "cairo";
+  |     |           ^^^^^^^^
+  |     |
+  |     = note: `#[warn(dead_code)]` (part of `#[warn(unused)]`) on by default
+  | warning: `vt017-proto` (bin "vt017-proto") generated 1 warning
+  |     Finished `release` profile [optimized] target(s) in 3.15s
+  | end 1797979074
+  | cargo status: 0
+  | RIGFILE out 863fab4bd7508c177827d2c267b446d44ce0fc58e96beb558a353ab3a347c5c5 vt017-proto-trial
+  | archive written to /dev/rsd1c
+  | === guest-dev end 0
