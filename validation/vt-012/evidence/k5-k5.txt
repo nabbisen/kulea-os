@@ -1,0 +1,39 @@
+=== the process
+uid=1000(tester) gid=1000(tester) groups=1000(tester), 0(wheel)
+  PID  PPID TT  COMMAND
+73079 74741 ??  sh /home/tester/.rig/in/test.sh /home/tester/.rig/out
+controlling terminal: no
+=== wrong current password
+Changing password for tester.
+Old password:passwd: Permission denied
+passwd: /etc/master.passwd: unchanged
+status 1
+=== a new password of digits only, given once
+Changing password for tester.
+Old password:New password:Please don't use all-digit passwords.
+Please use a different password. Unusual capitalization,
+control characters, or digits are suggested.
+New password:Password unchanged.
+status 0
+=== a new password of two characters, given twice
+Changing password for tester.
+Old password:New password:Please enter a longer password.
+New password:Please enter a longer password.
+New password:Password unchanged.
+status 0
+=== the repetition differs
+Changing password for tester.
+Old password:New password:Retype new password:Mismatch; try again, EOF to quit.
+New password:Password unchanged.
+status 0
+=== current and new password
+Changing password for tester.
+Old password:New password:Retype new password:passwd: password updated successfully
+status 0
+=== a new password of two characters, given three times and then twice more
+Changing password for tester.
+Old password:New password:Please enter a longer password.
+New password:Please enter a longer password.
+New password:Please enter a longer password.
+New password:Retype new password:passwd: password updated successfully
+status 0

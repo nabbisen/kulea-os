@@ -1,0 +1,190 @@
+=== run k4 begin
+RIGSIGNAL test login-tester
+RIGSIGNAL signed-in tester
+ack of the host: login-tester (after 19 s): 1
+session record after 0 s: 1000 :0 1797998095
+drwxr-xr-x  2 root  wheel  512 Dec 23 03:55 /var/run/kulea
+srw-rw-rw-  1 root  wheel    0 Dec 23 03:54 /var/run/kulea/helper.sock
+-rw-r--r--  1 root  wheel   19 Dec 23 03:54 /var/run/kulea/session
+=== OP-14 for std1 with a new password
+connected
+result=authentication-required
+result=ok
+entry of std1 in master.passwd changed: yes
+--- programs started by the executor, and by them
+=== process 62173: /usr/libexec/auth/login_passwd
+arguments: 'passwd' '-s' 'response' '--' 'tester' 'staff'
+environment:
+=== process 49203: /usr/bin/passwd
+arguments: '/usr/bin/passwd' 'std1'
+environment:
+=== process 46013: /usr/sbin/pwd_mkdb
+arguments: 'pwd_mkdb' '-d' '/etc' '-s' '-u' 'std1' '/etc/ptmp'
+environment:
+=== process 85596: /usr/libexec/auth/login_passwd
+arguments: 'passwd' '-s' 'response' '--' 'std1' 'default'
+environment:
+executions of the named programs: 4, of all programs: 5
+--- paths that passwd(1) and pwd_mkdb(8) looked up
+passwd "/usr/libexec/ld.so"
+passwd "/var/run/ld.so.hints"
+passwd "/usr/lib/libc.so.104.0"
+passwd "/usr/lib/librpcsvc.so.3.0"
+passwd "/usr/lib/libutil.so.22.0"
+passwd "/etc/spwd.db"
+passwd "/etc/ptmp"
+passwd "/etc/master.passwd"
+passwd "/etc/login.conf"
+passwd "/etc/login.conf.db"
+passwd "/etc/login.conf.d"
+passwd "/bin/sh"
+passwd "/etc/shells"
+passwd "/usr/sbin/pwd_mkdb"
+passwd "/etc/login.conf.db"
+passwd "/etc/login.conf"
+passwd "/dev/tty"
+passwd "/etc/ptmp"
+passwd "/etc/master.passwd"
+passwd "/etc/ptmp"
+passwd "/usr/sbin/pwd_mkdb"
+pwd_mkdb "/usr/libexec/ld.so"
+pwd_mkdb "/var/run/ld.so.hints"
+pwd_mkdb "/usr/lib/libutil.so.22.0"
+pwd_mkdb "/usr/lib/libc.so.104.0"
+pwd_mkdb "/etc/group"
+pwd_mkdb "/etc/ptmp"
+pwd_mkdb "/etc/pwd.db"
+pwd_mkdb "/etc/spwd.db"
+pwd_mkdb "/etc/spwd.db.tmp"
+pwd_mkdb "/etc/shells"
+pwd_mkdb "/etc/spwd.db.tmp"
+pwd_mkdb "/etc/spwd.db"
+pwd_mkdb "/etc/ptmp"
+pwd_mkdb "/etc/master.passwd"
+--- the descriptors 0 to 2: calls of passwd(1) that read or write them
+   1 write(2,BUF,0x1c)
+   1 write(2,BUF,0xd)
+  14 read(0,BUF,0x1)
+   1 write(2,BUF,0x14)
+  14 read(0,BUF,0x1)
+   1 write(2,BUF,0x26)
+=== OP-14 with a new password that the rules of the class refuse (all digits)
+connected
+result=failed-verification
+entry of std1 in master.passwd changed: no
+=== OP-14 with a new password of 7 characters, for an administrator, and for root
+connected
+result=refused-invalid parameter=4
+result=refused-precondition
+result=refused-invalid parameter=2
+entry of std1 in master.passwd changed: no
+=== passwd(1) run by root without a controlling terminal, with words that are not the test passwords
+--- lines on standard input: Trace-word-one7 Trace-word-one7
+status 0
+standard output:
+standard error:
+Changing password for std1.
+New password:Retype new password:passwd: password updated successfully
+entry of std1 in master.passwd changed: yes
+reads and writes of passwd(1) on the descriptors 0 to 2, in their order:
+fd 2: wrote 28 octets
+fd 2: wrote 13 octets
+fd 0: read 16 octets in 16 calls
+fd 2: wrote 20 octets
+fd 0: read 16 octets in 16 calls
+fd 2: wrote 38 octets
+--- lines on standard input: 31415926535 31415926535
+status 0
+standard output:
+standard error:
+Changing password for std1.
+New password:Please don't use all-digit passwords.
+Please use a different password. Unusual capitalization,
+control characters, or digits are suggested.
+New password:Please don't use all-digit passwords.
+Please use a different password. Unusual capitalization,
+control characters, or digits are suggested.
+New password:Password unchanged.
+entry of std1 in master.passwd changed: no
+reads and writes of passwd(1) on the descriptors 0 to 2, in their order:
+fd 2: wrote 28 octets
+fd 2: wrote 13 octets
+fd 0: read 12 octets in 12 calls
+fd 2: wrote 38 octets
+fd 2: wrote 57 octets
+fd 2: wrote 45 octets
+fd 2: wrote 13 octets
+fd 0: read 12 octets in 12 calls
+fd 2: wrote 38 octets
+fd 2: wrote 57 octets
+fd 2: wrote 45 octets
+fd 2: wrote 13 octets
+fd 2: wrote 20 octets
+--- lines on standard input: 31415926535 31415926535 31415926535 31415926535 31415926535
+status 0
+standard output:
+standard error:
+Changing password for std1.
+New password:Please don't use all-digit passwords.
+Please use a different password. Unusual capitalization,
+control characters, or digits are suggested.
+New password:Please don't use all-digit passwords.
+Please use a different password. Unusual capitalization,
+control characters, or digits are suggested.
+New password:Please don't use all-digit passwords.
+Please use a different password. Unusual capitalization,
+control characters, or digits are suggested.
+New password:Retype new password:passwd: password updated successfully
+entry of std1 in master.passwd changed: yes
+reads and writes of passwd(1) on the descriptors 0 to 2, in their order:
+fd 2: wrote 28 octets
+fd 2: wrote 13 octets
+fd 0: read 12 octets in 12 calls
+fd 2: wrote 38 octets
+fd 2: wrote 57 octets
+fd 2: wrote 45 octets
+fd 2: wrote 13 octets
+fd 0: read 12 octets in 12 calls
+fd 2: wrote 38 octets
+fd 2: wrote 57 octets
+fd 2: wrote 45 octets
+fd 2: wrote 13 octets
+fd 0: read 12 octets in 12 calls
+fd 2: wrote 38 octets
+fd 2: wrote 57 octets
+fd 2: wrote 45 octets
+fd 2: wrote 13 octets
+fd 0: read 12 octets in 12 calls
+fd 2: wrote 20 octets
+fd 0: read 12 octets in 12 calls
+fd 2: wrote 38 octets
+--- lines on standard input: Trace-word-two7 Trace-word-other7
+status 0
+standard output:
+standard error:
+Changing password for std1.
+New password:Retype new password:Mismatch; try again, EOF to quit.
+New password:Password unchanged.
+entry of std1 in master.passwd changed: no
+reads and writes of passwd(1) on the descriptors 0 to 2, in their order:
+fd 2: wrote 28 octets
+fd 2: wrote 13 octets
+fd 0: read 16 octets in 16 calls
+fd 2: wrote 20 octets
+fd 0: read 18 octets in 18 calls
+fd 2: wrote 34 octets
+fd 2: wrote 13 octets
+fd 2: wrote 20 octets
+--- log of the helper
+Dec 23 03:54:37 rig kulea-helperd[57951]: started
+Dec 23 03:55:16 rig kulea-helperd[57951]: operation=OP-14 user=1000 name=tester class=B authorization=password result=ok account=std1 failures=0 time=1797998116
+Dec 23 03:55:16 rig kulea-helperd[57951]: operation=OP-14 user=1000 name=tester class=B authorization=period result=failed-verification account=std1 failures=0 time=1797998116
+Dec 23 03:55:16 rig kulea-helperd[57951]: operation=OP-14 user=1000 name=tester class=B authorization=period result=refused-invalid account=std1 failures=0 time=1797998116
+Dec 23 03:55:16 rig kulea-helperd[57951]: operation=OP-14 user=1000 name=tester class=B authorization=period result=refused-precondition account=adm2 failures=0 time=1797998116
+Dec 23 03:55:16 rig kulea-helperd[57951]: operation=OP-14 user=1000 name=tester class=B authorization=period result=refused-invalid account=root failures=0 time=1797998116
+RIGFILE out 9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa job-status
+RIGFILE out dc2ad3ebf93d76fe3b12c26fadc2228ee26d42d48eed2dc6525808b1ce74ed44 k4-log.txt
+RIGFILE out a3ab986af9d15a398daa6d2db457d0610b4b9db1295f5c3185d36760b2d89d24 k4.txt
+archive of the results written to /dev/rsd1c
+=== job end 0
+RIGSIGNAL job-end 0

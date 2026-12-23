@@ -1,0 +1,109 @@
+=== run k6 begin
+fresh_home tester: autostart 
+RIGSIGNAL test login-tester
+RIGSIGNAL signed-in tester
+ack of the host: login-tester (after 16 s): 1
+session record after 0 s: 1000 :0 1797997828
+drwxr-xr-x  2 root  wheel  512 Dec 23 03:50 /var/run/kulea
+srw-rw-rw-  1 root  wheel    0 Dec 23 03:50 /var/run/kulea/helper.sock
+-rw-r--r--  1 root  wheel   19 Dec 23 03:50 /var/run/kulea/session
+connected
+result=authentication-required
+result=authentication-failed
+result=authentication-failed
+result=ok enabled=false running=false
+connected
+result=ok
+connected
+result=authentication-required
+result=ok account=second
+session ready after 0 s (the launcher of the session wrote ~/.rig/ready)
+test t-k5.sh started through the launcher of the session
+status of the test: 0 after 1 s
+--- log of the test
+=== the process
+uid=1000(tester) gid=1000(tester) groups=1000(tester), 0(wheel)
+  PID  PPID TT  COMMAND
+93387 16429 ??  sh /home/tester/.rig/in/test.sh /home/tester/.rig/out
+controlling terminal: no
+=== wrong current password
+Changing password for tester.
+Old password:passwd: Permission denied
+passwd: /etc/master.passwd: unchanged
+status 1
+=== a new password of digits only, given once
+Changing password for tester.
+Old password:New password:Please don't use all-digit passwords.
+Please use a different password. Unusual capitalization,
+control characters, or digits are suggested.
+New password:Password unchanged.
+status 0
+=== a new password of two characters, given twice
+Changing password for tester.
+Old password:New password:Please enter a longer password.
+New password:Please enter a longer password.
+New password:Password unchanged.
+status 0
+=== the repetition differs
+Changing password for tester.
+Old password:New password:Retype new password:Mismatch; try again, EOF to quit.
+New password:Password unchanged.
+status 0
+=== current and new password
+Changing password for tester.
+Old password:New password:Retype new password:passwd: password updated successfully
+status 0
+=== a new password of two characters, given three times and then twice more
+Changing password for tester.
+Old password:New password:Please enter a longer password.
+New password:Please enter a longer password.
+New password:Please enter a longer password.
+New password:Retype new password:passwd: password updated successfully
+status 0
+the words: 1 the control word, 2 to 8 the passwords tester, adm2, std1, second, std1 new, second new, wrong
+--- ps: samples taken, and words seen in an argument list or an environment
+147
+ 116 word 1
+--- programs of the traces that received or checked a password
+/tmp/kd-xenodm.txt: 99 argument lists, 99 environments
+=== process 1373: /usr/libexec/auth/login_passwd
+arguments: 'passwd' '-v' 'login=yes' '-s' 'response' '--' 'tester' 'staff'
+=== process 32562: /usr/bin/passwd
+arguments: '/usr/bin/passwd'
+=== process 37846: /usr/bin/passwd
+arguments: '/usr/bin/passwd'
+=== process 41505: /usr/bin/passwd
+arguments: '/usr/bin/passwd'
+=== process 81901: /usr/bin/passwd
+arguments: '/usr/bin/passwd'
+=== process 8027: /usr/bin/passwd
+arguments: '/usr/bin/passwd'
+=== process 27284: /usr/bin/passwd
+arguments: '/usr/bin/passwd'
+executions of the named programs: 7, of all programs: 99
+/tmp/kd-helper.txt: 39 argument lists, 36 environments
+=== process 89095: /usr/libexec/auth/login_passwd
+arguments: 'passwd' '-s' 'response' '--' 'tester' 'staff'
+=== process 37450: /usr/libexec/auth/login_passwd
+arguments: 'passwd' '-s' 'response' '--' 'tester' 'staff'
+=== process 66579: /usr/libexec/auth/login_passwd
+arguments: 'passwd' '-s' 'response' '--' 'tester' 'staff'
+=== process 48915: /usr/bin/passwd
+arguments: '/usr/bin/passwd' 'std1'
+=== process 83364: /usr/libexec/auth/login_passwd
+arguments: 'passwd' '-s' 'response' '--' 'std1' 'default'
+=== process 51659: /usr/libexec/auth/login_passwd
+arguments: 'passwd' '-s' 'response' '--' 'tester' 'staff'
+executions of the named programs: 6, of all programs: 39
+--- the search of the filesystems and of the swap area
+word 1 in /tmp/k6-control
+searched: 83534 regular files below /, 5469943873 octets; not readable: 0
+searched: /dev/rsd0b: no word found
+RIGFILE out 9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa job-status
+RIGFILE out ecc9daa9c4ea52c6f3fe532ac672c2c1e7b0d5bf19f36f386c2ab4cc84e2c8cc k5.txt
+RIGFILE out 01e9a35e1c3b14042fc1466c9fc10b22bd36dfd250824d3a11bb28ede2dc4b4f k6-client.txt
+RIGFILE out aa8f4014a9efbd2d9828129adddd35fcb5ef37e8860d5a2c0bda3b3760d83f0f k6.txt
+RIGFILE out e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855 test.log
+archive of the results written to /dev/rsd1c
+=== job end 0
+RIGSIGNAL job-end 0

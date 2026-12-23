@@ -1,0 +1,6 @@
+Dec 23 03:54:37 rig kulea-helperd[57951]: started
+Dec 23 03:55:16 rig kulea-helperd[57951]: operation=OP-14 user=1000 name=tester class=B authorization=password result=ok account=std1 failures=0 time=1797998116
+Dec 23 03:55:16 rig kulea-helperd[57951]: operation=OP-14 user=1000 name=tester class=B authorization=period result=failed-verification account=std1 failures=0 time=1797998116
+Dec 23 03:55:16 rig kulea-helperd[57951]: operation=OP-14 user=1000 name=tester class=B authorization=period result=refused-invalid account=std1 failures=0 time=1797998116
+Dec 23 03:55:16 rig kulea-helperd[57951]: operation=OP-14 user=1000 name=tester class=B authorization=period result=refused-precondition account=adm2 failures=0 time=1797998116
+Dec 23 03:55:16 rig kulea-helperd[57951]: operation=OP-14 user=1000 name=tester class=B authorization=period result=refused-invalid account=root failures=0 time=1797998116

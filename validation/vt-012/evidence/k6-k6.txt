@@ -1,0 +1,39 @@
+the words: 1 the control word, 2 to 8 the passwords tester, adm2, std1, second, std1 new, second new, wrong
+--- ps: samples taken, and words seen in an argument list or an environment
+147
+ 116 word 1
+--- programs of the traces that received or checked a password
+/tmp/kd-xenodm.txt: 99 argument lists, 99 environments
+=== process 1373: /usr/libexec/auth/login_passwd
+arguments: 'passwd' '-v' 'login=yes' '-s' 'response' '--' 'tester' 'staff'
+=== process 32562: /usr/bin/passwd
+arguments: '/usr/bin/passwd'
+=== process 37846: /usr/bin/passwd
+arguments: '/usr/bin/passwd'
+=== process 41505: /usr/bin/passwd
+arguments: '/usr/bin/passwd'
+=== process 81901: /usr/bin/passwd
+arguments: '/usr/bin/passwd'
+=== process 8027: /usr/bin/passwd
+arguments: '/usr/bin/passwd'
+=== process 27284: /usr/bin/passwd
+arguments: '/usr/bin/passwd'
+executions of the named programs: 7, of all programs: 99
+/tmp/kd-helper.txt: 39 argument lists, 36 environments
+=== process 89095: /usr/libexec/auth/login_passwd
+arguments: 'passwd' '-s' 'response' '--' 'tester' 'staff'
+=== process 37450: /usr/libexec/auth/login_passwd
+arguments: 'passwd' '-s' 'response' '--' 'tester' 'staff'
+=== process 66579: /usr/libexec/auth/login_passwd
+arguments: 'passwd' '-s' 'response' '--' 'tester' 'staff'
+=== process 48915: /usr/bin/passwd
+arguments: '/usr/bin/passwd' 'std1'
+=== process 83364: /usr/libexec/auth/login_passwd
+arguments: 'passwd' '-s' 'response' '--' 'std1' 'default'
+=== process 51659: /usr/libexec/auth/login_passwd
+arguments: 'passwd' '-s' 'response' '--' 'tester' 'staff'
+executions of the named programs: 6, of all programs: 39
+--- the search of the filesystems and of the swap area
+word 1 in /tmp/k6-control
+searched: 83534 regular files below /, 5469943873 octets; not readable: 0
+searched: /dev/rsd0b: no word found

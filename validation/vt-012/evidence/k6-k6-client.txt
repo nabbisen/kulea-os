@@ -1,0 +1,10 @@
+connected
+result=authentication-required
+result=authentication-failed
+result=authentication-failed
+result=ok enabled=false running=false
+connected
+result=ok
+connected
+result=authentication-required
+result=ok account=second
