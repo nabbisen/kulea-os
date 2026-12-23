@@ -14,7 +14,7 @@ echo "date: $(date -u +%H:%M:%S)"
 id
 p=$$
 while [ "$p" -gt 1 ]; do
-	ps -o pid,ppid,user,tt,args -p "$p" | tail -n 1 | cut -c1-130
+	ps -ww -o pid,ppid,user,tt,args -p "$p" | tail -n 1 | cut -c1-130
 	p=$(ps -o ppid= -p "$p" | tr -d ' ')
 done
 echo remote-login-off | /usr/local/bin/vt012-client

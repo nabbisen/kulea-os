@@ -11,7 +11,7 @@ new=Gannet6; new=${new}Thistle         # PW_SECOND_NEW
 bad=Murrey5; bad=${bad}Anvil           # PW_WRONG
 echo "=== the process"
 id
-ps -o pid,ppid,tt,args -p $$
+ps -ww -o pid,ppid,tt,args -p $$
 if (: </dev/tty) 2>/dev/null; then echo "controlling terminal: yes"; else echo "controlling terminal: no"; fi
 try() { # try TITLE: standard input is the lines of the standard input of the call
 	echo "=== $1"
