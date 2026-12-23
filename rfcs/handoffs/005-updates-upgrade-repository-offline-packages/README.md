@@ -6,3 +6,4 @@ The Handoffs are carried out in the order of the RFC, section 5.1. A Handoff is 
 
 | Handoff | Content |
 |---|---|
+| [H-005-01](./H-005-01-update-tools.md) | The update tools: check and installation (VT-007, first part) |
