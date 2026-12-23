@@ -45,7 +45,7 @@ The parser still encodes each accepted message again and compares the octets (KO
 | `/usr/local/bin/vt012-client` | The client of the tests |
 | `/etc/rc.d/kulea_helperd` | Service script |
 | `/usr/local/libexec/vt012/session-start`, `session-reset` | The two programs of the session record |
-| `/usr/local/share/vt012/xenodm-config` | The packaged display manager configuration |
+| `/usr/local/share/vt012/xenodm-config`, `Xsetup_0` | The packaged display manager configuration and the setup program of the profile |
 | `/var/run/kulea/helper.sock`, `/var/run/kulea/session` | Socket and session record |
 
 The account and the group `_kuleahelper` have the identifier 60100, the login class `daemon`, the home directory `/var/empty`, and the shell `/sbin/nologin`.
@@ -98,7 +98,7 @@ One line: the numeric user ID, the display name, and the time of the sign-in in 
 
 ### 2.12 Features for the tests
 
-Each is a Cargo feature and gives a package of its own. The account name of a request triggers it, so the grammar stays as it is: `trialopen`, `trialsocket`, `trialfork` (D-5), `trialnet` (S-2), `trialmlock` (S-3), `trialpanic` in the parser and `trialpanicx` in the executor (P-1). The descriptor process of X-1 is settled with that row.
+One Cargo feature, `trial`, gives a second package (the flavor `trial` of the port). The account name of a request selects a case, so the grammar stays as it is: `trialopen`, `trialsocket`, `trialfork` in the parser (D-5), `trialnet` in the executor (S-2), `trialmlockp` and `trialmlockx` (S-3), `trialpanicp` and `trialpanicx` (P-1), `p` for the parser and `x` for the executor. The descriptor process of X-1 is settled with that row.
 
 ### 2.13 Test passwords
 
