@@ -1,0 +1,174 @@
+=== run r3 begin
+=== the first process of the session is killed
+RIGSIGNAL test login-tester-first
+RIGSIGNAL signed-in tester
+ack of the host: login-tester-first (after 19 s): 1
+session record after 0 s: 1000 :0 1798010677
+drwxr-xr-x  2 root  wheel  512 Dec 23 07:24 /var/run/kulea
+srw-rw-rw-  1 root  wheel    0 Dec 23 07:24 /var/run/kulea/helper.sock
+-rw-r--r--  1 root  wheel   19 Dec 23 07:24 /var/run/kulea/session
+76633     1 root     /usr/local/sbin/vt012-helperd
+10565     1 root     /usr/X11R6/bin/xenodm -config /etc/kulea/xenodm/xenodm-config
+69906 10565 _x11     /usr/X11R6/bin/X :0 vt05 -auth /etc/X11/xenodm/authdir/authfiles/A:0-cA44XN (Xorg)
+84620 10565 root     xenodm: :0 (xenodm)
+33525 84620 tester   xfce4-session
+kill -KILL 33525: tester   xfce4-session (07:24:59)
+status of kill: 0
+RIGSIGNAL test window-after-first
+ack of the host: window-after-first (after 33 s): 1
+07:24:58 record: 1000 :0 1798010677; X server: 90750 69906 
+07:24:59 record: none; X server: 90750 69906 
+--- at the sign-in window (07:25:41)
+drwxr-xr-x  2 root  wheel  512 Dec 23 07:25 /var/run/kulea
+srw-rw-rw-  1 root  wheel    0 Dec 23 07:24 /var/run/kulea/helper.sock
+record: none
+crw--w--w-  1 root  wheel   0, 0 Dec 23 07:24 /dev/console
+crw-------  1 root  wheel  12, 4 Dec 10 03:44 /dev/ttyC4
+76633     1 root     /usr/local/sbin/vt012-helperd
+10565     1 root     /usr/X11R6/bin/xenodm -config /etc/kulea/xenodm/xenodm-config
+69906 10565 _x11     /usr/X11R6/bin/X :0 vt05 -auth /etc/X11/xenodm/authdir/authfiles/A:0-cA44XN (Xorg)
+97826 10565 root     xenodm: :0 (xenodm)
+=== 1798010699.224837 process 53462: /usr/local/libexec/vt012/session-reset
+arguments: '/bin/sh' '/usr/local/libexec/vt012/session-reset'
+environment:
+  DISPLAY=:0
+  HOME=/home/tester
+  LOGNAME=tester
+  PATH=/sbin:/usr/sbin:/bin:/usr/bin:/usr/X11R6/bin
+  SHELL=/bin/sh
+  USER=tester
+  WINDOWPATH=5
+  XAUTHORITY=/etc/X11/xenodm/authdir/authfiles/A:0-cA44XN
+=== 1798010699.228555 process 53462: /etc/X11/xenodm/TakeConsole
+arguments: '/bin/sh' '/etc/X11/xenodm/TakeConsole'
+environment:
+  DISPLAY=:0
+  HOME=/home/tester
+  LOGNAME=tester
+  PATH=/sbin:/usr/sbin:/bin:/usr/bin:/usr/X11R6/bin
+  PWD=/
+  SHELL=/bin/sh
+  USER=tester
+  WINDOWPATH=5
+  XAUTHORITY=/etc/X11/xenodm/authdir/authfiles/A:0-cA44XN
+environment of TakeConsole against that of session-reset: added ['PWD=/'], removed []
+=== 1798010699.425150 process 4706: /etc/kulea/xenodm/Xsetup_0
+arguments: '/bin/sh' '/etc/kulea/xenodm/Xsetup_0'
+environment:
+  DISPLAY=:0
+  PATH=/sbin:/usr/sbin:/bin:/usr/bin:/usr/X11R6/bin
+  SHELL=/bin/sh
+  WINDOWPATH=5
+  XAUTHORITY=/etc/X11/xenodm/authdir/authfiles/A:0-cA44XN
+executions of the named programs: 3, of all programs: 52
+=== the X server is killed
+RIGSIGNAL test login-tester-xserver
+ack of the host: login-tester-xserver (after 28 s): 1
+session record after 0 s: 1000 :0 1798010768
+drwxr-xr-x  2 root  wheel  512 Dec 23 07:26 /var/run/kulea
+srw-rw-rw-  1 root  wheel    0 Dec 23 07:24 /var/run/kulea/helper.sock
+-rw-r--r--  1 root  wheel   19 Dec 23 07:26 /var/run/kulea/session
+76633     1 root     /usr/local/sbin/vt012-helperd
+10565     1 root     /usr/X11R6/bin/xenodm -config /etc/kulea/xenodm/xenodm-config
+69906 10565 _x11     /usr/X11R6/bin/X :0 vt05 -auth /etc/X11/xenodm/authdir/authfiles/A:0-cA44XN (Xorg)
+97826 10565 root     xenodm: :0 (xenodm)
+11916 97826 tester   xfce4-session
+kill -KILL 69906: _x11     /usr/X11R6/bin/X :0 vt05 -auth /etc/X11/xenodm/authdir/authfiles/A:0-cA44XN (Xorg) (07:26:29)
+status of kill: 0
+RIGSIGNAL test window-after-xserver
+ack of the host: window-after-xserver (after 11 s): 1
+07:26:28 record: 1000 :0 1798010768; X server: 90750 69906 
+07:26:29 record: none; X server: 
+07:26:29 record: none; X server: 6368 38069 
+--- at the sign-in window (07:26:40)
+drwxr-xr-x  2 root  wheel  512 Dec 23 07:26 /var/run/kulea
+srw-rw-rw-  1 root  wheel    0 Dec 23 07:24 /var/run/kulea/helper.sock
+record: none
+crw--w--w-  1 root  wheel   0, 0 Dec 23 07:24 /dev/console
+crw-------  1 root  wheel  12, 4 Dec 10 03:44 /dev/ttyC4
+76633     1 root     /usr/local/sbin/vt012-helperd
+10565     1 root     /usr/X11R6/bin/xenodm -config /etc/kulea/xenodm/xenodm-config
+38069 10565 _x11     /usr/X11R6/bin/X :0 vt05 -auth /etc/X11/xenodm/authdir/authfiles/A:0-cA44XN (Xorg)
+10077 10565 root     xenodm: :0 (xenodm)
+=== 1798010789.557266 process 78365: /usr/local/libexec/vt012/session-reset
+arguments: '/bin/sh' '/usr/local/libexec/vt012/session-reset'
+environment:
+  DISPLAY=:0
+  HOME=/home/tester
+  LOGNAME=tester
+  PATH=/sbin:/usr/sbin:/bin:/usr/bin:/usr/X11R6/bin
+  SHELL=/bin/sh
+  USER=tester
+  WINDOWPATH=5
+  XAUTHORITY=/etc/X11/xenodm/authdir/authfiles/A:0-cA44XN
+=== 1798010789.566808 process 78365: /etc/X11/xenodm/TakeConsole
+arguments: '/bin/sh' '/etc/X11/xenodm/TakeConsole'
+environment:
+  DISPLAY=:0
+  HOME=/home/tester
+  LOGNAME=tester
+  PATH=/sbin:/usr/sbin:/bin:/usr/bin:/usr/X11R6/bin
+  PWD=/
+  SHELL=/bin/sh
+  USER=tester
+  WINDOWPATH=5
+  XAUTHORITY=/etc/X11/xenodm/authdir/authfiles/A:0-cA44XN
+environment of TakeConsole against that of session-reset: added ['PWD=/'], removed []
+=== 1798010789.725388 process 88514: /etc/kulea/xenodm/Xsetup_0
+arguments: '/bin/sh' '/etc/kulea/xenodm/Xsetup_0'
+environment:
+  DISPLAY=:0
+  PATH=/sbin:/usr/sbin:/bin:/usr/bin:/usr/X11R6/bin
+  SHELL=/bin/sh
+  WINDOWPATH=5
+  XAUTHORITY=/etc/X11/xenodm/authdir/authfiles/A:0-cA44XN
+executions of the named programs: 3, of all programs: 29
+--- log of the helper and of the display manager
+Dec 23 07:24:19 rig kulea-helperd[76633]: started
+xenodm info (pid 10565): Starting
+xenodm info (pid 10565): Starting X server on :0
+X.Org X Server 1.21.1.24
+X Protocol Version 11, Revision 0
+Current Operating System: OpenBSD rig.my.domain 8.0 GENERIC.MP#84 amd64
+Current version of pixman: 0.46.4
+	Before reporting problems, check http://wiki.x.org
+	to make sure that you have the latest version.
+Markers: (--) probed, (**) from config file, (==) default setting,
+	(++) from command line, (!!) notice, (II) informational,
+	(WW) warning, (EE) error, (NI) not implemented, (??) unknown.
+(==) Log file: "/var/log/Xorg.0.log", Time: Wed Dec 23 07:24:19 2026
+(==) Using system config directory "/usr/X11R6/share/X11/xorg.conf.d"
+xenodm info (pid 84620): consolePath: ttyC4
+xenodm info (pid 84620): sourcing /etc/kulea/xenodm/Xsetup_0
+xenodm info (pid 84620): sourcing /usr/local/libexec/vt012/session-start
+xenodm info (pid 33525): executing session /etc/kulea/xenodm/Xsession
+xenodm info (pid 84620): sourcing /usr/local/libexec/vt012/session-reset
+xenodm info (pid 10565): Starting X server on :0
+xenodm info (pid 97826): consolePath: ttyC4
+xenodm info (pid 97826): sourcing /etc/kulea/xenodm/Xsetup_0
+xenodm info (pid 97826): sourcing /usr/local/libexec/vt012/session-start
+xenodm info (pid 11916): executing session /etc/kulea/xenodm/Xsession
+xenodm info (pid 97826): sourcing /usr/local/libexec/vt012/session-reset
+xenodm error (pid 10565): Server for display :0 terminated unexpectedly: 2304
+xenodm info (pid 10565): Starting X server on :0
+X.Org X Server 1.21.1.24
+X Protocol Version 11, Revision 0
+Current Operating System: OpenBSD rig.my.domain 8.0 GENERIC.MP#84 amd64
+Current version of pixman: 0.46.4
+	Before reporting problems, check http://wiki.x.org
+	to make sure that you have the latest version.
+Markers: (--) probed, (**) from config file, (==) default setting,
+	(++) from command line, (!!) notice, (II) informational,
+	(WW) warning, (EE) error, (NI) not implemented, (??) unknown.
+(==) Log file: "/var/log/Xorg.0.log", Time: Wed Dec 23 07:26:29 2026
+(==) Using system config directory "/usr/X11R6/share/X11/xorg.conf.d"
+xenodm info (pid 10077): consolePath: ttyC4
+xenodm info (pid 10077): sourcing /etc/kulea/xenodm/Xsetup_0
+RIGFILE out 9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa job-status
+RIGFILE out 0e7da35328e98507710daa058bb75b3b8fd9372d8ce62f78561787adfe072fb3 kt-r3-first-execve.txt
+RIGFILE out a7cb923a2e8f93a73155e33169dfbce5c2fa0de38bb37059407cdfe76b578b09 kt-r3-xserver-execve.txt
+RIGFILE out ed17e63164cf43dce359a1b2b8cbb5c4f4b79ab03cea8761224bd719b0dd1192 r3-log.txt
+RIGFILE out 580280f14b2c881f2bae5918bec012e41468d2491f8fdf5ac797f644371c0d7d r3.txt
+archive of the results written to /dev/rsd1c
+=== job end 0
+RIGSIGNAL job-end 0
