@@ -1,0 +1,49 @@
+#!/usr/bin/env python3
+"""VT-012: copies the evidence of the runs of the rows from the work area.
+
+usage: python3 -I -B validation/vt-012/60-evidence.py RUN [RUN ...]
+
+For each RUN (a name of 20-rows.py) the last stored run vt012-s-RUN-N gives the
+files that validation/vt-015/40-evidence.py writes, under validation/vt-012/
+evidence/ (what the job printed, the log of the host, each file that the job
+returned, and the requests to the service of the rig). That file is used
+unchanged. No capture of the display is copied unless it is named in CAPTURES:
+the captures of the sign-in window show artwork of OpenBSD (KOS-OPS-06,
+section 8), and every capture is looked at before it is named.
+"""
+
+import importlib.util
+import os
+import sys
+
+sys.dont_write_bytecode = True
+HERE = os.path.dirname(os.path.abspath(__file__))
+TOP = os.path.dirname(HERE)
+sys.path.insert(0, os.path.join(TOP, "vt-032"))
+
+# captures that are copied, by their file name in the run
+CAPTURES = ()
+
+
+class Only:
+    """SKIP_CAPTURES of the copier: every capture but those of CAPTURES."""
+
+    def __contains__(self, name):
+        return name not in CAPTURES
+
+
+def main():
+    if len(sys.argv) < 2:
+        sys.exit("usage: 60-evidence.py RUN [RUN ...]")
+    spec = importlib.util.spec_from_file_location("evidence15", os.path.join(TOP, "vt-015", "40-evidence.py"))
+    copier = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(copier)
+    copier.EVIDENCE = os.path.join(HERE, "evidence")
+    copier.SKIP_CAPTURES = Only()
+    for run in sys.argv[1:]:
+        copier.copy_run(copier.runs_of("vt012-s", run)[-1], run)
+    return 0
+
+
+if __name__ == "__main__":
+    sys.exit(main())

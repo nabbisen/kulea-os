@@ -54,15 +54,59 @@ def sign_in(account, variable):
     return action
 
 
+def press(g, *keys):
+    """Keys pressed together, as key events of the guest keyboard."""
+    g.log("keys: " + "+".join(keys))
+    g.command("send-key", keys=[{"type": "qcode", "data": k} for k in keys], **{"hold-time": 40})
+    time.sleep(0.5)
+
+
+def shortcut(context):
+    """Row D-2: the key of the shortcut that the test of the session defined."""
+    press(context.guest, "ctrl", "alt", "j")
+    time.sleep(5)
+
+
+def text_console(context):
+    """Row D-2: the session user signs in at a text console (ttyC1), runs the
+    file of the job there, signs out, and returns to the graphical session."""
+    g = context.guest
+    press(g, "ctrl", "alt", "f2")
+    g.wait_still(5, 120, "text console")
+    g.type("tester\n")
+    time.sleep(3)
+    g.type(password("PW_TESTER") + "\n", show="(password of tester)")
+    time.sleep(8)
+    g.type("sh /tmp/t/console.sh\n")
+    time.sleep(8)
+    g.capture("text-console.png")
+    g.type("exit\n")
+    time.sleep(2)
+    press(g, "ctrl", "alt", "f5")
+    time.sleep(3)
+
+
 ACTIONS = {
     "login-tester*": sign_in("tester", "PW_TESTER"),
     "login-second*": sign_in("second", "PW_SECOND"),
+    "d2-shortcut": shortcut,
+    "d2-console": text_console,
 }
 
-# run: (additional packages of the job, limit in seconds of the rig clock)
+TRIAL = "vt012-helperd-0.1.0-trial.tgz"
+
+# run: (packages and further files of the job, limit in seconds of the rig
+# clock, stated before the run)
 RUNS = {
     "h2": (["vt012-helperd-0.1.0.tgz"], 600),
     "s1-search": ([], 900),
+    "g1": (["t-g1.py"], 900),
+    "d1": (["t-hold.py"], 900),
+    "d2": (["t-d2.sh"], 1200),
+    "d3": ([], 900),
+    "d4": ([], 900),
+    "d5": ([TRIAL], 900),
+    "p1": ([TRIAL, "t-hold.py"], 900),
 }
 
 
@@ -70,13 +114,15 @@ def main():
     if len(sys.argv) != 2 or sys.argv[1] not in RUNS:
         rig.fail("usage: 20-rows.py " + "|".join(RUNS))
     run = sys.argv[1]
-    packages, limit = RUNS[run]
+    extra, limit = RUNS[run]
     state = guest.state_module()
     before = state.check_state(guest.GUEST)
     files = [("job.sh", guest.read(os.path.join(HERE, f"job-{run.split('-')[0]}.sh"))),
              ("job-lib.sh", guest.read(os.path.join(guest.VT015, "job-lib.sh"))),
-             ("job-accounts.sh", guest.read(os.path.join(HERE, "job-accounts.sh")))]
-    files += [(name, guest.package(name)) for name in packages]
+             ("job-accounts.sh", guest.read(os.path.join(HERE, "job-accounts.sh"))),
+             ("job-common.sh", guest.read(os.path.join(HERE, "job-common.sh")))]
+    files += [(name, guest.package(name) if name.endswith(".tgz") else guest.read(os.path.join(HERE, name)))
+              for name in extra]
     result = flows.run_job(guest.GUEST, run, files, mode="agent", actions=ACTIONS, limit=limit)
     if state.check_state(guest.GUEST) != before:
         rig.fail("the disk state changed during the run")

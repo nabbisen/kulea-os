@@ -41,11 +41,11 @@ ktrace -C
 echo "--- is the executor still there"
 ps -o pid,user,pledge,args -p "$pid"
 kdump -f /tmp/kt.out -p "$pid" >"$OUT/s1-kdump-executor.txt"
-kdump -f /tmp/kt.out | grep -E "PLDG|PSIG|execve|Args|NAMI" >"$OUT/s1-kdump-exec-namei.txt"
+kdump -f /tmp/kt.out | grep -E "PLDG|PSIG|execve|ARGS|NAMI" >"$OUT/s1-kdump-exec-namei.txt"
 echo "--- system calls of the executor, with the number of each"
-awk '$3 == "vt012-helperd" && $4 == "CALL" { sub(/\(.*/, "", $5); print $5 }' "$OUT/s1-kdump-executor.txt" | sort | uniq -c
+awk '$2 == "vt012-helperd" && $3 == "CALL" { sub(/\(.*/, "", $4); print $4 }' "$OUT/s1-kdump-executor.txt" | sort | uniq -c
 echo "--- paths that the executor looked up"
-awk '$3 == "vt012-helperd" && $4 == "NAMI"' "$OUT/s1-kdump-executor.txt" | awk '{ print $5 }' | sort | uniq -c
+awk '$2 == "vt012-helperd" && $3 == "NAMI" { print $4 }' "$OUT/s1-kdump-executor.txt" | sort | uniq -c
 echo "--- errors of the executor"
 grep -E "RET .* -1 errno|PLDG|PSIG" "$OUT/s1-kdump-executor.txt" | sed 's/^ *[0-9]* *//' | sort | uniq -c | head -n 40
 echo "--- pledge violations of any process"
