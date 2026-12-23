@@ -1,34 +1,34 @@
 A build of the port of the prototype, mode build (VT-012)
 
-Run vt012-port-build-2: guest vt017-b, started with snapshot from its recorded disk state.
+Run vt012-port-build-3: guest vt017-b, started with snapshot from its recorded disk state.
 What the run checked:
   disk state before the run: recorded vt017-b.qcow2 f64682f9298eb6180674f287cd4e528b1f6ff15a24d1fa3c9bad6a6e23c5cf28
   disk state before the run: recorded vt017-b.vars.fd 7722fa3cffd615e6c3bf72f0b5569ec33f97fc83e39f33b12789f0454a90fd8a
   disk state before the run: base vt032-build.qcow2 d3124cf3576da284c9a186f30e5319272120023aa5b9fab84bc6a193b6a08e0e
-  distribution file: 23819 bytes, SHA-256 QWcDI4v1dhso7oP9De9slYmMElQe59QA7Y1rT923w8Y=
+  distribution file: 25502 bytes, SHA-256 YKgOMZ04TDBq3JcPZqhEo1ZfmJX1p/PnWH3iCrFWRTA=
   crates offered: 1; crates.inc and distinfo agree with the list of the release tree
   disk state after the run: recorded vt017-b.qcow2 f64682f9298eb6180674f287cd4e528b1f6ff15a24d1fa3c9bad6a6e23c5cf28
   disk state after the run: recorded vt017-b.vars.fd 7722fa3cffd615e6c3bf72f0b5569ec33f97fc83e39f33b12789f0454a90fd8a
   disk state after the run: base vt032-build.qcow2 d3124cf3576da284c9a186f30e5319272120023aa5b9fab84bc6a193b6a08e0e
   file from the guest: status, 2 bytes, SHA-256 9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa
-  file from the guest: vt012-helperd-0.1.0-trial.tgz, 418533 bytes, SHA-256 e78b00ea49f67b68e127a338e9b16d446f5538fb3961cbd4245220cc345994de
-  file from the guest: vt012-helperd-0.1.0.tgz, 410010 bytes, SHA-256 46dd5d1c156b7d3352b66e9e98f6f3a3919169744e2d02d97e7909da7b0dfc02
+  file from the guest: vt012-helperd-0.1.0-trial.tgz, 423273 bytes, SHA-256 b772d1c6cdb59fb1d812e609457d3b2ad01df41a06cc3aab2754785c51616399
+  file from the guest: vt012-helperd-0.1.0.tgz, 409991 bytes, SHA-256 374fee4fdf94aba5b3c1e6793d04a827814d88b9f558ac316e0e03a303553bcb
 
 Durations of the steps in seconds: from the line RIGSTEP of the step to the
 line of the next one. Guest: the clock of the guest. Rig: the time of the rig,
 noted when the rig read the line (every second), without the pauses of the guard.
   step	guest seconds	rig seconds
   versions	1	1
-  setup	0	0
+  setup	1	0
   fetch	0	0
   checksum	0	0
-  extract	1	1
-  build	6	5
-  test	1	1
+  extract	2	2
+  build	15	7
+  test	2	2
   fake	0	0
-  package	1	1
-  checks	0	0
-  flavor-trial	5	5
+  package	0	0
+  checks	1	1
+  flavor-trial	4	4
 
 Requests of the guest to the service of the rig, counted by status and place:
   1 x 200 /rig/guest-port.sh
@@ -40,12 +40,12 @@ Requests of the guest to the service of the rig, counted by status and place:
 Output of guest-port.sh:
   | === guest-port begin
   | mode: build
-  | RIGSTEP versions 1797991803
+  | RIGSTEP versions 1797993622
   | --- versions
   | uname: OpenBSD 8.0 amd64
   | rustc 1.98.1 (48a229cea 2026-09-01) (built from a source tarball)
   | cargo 1.98.1 (797e8a9bc 2026-08-05) (built from a source tarball)
-  | RIGSTEP setup 1797991804
+  | RIGSTEP setup 1797993623
   | --- setup
   | give /usr/ports/distfiles to _pfetch:_pfetch (but not build-stats)
   | give /usr/ports/pobj/locks to _pbuild:_pbuild
@@ -63,14 +63,14 @@ Output of guest-port.sh:
   | _pbuild
   | /usr/ports/pobj
   | trial 
-  | pf: Status: Enabled for 0 days 00:02:49              Debug: err
+  | pf: Status: Enabled for 0 days 00:01:16              Debug: err
   | the loaded rules (pfctl -s rules):
   |   | block return all
   |   | pass all flags S/SA
   |   | block return in on ! lo0 proto tcp from any to any port 6000:6010
   |   | block return out log proto tcp all user = 55
   |   | block return out log proto udp all user = 55
-  | RIGSTEP fetch 1797991804
+  | RIGSTEP fetch 1797993624
   | --- fetch
   | ===>  Checking files for vt012-helperd-0.1.0
   | >> Fetch http://10.0.2.100/vt-012/distfiles/vt012-helperd-0.1.0.tar.gz
@@ -78,20 +78,20 @@ Output of guest-port.sh:
   | make fetch as tester: status 0
   | files in the distribution directory, and in cargo/:
   | /usr/ports/distfiles:
-  | total 52
-  | drwxr-xr-x  2 _pfetch  _pfetch    512 Dec 23 02:10 cargo
-  | -rw-r--r--  1 _pfetch  _pfetch  23819 Dec 23 02:10 vt012-helperd-0.1.0.tar.gz
+  | total 56
+  | drwxr-xr-x  2 _pfetch  _pfetch    512 Dec 23 02:40 cargo
+  | -rw-r--r--  1 _pfetch  _pfetch  25502 Dec 23 02:40 vt012-helperd-0.1.0.tar.gz
   | /usr/ports/distfiles/cargo:
   | total 1664
-  | -rw-r--r--  1 _pfetch  _pfetch  821883 Dec 23 02:10 libc-0.2.186.tar.gz
-  | RIGSTEP checksum 1797991804
+  | -rw-r--r--  1 _pfetch  _pfetch  821883 Dec 23 02:40 libc-0.2.186.tar.gz
+  | RIGSTEP checksum 1797993624
   | --- checksum
   | ===>  Checking files for vt012-helperd-0.1.0
   | `/usr/ports/distfiles/vt012-helperd-0.1.0.tar.gz' is up to date.
   | `/usr/ports/distfiles/cargo/libc-0.2.186.tar.gz' is up to date.
   | >> (SHA256) all files: OK
   | make checksum as tester: status 0
-  | RIGSTEP extract 1797991804
+  | RIGSTEP extract 1797993624
   | --- extract
   | ===> Building from scratch vt012-helperd-0.1.0
   | ===>  Checking files for vt012-helperd-0.1.0
@@ -105,20 +105,20 @@ Output of guest-port.sh:
   | ===>  Extracting for vt012-helperd-0.1.0
   | [modcargo] moving crates to /usr/ports/pobj/vt012-helperd-0.1.0/vt012-helperd-0.1.0/modcargo-crates
   | make extract as tester: status 0
-  | RIGSTEP build 1797991805
+  | RIGSTEP build 1797993626
   | --- build
   | warning: `panic` setting is ignored for `bench` profile
   |    Compiling libc v0.2.186
   |    Compiling vt012-platform v0.1.0 (/usr/ports/pobj/vt012-helperd-0.1.0/vt012-helperd-0.1.0/vt012-platform)
   |    Compiling vt012-helperd v0.1.0 (/usr/ports/pobj/vt012-helperd-0.1.0/vt012-helperd-0.1.0/vt012-helperd)
-  |     Finished `release` profile [optimized] target(s) in 5.62s
+  |     Finished `release` profile [optimized] target(s) in 13.89s
   | make build as tester: status 0
-  | RIGSTEP test 1797991811
+  | RIGSTEP test 1797993641
   | --- test
   | warning: `panic` setting is ignored for `bench` profile
   |    Compiling vt012-helperd v0.1.0 (/usr/ports/pobj/vt012-helperd-0.1.0/vt012-helperd-0.1.0/vt012-helperd)
   |    Compiling vt012-platform v0.1.0 (/usr/ports/pobj/vt012-helperd-0.1.0/vt012-helperd-0.1.0/vt012-platform)
-  |     Finished `release` profile [optimized] target(s) in 1.31s
+  |     Finished `release` profile [optimized] target(s) in 1.41s
   | running 9 tests
   | test tests::a_second_encoding_is_refused ... ok
   | test tests::an_unknown_a_missing_and_a_repeated_field_are_refused ... ok
@@ -141,7 +141,7 @@ Output of guest-port.sh:
   | running 0 tests
   | test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
   | make test as tester: status 0
-  | RIGSTEP fake 1797991812
+  | RIGSTEP fake 1797993643
   | --- fake
   | ===>  Faking installation for vt012-helperd-0.1.0
   | /usr/ports/pobj/vt012-helperd-0.1.0/bin/install -c -s -m 755 /usr/ports/pobj/vt012-helperd-0.1.0/build-amd64/target/release/vt012-helperd /usr/ports/pobj/vt012-helperd-0.1.0/fake-amd64/usr/local/sbin/
@@ -151,7 +151,7 @@ Output of guest-port.sh:
   | /usr/ports/pobj/vt012-helperd-0.1.0/bin/install -c -m 644 /usr/ports/pobj/vt012-helperd-0.1.0/vt012-helperd-0.1.0/share/xenodm-config /usr/ports/pobj/vt012-helperd-0.1.0/fake-amd64/usr/local/share/vt012/
   | /usr/ports/pobj/vt012-helperd-0.1.0/bin/install -c -m 755 /usr/ports/pobj/vt012-helperd-0.1.0/vt012-helperd-0.1.0/share/Xsetup_0 /usr/ports/pobj/vt012-helperd-0.1.0/fake-amd64/usr/local/share/vt012/
   | make fake as tester: status 0
-  | RIGSTEP package 1797991812
+  | RIGSTEP package 1797993643
   | --- package
   | `/usr/ports/pobj/vt012-helperd-0.1.0/fake-amd64/.fake_done' is up to date.
   | Installing /usr/ports/mystuff/sysutils/vt012-helperd/pkg/kulea_helperd.rc as /usr/ports/pobj/vt012-helperd-0.1.0/fake-amd64/etc/rc.d/kulea_helperd
@@ -189,16 +189,16 @@ Output of guest-port.sh:
   | ************************************|100%
   | Link to /usr/ports/packages/amd64/ftp/vt012-helperd-0.1.0.tgz
   | make package as tester: status 0
-  | -rw-r--r--  2 _pbuild  _pbuild  410010 Dec 23 02:10 /usr/ports/packages/amd64/all/vt012-helperd-0.1.0.tgz
-  | RIGSTEP checks 1797991813
+  | -rw-r--r--  2 _pbuild  _pbuild  409991 Dec 23 02:40 /usr/ports/packages/amd64/all/vt012-helperd-0.1.0.tgz
+  | RIGSTEP checks 1797993643
   | --- checks
   | sysutils/vt012-helperd
   | portcheck: status 0
   | make port-lib-depends-check as tester: status 0
   | files of the package:
   | tar: Removing leading / from absolute path names in the archive
-  |   | -r--r--r--  1 root     wheel         1111 Dec 23 02:10 +CONTENTS
-  |   | -r--r--r--  1 root     wheel          452 Dec 23 02:10 +DESC
+  |   | -r--r--r--  1 root     wheel         1111 Dec 23 02:40 +CONTENTS
+  |   | -r--r--r--  1 root     wheel          452 Dec 23 02:40 +DESC
   |   | -rwxr-xr-x  1 root     bin            165 Jan  1  1970 etc/rc.d/kulea_helperd
   |   | -rwxr-xr-x  1 root     bin         379240 Jan  1  1970 bin/vt012-client
   |   | -rwxr-xr-x  1 root     bin            306 Jan  1  1970 libexec/vt012/session-reset
@@ -209,30 +209,30 @@ Output of guest-port.sh:
   | libraries of the programs (ldd):
   |   | /usr/ports/pobj/vt012-helperd-0.1.0/build-amd64/target/release/vt012-helperd:
   |   | 	Start            End              Type  Open Ref GrpRef Name
-  |   | 	00000094cee47000 00000094ceec1000 exe   2    0   0      /usr/ports/pobj/vt012-helperd-0.1.0/build-amd64/target/release/vt012-helperd
-  |   | 	0000009733155000 0000009733162000 rlib  0    1   0      /usr/lib/libpthread.so.28.1
-  |   | 	00000096f8a68000 00000096f8ab7000 rlib  0    1   0      /usr/lib/libc++abi.so.10.0
-  |   | 	0000009784f53000 000000978505c000 rlib  0    1   0      /usr/lib/libc.so.104.0
-  |   | 	0000009741442000 0000009741442000 ld.so 0    1   0      /usr/libexec/ld.so
+  |   | 	0000008763c9d000 0000008763d17000 exe   2    0   0      /usr/ports/pobj/vt012-helperd-0.1.0/build-amd64/target/release/vt012-helperd
+  |   | 	0000008a60cd6000 0000008a60ce3000 rlib  0    1   0      /usr/lib/libpthread.so.28.1
+  |   | 	0000008a07dec000 0000008a07e3b000 rlib  0    1   0      /usr/lib/libc++abi.so.10.0
+  |   | 	0000008a20566000 0000008a2066f000 rlib  0    1   0      /usr/lib/libc.so.104.0
+  |   | 	0000008a45ec4000 0000008a45ec4000 ld.so 0    1   0      /usr/libexec/ld.so
   |   | /usr/ports/pobj/vt012-helperd-0.1.0/build-amd64/target/release/vt012-client:
   |   | 	Start            End              Type  Open Ref GrpRef Name
-  |   | 	00000555c32c5000 00000555c3325000 exe   2    0   0      /usr/ports/pobj/vt012-helperd-0.1.0/build-amd64/target/release/vt012-client
-  |   | 	00000558b0644000 00000558b0651000 rlib  0    1   0      /usr/lib/libpthread.so.28.1
-  |   | 	0000055846d00000 0000055846d4f000 rlib  0    1   0      /usr/lib/libc++abi.so.10.0
-  |   | 	000005587c5da000 000005587c6e3000 rlib  0    1   0      /usr/lib/libc.so.104.0
-  |   | 	00000557cc599000 00000557cc599000 ld.so 0    1   0      /usr/libexec/ld.so
-  | RIGSTEP flavor-trial 1797991813
+  |   | 	000000ca104a2000 000000ca10502000 exe   2    0   0      /usr/ports/pobj/vt012-helperd-0.1.0/build-amd64/target/release/vt012-client
+  |   | 	000000cc7c07c000 000000cc7c089000 rlib  0    1   0      /usr/lib/libpthread.so.28.1
+  |   | 	000000cce3f66000 000000cce3fb5000 rlib  0    1   0      /usr/lib/libc++abi.so.10.0
+  |   | 	000000cce26c7000 000000cce27d0000 rlib  0    1   0      /usr/lib/libc.so.104.0
+  |   | 	000000cd08a5b000 000000cd08a5b000 ld.so 0    1   0      /usr/libexec/ld.so
+  | RIGSTEP flavor-trial 1797993644
   | --- flavor-trial
   | env FLAVOR=trial make package as tester: status 0
   | warning: `panic` setting is ignored for `bench` profile
-  |     Finished `release` profile [optimized] target(s) in 3.47s
+  |     Finished `release` profile [optimized] target(s) in 3.15s
   | total 1728
-  | -rw-r--r--  2 _pbuild  _pbuild  418533 Dec 23 02:10 vt012-helperd-0.1.0-trial.tgz
-  | -rw-r--r--  2 _pbuild  _pbuild  410010 Dec 23 02:10 vt012-helperd-0.1.0.tgz
-  | RIGSTEP end 1797991818
+  | -rw-r--r--  2 _pbuild  _pbuild  423273 Dec 23 02:40 vt012-helperd-0.1.0-trial.tgz
+  | -rw-r--r--  2 _pbuild  _pbuild  409991 Dec 23 02:40 vt012-helperd-0.1.0.tgz
+  | RIGSTEP end 1797993648
   | --- end
   | RIGFILE out 9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa status
-  | RIGFILE out e78b00ea49f67b68e127a338e9b16d446f5538fb3961cbd4245220cc345994de vt012-helperd-0.1.0-trial.tgz
-  | RIGFILE out 46dd5d1c156b7d3352b66e9e98f6f3a3919169744e2d02d97e7909da7b0dfc02 vt012-helperd-0.1.0.tgz
+  | RIGFILE out b772d1c6cdb59fb1d812e609457d3b2ad01df41a06cc3aab2754785c51616399 vt012-helperd-0.1.0-trial.tgz
+  | RIGFILE out 374fee4fdf94aba5b3c1e6793d04a827814d88b9f558ac316e0e03a303553bcb vt012-helperd-0.1.0.tgz
   | archive written to /dev/rsd1c
   | === guest-port end 0
