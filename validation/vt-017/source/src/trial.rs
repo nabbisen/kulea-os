@@ -14,7 +14,9 @@
 //!   VT017_MEANS     how "Save" gives its message: label, medium, high, alert,
 //!                   or notification (row A-5); unset: as the package
 //!   VT017_WINDOW    "password": the window of row A-6 instead of the window of
-//!                   the prototype, with the sets and the calls given above
+//!                   the prototype, with the sets and the calls given above;
+//!                   "entry": the same window with a GtkEntry whose visibility
+//!                   is off in the place of the password field (section 14.7)
 //!   VT017_EXPECT    row A-6: the test text of the password field; the program
 //!                   writes whether the field holds it, never the text
 //! The data directory is added with "rwc".
@@ -41,7 +43,7 @@ pub fn chosen(data_dir: &Path) -> (Place, Sets) {
     // The window of row A-6 is started here and not in main.rs: no line of the
     // code of the package moves, and the row asks that the program of the
     // package stays byte for byte the same.
-    if std::env::var("VT017_WINDOW").as_deref() == Ok("password") {
+    if matches!(std::env::var("VT017_WINDOW").as_deref(), Ok("password" | "entry")) {
         std::process::exit(password_window(place, sets));
     }
     (place, sets)
@@ -123,14 +125,20 @@ fn password_window(place: Place, sets: Sets) -> i32 {
 
 fn password_form(app: &gtk::Application) -> gtk::ApplicationWindow {
     let name = gtk::Entry::builder().hexpand(true).build();
-    let password = gtk::PasswordEntry::builder().show_peek_icon(true).hexpand(true).build();
+    // Variant 1 of the row (section 14.7): a GtkEntry whose visibility is off and
+    // whose input purpose is a password, in the place of the password field.
+    let password: gtk::Widget = if std::env::var("VT017_WINDOW").as_deref() == Ok("entry") {
+        gtk::Entry::builder().visibility(false).input_purpose(gtk::InputPurpose::Password).hexpand(true).build().upcast()
+    } else {
+        gtk::PasswordEntry::builder().show_peek_icon(true).hexpand(true).build().upcast()
+    };
 
     let content = gtk::Box::new(gtk::Orientation::Vertical, 6);
     content.set_margin_top(12);
     content.set_margin_bottom(12);
     content.set_margin_start(12);
     content.set_margin_end(12);
-    for (words, field) in [("Name", name.upcast_ref::<gtk::Widget>()), ("Password", password.upcast_ref())] {
+    for (words, field) in [("Name", name.upcast_ref::<gtk::Widget>()), ("Password", &password)] {
         let label = gtk::Label::builder().label(words).xalign(0.0).width_chars(8).build();
         label.set_mnemonic_widget(Some(field));
         field.update_relation(&[gtk::accessible::Relation::LabelledBy(&[label.upcast_ref()])]);
@@ -144,7 +152,8 @@ fn password_form(app: &gtk::Application) -> gtk::ApplicationWindow {
     // the number of characters and whether they are the expected ones. The text
     // itself is never written.
     let expected = std::env::var("VT017_EXPECT").unwrap_or_default();
-    password.connect_changed(move |field| {
+    let editable = password.clone().dynamic_cast::<gtk::Editable>().expect("the field is an editable");
+    editable.connect_changed(move |field| {
         let held = field.text();
         eprintln!(
             "vt017-proto: password field: {} characters; the expected text: {}",
