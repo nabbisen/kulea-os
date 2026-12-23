@@ -11,13 +11,13 @@ An RFC plans one unit of work of the kulea OS project. The lifecycle of RFCs, th
 
 ## Accepted
 
-None.
+| ID | Title | Covers | Handoffs |
+|----|-------|--------|----------|
+| 005 | [Updates, release upgrade, package repository, and offline packages](./accepted/005-updates-upgrade-repository-offline-packages.md) | VT-007, VT-008, VT-009, VT-010 | [handoffs](./handoffs/005-updates-upgrade-repository-offline-packages/README.md) |
 
 ## Proposed
 
-| ID | Title | Covers |
-|----|-------|--------|
-| 005 | [Updates, release upgrade, package repository, and offline packages](./proposed/005-updates-upgrade-repository-offline-packages.md) | VT-007, VT-008, VT-009, VT-010 |
+None.
 
 ## Implemented
 

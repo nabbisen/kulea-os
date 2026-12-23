@@ -1,6 +1,6 @@
 # RFC 005 — Updates, release upgrade, package repository, and offline packages
 
-**Status.** Proposed
+**Status.** Accepted
 **Tracks.** The third group of Phase 1 (KOS-PMG-04, section 4.2): validation tasks VT-007, VT-008, VT-009, and VT-010. Related decisions: ADR-0001, ADR-0002, and ADR-0004 (Accepted); ADR-0005, ADR-0012, ADR-0013, ADR-0017, ADR-0020, ADR-0021, ADR-0030, and ADR-0032 (Proposed).
 **Touches.** New directories under `validation/`, one for each task. After the review of the records: the documents of section 14.
 
@@ -28,7 +28,7 @@ The rig can install a guest, serve it a verified local copy, end it at a chosen 
 
 1. No kulea OS component, package, repository, or key is produced. What the tasks write is a prototype (section 5.3), and what they sign is signed with test keys (section 5.6).
 2. No decision is taken. The records are input for the validation report (BL-010) and for the decisions at gate G1 (BL-011).
-3. The Update Manager, the Privileged Helper, and the Installer. The tools are run by `root` in a guest, as the helper would run them. The prototype of VT-012 is not extended.
+3. The Update Manager, the Privileged Helper, and the Installer. The tools are run by `root` in a guest, under the conditions of section 5.8. The prototype of VT-012 is not extended.
 4. The interruption of an installation and of a release upgrade (VT-006), the installation media (VT-001, VT-002), and the capture of network connections (VT-026).
 5. Durations on a reference machine and over the internet. The rig gives the amount of data and the order of the steps (section 5.4).
 
@@ -50,10 +50,11 @@ The rig can install a guest, serve it a verified local copy, end it at a chosen 
 The host and the work area of RFC 001. Added to the local copy, from the mirrors that OpenBSD lists and under the rules of RFC 001, section 5.2:
 
 1. The packages of the default application set of OpenBSD 8.0 that are not yet there, with their dependencies.
-2. The directory of `dbupdate(8)` for OpenBSD 8.0.
-3. For VT-008, OpenBSD 7.9 for amd64: the release directory, its base patches, and the packages that the profile needs on that release.
+2. The updated packages of OpenBSD 8.0 (the directory `packages-stable`) for the packages that the guests have installed, so that an update of an official package can be observed.
+3. The directory of `dbupdate(8)` for OpenBSD 8.0, if a mirror that OpenBSD lists carries it. The tool names one fixed host. If only that host carries the directory, the need is reported, and the retrieval is a decision of the project owner, as it was for the firmware server.
+4. For VT-008, OpenBSD 7.9 for amd64: the release directory, its base patches, and the packages that the profile needs on that release.
 
-The size of items 1 and 3 is not known. Each Handoff reports the list and the size before anything is retrieved.
+The size of items 1, 2, and 4 is not known. Each Handoff reports the list and the size before anything is retrieved.
 
 **Not requested:** nothing further from the firmware server of OpenBSD. The two files that the project owner authorized on 2026-12-12 are used. A need for another file is reported and not worked around.
 
@@ -77,7 +78,7 @@ The Handoffs are carried out one after another. A Handoff is issued when the one
 
 VT-008 comes last. It needs the largest new input, and it uses what the other tasks establish: the invocations of the tools, and the test repository.
 
-**The second part of VT-007.** The exit evidence of VT-007 names the repair of a package operation that a loss of power interrupted. The documents name, as a "proposed extension of VT-007", the states that every step of a routine update leaves after a loss of power (KOS-SEC-04, sections 6.5 and 6.6; KOS-SEC-05, section 6.4; ADR-0032, section 8). This RFC adopts the extension in a bounded form: H-005-02 fixes a list of points in the runs of `syspatch(8)`, `pkg_add(1)`, and `fw_update(8)`, removes the power at each, and records the state and the result of the repair. It is not a search of every point in time.
+**The second part of VT-007.** The exit evidence of VT-007 names the repair of a package operation that a loss of power interrupted. The documents name, as a "proposed extension of VT-007", the states that every step of a routine update leaves after a loss of power (KOS-SEC-04, sections 6.5 and 6.6; KOS-SEC-05, section 6.4; ADR-0032, section 8). This RFC adopts the extension in a bounded form: H-005-02 fixes a list of points in the runs of `syspatch(8)`, `pkg_add(1)`, and `fw_update(8)`, removes the power at each, and records the state and the result of the repair. It is not a search of every point in time, and the record says that a point outside the list is not covered.
 
 ### 5.2 One result for every item
 
@@ -104,7 +105,7 @@ The rules of RFC 003, section 5.3, apply. In addition: where an entry of the dev
 
 A tool is pointed to the local copy by its own option or by the file that it reads for the purpose. Where a tool has neither, the Handoff states how the guest reaches the service of the rig, and the record states it with the row.
 
-For the rows of VT-009 on a repository over HTTPS, a certificate authority of the test is added to the certificate file of that guest. No other row runs on a guest with this change.
+Where a row needs HTTPS to the service of the rig or to a server in a guest, a certificate authority of the test is added to the certificate file of that guest. The record names these rows. No other row runs on a guest with this change.
 
 An item of this section is not replaced by an argument from sources.
 
@@ -119,7 +120,8 @@ An item of this section is not replaced by an argument from sources.
 
 1. The key pairs of the test are generated in a guest. Their names have the form that `pkg_add(1)` and the documents require and contain the word `test`, so that no file of a task can be taken for a key of the project.
 2. A private key does not leave its guest and is deleted with it. No key of the test, public or private, and no checksum of one is committed (RFC 002, section 7).
-3. The test repository is a directory in a guest or in the work area, served to guests only. No package of a task is offered outside the rig.
+3. The key of the certificate authority of section 5.4 is a key of the test under the same two rules.
+4. The test repository is a directory in a guest or in the work area, served to guests only. No package of a task is offered outside the rig.
 
 ### 5.7 Measurements
 
@@ -128,6 +130,13 @@ Section 5.7 of RFC 003 applies. In addition:
 1. The amount of data of a check or of an update is the sum that the service of the rig delivered for it, with the list of the requests.
 2. A duration is a value of the rig. It is stated with the number of runs and the range, without the pauses of the heat guard, and it is no figure for a reference machine.
 3. Space is read in the guest before and after each step, for each filesystem.
+
+### 5.8 The conditions of an invocation, and what it tells
+
+The product runs these tools from a daemon and shows their result to a user. Two rules follow for every row that runs a tool:
+
+1. **As a daemon runs it.** The tool is run without a controlling terminal, with a standard input that is no terminal, and with an environment that the record states. Where the behavior or the output at a terminal differs, the record states both.
+2. **What the result tells.** For each outcome the record states the exit status and the output, and whether the two together tell apart the outcomes that a user must not confuse: installed, nothing to install, failed with nothing changed, failed with a part installed, and restart required. An outcome that the tool does not tell apart from another is a finding. VT-012 found two such cases in other tools: an exit status of 0 for a suspend that did not take place, and for a password that was not changed.
 
 ## 6. Compatibility and migration
 
@@ -169,12 +178,13 @@ The evidence is the records. The architecture role reviews each one against its 
 |---|---|---|---|
 | 1 | The OpenBSD 8.0 system may not hold the public keys of OpenBSD 7.9. | The files of 7.9 cannot be verified under the rules | Section 5.5, item 2: determined first, and a decision of the project owner. |
 | 2 | The packages of the profile on OpenBSD 7.9 may be large, or may differ in name and version from those of the profile of VT-015. | A long retrieval; differences in the prototype of section 5.3 | The list and the size are reported before the retrieval. The differences are stated in the record. |
-| 3 | `dbupdate(8)` and `fw_update(8)` use fixed hosts. | Rows on their retrieval may be "not observable in the rig" | Section 5.4. |
-| 4 | The local copy may hold no firmware with an update available. | One row of VT-007 without an observation | Stated in the record. Another file from the firmware server needs the word of the project owner. |
-| 5 | A pause of the heat guard falls into a step that is timed or that waits for input. | A run that is not valid, or a duration that is wrong | The jobs fail when a step did not take place, and a run is judged from its output, not from its exit status. |
-| 6 | An upgrade in a guest takes long, twice, and more often when a step fails. | Long runs | Stopping points within two hours and a recorded disk state before each step. The architecture role reports the duration after each Handoff. |
-| 7 | The specification of the upgrade may leave more open than a script can fill. | Findings in place of observations | RFC 003, section 5.3, rule 2. Each finding is a proposed consequence. |
-| 8 | The amount of work is not estimated. | No date for the end of the group | The target window of `ROADMAP.md` is a plan. The architecture role reports after each Handoff. |
+| 3 | `dbupdate(8)` and `fw_update(8)` use fixed hosts, and the directory of `dbupdate(8)` may be on its fixed host only. | Rows on their retrieval may be "not observable in the rig" | Sections 4.3 and 5.4. |
+| 4 | The directory `packages-stable` may hold no update for a package that a guest has installed. | The update of an official package is not observed | The row is then run with two versions of the test package of H-005-03, and the record says so. |
+| 5 | The local copy may hold no firmware with an update available. | One row of VT-007 without an observation | Stated in the record. Another file from the firmware server needs the word of the project owner. |
+| 6 | A pause of the heat guard falls into a step that is timed or that waits for input. | A run that is not valid, or a duration that is wrong | The jobs fail when a step did not take place, and a run is judged from its output, not from its exit status. |
+| 7 | An upgrade in a guest takes long, twice, and more often when a step fails. | Long runs | Stopping points within two hours and a recorded disk state before each step. The architecture role reports the duration after each Handoff. |
+| 8 | The specification of the upgrade may leave more open than a script can fill. | Findings in place of observations | RFC 003, section 5.3, rule 2. Each finding is a proposed consequence. |
+| 9 | The amount of work is not estimated. | No date for the end of the group | The target window of `ROADMAP.md` is a plan. The architecture role reports after each Handoff. |
 
 ## 12. Acceptance criteria
 
@@ -195,6 +205,7 @@ The Handoffs of section 5.1, in `handoffs/005-updates-upgrade-repository-offline
 | ADR-0001, ADR-0002, ADR-0004, ADR-0005, ADR-0012, ADR-0013, ADR-0017, ADR-0020, ADR-0021, ADR-0030, ADR-0032 | The results that they ask of these tasks. In an Accepted ADR, in the header (KOS-PMG-02, section 2) |
 | KOS-ARC-06, KOS-ARC-02, KOS-ARC-05, KOS-SEC-03, KOS-SEC-04, KOS-SEC-05, KOS-SEC-06, KOS-OPS-01, KOS-OPS-04 | Statements on the tools, the upgrade, the repository, the trust anchors, and the sizes that an observation confirms or contradicts |
 | KOS-REQ-01, FR-UPD-003 | The source of the description of a base patch |
+| KOS-PMG-04, VT-007 | The extension of section 5.1, in the form in which it was carried out, in place of "proposed extension" in the documents that use the words |
 | `rfcs/README.md`, `ROADMAP.md` | The state of this RFC and of the group |
 
 A change to an Approved document is shown to the project owner before it is made. Each reviewed record is one version of the project, from 0.15.0 on. No release is affected.
@@ -204,3 +215,4 @@ A change to an Approved document is shown to the project owner before it is made
 | Date | Change |
 |---|---|
 | 2026-12-23 | Proposed. |
+| 2026-12-23 | Accepted by the project owner. Before the move the architecture role checked each point of the design once more and added: the conditions of an invocation and what a result tells (section 5.8); the updated packages as an input, and the rule for the directory of `dbupdate(8)` (section 4.3); the statement on points outside the list (section 5.1); the key of the certificate authority (sections 5.4 and 5.6); KOS-PMG-04 in section 14; risks 3 and 4. Moved to `accepted/`. |
