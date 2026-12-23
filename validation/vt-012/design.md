@@ -98,7 +98,7 @@ One line: the numeric user ID, the display name, and the time of the sign-in in 
 
 ### 2.12 Features for the tests
 
-One Cargo feature, `trial`, gives a second package (the flavor `trial` of the port). The account name of a request selects a case, so the grammar stays as it is: `trialopen`, `trialsocket`, `trialfork` in the parser (D-5), `trialnet` in the executor (S-2), `trialmlockp` and `trialmlockx` (S-3), `trialpanicp` and `trialpanicx` (P-1), `p` for the parser and `x` for the executor. The descriptor process of X-1 is settled with that row.
+One Cargo feature, `trial`, gives a second package (the flavor `trial` of the port). The account name of a request selects a case, so the grammar stays as it is: `trialopen`, `trialsocket`, `trialfork` in the parser (D-5), `trialnet` in the executor (S-2), `trialmlockp` and `trialmlockx` (S-3), `trialpanicp` and `trialpanicx` (P-1), `p` for the parser and `x` for the executor. `trialfetch` starts the descriptor process of X-1 (section 2.15).
 
 ### 2.13 Test passwords
 
@@ -107,6 +107,17 @@ The client reads each password from its standard input. A test file holds each p
 ### 2.14 Not implemented
 
 No row needs: the result `refused-busy` (the executor runs one operation at a time and answers other connections after it), `refused-limit` and the limits of class A, the lock after five failed attempts, the diagnostic text of a response, the state directory, the journal, the video devices in the two session programs, and the rule of the firewall in OP-20.
+
+### 2.15 The descriptor process (row X-1)
+
+In the flavor `trial` only, because no operation of the prototype needs it. The executor executes its own program file with the role `descriptor`; the executor needs no further promise or path for this. The process
+
+1. takes the identity of `_kuleahelper`;
+2. makes a directory of its own below `/tmp`, unveils `ftp(1)` and `signify(1)` with `x`, the public key with `r`, the directory with `rwc`, and `/dev/null`, and takes `stdio rpath wpath cpath proc exec`;
+3. retrieves `http://127.0.0.1/vt012/descriptor.sig` with `ftp(1)` and verifies it with `signify -V -e` and the key `/etc/signify/vt012.pub`, both made in the guest;
+4. removes the files, takes `stdio`, parses the verified text `release N`, and sends one record of five octets to the executor.
+
+The process keeps the root directory, unlike a parser, because it starts programs. The executor waits for the record, at most 60 s, and serves nothing in that time; a product would not wait so.
 
 ## 3. Guests and packages
 
@@ -118,7 +129,16 @@ No row needs: the result `refused-busy` (the executor runs one operation at a ti
 
 No package beyond those of the base states is needed: `ftp(1)`, `signify(1)`, `httpd(8)`, and `ktrace(1)` are in the base system. The recorded states of the earlier tasks stay as they are.
 
-## 4. Check of the design against ADR-0008 and KOS-SEC-03
+## 4. The sets of the executor, fixed after the search of row S-1
+
+The search ran every operation and an authentication with the initial sets and traced the executor (`ktrace`). No call was refused, and the only errors were for files that need not exist.
+
+- **Promises:** the initial set, unchanged. Each of the nine has a call that needs it.
+- **Paths:** two are narrower than in the first source: the directory of the authentication programs has `x` and not `rx`, and `/var/run/kulea` has `r` and not `rwc`, because the socket is made before `unveil(2)` and the executor only reads the session record after it.
+
+The rows run with these sets.
+
+## 5. Check of the design against ADR-0008 and KOS-SEC-03
 
 No difference was found that stops the work. The following was found in the source of the release and in the documents, and is observed in the rows.
 

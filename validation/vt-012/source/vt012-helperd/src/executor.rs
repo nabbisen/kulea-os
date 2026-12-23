@@ -18,7 +18,7 @@ use vt012_platform as platform;
 
 use crate::{PARSER_ROLE, operations, report};
 
-const PROGRAM: &str = "/usr/local/sbin/vt012-helperd";
+pub(crate) const PROGRAM: &str = "/usr/local/sbin/vt012-helperd";
 const DIRECTORY: &str = "/var/run/kulea";
 const SOCKET: &str = "/var/run/kulea/helper.sock";
 const SESSION: &str = "/var/run/kulea/session";
@@ -29,13 +29,16 @@ const AUTHENTICATION: Duration = Duration::from_secs(120);
 const PERIOD: Duration = Duration::from_secs(300);
 const ATTEMPTS: u8 = 3;
 
-/// The promises of the executor: the initial set of KOS-SEC-03, section 5.6.
+/// The promises of the executor: the initial set of KOS-SEC-03, section 5.6,
+/// each of which the search of row S-1 found a call for.
 const PROMISES: &std::ffi::CStr = c"stdio rpath wpath cpath fattr proc exec getpw unix";
 
-/// The paths that the executor unveils, with the permissions.
+/// The paths that the executor unveils, with the permissions, as fixed after the
+/// search of row S-1. The account database is not listed: the promise `getpw`
+/// opens it.
 const PATHS: &[(&std::ffi::CStr, &std::ffi::CStr)] = &[
     (c"/usr/local/sbin/vt012-helperd", c"x"),
-    (c"/usr/libexec/auth", c"rx"),
+    (c"/usr/libexec/auth", c"x"),
     (c"/usr/bin/passwd", c"x"),
     (c"/usr/sbin/zzz", c"x"),
     (c"/usr/sbin/ZZZ", c"x"),
@@ -47,7 +50,7 @@ const PATHS: &[(&std::ffi::CStr, &std::ffi::CStr)] = &[
     (c"/etc/login.conf.d", c"r"),
     (c"/etc/kulea/xenodm", c"rwc"),
     (c"/usr/local/share/vt012", c"r"),
-    (c"/var/run/kulea", c"rwc"),
+    (c"/var/run/kulea", c"r"),
     (c"/dev/null", c"rw"),
 ];
 

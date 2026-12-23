@@ -3,6 +3,8 @@
 //! which root starts; with the argument `parser` it is a request parser, which
 //! the executor starts. Never a component of the product.
 
+#[cfg(feature = "trial")]
+mod descriptor;
 mod executor;
 mod operations;
 mod parser;
@@ -18,6 +20,8 @@ fn main() {
     match (arguments.next(), arguments.next()) {
         (None, _) => executor::run(),
         (Some(role), None) if role == PARSER_ROLE => parser::run(),
+        #[cfg(feature = "trial")]
+        (Some(role), None) if role == descriptor::ROLE => descriptor::run(),
         _ => std::process::exit(64),
     }
 }
