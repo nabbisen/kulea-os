@@ -264,3 +264,23 @@ ADR-0024, section 8, item 4, asks VT-017 to show that a GTK 4 component does not
 The window is compiled only with a feature. The package of Part 5b is not changed: one build of the port shows that its program keeps its checksum. The row is reported as Part 6.
 
 For the rows of Part 5b: the session rows ran with a package whose program is byte for byte the program of the final package, and they stand.
+
+### 14.7 After the review of Part 6 (2026-12-23)
+
+Row A-6 is Shown not to hold: a hidden password field of GTK 4 exposes its content to a client of the accessibility bus of the session. The fault is one of GTK. The project owner decided on 2026-12-23 that it is reported to the maintainers of GTK in private, and that the project does not publish how the content is obtained before they have dealt with it.
+
+**What is published and what is withheld.**
+
+1. The record states the result of the row and not the way. The full section of the record, the procedures of the row, and the evidence of the row are withheld.
+2. The withheld part is kept in the working copy on the branch `embargo/vt-017-a6`. That branch is not pushed. Work on row A-6 is committed there, and only there.
+3. At each review the architecture role writes the published form from the full one and brings it to `main`. `main` is merged into the branch, never the branch into `main`, until the withheld part is published. Then the branch is merged, and the full record, the procedures, and the evidence stand where the shortened ones stood.
+4. Nobody describes the way outside the working copy: not in a commit of `main`, a message to another project, or a question to a search service.
+
+**Two variants of the row (Part 7).** A second finding of Part 6 is published in full: a program under `pledge(2)` ends at the first character typed into the password field, because the toolkit calls `mlock(2)`, which no promise allows. The question behind the row is therefore whether a GTK 4 program can take a password at all, confined, and without exposing it.
+
+| Row | What is shown | Asked by |
+|---|---|---|
+| A-6, variant 1 | The window of A-6 with a `GtkEntry` whose visibility is off and whose input purpose is a password, in place of the password field: its role, what the row found for the password field, and whether the program, with the sets of the package and both calls of `pledge(2)`, lives when a text is typed into it | ADR-0024 §8.4; NFR-SEC-006 |
+| A-6, variant 2 | The password field of A-6 with the promise `error` in both sets of the package: whether the program lives through the typing, what `mlock(2)` returns, whether the field takes and holds the text, and what message appears | NFR-SEC-006; ADR-0007 §8.4 |
+
+One run each from the recorded state, with the trial program. The package is not changed (one build of the port and the checksum, as in Part 6). The variants are reported as Part 7.
