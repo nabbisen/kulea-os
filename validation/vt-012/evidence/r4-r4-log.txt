@@ -1,0 +1,21 @@
+Dec 23 07:45:01 rig kulea-helperd[98268]: started
+Dec 23 07:45:51 rig kulea-helperd[98268]: operation=OP-05 user=1000 name=tester class=A authorization=none result=ok action=suspend failures=0 time=1798011951
+Dec 23 07:46:42 rig kulea-helperd[98268]: operation=OP-05 user=1000 name=tester class=A authorization=none result=ok action=suspend failures=0 time=1798012002
+Dec 23 07:50:43 rig kulea-helperd[98268]: operation=OP-05 user=1000 name=tester class=A authorization=none result=ok action=suspend failures=0 time=1798012243
+Dec 23 07:51:11 rig kulea-helperd[98268]: operation=OP-05 user=1000 name=tester class=A authorization=none result=ok action=suspend failures=0 time=1798012271
+xenodm info (pid 2937): Starting
+xenodm info (pid 2937): Starting X server on :0
+(EE) 
+Fatal server error:
+(EE) Server is already active for display 0
+	If this server is no longer running, remove /tmp/.X0-lock
+	and start again.
+(EE) 
+(EE) 
+Please consult the The X.Org Foundation support 
+	 at http://wiki.x.org
+ for help. 
+(EE) 
+xenodm error (pid 2937): server unexpectedly died
+xenodm error (pid 2937): Server for display :0 can't be started, session disabled
+xenodm info (pid 2937): Exiting

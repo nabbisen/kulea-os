@@ -1,0 +1,118 @@
+=== a file signed with the key that is named
+connected
+result=authentication-required
+--- the changes of identity
+95091 vt012-helperd CALL  setresuid(60100<"_kuleahelper">,60100<"_kuleahelper">,60100<"_kuleahelper">)
+71307 vt012-helperd CALL  setresuid(60100<"_kuleahelper">,60100<"_kuleahelper">,60100<"_kuleahelper">)
+--- the programs executed (parser and descriptor process are vt012-helperd)
+=== process 95091: /usr/local/sbin/vt012-helperd
+arguments: '/usr/local/sbin/vt012-helperd' 'parser'
+environment:
+  promise="stdio"
+  paths looked up: /var/run/ld.so.hints /usr/lib/libpthread.so.28.1 /usr/lib/libc.so.104.0 /usr/lib/libc++abi.so.10.0 /etc/pwd.db /var/empty /
+=== process 71307: /usr/local/sbin/vt012-helperd
+arguments: '/usr/local/sbin/vt012-helperd' 'descriptor'
+environment:
+  promise="stdio rpath wpath cpath proc exec"
+  promise="stdio"
+  paths looked up: /var/run/ld.so.hints /usr/lib/libpthread.so.28.1 /usr/lib/libc.so.104.0 /usr/lib/libc++abi.so.10.0 /etc/pwd.db /tmp/vt012-descriptor.71307 /usr/bin/ftp /usr/bin/signify /etc/signify/vt012.pub /dev/null /tmp/vt012-descriptor.71307/descriptor /tmp/vt012-descriptor.71307/descriptor.sig
+=== process 99186: /usr/bin/ftp
+arguments: '/usr/bin/ftp' '-V' '-o' '/tmp/vt012-descriptor.71307/descriptor.sig' 'http://127.0.0.1/vt012/descriptor.sig'
+environment:
+  promise="stdio rpath wpath cpath dns tty inet fattr"
+  paths looked up: /var/run/ld.so.hints /usr/lib/libcurses.so.16.0 /usr/lib/libssl.so.60.2 /usr/lib/libc.so.104.0 /usr/lib/libcrypto.so.57.2 /usr/lib/libedit.so.7.0 /usr/lib/libtls.so.33.3 /etc/pwd.db /etc/resolv.conf /etc/services /etc/localtime /usr/share/zoneinfo/posixrules /tmp/vt012-descriptor.71307/descriptor.sig /usr/share/zoneinfo/GMT
+=== process 48603: /usr/bin/signify
+arguments: '/usr/bin/signify' '-V' '-e' '-p' '/etc/signify/vt012.pub' '-x' '/tmp/vt012-descriptor.71307/descriptor.sig' '-m' '/tmp/vt012-descriptor.71307/descriptor'
+environment:
+  promise="stdio rpath wpath cpath tty"
+  promise="stdio rpath wpath cpath"
+  paths looked up: /var/run/ld.so.hints /usr/lib/libutil.so.22.0 /usr/lib/libc.so.104.0 /tmp/vt012-descriptor.71307/descriptor.sig /etc/signify/vt012.pub /tmp/vt012-descriptor.71307/descriptor
+executions of the named programs: 4, of all programs: 4
+ls: /tmp/vt012-descriptor.*: No such file or directory
+=== a file signed with another key
+connected
+result=authentication-required
+--- the changes of identity
+43829 vt012-helperd CALL  setresuid(60100<"_kuleahelper">,60100<"_kuleahelper">,60100<"_kuleahelper">)
+54783 vt012-helperd CALL  setresuid(60100<"_kuleahelper">,60100<"_kuleahelper">,60100<"_kuleahelper">)
+--- the programs executed (parser and descriptor process are vt012-helperd)
+=== process 43829: /usr/local/sbin/vt012-helperd
+arguments: '/usr/local/sbin/vt012-helperd' 'parser'
+environment:
+  promise="stdio"
+  paths looked up: /var/run/ld.so.hints /usr/lib/libc++abi.so.10.0 /usr/lib/libc.so.104.0 /usr/lib/libpthread.so.28.1 /etc/pwd.db /var/empty /
+=== process 54783: /usr/local/sbin/vt012-helperd
+arguments: '/usr/local/sbin/vt012-helperd' 'descriptor'
+environment:
+  promise="stdio rpath wpath cpath proc exec"
+  promise="stdio"
+  paths looked up: /var/run/ld.so.hints /usr/lib/libc++abi.so.10.0 /usr/lib/libpthread.so.28.1 /usr/lib/libc.so.104.0 /etc/pwd.db /tmp/vt012-descriptor.54783 /usr/bin/ftp /usr/bin/signify /etc/signify/vt012.pub /dev/null /tmp/vt012-descriptor.54783/descriptor.sig /tmp/vt012-descriptor.54783/descriptor
+=== process 58710: /usr/bin/ftp
+arguments: '/usr/bin/ftp' '-V' '-o' '/tmp/vt012-descriptor.54783/descriptor.sig' 'http://127.0.0.1/vt012/descriptor.sig'
+environment:
+  promise="stdio rpath wpath cpath dns tty inet fattr"
+  paths looked up: /var/run/ld.so.hints /usr/lib/libedit.so.7.0 /usr/lib/libtls.so.33.3 /usr/lib/libcurses.so.16.0 /usr/lib/libcrypto.so.57.2 /usr/lib/libssl.so.60.2 /usr/lib/libc.so.104.0 /etc/pwd.db /etc/resolv.conf /etc/services /etc/localtime /usr/share/zoneinfo/posixrules /tmp/vt012-descriptor.54783/descriptor.sig /usr/share/zoneinfo/GMT
+=== process 64826: /usr/bin/signify
+arguments: '/usr/bin/signify' '-V' '-e' '-p' '/etc/signify/vt012.pub' '-x' '/tmp/vt012-descriptor.54783/descriptor.sig' '-m' '/tmp/vt012-descriptor.54783/descriptor'
+environment:
+  promise="stdio rpath wpath cpath tty"
+  promise="stdio rpath wpath cpath"
+  paths looked up: /var/run/ld.so.hints /usr/lib/libc.so.104.0 /usr/lib/libutil.so.22.0 /tmp/vt012-descriptor.54783/descriptor.sig /etc/signify/vt012.pub
+executions of the named programs: 4, of all programs: 4
+ls: /tmp/vt012-descriptor.*: No such file or directory
+=== a signed file whose text was changed after signing
+connected
+result=authentication-required
+--- the changes of identity
+87037 vt012-helperd CALL  setresuid(60100<"_kuleahelper">,60100<"_kuleahelper">,60100<"_kuleahelper">)
+59985 vt012-helperd CALL  setresuid(60100<"_kuleahelper">,60100<"_kuleahelper">,60100<"_kuleahelper">)
+--- the programs executed (parser and descriptor process are vt012-helperd)
+=== process 87037: /usr/local/sbin/vt012-helperd
+arguments: '/usr/local/sbin/vt012-helperd' 'parser'
+environment:
+  promise="stdio"
+  paths looked up: /var/run/ld.so.hints /usr/lib/libc++abi.so.10.0 /usr/lib/libpthread.so.28.1 /usr/lib/libc.so.104.0 /etc/pwd.db /var/empty /
+=== process 59985: /usr/local/sbin/vt012-helperd
+arguments: '/usr/local/sbin/vt012-helperd' 'descriptor'
+environment:
+  promise="stdio rpath wpath cpath proc exec"
+  promise="stdio"
+  paths looked up: /var/run/ld.so.hints /usr/lib/libpthread.so.28.1 /usr/lib/libc++abi.so.10.0 /usr/lib/libc.so.104.0 /etc/pwd.db /tmp/vt012-descriptor.59985 /usr/bin/ftp /usr/bin/signify /etc/signify/vt012.pub /dev/null /tmp/vt012-descriptor.59985/descriptor.sig /tmp/vt012-descriptor.59985/descriptor
+=== process 87344: /usr/bin/ftp
+arguments: '/usr/bin/ftp' '-V' '-o' '/tmp/vt012-descriptor.59985/descriptor.sig' 'http://127.0.0.1/vt012/descriptor.sig'
+environment:
+  promise="stdio rpath wpath cpath dns tty inet fattr"
+  paths looked up: /var/run/ld.so.hints /usr/lib/libcurses.so.16.0 /usr/lib/libssl.so.60.2 /usr/lib/libtls.so.33.3 /usr/lib/libcrypto.so.57.2 /usr/lib/libc.so.104.0 /usr/lib/libedit.so.7.0 /etc/pwd.db /etc/resolv.conf /etc/services /etc/localtime /usr/share/zoneinfo/posixrules /tmp/vt012-descriptor.59985/descriptor.sig /usr/share/zoneinfo/GMT
+=== process 74084: /usr/bin/signify
+arguments: '/usr/bin/signify' '-V' '-e' '-p' '/etc/signify/vt012.pub' '-x' '/tmp/vt012-descriptor.59985/descriptor.sig' '-m' '/tmp/vt012-descriptor.59985/descriptor'
+environment:
+  promise="stdio rpath wpath cpath tty"
+  promise="stdio rpath wpath cpath"
+  paths looked up: /var/run/ld.so.hints /usr/lib/libutil.so.22.0 /usr/lib/libc.so.104.0 /tmp/vt012-descriptor.59985/descriptor.sig /etc/signify/vt012.pub
+executions of the named programs: 4, of all programs: 4
+ls: /tmp/vt012-descriptor.*: No such file or directory
+=== no file on the server
+connected
+result=authentication-required
+--- the changes of identity
+75458 vt012-helperd CALL  setresuid(60100<"_kuleahelper">,60100<"_kuleahelper">,60100<"_kuleahelper">)
+17529 vt012-helperd CALL  setresuid(60100<"_kuleahelper">,60100<"_kuleahelper">,60100<"_kuleahelper">)
+--- the programs executed (parser and descriptor process are vt012-helperd)
+=== process 75458: /usr/local/sbin/vt012-helperd
+arguments: '/usr/local/sbin/vt012-helperd' 'parser'
+environment:
+  promise="stdio"
+  paths looked up: /var/run/ld.so.hints /usr/lib/libpthread.so.28.1 /usr/lib/libc.so.104.0 /usr/lib/libc++abi.so.10.0 /etc/pwd.db /var/empty /
+=== process 17529: /usr/local/sbin/vt012-helperd
+arguments: '/usr/local/sbin/vt012-helperd' 'descriptor'
+environment:
+  promise="stdio rpath wpath cpath proc exec"
+  promise="stdio"
+  paths looked up: /var/run/ld.so.hints /usr/lib/libc.so.104.0 /usr/lib/libpthread.so.28.1 /usr/lib/libc++abi.so.10.0 /etc/pwd.db /tmp/vt012-descriptor.17529 /usr/bin/ftp /usr/bin/signify /etc/signify/vt012.pub /dev/null /tmp/vt012-descriptor.17529/descriptor.sig /tmp/vt012-descriptor.17529/descriptor
+=== process 98844: /usr/bin/ftp
+arguments: '/usr/bin/ftp' '-V' '-o' '/tmp/vt012-descriptor.17529/descriptor.sig' 'http://127.0.0.1/vt012/descriptor.sig'
+environment:
+  promise="stdio rpath wpath cpath dns tty inet fattr"
+  paths looked up: /var/run/ld.so.hints /usr/lib/libcrypto.so.57.2 /usr/lib/libc.so.104.0 /usr/lib/libssl.so.60.2 /usr/lib/libedit.so.7.0 /usr/lib/libtls.so.33.3 /usr/lib/libcurses.so.16.0 /etc/pwd.db /etc/resolv.conf /etc/services
+executions of the named programs: 3, of all programs: 3
+ls: /tmp/vt012-descriptor.*: No such file or directory

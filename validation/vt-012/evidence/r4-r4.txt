@@ -1,0 +1,109 @@
+RIGSIGNAL test login-tester
+ack of the host: login-tester (after 19 s): 1
+session record after 0 s: 1000 :0 1798011919
+drwxr-xr-x  2 root  wheel  512 Dec 23 07:45 /var/run/kulea
+srw-rw-rw-  1 root  wheel    0 Dec 23 07:45 /var/run/kulea/helper.sock
+-rw-r--r--  1 root  wheel   19 Dec 23 07:45 /var/run/kulea/session
+--- during the session (07:45:40)
+drwxr-xr-x  2 root  wheel  512 Dec 23 07:45 /var/run/kulea
+srw-rw-rw-  1 root  wheel    0 Dec 23 07:45 /var/run/kulea/helper.sock
+-rw-r--r--  1 root  wheel   19 Dec 23 07:45 /var/run/kulea/session
+record: 1000 :0 1798011919
+crw-------  1 tester  tester   0, 0 Dec 23 07:45 /dev/console
+crw-------  1 root    wheel   12, 4 Dec 10 03:44 /dev/ttyC4
+98268     1 root     /usr/local/sbin/vt012-helperd
+51039     1 root     /usr/X11R6/bin/xenodm -config /etc/kulea/xenodm/xenodm-config
+45618 51039 _x11     /usr/X11R6/bin/X :0 vt05 -auth /etc/X11/xenodm/authdir/authfiles/A:0-7jnpdk (Xorg)
+86003 51039 root     xenodm: :0 (xenodm)
+46687 86003 tester   xfce4-session
+kill -KILL 51039, the main process of xenodm (07:45:40)
+=== about 10 s after the kill
+--- state (07:45:50)
+drwxr-xr-x  2 root  wheel  512 Dec 23 07:45 /var/run/kulea
+srw-rw-rw-  1 root  wheel    0 Dec 23 07:45 /var/run/kulea/helper.sock
+-rw-r--r--  1 root  wheel   19 Dec 23 07:45 /var/run/kulea/session
+record: 1000 :0 1798011919
+crw-------  1 tester  tester   0, 0 Dec 23 07:45 /dev/console
+crw-------  1 root    wheel   12, 4 Dec 10 03:44 /dev/ttyC4
+98268     1 root     /usr/local/sbin/vt012-helperd
+45618     1 _x11     /usr/X11R6/bin/X :0 vt05 -auth /etc/X11/xenodm/authdir/authfiles/A:0-7jnpdk (Xorg)
+86003     1 root     xenodm: :0 (xenodm)
+46687 86003 tester   xfce4-session
+a client of tester (OP-05 suspend):
+connected
+result=ok exit-status=0
+=== about 60 s after the kill
+--- state (07:46:41)
+drwxr-xr-x  2 root  wheel  512 Dec 23 07:45 /var/run/kulea
+srw-rw-rw-  1 root  wheel    0 Dec 23 07:45 /var/run/kulea/helper.sock
+-rw-r--r--  1 root  wheel   19 Dec 23 07:45 /var/run/kulea/session
+record: 1000 :0 1798011919
+crw-------  1 tester  tester   0, 0 Dec 23 07:45 /dev/console
+crw-------  1 root    wheel   12, 4 Dec 10 03:44 /dev/ttyC4
+98268     1 root     /usr/local/sbin/vt012-helperd
+45618     1 _x11     /usr/X11R6/bin/X :0 vt05 -auth /etc/X11/xenodm/authdir/authfiles/A:0-7jnpdk (Xorg)
+86003     1 root     xenodm: :0 (xenodm)
+46687 86003 tester   xfce4-session
+a client of tester (OP-05 suspend):
+connected
+result=ok exit-status=0
+=== about 300 s after the kill
+--- state (07:50:42)
+drwxr-xr-x  2 root  wheel  512 Dec 23 07:45 /var/run/kulea
+srw-rw-rw-  1 root  wheel    0 Dec 23 07:45 /var/run/kulea/helper.sock
+-rw-r--r--  1 root  wheel   19 Dec 23 07:45 /var/run/kulea/session
+record: 1000 :0 1798011919
+crw-------  1 tester  tester   0, 0 Dec 23 07:45 /dev/console
+crw-------  1 root    wheel   12, 4 Dec 10 03:44 /dev/ttyC4
+98268     1 root     /usr/local/sbin/vt012-helperd
+45618     1 _x11     /usr/X11R6/bin/X :0 vt05 -auth /etc/X11/xenodm/authdir/authfiles/A:0-7jnpdk (Xorg)
+86003     1 root     xenodm: :0 (xenodm)
+46687 86003 tester   xfce4-session
+a client of tester (OP-05 suspend):
+connected
+result=ok exit-status=0
+RIGSIGNAL test window-orphan
+ack of the host: window-orphan (after 11 s): 1
+=== xenodm is started again (rcctl restart xenodm)
+ xenodmstatus 0
+RIGSIGNAL test window-restarted
+ack of the host: window-restarted (after 16 s): 1
+--- after the start of xenodm (07:51:10)
+drwxr-xr-x  2 root  wheel  512 Dec 23 07:45 /var/run/kulea
+srw-rw-rw-  1 root  wheel    0 Dec 23 07:45 /var/run/kulea/helper.sock
+-rw-r--r--  1 root  wheel   19 Dec 23 07:45 /var/run/kulea/session
+record: 1000 :0 1798011919
+crw-------  1 tester  tester   0, 0 Dec 23 07:45 /dev/console
+crw-------  1 root    wheel   12, 4 Dec 10 03:44 /dev/ttyC4
+98268     1 root     /usr/local/sbin/vt012-helperd
+45618     1 _x11     /usr/X11R6/bin/X :0 vt05 -auth /etc/X11/xenodm/authdir/authfiles/A:0-7jnpdk (Xorg)
+86003     1 root     xenodm: :0 (xenodm)
+46687 86003 tester   xfce4-session
+a client of tester (OP-05 suspend):
+connected
+result=ok exit-status=0
+=== the session that was left is signed out
+sign out of tester (xfce4-session 46687)
+status 0
+RIGSIGNAL test window-after-logout
+ack of the host: window-after-logout (after 11 s): 1
+--- 30 s after the sign-out (07:51:53)
+drwxr-xr-x  2 root  wheel  512 Dec 23 07:51 /var/run/kulea
+srw-rw-rw-  1 root  wheel    0 Dec 23 07:45 /var/run/kulea/helper.sock
+record: none
+crw--w--w-  1 root  wheel   0, 0 Dec 23 07:45 /dev/console
+crw-------  1 root  wheel  12, 4 Dec 10 03:44 /dev/ttyC4
+98268     1 root     /usr/local/sbin/vt012-helperd
+45618     1 _x11     /usr/X11R6/bin/X :0 vt05 -auth /etc/X11/xenodm/authdir/authfiles/A:0-7jnpdk (Xorg)
+=== xenodm is started once more, with no session left
+ xenodmstatus 0
+RIGSIGNAL test window-again
+ack of the host: window-again (after 11 s): 1
+--- 30 s after that start (07:52:34)
+drwxr-xr-x  2 root  wheel  512 Dec 23 07:51 /var/run/kulea
+srw-rw-rw-  1 root  wheel    0 Dec 23 07:45 /var/run/kulea/helper.sock
+record: none
+crw--w--w-  1 root  wheel   0, 0 Dec 23 07:45 /dev/console
+crw-------  1 root  wheel  12, 4 Dec 10 03:44 /dev/ttyC4
+98268     1 root     /usr/local/sbin/vt012-helperd
+45618     1 _x11     /usr/X11R6/bin/X :0 vt05 -auth /etc/X11/xenodm/authdir/authfiles/A:0-7jnpdk (Xorg)

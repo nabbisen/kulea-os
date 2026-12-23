@@ -1,0 +1,14 @@
+Dec 23 07:57:35 rig kulea-helperd[60788]: started
+Dec 23 07:57:40 rig kulea-helperd[59630]: started
+Dec 23 07:58:14 rig kulea-helperd[59630]: trial: the executor starts a descriptor process
+Dec 23 07:58:14 rig kulea-helperd[59630]: trial: descriptor: outcome 0, release 42
+Dec 23 07:58:14 rig kulea-helperd[59630]: operation=OP-32 user=1000 name=tester class=C authorization=none result=dropped (the connection ended) account=trialfetch failures=0 time=1798012694
+Dec 23 07:58:19 rig kulea-helperd[59630]: trial: the executor starts a descriptor process
+Dec 23 07:58:19 rig kulea-helperd[59630]: trial: descriptor: outcome 2, release 0
+Dec 23 07:58:19 rig kulea-helperd[59630]: operation=OP-32 user=1000 name=tester class=C authorization=none result=dropped (the connection ended) account=trialfetch failures=0 time=1798012699
+Dec 23 07:58:24 rig kulea-helperd[59630]: trial: the executor starts a descriptor process
+Dec 23 07:58:24 rig kulea-helperd[59630]: trial: descriptor: outcome 2, release 0
+Dec 23 07:58:24 rig kulea-helperd[59630]: operation=OP-32 user=1000 name=tester class=C authorization=none result=dropped (the connection ended) account=trialfetch failures=0 time=1798012704
+Dec 23 07:58:30 rig kulea-helperd[59630]: trial: the executor starts a descriptor process
+Dec 23 07:58:30 rig kulea-helperd[59630]: trial: descriptor: outcome 1, release 0
+Dec 23 07:58:30 rig kulea-helperd[59630]: operation=OP-32 user=1000 name=tester class=C authorization=none result=dropped (the connection ended) account=trialfetch failures=0 time=1798012710

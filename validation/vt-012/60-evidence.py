@@ -25,7 +25,8 @@ sys.path.insert(0, os.path.join(TOP, "vt-032"))
 # R-2: the screen after the sign-out of the account signed in automatically;
 # R-3: the sign-in window after each of the two abnormal ends (looked at: the
 # sign-in window of the profile and the desktop show no artwork of OpenBSD)
-CAPTURES = ("window-after-second.png", "window-after-first.png", "window-after-xserver.png")
+CAPTURES = ("window-after-second.png", "window-after-first.png", "window-after-xserver.png",
+            "window-restarted.png", "window-after-logout.png", "window-again.png")
 
 
 class Only:
