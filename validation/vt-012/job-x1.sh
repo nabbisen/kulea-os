@@ -17,9 +17,10 @@ sign_in_of tester
 
 install -d -m 700 /root/x1
 cd /root/x1 || finish 1
-signify -G -n -p /etc/signify/vt012.pub -s key.sec
-signify -G -n -p other.pub -s other.sec
-chmod 644 /etc/signify/vt012.pub
+# signify(1) takes a pair of keys only when the two files have one name
+signify -G -n -p /etc/signify/vt012.pub -s vt012.sec || finish 1
+signify -G -n -p other.pub -s other.sec || finish 1
+chmod 644 /etc/signify/vt012.pub || finish 1
 served=/var/www/htdocs/vt012
 install -d -m 755 $served
 printf 'server "default" {\n\tlisten on 127.0.0.1 port 80\n}\n' >/etc/httpd.conf
@@ -29,23 +30,24 @@ echo 'release 42' >text
 # trial TITLE: one start of a descriptor process, with what is served now
 trial() {
 	echo "=== $1"
-	ktrace -di -t cnpx -f /tmp/kt -p "$(helper_pid)"
+	ktrace -di -t cnpxXt -f /tmp/kt -p "$(helper_pid)"
 	{ echo "auto-sign-in trialfetch"; } | client_as tester
 	sleep 5
 	ktrace -C
 	kdump -f /tmp/kt >/tmp/kd
-	echo "--- programs executed, and the restrictions of the descriptor process"
-	grep -E "ARGS|CALL +(pledge|unveil|setresuid)|STRU +(promise|execpromise)|PLDG|PSIG|NAMI +\"/usr/bin/(ftp|signify)\"|flags=" /tmp/kd |
-	    grep -v -E "parser|ksh" | sed 's/^ *//' | grep -E "helperd|ftp|signify"
+	echo "--- the changes of identity"
+	grep -E "CALL +setresuid" /tmp/kd | sed 's/^ *//'
+	echo "--- the programs executed (parser and descriptor process are vt012-helperd)"
+	$PY -I -B "$DIR/t-exec.py" --calls /tmp/kd vt012-helperd ftp signify
 	ls -ld /tmp/vt012-descriptor.* 2>&1
 }
 
 {
-	signify -S -e -s key.sec -m text -x $served/descriptor.sig
+	signify -S -e -s vt012.sec -m text -x $served/descriptor.sig
 	trial "a file signed with the key that is named"
 	signify -S -e -s other.sec -m text -x $served/descriptor.sig
 	trial "a file signed with another key"
-	signify -S -e -s key.sec -m text -x $served/descriptor.sig
+	signify -S -e -s vt012.sec -m text -x $served/descriptor.sig
 	sed -i 's/release 42/release 43/' $served/descriptor.sig
 	trial "a signed file whose text was changed after signing"
 	rm $served/descriptor.sig

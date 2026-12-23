@@ -134,7 +134,7 @@ RUNS = {
     "k5": (["t-k5.sh"], 900),
     "k6": (["t-k5.sh", "t-search.py", "t-exec.py"], 1800),
     "l1": ([], 900),
-    "x1": ([TRIAL], 900),
+    "x1": ([TRIAL, "t-exec.py"], 900),
     "r1": (["job-session.sh", "t-exec.py"], 900),
     "r2": (["job-session.sh", "t-exec.py"], 1500),
     "r3": (["job-session.sh", "t-exec.py"], 1500),
