@@ -23,4 +23,4 @@ try() { # try TITLE: standard input is the lines of the standard input of the ca
 { echo "$cur"; echo "ab"; echo "ab"; } | try "a new password of two characters, given twice"
 { echo "$cur"; echo "$new"; echo "$bad"; } | try "the repetition differs"
 { echo "$cur"; echo "$new"; echo "$new"; } | try "current and new password"
-{ echo "$new"; echo "ab"; echo "ab"; echo "ab"; echo "ab"; } | try "a new password of two characters, given four times"
+{ echo "$new"; echo "ab"; echo "ab"; echo "ab"; echo "ab"; echo "ab"; } | try "a new password of two characters, given three times and then twice more"

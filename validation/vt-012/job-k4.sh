@@ -42,7 +42,7 @@ import os, sys
 os.setsid()
 os.execv(sys.argv[1], sys.argv[1:])
 EOT
-	for words in "Trace-word-one7 Trace-word-one7" "31415926535 31415926535" "31415926535 31415926535 31415926535 31415926535" "Trace-word-two7 Trace-word-other7"; do
+	for words in "Trace-word-one7 Trace-word-one7" "31415926535 31415926535" "31415926535 31415926535 31415926535 31415926535 31415926535" "Trace-word-two7 Trace-word-other7"; do
 		echo "--- lines on standard input: $words"
 		for w in $words; do echo "$w"; done | ktrace -i -t ci -f /tmp/kt-pw $PY -I -B /tmp/noctty.py /usr/bin/passwd std1 >/tmp/pw.out 2>/tmp/pw.err
 		echo "status $?"
@@ -51,7 +51,7 @@ EOT
 		changed "$before"
 		before=$(entry)
 		echo "reads and writes of passwd(1) on the descriptors 0 to 2, in their order:"
-		kdump -f /tmp/kt-pw | awk '$2 == "passwd"' | grep -E "GIO +fd [012] " -A1 | grep -v "^--" | sed 's/^ *[0-9]* passwd *//' | uniq -c | head -n 60
+		kdump -f /tmp/kt-pw | awk '$2 == "passwd"' | grep -E -A1 "GIO +fd [012] " | grep -v "^--" | sed 's/^ *[0-9]* passwd *//' | uniq -c | head -n 60
 	done
 } 2>&1 | tee -a "$OUT/k4.txt"
 echo "--- log of the helper"

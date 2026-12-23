@@ -2,7 +2,7 @@
 # VT-012, row K-6: during authentications, OP-14, and passwd(1), no test
 # password is in an argument list or an environment of a process, in a log, or
 # in a file other than the password database. Three observers: ps(1) again and
-# again; ktrace(1) of the arguments and environments of every execve(2) below
+# again; ktrace(1) of the path, arguments, and environment of every execve(2) below
 # xenodm and below the helper; and a search of the filesystems afterwards.
 # A control word, which is no password, shows that each observer finds what it
 # looks for. Root job (agent).
@@ -23,8 +23,8 @@ words() {
 	done
 }
 fresh_home tester
-ktrace -di -t cxX -f /tmp/kt-xenodm -p "$(pgrep -o -x xenodm)"
-ktrace -di -t cxX -f /tmp/kt-helper -p "$(helper_pid)"
+ktrace -di -t cnxX -f /tmp/kt-xenodm -p "$(pgrep -o -x xenodm)"
+ktrace -di -t cnxX -f /tmp/kt-helper -p "$(helper_pid)"
 
 # the sampler of the process list; the control word is in the environment of
 # one process
