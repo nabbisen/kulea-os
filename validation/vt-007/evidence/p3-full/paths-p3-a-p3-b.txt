@@ -1,0 +1,3 @@
+Paths that differ between the measurements p3-a (27915 objects) and p3-b (27916 objects): 2
+changed /usr/share/relink/kernel (mode)
+added   /var/syspatch/80-001_ppp

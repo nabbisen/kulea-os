@@ -1,0 +1,247 @@
+001_ppp: verified
+  | 
+  | OpenBSD 8.0 errata 001, October 20, 2026:
+  | 
+  | In ppp(4), an off-by-one error could lead to an out-of-bounds write.
+  | 
+002_nsd: verified
+  | 
+  | OpenBSD 8.0 errata 002, October 20, 2026:
+  | 
+  | Backport security fixes from nsd(8) version 4.15.3.
+  | CVE-2026-101337 CVE-2026-101338 CVE-2026-101339 CVE-2026-101341
+  | 
+003_aesgmac: verified
+  | 
+  | OpenBSD 8.0 errata 003, October 20, 2026:
+  | 
+  | When IPsec is used with AES-GMAC, a kernel heap overflow could be
+  | triggered remotely.  Only amd64 with AES-NI and octeon with crypto
+  | coprocessor are affected.  AES-GCM is not affected.
+  | 
+004_video: verified
+  | 
+  | OpenBSD 8.0 errata 004, October 20, 2026:
+  | 
+  | Multiple bugs in video(4) could lead to use-after-free and kernel
+  | memory corruption.
+  | 
+005_dbupdate: verified
+  | 
+  | OpenBSD 8.0 errata 005, October 23, 2026:
+  | 
+  | Add the dbupdate utility that can be used to update /etc/ssl/cert.pem
+  | and /usr/share/zoneinfo.
+  | 
+  | This erratum includes an updated /etc/ssl/cert.pem. If you require
+  | local overrides, place them in /etc/ssl/cert.local.pem. Running
+  | dbupdate(8) will prepend these overrides to the updated cert.pem.
+  | 
+006_isakmpd: verified
+  | 
+  | OpenBSD 8.0 errata 006, November 5, 2026:
+  | 
+  | By sending crafted IKEv1 messages, an unauthenticated remote attacker
+  | could crash isakmpd(8) due to a NULL pointer dereference, out-of-bounds
+  | memory accesses or a double free.
+  | 
+007_xlibs: verified
+  | 
+  | OpenBSD 8.0 errata 007, November 5, 2026:
+  | 
+  | Multiple security issues in X.Org X client libraries.
+  | CVE-2026-88806 CVE-2026-88807 CVE-2026-93541 CVE-2026-93542
+  | CVE-2026-93543 CVE-2026-93544 CVE-2026-93545 CVE-2026-94281
+  | CVE-2026-94282 CVE-2026-94283 CVE-2026-94284 CVE-2026-94285
+  | CVE-2026-94286 CVE-2026-94287 CVE-2026-109088 CVE-2026-109089
+  | CVE-2026-109090
+  | 
+008_pffq: verified
+  | 
+  | OpenBSD 8.0 errata 008, November 5, 2026:
+  | 
+  | If pf is configured with FQ-CoDel queueing, sustained traffic
+  | overloading a queue could crash the kernel.
+  | 
+009_unveil: verified
+  | 
+  | OpenBSD 8.0 errata 009, November 5, 2026:
+  | 
+  | With unveil(2), an obscure filesystem use could lock the kernel.
+  | 
+010_xserver: verified
+  | 
+  | OpenBSD 8.0 errata 010, November 14, 2026:
+  | 
+  | Multiple vulnerabilities in the X server Resources, Test, Xv
+  | extensions and EDID Display range parsing.
+  | CVE-2026-109091 CVE-2026-109092 CVE-2026-109093 CVE-2026-109904
+  | CVE-2026-109094 CVE-2026-109095 CVE-2026-109096 CVE-2026-109903
+  | 
+011_zlib: verified
+  | 
+  | OpenBSD 8.0 errata 011, November 14, 2026:
+  | 
+  | Fix out of bounds reads and writes as well as info leaks in zlib.
+  | 
+012_syszlib: verified
+  | 
+  | OpenBSD 8.0 errata 012, November 14, 2026:
+  | 
+  | Fix out of bounds reads and writes as well as info leaks in zlib.
+  | 
+013_libressl: verified
+  | 
+  | OpenBSD 8.0 errata 013, November 14, 2026:
+  | 
+  | Fix an out of bounds read that may happen during renegotiation in
+  | TLSv1.2.  Fix TLS interoperability with peers sending more than 32
+  | signature algorithms.
+  | 
+014_kbind: verified
+  | 
+  | OpenBSD 8.0 errata 014, November 14, 2026:
+  | 
+  | Fix a local root exploit through a reference count race in the vnode
+  | pager that can be triggered with kbind(2).
+  | 
+015_libcasr: verified
+  | 
+  | OpenBSD 8.0 errata 015, November 14, 2026:
+  | 
+  | Fix a buffer overflow in the libc stub DNS resolver.
+  | 
+016_tcpsack: verified
+  | 
+  | OpenBSD 8.0 errata 016, November 14, 2026:
+  | 
+  | TCP SACK packets could crash the kernel remotely.
+  | 
+017_tcpsyn: verified
+  | 
+  | OpenBSD 8.0 errata 017, November 14, 2026:
+  | 
+  | A race in TCP syn cache could crash the kernel remotely.
+  | 
+018_nd6dad: verified
+  | 
+  | OpenBSD 8.0 errata 018, November 14, 2026:
+  | 
+  | A race in IPv6 duplicate address detection could corrupt kernel
+  | memory.
+  | 
+019_wscons: verified
+  | 
+  | OpenBSD 8.0 errata 019, November 14, 2026:
+  | 
+  | A local user logged in on the glass console could write out of
+  | bounds to kernel memory and use this to gain root privileges.
+  | 
+020_xfontlibs: verified
+  | 
+  | OpenBSD 8.0 errata 020, November 19, 2026:
+  | 
+  | Vulnerabilities in the X server side font and encoding libraries.
+  | CVE-2026-109908 CVE-2026-109909 CVE-2026-109920
+  | 
+021_pty: verified
+  | 
+  | OpenBSD 8.0 errata 021, November 19, 2026:
+  | 
+  | TIOCSCTTY, TIOCNOTTY and TIOCSPGRP ioctl(2) calls were incorrectly
+  | allowed on a pty(4) master.
+  | 
+022_kqueue: verified
+  | 
+  | OpenBSD 8.0 errata 022, November 19, 2026:
+  | 
+  | A kqueue(2) EVFILT_PROC registration could race with the exit of
+  | the process.
+  | 
+023_vnode: verified
+  | 
+  | OpenBSD 8.0 errata 023, November 26, 2026:
+  | 
+  | Advisory locks on a device could use freed memory when revoke(2)
+  | ran concurrently.
+  | 
+024_swpgonly: verified
+  | 
+  | OpenBSD 8.0 errata 024, November 26, 2026:
+  | 
+  | When memory was freed while it was being written to swap, the kernel
+  | counted it as still in swap and could panic.
+  | 
+025_mxcsr: verified
+  | 
+  | OpenBSD 8.0 errata 025, December 3, 2026:
+  | 
+  | The amd64 kernel did not mask reserved MXCSR bits set with ptrace(2)
+  | PT_SETXSTATE.
+  | 
+026_wsdelete: verified
+  | 
+  | OpenBSD 8.0 errata 026, December 3, 2026:
+  | 
+  | In wscons(4), a screen being deleted could be deleted again, resulting
+  | in a use-after-free.
+  | 
+027_sppp: verified
+  | 
+  | OpenBSD 8.0 errata 027, December 3, 2026:
+  | 
+  | In sppp(4), insufficient checks of packets from the PPP peer could
+  | lead to an out-of-bounds write or a NULL pointer dereference.
+  | 
+028_tcpqlen: verified
+  | 
+  | OpenBSD 8.0 errata 028, December 3, 2026:
+  | 
+  | TCP did not limit the length of the reassembly queue per connection.
+  | Restrict its size for incoming segments.
+  | 
+029_tcpfinwait: verified
+  | 
+  | OpenBSD 8.0 errata 029, December 3, 2026:
+  | 
+  | The FIN_WAIT_2 timeout of closed TCP connections was 16 hours instead
+  | of 10 minutes.
+  | 
+030_uvmiomin: verified
+  | 
+  | OpenBSD 8.0 errata 030, December 3, 2026:
+  | 
+  | The ptrace(2) PT_IO request truncated large lengths to 32 bits.
+  | 
+031_pfkeyunref: verified
+  | 
+  | OpenBSD 8.0 errata 031, December 3, 2026:
+  | 
+  | pf(4) leaked or used a freed state key when inserting a NAT state.
+  | 
+032_sysvmin: verified
+  | 
+  | OpenBSD 8.0 errata 032, December 10, 2026:
+  | 
+  | Avoid 32 bit truncation of size values in System V IPC sysctl.
+  | 
+033_tcpfinkeep: verified
+  | 
+  | OpenBSD 8.0 errata 033, December 10, 2026:
+  | 
+  | TCP connections in FIN_WAIT_2 state after close(2), which userland
+  | cannot control anymore, were kept as long as the peer sent segments.
+  | 
+034_pfscrub: verified
+  | 
+  | OpenBSD 8.0 errata 034, December 10, 2026:
+  | 
+  | Fix use-after-free in pf(4) tcp scrub rules.
+  | 
+035_pfafto: verified
+  | 
+  | OpenBSD 8.0 errata 035, December 10, 2026:
+  | 
+  | pf(4) did not check that IPv6 extension and AH header lengths are
+  | within the packet.
+  | 

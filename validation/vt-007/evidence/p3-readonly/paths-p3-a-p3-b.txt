@@ -1,0 +1,2 @@
+Paths that differ between the measurements p3-a (27914 objects) and p3-b (27915 objects): 1
+added   /var/syspatch/80-001_ppp

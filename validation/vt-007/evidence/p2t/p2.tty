@@ -1,0 +1,145 @@
+Script started on Wed Dec 23 14:45:28 2026
+
+Get/Verify syspatch80-001_ppp.tgz   0% |                                                 |     0       --:-- ETA
+Get/Verify syspatch80-001_ppp.tgz 100% |*************************************************| 37934       00:00    
+Installing patch 001_ppp
+
+Get/Verify syspatch80-002_nsd.tgz   0% |                                                 |     0       --:-- ETA
+Get/Verify syspatch80-002_nsd.tgz 100% |*************************************************|  2173 KB    00:00    
+Installing patch 002_nsd
+
+Get/Verify syspatch80-003_aesgmac...   0% |                                              |     0       --:-- ETA
+Get/Verify syspatch80-003_aesgmac... 100% |**********************************************| 50253       00:00    
+Installing patch 003_aesgmac
+
+Get/Verify syspatch80-004_video.tgz   0% |                                               |     0       --:-- ETA
+Get/Verify syspatch80-004_video.tgz 100% |***********************************************|   296 KB    00:00    
+Installing patch 004_video
+
+Get/Verify syspatch80-005_dbupdat...   0% |                                              |     0       --:-- ETA
+Get/Verify syspatch80-005_dbupdat... 100% |**********************************************|   152 KB    00:00    
+Installing patch 005_dbupdate
+
+Get/Verify syspatch80-006_isakmpd...   0% |                                              |     0       --:-- ETA
+Get/Verify syspatch80-006_isakmpd... 100% |**********************************************|   186 KB    00:00    
+Installing patch 006_isakmpd
+
+Get/Verify syspatch80-007_xlibs.tgz   0% |                                               |     0       --:-- ETA
+Get/Verify syspatch80-007_xlibs.tgz 100% |***********************************************|  1998 KB    00:00    
+Installing patch 007_xlibs
+
+Get/Verify syspatch80-008_pffq.tgz   0% |                                                |     0       --:-- ETA
+Get/Verify syspatch80-008_pffq.tgz 100% |************************************************| 60005       00:00    
+Installing patch 008_pffq
+
+Get/Verify syspatch80-009_unveil.tgz   0% |                                              |     0       --:-- ETA
+Get/Verify syspatch80-009_unveil.tgz 100% |**********************************************| 76558       00:00    
+Installing patch 009_unveil
+
+Get/Verify syspatch80-010_xserver...   0% |                                              |     0       --:-- ETA
+Get/Verify syspatch80-010_xserver... 100% |**********************************************|  4460 KB    00:00    
+Installing patch 010_xserver
+
+Get/Verify syspatch80-011_zlib.tgz   0% |                                                |     0       --:-- ETA
+Get/Verify syspatch80-011_zlib.tgz 100% |************************************************|   436 KB    00:00    
+Installing patch 011_zlib
+
+Get/Verify syspatch80-012_syszlib...   0% |                                              |     0       --:-- ETA
+Get/Verify syspatch80-012_syszlib... 100% |**********************************************|   135 KB    00:00    
+Installing patch 012_syszlib
+
+Get/Verify syspatch80-013_libress...   0% |                                              |     0       --:-- ETA
+Get/Verify syspatch80-013_libress... 100% |**********************************************|  2676 KB    00:00    
+Installing patch 013_libressl
+
+Get/Verify syspatch80-014_kbind.tgz   0% |                                               |     0       --:-- ETA
+Get/Verify syspatch80-014_kbind.tgz 100% |***********************************************| 77069       00:00    
+Installing patch 014_kbind
+
+Get/Verify syspatch80-015_libcasr...   0% |                                              |     0       --:-- ETA
+Get/Verify syspatch80-015_libcasr... 100% |**********************************************| 10654 KB    00:00    
+Installing patch 015_libcasr
+
+Get/Verify syspatch80-016_tcpsack...   0% |                                              |     0       --:-- ETA
+Get/Verify syspatch80-016_tcpsack... 100% |**********************************************| 85603       00:00    
+Installing patch 016_tcpsack
+
+Get/Verify syspatch80-017_tcpsyn.tgz   0% |                                              |     0       --:-- ETA
+Get/Verify syspatch80-017_tcpsyn.tgz 100% |**********************************************|   169 KB    00:00    
+Installing patch 017_tcpsyn
+
+Get/Verify syspatch80-018_nd6dad.tgz   0% |                                              |     0       --:-- ETA
+Get/Verify syspatch80-018_nd6dad.tgz 100% |**********************************************| 65061       00:00    
+Installing patch 018_nd6dad
+
+Get/Verify syspatch80-019_wscons.tgz   0% |                                              |     0       --:-- ETA
+Get/Verify syspatch80-019_wscons.tgz 100% |**********************************************| 73372       00:00    
+Installing patch 019_wscons
+
+Get/Verify syspatch80-020_xfontli...   0% |                                              |     0       --:-- ETA
+Get/Verify syspatch80-020_xfontli... 100% |**********************************************|   268 KB    00:00    
+Installing patch 020_xfontlibs
+
+Get/Verify syspatch80-021_pty.tgz   0% |                                                 |     0       --:-- ETA
+Get/Verify syspatch80-021_pty.tgz 100% |*************************************************| 91732       00:00    
+Installing patch 021_pty
+
+Get/Verify syspatch80-022_kqueue.tgz   0% |                                              |     0       --:-- ETA
+Get/Verify syspatch80-022_kqueue.tgz 100% |**********************************************|   141 KB    00:00    
+Installing patch 022_kqueue
+
+Get/Verify syspatch80-023_vnode.tgz   0% |                                               |     0       --:-- ETA
+Get/Verify syspatch80-023_vnode.tgz 100% |***********************************************|   251 KB    00:00    
+Installing patch 023_vnode
+
+Get/Verify syspatch80-024_swpgonl...   0% |                                              |     0       --:-- ETA
+Get/Verify syspatch80-024_swpgonl... 100% |**********************************************| 51218       00:00    
+Installing patch 024_swpgonly
+
+Get/Verify syspatch80-025_mxcsr.tgz   0% |                                               |     0       --:-- ETA
+Get/Verify syspatch80-025_mxcsr.tgz 100% |***********************************************| 43757       00:00    
+Installing patch 025_mxcsr
+
+Get/Verify syspatch80-026_wsdelet...   0% |                                              |     0       --:-- ETA
+Get/Verify syspatch80-026_wsdelet... 100% |**********************************************|   131 KB    00:00    
+Installing patch 026_wsdelete
+
+Get/Verify syspatch80-027_sppp.tgz   0% |                                                |     0       --:-- ETA
+Get/Verify syspatch80-027_sppp.tgz 100% |************************************************|   167 KB    00:00    
+Installing patch 027_sppp
+
+Get/Verify syspatch80-028_tcpqlen...   0% |                                              |     0       --:-- ETA
+Get/Verify syspatch80-028_tcpqlen... 100% |**********************************************|  3622 KB    00:00    
+Installing patch 028_tcpqlen
+
+Get/Verify syspatch80-029_tcpfinw...   0% |                                              |     0       --:-- ETA
+Get/Verify syspatch80-029_tcpfinw... 100% |**********************************************|   266 KB    00:00    
+Installing patch 029_tcpfinwait
+
+Get/Verify syspatch80-030_uvmiomi...   0% |                                              |     0       --:-- ETA
+Get/Verify syspatch80-030_uvmiomi... 100% |**********************************************| 17071       00:00    
+Installing patch 030_uvmiomin
+
+Get/Verify syspatch80-031_pfkeyun...   0% |                                              |     0       --:-- ETA
+Get/Verify syspatch80-031_pfkeyun... 100% |**********************************************|   393 KB    00:00    
+Installing patch 031_pfkeyunref
+
+Get/Verify syspatch80-032_sysvmin...   0% |                                              |     0       --:-- ETA
+Get/Verify syspatch80-032_sysvmin... 100% |**********************************************|   199 KB    00:00    
+Installing patch 032_sysvmin
+
+Get/Verify syspatch80-033_tcpfink...   0% |                                              |     0       --:-- ETA
+Get/Verify syspatch80-033_tcpfink... 100% |**********************************************| 55415       00:00    
+Installing patch 033_tcpfinkeep
+
+Get/Verify syspatch80-034_pfscrub...   0% |                                              |     0       --:-- ETA
+Get/Verify syspatch80-034_pfscrub... 100% |**********************************************|   393 KB    00:00    
+Installing patch 034_pfscrub
+
+Get/Verify syspatch80-035_pfafto.tgz   0% |                                              |     0       --:-- ETA
+Get/Verify syspatch80-035_pfafto.tgz 100% |**********************************************|   394 KB    00:00    
+Installing patch 035_pfafto
+Relinking to create unique kernel... done; reboot to load the new kernel
+Errata can be reviewed under /var/syspatch
+
+Script done on Wed Dec 23 14:45:39 2026

@@ -1,0 +1,1 @@
+Paths that differ between the measurements p1-a (27913 objects) and p1-b (27913 objects): 0

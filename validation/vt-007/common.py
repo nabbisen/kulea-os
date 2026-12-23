@@ -45,8 +45,7 @@ def job_files(job, extra=()):
              ("lib7.sh", read(os.path.join(HERE, "job-lib.sh"))),
              ("net.pl", read(os.path.join(HERE, "net.pl"))),
              ("measure.pl", read(os.path.join(TOP, "vt-027", "measure.pl")))]
-    for name in extra:
-        files.append((name, read(os.path.join(HERE, name))))
+    files.extend(extra)             # further files of the job, as (name, content)
     return files
 
 

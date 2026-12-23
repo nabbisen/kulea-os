@@ -1,0 +1,2 @@
+ls: /usr/sbin/dbupdate: No such file or directory
+ls: /usr/share/man/man8/dbupdate.8: No such file or directory
