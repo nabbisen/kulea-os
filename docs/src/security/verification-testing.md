@@ -3,9 +3,9 @@
 | Field | Value |
 |---|---|
 | Document ID | KOS-SEC-05 |
-| Version | 1.0.1 |
+| Version | 1.0.2 |
 | Status | Approved by the project owner on 2026-12-08 |
-| Date | 2026-12-12 |
+| Date | 2026-12-23 |
 
 ## 1. Purpose
 
@@ -72,18 +72,20 @@ Rules:
 3. **Level 3 is narrow.** Level 3 covers what the two lower levels cannot hold. A check that level 2 can perform is moved there.
 4. **A defect found at level 3 becomes an automated check.** When a defect was found only at level 3, the correction adds a check at the lowest level that can detect the defect.
 5. **Separation in the code.** The state and the decisions of a graphical program reside in the core library or in a module without toolkit types ([KOS-ARC-03](../architecture/languages-toolchain.md), section 9), so that level 1 needs no toolkit.
-6. **Status of level 2.** The means by which the widget tree of the selected toolkit is built and examined without a screen on the baseline release was not examined. VT-017 records it for the toolkit that ADR-0007 selects, and VT-032 records its operation in the pipeline. Until these records exist, level 2 is planned and not established, and its properties are checked at level 3 in a guest.
+6. **Status of level 2.** VT-017 examined the means for the toolkit that ADR-0007 recommends, on the baseline release. The program runs on the X server without a screen of the base system (`Xvfb`), and a module that is compiled only for tests reads the widget tree and the render nodes. In this way the role of a control, text that is cut off, overlap, controls beyond the window, the size of a target, and the contrast of a text or a control against the window are read. The name that a program gives a control, and the contrast against a neighboring control, are not read in this way. The names are read through the accessibility interface, which works on that display without a desktop when the test starts the buses (record of VT-017, sections 4.6 and 4.10). Level 2 is established for these properties, for one program in a guest. VT-032 records its operation in the pipeline; until then its checks run in a guest.
 
 ### 2.4 Rules for a run of a graphical test
 
 1. **Isolated directories.** A run gives the program its own empty directories for configuration, state, cache, and data, in a scratch directory that is removed after the run. No run reads or writes the directories of a person or of another run. At levels 1 and 2 the program reads the state of the system through the interface of the platform library, which the test replaces by a recorded state.
 2. **One instance.** Exactly one instance of the program runs in a run. The run fails when a second instance is found.
-3. **Operation through the accessibility interface.** The test operates the interface through actions of the accessibility interface: activating a control, moving the focus, and setting the content of a text field. Key input is used only where the keyboard itself is the subject of the test, for example the keyboard operation that KOS-REQ-04 requires and the input before a session exists (KOS-OPS-02, section 2.4).
+3. **Operation through the accessibility interface.** The test operates the interface through actions of the accessibility interface: activating a control, moving the focus, and setting the content of a text field. Key input is used only where the keyboard itself is the subject of the test, for example the keyboard operation that KOS-REQ-04 requires and the input before a session exists (KOS-OPS-02, section 2.4). Where a control offers no action in the interface, the test states this and uses key input for that control: in VT-017 the check box of the toolkit had no action, and the request to move the focus failed for every element (record of VT-017, section 4.12).
 4. **Assertion after each step.** After each step the test asserts the change that the specification expects, in the state of the interface and, where the step changes the system, in the state of the system.
 5. **Stop at the first anomaly.** A run ends at the first assertion that fails and at the first unexpected window, message, or log record. It does not continue to collect further results from a state that is no longer the specified one.
 6. **Comparable runs.** A comparison of the behavior before and after a change uses the same script, the same input, the same window size, the same theme, and the same locale for both runs.
 
 The functional tests therefore depend on the accessibility interface that AX-002 requires. A regression in the accessibility support of a program or of the toolkit makes them fail.
+
+A test through the accessibility interface does not establish that the window is drawn. In VT-017 a window that showed nothing passed every such check, and a window without any font had a complete tree (record of VT-017, sections 4.9 and 4.14). A run that states that a program can be used therefore includes a check of the picture of the window (section 2.5, rule 1).
 
 ### 2.5 Captures and evidence
 

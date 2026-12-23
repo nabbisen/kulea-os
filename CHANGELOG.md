@@ -8,6 +8,19 @@ The versions 0.2.0 to 0.8.0 were published under the numbers 1.0.0 to 1.0.6 of t
 
 ## Versions
 
+### 0.13.0 (2026-12-23)
+
+Changes after validation task VT-017, which built a prototype with GTK 4 and examined its build, its tests, its accessibility, its input methods, and its confinement in guests of the test rig (`validation/vt-017/record.md`). They are made under RFC 003, section 14, with the approval of the project owner. No requirement and no decision is changed. ADR-0007, ADR-0024, and ADR-0025 stay Proposed: gate G1 decides them.
+
+- ADR-0007, ADR-0024, ADR-0025: the header records the result. One item of ADR-0024 is not shown: with GTK 4.22.5 a hidden password in a field is exposed to programs of the session through the accessibility interface. The defect is reported to the maintainers of the toolkit, and how the content is obtained is not published before they have dealt with it.
+- KOS-OPS-05 (1.0.1), section 5.6, new: how the project handles a vulnerability that it finds in software of others.
+- KOS-SEC-05 (1.0.2), sections 2.3 and 2.4: the means of test level 2 and what they read; a control without an action in the accessibility interface; a check of the picture of the window.
+- KOS-ARC-03 (1.0.1), section 8, and KOS-SEC-02 (1.0.2), section 5.5: the sets of `unveil(2)` and `pledge(2)` of the prototype, and their conditions.
+- KOS-ARC-04 (1.0.7), section 10: five limitations, on a hidden password, on locked memory under `pledge(2)`, on a component that the kernel ends, on the keyboard focus under the theme of the session, and on a text size changed while a program runs.
+- KOS-SEC-03 (1.0.4), section 2.2: the data size of the class against a build of a GTK 4 program, and the core file.
+- KOS-PMG-04 (1.0.4), VT-019: one more item of evidence. KOS-PMG-03 (1.0.1): RSK-12 updated, RSK-53 new.
+- `ROADMAP.md`: the position of the project.
+
 ### 0.12.0 (2026-12-21)
 
 Changes after validation task VT-014, which examined the login class and the resource limits of a session in a guest of the test rig (`validation/vt-014/record.md`). They are made under RFC 003, section 14, with the approval of the project owner. No requirement and no decision is changed. ADR-0028 stays Proposed: gate G1 decides it.

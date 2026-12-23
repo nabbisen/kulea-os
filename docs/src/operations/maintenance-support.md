@@ -3,9 +3,9 @@
 | Field | Value |
 |---|---|
 | Document ID | KOS-OPS-05 |
-| Version | 1.0.0 |
+| Version | 1.0.1 |
 | Status | Approved by the project owner on 2026-12-08 |
-| Date | 2026-12-08 |
+| Date | 2026-12-23 |
 
 ## 1. Purpose
 
@@ -270,6 +270,18 @@ An advisory states what the project has verified and uses the claim vocabulary o
 2. The release notes of a corrected version name its advisories (KOS-OPS-01, section 10.1).
 3. The advisory page offers a feed, and the project announces each advisory on its announcement channel. The channel is chosen with the start of the maintenance procedures (BL-092).
 4. An installed system has no channel for advisories other than the updates themselves and the release descriptor, which states the maintenance status. A user who does not follow the published channels learns of a corrected vulnerability through the update and its release notes. An advisory whose action is not an update therefore reaches only the users who follow the channels. This limit is stated in the user guide.
+
+### 5.6 A vulnerability that the project finds in software of others
+
+The project examines software that it does not maintain: the base system, packages, and libraries. When it finds a vulnerability there, the following holds.
+
+1. The project owner decides whether it is reported, and to whom. A report goes to the place at which the project of that software receives such reports in private (section 5.1, item 5), and follows the rules of that project for a report.
+2. Until that project has corrected the vulnerability or agreed to its publication, the public material of the project states the result and not the way in which the vulnerability is used. The material says what is withheld and why.
+3. The project owner sets the latest date of publication when the report is sent.
+4. What is withheld is not described outside the working copies of the project. This includes a query to a search service.
+5. What is withheld is kept, and is published afterwards in the place of the shortened material.
+
+The first case is the record of VT-017 (2026-12-23).
 
 ## 6. Problem reports
 

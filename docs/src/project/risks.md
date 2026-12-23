@@ -3,9 +3,9 @@
 | Field | Value |
 |---|---|
 | Document ID | KOS-PMG-03 |
-| Version | 1.0.0 |
+| Version | 1.0.1 |
 | Status | Approved by the project owner on 2026-12-08 |
-| Date | 2026-12-08 |
+| Date | 2026-12-23 |
 
 ## 1. Purpose
 
@@ -64,7 +64,7 @@ The register is reviewed at every decision gate (KOS-PMG-02, section 5.2), at ev
 |---|---|---|---|---|---|
 | RSK-10 | The unmodified installation script does not operate from a live environment as ADR-0012 proposes. | Medium | Medium | Reduce. VT-001 and VT-002 decide before any Installer development. The standard installer path is specified as the alternative and is validated by VT-003. Consequence of the alternative: installation is not graphical in the first general release. | Architecture |
 | RSK-11 | The Privileged Helper cannot authenticate an administrator or identify the local session user in the specified way. | Medium | High | Reduce. VT-012 decides before development of the distribution layer. ADR-0008 records the alternatives. | Architecture |
-| RSK-12 | A GTK 4 program does not operate under the `unveil(2)` restriction that NFR-SEC-006 requires, or is not read by the screen reader. | Medium | Medium | Reduce. VT-017 decides. ADR-0007 records the alternative toolkits. A change of NFR-SEC-006 requires a decision of the project owner. | Architecture |
+| RSK-12 | A GTK 4 program does not operate under the `unveil(2)` restriction that NFR-SEC-006 requires, or is not read by the screen reader. | Medium | Medium | Reduce. VT-017 showed a prototype that operates under `unveil(2)` and `pledge(2)` and is read by the screen reader, with the exceptions that the header of ADR-0007 records. The decision is taken at gate G1. ADR-0007 records the alternative toolkits. A change of NFR-SEC-006 requires a decision of the project owner. | Architecture |
 | RSK-13 | The session is not locked on one of the suspend paths without additional session software (NFR-SEC-009). | Medium | Medium | Reduce. VT-013 tests every path in both configurations. The alternative adds packaged session software and its entries in the threat model. | Architecture |
 | RSK-14 | The screen reader does not produce speech on the baseline release, or the sign-in screen cannot be operated with it. | Medium | Medium | Reduce. VT-018 decides. AX-006 is a SHOULD requirement. A release that does not meet it states so in the accessibility conformance statement (AX-016). The limit at the sign-in screen is a stated limitation (KOS-REQ-04, section 6). | Architecture |
 | RSK-15 | The packaged input method software does not meet LN-005 for the additional language. | Medium | Medium | Reduce. VT-019 evaluates the candidates. LN-009 keeps a language out of a release until it is complete. | Architecture |
@@ -105,6 +105,7 @@ The register is reviewed at every decision gate (KOS-PMG-02, section 5.2), at ev
 | RSK-50 | The license of a firmware file that a Tier 1 device needs does not permit the project to redistribute it on installation media. | Medium | Medium | Reduce. VT-036 reviews each file. Firmware that the project may not redistribute is obtained by the installed system with `fw_update(8)` (PC-9). The consequence for computers whose only network device needs such firmware is stated in the qualified hardware list. | Project owner |
 | RSK-51 | The project name conflicts with an existing mark, or the use of the OpenBSD name or artwork in kulea OS material is not permitted. | Low | High | Reduce. VT-038 assesses both before any public release. The project uses no artwork of another project without recorded permission (NFR-LIC-006). | Project owner |
 | RSK-52 | The obligations that the licenses of redistributed packages impose on the distributor of installation media are not met. | Medium | High | Reduce. The inventory, the notices, and the source-availability procedure are requirements for every release (NFR-LIC-002, NFR-LIC-004, NFR-LIC-005). VT-037 establishes the procedure. | Architecture |
+| RSK-53 | A defect of the toolkit or of a packaged library exposes data of a user, and is not corrected in the baseline release that a general release uses. The first case: with GTK 4.22.5 a hidden password in a field is exposed to programs of the session (record of VT-017). | Medium | Medium | Reduce. The defect is reported to the maintainers (KOS-OPS-05, section 5.6). The row of the validation record is repeated at each adoption of a baseline release. What a component does until the correction is decided at gate G1. | Architecture |
 
 ## 4. External dependencies
 

@@ -3,9 +3,9 @@
 | Field | Value |
 |---|---|
 | Document ID | KOS-SEC-02 |
-| Version | 1.0.1 |
+| Version | 1.0.2 |
 | Status | Approved by the project owner on 2026-12-08 |
-| Date | 2026-12-21 |
+| Date | 2026-12-23 |
 
 ## 1. Purpose
 
@@ -372,7 +372,7 @@ For the office suite, the document viewer, the media player, and the other appli
 
 ### 5.5 Components of the project
 
-The graphical components of the project restrict their own view of the filesystem with `unveil(2)`, and the non-graphical components also restrict their system calls with `pledge(2)` (NFR-SEC-006). The sets that a GTK 4 program needs are established by VT-017. These restrictions limit the consequences of a defect in a component. They are not a boundary between the component and the rest of the session.
+The graphical components of the project restrict their own view of the filesystem with `unveil(2)`, and the non-graphical components also restrict their system calls with `pledge(2)` (NFR-SEC-006). VT-017 recorded the sets of a prototype with GTK 4, which ran under both calls ([KOS-ARC-03](../architecture/languages-toolchain.md), section 8). These restrictions limit the consequences of a defect in a component. They are not a boundary between the component and the rest of the session.
 
 ### 5.6 What the design does not provide
 

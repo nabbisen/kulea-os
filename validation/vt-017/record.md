@@ -7,7 +7,7 @@
 | Date | 2026-12-21 to 2026-12-23. The clock of the guest reads UTC. |
 | Baseline release | OpenBSD 8.0, amd64, as released. No patch is applied. |
 | Carried out by | The developer role |
-| State | Every row has a result (section 9). Parts 1 to 6 reviewed and accepted; Part 7 (the two variants of row A-6) to be reviewed. |
+| State | Complete (Parts 1 to 7): every row has a result (section 9). Reviewed and accepted on 2026-12-23; the decisions are in section 10. How the content of row A-6 is obtained is withheld for now (section 4.15). |
 | Result | The means exist and work for this window, with the exceptions of section 2. The most serious one: the content of a hidden password field of GTK 4 is exposed through the accessibility interface (A-6; how, is withheld for now, section 4.15). R-1, A-4, A-6, and T-1 are Shown not to hold; every other row is Shown |
 
 ## 1. Question
@@ -638,3 +638,26 @@ The crate list is the result of one resolution of cargo from the candidate crate
 | V-2 | Shown | Section 4.14: the theme is followed; under `Greybird` the focus is not visible and the check box is below the limits |
 | V-3 | Shown | Section 4.14: the one animation of the window stops |
 | M-1 | Shown | Section 4.14 |
+
+## 10. Decisions
+
+Decided by the architecture role and approved by the project owner with version 0.13.0 of the project (`CHANGELOG.md`). The lines follow the proposed consequences of section 6. ADR-0007, ADR-0024, and ADR-0025 stay Proposed; gate G1 decides them. No value of the design is decided here.
+
+| Consequence | Decision |
+|---|---|
+| The rows as a whole | The headers of ADR-0007, ADR-0024, and ADR-0025 record the results. No failure of items 2, 3, or 4 of ADR-0007, section 8, remained that a configuration or a choice in the program does not resolve; alternative F is not validated. |
+| The sets, the two calls, the Cairo renderer | KOS-ARC-03, section 8, item 5, and KOS-SEC-02, section 5.5: stated as the sets of this prototype, with their conditions. They are no rule for every component. |
+| The paths with a version of a library in the name | No change yet. How the sets of a component follow the libraries of a release is stated when the first component is specified; the row is repeated at each adoption of a baseline release (ADR-0007, section 8, item 10). |
+| Level 2 and what it reads | KOS-SEC-05, section 2.3, rule 6: level 2 is established for the properties that the means read, for one program in a guest. |
+| Controls without an action; the related visible label; the dialog without a name | KOS-SEC-05, section 2.4, rule 3: a test states the control and uses the keyboard there. The header of ADR-0024 names the three facts. The rule for components is written with the first component specification. |
+| A window that shows nothing passes a test through AT-SPI | KOS-SEC-05, section 2.4: a run that states that a program can be used includes a check of the picture. |
+| The status message | The header of ADR-0007: a component announces a result and does not rely on a label with the role of status. |
+| The password field is exposed (A-6 and variant 1) | The header of ADR-0024: item 4 is not shown in its second part, and security aspect 1 does not hold for the case. KOS-ARC-04, section 10: a limitation. KOS-PMG-03: RSK-53. The defect is reported to the maintainers of GTK by the project owner (decision of 2026-12-23), and KOS-OPS-05, section 5.6, states the rule that this record follows. What a component that takes a password does is an open question for gate G1; a control of the project's own was not tried. |
+| `mlock(2)` under `pledge(2)`, and the promise `error` (A-6 and variant 2) | KOS-ARC-04, section 10: a limitation, with both ways and their cost. KOS-ARC-03, section 8. The choice between `unveil(2)` alone, the promise `error`, and another control is made at gate G1, and before the authentication dialog is specified. |
+| A refusal by `pledge(2)` shows nothing; the core file | KOS-ARC-04, section 10: a limitation. KOS-SEC-03, section 2.2: the class sets no size for a core file. Both are open questions for gate G1. |
+| The data size of a build of `gtk4` | KOS-SEC-03, section 2.2: stated. The builds of the project run in the class of the ports framework. Whether a user of the product can build such software in the class `kulea` is an open question for gate G1. |
+| The theme: focus, contrast, height of the check box | KOS-ARC-04, section 10: a limitation. The theme of the profile for GTK 4 programs is chosen at gate G1. |
+| 200 % while the program runs; the names on the desktop; the width of the display of the rig | KOS-ARC-04, section 10, for the first. No change of AT-AX-03 yet: whether a setting changed in a running session counts is decided with the acceptance tests of the first component. The rig gives 1360 by 768; a test at 1366 by 768 needs another display mode. |
+| IBus and fcitx5 after a restart; the fixed directory of the IBus socket | The header of ADR-0025 and KOS-PMG-04, VT-019: a criterion for the choice of the framework. No change of the session profile before that choice. |
+| The memory of the program and of the session | No change. The figures are those of one guest and no budget. |
+| Observations 2 to 4 (the sites of the crates, `pkg_info`, the time of the build) | No change of a document. They are used in the procedures of later tasks. |

@@ -9,6 +9,7 @@
 | Decision owner | Project owner |
 | Evidence class | Validation pending |
 | Decision gate | G1 |
+| Result of VT-017 | 2026-12-23, on OpenBSD 8.0 in guests of the test rig (record of VT-017). Japanese text, hiragana and kanji, was entered in a text field of the GTK 4 prototype through IBus and through fcitx5, each with its Anthy engine, with the program confined by `unveil(2)` and `pledge(2)`. A restart of the IBus daemon ends the confined program; a restart of fcitx5 does not. This is one criterion for the choice of the framework, which VT-019 prepares. |
 
 ## 1. Context
 

@@ -3,9 +3,9 @@
 | Field | Value |
 |---|---|
 | Document ID | KOS-ARC-04 |
-| Version | 1.0.6 |
+| Version | 1.0.7 |
 | Status | Approved by the project owner on 2026-12-08 |
-| Date | 2026-12-21 |
+| Date | 2026-12-23 |
 
 ## 1. Purpose
 
@@ -512,6 +512,11 @@ The following limitations belong to the specified design. They are published in 
 12. **Wayland.** The default profile is an X11 session. The Wayland compositor of the Xfce project has preview releases and no OpenBSD port ([S-XFCE-WAYLAND-ROADMAP], [S-PORTS-TREE]). A change of the display path of the default profile is a new decision that replaces ADR-0009.
 13. **Speech in Japanese.** No packaged synthesizer speaks Japanese text that contains kanji ([S-ESPEAK-LANGS], [S-PORTS-A11Y]).
 14. **A resource limit that a program reaches is not reported to the user.** In VT-014 the browser, with a limit of the data size set below its use, showed a message that named a damaged video file, and ended some minutes later without a message. With a low limit of open files it did not appear at all. No message named a limit (record of VT-014, section 14). The limits of the class `kulea` are set with a margin above the measured use for this reason ([KOS-SEC-03](../security/privilege-trust.md), section 2.2). A user whose use exceeds them is not told the cause.
+15. **A hidden password in a field is exposed to programs of the session.** With GTK 4.22.5, a program of the same session obtains through the accessibility interface the content of a password field while it is hidden, and of an entry whose text is hidden. The screen reader and the events of the interface give bullets (record of VT-017, sections 4.15 and 4.16). Limitation 1 states that a program of the session can observe the keys while they are pressed. This adds that a program which starts later obtains a password that still stands in a field. The defect is one of the toolkit and is reported to its maintainers; how the content is obtained is not published before they have dealt with it ([KOS-OPS-05](../operations/maintenance-support.md), section 5.6). What a component that takes a password does about it is an open question for gate G1.
+16. **A password in a graphical component under `pledge(2)` is not in locked memory.** The password field of the toolkit locks the memory that holds its text with `mlock(2)`. No promise allows that call, and a component under `pledge(2)` ends at the first character that is typed. It lives with the promise `error`, with which every refused call returns an error and the kernel reports none, or with an entry whose text is hidden. In both cases the text is in ordinary memory (record of VT-017, section 4.16). Under `unveil(2)` alone, which NFR-SEC-006 requires of a graphical component, the field works unchanged. The choice is made at gate G1.
+17. **A component that the kernel ends for a refused call shows nothing.** A program under `pledge(2)` that makes a call outside its promises is ended. Started from the desktop, it disappears without a message and without a line in a log. It leaves a core file in the home directory, readable by its owner only, which in VT-017 held the text that had been typed into the program (record of VT-017, sections 4.10 and 4.13). Whether a refusal is reported, and whether a component may leave a core file, are open questions for gate G1.
+18. **Keyboard focus and contrast of GTK 4 programs under the theme of the session.** With the theme of the profile, the keyboard focus on a button and on a check box of a GTK 4 program changes no pixel, the border of the check box has a contrast of 1.77 to 1, and the check box is 23 pixels high (AX-004, AX-012). With the high-contrast theme the focus is drawn when the theme is set before the program starts (record of VT-017, sections 4.14 and 6). The theme of the profile for GTK 4 programs is chosen at gate G1.
+19. **Text size changed while a program runs.** A GTK 4 program that starts at 200 % keeps its layout. After a change to 200 % while it ran, the lower part of its window was below the display of the guest (record of VT-017, section 4.14).
 
 <!-- source-links -->
 [S-CINNAMON-REPO]: ../reference/sources.md#s-cinnamon-repo

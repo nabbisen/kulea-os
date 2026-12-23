@@ -3,9 +3,9 @@
 | Field | Value |
 |---|---|
 | Document ID | KOS-ARC-03 |
-| Version | 1.0.0 |
+| Version | 1.0.1 |
 | Status | Approved by the project owner on 2026-12-08 |
-| Date | 2026-12-08 |
+| Date | 2026-12-23 |
 
 ## 1. Purpose
 
@@ -271,7 +271,12 @@ Every graphical component of the inventory uses one toolkit (KOS-ARC-01, section
 2. The binding crates contain `unsafe` code that wraps the C interfaces of GTK. This code is third-party code under dependency review. The rule that `unsafe` code of the project exists only in the platform library (CR-4) is unaffected: graphical programs of the project contain no `unsafe` code and use the safe interface of the bindings.
 3. Interface text is held in message catalogs (LN-002, ADR-0025). The packaged programs that use these bindings obtain translated text through the gettext library by way of a binding crate ([S-PORTS-GTK-RS-APPS]). The components use the same mechanism.
 4. The logic of a graphical program is separated from its presentation: state and decisions are in the core library or in a module without toolkit types, so that they are tested without a display ([KOS-SEC-05](../security/verification-testing.md), section 3).
-5. Programs built on the toolkit run under `pledge(2)` and `unveil(2)` (NFR-SEC-006). The promise sets and paths that a GTK 4 program needs on OpenBSD are a result of VT-017.
+5. Programs built on the toolkit run under `pledge(2)` and `unveil(2)` (NFR-SEC-006). VT-017 recorded the sets of one prototype with GTK 4.22.5 (record of VT-017, sections 4.9 to 4.16). They are the sets of that program and not a rule for every component:
+   1. The paths are those of the display and its authority file, of the accessibility bus, of the fonts and their configuration and cache, of the themes, of the libraries of the X11 tree, of the input method modules and sockets, and the data directory of the program.
+   2. `pledge(2)` is called twice: before the toolkit starts, with `stdio rpath wpath cpath unix prot_exec flock proc`, and once the window is shown, with `stdio rpath wpath cpath`.
+   3. The program sets the Cairo renderer. The renderer that the toolkit selects on a display without acceleration makes a call that no promise allows, and shows nothing on that display.
+   4. A restart of the IBus daemon ends a program with the second set; a restart of fcitx5 does not.
+   5. A password field of the toolkit ends a program under `pledge(2)`, because the toolkit locks the memory of the field with `mlock(2)`, which no promise allows. The program lives with the promise `error`, or with an entry whose text is hidden; in both cases the memory is not locked ([KOS-ARC-04](desktop.md), section 10).
 
 The toolkit decision does not change the language policy. The alternatives and their evaluation are in ADR-0007.
 

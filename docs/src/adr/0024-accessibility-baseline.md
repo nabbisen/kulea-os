@@ -9,6 +9,7 @@
 | Decision owner | Project owner |
 | Evidence class | Validation pending |
 | Decision gate | G1 |
+| Result of VT-017 | 2026-12-23, on OpenBSD 8.0 in guests of the test rig, with GTK 4.22.5 and Orca 50.2 (record of VT-017). Section 8, item 4, first part: shown. The component exposes names, roles, and states, and the screen reader reads every control. A control needs a related visible label for its name, the dialog of `GtkAlertDialog` has no name, and the check box has no action. Second part: not shown. The screen reader and the events of the interface give bullets for a hidden password, but a client of the accessibility bus of the session obtains the content of a hidden password field, and of an entry whose text is hidden. The project owner decided on 2026-12-23 to report the defect to the maintainers of the toolkit; how the content is obtained is not published before they have dealt with it. Section 4, security aspect 1, does not hold for this case: a program that starts after a password was typed obtains it while it stands in the field. The aspect and the item are corrected with the decision at gate G1. |
 
 ## 1. Context
 
