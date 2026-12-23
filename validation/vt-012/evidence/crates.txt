@@ -1,0 +1,10 @@
+port of the release tree: security/pizauth
+compiler of the release tree (lang/rust): 1.98.1
+
+libc 0.2.186
+  size 821883, equal to distinfo
+  SHA256 aKuRAX/hbGIkhoQOTIPJo3r+/5eL0jm1KT1h7OWH3mY=, equal to distinfo
+  license (manifest): MIT OR Apache-2.0
+  rust-version (manifest): 1.65
+  build script: yes
+  dependencies that are not optional: none
