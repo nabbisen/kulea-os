@@ -18,20 +18,16 @@ ls /usr/libexec/auth | tr '\n' ' '
 echo
 
 # traced NAME: the commands of the client from standard input, with the
-# executor and its later children traced; what was executed and looked up
+# executor and its later children traced; what was executed, with the promises
+# and the paths of the authentication programs
 traced() {
-	ktrace -di -t cnpx -f /tmp/kt-$1 -p "$(helper_pid)"
+	ktrace -di -t cnpxXt -f /tmp/kt-$1 -p "$(helper_pid)"
 	client_as tester
 	sleep 2
 	ktrace -C
 	kdump -f /tmp/kt-$1 >/tmp/kd-$1
-	echo "--- $1: programs executed (execve and arguments)"
-	grep -E "ARGS|CALL +execve|RET +execve" /tmp/kd-$1 | grep -v -E "parser|su |ksh" | head -n 30
-	echo "--- $1: paths looked up by the authentication program"
-	awk '$2 ~ /^login_/ && $3 == "NAMI" { print $2, $4 }' /tmp/kd-$1 | sort | uniq -c
-	echo "--- $1: pledge calls and violations of the authentication program"
-	grep -E "login_[a-z]+ +(CALL +(pledge|unveil)|STRU +promise|PLDG|PSIG)" /tmp/kd-$1 | head -n 20
-	grep -E "PLDG|PSIG" /tmp/kd-$1 | head -n 10
+	echo "--- $1: the authentication programs"
+	$PY -I -B "$DIR/t-exec.py" --calls /tmp/kd-$1 login_passwd login_skey login_yubikey login_chpass
 }
 
 {
@@ -58,9 +54,6 @@ traced() {
 		{ echo remote-login-off; echo authenticate; echo "$PW_TESTER"; } | traced $class
 	done
 } 2>&1 | tee "$OUT/d3-calls.txt"
-for f in /tmp/kd-*; do
-	grep -E "NAMI|ARGS|execve|PLDG|PSIG|CALL +(pledge|unveil)|STRU +promise" $f >"$OUT/d3-$(basename $f).txt"
-done
 echo "--- log of the helper and of the authentication programs"
 { helper_log; grep -h -E "login_(passwd|skey|yubikey)" /var/log/secure /var/log/authlog /var/log/messages; } | tee "$OUT/d3-log.txt"
 finish 0

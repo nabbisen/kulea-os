@@ -24,9 +24,14 @@ helper_pid() {
 	pgrep -f '^/usr/local/sbin/vt012-helperd$'
 }
 
-# every line of the system log that the helper wrote
+# every line of the system log that the helper wrote. syslogd(8) writes equal
+# lines that follow each other once, and then "last message repeated N times";
+# a hangup makes it write that line at once. The line is kept.
 helper_log() {
-	grep -h kulea-helperd /var/log/secure /var/log/messages /var/log/authlog /var/log/daemon 2>/dev/null
+	pkill -HUP -x syslogd
+	sleep 2
+	cat /var/log/secure /var/log/messages /var/log/authlog /var/log/daemon 2>/dev/null |
+	    awk '/kulea-helperd/ { print; ours = 1; next } /last message repeated/ && ours { print; next } { ours = 0 }'
 }
 
 # use_trial: the flavor "trial" of the package in the place of the package, in

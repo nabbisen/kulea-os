@@ -65,10 +65,10 @@ kdump -f /tmp/kt-helper >/tmp/kd-helper.txt
 	echo "--- ps: samples taken, and words seen in an argument list or an environment"
 	cat /tmp/ps-samples
 	sort /tmp/ps-hits | uniq -c
-	echo "--- programs of the traces (execve), counted"
+	echo "--- programs of the traces that received or checked a password"
 	for f in /tmp/kd-xenodm.txt /tmp/kd-helper.txt; do
-		echo "$f: $(grep -c -E 'ARGS' $f) argument lists"
-		grep -c -E "passwd std1|/usr/bin/passwd" $f
+		echo "$f: $(grep -c ' ARGS ' $f) argument lists, $(grep -c ' ENV ' $f) environments"
+		$PY -I -B "$DIR/t-exec.py" --no-environment $f passwd login_passwd
 	done
 	echo "--- the search of the filesystems and of the swap area"
 	words | $PY -I -B "$DIR/t-search.py" /dev/rsd0b

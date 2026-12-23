@@ -44,5 +44,6 @@ trace_display() {
 programs() {
 	ktrace -C
 	kdump -T -f "$1" >/tmp/kd.txt
-	$PY -I -B "$DIR/t-exec.py" /tmp/kd.txt
+	$PY -I -B "$DIR/t-exec.py" /tmp/kd.txt session-start session-reset GiveConsole TakeConsole \
+	    Xsetup_0 Xstartup Xreset Xsession
 }

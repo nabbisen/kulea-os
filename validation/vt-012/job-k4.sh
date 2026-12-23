@@ -19,8 +19,9 @@ changed() { if [ "$(entry)" = "$1" ]; then echo "entry of std1 in master.passwd 
 	{ echo "set-password std1"; echo "$PW_STD1_NEW"; echo authenticate; echo "$PW_TESTER"; } | client_as tester
 	ktrace -C
 	changed "$before"
-	echo "--- programs started by the executor"
-	kdump -f /tmp/kt-k4 | grep -E "ARGS" | sed 's/^ *[0-9]* //'
+	echo "--- programs started by the executor, and by them"
+	kdump -f /tmp/kt-k4 >/tmp/kd-k4.txt
+	$PY -I -B "$DIR/t-exec.py" /tmp/kd-k4.txt passwd pwd_mkdb login_passwd
 	echo "--- paths that passwd(1) and pwd_mkdb(8) looked up"
 	kdump -f /tmp/kt-k4 | awk '($2 == "passwd" || $2 == "pwd_mkdb") && $3 == "NAMI" { print $2, $4 }' | uniq
 	echo "--- the descriptors 0 to 2: calls of passwd(1) that read or write them"
