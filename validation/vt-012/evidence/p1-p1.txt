@@ -1,0 +1,35 @@
+=== trialpanicp
+--- before
+93376     1 root     SpU    stdio,rpath,wpath,cpath,fattr,unix,getpw,proc,exec               /usr/local/sbin/vt012-helperd
+34664 93376 _kuleahe Spc    stdio                                                            /usr/local/sbin/vt012-helperd parser
+--- the client that sends the request
+connected
+closed by the helper
+status of the client: 1
+--- after
+93376     1 root     SpU    stdio,rpath,wpath,cpath,fattr,unix,getpw,proc,exec               /usr/local/sbin/vt012-helperd
+34664 93376 _kuleahe Spc    stdio                                                            /usr/local/sbin/vt012-helperd parser
+--- the other connection
+connection 1: open; response to OP-20: 00058201000101
+held
+connection 1 after 12 s: still open
+=== trialpanicx
+--- before
+93376     1 root     SpU    stdio,rpath,wpath,cpath,fattr,unix,getpw,proc,exec               /usr/local/sbin/vt012-helperd
+77101 93376 _kuleahe Spc    stdio                                                            /usr/local/sbin/vt012-helperd parser
+--- the client that sends the request
+connected
+closed by the helper
+status of the client: 1
+--- after
+--- the other connection
+connection 1: open; response to OP-20: 00058201000101
+held
+connection 1 after 12 s: closed by the helper
+--- the service after the panic of the executor
+ kulea_helperd(failed)total 4
+srw-rw-rw-  1 root  wheel   0 Dec 23 03:20 helper.sock
+-rw-r--r--  1 root  wheel  19 Dec 23 03:21 session
+cannot connect: Connection refused (os error 61)
+ kulea_helperdconnected
+result=authentication-required

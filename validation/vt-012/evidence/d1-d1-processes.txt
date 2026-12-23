@@ -1,0 +1,65 @@
+=== no connection
+  PID  PPID USER     RUSER    GROUP    PLEDGE                                                           COMMAND
+82270     1 root     root     wheel    stdio,rpath,wpath,cpath,fattr,unix,getpw,proc,exec               /usr/local/sbin/vt012-helperd
+--- fstat of process 82270
+USER     CMD          PID   FD MOUNT        INUM  MODE          R/W    SZ|DV
+root     vt012-helperd 82270 text /usr/local   103696  -rwxr-xr-x      r   485504
+root     vt012-helperd 82270   wd /               2  drwxr-xr-x      r      512
+root     vt012-helperd 82270    0 /           78942  crw-rw-rw-     rw     null
+root     vt012-helperd 82270    1 /           78942  crw-rw-rw-     rw     null
+root     vt012-helperd 82270    2 /           78942  crw-rw-rw-     rw     null
+root     vt012-helperd 82270    3* unix stream 0xffffef817f4845b0 /var/run/kulea/helper.sock
+=== one open connection
+connection 1: open; response to OP-20: 00058201000101
+held
+  PID  PPID USER     RUSER    GROUP    PLEDGE                                                           COMMAND
+82270     1 root     root     wheel    stdio,rpath,wpath,cpath,fattr,unix,getpw,proc,exec               /usr/local/sbin/vt012-helperd
+ 5729 82270 _kuleahe _kuleahe _kuleahe stdio                                                            /usr/local/sbin/vt012-helperd parser
+--- fstat of process 5729
+USER     CMD          PID   FD MOUNT        INUM  MODE          R/W    SZ|DV
+_kuleahe vt012-helperd  5729 text /usr/local   103696  -rwxr-xr-x      r   485504
+_kuleahe vt012-helperd  5729   wd /var       129600  drwxr-xr-x      r      512
+_kuleahe vt012-helperd  5729 root /var       129600  drwxr-xr-x      r      512
+_kuleahe vt012-helperd  5729    0* unix stream 0xffffef81388d9390 <-> 0xffffef81388d95d0 /var/run/kulea/helper.sock
+_kuleahe vt012-helperd  5729    1* unix stream 0xffffef81388d9ed0 <-> 0xffffef81388d99c0
+--- fstat of process 82270
+USER     CMD          PID   FD MOUNT        INUM  MODE          R/W    SZ|DV
+root     vt012-helperd 82270 text /usr/local   103696  -rwxr-xr-x      r   485504
+root     vt012-helperd 82270   wd /               2  drwxr-xr-x      r      512
+root     vt012-helperd 82270    0 /           78942  crw-rw-rw-     rw     null
+root     vt012-helperd 82270    1 /           78942  crw-rw-rw-     rw     null
+root     vt012-helperd 82270    2 /           78942  crw-rw-rw-     rw     null
+root     vt012-helperd 82270    3* unix stream 0xffffef817f4845b0 /var/run/kulea/helper.sock
+root     vt012-helperd 82270    5* unix stream 0xffffef81388d99c0 <-> 0xffffef81388d9ed0
+=== after the client of the connection has ended
+connection 1: open; response to OP-20: 00058201000101
+held
+connection 1 after 15 s: still open
+  PID  PPID USER     RUSER    GROUP    PLEDGE                                                           COMMAND
+82270     1 root     root     wheel    stdio,rpath,wpath,cpath,fattr,unix,getpw,proc,exec               /usr/local/sbin/vt012-helperd
+=== four open connections and a fifth
+connection 1: open; response to OP-20: 00058201000101
+connection 2: open; response to OP-20: 00058201000101
+connection 3: open; response to OP-20: 00058201000101
+connection 4: open; response to OP-20: 00058201000101
+connection 5: closed by the helper before the hello reply
+held
+  PID  PPID USER     RUSER    GROUP    PLEDGE                                                           COMMAND
+82270     1 root     root     wheel    stdio,rpath,wpath,cpath,fattr,unix,getpw,proc,exec               /usr/local/sbin/vt012-helperd
+88462 82270 _kuleahe _kuleahe _kuleahe stdio                                                            /usr/local/sbin/vt012-helperd parser
+90779 82270 _kuleahe _kuleahe _kuleahe stdio                                                            /usr/local/sbin/vt012-helperd parser
+55636 82270 _kuleahe _kuleahe _kuleahe stdio                                                            /usr/local/sbin/vt012-helperd parser
+39579 82270 _kuleahe _kuleahe _kuleahe stdio                                                            /usr/local/sbin/vt012-helperd parser
+=== after the client has ended
+connection 1: open; response to OP-20: 00058201000101
+connection 2: open; response to OP-20: 00058201000101
+connection 3: open; response to OP-20: 00058201000101
+connection 4: open; response to OP-20: 00058201000101
+connection 5: closed by the helper before the hello reply
+held
+connection 1 after 15 s: still open
+connection 2 after 15 s: still open
+connection 3 after 15 s: still open
+connection 4 after 15 s: still open
+  PID  PPID USER     RUSER    GROUP    PLEDGE                                                           COMMAND
+82270     1 root     root     wheel    stdio,rpath,wpath,cpath,fattr,unix,getpw,proc,exec               /usr/local/sbin/vt012-helperd

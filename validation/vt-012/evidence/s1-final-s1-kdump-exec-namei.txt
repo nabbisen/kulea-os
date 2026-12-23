@@ -1,0 +1,702 @@
+ 14121 vt012-helperd NAMI  "/var/run/kulea/session"
+ 14121 vt012-helperd NAMI  "/etc/pwd.db"
+ 14121 vt012-helperd NAMI  "/dev/null"
+ 45067 vt012-helperd CALL  execve(0x3c2f7c023c0,0x3c2f7bf8300,0x3c2f7bc7920)
+ 45067 vt012-helperd NAMI  "/usr/local/sbin/vt012-helperd"
+ 45067 vt012-helperd ARGS  
+ 45067 vt012-helperd NAMI  "/usr/libexec/ld.so"
+ 45067 vt012-helperd RET   execve JUSTRETURN
+ 45067 vt012-helperd NAMI  "/var/run/ld.so.hints"
+ 45067 vt012-helperd NAMI  "/usr/lib/libc.so.104.0"
+ 45067 vt012-helperd NAMI  "/usr/lib/libpthread.so.28.1"
+ 45067 vt012-helperd NAMI  "/usr/lib/libc++abi.so.10.0"
+ 45067 vt012-helperd NAMI  "/etc/pwd.db"
+ 45067 vt012-helperd NAMI  "/var/empty"
+ 45067 vt012-helperd NAMI  "/"
+ 14121 vt012-helperd NAMI  "/var/run/kulea/session"
+ 14121 vt012-helperd NAMI  "/etc/group"
+ 14121 vt012-helperd NAMI  "/var/run/kulea/session"
+ 14121 vt012-helperd NAMI  "/etc/pwd.db"
+ 14121 vt012-helperd NAMI  "/etc/login.conf.d/staff.db"
+ 14121 vt012-helperd NAMI  "/etc/login.conf.d/staff"
+ 14121 vt012-helperd NAMI  "/etc/login.conf.db"
+ 14121 vt012-helperd NAMI  "/etc/login.conf"
+ 77988 vt012-helperd CALL  execve(0x7d3110b73d60,0x7d3110b739e0,0x3c32f09e1a0)
+ 77988 vt012-helperd NAMI  "/usr/libexec/auth/login_passwd"
+ 77988 vt012-helperd ARGS  
+ 77988 login_passwd NAMI  "/usr/libexec/ld.so"
+ 77988 login_passwd RET   execve JUSTRETURN
+ 77988 login_passwd NAMI  "/var/run/ld.so.hints"
+ 77988 login_passwd NAMI  "/usr/lib/libc.so.104.0"
+ 77988 login_passwd NAMI  "/usr/lib/libutil.so.22.0"
+ 77988 login_passwd NAMI  "/etc/spwd.db"
+ 14121 vt012-helperd NAMI  "/var/run/kulea/session"
+ 14121 vt012-helperd NAMI  "/etc/pwd.db"
+ 14121 vt012-helperd NAMI  "/etc/login.conf.d/staff.db"
+ 14121 vt012-helperd NAMI  "/etc/login.conf.d/staff"
+ 14121 vt012-helperd NAMI  "/etc/login.conf.db"
+ 14121 vt012-helperd NAMI  "/etc/login.conf"
+ 80112 vt012-helperd CALL  execve(0x7d3110b73d60,0x7d3110b739e0,0x3c32f09e1a0)
+ 80112 vt012-helperd NAMI  "/usr/libexec/auth/login_passwd"
+ 80112 vt012-helperd ARGS  
+ 80112 login_passwd NAMI  "/usr/libexec/ld.so"
+ 80112 login_passwd RET   execve JUSTRETURN
+ 80112 login_passwd NAMI  "/var/run/ld.so.hints"
+ 80112 login_passwd NAMI  "/usr/lib/libutil.so.22.0"
+ 80112 login_passwd NAMI  "/usr/lib/libc.so.104.0"
+ 80112 login_passwd NAMI  "/etc/spwd.db"
+ 14121 vt012-helperd NAMI  "/etc/group"
+ 14121 vt012-helperd NAMI  "/etc/pwd.db"
+ 14121 vt012-helperd NAMI  "/etc/group"
+ 14121 vt012-helperd NAMI  "/dev/null"
+ 14121 vt012-helperd NAMI  "/dev/null"
+ 95455 vt012-helperd CALL  execve(0x3c2f7be0860,0x3c2f7bf7100,0x3c2f7bd85a0)
+ 95455 vt012-helperd NAMI  "/usr/bin/passwd"
+ 95455 vt012-helperd ARGS  
+ 95455 passwd   NAMI  "/usr/libexec/ld.so"
+ 95455 passwd   RET   execve JUSTRETURN
+ 95455 passwd   NAMI  "/var/run/ld.so.hints"
+ 95455 passwd   NAMI  "/usr/lib/libutil.so.22.0"
+ 95455 passwd   NAMI  "/usr/lib/libc.so.104.0"
+ 95455 passwd   NAMI  "/usr/lib/librpcsvc.so.3.0"
+ 95455 passwd   NAMI  "/etc/spwd.db"
+ 95455 passwd   NAMI  "/etc/ptmp"
+ 95455 passwd   NAMI  "/etc/master.passwd"
+ 95455 passwd   NAMI  "/etc/login.conf"
+ 95455 passwd   NAMI  "/etc/login.conf.db"
+ 95455 passwd   NAMI  "/etc/login.conf.d"
+ 95455 passwd   NAMI  "/bin/sh"
+ 95455 passwd   NAMI  "/etc/shells"
+ 95455 passwd   NAMI  "/usr/sbin/pwd_mkdb"
+ 95455 passwd   NAMI  "/etc/login.conf.db"
+ 95455 passwd   NAMI  "/etc/login.conf"
+ 95455 passwd   NAMI  "/dev/tty"
+ 95455 passwd   NAMI  "/dev/tty"
+ 95455 passwd   NAMI  "/etc/ptmp"
+ 95455 passwd   NAMI  "/etc/master.passwd"
+ 95455 passwd   NAMI  "/etc/ptmp"
+ 20076 passwd   CALL  execve(0x4c60c7718e6,0x73a301694120,0x73a301694290)
+ 20076 passwd   NAMI  "/usr/sbin/pwd_mkdb"
+ 20076 passwd   ARGS  
+ 20076 pwd_mkdb NAMI  "/usr/libexec/ld.so"
+ 20076 pwd_mkdb RET   execve JUSTRETURN
+ 20076 pwd_mkdb NAMI  "/var/run/ld.so.hints"
+ 20076 pwd_mkdb NAMI  "/usr/lib/libutil.so.22.0"
+ 20076 pwd_mkdb NAMI  "/usr/lib/libc.so.104.0"
+ 20076 pwd_mkdb NAMI  "/etc/group"
+ 20076 pwd_mkdb NAMI  "/etc/ptmp"
+ 20076 pwd_mkdb NAMI  "/etc/pwd.db"
+ 20076 pwd_mkdb NAMI  "/etc/spwd.db"
+ 20076 pwd_mkdb NAMI  "/etc/spwd.db.tmp"
+ 20076 pwd_mkdb NAMI  "/etc/spwd.db.tmp"
+ 20076 pwd_mkdb NAMI  "/etc/shells"
+ 20076 pwd_mkdb NAMI  "/etc/shells"
+ 20076 pwd_mkdb NAMI  "/etc/shells"
+ 20076 pwd_mkdb NAMI  "/etc/spwd.db.tmp"
+ 20076 pwd_mkdb NAMI  "/etc/spwd.db"
+ 20076 pwd_mkdb NAMI  "/etc/ptmp"
+ 20076 pwd_mkdb NAMI  "/etc/master.passwd"
+ 14121 vt012-helperd NAMI  "/etc/pwd.db"
+ 14121 vt012-helperd NAMI  "/etc/login.conf.db"
+ 14121 vt012-helperd NAMI  "/etc/login.conf"
+ 65256 vt012-helperd CALL  execve(0x7d3110b73b10,0x7d3110b73790,0x3c32f09e1a0)
+ 65256 vt012-helperd NAMI  "/usr/libexec/auth/login_passwd"
+ 65256 vt012-helperd ARGS  
+ 65256 login_passwd NAMI  "/usr/libexec/ld.so"
+ 65256 login_passwd RET   execve JUSTRETURN
+ 65256 login_passwd NAMI  "/var/run/ld.so.hints"
+ 65256 login_passwd NAMI  "/usr/lib/libutil.so.22.0"
+ 65256 login_passwd NAMI  "/usr/lib/libc.so.104.0"
+ 65256 login_passwd NAMI  "/etc/spwd.db"
+ 14121 vt012-helperd NAMI  "/var/run/kulea/session"
+ 14121 vt012-helperd NAMI  "/etc/pwd.db"
+ 14121 vt012-helperd NAMI  "/dev/null"
+ 17034 vt012-helperd CALL  execve(0x3c2f7c02b60,0x3c2f7be2f20,0x3c2f7bc72b0)
+ 17034 vt012-helperd NAMI  "/usr/local/sbin/vt012-helperd"
+ 17034 vt012-helperd ARGS  
+ 17034 vt012-helperd NAMI  "/usr/libexec/ld.so"
+ 17034 vt012-helperd RET   execve JUSTRETURN
+ 17034 vt012-helperd NAMI  "/var/run/ld.so.hints"
+ 17034 vt012-helperd NAMI  "/usr/lib/libpthread.so.28.1"
+ 17034 vt012-helperd NAMI  "/usr/lib/libc.so.104.0"
+ 17034 vt012-helperd NAMI  "/usr/lib/libc++abi.so.10.0"
+ 17034 vt012-helperd NAMI  "/etc/pwd.db"
+ 17034 vt012-helperd NAMI  "/var/empty"
+ 17034 vt012-helperd NAMI  "/"
+ 14121 vt012-helperd NAMI  "/var/run/kulea/session"
+ 14121 vt012-helperd NAMI  "/etc/group"
+ 14121 vt012-helperd NAMI  "/dev/null"
+ 14121 vt012-helperd NAMI  "/dev/null"
+ 14121 vt012-helperd NAMI  "/dev/null"
+ 98114 vt012-helperd CALL  execve(0x3c2f7bd8700,0x3c2f7bee780,0x3c2f7bcd440)
+ 98114 vt012-helperd NAMI  "/usr/sbin/rcctl"
+ 98114 vt012-helperd NAMI  "/bin/ksh"
+ 98114 vt012-helperd ARGS  
+ 98114 ksh      RET   execve JUSTRETURN
+ 98114 ksh      NAMI  "/"
+ 98114 ksh      NAMI  "/usr/sbin/rcctl"
+ 98114 ksh      NAMI  "/etc/rc.d/rc.subr"
+ 98114 ksh      NAMI  "/etc/rc.d/rc.subr"
+ 98114 ksh      NAMI  "/etc/rc.d/rc.subr"
+ 98114 ksh      NAMI  "/etc/rc.conf"
+ 98114 ksh      NAMI  "/etc/rc.conf"
+ 98114 ksh      NAMI  "/etc/rc.conf.local"
+ 98114 ksh      NAMI  "/etc/rc.conf.local"
+ 70900 ksh      NAMI  "/bin/id"
+ 70900 ksh      NAMI  "/sbin/id"
+ 70900 ksh      NAMI  "/usr/bin/id"
+ 70900 ksh      NAMI  "/usr/bin/id"
+ 70900 ksh      CALL  execve(0xdb4c41104d0,0xdb4c40f2b88,0xdb4c40e8d00)
+ 70900 ksh      NAMI  "/usr/bin/id"
+ 70900 ksh      ARGS  
+ 70900 id       NAMI  "/usr/libexec/ld.so"
+ 70900 id       RET   execve JUSTRETURN
+ 70900 id       NAMI  "/var/run/ld.so.hints"
+ 70900 id       NAMI  "/usr/lib/libc.so.104.0"
+ 98114 ksh      NAMI  "/bin/grep"
+ 98114 ksh      NAMI  "/sbin/grep"
+ 98114 ksh      NAMI  "/usr/bin/grep"
+ 98114 ksh      NAMI  "/usr/bin/grep"
+  7128 ksh      CALL  execve(0xdb42c7c67f0,0xdb4c41112d8,0xdb42c7d9580)
+  7128 ksh      NAMI  "/usr/bin/grep"
+  7128 ksh      ARGS  
+  7128 grep     NAMI  "/usr/libexec/ld.so"
+  7128 grep     RET   execve JUSTRETURN
+  7128 grep     NAMI  "/var/run/ld.so.hints"
+  7128 grep     NAMI  "/usr/lib/libc.so.104.0"
+  7128 grep     NAMI  "/usr/lib/libz.so.7.2"
+  7128 grep     NAMI  "/etc/rc.conf"
+ 10667 ksh      NAMI  "/bin/mktemp"
+ 10667 ksh      NAMI  "/sbin/mktemp"
+ 10667 ksh      NAMI  "/usr/bin/mktemp"
+ 10667 ksh      NAMI  "/usr/bin/mktemp"
+ 10667 ksh      CALL  execve(0xdb42c7de3f0,0xdb42c7ce608,0xdb42c7d9dc0)
+ 10667 ksh      NAMI  "/usr/bin/mktemp"
+ 10667 ksh      ARGS  
+ 10667 mktemp   NAMI  "/usr/libexec/ld.so"
+ 10667 mktemp   RET   execve JUSTRETURN
+ 10667 mktemp   NAMI  "/var/run/ld.so.hints"
+ 10667 mktemp   NAMI  "/usr/lib/libc.so.104.0"
+ 10667 mktemp   NAMI  "/etc/rc.conf.local.B7IQQ6iQhL"
+ 98114 ksh      NAMI  "/etc/rc.conf.local"
+ 98114 ksh      NAMI  "/etc/rc.conf.local.B7IQQ6iQhL"
+ 98114 ksh      NAMI  "/bin/cat"
+ 98114 ksh      NAMI  "/bin/cat"
+ 19793 ksh      CALL  execve(0xdb4c4110bb0,0xdb4c40e8498,0xdb4c40f2370)
+ 19793 ksh      NAMI  "/bin/cat"
+ 19793 ksh      ARGS  
+ 19793 cat      RET   execve JUSTRETURN
+ 19793 cat      NAMI  "/etc/rc.conf.local"
+ 81537 ksh      NAMI  "/usr/bin/grep"
+ 81537 ksh      CALL  execve(0xdb42c7c67f0,0xdb4c4116658,0xdb42c7d9c40)
+ 81537 ksh      NAMI  "/usr/bin/grep"
+ 81537 ksh      ARGS  
+ 81537 grep     NAMI  "/usr/libexec/ld.so"
+ 81537 grep     RET   execve JUSTRETURN
+ 81537 grep     NAMI  "/var/run/ld.so.hints"
+ 81537 grep     NAMI  "/usr/lib/libz.so.7.2"
+ 81537 grep     NAMI  "/usr/lib/libc.so.104.0"
+ 98114 ksh      NAMI  "/etc/rc.conf.local.B7IQQ6iQhL"
+ 98114 ksh      NAMI  "/usr/bin/grep"
+ 76141 ksh      CALL  execve(0xdb42c7c67f0,0xdb4c4116f18,0xdb4c40f2d60)
+ 76141 ksh      NAMI  "/usr/bin/grep"
+ 76141 ksh      ARGS  
+ 76141 grep     NAMI  "/usr/libexec/ld.so"
+ 76141 grep     RET   execve JUSTRETURN
+ 76141 grep     NAMI  "/var/run/ld.so.hints"
+ 76141 grep     NAMI  "/usr/lib/libz.so.7.2"
+ 76141 grep     NAMI  "/usr/lib/libc.so.104.0"
+ 76141 grep     NAMI  "/etc/rc.conf.local"
+ 79292 ksh      NAMI  "/etc/rc.conf"
+ 79292 ksh      NAMI  "/etc/rc.conf"
+ 79292 ksh      NAMI  "/etc/rc.d/sshd"
+ 79292 ksh      NAMI  "/usr/bin/grep"
+ 90463 ksh      CALL  execve(0xdb42c7c67f0,0xdb42c7b2158,0xdb4c40f2190)
+ 90463 ksh      NAMI  "/usr/bin/grep"
+ 90463 ksh      ARGS  
+ 90463 grep     NAMI  "/usr/libexec/ld.so"
+ 90463 grep     RET   execve JUSTRETURN
+ 90463 grep     NAMI  "/var/run/ld.so.hints"
+ 90463 grep     NAMI  "/usr/lib/libc.so.104.0"
+ 90463 grep     NAMI  "/usr/lib/libz.so.7.2"
+ 90463 grep     NAMI  "/etc/rc.d/sshd"
+ 79292 ksh      NAMI  "/dev/null"
+ 79292 ksh      NAMI  "/etc/rc.d/sshd"
+ 79292 ksh      NAMI  "/etc/rc.d/sshd"
+ 79292 ksh      NAMI  "/etc/rc.d/sshd"
+ 79292 ksh      NAMI  "/etc/rc.d/rc.subr"
+ 79292 ksh      NAMI  "/etc/rc.d/rc.subr"
+ 79292 ksh      NAMI  "/etc/rc.d/rc.subr"
+ 98114 ksh      NAMI  "/etc/rc.conf.local.B7IQQ6iQhL"
+ 98114 ksh      NAMI  "/bin/sort"
+ 98114 ksh      NAMI  "/sbin/sort"
+ 98114 ksh      NAMI  "/usr/bin/sort"
+ 98114 ksh      NAMI  "/usr/bin/sort"
+ 35495 ksh      CALL  execve(0xdb42c7de230,0xdb4c4115ba8,0xdb4c40f3310)
+ 35495 ksh      NAMI  "/usr/bin/sort"
+ 35495 ksh      ARGS  
+ 35495 sort     NAMI  "/usr/libexec/ld.so"
+ 35495 sort     RET   execve JUSTRETURN
+ 35495 sort     NAMI  "/var/run/ld.so.hints"
+ 35495 sort     NAMI  "/usr/lib/libc.so.104.0"
+ 35495 sort     NAMI  "/etc/rc.conf.local.B7IQQ6iQhL"
+ 35495 sort     NAMI  "/etc/rc.conf.local.B7IQQ6iQhL"
+ 35495 sort     NAMI  "/etc/rc.conf.local.B7IQQ6iQhL.oB1sadLDJG"
+ 35495 sort     NAMI  "/etc/rc.conf.local.B7IQQ6iQhL"
+ 35495 sort     NAMI  "/etc/rc.conf.local.B7IQQ6iQhL.oB1sadLDJG"
+ 35495 sort     NAMI  "/etc/rc.conf.local.B7IQQ6iQhL.oB1sadLDJG"
+ 35495 sort     NAMI  "/etc/rc.conf.local.B7IQQ6iQhL"
+ 35495 sort     NAMI  "/etc/rc.conf.local.B7IQQ6iQhL.oB1sadLDJG"
+ 98114 ksh      NAMI  "/bin/cmp"
+ 98114 ksh      NAMI  "/sbin/cmp"
+ 98114 ksh      NAMI  "/usr/bin/cmp"
+ 98114 ksh      NAMI  "/usr/bin/cmp"
+ 37833 ksh      CALL  execve(0xdb42c7de570,0xdb4c4111c18,0xdb4c40e8490)
+ 37833 ksh      NAMI  "/usr/bin/cmp"
+ 37833 ksh      ARGS  
+ 37833 cmp      NAMI  "/usr/libexec/ld.so"
+ 37833 cmp      RET   execve JUSTRETURN
+ 37833 cmp      NAMI  "/var/run/ld.so.hints"
+ 37833 cmp      NAMI  "/usr/lib/libc.so.104.0"
+ 37833 cmp      NAMI  "/etc/rc.conf.local.B7IQQ6iQhL"
+ 37833 cmp      NAMI  "/etc/rc.conf.local"
+ 98114 ksh      NAMI  "/bin/install"
+ 98114 ksh      NAMI  "/sbin/install"
+ 98114 ksh      NAMI  "/usr/bin/install"
+ 98114 ksh      NAMI  "/usr/bin/install"
+  8146 ksh      CALL  execve(0xdb4c40e8490,0xdb4c40fc858,0xdb4c40f3df0)
+  8146 ksh      NAMI  "/usr/bin/install"
+  8146 ksh      ARGS  
+  8146 install  NAMI  "/usr/libexec/ld.so"
+  8146 install  RET   execve JUSTRETURN
+  8146 install  NAMI  "/var/run/ld.so.hints"
+  8146 install  NAMI  "/usr/lib/libc.so.104.0"
+  8146 install  NAMI  "/etc/group"
+  8146 install  NAMI  "/etc/pwd.db"
+  8146 install  NAMI  "/etc/rc.conf.local"
+  8146 install  NAMI  "/etc/rc.conf.local.B7IQQ6iQhL"
+  8146 install  NAMI  "/etc/rc.conf.local.B7IQQ6iQhL"
+  8146 install  NAMI  "/etc/rc.conf.local"
+  8146 install  NAMI  "/etc/rc.conf.local.B7IQQ6iQhL"
+  8146 install  NAMI  "/etc/INS@cYMFACHUqi"
+  8146 install  NAMI  "/etc/INS@cYMFACHUqi"
+  8146 install  NAMI  "/etc/rc.conf.local"
+ 98114 ksh      NAMI  "/etc/rc.conf.local"
+ 98114 ksh      NAMI  "/bin/rm"
+ 98114 ksh      NAMI  "/bin/rm"
+ 88154 ksh      CALL  execve(0xdb42c7b7c30,0xdb42c7bc2d8,0xdb42c7e4d00)
+ 88154 ksh      NAMI  "/bin/rm"
+ 88154 ksh      ARGS  
+ 88154 rm       RET   execve JUSTRETURN
+ 88154 rm       NAMI  "/"
+ 88154 rm       NAMI  "/etc/rc.conf.local.B7IQQ6iQhL"
+ 88154 rm       NAMI  "/etc/rc.conf.local.B7IQQ6iQhL"
+ 88154 rm       NAMI  "/etc/rc.conf.local.B7IQQ6iQhL"
+ 98114 ksh      NAMI  "/etc/rc.conf"
+ 98114 ksh      NAMI  "/etc/rc.conf"
+ 98114 ksh      NAMI  "/etc/rc.conf.local"
+ 98114 ksh      NAMI  "/etc/rc.conf.local"
+ 14121 vt012-helperd NAMI  "/dev/null"
+ 14121 vt012-helperd NAMI  "/dev/null"
+ 14121 vt012-helperd NAMI  "/dev/null"
+ 10382 vt012-helperd CALL  execve(0x3c2f7be04c0,0x3c2f7c01520,0x3c2f7be0cc0)
+ 10382 vt012-helperd NAMI  "/usr/sbin/rcctl"
+ 10382 vt012-helperd NAMI  "/bin/ksh"
+ 10382 vt012-helperd ARGS  
+ 10382 ksh      RET   execve JUSTRETURN
+ 10382 ksh      NAMI  "/"
+ 10382 ksh      NAMI  "/usr/sbin/rcctl"
+ 10382 ksh      NAMI  "/etc/rc.d/rc.subr"
+ 10382 ksh      NAMI  "/etc/rc.d/rc.subr"
+ 10382 ksh      NAMI  "/etc/rc.d/rc.subr"
+ 10382 ksh      NAMI  "/etc/rc.conf"
+ 10382 ksh      NAMI  "/etc/rc.conf"
+ 10382 ksh      NAMI  "/etc/rc.conf.local"
+ 10382 ksh      NAMI  "/etc/rc.conf.local"
+ 10382 ksh      NAMI  "/etc/rc.d/sshd"
+ 10382 ksh      NAMI  "/etc/rc.d/sshd"
+  3363 ksh      NAMI  "/bin/grep"
+  3363 ksh      NAMI  "/sbin/grep"
+  3363 ksh      NAMI  "/usr/bin/grep"
+  3363 ksh      NAMI  "/usr/bin/grep"
+  3363 ksh      CALL  execve(0xd6d8b0b6390,0xd6ceb048d98,0xd6d8b083580)
+  3363 ksh      NAMI  "/usr/bin/grep"
+  3363 ksh      ARGS  
+  3363 grep     NAMI  "/usr/libexec/ld.so"
+  3363 grep     RET   execve JUSTRETURN
+  3363 grep     NAMI  "/var/run/ld.so.hints"
+  3363 grep     NAMI  "/usr/lib/libz.so.7.2"
+  3363 grep     NAMI  "/usr/lib/libc.so.104.0"
+ 10382 ksh      NAMI  "/etc/rc.d/sshd"
+ 10382 ksh      NAMI  "/etc/rc.d/sshd"
+ 45630 ksh      CALL  execve(0xd6ceb027930,0xd6d8b0ab768,0xd6d8b096910)
+ 45630 ksh      NAMI  "/etc/rc.d/sshd"
+ 45630 ksh      NAMI  "/bin/ksh"
+ 45630 ksh      ARGS  
+ 45630 ksh      RET   execve JUSTRETURN
+ 45630 ksh      NAMI  "/"
+ 45630 ksh      NAMI  "."
+ 45630 ksh      NAMI  "/etc/rc.d/sshd"
+ 45630 ksh      NAMI  "/etc/rc.d/rc.subr"
+ 45630 ksh      NAMI  "/etc/rc.d/rc.subr"
+ 45630 ksh      NAMI  "/etc/rc.d/rc.subr"
+ 45630 ksh      NAMI  "/dev/null"
+ 45630 ksh      NAMI  "/etc/rc.conf"
+ 45630 ksh      NAMI  "/etc/rc.conf"
+ 45630 ksh      NAMI  "/etc/rc.conf.local"
+ 45630 ksh      NAMI  "/etc/rc.conf.local"
+ 45630 ksh      NAMI  "/dev/null"
+ 45630 ksh      NAMI  "/bin/getcap"
+ 45630 ksh      NAMI  "/sbin/getcap"
+ 45630 ksh      NAMI  "/usr/bin/getcap"
+ 45630 ksh      NAMI  "/usr/bin/getcap"
+ 55425 ksh      CALL  execve(0xc37815da850,0xc36f9c32a18,0xc36f9c1c0d0)
+ 55425 ksh      NAMI  "/usr/bin/getcap"
+ 55425 ksh      ARGS  
+ 55425 getcap   NAMI  "/usr/libexec/ld.so"
+ 55425 getcap   RET   execve JUSTRETURN
+ 55425 getcap   NAMI  "/var/run/ld.so.hints"
+ 55425 getcap   NAMI  "/usr/lib/libc.so.104.0"
+ 55425 getcap   NAMI  "/etc/login.conf.d/sshd.db"
+ 55425 getcap   NAMI  "/etc/login.conf.d/sshd"
+ 55425 getcap   NAMI  "/etc/login.conf.db"
+ 55425 getcap   NAMI  "/etc/login.conf"
+ 88433 ksh      NAMI  "/bin/grep"
+ 88433 ksh      NAMI  "/sbin/grep"
+ 88433 ksh      NAMI  "/usr/bin/grep"
+ 88433 ksh      NAMI  "/usr/bin/grep"
+ 88433 ksh      CALL  execve(0xc37815da730,0xc36f9c37b18,0xc36f9c1ccd0)
+ 88433 ksh      NAMI  "/usr/bin/grep"
+ 88433 ksh      ARGS  
+ 88433 grep     NAMI  "/usr/libexec/ld.so"
+ 88433 grep     RET   execve JUSTRETURN
+ 88433 grep     NAMI  "/var/run/ld.so.hints"
+ 88433 grep     NAMI  "/usr/lib/libc.so.104.0"
+ 88433 grep     NAMI  "/usr/lib/libz.so.7.2"
+ 90656 ksh      NAMI  "/bin/id"
+ 90656 ksh      NAMI  "/sbin/id"
+ 90656 ksh      NAMI  "/usr/bin/id"
+ 90656 ksh      NAMI  "/usr/bin/id"
+ 90656 ksh      CALL  execve(0xc37815dacd0,0xc36f9c51618,0xc36f9c3a160)
+ 90656 ksh      NAMI  "/usr/bin/id"
+ 90656 ksh      ARGS  
+ 90656 id       NAMI  "/usr/libexec/ld.so"
+ 90656 id       RET   execve JUSTRETURN
+ 90656 id       NAMI  "/var/run/ld.so.hints"
+ 90656 id       NAMI  "/usr/lib/libc.so.104.0"
+ 45630 ksh      NAMI  "/dev/null"
+ 45630 ksh      NAMI  "/var/run/rc.d/sshd"
+ 45630 ksh      NAMI  "/var/run/rc.d/sshd"
+ 45630 ksh      NAMI  "/dev/null"
+ 45630 ksh      NAMI  "/bin/pgrep"
+ 45630 ksh      NAMI  "/sbin/pgrep"
+ 45630 ksh      NAMI  "/usr/bin/pgrep"
+ 45630 ksh      NAMI  "/usr/bin/pgrep"
+ 32166 ksh      CALL  execve(0xc36f9c50f90,0xc36f9c31e78,0xc36f9c3e3a0)
+ 32166 ksh      NAMI  "/usr/bin/pgrep"
+ 32166 ksh      ARGS  
+ 32166 pgrep    NAMI  "/usr/libexec/ld.so"
+ 32166 pgrep    RET   execve JUSTRETURN
+ 32166 pgrep    NAMI  "/var/run/ld.so.hints"
+ 32166 pgrep    NAMI  "/usr/lib/libkvm.so.18.0"
+ 32166 pgrep    NAMI  "/usr/lib/libc.so.104.0"
+ 49342 ksh      NAMI  "/dev/null"
+ 45630 ksh      NAMI  "/dev/null"
+ 45630 ksh      NAMI  "/bin/pkill"
+ 45630 ksh      NAMI  "/sbin/pkill"
+ 45630 ksh      NAMI  "/usr/bin/pkill"
+ 45630 ksh      NAMI  "/usr/bin/pkill"
+ 49342 ksh      NAMI  "/dev/null"
+ 49342 ksh      NAMI  "/bin/pkill"
+ 49342 ksh      NAMI  "/sbin/pkill"
+ 49342 ksh      NAMI  "/usr/bin/pkill"
+ 49342 ksh      NAMI  "/usr/bin/pkill"
+ 97566 ksh      CALL  execve(0xc36f9c44c90,0xc36f9c32c58,0xc36f9c51e80)
+ 97566 ksh      NAMI  "/usr/bin/pkill"
+ 97566 ksh      ARGS  
+ 97566 pkill    NAMI  "/usr/libexec/ld.so"
+ 97566 pkill    RET   execve JUSTRETURN
+ 20920 ksh      CALL  execve(0xc36f9c18c90,0xc36f9c47748,0xc36f9c1cc40)
+ 20920 ksh      NAMI  "/usr/bin/pkill"
+ 20920 ksh      ARGS  
+ 20920 pkill    NAMI  "/usr/libexec/ld.so"
+ 20920 pkill    RET   execve JUSTRETURN
+ 97566 pkill    NAMI  "/var/run/ld.so.hints"
+ 97566 pkill    NAMI  "/usr/lib/libkvm.so.18.0"
+ 20920 pkill    NAMI  "/var/run/ld.so.hints"
+ 97566 pkill    NAMI  "/usr/lib/libc.so.104.0"
+ 20920 pkill    NAMI  "/usr/lib/libkvm.so.18.0"
+ 20920 pkill    NAMI  "/usr/lib/libc.so.104.0"
+ 45630 ksh      NAMI  "/dev/null"
+ 45630 ksh      NAMI  "/usr/bin/pkill"
+ 42259 ksh      CALL  execve(0xc36f9c44c90,0xc36f9c3fcd8,0xc36f9c1c940)
+ 42259 ksh      NAMI  "/usr/bin/pkill"
+ 42259 ksh      ARGS  
+ 42259 pkill    NAMI  "/usr/libexec/ld.so"
+ 42259 pkill    RET   execve JUSTRETURN
+ 42259 pkill    NAMI  "/var/run/ld.so.hints"
+ 42259 pkill    NAMI  "/usr/lib/libkvm.so.18.0"
+ 42259 pkill    NAMI  "/usr/lib/libc.so.104.0"
+ 45630 ksh      NAMI  "/dev/null"
+ 45630 ksh      NAMI  "/usr/bin/pgrep"
+ 29803 ksh      CALL  execve(0xc36f9c50f90,0xc36f9c2e6f8,0xc36f9c1c610)
+ 29803 ksh      NAMI  "/usr/bin/pgrep"
+ 29803 ksh      ARGS  
+ 29803 pgrep    NAMI  "/usr/libexec/ld.so"
+ 29803 pgrep    RET   execve JUSTRETURN
+ 29803 pgrep    NAMI  "/var/run/ld.so.hints"
+ 29803 pgrep    NAMI  "/usr/lib/libkvm.so.18.0"
+ 29803 pgrep    NAMI  "/usr/lib/libc.so.104.0"
+ 45630 ksh      NAMI  "/dev/null"
+ 45630 ksh      NAMI  "/dev/null"
+ 45630 ksh      NAMI  "/usr/bin/pgrep"
+ 37978 ksh      CALL  execve(0xc36f9c50f90,0xc36f9c42a18,0xc36f9c51280)
+ 37978 ksh      NAMI  "/usr/bin/pgrep"
+ 37978 ksh      ARGS  
+ 37978 pgrep    NAMI  "/usr/libexec/ld.so"
+ 37978 pgrep    RET   execve JUSTRETURN
+ 37978 pgrep    NAMI  "/var/run/ld.so.hints"
+ 37978 pgrep    NAMI  "/usr/lib/libkvm.so.18.0"
+ 37978 pgrep    NAMI  "/usr/lib/libc.so.104.0"
+ 45630 ksh      NAMI  "/dev/null"
+ 45630 ksh      NAMI  "/bin/rm"
+ 45630 ksh      NAMI  "/bin/rm"
+ 61249 ksh      CALL  execve(0xc36f9c1f070,0xc36f9c32c58,0xc36f9c517f0)
+ 61249 ksh      NAMI  "/bin/rm"
+ 61249 ksh      ARGS  
+ 61249 rm       RET   execve JUSTRETURN
+ 61249 rm       NAMI  "/"
+ 61249 rm       NAMI  "/var/run/rc.d/sshd"
+ 61249 rm       NAMI  "/var/run/rc.d/sshd"
+ 61249 rm       NAMI  "/var/run/rc.d/sshd"
+ 45630 ksh      NAMI  "/dev/null"
+ 14121 vt012-helperd NAMI  "/dev/null"
+ 14121 vt012-helperd NAMI  "/dev/null"
+ 14121 vt012-helperd NAMI  "/dev/null"
+ 14140 vt012-helperd CALL  execve(0x3c2f7bcdfa0,0x3c2f7bfbac0,0x3c2f7be0240)
+ 14140 vt012-helperd NAMI  "/usr/sbin/rcctl"
+ 14140 vt012-helperd NAMI  "/bin/ksh"
+ 14140 vt012-helperd ARGS  
+ 14140 ksh      RET   execve JUSTRETURN
+ 14140 ksh      NAMI  "/"
+ 14140 ksh      NAMI  "/usr/sbin/rcctl"
+ 14140 ksh      NAMI  "/etc/rc.d/rc.subr"
+ 14140 ksh      NAMI  "/etc/rc.d/rc.subr"
+ 14140 ksh      NAMI  "/etc/rc.d/rc.subr"
+ 14140 ksh      NAMI  "/etc/rc.conf"
+ 14140 ksh      NAMI  "/etc/rc.conf"
+ 14140 ksh      NAMI  "/etc/rc.conf.local"
+ 14140 ksh      NAMI  "/etc/rc.conf.local"
+ 14140 ksh      NAMI  "/etc/rc.d/sshd"
+ 14140 ksh      NAMI  "/etc/rc.d/sshd"
+ 14140 ksh      NAMI  "/etc/rc.d/sshd"
+ 14140 ksh      NAMI  "/bin/grep"
+ 14140 ksh      NAMI  "/sbin/grep"
+ 14140 ksh      NAMI  "/usr/bin/grep"
+ 14140 ksh      NAMI  "/usr/bin/grep"
+ 17224 ksh      CALL  execve(0x4edc9212bb0,0x4ed8392ced8,0x4ed83958d30)
+ 17224 ksh      NAMI  "/usr/bin/grep"
+ 17224 ksh      ARGS  
+ 17224 grep     NAMI  "/usr/libexec/ld.so"
+ 17224 grep     RET   execve JUSTRETURN
+ 17224 grep     NAMI  "/var/run/ld.so.hints"
+ 17224 grep     NAMI  "/usr/lib/libc.so.104.0"
+ 17224 grep     NAMI  "/usr/lib/libz.so.7.2"
+ 17224 grep     NAMI  "/etc/rc.d/sshd"
+  9789 ksh      NAMI  "/usr/bin/grep"
+  9789 ksh      CALL  execve(0x4edc9212bb0,0x4edc9222918,0x4ed83958280)
+  9789 ksh      NAMI  "/usr/bin/grep"
+  9789 ksh      ARGS  
+  9789 grep     NAMI  "/usr/libexec/ld.so"
+  9789 grep     RET   execve JUSTRETURN
+  9789 grep     NAMI  "/var/run/ld.so.hints"
+  9789 grep     NAMI  "/usr/lib/libz.so.7.2"
+  9789 grep     NAMI  "/usr/lib/libc.so.104.0"
+  5396 ksh      NAMI  "/usr/bin/grep"
+ 54750 ksh      CALL  execve(0x4edc9212bb0,0x4ed8392c598,0x4ed839363d0)
+ 54750 ksh      NAMI  "/usr/bin/grep"
+ 54750 ksh      ARGS  
+ 54750 grep     NAMI  "/usr/libexec/ld.so"
+ 54750 grep     RET   execve JUSTRETURN
+ 54750 grep     NAMI  "/var/run/ld.so.hints"
+ 54750 grep     NAMI  "/usr/lib/libz.so.7.2"
+ 54750 grep     NAMI  "/usr/lib/libc.so.104.0"
+ 54750 grep     NAMI  "/etc/rc.conf"
+ 14121 vt012-helperd NAMI  "/dev/null"
+ 14121 vt012-helperd NAMI  "/dev/null"
+ 14121 vt012-helperd NAMI  "/dev/null"
+ 47965 vt012-helperd CALL  execve(0x3c2f7bcd620,0x3c2f7bcc0c0,0x3c2f7bcd380)
+ 47965 vt012-helperd NAMI  "/usr/sbin/rcctl"
+ 47965 vt012-helperd NAMI  "/bin/ksh"
+ 47965 vt012-helperd ARGS  
+ 47965 ksh      RET   execve JUSTRETURN
+ 47965 ksh      NAMI  "/"
+ 47965 ksh      NAMI  "/usr/sbin/rcctl"
+ 47965 ksh      NAMI  "/etc/rc.d/rc.subr"
+ 47965 ksh      NAMI  "/etc/rc.d/rc.subr"
+ 47965 ksh      NAMI  "/etc/rc.d/rc.subr"
+ 47965 ksh      NAMI  "/etc/rc.conf"
+ 47965 ksh      NAMI  "/etc/rc.conf"
+ 47965 ksh      NAMI  "/etc/rc.conf.local"
+ 47965 ksh      NAMI  "/etc/rc.conf.local"
+ 47965 ksh      NAMI  "/etc/rc.d/sshd"
+ 47965 ksh      NAMI  "/etc/rc.d/sshd"
+  7665 ksh      NAMI  "/bin/grep"
+  7665 ksh      NAMI  "/sbin/grep"
+  7665 ksh      NAMI  "/usr/bin/grep"
+  7665 ksh      NAMI  "/usr/bin/grep"
+  7665 ksh      CALL  execve(0xe394fcaee50,0xe394fcb5058,0xe3991b0b460)
+  7665 ksh      NAMI  "/usr/bin/grep"
+  7665 ksh      ARGS  
+  7665 grep     NAMI  "/usr/libexec/ld.so"
+  7665 grep     RET   execve JUSTRETURN
+  7665 grep     NAMI  "/var/run/ld.so.hints"
+  7665 grep     NAMI  "/usr/lib/libz.so.7.2"
+  7665 grep     NAMI  "/usr/lib/libc.so.104.0"
+ 47965 ksh      NAMI  "/etc/rc.d/sshd"
+ 47965 ksh      NAMI  "/etc/rc.d/sshd"
+ 41645 ksh      CALL  execve(0xe394fcaa9d0,0xe3991b148e8,0xe3991b0cee0)
+ 41645 ksh      NAMI  "/etc/rc.d/sshd"
+ 41645 ksh      NAMI  "/bin/ksh"
+ 41645 ksh      ARGS  
+ 41645 ksh      RET   execve JUSTRETURN
+ 41645 ksh      NAMI  "/"
+ 41645 ksh      NAMI  "."
+ 41645 ksh      NAMI  "/etc/rc.d/sshd"
+ 41645 ksh      NAMI  "/etc/rc.d/rc.subr"
+ 41645 ksh      NAMI  "/etc/rc.d/rc.subr"
+ 41645 ksh      NAMI  "/etc/rc.d/rc.subr"
+ 41645 ksh      NAMI  "/dev/null"
+ 41645 ksh      NAMI  "/etc/rc.conf"
+ 41645 ksh      NAMI  "/etc/rc.conf"
+ 41645 ksh      NAMI  "/etc/rc.conf.local"
+ 41645 ksh      NAMI  "/etc/rc.conf.local"
+ 41645 ksh      NAMI  "/dev/null"
+ 41645 ksh      NAMI  "/bin/getcap"
+ 41645 ksh      NAMI  "/sbin/getcap"
+ 41645 ksh      NAMI  "/usr/bin/getcap"
+ 41645 ksh      NAMI  "/usr/bin/getcap"
+ 48051 ksh      CALL  execve(0x959fc4d8c90,0x959fc4f2818,0x959fc4dde20)
+ 48051 ksh      NAMI  "/usr/bin/getcap"
+ 48051 ksh      ARGS  
+ 48051 getcap   NAMI  "/usr/libexec/ld.so"
+ 48051 getcap   RET   execve JUSTRETURN
+ 48051 getcap   NAMI  "/var/run/ld.so.hints"
+ 48051 getcap   NAMI  "/usr/lib/libc.so.104.0"
+ 48051 getcap   NAMI  "/etc/login.conf.d/sshd.db"
+ 48051 getcap   NAMI  "/etc/login.conf.d/sshd"
+ 48051 getcap   NAMI  "/etc/login.conf.db"
+ 48051 getcap   NAMI  "/etc/login.conf"
+ 91719 ksh      NAMI  "/bin/grep"
+ 91719 ksh      NAMI  "/sbin/grep"
+ 91719 ksh      NAMI  "/usr/bin/grep"
+ 91719 ksh      NAMI  "/usr/bin/grep"
+ 91719 ksh      CALL  execve(0x959fc4fce70,0x959fc4f2458,0x959fc4f5fd0)
+ 91719 ksh      NAMI  "/usr/bin/grep"
+ 91719 ksh      ARGS  
+ 91719 grep     NAMI  "/usr/libexec/ld.so"
+ 91719 grep     RET   execve JUSTRETURN
+ 91719 grep     NAMI  "/var/run/ld.so.hints"
+ 91719 grep     NAMI  "/usr/lib/libc.so.104.0"
+ 91719 grep     NAMI  "/usr/lib/libz.so.7.2"
+ 19684 ksh      NAMI  "/bin/id"
+ 19684 ksh      NAMI  "/sbin/id"
+ 19684 ksh      NAMI  "/usr/bin/id"
+ 19684 ksh      NAMI  "/usr/bin/id"
+ 19684 ksh      CALL  execve(0x959fc4d4fb0,0x959fc4f44f8,0x959fc4dd9d0)
+ 19684 ksh      NAMI  "/usr/bin/id"
+ 19684 ksh      ARGS  
+ 19684 id       NAMI  "/usr/libexec/ld.so"
+ 19684 id       RET   execve JUSTRETURN
+ 19684 id       NAMI  "/var/run/ld.so.hints"
+ 19684 id       NAMI  "/usr/lib/libc.so.104.0"
+ 41645 ksh      NAMI  "/dev/null"
+ 41645 ksh      NAMI  "/var/run/rc.d/sshd"
+ 41645 ksh      NAMI  "/dev/null"
+ 41645 ksh      NAMI  "/bin/pgrep"
+ 41645 ksh      NAMI  "/sbin/pgrep"
+ 41645 ksh      NAMI  "/usr/bin/pgrep"
+ 41645 ksh      NAMI  "/usr/bin/pgrep"
+  5083 ksh      CALL  execve(0x959fc4d4fb0,0x959fc4dc478,0x959fc4dd250)
+  5083 ksh      NAMI  "/usr/bin/pgrep"
+  5083 ksh      ARGS  
+  5083 pgrep    NAMI  "/usr/libexec/ld.so"
+  5083 pgrep    RET   execve JUSTRETURN
+  5083 pgrep    NAMI  "/var/run/ld.so.hints"
+  5083 pgrep    NAMI  "/usr/lib/libc.so.104.0"
+  5083 pgrep    NAMI  "/usr/lib/libkvm.so.18.0"
+ 14121 vt012-helperd NAMI  "/var/run/kulea/session"
+ 14121 vt012-helperd NAMI  "/etc/pwd.db"
+ 14121 vt012-helperd NAMI  "/dev/null"
+ 32833 vt012-helperd CALL  execve(0x3c2f7c02260,0x3c2f7c025a0,0x3c2f7bc7930)
+ 32833 vt012-helperd NAMI  "/usr/local/sbin/vt012-helperd"
+ 32833 vt012-helperd ARGS  
+ 32833 vt012-helperd NAMI  "/usr/libexec/ld.so"
+ 32833 vt012-helperd RET   execve JUSTRETURN
+ 32833 vt012-helperd NAMI  "/var/run/ld.so.hints"
+ 32833 vt012-helperd NAMI  "/usr/lib/libpthread.so.28.1"
+ 32833 vt012-helperd NAMI  "/usr/lib/libc++abi.so.10.0"
+ 32833 vt012-helperd NAMI  "/usr/lib/libc.so.104.0"
+ 32833 vt012-helperd NAMI  "/etc/pwd.db"
+ 32833 vt012-helperd NAMI  "/var/empty"
+ 32833 vt012-helperd NAMI  "/"
+ 14121 vt012-helperd NAMI  "/var/run/kulea/session"
+ 14121 vt012-helperd NAMI  "/etc/group"
+ 14121 vt012-helperd NAMI  "/var/run/kulea/session"
+ 14121 vt012-helperd NAMI  "/etc/pwd.db"
+ 14121 vt012-helperd NAMI  "/etc/login.conf.d/staff.db"
+ 14121 vt012-helperd NAMI  "/etc/login.conf.d/staff"
+ 14121 vt012-helperd NAMI  "/etc/login.conf.db"
+ 14121 vt012-helperd NAMI  "/etc/login.conf"
+ 65116 vt012-helperd CALL  execve(0x7d3110b73d60,0x7d3110b739e0,0x3c32f09e1a0)
+ 65116 vt012-helperd NAMI  "/usr/libexec/auth/login_passwd"
+ 65116 vt012-helperd ARGS  
+ 65116 login_passwd NAMI  "/usr/libexec/ld.so"
+ 65116 login_passwd RET   execve JUSTRETURN
+ 65116 login_passwd NAMI  "/var/run/ld.so.hints"
+ 65116 login_passwd NAMI  "/usr/lib/libc.so.104.0"
+ 65116 login_passwd NAMI  "/usr/lib/libutil.so.22.0"
+ 65116 login_passwd NAMI  "/etc/spwd.db"
+ 14121 vt012-helperd NAMI  "/etc/group"
+ 14121 vt012-helperd NAMI  "/etc/pwd.db"
+ 14121 vt012-helperd NAMI  "/usr/local/share/vt012/xenodm-config"
+ 14121 vt012-helperd NAMI  "/etc/kulea/xenodm/xenodm-config"
+ 14121 vt012-helperd NAMI  "/etc/kulea/xenodm/xenodm-config.new"
+ 14121 vt012-helperd NAMI  "/etc/kulea/xenodm/xenodm-config.new"
+ 14121 vt012-helperd NAMI  "/etc/kulea/xenodm/xenodm-config.new"
+ 14121 vt012-helperd NAMI  "/etc/kulea/xenodm/xenodm-config"
+ 14121 vt012-helperd NAMI  "/etc/kulea/xenodm/xenodm-config"
+ 14121 vt012-helperd NAMI  "/var/run/kulea/session"
+ 14121 vt012-helperd NAMI  "/etc/pwd.db"
+ 14121 vt012-helperd NAMI  "/dev/null"
+ 72311 vt012-helperd CALL  execve(0x3c2f7bfa2e0,0x3c2f7bfab40,0x3c2f7be9690)
+ 72311 vt012-helperd NAMI  "/usr/local/sbin/vt012-helperd"
+ 72311 vt012-helperd ARGS  
+ 72311 vt012-helperd NAMI  "/usr/libexec/ld.so"
+ 72311 vt012-helperd RET   execve JUSTRETURN
+ 72311 vt012-helperd NAMI  "/var/run/ld.so.hints"
+ 72311 vt012-helperd NAMI  "/usr/lib/libc++abi.so.10.0"
+ 72311 vt012-helperd NAMI  "/usr/lib/libpthread.so.28.1"
+ 72311 vt012-helperd NAMI  "/usr/lib/libc.so.104.0"
+ 72311 vt012-helperd NAMI  "/etc/pwd.db"
+ 72311 vt012-helperd NAMI  "/var/empty"
+ 72311 vt012-helperd NAMI  "/"
+ 14121 vt012-helperd NAMI  "/var/run/kulea/session"
+ 14121 vt012-helperd NAMI  "/dev/null"
+ 14121 vt012-helperd NAMI  "/dev/null"
+ 14121 vt012-helperd NAMI  "/dev/null"
+ 28069 vt012-helperd CALL  execve(0x3c2f7be90d0,0x3c2f7bcd5e0,0x3c2f7be0bd0)
+ 28069 vt012-helperd NAMI  "/usr/sbin/zzz"
+ 28069 vt012-helperd ARGS  
+ 28069 zzz      NAMI  "/usr/libexec/ld.so"
+ 28069 zzz      RET   execve JUSTRETURN
+ 28069 zzz      NAMI  "/var/run/ld.so.hints"
+ 28069 zzz      NAMI  "/usr/lib/libc.so.104.0"
+ 28069 zzz      NAMI  "/var/run/apmdev"
+ 14121 vt012-helperd NAMI  "/var/run/kulea/session"
+ 14121 vt012-helperd NAMI  "/dev/null"
+ 14121 vt012-helperd NAMI  "/dev/null"
+ 78560 vt012-helperd CALL  execve(0x3c2f7bcdde0,0x3c2f7c029e0,0x3c2f7bcd090)
+ 78560 vt012-helperd NAMI  "/sbin/swapctl"
+ 78560 vt012-helperd ARGS  
+ 78560 swapctl  RET   execve JUSTRETURN

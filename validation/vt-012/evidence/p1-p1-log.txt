@@ -1,0 +1,7 @@
+Dec 23 03:20:32 rig kulea-helperd[82391]: started
+Dec 23 03:20:40 rig kulea-helperd[93376]: started
+Dec 23 03:21:40 rig kulea-helperd[7343]: panic in the parser at vt012-helperd/src/trial.rs:76
+Dec 23 03:21:49 rig kulea-helperd[93376]: operation=OP-20 user=1000 name=tester class=B authorization=none result=dropped (the connection ended) failures=0 time=1797996109
+Dec 23 03:21:53 rig kulea-helperd[93376]: panic in the executor at vt012-helperd/src/trial.rs:94
+Dec 23 03:22:01 rig kulea-helperd[78840]: started
+Dec 23 03:22:01 rig kulea-helperd[78840]: operation=OP-20 user=1000 name=tester class=B authorization=none result=dropped (the connection ended) failures=0 time=1797996121

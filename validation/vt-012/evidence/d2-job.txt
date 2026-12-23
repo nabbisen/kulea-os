@@ -1,0 +1,88 @@
+=== run d2 begin
+fresh_home tester: autostart 
+RIGSIGNAL test login-tester
+RIGSIGNAL signed-in tester
+ack of the host: login-tester (after 19 s): 1
+session record after 0 s: 1000 :0 1797995567
+drwxr-xr-x  2 root  wheel  512 Dec 23 03:12 /var/run/kulea
+srw-rw-rw-  1 root  wheel    0 Dec 23 03:12 /var/run/kulea/helper.sock
+-rw-r--r--  1 root  wheel   19 Dec 23 03:12 /var/run/kulea/session
+uid=1000(tester) gid=1000(tester) groups=1000(tester), 0(wheel)
+uid=1002(adm2) gid=1002(adm2) groups=1002(adm2), 0(wheel)
+session ready after 0 s (the launcher of the session wrote ~/.rig/ready)
+test t-d2.sh started through the launcher of the session
+RIGSIGNAL test d2-shortcut
+ack of the host: d2-shortcut (after 6 s): 1
+status of the test: 0 after 7 s
+--- log of the test
+RIGSIGNAL test d2-console
+ack of the host: d2-console (after 34 s): 1
+=== the session user at a text console
+date: 03:13:41
+uid=1000(tester) gid=1000(tester) groups=1000(tester), 0(wheel)
+/dev/ttyC1
+connected
+result=authentication-required
+=== the session user through su -l from the account root
+date: 03:13:59
+connected
+result=authentication-required
+=== another administrator (adm2) through su -l
+date: 03:13:59
+closed by the helper
+=== root
+date: 03:13:59
+closed by the helper
+=== a start entry of the session
+date: 03:13:08
+uid=1000(tester) gid=1000(tester) groups=1000(tester), 0(wheel)
+42923 37802 tester   ??  sh /home/tester/.rig/d2-one.sh a start entry of the session
+37802 19737 tester   ??  sh /home/tester/.rig/in/test.sh /home/tester/.rig/out
+19737 82161 tester   ??  /bin/sh /home/tester/.rig/launcher.sh
+82161 39546 tester   ??  xfce4-session
+39546  6056 root     ??  xenodm: :0 (xenodm)
+ 6056     1 root     ??  /usr/X11R6/bin/xenodm -config /etc/kulea/xenodm/xenodm-config
+connected
+result=authentication-required
+=== a program that the desktop started for a keyboard shortcut
+date: 03:13:14
+uid=1000(tester) gid=1000(tester) groups=1000(tester), 0(wheel)
+19669 80928 tester   ??  sh /home/tester/.rig/d2-one.sh a program that the desktop started for a keyboard shortcut
+80928 21810 tester   ??  sh /home/tester/.rig/d2-key.sh
+21810 82161 tester   ??  xfsettingsd
+82161 39546 tester   ??  xfce4-session
+39546  6056 root     ??  xenodm: :0 (xenodm)
+ 6056     1 root     ??  /usr/X11R6/bin/xenodm -config /etc/kulea/xenodm/xenodm-config
+connected
+result=authentication-required
+=== a terminal of the session (a shell in xterm)
+date: 03:13:14
+uid=1000(tester) gid=1000(tester) groups=1000(tester), 0(wheel)
+49810 47466 tester   p0  sh /home/tester/.rig/d2-one.sh a terminal of the session (a shell in xterm)
+47466 37411 tester   p0  sh -c sh $HOME/.rig/d2-one.sh "a terminal of the session (a shell in xterm)" >$HOME/.rig/d2-terminal.txt 
+37411 80928 tester   ??  /usr/X11R6/bin/xterm -e sh -c sh $HOME/.rig/d2-one.sh "a terminal of the session (a shell in xterm)" >$HO
+80928 21810 tester   ??  sh /home/tester/.rig/d2-key.sh
+21810 82161 tester   ??  xfsettingsd
+82161 39546 tester   ??  xfce4-session
+39546  6056 root     ??  xenodm: :0 (xenodm)
+ 6056     1 root     ??  /usr/X11R6/bin/xenodm -config /etc/kulea/xenodm/xenodm-config
+connected
+result=authentication-required
+the files of the shortcut after 2 s
+--- log of the helper
+Dec 23 03:12:29 rig kulea-helperd[56357]: started
+Dec 23 03:13:08 rig kulea-helperd[56357]: operation=OP-20 user=1000 name=tester class=B authorization=none result=dropped (the connection ended) failures=0 time=1797995588
+Dec 23 03:13:14 rig kulea-helperd[56357]: operation=OP-20 user=1000 name=tester class=B authorization=none result=dropped (the connection ended) failures=0 time=1797995594
+Dec 23 03:13:14 rig kulea-helperd[56357]: operation=OP-20 user=1000 name=tester class=B authorization=none result=dropped (the connection ended) failures=0 time=1797995594
+Dec 23 03:13:41 rig kulea-helperd[56357]: operation=OP-20 user=1000 name=tester class=B authorization=none result=dropped (the connection ended) failures=0 time=1797995621
+Dec 23 03:13:59 rig kulea-helperd[56357]: operation=OP-20 user=1000 name=tester class=B authorization=none result=dropped (the connection ended) failures=0 time=1797995639
+Dec 23 03:13:59 rig kulea-helperd[56357]: connection refused: user 1002 is not the local session user
+Dec 23 03:13:59 rig kulea-helperd[56357]: connection refused: user 0 is not the local session user
+RIGFILE out 49a186eb245ee2dd20b92d8ec8dc81881a27a5745e49fbbb3302471ed484a17f d2-log.txt
+RIGFILE out 4da03c725e95c907ee8a5f948b80c7eff59f23eb495fda8db7be6fc768d59a4d d2-outside.txt
+RIGFILE out 48fab546610e941f5e056212c4f2f7d0ac215764b0797db29061d61259a49b57 d2-session.txt
+RIGFILE out 9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa job-status
+RIGFILE out e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855 test.log
+archive of the results written to /dev/rsd1c
+=== job end 0
+RIGSIGNAL job-end 0

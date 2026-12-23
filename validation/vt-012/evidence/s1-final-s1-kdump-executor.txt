@@ -1,0 +1,1150 @@
+ 14121 vt012-helperd RET   poll 1
+ 14121 vt012-helperd CALL  clock_gettime(CLOCK_MONOTONIC,0x7d3110b74850)
+ 14121 vt012-helperd RET   clock_gettime 0
+ 14121 vt012-helperd CALL  accept4(3,0x7d3110b74770,0x7d3110b74854,0x8000<SOCK_CLOEXEC>)
+ 14121 vt012-helperd RET   accept4 4
+ 14121 vt012-helperd CALL  getsockopt(4,SOL_SOCKET,SO_PEERCRED,0x7d3110b74818,0x7d3110b74824)
+ 14121 vt012-helperd RET   getsockopt 0
+ 14121 vt012-helperd CALL  open(0x7d3110b74610,0x10000<O_RDONLY|O_CLOEXEC>)
+ 14121 vt012-helperd NAMI  "/var/run/kulea/session"
+ 14121 vt012-helperd RET   open 5
+ 14121 vt012-helperd CALL  fstat(5,0x7d3110b74610)
+ 14121 vt012-helperd RET   fstat 0
+ 14121 vt012-helperd CALL  read(5,0x3c2f7c02980,0x13)
+ 14121 vt012-helperd RET   read 19/0x13
+ 14121 vt012-helperd CALL  read(5,0x7d3110b74510,0x20)
+ 14121 vt012-helperd RET   read 0
+ 14121 vt012-helperd CALL  close(5)
+ 14121 vt012-helperd RET   close 0
+ 14121 vt012-helperd CALL  mmap(0,0x4000,0x3<PROT_READ|PROT_WRITE>,0x1002<MAP_PRIVATE|MAP_ANON>,-1,0)
+ 14121 vt012-helperd RET   mmap 4139431227392/0x3c3c953f000
+ 14121 vt012-helperd CALL  __pledge_open(0x3c32efc634e,0x10000<O_RDONLY|O_CLOEXEC>)
+ 14121 vt012-helperd NAMI  "/etc/pwd.db"
+ 14121 vt012-helperd RET   __pledge_open 5
+ 14121 vt012-helperd CALL  fstat(5,0x7d3110b74620)
+ 14121 vt012-helperd RET   fstat 0
+ 14121 vt012-helperd CALL  read(5,0x3c2f7bfd600,0x104)
+ 14121 vt012-helperd RET   read 260/0x104
+ 14121 vt012-helperd CALL  pread(5,0x3c2f7be3000,0x1000,0x1000)
+ 14121 vt012-helperd RET   pread 4096/0x1000
+ 14121 vt012-helperd CALL  pread(5,0x3c2f7bcb000,0x1000,0x5000)
+ 14121 vt012-helperd RET   pread 4096/0x1000
+ 14121 vt012-helperd CALL  pread(5,0x3c2f7bd7000,0x1000,0x7000)
+ 14121 vt012-helperd RET   pread 4096/0x1000
+ 14121 vt012-helperd CALL  close(5)
+ 14121 vt012-helperd RET   close 0
+ 14121 vt012-helperd CALL  ioctl(4,FIONBIO,0x7d3110b74864)
+ 14121 vt012-helperd RET   ioctl 0
+ 14121 vt012-helperd CALL  socketpair(AF_UNIX,0x8001<SOCK_STREAM|SOCK_CLOEXEC>,0,0x7d3110b74828)
+ 14121 vt012-helperd RET   socketpair 0
+ 14121 vt012-helperd CALL  ioctl(5,FIONBIO,0x7d3110b74864)
+ 14121 vt012-helperd RET   ioctl 0
+ 14121 vt012-helperd CALL  open(0x3c0ce8aca41,0x10001<O_WRONLY|O_CLOEXEC>)
+ 14121 vt012-helperd NAMI  "/dev/null"
+ 14121 vt012-helperd RET   open 7
+ 14121 vt012-helperd CALL  pipe2(0x7d3110b74628,0x10000<O_CLOEXEC>)
+ 14121 vt012-helperd RET   pipe2 0
+ 14121 vt012-helperd CALL  fork()
+ 14121 vt012-helperd RET   fork 45067/0xb00b
+ 14121 vt012-helperd CALL  close(9)
+ 14121 vt012-helperd RET   close 0
+ 14121 vt012-helperd CALL  read(8,0x7d3110b746d0,0x8)
+ 14121 vt012-helperd RET   read 0
+ 14121 vt012-helperd CALL  close(8)
+ 14121 vt012-helperd RET   close 0
+ 14121 vt012-helperd CALL  close(7)
+ 14121 vt012-helperd RET   close 0
+ 14121 vt012-helperd CALL  close(4)
+ 14121 vt012-helperd RET   close 0
+ 14121 vt012-helperd CALL  close(6)
+ 14121 vt012-helperd RET   close 0
+ 14121 vt012-helperd CALL  clock_gettime(CLOCK_MONOTONIC,0x7d3110b74850)
+ 14121 vt012-helperd RET   clock_gettime 0
+ 14121 vt012-helperd CALL  clock_gettime(CLOCK_MONOTONIC,0x7d3110b74850)
+ 14121 vt012-helperd RET   clock_gettime 0
+ 14121 vt012-helperd CALL  poll(0x3c2f7bc7db0,2,30000)
+ 14121 vt012-helperd RET   poll 1
+ 14121 vt012-helperd CALL  recvfrom(5,0x3c2f7be9a00,0x425,0,0,0)
+ 14121 vt012-helperd RET   recvfrom 1061/0x425
+ 14121 vt012-helperd CALL  open(0x7d3110b74610,0x10000<O_RDONLY|O_CLOEXEC>)
+ 14121 vt012-helperd NAMI  "/var/run/kulea/session"
+ 14121 vt012-helperd RET   open 4
+ 14121 vt012-helperd CALL  fstat(4,0x7d3110b74610)
+ 14121 vt012-helperd RET   fstat 0
+ 14121 vt012-helperd CALL  read(4,0x3c2f7bdc4c0,0x13)
+ 14121 vt012-helperd RET   read 19/0x13
+ 14121 vt012-helperd CALL  read(4,0x7d3110b74510,0x20)
+ 14121 vt012-helperd RET   read 0
+ 14121 vt012-helperd CALL  close(4)
+ 14121 vt012-helperd RET   close 0
+ 14121 vt012-helperd CALL  clock_gettime(CLOCK_MONOTONIC,0x7d3110b74850)
+ 14121 vt012-helperd RET   clock_gettime 0
+ 14121 vt012-helperd CALL  __pledge_open(0x3c32efc5ecf,0x10000<O_RDONLY|O_CLOEXEC>)
+ 14121 vt012-helperd NAMI  "/etc/group"
+ 14121 vt012-helperd RET   __pledge_open 4
+ 14121 vt012-helperd CALL  fcntl(4,F_GETFL)
+ 14121 vt012-helperd RET   fcntl 0
+ 14121 vt012-helperd CALL  mprotect(0x3c2e7d9b000,0x1000,0x3<PROT_READ|PROT_WRITE>)
+ 14121 vt012-helperd RET   mprotect 0
+ 14121 vt012-helperd CALL  mprotect(0x3c2e7d9b000,0x1000,0x1<PROT_READ>)
+ 14121 vt012-helperd RET   mprotect 0
+ 14121 vt012-helperd CALL  fstat(4,0x7d3110b744c0)
+ 14121 vt012-helperd RET   fstat 0
+ 14121 vt012-helperd CALL  mmap(0,0x4000,0x3<PROT_READ|PROT_WRITE>,0x1002<MAP_PRIVATE|MAP_ANON>,-1,0)
+ 14121 vt012-helperd RET   mmap 4136228007936/0x3c30a66b000
+ 14121 vt012-helperd CALL  read(4,0x3c30a66b000,0x4000)
+ 14121 vt012-helperd RET   read 1400/0x578
+ 14121 vt012-helperd CALL  lseek(4,0xfffffffffffffaa3,SEEK_CUR)
+ 14121 vt012-helperd RET   lseek 27/0x1b
+ 14121 vt012-helperd CALL  close(4)
+ 14121 vt012-helperd RET   close 0
+ 14121 vt012-helperd CALL  clock_gettime(CLOCK_MONOTONIC,0x7d3110b74850)
+ 14121 vt012-helperd RET   clock_gettime 0
+ 14121 vt012-helperd CALL  sendto(5,0x7d3110b74a10,0x26,0x400<MSG_NOSIGNAL>,0,0)
+ 14121 vt012-helperd RET   sendto 38/0x26
+ 14121 vt012-helperd CALL  clock_gettime(CLOCK_MONOTONIC,0x7d3110b74850)
+ 14121 vt012-helperd RET   clock_gettime 0
+ 14121 vt012-helperd CALL  clock_gettime(CLOCK_MONOTONIC,0x7d3110b74850)
+ 14121 vt012-helperd RET   clock_gettime 0
+ 14121 vt012-helperd CALL  poll(0x3c2f7bcd5c0,2,120000)
+ 14121 vt012-helperd RET   poll 1
+ 14121 vt012-helperd CALL  recvfrom(5,0x3c2f7be9a00,0x425,0,0,0)
+ 14121 vt012-helperd RET   recvfrom 1061/0x425
+ 14121 vt012-helperd CALL  open(0x7d3110b74610,0x10000<O_RDONLY|O_CLOEXEC>)
+ 14121 vt012-helperd NAMI  "/var/run/kulea/session"
+ 14121 vt012-helperd RET   open 4
+ 14121 vt012-helperd CALL  fstat(4,0x7d3110b74610)
+ 14121 vt012-helperd RET   fstat 0
+ 14121 vt012-helperd CALL  read(4,0x3c2f7c02fe0,0x13)
+ 14121 vt012-helperd RET   read 19/0x13
+ 14121 vt012-helperd CALL  read(4,0x7d3110b74510,0x20)
+ 14121 vt012-helperd RET   read 0
+ 14121 vt012-helperd CALL  close(4)
+ 14121 vt012-helperd RET   close 0
+ 14121 vt012-helperd CALL  clock_gettime(CLOCK_MONOTONIC,0x7d3110b74850)
+ 14121 vt012-helperd RET   clock_gettime 0
+ 14121 vt012-helperd CALL  __pledge_open(0x3c32efc634e,0x10000<O_RDONLY|O_CLOEXEC>)
+ 14121 vt012-helperd NAMI  "/etc/pwd.db"
+ 14121 vt012-helperd RET   __pledge_open 4
+ 14121 vt012-helperd CALL  fstat(4,0x7d3110b74080)
+ 14121 vt012-helperd RET   fstat 0
+ 14121 vt012-helperd CALL  read(4,0x3c2f7be4300,0x104)
+ 14121 vt012-helperd RET   read 260/0x104
+ 14121 vt012-helperd CALL  pread(4,0x3c2f7bce000,0x1000,0x1000)
+ 14121 vt012-helperd RET   pread 4096/0x1000
+ 14121 vt012-helperd CALL  pread(4,0x3c2f7bfe000,0x1000,0x5000)
+ 14121 vt012-helperd RET   pread 4096/0x1000
+ 14121 vt012-helperd CALL  close(4)
+ 14121 vt012-helperd RET   close 0
+ 14121 vt012-helperd CALL  open(0x7d3110b73540,0x10000<O_RDONLY|O_CLOEXEC>)
+ 14121 vt012-helperd NAMI  "/etc/login.conf.d/staff.db"
+ 14121 vt012-helperd RET   open -1 errno 2 No such file or directory
+ 14121 vt012-helperd CALL  open(0x7d3110b73e10,0x10000<O_RDONLY|O_CLOEXEC>)
+ 14121 vt012-helperd NAMI  "/etc/login.conf.d/staff"
+ 14121 vt012-helperd RET   open -1 errno 2 No such file or directory
+ 14121 vt012-helperd CALL  open(0x7d3110b73540,0x10000<O_RDONLY|O_CLOEXEC>)
+ 14121 vt012-helperd NAMI  "/etc/login.conf.db"
+ 14121 vt012-helperd RET   open -1 errno 2 No such file or directory
+ 14121 vt012-helperd CALL  open(0x3c32efc36e9,0x10000<O_RDONLY|O_CLOEXEC>)
+ 14121 vt012-helperd NAMI  "/etc/login.conf"
+ 14121 vt012-helperd RET   open 4
+ 14121 vt012-helperd CALL  fstat(4,0x7d3110b73400)
+ 14121 vt012-helperd RET   fstat 0
+ 14121 vt012-helperd CALL  read(4,0x3c30a66b000,0x4000)
+ 14121 vt012-helperd RET   read 2819/0xb03
+ 14121 vt012-helperd CALL  read(4,0x3c30a66b000,0x4000)
+ 14121 vt012-helperd RET   read 0
+ 14121 vt012-helperd CALL  lseek(4,0,SEEK_SET)
+ 14121 vt012-helperd RET   lseek 0
+ 14121 vt012-helperd CALL  read(4,0x3c30a66b000,0x4000)
+ 14121 vt012-helperd RET   read 2819/0xb03
+ 14121 vt012-helperd CALL  lseek(4,0x400,SEEK_SET)
+ 14121 vt012-helperd RET   lseek 1024/0x400
+ 14121 vt012-helperd CALL  close(4)
+ 14121 vt012-helperd RET   close 0
+ 14121 vt012-helperd CALL  mmap(0,0x3000,0x3<PROT_READ|PROT_WRITE>,0x1002<MAP_PRIVATE|MAP_ANON>,-1,0)
+ 14121 vt012-helperd RET   mmap 4136674308096/0x3c32500b000
+ 14121 vt012-helperd CALL  socketpair(AF_UNIX,0x1<SOCK_STREAM>,0,0x7d3110b73d00)
+ 14121 vt012-helperd RET   socketpair 0
+ 14121 vt012-helperd CALL  fork()
+ 14121 vt012-helperd RET   fork 77988/0x130a4
+ 14121 vt012-helperd CALL  close(6)
+ 14121 vt012-helperd RET   close 0
+ 14121 vt012-helperd CALL  write(4,0x3c2f7c02a78,0x1)
+ 14121 vt012-helperd RET   write 1
+ 14121 vt012-helperd CALL  write(4,0x3c2f7bd48e8,0xd)
+ 14121 vt012-helperd RET   write 13/0xd
+ 14121 vt012-helperd CALL  read(4,0x3c32500b068,0x2000)
+ 14121 vt012-helperd RET   read 7
+ 14121 vt012-helperd CALL  read(4,0x3c32500b06f,0x1ff9)
+ 14121 vt012-helperd RET   read 0
+ 14121 vt012-helperd CALL  close(4)
+ 14121 vt012-helperd RET   close 0
+ 14121 vt012-helperd CALL  wait4(77988,0x7d3110b73cb0,0<>,0)
+ 14121 vt012-helperd RET   wait4 77988/0x130a4
+ 14121 vt012-helperd CALL  getpid()
+ 14121 vt012-helperd RET   getpid 14121/0x3729
+ 14121 vt012-helperd CALL  sendsyslog(0x7d3110b721d0,72,0<>)
+ 14121 vt012-helperd RET   sendsyslog 0
+ 14121 vt012-helperd CALL  clock_gettime(CLOCK_MONOTONIC,0x7d3110b74850)
+ 14121 vt012-helperd RET   clock_gettime 0
+ 14121 vt012-helperd CALL  sendto(5,0x7d3110b74a10,0x26,0x400<MSG_NOSIGNAL>,0,0)
+ 14121 vt012-helperd RET   sendto 38/0x26
+ 14121 vt012-helperd CALL  clock_gettime(CLOCK_MONOTONIC,0x7d3110b74850)
+ 14121 vt012-helperd RET   clock_gettime 0
+ 14121 vt012-helperd CALL  clock_gettime(CLOCK_MONOTONIC,0x7d3110b74850)
+ 14121 vt012-helperd RET   clock_gettime 0
+ 14121 vt012-helperd CALL  poll(0x3c2f7bc78d0,2,119926)
+ 14121 vt012-helperd RET   poll 1
+ 14121 vt012-helperd CALL  recvfrom(5,0x3c2f7be9a00,0x425,0,0,0)
+ 14121 vt012-helperd RET   recvfrom 1061/0x425
+ 14121 vt012-helperd CALL  open(0x7d3110b74610,0x10000<O_RDONLY|O_CLOEXEC>)
+ 14121 vt012-helperd NAMI  "/var/run/kulea/session"
+ 14121 vt012-helperd RET   open 4
+ 14121 vt012-helperd CALL  fstat(4,0x7d3110b74610)
+ 14121 vt012-helperd RET   fstat 0
+ 14121 vt012-helperd CALL  read(4,0x3c2f7c02ea0,0x13)
+ 14121 vt012-helperd RET   read 19/0x13
+ 14121 vt012-helperd CALL  read(4,0x7d3110b74510,0x20)
+ 14121 vt012-helperd RET   read 0
+ 14121 vt012-helperd CALL  close(4)
+ 14121 vt012-helperd RET   close 0
+ 14121 vt012-helperd CALL  clock_gettime(CLOCK_MONOTONIC,0x7d3110b74850)
+ 14121 vt012-helperd RET   clock_gettime 0
+ 14121 vt012-helperd CALL  __pledge_open(0x3c32efc634e,0x10000<O_RDONLY|O_CLOEXEC>)
+ 14121 vt012-helperd NAMI  "/etc/pwd.db"
+ 14121 vt012-helperd RET   __pledge_open 4
+ 14121 vt012-helperd CALL  fstat(4,0x7d3110b74080)
+ 14121 vt012-helperd RET   fstat 0
+ 14121 vt012-helperd CALL  read(4,0x3c2f7c01000,0x104)
+ 14121 vt012-helperd RET   read 260/0x104
+ 14121 vt012-helperd CALL  pread(4,0x3c2f7bd5000,0x1000,0x1000)
+ 14121 vt012-helperd RET   pread 4096/0x1000
+ 14121 vt012-helperd CALL  pread(4,0x3c2f7bdb000,0x1000,0x5000)
+ 14121 vt012-helperd RET   pread 4096/0x1000
+ 14121 vt012-helperd CALL  close(4)
+ 14121 vt012-helperd RET   close 0
+ 14121 vt012-helperd CALL  open(0x7d3110b73540,0x10000<O_RDONLY|O_CLOEXEC>)
+ 14121 vt012-helperd NAMI  "/etc/login.conf.d/staff.db"
+ 14121 vt012-helperd RET   open -1 errno 2 No such file or directory
+ 14121 vt012-helperd CALL  open(0x7d3110b73e10,0x10000<O_RDONLY|O_CLOEXEC>)
+ 14121 vt012-helperd NAMI  "/etc/login.conf.d/staff"
+ 14121 vt012-helperd RET   open -1 errno 2 No such file or directory
+ 14121 vt012-helperd CALL  open(0x7d3110b73540,0x10000<O_RDONLY|O_CLOEXEC>)
+ 14121 vt012-helperd NAMI  "/etc/login.conf.db"
+ 14121 vt012-helperd RET   open -1 errno 2 No such file or directory
+ 14121 vt012-helperd CALL  open(0x3c32efc36e9,0x10000<O_RDONLY|O_CLOEXEC>)
+ 14121 vt012-helperd NAMI  "/etc/login.conf"
+ 14121 vt012-helperd RET   open 4
+ 14121 vt012-helperd CALL  fstat(4,0x7d3110b73400)
+ 14121 vt012-helperd RET   fstat 0
+ 14121 vt012-helperd CALL  read(4,0x3c30a66b000,0x4000)
+ 14121 vt012-helperd RET   read 2819/0xb03
+ 14121 vt012-helperd CALL  read(4,0x3c30a66b000,0x4000)
+ 14121 vt012-helperd RET   read 0
+ 14121 vt012-helperd CALL  lseek(4,0,SEEK_SET)
+ 14121 vt012-helperd RET   lseek 0
+ 14121 vt012-helperd CALL  read(4,0x3c30a66b000,0x4000)
+ 14121 vt012-helperd RET   read 2819/0xb03
+ 14121 vt012-helperd CALL  lseek(4,0x400,SEEK_SET)
+ 14121 vt012-helperd RET   lseek 1024/0x400
+ 14121 vt012-helperd CALL  close(4)
+ 14121 vt012-helperd RET   close 0
+ 14121 vt012-helperd CALL  socketpair(AF_UNIX,0x1<SOCK_STREAM>,0,0x7d3110b73d00)
+ 14121 vt012-helperd RET   socketpair 0
+ 14121 vt012-helperd CALL  fork()
+ 14121 vt012-helperd RET   fork 80112/0x138f0
+ 14121 vt012-helperd CALL  close(6)
+ 14121 vt012-helperd RET   close 0
+ 14121 vt012-helperd CALL  write(4,0x3c2f7bd74d8,0x1)
+ 14121 vt012-helperd RET   write 1
+ 14121 vt012-helperd CALL  write(4,0x3c2f7bff468,0xe)
+ 14121 vt012-helperd RET   write 14/0xe
+ 14121 vt012-helperd CALL  read(4,0x3c32500b068,0x2000)
+ 14121 vt012-helperd RET   read 10/0xa
+ 14121 vt012-helperd CALL  read(4,0x3c32500b072,0x1ff6)
+ 14121 vt012-helperd RET   read 0
+ 14121 vt012-helperd CALL  close(4)
+ 14121 vt012-helperd RET   close 0
+ 14121 vt012-helperd CALL  wait4(80112,0x7d3110b73cb0,0<>,0)
+ 14121 vt012-helperd RET   wait4 80112/0x138f0
+ 14121 vt012-helperd CALL  __pledge_open(0x3c32efc5ecf,0x10000<O_RDONLY|O_CLOEXEC>)
+ 14121 vt012-helperd NAMI  "/etc/group"
+ 14121 vt012-helperd RET   __pledge_open 4
+ 14121 vt012-helperd CALL  fcntl(4,F_GETFL)
+ 14121 vt012-helperd RET   fcntl 0
+ 14121 vt012-helperd CALL  fstat(4,0x7d3110b744c0)
+ 14121 vt012-helperd RET   fstat 0
+ 14121 vt012-helperd CALL  read(4,0x3c30a66b000,0x4000)
+ 14121 vt012-helperd RET   read 1400/0x578
+ 14121 vt012-helperd CALL  lseek(4,0xfffffffffffffaa3,SEEK_CUR)
+ 14121 vt012-helperd RET   lseek 27/0x1b
+ 14121 vt012-helperd CALL  close(4)
+ 14121 vt012-helperd RET   close 0
+ 14121 vt012-helperd CALL  clock_gettime(CLOCK_MONOTONIC,0x7d3110b74850)
+ 14121 vt012-helperd RET   clock_gettime 0
+ 14121 vt012-helperd CALL  clock_gettime(CLOCK_REALTIME,0x7d3110b74850)
+ 14121 vt012-helperd RET   clock_gettime 0
+ 14121 vt012-helperd CALL  __pledge_open(0x3c32efc634e,0x10000<O_RDONLY|O_CLOEXEC>)
+ 14121 vt012-helperd NAMI  "/etc/pwd.db"
+ 14121 vt012-helperd RET   __pledge_open 4
+ 14121 vt012-helperd CALL  fstat(4,0x7d3110b74350)
+ 14121 vt012-helperd RET   fstat 0
+ 14121 vt012-helperd CALL  read(4,0x3c2f7bfc600,0x104)
+ 14121 vt012-helperd RET   read 260/0x104
+ 14121 vt012-helperd CALL  pread(4,0x3c2f7bdd000,0x1000,0x1000)
+ 14121 vt012-helperd RET   pread 4096/0x1000
+ 14121 vt012-helperd CALL  pread(4,0x3c2f7c00000,0x1000,0x5000)
+ 14121 vt012-helperd RET   pread 4096/0x1000
+ 14121 vt012-helperd CALL  pread(4,0x3c2f7bea000,0x1000,0x6000)
+ 14121 vt012-helperd RET   pread 4096/0x1000
+ 14121 vt012-helperd CALL  close(4)
+ 14121 vt012-helperd RET   close 0
+ 14121 vt012-helperd CALL  __pledge_open(0x3c32efc5ecf,0x10000<O_RDONLY|O_CLOEXEC>)
+ 14121 vt012-helperd NAMI  "/etc/group"
+ 14121 vt012-helperd RET   __pledge_open 4
+ 14121 vt012-helperd CALL  fcntl(4,F_GETFL)
+ 14121 vt012-helperd RET   fcntl 0
+ 14121 vt012-helperd CALL  fstat(4,0x7d3110b74300)
+ 14121 vt012-helperd RET   fstat 0
+ 14121 vt012-helperd CALL  read(4,0x3c3c953f000,0x4000)
+ 14121 vt012-helperd RET   read 1400/0x578
+ 14121 vt012-helperd CALL  lseek(4,0xfffffffffffffaa3,SEEK_CUR)
+ 14121 vt012-helperd RET   lseek 27/0x1b
+ 14121 vt012-helperd CALL  close(4)
+ 14121 vt012-helperd RET   close 0
+ 14121 vt012-helperd CALL  pipe2(0x7d3110b742d8,0x10000<O_CLOEXEC>)
+ 14121 vt012-helperd RET   pipe2 0
+ 14121 vt012-helperd CALL  open(0x3c0ce8aca41,0x10001<O_WRONLY|O_CLOEXEC>)
+ 14121 vt012-helperd NAMI  "/dev/null"
+ 14121 vt012-helperd RET   open 7
+ 14121 vt012-helperd CALL  open(0x3c0ce8aca41,0x10001<O_WRONLY|O_CLOEXEC>)
+ 14121 vt012-helperd NAMI  "/dev/null"
+ 14121 vt012-helperd RET   open 8
+ 14121 vt012-helperd CALL  pipe2(0x7d3110b74388,0x10000<O_CLOEXEC>)
+ 14121 vt012-helperd RET   pipe2 0
+ 14121 vt012-helperd CALL  fork()
+ 14121 vt012-helperd RET   fork 95455/0x174df
+ 14121 vt012-helperd CALL  close(10)
+ 14121 vt012-helperd RET   close 0
+ 14121 vt012-helperd CALL  read(9,0x7d3110b74430,0x8)
+ 14121 vt012-helperd RET   read 0
+ 14121 vt012-helperd CALL  close(9)
+ 14121 vt012-helperd RET   close 0
+ 14121 vt012-helperd CALL  close(4)
+ 14121 vt012-helperd RET   close 0
+ 14121 vt012-helperd CALL  close(7)
+ 14121 vt012-helperd RET   close 0
+ 14121 vt012-helperd CALL  close(8)
+ 14121 vt012-helperd RET   close 0
+ 14121 vt012-helperd CALL  write(6,0x3c2f7c02fc0,0x1c)
+ 14121 vt012-helperd RET   write 28/0x1c
+ 14121 vt012-helperd CALL  close(6)
+ 14121 vt012-helperd RET   close 0
+ 14121 vt012-helperd CALL  wait4(95455,0x7d3110b74464,0<>,0)
+ 14121 vt012-helperd RET   wait4 95455/0x174df
+ 14121 vt012-helperd CALL  __pledge_open(0x3c32efc634e,0x10000<O_RDONLY|O_CLOEXEC>)
+ 14121 vt012-helperd NAMI  "/etc/pwd.db"
+ 14121 vt012-helperd RET   __pledge_open 4
+ 14121 vt012-helperd CALL  fstat(4,0x7d3110b73e30)
+ 14121 vt012-helperd RET   fstat 0
+ 14121 vt012-helperd CALL  read(4,0x3c2f7bfcc00,0x104)
+ 14121 vt012-helperd RET   read 260/0x104
+ 14121 vt012-helperd CALL  pread(4,0x3c2f7beb000,0x1000,0x1000)
+ 14121 vt012-helperd RET   pread 4096/0x1000
+ 14121 vt012-helperd CALL  pread(4,0x3c2f7bd7000,0x1000,0x5000)
+ 14121 vt012-helperd RET   pread 4096/0x1000
+ 14121 vt012-helperd CALL  pread(4,0x3c2f7bea000,0x1000,0x6000)
+ 14121 vt012-helperd RET   pread 4096/0x1000
+ 14121 vt012-helperd CALL  close(4)
+ 14121 vt012-helperd RET   close 0
+ 14121 vt012-helperd CALL  open(0x7d3110b732f0,0x10000<O_RDONLY|O_CLOEXEC>)
+ 14121 vt012-helperd NAMI  "/etc/login.conf.db"
+ 14121 vt012-helperd RET   open -1 errno 2 No such file or directory
+ 14121 vt012-helperd CALL  open(0x3c32efc36e9,0x10000<O_RDONLY|O_CLOEXEC>)
+ 14121 vt012-helperd NAMI  "/etc/login.conf"
+ 14121 vt012-helperd RET   open 4
+ 14121 vt012-helperd CALL  fstat(4,0x7d3110b731b0)
+ 14121 vt012-helperd RET   fstat 0
+ 14121 vt012-helperd CALL  read(4,0x3c30a66b000,0x4000)
+ 14121 vt012-helperd RET   read 2819/0xb03
+ 14121 vt012-helperd CALL  lseek(4,0,SEEK_CUR)
+ 14121 vt012-helperd RET   lseek 2819/0xb03
+ 14121 vt012-helperd CALL  lseek(4,0x400,SEEK_SET)
+ 14121 vt012-helperd RET   lseek 1024/0x400
+ 14121 vt012-helperd CALL  close(4)
+ 14121 vt012-helperd RET   close 0
+ 14121 vt012-helperd CALL  socketpair(AF_UNIX,0x1<SOCK_STREAM>,0,0x7d3110b73ab0)
+ 14121 vt012-helperd RET   socketpair 0
+ 14121 vt012-helperd CALL  fork()
+ 14121 vt012-helperd RET   fork 65256/0xfee8
+ 14121 vt012-helperd CALL  close(6)
+ 14121 vt012-helperd RET   close 0
+ 14121 vt012-helperd CALL  write(4,0x3c2f7bcbc18,0x1)
+ 14121 vt012-helperd RET   write 1
+ 14121 vt012-helperd CALL  write(4,0x3c2f7bc8048,0xe)
+ 14121 vt012-helperd RET   write 14/0xe
+ 14121 vt012-helperd CALL  read(4,0x3c32500b068,0x2000)
+ 14121 vt012-helperd RET   read 10/0xa
+ 14121 vt012-helperd CALL  read(4,0x3c32500b072,0x1ff6)
+ 14121 vt012-helperd RET   read 0
+ 14121 vt012-helperd CALL  close(4)
+ 14121 vt012-helperd RET   close 0
+ 14121 vt012-helperd CALL  wait4(65256,0x7d3110b73a60,0<>,0)
+ 14121 vt012-helperd RET   wait4 65256/0xfee8
+ 14121 vt012-helperd CALL  clock_gettime(CLOCK_REALTIME,0x7d3110b74690)
+ 14121 vt012-helperd RET   clock_gettime 0
+ 14121 vt012-helperd CALL  getpid()
+ 14121 vt012-helperd RET   getpid 14121/0x3729
+ 14121 vt012-helperd CALL  sendsyslog(0x7d3110b72010,144,0<>)
+ 14121 vt012-helperd RET   sendsyslog 0
+ 14121 vt012-helperd CALL  clock_gettime(CLOCK_MONOTONIC,0x7d3110b747b0)
+ 14121 vt012-helperd RET   clock_gettime 0
+ 14121 vt012-helperd CALL  sendto(5,0x7d3110b747ea,0x26,0x400<MSG_NOSIGNAL>,0,0)
+ 14121 vt012-helperd RET   sendto 38/0x26
+ 14121 vt012-helperd CALL  clock_gettime(CLOCK_MONOTONIC,0x7d3110b74850)
+ 14121 vt012-helperd RET   clock_gettime 0
+ 14121 vt012-helperd CALL  clock_gettime(CLOCK_MONOTONIC,0x7d3110b74850)
+ 14121 vt012-helperd RET   clock_gettime 0
+ 14121 vt012-helperd CALL  poll(0x3c2f7be0a10,2,30000)
+ 14121 vt012-helperd RET   poll 1
+ 14121 vt012-helperd CALL  recvfrom(5,0x3c2f7be9a00,0x425,0,0,0)
+ 14121 vt012-helperd RET   recvfrom 0
+ 14121 vt012-helperd CALL  close(5)
+ 14121 vt012-helperd RET   close 0
+ 14121 vt012-helperd CALL  wait4(45067,0x7d3110b74668,0x1<WNOHANG>,0)
+ 14121 vt012-helperd RET   wait4 45067/0xb00b
+ 14121 vt012-helperd CALL  clock_gettime(CLOCK_MONOTONIC,0x7d3110b74850)
+ 14121 vt012-helperd RET   clock_gettime 0
+ 14121 vt012-helperd CALL  clock_gettime(CLOCK_MONOTONIC,0x7d3110b74850)
+ 14121 vt012-helperd RET   clock_gettime 0
+ 14121 vt012-helperd CALL  poll(0x3c2f7bcd8e0,1,INFTIM)
+ 14121 vt012-helperd RET   poll 1
+ 14121 vt012-helperd CALL  clock_gettime(CLOCK_MONOTONIC,0x7d3110b74850)
+ 14121 vt012-helperd RET   clock_gettime 0
+ 14121 vt012-helperd CALL  accept4(3,0x7d3110b74770,0x7d3110b74854,0x8000<SOCK_CLOEXEC>)
+ 14121 vt012-helperd RET   accept4 4
+ 14121 vt012-helperd CALL  getsockopt(4,SOL_SOCKET,SO_PEERCRED,0x7d3110b74818,0x7d3110b74824)
+ 14121 vt012-helperd RET   getsockopt 0
+ 14121 vt012-helperd CALL  open(0x7d3110b74610,0x10000<O_RDONLY|O_CLOEXEC>)
+ 14121 vt012-helperd NAMI  "/var/run/kulea/session"
+ 14121 vt012-helperd RET   open 5
+ 14121 vt012-helperd CALL  fstat(5,0x7d3110b74610)
+ 14121 vt012-helperd RET   fstat 0
+ 14121 vt012-helperd CALL  read(5,0x3c2f7c02ca0,0x13)
+ 14121 vt012-helperd RET   read 19/0x13
+ 14121 vt012-helperd CALL  read(5,0x7d3110b74510,0x20)
+ 14121 vt012-helperd RET   read 0
+ 14121 vt012-helperd CALL  close(5)
+ 14121 vt012-helperd RET   close 0
+ 14121 vt012-helperd CALL  __pledge_open(0x3c32efc634e,0x10000<O_RDONLY|O_CLOEXEC>)
+ 14121 vt012-helperd NAMI  "/etc/pwd.db"
+ 14121 vt012-helperd RET   __pledge_open 5
+ 14121 vt012-helperd CALL  fstat(5,0x7d3110b74620)
+ 14121 vt012-helperd RET   fstat 0
+ 14121 vt012-helperd CALL  read(5,0x3c2f7be4c00,0x104)
+ 14121 vt012-helperd RET   read 260/0x104
+ 14121 vt012-helperd CALL  pread(5,0x3c2f7be1000,0x1000,0x1000)
+ 14121 vt012-helperd RET   pread 4096/0x1000
+ 14121 vt012-helperd CALL  pread(5,0x3c2f7bd0000,0x1000,0x5000)
+ 14121 vt012-helperd RET   pread 4096/0x1000
+ 14121 vt012-helperd CALL  pread(5,0x3c2f7bec000,0x1000,0x7000)
+ 14121 vt012-helperd RET   pread 4096/0x1000
+ 14121 vt012-helperd CALL  close(5)
+ 14121 vt012-helperd RET   close 0
+ 14121 vt012-helperd CALL  ioctl(4,FIONBIO,0x7d3110b74864)
+ 14121 vt012-helperd RET   ioctl 0
+ 14121 vt012-helperd CALL  socketpair(AF_UNIX,0x8001<SOCK_STREAM|SOCK_CLOEXEC>,0,0x7d3110b74828)
+ 14121 vt012-helperd RET   socketpair 0
+ 14121 vt012-helperd CALL  ioctl(5,FIONBIO,0x7d3110b74864)
+ 14121 vt012-helperd RET   ioctl 0
+ 14121 vt012-helperd CALL  open(0x3c0ce8aca41,0x10001<O_WRONLY|O_CLOEXEC>)
+ 14121 vt012-helperd NAMI  "/dev/null"
+ 14121 vt012-helperd RET   open 7
+ 14121 vt012-helperd CALL  pipe2(0x7d3110b74628,0x10000<O_CLOEXEC>)
+ 14121 vt012-helperd RET   pipe2 0
+ 14121 vt012-helperd CALL  fork()
+ 14121 vt012-helperd RET   fork 17034/0x428a
+ 14121 vt012-helperd CALL  close(9)
+ 14121 vt012-helperd RET   close 0
+ 14121 vt012-helperd CALL  read(8,0x7d3110b746d0,0x8)
+ 14121 vt012-helperd RET   read 0
+ 14121 vt012-helperd CALL  close(8)
+ 14121 vt012-helperd RET   close 0
+ 14121 vt012-helperd CALL  close(7)
+ 14121 vt012-helperd RET   close 0
+ 14121 vt012-helperd CALL  close(4)
+ 14121 vt012-helperd RET   close 0
+ 14121 vt012-helperd CALL  close(6)
+ 14121 vt012-helperd RET   close 0
+ 14121 vt012-helperd CALL  clock_gettime(CLOCK_MONOTONIC,0x7d3110b74850)
+ 14121 vt012-helperd RET   clock_gettime 0
+ 14121 vt012-helperd CALL  clock_gettime(CLOCK_MONOTONIC,0x7d3110b74850)
+ 14121 vt012-helperd RET   clock_gettime 0
+ 14121 vt012-helperd CALL  poll(0x3c2f7bd8100,2,30000)
+ 14121 vt012-helperd RET   poll 1
+ 14121 vt012-helperd CALL  recvfrom(5,0x3c2f7be5a00,0x425,0,0,0)
+ 14121 vt012-helperd RET   recvfrom 1061/0x425
+ 14121 vt012-helperd CALL  open(0x7d3110b74610,0x10000<O_RDONLY|O_CLOEXEC>)
+ 14121 vt012-helperd NAMI  "/var/run/kulea/session"
+ 14121 vt012-helperd RET   open 4
+ 14121 vt012-helperd CALL  fstat(4,0x7d3110b74610)
+ 14121 vt012-helperd RET   fstat 0
+ 14121 vt012-helperd CALL  read(4,0x3c2f7bfdac0,0x13)
+ 14121 vt012-helperd RET   read 19/0x13
+ 14121 vt012-helperd CALL  read(4,0x7d3110b74510,0x20)
+ 14121 vt012-helperd RET   read 0
+ 14121 vt012-helperd CALL  close(4)
+ 14121 vt012-helperd RET   close 0
+ 14121 vt012-helperd CALL  clock_gettime(CLOCK_REALTIME,0x7d3110b74770)
+ 14121 vt012-helperd RET   clock_gettime 0
+ 14121 vt012-helperd CALL  clock_gettime(CLOCK_MONOTONIC,0x7d3110b74780)
+ 14121 vt012-helperd RET   clock_gettime 0
+ 14121 vt012-helperd CALL  clock_gettime(CLOCK_MONOTONIC,0x7d3110b74850)
+ 14121 vt012-helperd RET   clock_gettime 0
+ 14121 vt012-helperd CALL  __pledge_open(0x3c32efc5ecf,0x10000<O_RDONLY|O_CLOEXEC>)
+ 14121 vt012-helperd NAMI  "/etc/group"
+ 14121 vt012-helperd RET   __pledge_open 4
+ 14121 vt012-helperd CALL  fcntl(4,F_GETFL)
+ 14121 vt012-helperd RET   fcntl 0
+ 14121 vt012-helperd CALL  fstat(4,0x7d3110b744c0)
+ 14121 vt012-helperd RET   fstat 0
+ 14121 vt012-helperd CALL  read(4,0x3c30a66b000,0x4000)
+ 14121 vt012-helperd RET   read 1400/0x578
+ 14121 vt012-helperd CALL  lseek(4,0xfffffffffffffaa3,SEEK_CUR)
+ 14121 vt012-helperd RET   lseek 27/0x1b
+ 14121 vt012-helperd CALL  close(4)
+ 14121 vt012-helperd RET   close 0
+ 14121 vt012-helperd CALL  open(0x3c0ce8aca41,0x10000<O_RDONLY|O_CLOEXEC>)
+ 14121 vt012-helperd NAMI  "/dev/null"
+ 14121 vt012-helperd RET   open 4
+ 14121 vt012-helperd CALL  open(0x3c0ce8aca41,0x10001<O_WRONLY|O_CLOEXEC>)
+ 14121 vt012-helperd NAMI  "/dev/null"
+ 14121 vt012-helperd RET   open 6
+ 14121 vt012-helperd CALL  open(0x3c0ce8aca41,0x10001<O_WRONLY|O_CLOEXEC>)
+ 14121 vt012-helperd NAMI  "/dev/null"
+ 14121 vt012-helperd RET   open 7
+ 14121 vt012-helperd CALL  pipe2(0x7d3110b74388,0x10000<O_CLOEXEC>)
+ 14121 vt012-helperd RET   pipe2 0
+ 14121 vt012-helperd CALL  fork()
+ 14121 vt012-helperd RET   fork 98114/0x17f42
+ 14121 vt012-helperd CALL  close(9)
+ 14121 vt012-helperd RET   close 0
+ 14121 vt012-helperd CALL  read(8,0x7d3110b74430,0x8)
+ 14121 vt012-helperd RET   read 0
+ 14121 vt012-helperd CALL  close(8)
+ 14121 vt012-helperd RET   close 0
+ 14121 vt012-helperd CALL  close(4)
+ 14121 vt012-helperd RET   close 0
+ 14121 vt012-helperd CALL  close(6)
+ 14121 vt012-helperd RET   close 0
+ 14121 vt012-helperd CALL  close(7)
+ 14121 vt012-helperd RET   close 0
+ 14121 vt012-helperd CALL  wait4(98114,0x7d3110b74464,0<>,0)
+ 14121 vt012-helperd RET   wait4 98114/0x17f42
+ 14121 vt012-helperd CALL  open(0x3c0ce8aca41,0x10000<O_RDONLY|O_CLOEXEC>)
+ 14121 vt012-helperd NAMI  "/dev/null"
+ 14121 vt012-helperd RET   open 4
+ 14121 vt012-helperd CALL  open(0x3c0ce8aca41,0x10001<O_WRONLY|O_CLOEXEC>)
+ 14121 vt012-helperd NAMI  "/dev/null"
+ 14121 vt012-helperd RET   open 6
+ 14121 vt012-helperd CALL  open(0x3c0ce8aca41,0x10001<O_WRONLY|O_CLOEXEC>)
+ 14121 vt012-helperd NAMI  "/dev/null"
+ 14121 vt012-helperd RET   open 7
+ 14121 vt012-helperd CALL  pipe2(0x7d3110b74388,0x10000<O_CLOEXEC>)
+ 14121 vt012-helperd RET   pipe2 0
+ 14121 vt012-helperd CALL  fork()
+ 14121 vt012-helperd RET   fork 10382/0x288e
+ 14121 vt012-helperd CALL  close(9)
+ 14121 vt012-helperd RET   close 0
+ 14121 vt012-helperd CALL  read(8,0x7d3110b74430,0x8)
+ 14121 vt012-helperd RET   read 0
+ 14121 vt012-helperd CALL  close(8)
+ 14121 vt012-helperd RET   close 0
+ 14121 vt012-helperd CALL  close(4)
+ 14121 vt012-helperd RET   close 0
+ 14121 vt012-helperd CALL  close(6)
+ 14121 vt012-helperd RET   close 0
+ 14121 vt012-helperd CALL  close(7)
+ 14121 vt012-helperd RET   close 0
+ 14121 vt012-helperd CALL  wait4(10382,0x7d3110b74464,0<>,0)
+ 14121 vt012-helperd RET   wait4 10382/0x288e
+ 14121 vt012-helperd CALL  open(0x3c0ce8aca41,0x10000<O_RDONLY|O_CLOEXEC>)
+ 14121 vt012-helperd NAMI  "/dev/null"
+ 14121 vt012-helperd RET   open 4
+ 14121 vt012-helperd CALL  open(0x3c0ce8aca41,0x10001<O_WRONLY|O_CLOEXEC>)
+ 14121 vt012-helperd NAMI  "/dev/null"
+ 14121 vt012-helperd RET   open 6
+ 14121 vt012-helperd CALL  open(0x3c0ce8aca41,0x10001<O_WRONLY|O_CLOEXEC>)
+ 14121 vt012-helperd NAMI  "/dev/null"
+ 14121 vt012-helperd RET   open 7
+ 14121 vt012-helperd CALL  pipe2(0x7d3110b74388,0x10000<O_CLOEXEC>)
+ 14121 vt012-helperd RET   pipe2 0
+ 14121 vt012-helperd CALL  fork()
+ 14121 vt012-helperd RET   fork 14140/0x373c
+ 14121 vt012-helperd CALL  close(9)
+ 14121 vt012-helperd RET   close 0
+ 14121 vt012-helperd CALL  read(8,0x7d3110b74430,0x8)
+ 14121 vt012-helperd RET   read 0
+ 14121 vt012-helperd CALL  close(8)
+ 14121 vt012-helperd RET   close 0
+ 14121 vt012-helperd CALL  close(4)
+ 14121 vt012-helperd RET   close 0
+ 14121 vt012-helperd CALL  close(6)
+ 14121 vt012-helperd RET   close 0
+ 14121 vt012-helperd CALL  close(7)
+ 14121 vt012-helperd RET   close 0
+ 14121 vt012-helperd CALL  wait4(14140,0x7d3110b74464,0<>,0)
+ 14121 vt012-helperd RET   wait4 14140/0x373c
+ 14121 vt012-helperd CALL  open(0x3c0ce8aca41,0x10000<O_RDONLY|O_CLOEXEC>)
+ 14121 vt012-helperd NAMI  "/dev/null"
+ 14121 vt012-helperd RET   open 4
+ 14121 vt012-helperd CALL  open(0x3c0ce8aca41,0x10001<O_WRONLY|O_CLOEXEC>)
+ 14121 vt012-helperd NAMI  "/dev/null"
+ 14121 vt012-helperd RET   open 6
+ 14121 vt012-helperd CALL  open(0x3c0ce8aca41,0x10001<O_WRONLY|O_CLOEXEC>)
+ 14121 vt012-helperd NAMI  "/dev/null"
+ 14121 vt012-helperd RET   open 7
+ 14121 vt012-helperd CALL  pipe2(0x7d3110b74388,0x10000<O_CLOEXEC>)
+ 14121 vt012-helperd RET   pipe2 0
+ 14121 vt012-helperd CALL  fork()
+ 14121 vt012-helperd RET   fork 47965/0xbb5d
+ 14121 vt012-helperd CALL  close(9)
+ 14121 vt012-helperd RET   close 0
+ 14121 vt012-helperd CALL  read(8,0x7d3110b74430,0x8)
+ 14121 vt012-helperd RET   read 0
+ 14121 vt012-helperd CALL  close(8)
+ 14121 vt012-helperd RET   close 0
+ 14121 vt012-helperd CALL  close(4)
+ 14121 vt012-helperd RET   close 0
+ 14121 vt012-helperd CALL  close(6)
+ 14121 vt012-helperd RET   close 0
+ 14121 vt012-helperd CALL  close(7)
+ 14121 vt012-helperd RET   close 0
+ 14121 vt012-helperd CALL  wait4(47965,0x7d3110b74464,0<>,0)
+ 14121 vt012-helperd RET   wait4 47965/0xbb5d
+ 14121 vt012-helperd CALL  clock_gettime(CLOCK_REALTIME,0x7d3110b74690)
+ 14121 vt012-helperd RET   clock_gettime 0
+ 14121 vt012-helperd CALL  getpid()
+ 14121 vt012-helperd RET   getpid 14121/0x3729
+ 14121 vt012-helperd CALL  sendsyslog(0x7d3110b72010,129,0<>)
+ 14121 vt012-helperd RET   sendsyslog 0
+ 14121 vt012-helperd CALL  clock_gettime(CLOCK_MONOTONIC,0x7d3110b747b0)
+ 14121 vt012-helperd RET   clock_gettime 0
+ 14121 vt012-helperd CALL  sendto(5,0x7d3110b747ea,0x26,0x400<MSG_NOSIGNAL>,0,0)
+ 14121 vt012-helperd RET   sendto 38/0x26
+ 14121 vt012-helperd CALL  clock_gettime(CLOCK_MONOTONIC,0x7d3110b74850)
+ 14121 vt012-helperd RET   clock_gettime 0
+ 14121 vt012-helperd CALL  clock_gettime(CLOCK_MONOTONIC,0x7d3110b74850)
+ 14121 vt012-helperd RET   clock_gettime 0
+ 14121 vt012-helperd CALL  poll(0x3c2f7bc7f70,2,30000)
+ 14121 vt012-helperd RET   poll 1
+ 14121 vt012-helperd CALL  recvfrom(5,0x3c2f7be5a00,0x425,0,0,0)
+ 14121 vt012-helperd RET   recvfrom 0
+ 14121 vt012-helperd CALL  close(5)
+ 14121 vt012-helperd RET   close 0
+ 14121 vt012-helperd CALL  wait4(17034,0x7d3110b74668,0x1<WNOHANG>,0)
+ 14121 vt012-helperd RET   wait4 0
+ 14121 vt012-helperd CALL  clock_gettime(CLOCK_MONOTONIC,0x7d3110b74850)
+ 14121 vt012-helperd RET   clock_gettime 0
+ 14121 vt012-helperd CALL  wait4(17034,0x7d3110b747e8,0x1<WNOHANG>,0)
+ 14121 vt012-helperd RET   wait4 0
+ 14121 vt012-helperd CALL  clock_gettime(CLOCK_MONOTONIC,0x7d3110b74850)
+ 14121 vt012-helperd RET   clock_gettime 0
+ 14121 vt012-helperd CALL  poll(0x3c2f7bd8a90,1,101)
+ 14121 vt012-helperd RET   poll 1
+ 14121 vt012-helperd CALL  clock_gettime(CLOCK_MONOTONIC,0x7d3110b74850)
+ 14121 vt012-helperd RET   clock_gettime 0
+ 14121 vt012-helperd CALL  accept4(3,0x7d3110b74770,0x7d3110b74854,0x8000<SOCK_CLOEXEC>)
+ 14121 vt012-helperd RET   accept4 4
+ 14121 vt012-helperd CALL  getsockopt(4,SOL_SOCKET,SO_PEERCRED,0x7d3110b74818,0x7d3110b74824)
+ 14121 vt012-helperd RET   getsockopt 0
+ 14121 vt012-helperd CALL  open(0x7d3110b74610,0x10000<O_RDONLY|O_CLOEXEC>)
+ 14121 vt012-helperd NAMI  "/var/run/kulea/session"
+ 14121 vt012-helperd RET   open 5
+ 14121 vt012-helperd CALL  fstat(5,0x7d3110b74610)
+ 14121 vt012-helperd RET   fstat 0
+ 14121 vt012-helperd CALL  read(5,0x3c2f7bea6c0,0x13)
+ 14121 vt012-helperd RET   read 19/0x13
+ 14121 vt012-helperd CALL  read(5,0x7d3110b74510,0x20)
+ 14121 vt012-helperd RET   read 0
+ 14121 vt012-helperd CALL  close(5)
+ 14121 vt012-helperd RET   close 0
+ 14121 vt012-helperd CALL  __pledge_open(0x3c32efc634e,0x10000<O_RDONLY|O_CLOEXEC>)
+ 14121 vt012-helperd NAMI  "/etc/pwd.db"
+ 14121 vt012-helperd RET   __pledge_open 5
+ 14121 vt012-helperd CALL  fstat(5,0x7d3110b74620)
+ 14121 vt012-helperd RET   fstat 0
+ 14121 vt012-helperd CALL  read(5,0x3c2f7bde600,0x104)
+ 14121 vt012-helperd RET   read 260/0x104
+ 14121 vt012-helperd CALL  pread(5,0x3c2f7be3000,0x1000,0x1000)
+ 14121 vt012-helperd RET   pread 4096/0x1000
+ 14121 vt012-helperd CALL  pread(5,0x3c2f7bd4000,0x1000,0x5000)
+ 14121 vt012-helperd RET   pread 4096/0x1000
+ 14121 vt012-helperd CALL  pread(5,0x3c2f7be4000,0x1000,0x7000)
+ 14121 vt012-helperd RET   pread 4096/0x1000
+ 14121 vt012-helperd CALL  close(5)
+ 14121 vt012-helperd RET   close 0
+ 14121 vt012-helperd CALL  ioctl(4,FIONBIO,0x7d3110b74864)
+ 14121 vt012-helperd RET   ioctl 0
+ 14121 vt012-helperd CALL  socketpair(AF_UNIX,0x8001<SOCK_STREAM|SOCK_CLOEXEC>,0,0x7d3110b74828)
+ 14121 vt012-helperd RET   socketpair 0
+ 14121 vt012-helperd CALL  ioctl(5,FIONBIO,0x7d3110b74864)
+ 14121 vt012-helperd RET   ioctl 0
+ 14121 vt012-helperd CALL  open(0x3c0ce8aca41,0x10001<O_WRONLY|O_CLOEXEC>)
+ 14121 vt012-helperd NAMI  "/dev/null"
+ 14121 vt012-helperd RET   open 7
+ 14121 vt012-helperd CALL  pipe2(0x7d3110b74628,0x10000<O_CLOEXEC>)
+ 14121 vt012-helperd RET   pipe2 0
+ 14121 vt012-helperd CALL  fork()
+ 14121 vt012-helperd RET   fork 32833/0x8041
+ 14121 vt012-helperd CALL  close(9)
+ 14121 vt012-helperd RET   close 0
+ 14121 vt012-helperd CALL  read(8,0x7d3110b746d0,0x8)
+ 14121 vt012-helperd RET   read 0
+ 14121 vt012-helperd CALL  close(8)
+ 14121 vt012-helperd RET   close 0
+ 14121 vt012-helperd CALL  close(7)
+ 14121 vt012-helperd RET   close 0
+ 14121 vt012-helperd CALL  close(4)
+ 14121 vt012-helperd RET   close 0
+ 14121 vt012-helperd CALL  close(6)
+ 14121 vt012-helperd RET   close 0
+ 14121 vt012-helperd CALL  clock_gettime(CLOCK_MONOTONIC,0x7d3110b74850)
+ 14121 vt012-helperd RET   clock_gettime 0
+ 14121 vt012-helperd CALL  wait4(17034,0x7d3110b747e8,0x1<WNOHANG>,0)
+ 14121 vt012-helperd RET   wait4 17034/0x428a
+ 14121 vt012-helperd CALL  clock_gettime(CLOCK_MONOTONIC,0x7d3110b74850)
+ 14121 vt012-helperd RET   clock_gettime 0
+ 14121 vt012-helperd CALL  poll(0x3c2f7bcd480,2,30000)
+ 14121 vt012-helperd RET   poll 1
+ 14121 vt012-helperd CALL  recvfrom(5,0x3c2f7bfe000,0x425,0,0,0)
+ 14121 vt012-helperd RET   recvfrom 1061/0x425
+ 14121 vt012-helperd CALL  open(0x7d3110b74610,0x10000<O_RDONLY|O_CLOEXEC>)
+ 14121 vt012-helperd NAMI  "/var/run/kulea/session"
+ 14121 vt012-helperd RET   open 4
+ 14121 vt012-helperd CALL  fstat(4,0x7d3110b74610)
+ 14121 vt012-helperd RET   fstat 0
+ 14121 vt012-helperd CALL  read(4,0x3c2f7bea660,0x13)
+ 14121 vt012-helperd RET   read 19/0x13
+ 14121 vt012-helperd CALL  read(4,0x7d3110b74510,0x20)
+ 14121 vt012-helperd RET   read 0
+ 14121 vt012-helperd CALL  close(4)
+ 14121 vt012-helperd RET   close 0
+ 14121 vt012-helperd CALL  clock_gettime(CLOCK_REALTIME,0x7d3110b74770)
+ 14121 vt012-helperd RET   clock_gettime 0
+ 14121 vt012-helperd CALL  clock_gettime(CLOCK_MONOTONIC,0x7d3110b74780)
+ 14121 vt012-helperd RET   clock_gettime 0
+ 14121 vt012-helperd CALL  clock_gettime(CLOCK_MONOTONIC,0x7d3110b74850)
+ 14121 vt012-helperd RET   clock_gettime 0
+ 14121 vt012-helperd CALL  __pledge_open(0x3c32efc5ecf,0x10000<O_RDONLY|O_CLOEXEC>)
+ 14121 vt012-helperd NAMI  "/etc/group"
+ 14121 vt012-helperd RET   __pledge_open 4
+ 14121 vt012-helperd CALL  fcntl(4,F_GETFL)
+ 14121 vt012-helperd RET   fcntl 0
+ 14121 vt012-helperd CALL  fstat(4,0x7d3110b744c0)
+ 14121 vt012-helperd RET   fstat 0
+ 14121 vt012-helperd CALL  read(4,0x3c30a66b000,0x4000)
+ 14121 vt012-helperd RET   read 1400/0x578
+ 14121 vt012-helperd CALL  lseek(4,0xfffffffffffffaa3,SEEK_CUR)
+ 14121 vt012-helperd RET   lseek 27/0x1b
+ 14121 vt012-helperd CALL  close(4)
+ 14121 vt012-helperd RET   close 0
+ 14121 vt012-helperd CALL  clock_gettime(CLOCK_MONOTONIC,0x7d3110b74850)
+ 14121 vt012-helperd RET   clock_gettime 0
+ 14121 vt012-helperd CALL  sendto(5,0x7d3110b74a10,0x26,0x400<MSG_NOSIGNAL>,0,0)
+ 14121 vt012-helperd RET   sendto 38/0x26
+ 14121 vt012-helperd CALL  clock_gettime(CLOCK_MONOTONIC,0x7d3110b74850)
+ 14121 vt012-helperd RET   clock_gettime 0
+ 14121 vt012-helperd CALL  clock_gettime(CLOCK_MONOTONIC,0x7d3110b74850)
+ 14121 vt012-helperd RET   clock_gettime 0
+ 14121 vt012-helperd CALL  poll(0x3c2f7bd8dd0,2,120000)
+ 14121 vt012-helperd RET   poll 1
+ 14121 vt012-helperd CALL  recvfrom(5,0x3c2f7bfe000,0x425,0,0,0)
+ 14121 vt012-helperd RET   recvfrom 1061/0x425
+ 14121 vt012-helperd CALL  open(0x7d3110b74610,0x10000<O_RDONLY|O_CLOEXEC>)
+ 14121 vt012-helperd NAMI  "/var/run/kulea/session"
+ 14121 vt012-helperd RET   open 4
+ 14121 vt012-helperd CALL  fstat(4,0x7d3110b74610)
+ 14121 vt012-helperd RET   fstat 0
+ 14121 vt012-helperd CALL  read(4,0x3c2f7c02220,0x13)
+ 14121 vt012-helperd RET   read 19/0x13
+ 14121 vt012-helperd CALL  read(4,0x7d3110b74510,0x20)
+ 14121 vt012-helperd RET   read 0
+ 14121 vt012-helperd CALL  close(4)
+ 14121 vt012-helperd RET   close 0
+ 14121 vt012-helperd CALL  clock_gettime(CLOCK_REALTIME,0x7d3110b74770)
+ 14121 vt012-helperd RET   clock_gettime 0
+ 14121 vt012-helperd CALL  clock_gettime(CLOCK_MONOTONIC,0x7d3110b74780)
+ 14121 vt012-helperd RET   clock_gettime 0
+ 14121 vt012-helperd CALL  clock_gettime(CLOCK_MONOTONIC,0x7d3110b74850)
+ 14121 vt012-helperd RET   clock_gettime 0
+ 14121 vt012-helperd CALL  __pledge_open(0x3c32efc634e,0x10000<O_RDONLY|O_CLOEXEC>)
+ 14121 vt012-helperd NAMI  "/etc/pwd.db"
+ 14121 vt012-helperd RET   __pledge_open 4
+ 14121 vt012-helperd CALL  fstat(4,0x7d3110b74080)
+ 14121 vt012-helperd RET   fstat 0
+ 14121 vt012-helperd CALL  read(4,0x3c2f7bf9900,0x104)
+ 14121 vt012-helperd RET   read 260/0x104
+ 14121 vt012-helperd CALL  pread(4,0x3c2f7bec000,0x1000,0x1000)
+ 14121 vt012-helperd RET   pread 4096/0x1000
+ 14121 vt012-helperd CALL  pread(4,0x3c2f7bf3000,0x1000,0x5000)
+ 14121 vt012-helperd RET   pread 4096/0x1000
+ 14121 vt012-helperd CALL  close(4)
+ 14121 vt012-helperd RET   close 0
+ 14121 vt012-helperd CALL  open(0x7d3110b73540,0x10000<O_RDONLY|O_CLOEXEC>)
+ 14121 vt012-helperd NAMI  "/etc/login.conf.d/staff.db"
+ 14121 vt012-helperd RET   open -1 errno 2 No such file or directory
+ 14121 vt012-helperd CALL  open(0x7d3110b73e10,0x10000<O_RDONLY|O_CLOEXEC>)
+ 14121 vt012-helperd NAMI  "/etc/login.conf.d/staff"
+ 14121 vt012-helperd RET   open -1 errno 2 No such file or directory
+ 14121 vt012-helperd CALL  open(0x7d3110b73540,0x10000<O_RDONLY|O_CLOEXEC>)
+ 14121 vt012-helperd NAMI  "/etc/login.conf.db"
+ 14121 vt012-helperd RET   open -1 errno 2 No such file or directory
+ 14121 vt012-helperd CALL  open(0x3c32efc36e9,0x10000<O_RDONLY|O_CLOEXEC>)
+ 14121 vt012-helperd NAMI  "/etc/login.conf"
+ 14121 vt012-helperd RET   open 4
+ 14121 vt012-helperd CALL  fstat(4,0x7d3110b73400)
+ 14121 vt012-helperd RET   fstat 0
+ 14121 vt012-helperd CALL  read(4,0x3c30a66b000,0x4000)
+ 14121 vt012-helperd RET   read 2819/0xb03
+ 14121 vt012-helperd CALL  read(4,0x3c30a66b000,0x4000)
+ 14121 vt012-helperd RET   read 0
+ 14121 vt012-helperd CALL  lseek(4,0,SEEK_SET)
+ 14121 vt012-helperd RET   lseek 0
+ 14121 vt012-helperd CALL  read(4,0x3c30a66b000,0x4000)
+ 14121 vt012-helperd RET   read 2819/0xb03
+ 14121 vt012-helperd CALL  lseek(4,0x400,SEEK_SET)
+ 14121 vt012-helperd RET   lseek 1024/0x400
+ 14121 vt012-helperd CALL  close(4)
+ 14121 vt012-helperd RET   close 0
+ 14121 vt012-helperd CALL  socketpair(AF_UNIX,0x1<SOCK_STREAM>,0,0x7d3110b73d00)
+ 14121 vt012-helperd RET   socketpair 0
+ 14121 vt012-helperd CALL  fork()
+ 14121 vt012-helperd RET   fork 65116/0xfe5c
+ 14121 vt012-helperd CALL  close(6)
+ 14121 vt012-helperd RET   close 0
+ 14121 vt012-helperd CALL  write(4,0x3c2f7bfa778,0x1)
+ 14121 vt012-helperd RET   write 1
+ 14121 vt012-helperd CALL  write(4,0x3c2f7c00168,0xe)
+ 14121 vt012-helperd RET   write 14/0xe
+ 14121 vt012-helperd CALL  read(4,0x3c32500b068,0x2000)
+ 14121 vt012-helperd RET   read 10/0xa
+ 14121 vt012-helperd CALL  read(4,0x3c32500b072,0x1ff6)
+ 14121 vt012-helperd RET   read 0
+ 14121 vt012-helperd CALL  close(4)
+ 14121 vt012-helperd RET   close 0
+ 14121 vt012-helperd CALL  wait4(65116,0x7d3110b73cb0,0<>,0)
+ 14121 vt012-helperd RET   wait4 65116/0xfe5c
+ 14121 vt012-helperd CALL  __pledge_open(0x3c32efc5ecf,0x10000<O_RDONLY|O_CLOEXEC>)
+ 14121 vt012-helperd NAMI  "/etc/group"
+ 14121 vt012-helperd RET   __pledge_open 4
+ 14121 vt012-helperd CALL  fcntl(4,F_GETFL)
+ 14121 vt012-helperd RET   fcntl 0
+ 14121 vt012-helperd CALL  fstat(4,0x7d3110b744c0)
+ 14121 vt012-helperd RET   fstat 0
+ 14121 vt012-helperd CALL  read(4,0x3c30a66b000,0x4000)
+ 14121 vt012-helperd RET   read 1400/0x578
+ 14121 vt012-helperd CALL  lseek(4,0xfffffffffffffaa3,SEEK_CUR)
+ 14121 vt012-helperd RET   lseek 27/0x1b
+ 14121 vt012-helperd CALL  close(4)
+ 14121 vt012-helperd RET   close 0
+ 14121 vt012-helperd CALL  __pledge_open(0x3c32efc634e,0x10000<O_RDONLY|O_CLOEXEC>)
+ 14121 vt012-helperd NAMI  "/etc/pwd.db"
+ 14121 vt012-helperd RET   __pledge_open 4
+ 14121 vt012-helperd CALL  fstat(4,0x7d3110b74350)
+ 14121 vt012-helperd RET   fstat 0
+ 14121 vt012-helperd CALL  read(4,0x3c2f7bc8c00,0x104)
+ 14121 vt012-helperd RET   read 260/0x104
+ 14121 vt012-helperd CALL  pread(4,0x3c2f7bd4000,0x1000,0x1000)
+ 14121 vt012-helperd RET   pread 4096/0x1000
+ 14121 vt012-helperd CALL  pread(4,0x3c2f7bdc000,0x1000,0x5000)
+ 14121 vt012-helperd RET   pread 4096/0x1000
+ 14121 vt012-helperd CALL  pread(4,0x3c2f7bdd000,0x1000,0x6000)
+ 14121 vt012-helperd RET   pread 4096/0x1000
+ 14121 vt012-helperd CALL  close(4)
+ 14121 vt012-helperd RET   close 0
+ 14121 vt012-helperd CALL  open(0x7d3110b74430,0x10000<O_RDONLY|O_CLOEXEC>)
+ 14121 vt012-helperd NAMI  "/usr/local/share/vt012/xenodm-config"
+ 14121 vt012-helperd RET   open 4
+ 14121 vt012-helperd CALL  fstat(4,0x7d3110b74430)
+ 14121 vt012-helperd RET   fstat 0
+ 14121 vt012-helperd CALL  read(4,0x3c2f7bcea00,0x452)
+ 14121 vt012-helperd RET   read 1106/0x452
+ 14121 vt012-helperd CALL  read(4,0x7d3110b74330,0x20)
+ 14121 vt012-helperd RET   read 0
+ 14121 vt012-helperd CALL  close(4)
+ 14121 vt012-helperd RET   close 0
+ 14121 vt012-helperd CALL  open(0x7d3110b74430,0x10000<O_RDONLY|O_CLOEXEC>)
+ 14121 vt012-helperd NAMI  "/etc/kulea/xenodm/xenodm-config"
+ 14121 vt012-helperd RET   open 4
+ 14121 vt012-helperd CALL  fstat(4,0x7d3110b74430)
+ 14121 vt012-helperd RET   fstat 0
+ 14121 vt012-helperd CALL  read(4,0x3c2f7bf8500,0x452)
+ 14121 vt012-helperd RET   read 1106/0x452
+ 14121 vt012-helperd CALL  read(4,0x7d3110b74330,0x20)
+ 14121 vt012-helperd RET   read 0
+ 14121 vt012-helperd CALL  close(4)
+ 14121 vt012-helperd RET   close 0
+ 14121 vt012-helperd CALL  unlink(0x7d3110b74478)
+ 14121 vt012-helperd NAMI  "/etc/kulea/xenodm/xenodm-config.new"
+ 14121 vt012-helperd RET   unlink -1 errno 2 No such file or directory
+ 14121 vt012-helperd CALL  open(0x7d3110b74450,0x10a01<O_WRONLY|O_CREAT|O_EXCL|O_CLOEXEC>,0644<S_IRUSR|S_IWUSR|S_IRGRP|S_IROTH>)
+ 14121 vt012-helperd NAMI  "/etc/kulea/xenodm/xenodm-config.new"
+ 14121 vt012-helperd RET   open 4
+ 14121 vt012-helperd CALL  fchmod(4,0644<S_IRUSR|S_IWUSR|S_IRGRP|S_IROTH>)
+ 14121 vt012-helperd RET   fchmod 0
+ 14121 vt012-helperd CALL  write(4,0x3c2f7bd3750,0x476)
+ 14121 vt012-helperd RET   write 1142/0x476
+ 14121 vt012-helperd CALL  fsync(4)
+ 14121 vt012-helperd RET   fsync 0
+ 14121 vt012-helperd CALL  rename(0x7d3110b74430,0x7d3110b742b0)
+ 14121 vt012-helperd NAMI  "/etc/kulea/xenodm/xenodm-config.new"
+ 14121 vt012-helperd NAMI  "/etc/kulea/xenodm/xenodm-config"
+ 14121 vt012-helperd RET   rename 0
+ 14121 vt012-helperd CALL  close(4)
+ 14121 vt012-helperd RET   close 0
+ 14121 vt012-helperd CALL  open(0x7d3110b74430,0x10000<O_RDONLY|O_CLOEXEC>)
+ 14121 vt012-helperd NAMI  "/etc/kulea/xenodm/xenodm-config"
+ 14121 vt012-helperd RET   open 4
+ 14121 vt012-helperd CALL  fstat(4,0x7d3110b74430)
+ 14121 vt012-helperd RET   fstat 0
+ 14121 vt012-helperd CALL  read(4,0x3c2f7bf8a00,0x476)
+ 14121 vt012-helperd RET   read 1142/0x476
+ 14121 vt012-helperd CALL  read(4,0x7d3110b74330,0x20)
+ 14121 vt012-helperd RET   read 0
+ 14121 vt012-helperd CALL  close(4)
+ 14121 vt012-helperd RET   close 0
+ 14121 vt012-helperd CALL  clock_gettime(CLOCK_REALTIME,0x7d3110b74690)
+ 14121 vt012-helperd RET   clock_gettime 0
+ 14121 vt012-helperd CALL  getpid()
+ 14121 vt012-helperd RET   getpid 14121/0x3729
+ 14121 vt012-helperd CALL  sendsyslog(0x7d3110b72010,146,0<>)
+ 14121 vt012-helperd RET   sendsyslog 0
+ 14121 vt012-helperd CALL  clock_gettime(CLOCK_MONOTONIC,0x7d3110b747b0)
+ 14121 vt012-helperd RET   clock_gettime 0
+ 14121 vt012-helperd CALL  sendto(5,0x7d3110b747ea,0x26,0x400<MSG_NOSIGNAL>,0,0)
+ 14121 vt012-helperd RET   sendto 38/0x26
+ 14121 vt012-helperd CALL  clock_gettime(CLOCK_MONOTONIC,0x7d3110b74850)
+ 14121 vt012-helperd RET   clock_gettime 0
+ 14121 vt012-helperd CALL  clock_gettime(CLOCK_MONOTONIC,0x7d3110b74850)
+ 14121 vt012-helperd RET   clock_gettime 0
+ 14121 vt012-helperd CALL  poll(0x3c2f7be0fb0,2,30000)
+ 14121 vt012-helperd RET   poll 1
+ 14121 vt012-helperd CALL  recvfrom(5,0x3c2f7bfe000,0x425,0,0,0)
+ 14121 vt012-helperd RET   recvfrom 0
+ 14121 vt012-helperd CALL  close(5)
+ 14121 vt012-helperd RET   close 0
+ 14121 vt012-helperd CALL  wait4(32833,0x7d3110b74668,0x1<WNOHANG>,0)
+ 14121 vt012-helperd RET   wait4 0
+ 14121 vt012-helperd CALL  clock_gettime(CLOCK_MONOTONIC,0x7d3110b74850)
+ 14121 vt012-helperd RET   clock_gettime 0
+ 14121 vt012-helperd CALL  wait4(32833,0x7d3110b747e8,0x1<WNOHANG>,0)
+ 14121 vt012-helperd RET   wait4 32833/0x8041
+ 14121 vt012-helperd CALL  clock_gettime(CLOCK_MONOTONIC,0x7d3110b74850)
+ 14121 vt012-helperd RET   clock_gettime 0
+ 14121 vt012-helperd CALL  poll(0x3c2f7bc72f0,1,INFTIM)
+ 14121 vt012-helperd RET   poll 1
+ 14121 vt012-helperd CALL  clock_gettime(CLOCK_MONOTONIC,0x7d3110b74850)
+ 14121 vt012-helperd RET   clock_gettime 0
+ 14121 vt012-helperd CALL  accept4(3,0x7d3110b74770,0x7d3110b74854,0x8000<SOCK_CLOEXEC>)
+ 14121 vt012-helperd RET   accept4 4
+ 14121 vt012-helperd CALL  getsockopt(4,SOL_SOCKET,SO_PEERCRED,0x7d3110b74818,0x7d3110b74824)
+ 14121 vt012-helperd RET   getsockopt 0
+ 14121 vt012-helperd CALL  open(0x7d3110b74610,0x10000<O_RDONLY|O_CLOEXEC>)
+ 14121 vt012-helperd NAMI  "/var/run/kulea/session"
+ 14121 vt012-helperd RET   open 5
+ 14121 vt012-helperd CALL  fstat(5,0x7d3110b74610)
+ 14121 vt012-helperd RET   fstat 0
+ 14121 vt012-helperd CALL  read(5,0x3c2f7bfa8a0,0x13)
+ 14121 vt012-helperd RET   read 19/0x13
+ 14121 vt012-helperd CALL  read(5,0x7d3110b74510,0x20)
+ 14121 vt012-helperd RET   read 0
+ 14121 vt012-helperd CALL  close(5)
+ 14121 vt012-helperd RET   close 0
+ 14121 vt012-helperd CALL  __pledge_open(0x3c32efc634e,0x10000<O_RDONLY|O_CLOEXEC>)
+ 14121 vt012-helperd NAMI  "/etc/pwd.db"
+ 14121 vt012-helperd RET   __pledge_open 5
+ 14121 vt012-helperd CALL  fstat(5,0x7d3110b74620)
+ 14121 vt012-helperd RET   fstat 0
+ 14121 vt012-helperd CALL  read(5,0x3c2f7bf7000,0x104)
+ 14121 vt012-helperd RET   read 260/0x104
+ 14121 vt012-helperd CALL  pread(5,0x3c2f7bdc000,0x1000,0x1000)
+ 14121 vt012-helperd RET   pread 4096/0x1000
+ 14121 vt012-helperd CALL  pread(5,0x3c2f7be4000,0x1000,0x5000)
+ 14121 vt012-helperd RET   pread 4096/0x1000
+ 14121 vt012-helperd CALL  pread(5,0x3c2f7bd3000,0x1000,0x7000)
+ 14121 vt012-helperd RET   pread 4096/0x1000
+ 14121 vt012-helperd CALL  close(5)
+ 14121 vt012-helperd RET   close 0
+ 14121 vt012-helperd CALL  ioctl(4,FIONBIO,0x7d3110b74864)
+ 14121 vt012-helperd RET   ioctl 0
+ 14121 vt012-helperd CALL  socketpair(AF_UNIX,0x8001<SOCK_STREAM|SOCK_CLOEXEC>,0,0x7d3110b74828)
+ 14121 vt012-helperd RET   socketpair 0
+ 14121 vt012-helperd CALL  ioctl(5,FIONBIO,0x7d3110b74864)
+ 14121 vt012-helperd RET   ioctl 0
+ 14121 vt012-helperd CALL  open(0x3c0ce8aca41,0x10001<O_WRONLY|O_CLOEXEC>)
+ 14121 vt012-helperd NAMI  "/dev/null"
+ 14121 vt012-helperd RET   open 7
+ 14121 vt012-helperd CALL  pipe2(0x7d3110b74628,0x10000<O_CLOEXEC>)
+ 14121 vt012-helperd RET   pipe2 0
+ 14121 vt012-helperd CALL  fork()
+ 14121 vt012-helperd RET   fork 72311/0x11a77
+ 14121 vt012-helperd CALL  close(9)
+ 14121 vt012-helperd RET   close 0
+ 14121 vt012-helperd CALL  read(8,0x7d3110b746d0,0x8)
+ 14121 vt012-helperd RET   read 0
+ 14121 vt012-helperd CALL  close(8)
+ 14121 vt012-helperd RET   close 0
+ 14121 vt012-helperd CALL  close(7)
+ 14121 vt012-helperd RET   close 0
+ 14121 vt012-helperd CALL  close(4)
+ 14121 vt012-helperd RET   close 0
+ 14121 vt012-helperd CALL  close(6)
+ 14121 vt012-helperd RET   close 0
+ 14121 vt012-helperd CALL  clock_gettime(CLOCK_MONOTONIC,0x7d3110b74850)
+ 14121 vt012-helperd RET   clock_gettime 0
+ 14121 vt012-helperd CALL  clock_gettime(CLOCK_MONOTONIC,0x7d3110b74850)
+ 14121 vt012-helperd RET   clock_gettime 0
+ 14121 vt012-helperd CALL  poll(0x3c2f7bc7f90,2,30000)
+ 14121 vt012-helperd RET   poll 1
+ 14121 vt012-helperd CALL  recvfrom(5,0x3c2f7bea500,0x425,0,0,0)
+ 14121 vt012-helperd RET   recvfrom 1061/0x425
+ 14121 vt012-helperd CALL  open(0x7d3110b74610,0x10000<O_RDONLY|O_CLOEXEC>)
+ 14121 vt012-helperd NAMI  "/var/run/kulea/session"
+ 14121 vt012-helperd RET   open 4
+ 14121 vt012-helperd CALL  fstat(4,0x7d3110b74610)
+ 14121 vt012-helperd RET   fstat 0
+ 14121 vt012-helperd CALL  read(4,0x3c2f7bfae20,0x13)
+ 14121 vt012-helperd RET   read 19/0x13
+ 14121 vt012-helperd CALL  read(4,0x7d3110b74510,0x20)
+ 14121 vt012-helperd RET   read 0
+ 14121 vt012-helperd CALL  close(4)
+ 14121 vt012-helperd RET   close 0
+ 14121 vt012-helperd CALL  clock_gettime(CLOCK_REALTIME,0x7d3110b74770)
+ 14121 vt012-helperd RET   clock_gettime 0
+ 14121 vt012-helperd CALL  clock_gettime(CLOCK_MONOTONIC,0x7d3110b74780)
+ 14121 vt012-helperd RET   clock_gettime 0
+ 14121 vt012-helperd CALL  clock_gettime(CLOCK_MONOTONIC,0x7d3110b74850)
+ 14121 vt012-helperd RET   clock_gettime 0
+ 14121 vt012-helperd CALL  open(0x3c0ce8aca41,0x10000<O_RDONLY|O_CLOEXEC>)
+ 14121 vt012-helperd NAMI  "/dev/null"
+ 14121 vt012-helperd RET   open 4
+ 14121 vt012-helperd CALL  open(0x3c0ce8aca41,0x10001<O_WRONLY|O_CLOEXEC>)
+ 14121 vt012-helperd NAMI  "/dev/null"
+ 14121 vt012-helperd RET   open 6
+ 14121 vt012-helperd CALL  open(0x3c0ce8aca41,0x10001<O_WRONLY|O_CLOEXEC>)
+ 14121 vt012-helperd NAMI  "/dev/null"
+ 14121 vt012-helperd RET   open 7
+ 14121 vt012-helperd CALL  pipe2(0x7d3110b74388,0x10000<O_CLOEXEC>)
+ 14121 vt012-helperd RET   pipe2 0
+ 14121 vt012-helperd CALL  fork()
+ 14121 vt012-helperd RET   fork 28069/0x6da5
+ 14121 vt012-helperd CALL  close(9)
+ 14121 vt012-helperd RET   close 0
+ 14121 vt012-helperd CALL  read(8,0x7d3110b74430,0x8)
+ 14121 vt012-helperd RET   read 0
+ 14121 vt012-helperd CALL  close(8)
+ 14121 vt012-helperd RET   close 0
+ 14121 vt012-helperd CALL  close(4)
+ 14121 vt012-helperd RET   close 0
+ 14121 vt012-helperd CALL  close(6)
+ 14121 vt012-helperd RET   close 0
+ 14121 vt012-helperd CALL  close(7)
+ 14121 vt012-helperd RET   close 0
+ 14121 vt012-helperd CALL  wait4(28069,0x7d3110b74464,0<>,0)
+ 14121 vt012-helperd RET   wait4 28069/0x6da5
+ 14121 vt012-helperd CALL  clock_gettime(CLOCK_REALTIME,0x7d3110b74690)
+ 14121 vt012-helperd RET   clock_gettime 0
+ 14121 vt012-helperd CALL  getpid()
+ 14121 vt012-helperd RET   getpid 14121/0x3729
+ 14121 vt012-helperd CALL  sendsyslog(0x7d3110b72010,142,0<>)
+ 14121 vt012-helperd RET   sendsyslog 0
+ 14121 vt012-helperd CALL  clock_gettime(CLOCK_MONOTONIC,0x7d3110b747b0)
+ 14121 vt012-helperd RET   clock_gettime 0
+ 14121 vt012-helperd CALL  sendto(5,0x7d3110b747ea,0x26,0x400<MSG_NOSIGNAL>,0,0)
+ 14121 vt012-helperd RET   sendto 38/0x26
+ 14121 vt012-helperd CALL  clock_gettime(CLOCK_MONOTONIC,0x7d3110b74850)
+ 14121 vt012-helperd RET   clock_gettime 0
+ 14121 vt012-helperd CALL  clock_gettime(CLOCK_MONOTONIC,0x7d3110b74850)
+ 14121 vt012-helperd RET   clock_gettime 0
+ 14121 vt012-helperd CALL  poll(0x3c2f7bc7d10,2,30000)
+ 14121 vt012-helperd RET   poll 1
+ 14121 vt012-helperd CALL  recvfrom(5,0x3c2f7bea500,0x425,0,0,0)
+ 14121 vt012-helperd RET   recvfrom 1061/0x425
+ 14121 vt012-helperd CALL  open(0x7d3110b74610,0x10000<O_RDONLY|O_CLOEXEC>)
+ 14121 vt012-helperd NAMI  "/var/run/kulea/session"
+ 14121 vt012-helperd RET   open 4
+ 14121 vt012-helperd CALL  fstat(4,0x7d3110b74610)
+ 14121 vt012-helperd RET   fstat 0
+ 14121 vt012-helperd CALL  read(4,0x3c2f7bf14e0,0x13)
+ 14121 vt012-helperd RET   read 19/0x13
+ 14121 vt012-helperd CALL  read(4,0x7d3110b74510,0x20)
+ 14121 vt012-helperd RET   read 0
+ 14121 vt012-helperd CALL  close(4)
+ 14121 vt012-helperd RET   close 0
+ 14121 vt012-helperd CALL  clock_gettime(CLOCK_MONOTONIC,0x7d3110b74850)
+ 14121 vt012-helperd RET   clock_gettime 0
+ 14121 vt012-helperd CALL  open(0x3c0ce8aca41,0x10000<O_RDONLY|O_CLOEXEC>)
+ 14121 vt012-helperd NAMI  "/dev/null"
+ 14121 vt012-helperd RET   open 4
+ 14121 vt012-helperd CALL  pipe2(0x7d3110b743c8,0x10000<O_CLOEXEC>)
+ 14121 vt012-helperd RET   pipe2 0
+ 14121 vt012-helperd CALL  open(0x3c0ce8aca41,0x10001<O_WRONLY|O_CLOEXEC>)
+ 14121 vt012-helperd NAMI  "/dev/null"
+ 14121 vt012-helperd RET   open 8
+ 14121 vt012-helperd CALL  pipe2(0x7d3110b74478,0x10000<O_CLOEXEC>)
+ 14121 vt012-helperd RET   pipe2 0
+ 14121 vt012-helperd CALL  fork()
+ 14121 vt012-helperd RET   fork 78560/0x132e0
+ 14121 vt012-helperd CALL  close(10)
+ 14121 vt012-helperd RET   close 0
+ 14121 vt012-helperd CALL  read(9,0x7d3110b74520,0x8)
+ 14121 vt012-helperd RET   read 0
+ 14121 vt012-helperd CALL  close(9)
+ 14121 vt012-helperd RET   close 0
+ 14121 vt012-helperd CALL  close(4)
+ 14121 vt012-helperd RET   close 0
+ 14121 vt012-helperd CALL  close(7)
+ 14121 vt012-helperd RET   close 0
+ 14121 vt012-helperd CALL  close(8)
+ 14121 vt012-helperd RET   close 0
+ 14121 vt012-helperd CALL  read(6,0x7d3110b74490,0x20)
+ 14121 vt012-helperd RET   read 32/0x20
+ 14121 vt012-helperd CALL  read(6,0x3c2f7bff7e0,0x20)
+ 14121 vt012-helperd RET   read 30/0x1e
+ 14121 vt012-helperd CALL  read(6,0x3c2f7bff7fe,0x2)
+ 14121 vt012-helperd RET   read 0
+ 14121 vt012-helperd CALL  close(6)
+ 14121 vt012-helperd RET   close 0
+ 14121 vt012-helperd CALL  wait4(78560,0x7d3110b74554,0<>,0)
+ 14121 vt012-helperd RET   wait4 78560/0x132e0
+ 14121 vt012-helperd CALL  sysctl(6.19<hw.physmem>,0x7d3110b74610,0x7d3110b74608,0,0)
+ 14121 vt012-helperd RET   sysctl 0
+ 14121 vt012-helperd CALL  clock_gettime(CLOCK_REALTIME,0x7d3110b74690)
+ 14121 vt012-helperd RET   clock_gettime 0
+ 14121 vt012-helperd CALL  getpid()
+ 14121 vt012-helperd RET   getpid 14121/0x3729
+ 14121 vt012-helperd CALL  sendsyslog(0x7d3110b72010,162,0<>)
+ 14121 vt012-helperd RET   sendsyslog 0
+ 14121 vt012-helperd CALL  clock_gettime(CLOCK_MONOTONIC,0x7d3110b747b0)
+ 14121 vt012-helperd RET   clock_gettime 0
+ 14121 vt012-helperd CALL  sendto(5,0x7d3110b747ea,0x26,0x400<MSG_NOSIGNAL>,0,0)
+ 14121 vt012-helperd RET   sendto 38/0x26
+ 14121 vt012-helperd CALL  clock_gettime(CLOCK_MONOTONIC,0x7d3110b74850)
+ 14121 vt012-helperd RET   clock_gettime 0
+ 14121 vt012-helperd CALL  clock_gettime(CLOCK_MONOTONIC,0x7d3110b74850)
+ 14121 vt012-helperd RET   clock_gettime 0
+ 14121 vt012-helperd CALL  poll(0x3c2f7bcd750,2,30000)
+ 14121 vt012-helperd RET   poll 1
+ 14121 vt012-helperd CALL  recvfrom(5,0x3c2f7bea500,0x425,0,0,0)
+ 14121 vt012-helperd RET   recvfrom 0
+ 14121 vt012-helperd CALL  close(5)
+ 14121 vt012-helperd RET   close 0
+ 14121 vt012-helperd CALL  wait4(72311,0x7d3110b74668,0x1<WNOHANG>,0)
+ 14121 vt012-helperd RET   wait4 72311/0x11a77
+ 14121 vt012-helperd CALL  clock_gettime(CLOCK_MONOTONIC,0x7d3110b74850)
+ 14121 vt012-helperd RET   clock_gettime 0
+ 14121 vt012-helperd CALL  clock_gettime(CLOCK_MONOTONIC,0x7d3110b74850)
+ 14121 vt012-helperd RET   clock_gettime 0
+ 14121 vt012-helperd CALL  poll(0x3c2f7be90e0,1,INFTIM)

@@ -1,0 +1,7 @@
+Dec 23 03:03:03 rig kulea-helperd[82270]: started
+Dec 23 03:03:58 rig kulea-helperd[82270]: operation=OP-20 user=1000 name=tester class=B authorization=none result=dropped (the connection ended) failures=0 time=1797995038
+Dec 23 03:04:01 rig kulea-helperd[82270]: connection refused: four connections are open
+Dec 23 03:04:17 rig kulea-helperd[82270]: operation=OP-20 user=1000 name=tester class=B authorization=none result=dropped (the connection ended) failures=0 time=1797995057
+Dec 23 03:04:17 rig kulea-helperd[82270]: operation=OP-20 user=1000 name=tester class=B authorization=none result=dropped (the connection ended) failures=0 time=1797995057
+Dec 23 03:04:17 rig kulea-helperd[82270]: operation=OP-20 user=1000 name=tester class=B authorization=none result=dropped (the connection ended) failures=0 time=1797995057
+Dec 23 03:04:17 rig kulea-helperd[82270]: operation=OP-20 user=1000 name=tester class=B authorization=none result=dropped (the connection ended) failures=0 time=1797995057

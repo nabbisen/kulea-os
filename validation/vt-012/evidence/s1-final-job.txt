@@ -1,0 +1,93 @@
+=== run s1 begin
+RIGSIGNAL test login-tester
+RIGSIGNAL signed-in tester
+ack of the host: login-tester (after 20 s): 1
+session record after 0 s: 1000 :0 1797994298
+drwxr-xr-x  2 root  wheel  512 Dec 23 02:51 /var/run/kulea
+srw-rw-rw-  1 root  wheel    0 Dec 23 02:51 /var/run/kulea/helper.sock
+-rw-r--r--  1 root  wheel   19 Dec 23 02:51 /var/run/kulea/session
+ sshdexecutor: 14121
+  PID USER     PLEDGE                                                           COMMAND
+14121 root     stdio,rpath,wpath,cpath,fattr,unix,getpw,proc,exec               /usr/local/sbin/vt012-helperd
+--- set-password, class B: authentication
+connected
+result=authentication-required
+result=authentication-failed
+result=ok
+--- remote-login-off, class B: within the period
+connected
+result=ok enabled=false running=false
+status of rcctl get sshd status: 1
+--- auto-sign-in, class C
+connected
+result=authentication-required
+result=ok account=second
+DisplayManager.exportList:	XDG_RUNTIME_DIR
+DisplayManager._0.autoLogin:	second
+--- suspend and hibernate, class A
+connected
+result=ok exit-status=0
+result=refused-precondition
+--- is the executor still there
+  PID USER     PLEDGE                                                           COMMAND
+14121 root     stdio,rpath,wpath,cpath,fattr,unix,getpw,proc,exec               /usr/local/sbin/vt012-helperd
+--- system calls of the executor, with the number of each
+  16 __pledge_open
+   4 accept4
+  67 clock_gettime
+ 105 close
+   1 fchmod
+   6 fcntl
+  15 fork
+  35 fstat
+   1 fsync
+   6 getpid
+   4 getsockopt
+   8 ioctl
+  14 lseek
+   3 mmap
+   2 mprotect
+  53 open
+  13 pipe2
+  16 poll
+  27 pread
+  78 read
+  12 recvfrom
+   1 rename
+   6 sendsyslog
+   8 sendto
+   8 socketpair
+   1 sysctl
+   1 unlink
+  18 wait4
+  10 write
+--- paths that the executor looked up
+  23 "/dev/null"
+   6 "/etc/group"
+   3 "/etc/kulea/xenodm/xenodm-config"
+   3 "/etc/kulea/xenodm/xenodm-config.new"
+   4 "/etc/login.conf"
+   3 "/etc/login.conf.d/staff"
+   3 "/etc/login.conf.d/staff.db"
+   4 "/etc/login.conf.db"
+  10 "/etc/pwd.db"
+   1 "/usr/local/share/vt012/xenodm-config"
+  12 "/var/run/kulea/session"
+--- errors of the executor
+  10 vt012-helperd RET   open -1 errno 2 No such file or directory
+   1 vt012-helperd RET   unlink -1 errno 2 No such file or directory
+--- pledge violations of any process
+--- log of the helper
+/var/log/secure:Dec 23 02:51:18 rig kulea-helperd[14121]: started
+/var/log/secure:Dec 23 02:51:54 rig kulea-helperd[14121]: authentication failed for user 1000, attempt 1
+/var/log/secure:Dec 23 02:51:54 rig kulea-helperd[14121]: operation=OP-14 user=1000 name=tester class=B authorization=password result=ok account=std1 failures=1 time=1797994314
+/var/log/secure:Dec 23 02:51:54 rig kulea-helperd[14121]: operation=OP-20 user=1000 name=tester class=B authorization=period result=ok failures=0 time=1797994314
+/var/log/secure:Dec 23 02:51:54 rig kulea-helperd[14121]: operation=OP-32 user=1000 name=tester class=C authorization=password result=ok account=second failures=0 time=1797994314
+/var/log/secure:Dec 23 02:51:55 rig kulea-helperd[14121]: operation=OP-05 user=1000 name=tester class=A authorization=none result=ok action=suspend failures=0 time=1797994315
+/var/log/secure:Dec 23 02:51:55 rig kulea-helperd[14121]: operation=OP-05 user=1000 name=tester class=A authorization=none result=refused-precondition action=hibernate failures=0 time=1797994315
+RIGFILE out 9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa job-status
+RIGFILE out 3cf4584d41f86e215b0af6323cff07ccd8102bbb397c1a659d1bfe2965f63645 s1-kdump-exec-namei.txt
+RIGFILE out 6c2009e5765871af9548445bfc4f311a6bc2ab9152b34367c56740e9c57dd2cc s1-kdump-executor.txt
+archive of the results written to /dev/rsd1c
+=== job end 0
+RIGSIGNAL job-end 0

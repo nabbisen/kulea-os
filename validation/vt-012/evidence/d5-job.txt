@@ -1,0 +1,112 @@
+=== run d5 begin
+ kulea_helperd kulea_helperdvt012-helperd-0.1.0-trial
+RIGSIGNAL test login-tester
+RIGSIGNAL signed-in tester
+ack of the host: login-tester (after 20 s): 1
+session record after 0 s: 1000 :0 1797995950
+drwxr-xr-x  2 root  wheel  512 Dec 23 03:19 /var/run/kulea
+srw-rw-rw-  1 root  wheel    0 Dec 23 03:18 /var/run/kulea/helper.sock
+-rw-r--r--  1 root  wheel   19 Dec 23 03:19 /var/run/kulea/session
+kern.nosuidcoredump=1
+=== trialopen
+connected
+closed by the helper
+--- the refused call (kdump of the parser)
+ 67625 vt012-helperd RET   poll 0
+ 67625 vt012-helperd CALL  getpid()
+ 67625 vt012-helperd RET   getpid 67625/0x10829
+ 67625 vt012-helperd CALL  sendsyslog(0x757e059d87d0,56,0<>)
+ 67625 vt012-helperd RET   sendsyslog 0
+ 67625 vt012-helperd CALL  open(0x757e059daca0,0x10000<O_RDONLY|O_CLOEXEC>)
+ 67625 vt012-helperd PLDG  open, "rpath", errno 1 Operation not permitted
+ 67625 vt012-helperd PSIG  SIGABRT SIG_DFL
+ 80810 vt012-helperd RET   poll 1
+ 80810 vt012-helperd CALL  recvfrom(6,0xe0ca5730a00,0x425,0,0,0)
+ 80810 vt012-helperd RET   recvfrom 0
+--- what the executor saw
+ 80810 vt012-helperd RET   read 0
+ 80810 vt012-helperd RET   read 0
+ 67625 vt012-helperd RET   poll 0
+ 67625 vt012-helperd RET   poll 0
+ 67625 vt012-helperd RET   poll 0
+ 67625 vt012-helperd PSIG  SIGABRT SIG_DFL
+--- processes of the helper
+80810     1 root     SpU    stdio,rpath,wpath,cpath,fattr,unix,getpw,proc,exec               /usr/local/sbin/vt012-helperd
+=== trialsocket
+connected
+closed by the helper
+--- the refused call (kdump of the parser)
+ 78567 vt012-helperd RET   poll 0
+ 78567 vt012-helperd CALL  getpid()
+ 78567 vt012-helperd RET   getpid 78567/0x132e7
+ 78567 vt012-helperd CALL  sendsyslog(0x7651424b0c50,60,0<>)
+ 78567 vt012-helperd RET   sendsyslog 0
+ 78567 vt012-helperd CALL  socket(AF_INET,0x8002<SOCK_DGRAM|SOCK_CLOEXEC>,0)
+ 78567 vt012-helperd PLDG  socket, "inet", errno 1 Operation not permitted
+ 78567 vt012-helperd PSIG  SIGABRT SIG_DFL
+ 80810 vt012-helperd RET   poll 1
+ 80810 vt012-helperd CALL  recvfrom(6,0xe0ca5735000,0x425,0,0,0)
+ 80810 vt012-helperd RET   recvfrom 0
+--- what the executor saw
+ 80810 vt012-helperd RET   read 0
+ 80810 vt012-helperd RET   read 0
+ 78567 vt012-helperd RET   poll 0
+ 78567 vt012-helperd RET   poll 0
+ 78567 vt012-helperd RET   poll 0
+ 78567 vt012-helperd PSIG  SIGABRT SIG_DFL
+--- processes of the helper
+80810     1 root     SpU    stdio,rpath,wpath,cpath,fattr,unix,getpw,proc,exec               /usr/local/sbin/vt012-helperd
+=== trialfork
+connected
+closed by the helper
+--- the refused call (kdump of the parser)
+  3702 vt012-helperd RET   getpid 3702/0xe76
+  3702 vt012-helperd CALL  sendsyslog(0x7decc53cb890,60,0<>)
+  3702 vt012-helperd RET   sendsyslog 0
+  3702 vt012-helperd CALL  pipe2(0x7decc53cddf8,0x10000<O_CLOEXEC>)
+  3702 vt012-helperd RET   pipe2 0
+  3702 vt012-helperd CALL  fork()
+  3702 vt012-helperd PLDG  fork, "proc", errno 1 Operation not permitted
+  3702 vt012-helperd PSIG  SIGABRT SIG_DFL
+ 80810 vt012-helperd RET   poll 1
+ 80810 vt012-helperd CALL  recvfrom(6,0xe0ca5750a00,0x425,0,0,0)
+ 80810 vt012-helperd RET   recvfrom 0
+--- what the executor saw
+ 80810 vt012-helperd RET   read 0
+ 80810 vt012-helperd RET   read 0
+  3702 vt012-helperd RET   poll 0
+  3702 vt012-helperd RET   poll 0
+  3702 vt012-helperd RET   poll 0
+  3702 vt012-helperd PSIG  SIGABRT SIG_DFL
+ 80810 vt012-helperd RET   wait4 0
+ 80810 vt012-helperd RET   wait4 0
+--- processes of the helper
+80810     1 root     SpU    stdio,rpath,wpath,cpath,fattr,unix,getpw,proc,exec               /usr/local/sbin/vt012-helperd
+--- files that are new since the trials, outside /dev, /tmp/kt and the logs
+/home/tester/.xsession-errors
+--- core files
+/var/crash:
+total 4
+-rw-r--r--  1 root  wheel  5 Oct  7 04:39 minfree
+/var/empty:
+total 0
+--- log of the helper and of the kernel
+Dec 23 03:18:48 rig kulea-helperd[90771]: started
+Dec 23 03:18:53 rig kulea-helperd[80810]: started
+Dec 23 03:19:31 rig kulea-helperd[67625]: trial: the parser opens a file
+Dec 23 03:19:33 rig kulea-helperd[78567]: trial: the parser creates a socket
+Dec 23 03:19:35 rig kulea-helperd[3702]: trial: the parser creates a process
+Dec 23 02:48:42 rig pkg_add: Added vt012-helperd-0.1.0
+Dec 23 03:18:53 rig pkg_delete: Removed vt012-helperd-0.1.0
+Dec 23 03:18:53 rig pkg_add: Added vt012-helperd-0.1.0-trial
+RIGFILE out e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855 d5-cores.txt
+RIGFILE out ecb38ce331952003c06bce9c38f0eab59e277d32a29a7934ddbc7a1ae05fbeb9 d5-kdump-trialfork.txt
+RIGFILE out d9b43a876be1c053aec6d6d1ffbe2ef8ae2f38d1d4320357223e0b824ac06f76 d5-kdump-trialopen.txt
+RIGFILE out 72066c390c638ade7d3d4a817c136570a8be7976f781fece6fd7d48da162d3de d5-kdump-trialsocket.txt
+RIGFILE out 9236aa92250b0a6951c6c832099521c0c4e16fa5da77e1c7109424ecc3e880e6 d5-log.txt
+RIGFILE out 164a159f57ba2db428ba83e01f8dd03b5eb3e9d5d6b677b95ba55613bf06c124 d5-new-files.txt
+RIGFILE out 8876cbf96215015e54b800be2604f55f3d5eb4f73d27af99221e01cf828a178c d5.txt
+RIGFILE out 9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa job-status
+archive of the results written to /dev/rsd1c
+=== job end 0
+RIGSIGNAL job-end 0

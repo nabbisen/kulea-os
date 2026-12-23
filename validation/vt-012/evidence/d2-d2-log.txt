@@ -1,0 +1,8 @@
+Dec 23 03:12:29 rig kulea-helperd[56357]: started
+Dec 23 03:13:08 rig kulea-helperd[56357]: operation=OP-20 user=1000 name=tester class=B authorization=none result=dropped (the connection ended) failures=0 time=1797995588
+Dec 23 03:13:14 rig kulea-helperd[56357]: operation=OP-20 user=1000 name=tester class=B authorization=none result=dropped (the connection ended) failures=0 time=1797995594
+Dec 23 03:13:14 rig kulea-helperd[56357]: operation=OP-20 user=1000 name=tester class=B authorization=none result=dropped (the connection ended) failures=0 time=1797995594
+Dec 23 03:13:41 rig kulea-helperd[56357]: operation=OP-20 user=1000 name=tester class=B authorization=none result=dropped (the connection ended) failures=0 time=1797995621
+Dec 23 03:13:59 rig kulea-helperd[56357]: operation=OP-20 user=1000 name=tester class=B authorization=none result=dropped (the connection ended) failures=0 time=1797995639
+Dec 23 03:13:59 rig kulea-helperd[56357]: connection refused: user 1002 is not the local session user
+Dec 23 03:13:59 rig kulea-helperd[56357]: connection refused: user 0 is not the local session user

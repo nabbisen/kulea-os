@@ -1,0 +1,11 @@
+  3702 vt012-helperd RET   getpid 3702/0xe76
+  3702 vt012-helperd CALL  sendsyslog(0x7decc53cb890,60,0<>)
+  3702 vt012-helperd RET   sendsyslog 0
+  3702 vt012-helperd CALL  pipe2(0x7decc53cddf8,0x10000<O_CLOEXEC>)
+  3702 vt012-helperd RET   pipe2 0
+  3702 vt012-helperd CALL  fork()
+  3702 vt012-helperd PLDG  fork, "proc", errno 1 Operation not permitted
+  3702 vt012-helperd PSIG  SIGABRT SIG_DFL
+ 80810 vt012-helperd RET   poll 1
+ 80810 vt012-helperd CALL  recvfrom(6,0xe0ca5750a00,0x425,0,0,0)
+ 80810 vt012-helperd RET   recvfrom 0

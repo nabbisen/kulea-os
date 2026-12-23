@@ -1,0 +1,11 @@
+ 67625 vt012-helperd RET   poll 0
+ 67625 vt012-helperd CALL  getpid()
+ 67625 vt012-helperd RET   getpid 67625/0x10829
+ 67625 vt012-helperd CALL  sendsyslog(0x757e059d87d0,56,0<>)
+ 67625 vt012-helperd RET   sendsyslog 0
+ 67625 vt012-helperd CALL  open(0x757e059daca0,0x10000<O_RDONLY|O_CLOEXEC>)
+ 67625 vt012-helperd PLDG  open, "rpath", errno 1 Operation not permitted
+ 67625 vt012-helperd PSIG  SIGABRT SIG_DFL
+ 80810 vt012-helperd RET   poll 1
+ 80810 vt012-helperd CALL  recvfrom(6,0xe0ca5730a00,0x425,0,0,0)
+ 80810 vt012-helperd RET   recvfrom 0

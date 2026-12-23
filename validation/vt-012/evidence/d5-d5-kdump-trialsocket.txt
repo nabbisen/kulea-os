@@ -1,0 +1,11 @@
+ 78567 vt012-helperd RET   poll 0
+ 78567 vt012-helperd CALL  getpid()
+ 78567 vt012-helperd RET   getpid 78567/0x132e7
+ 78567 vt012-helperd CALL  sendsyslog(0x7651424b0c50,60,0<>)
+ 78567 vt012-helperd RET   sendsyslog 0
+ 78567 vt012-helperd CALL  socket(AF_INET,0x8002<SOCK_DGRAM|SOCK_CLOEXEC>,0)
+ 78567 vt012-helperd PLDG  socket, "inet", errno 1 Operation not permitted
+ 78567 vt012-helperd PSIG  SIGABRT SIG_DFL
+ 80810 vt012-helperd RET   poll 1
+ 80810 vt012-helperd CALL  recvfrom(6,0xe0ca5735000,0x425,0,0,0)
+ 80810 vt012-helperd RET   recvfrom 0

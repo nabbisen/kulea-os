@@ -1,0 +1,16 @@
+=== the session user at a text console
+date: 03:13:41
+uid=1000(tester) gid=1000(tester) groups=1000(tester), 0(wheel)
+/dev/ttyC1
+connected
+result=authentication-required
+=== the session user through su -l from the account root
+date: 03:13:59
+connected
+result=authentication-required
+=== another administrator (adm2) through su -l
+date: 03:13:59
+closed by the helper
+=== root
+date: 03:13:59
+closed by the helper

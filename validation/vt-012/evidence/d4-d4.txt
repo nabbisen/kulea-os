@@ -1,0 +1,13 @@
+wheel:*:0:root,tester,adm2
+--- the client after 10 s
+connected
+result=authentication-required
+result=ok enabled=false running=false
+--- usermod -S '' tester (no secondary group), while the connection is open
+wheel:*:0:root,adm2
+--- the client at its end
+connected
+result=authentication-required
+result=ok enabled=false running=false
+waited 20 s
+result=refused-not-administrator

@@ -1,0 +1,36 @@
+=== a start entry of the session
+date: 03:13:08
+uid=1000(tester) gid=1000(tester) groups=1000(tester), 0(wheel)
+42923 37802 tester   ??  sh /home/tester/.rig/d2-one.sh a start entry of the session
+37802 19737 tester   ??  sh /home/tester/.rig/in/test.sh /home/tester/.rig/out
+19737 82161 tester   ??  /bin/sh /home/tester/.rig/launcher.sh
+82161 39546 tester   ??  xfce4-session
+39546  6056 root     ??  xenodm: :0 (xenodm)
+ 6056     1 root     ??  /usr/X11R6/bin/xenodm -config /etc/kulea/xenodm/xenodm-config
+connected
+result=authentication-required
+=== a program that the desktop started for a keyboard shortcut
+date: 03:13:14
+uid=1000(tester) gid=1000(tester) groups=1000(tester), 0(wheel)
+19669 80928 tester   ??  sh /home/tester/.rig/d2-one.sh a program that the desktop started for a keyboard shortcut
+80928 21810 tester   ??  sh /home/tester/.rig/d2-key.sh
+21810 82161 tester   ??  xfsettingsd
+82161 39546 tester   ??  xfce4-session
+39546  6056 root     ??  xenodm: :0 (xenodm)
+ 6056     1 root     ??  /usr/X11R6/bin/xenodm -config /etc/kulea/xenodm/xenodm-config
+connected
+result=authentication-required
+=== a terminal of the session (a shell in xterm)
+date: 03:13:14
+uid=1000(tester) gid=1000(tester) groups=1000(tester), 0(wheel)
+49810 47466 tester   p0  sh /home/tester/.rig/d2-one.sh a terminal of the session (a shell in xterm)
+47466 37411 tester   p0  sh -c sh $HOME/.rig/d2-one.sh "a terminal of the session (a shell in xterm)" >$HOME/.rig/d2-terminal.txt 
+37411 80928 tester   ??  /usr/X11R6/bin/xterm -e sh -c sh $HOME/.rig/d2-one.sh "a terminal of the session (a shell in xterm)" >$HO
+80928 21810 tester   ??  sh /home/tester/.rig/d2-key.sh
+21810 82161 tester   ??  xfsettingsd
+82161 39546 tester   ??  xfce4-session
+39546  6056 root     ??  xenodm: :0 (xenodm)
+ 6056     1 root     ??  /usr/X11R6/bin/xenodm -config /etc/kulea/xenodm/xenodm-config
+connected
+result=authentication-required
+the files of the shortcut after 2 s

@@ -1,0 +1,31 @@
+=== run d4 begin
+RIGSIGNAL test login-tester
+RIGSIGNAL signed-in tester
+ack of the host: login-tester (after 16 s): 1
+session record after 0 s: 1000 :0 1797995790
+drwxr-xr-x  2 root  wheel  512 Dec 23 03:16 /var/run/kulea
+srw-rw-rw-  1 root  wheel    0 Dec 23 03:16 /var/run/kulea/helper.sock
+-rw-r--r--  1 root  wheel   19 Dec 23 03:16 /var/run/kulea/session
+wheel:*:0:root,tester,adm2
+--- the client after 10 s
+connected
+result=authentication-required
+result=ok enabled=false running=false
+--- usermod -S '' tester (no secondary group), while the connection is open
+wheel:*:0:root,adm2
+--- the client at its end
+connected
+result=authentication-required
+result=ok enabled=false running=false
+waited 20 s
+result=refused-not-administrator
+--- log of the helper
+Dec 23 03:16:12 rig kulea-helperd[40800]: started
+Dec 23 03:16:50 rig kulea-helperd[40800]: operation=OP-20 user=1000 name=tester class=B authorization=password result=ok failures=0 time=1797995810
+Dec 23 03:17:10 rig kulea-helperd[40800]: operation=OP-20 user=1000 name=tester class=B authorization=none result=refused-not-administrator failures=0 time=1797995830
+RIGFILE out 0f0abdfbb766ded42a8ac74637fdaa277cef657370b3796e04eb98e28915acb5 d4-log.txt
+RIGFILE out beae9ee4394fc8d976ff65f56026fee5bf853ff4eed53006e8e51adc783102a2 d4.txt
+RIGFILE out 9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa job-status
+archive of the results written to /dev/rsd1c
+=== job end 0
+RIGSIGNAL job-end 0

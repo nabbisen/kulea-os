@@ -1,0 +1,87 @@
+=== run d1 begin
+RIGSIGNAL test login-tester
+RIGSIGNAL signed-in tester
+ack of the host: login-tester (after 20 s): 1
+session record after 0 s: 1000 :0 1797995002
+drwxr-xr-x  2 root  wheel  512 Dec 23 03:03 /var/run/kulea
+srw-rw-rw-  1 root  wheel    0 Dec 23 03:03 /var/run/kulea/helper.sock
+-rw-r--r--  1 root  wheel   19 Dec 23 03:03 /var/run/kulea/session
+=== no connection
+  PID  PPID USER     RUSER    GROUP    PLEDGE                                                           COMMAND
+82270     1 root     root     wheel    stdio,rpath,wpath,cpath,fattr,unix,getpw,proc,exec               /usr/local/sbin/vt012-helperd
+--- fstat of process 82270
+USER     CMD          PID   FD MOUNT        INUM  MODE          R/W    SZ|DV
+root     vt012-helperd 82270 text /usr/local   103696  -rwxr-xr-x      r   485504
+root     vt012-helperd 82270   wd /               2  drwxr-xr-x      r      512
+root     vt012-helperd 82270    0 /           78942  crw-rw-rw-     rw     null
+root     vt012-helperd 82270    1 /           78942  crw-rw-rw-     rw     null
+root     vt012-helperd 82270    2 /           78942  crw-rw-rw-     rw     null
+root     vt012-helperd 82270    3* unix stream 0xffffef817f4845b0 /var/run/kulea/helper.sock
+=== one open connection
+connection 1: open; response to OP-20: 00058201000101
+held
+  PID  PPID USER     RUSER    GROUP    PLEDGE                                                           COMMAND
+82270     1 root     root     wheel    stdio,rpath,wpath,cpath,fattr,unix,getpw,proc,exec               /usr/local/sbin/vt012-helperd
+ 5729 82270 _kuleahe _kuleahe _kuleahe stdio                                                            /usr/local/sbin/vt012-helperd parser
+--- fstat of process 5729
+USER     CMD          PID   FD MOUNT        INUM  MODE          R/W    SZ|DV
+_kuleahe vt012-helperd  5729 text /usr/local   103696  -rwxr-xr-x      r   485504
+_kuleahe vt012-helperd  5729   wd /var       129600  drwxr-xr-x      r      512
+_kuleahe vt012-helperd  5729 root /var       129600  drwxr-xr-x      r      512
+_kuleahe vt012-helperd  5729    0* unix stream 0xffffef81388d9390 <-> 0xffffef81388d95d0 /var/run/kulea/helper.sock
+_kuleahe vt012-helperd  5729    1* unix stream 0xffffef81388d9ed0 <-> 0xffffef81388d99c0
+--- fstat of process 82270
+USER     CMD          PID   FD MOUNT        INUM  MODE          R/W    SZ|DV
+root     vt012-helperd 82270 text /usr/local   103696  -rwxr-xr-x      r   485504
+root     vt012-helperd 82270   wd /               2  drwxr-xr-x      r      512
+root     vt012-helperd 82270    0 /           78942  crw-rw-rw-     rw     null
+root     vt012-helperd 82270    1 /           78942  crw-rw-rw-     rw     null
+root     vt012-helperd 82270    2 /           78942  crw-rw-rw-     rw     null
+root     vt012-helperd 82270    3* unix stream 0xffffef817f4845b0 /var/run/kulea/helper.sock
+root     vt012-helperd 82270    5* unix stream 0xffffef81388d99c0 <-> 0xffffef81388d9ed0
+=== after the client of the connection has ended
+connection 1: open; response to OP-20: 00058201000101
+held
+connection 1 after 15 s: still open
+  PID  PPID USER     RUSER    GROUP    PLEDGE                                                           COMMAND
+82270     1 root     root     wheel    stdio,rpath,wpath,cpath,fattr,unix,getpw,proc,exec               /usr/local/sbin/vt012-helperd
+=== four open connections and a fifth
+connection 1: open; response to OP-20: 00058201000101
+connection 2: open; response to OP-20: 00058201000101
+connection 3: open; response to OP-20: 00058201000101
+connection 4: open; response to OP-20: 00058201000101
+connection 5: closed by the helper before the hello reply
+held
+  PID  PPID USER     RUSER    GROUP    PLEDGE                                                           COMMAND
+82270     1 root     root     wheel    stdio,rpath,wpath,cpath,fattr,unix,getpw,proc,exec               /usr/local/sbin/vt012-helperd
+88462 82270 _kuleahe _kuleahe _kuleahe stdio                                                            /usr/local/sbin/vt012-helperd parser
+90779 82270 _kuleahe _kuleahe _kuleahe stdio                                                            /usr/local/sbin/vt012-helperd parser
+55636 82270 _kuleahe _kuleahe _kuleahe stdio                                                            /usr/local/sbin/vt012-helperd parser
+39579 82270 _kuleahe _kuleahe _kuleahe stdio                                                            /usr/local/sbin/vt012-helperd parser
+=== after the client has ended
+connection 1: open; response to OP-20: 00058201000101
+connection 2: open; response to OP-20: 00058201000101
+connection 3: open; response to OP-20: 00058201000101
+connection 4: open; response to OP-20: 00058201000101
+connection 5: closed by the helper before the hello reply
+held
+connection 1 after 15 s: still open
+connection 2 after 15 s: still open
+connection 3 after 15 s: still open
+connection 4 after 15 s: still open
+  PID  PPID USER     RUSER    GROUP    PLEDGE                                                           COMMAND
+82270     1 root     root     wheel    stdio,rpath,wpath,cpath,fattr,unix,getpw,proc,exec               /usr/local/sbin/vt012-helperd
+--- log of the helper
+Dec 23 03:03:03 rig kulea-helperd[82270]: started
+Dec 23 03:03:58 rig kulea-helperd[82270]: operation=OP-20 user=1000 name=tester class=B authorization=none result=dropped (the connection ended) failures=0 time=1797995038
+Dec 23 03:04:01 rig kulea-helperd[82270]: connection refused: four connections are open
+Dec 23 03:04:17 rig kulea-helperd[82270]: operation=OP-20 user=1000 name=tester class=B authorization=none result=dropped (the connection ended) failures=0 time=1797995057
+Dec 23 03:04:17 rig kulea-helperd[82270]: operation=OP-20 user=1000 name=tester class=B authorization=none result=dropped (the connection ended) failures=0 time=1797995057
+Dec 23 03:04:17 rig kulea-helperd[82270]: operation=OP-20 user=1000 name=tester class=B authorization=none result=dropped (the connection ended) failures=0 time=1797995057
+Dec 23 03:04:17 rig kulea-helperd[82270]: operation=OP-20 user=1000 name=tester class=B authorization=none result=dropped (the connection ended) failures=0 time=1797995057
+RIGFILE out b13fb40a8c539d77ae3c1d4f9edbe8c49c0b381fc64630b5c07ee7b1264e668e d1-log.txt
+RIGFILE out 88eceb3a93e662ee0142c29a648b94e84486a6331620ac93c15a3d32e9c14d19 d1-processes.txt
+RIGFILE out 9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa job-status
+archive of the results written to /dev/rsd1c
+=== job end 0
+RIGSIGNAL job-end 0
