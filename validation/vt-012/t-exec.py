@@ -8,13 +8,23 @@
 # usage: t-exec.py [--calls] [--no-environment] FILE NAME...
 #
 # kdump writes each argument and each environment entry on a line of its own
-# that starts with a tab, and breaks a long value over lines at 80 columns.
+# that starts with a tab. It breaks a long value or path at 80 columns: the line
+# ends with a backslash, and the value goes on after the tab of the next line.
 import re
 import sys
 
 HEAD = re.compile(r"\s*(\d+) (\S+)\s+(?:(\d+\.\d+)\s+)?(CALL|NAMI|ARGS|ENV|RET|STRU|PLDG|PSIG|GIO)\b ?\s*(.*)")
 ENTRY = re.compile(r"\t\[\d+\] = (.*)")
 PAIRS = (("session-start", "GiveConsole"), ("session-reset", "TakeConsole"))
+
+
+def join(first, line):
+    """FIRST with the continuation line LINE, without the backslash of a break
+    (an odd number of backslashes; vis(3) writes one of the text as two)."""
+    if (len(first) - len(first.rstrip("\\"))) % 2:
+        first = first[:-1]
+    return first + line.lstrip("\t")
+
 
 options = [a for a in sys.argv[1:] if a.startswith("--")]
 arguments = [a for a in sys.argv[1:] if not a.startswith("--")]
@@ -34,9 +44,9 @@ for line in open(path, errors="replace"):
             if entry:
                 current["entries"].append(entry.group(1))
             elif current["entries"]:
-                current["entries"][-1] += line.lstrip("\t")
+                current["entries"][-1] = join(current["entries"][-1], line)
         else:
-            current["rest"] += line.lstrip("\t")
+            current["rest"] = join(current["rest"], line)
 
 pending, running, programs, executions = {}, {}, [], 0
 for r in records:

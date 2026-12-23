@@ -44,6 +44,10 @@ trace_display() {
 programs() {
 	ktrace -C
 	kdump -T -f "$1" >/tmp/kd.txt
+	# the calls of execve(2) as kdump(1) writes them: process, name, time, path
+	awk '$4 == "CALL" && $5 ~ /^execve/ { p[$1] = 1; print; next }
+	    p[$1] && $4 == "NAMI" { print; next }
+	    $4 == "RET" && $5 == "execve" { print; p[$1] = 0 }' /tmp/kd.txt >"$OUT/$(basename "$1")-execve.txt"
 	$PY -I -B "$DIR/t-exec.py" /tmp/kd.txt session-start session-reset GiveConsole TakeConsole \
 	    Xsetup_0 Xstartup Xreset Xsession
 }
