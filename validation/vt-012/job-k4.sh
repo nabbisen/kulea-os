@@ -51,7 +51,13 @@ EOT
 		changed "$before"
 		before=$(entry)
 		echo "reads and writes of passwd(1) on the descriptors 0 to 2, in their order:"
-		kdump -f /tmp/kt-pw | awk '$2 == "passwd"' | grep -E -A1 "GIO +fd [012] " | grep -v "^--" | sed 's/^ *[0-9]* passwd *//' | uniq -c | head -n 60
+		kdump -f /tmp/kt-pw | awk '
+		    function reads() { if (c) printf "fd 0: read %d octets in %d calls\n", r, c; r = c = 0 }
+		    $2 == "passwd" && $3 == "GIO" && $5 <= 2 {
+		        if ($5 == 0 && $6 == "read") { r += $7; c++; next }
+		        reads(); printf "fd %s: %s %s octets\n", $5, $6, $7
+		    }
+		    END { reads() }'
 	done
 } 2>&1 | tee -a "$OUT/k4.txt"
 echo "--- log of the helper"
