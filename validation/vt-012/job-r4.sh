@@ -42,6 +42,13 @@ echo "=== run r4 begin"
 	ask window-after-logout 600
 	look "30 s after the sign-out"
 	tree
+	echo "=== xenodm is started once more, with no session left"
+	rcctl restart xenodm
+	echo "status $?"
+	sleep 30
+	ask window-again 600
+	look "30 s after that start"
+	tree
 } 2>&1 | tee "$OUT/r4.txt"
 echo "--- log of the helper and of the display manager"
 { helper_log; cat /var/log/xenodm.log; } | tee "$OUT/r4-log.txt"
