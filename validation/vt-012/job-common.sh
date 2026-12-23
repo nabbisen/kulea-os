@@ -3,10 +3,12 @@
 
 PY=$(command -v python3 || command -v python3.14)
 
-# sign_in_of NAME: the host signs NAME in at the sign-in window; then wait, at
-# most 120 s, for the session record of the startup program, and 15 s more.
+# sign_in_of NAME [SUFFIX]: the host signs NAME in at the sign-in window; then
+# wait, at most 120 s, for the session record of the startup program, and 15 s
+# more. A second sign-in of one job needs a SUFFIX: the host answers each name of
+# a signal once.
 sign_in_of() {
-	ask "login-$1" 600
+	ask "login-$1$2" 600
 	_n=0
 	while [ ! -f /var/run/kulea/session ] && [ $_n -lt 120 ]; do sleep 1; _n=$((_n + 1)); done
 	echo "session record after $_n s: $(cat /var/run/kulea/session 2>&1)"

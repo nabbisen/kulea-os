@@ -31,14 +31,16 @@ first_process() {
 }
 kill_case() { # kill_case NAME TITLE: a session, then the kill, then the window
 	echo "=== $2"
-	sign_in_of tester
+	sign_in_of tester "-$1"
 	tree
 	trace_display /tmp/kt-r3-$1
 	watch >/tmp/watch.txt &
 	sleep 1
-	if [ "$1" = first ]; then target=$(first_process); else target=$(pgrep -x Xorg); fi
+	# the X server is the process of _x11; its monitor of root is not killed
+	if [ "$1" = first ]; then target=$(first_process); else target=$(pgrep -U _x11 -x Xorg); fi
 	echo "kill -KILL $target: $(ps -ww -o user,args -p "$target" | tail -n 1) ($(date -u +%H:%M:%S))"
 	kill -KILL "$target"
+	echo "status of kill: $?"
 	ask window-after-$1 600
 	touch /tmp/stop-watch
 	wait
