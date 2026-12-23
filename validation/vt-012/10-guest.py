@@ -1,11 +1,13 @@
 #!/usr/bin/env python3
 """VT-012, WP-2: the session guest.
 
-usage: python3 -I -B validation/vt-012/10-guest.py --copy
-       python3 -I -B validation/vt-012/10-guest.py install
+usage: python3 -I -B validation/vt-012/10-guest.py --copy [NAME]
+       python3 -I -B validation/vt-012/10-guest.py install [NAME]
 
---copy  makes the guest vt012-s: a copy of the recorded state of vt015-d, on
-        the same base, with its own record (the copy of VT-015).
+NAME    vt012-s (the default; rows of the session), from vt015-d; or vt012-k
+        (row K-1), from vt013-a.
+--copy  makes the guest: a copy of the recorded state of its source, on the
+        same base, with its own record (the copy of VT-015).
 install the package, the accounts, and the profile entries (job-install.sh).
         The run starts from a copy of the recorded state, which is put back
         when the run fails, and records the new state when it ends well.
@@ -31,7 +33,7 @@ import flows  # noqa: E402  (procedure files of VT-015 and of the rig, unchanged
 import rig  # noqa: E402
 
 GUEST = "vt012-s"
-SOURCE = "vt015-d"
+SOURCES = {GUEST: "vt015-d", "vt012-k": "vt013-a"}
 LIMIT = 900                     # seconds of the rig clock, stated before the run
 
 
@@ -70,34 +72,37 @@ def read(path):
         return f.read()
 
 
-def install():
+def install(name):
     state = state_module()
-    state.check_state(GUEST)
+    state.check_state(name)
     files = [("job.sh", read(os.path.join(HERE, "job-install.sh"))),
              ("job-lib.sh", read(os.path.join(VT015, "job-lib.sh"))),
              ("job-accounts.sh", read(os.path.join(HERE, "job-accounts.sh"))),
              ("vt012-helperd-0.1.0.tgz", package())]
-    state.save_state(GUEST)
+    state.save_state(name)
     result = None
     try:
-        result = flows.run_job(GUEST, "vt012-install", files, mode="agent", limit=LIMIT, options=[])
+        result = flows.run_job(name, "vt012-install", files, mode="agent", limit=LIMIT, options=[])
     finally:
         ended = result is not None and result.status == 0 and not result.problems
         if ended:
-            shutil.rmtree(state.backup_dir(GUEST))
-            print("\n".join(state.record(GUEST)))
+            shutil.rmtree(state.backup_dir(name))
+            print("\n".join(state.record(name)))
         else:
             print("the run did not end well: the recorded state is put back")
-            state.restore_state(GUEST)
+            state.restore_state(name)
     return 0 if ended else 1
 
 
 def main():
-    if sys.argv[1:] == ["--copy"]:
-        return state_module().copy_guest(SOURCE, GUEST)
-    if sys.argv[1:] == ["install"]:
-        return install()
-    rig.fail("usage: 10-guest.py --copy | install")
+    arguments = sys.argv[1:]
+    name = arguments[1] if len(arguments) == 2 else GUEST
+    if len(arguments) in (1, 2) and name in SOURCES:
+        if arguments[0] == "--copy":
+            return state_module().copy_guest(SOURCES[name], name)
+        if arguments[0] == "install":
+            return install(name)
+    rig.fail("usage: 10-guest.py --copy|install [vt012-s|vt012-k]")
 
 
 if __name__ == "__main__":

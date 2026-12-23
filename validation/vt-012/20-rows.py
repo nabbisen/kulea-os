@@ -43,6 +43,16 @@ def password(name):
     return found.group(1) + found.group(2)
 
 
+def vt013_module():
+    """validation/vt-013/20-rows.py, used unchanged for the actions of the host
+    at a suspend and at a hibernation (row K-1)."""
+    path = os.path.join(os.path.dirname(HERE), "vt-013", "20-rows.py")
+    spec = importlib.util.spec_from_file_location("rows13", path)
+    module = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(module)
+    return module
+
+
 def sign_in(account, variable):
     """The action for the signal of a job: the sign-in window is shown, and the
     account signs in. The capture stays in the work area."""
@@ -86,13 +96,19 @@ def text_console(context):
     time.sleep(3)
 
 
+def window(context):
+    """The screen as it stands, once it is still (rows R). An action returns
+    the text of its answer, or nothing."""
+    context.guest.wait_still(10, 300, context.current)
+    context.guest.capture(context.current + ".png")
+
+
 ACTIONS = {
     "login-tester*": sign_in("tester", "PW_TESTER"),
     "login-second*": sign_in("second", "PW_SECOND"),
     "d2-shortcut": shortcut,
     "d2-console": text_console,
-    "window*": lambda context: (context.guest.wait_still(10, 300, context.current),
-                                context.guest.capture(context.current + ".png")),
+    "window*": window,
 }
 
 TRIAL = "vt012-helperd-0.1.0-trial.tgz"
@@ -126,6 +142,18 @@ RUNS = {
     "r5": (["job-session.sh", "t-exec.py"], 900),
     "r6": (["job-session.sh", "t-exec.py"], 1200),
     "w1": ([], 900),
+    "k1-suspend": ([("case", "sleep-k1"), ("t-case", "sleep-k1"), "t-k1.sh"], 1500),
+    "k1-hibernate": ([("case", "hib-k1"), ("t-case", "hib-k1"), "t-k1.sh"], 3000),
+    "k1-refused": ([("case", "silent-k1"), ("t-case", "silent-k1"), "t-k1.sh"], 900),
+}
+
+# runs in the second session guest: guest, options of the rig, environment
+SECOND = {
+    "k1-suspend": ("vt012-k", ["snapshot", "acpi-wake", "ahci", "ps2-kbd"], {}),
+    "k1-hibernate": ("vt012-k", ["snapshot", "keep", "ahci", "ps2-kbd"], {"KULEA_RIG_MEMORY": "2048"}),
+    # without the table that names a wake-up device: the guest does not
+    # suspend, and zzz(8) does not say so (VT-013, row P-1)
+    "k1-refused": ("vt012-k", ["snapshot", "ahci", "ps2-kbd"], {}),
 }
 
 
@@ -134,16 +162,29 @@ def main():
         rig.fail("usage: 20-rows.py " + "|".join(RUNS))
     run = sys.argv[1]
     extra, limit = RUNS[run]
+    name, options, environment = SECOND.get(run, (guest.GUEST, ["snapshot"], {}))
+    os.environ.update(environment)
+    actions = dict(ACTIONS)
+    if run in SECOND:
+        vt013 = vt013_module()
+        actions["sleep-k1"] = vt013.sleep_path(typing=False)
+        actions["hib-k1"] = vt013.hibernate_path(typing=False)
+        actions["silent-k1"] = vt013.sleep_path(typing=False)
     state = guest.state_module()
-    before = state.check_state(guest.GUEST)
+    before = state.check_state(name)
     files = [("job.sh", guest.read(os.path.join(HERE, f"job-{run.split('-')[0]}.sh"))),
              ("job-lib.sh", guest.read(os.path.join(guest.VT015, "job-lib.sh"))),
              ("job-accounts.sh", guest.read(os.path.join(HERE, "job-accounts.sh"))),
              ("job-common.sh", guest.read(os.path.join(HERE, "job-common.sh")))]
-    files += [(name, guest.package(name) if name.endswith(".tgz") else guest.read(os.path.join(HERE, name)))
-              for name in extra]
-    result = flows.run_job(guest.GUEST, run, files, mode="agent", actions=ACTIONS, limit=limit)
-    if state.check_state(guest.GUEST) != before:
+    for item in extra:
+        if isinstance(item, tuple):
+            files.append((item[0], item[1].encode() + b"\n"))
+        elif item.endswith(".tgz"):
+            files.append((item, guest.package(item)))
+        else:
+            files.append((item, guest.read(os.path.join(HERE, item))))
+    result = flows.run_job(name, run, files, mode="agent", actions=actions, limit=limit, options=options)
+    if state.check_state(name) != before:
         rig.fail("the disk state changed during the run")
     if result is None:
         return 1

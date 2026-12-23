@@ -62,7 +62,8 @@ def main():
     copier.SKIP_CAPTURES = Only()
     copier.clean = without_pauses(copier.clean)
     for run in sys.argv[1:]:
-        copier.copy_run(copier.runs_of("vt012-s", run)[-1], run)
+        guest = "vt012-k" if run.startswith("k1-") else "vt012-s"
+        copier.copy_run(copier.runs_of(guest, run)[-1], run)
     return 0
 
 
