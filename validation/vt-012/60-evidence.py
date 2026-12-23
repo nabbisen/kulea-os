@@ -32,6 +32,26 @@ class Only:
         return name not in CAPTURES
 
 
+# lines that the rig writes about a pause of the run: not copied; one neutral
+# note stands in their place (H-003-06, section 10, item 6)
+PAUSE = ("pause detected", "the interval of an unchanged display starts again")
+NOTE = "(lines of this log on a pause of the run are not copied)"
+
+
+def without_pauses(clean):
+    def cleaned(data):
+        lines, noted = [], False
+        for line in clean(data).split("\n"):
+            if any(words in line for words in PAUSE):
+                if not noted:
+                    lines.append(NOTE)
+                noted = True
+            else:
+                lines.append(line)
+        return "\n".join(lines)
+    return cleaned
+
+
 def main():
     if len(sys.argv) < 2:
         sys.exit("usage: 60-evidence.py RUN [RUN ...]")
@@ -40,6 +60,7 @@ def main():
     spec.loader.exec_module(copier)
     copier.EVIDENCE = os.path.join(HERE, "evidence")
     copier.SKIP_CAPTURES = Only()
+    copier.clean = without_pauses(copier.clean)
     for run in sys.argv[1:]:
         copier.copy_run(copier.runs_of("vt012-s", run)[-1], run)
     return 0
