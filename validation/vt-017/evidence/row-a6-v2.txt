@@ -1,0 +1,64 @@
+Row A-6, variant 2 (H-003-05, section 14.7): the password field under both calls with the promise error in both sets, the calls traced
+
+=== vt017-g-7v2-1
+--- result-1
+  | 00:40:49 started /tmp/vt017-bin/vt017-proto, process 81333, environment [('GSK_RENDERER', 'cairo'), ('VT017_EXPECT', 'violetharbor'), ('VT017_FIXED', '1'), ('VT017_PROMISES', 'stdio rpath wpath cpath unix prot_exec flock proc error'), ('VT017_PROMISES2', 'stdio rpath wpath cpath error'), ('VT017_WINDOW', 'password')]
+  | 00:40:50 the window is in the tree after 0.6 s
+  | 00:41:00 ok: the password field is in the tree
+  | 00:41:01 key pressed by the host: tab
+  | 00:41:04 focus after Tab: password text 'Password'
+  | 00:41:04 the program before the first letter in the password field: runs
+  | 00:41:09 text typed by the host: violetharbor
+  | 00:41:19 the program after the text in the password field: runs
+  | 00:41:19 the last line of the program on its field: ['vt017-proto: password field: 12 characters; the expected text: yes']
+  | 00:41:19 ok: the field took and holds the text
+  | 00:41:19 password field: characterCount 12, getText(0, -1) '●●●●●●●●●●●●'
+  | 00:41:24 capture of the display: a6-v2
+  | 00:41:24 message of the program: vt017-proto: sets: promises "stdio rpath wpath cpath unix prot_exec flock proc error" later "stdio rpath wpath cpath error" paths [("/etc/fonts/fonts.conf", "r"), ("/etc/fonts/conf.d", "r"), ("/etc/fonts/conf.avail", "r"), ("/usr/X11R6/lib", "r"), ("/usr/local/share/themes", "r"), ("/usr/local/share
+  | 00:41:24 message of the program: (process:81333): Gtk-WARNING **: 00:40:49.625: Locale not supported by C library.
+  | 00:41:24 message of the program: 	Using the fallback 'C' locale.
+  | 00:41:24 message of the program: (vt017-proto:81333): IBUS-WARNING **: 00:40:49.789: Failed to mkdir /home/tester/.rig/out/scratch/config/ibus/bus: No such file or directory
+  | 00:41:24 message of the program: couldn't lock 16384 bytes of memory (gtk): Function not implemented
+  | 00:41:24 core file: total 4
+  | drwxr-xr-x  2 tester  tester  512 Dec 14 04:12 Desktop
+  | 00:41:24 the program ended with status -15
+  | 00:41:26 ktrace: calls of mlock(2): 1; refusals by pledge(2): 1, of them of mlock: 1
+  | 00:41:26 ktrace: what mlock(2) returns, and how often: {'mlock -1 errno 78 Function not implemented': 1}
+  | 00:41:26 ktrace: a refusal: mlock, "", errno 1 Operation not permitted
+  | 00:41:26 ktrace: 81333 vt017-proto CALL mmap(0,0x2000,0x3<PROT_READ|PROT_WRITE>,0x1002<MAP_PRIVATE|MAP_ANON>,-1,0)
+  | 00:41:26 ktrace: 81333 vt017-proto RET mmap 10243264516096/0x950f2249000
+  | 00:41:26 ktrace: 81333 vt017-proto CALL mmap(0,0x4000,0x3<PROT_READ|PROT_WRITE>,0x1002<MAP_PRIVATE|MAP_ANON>,-1,0)
+  | 00:41:26 ktrace: 81333 vt017-proto RET mmap 10240645140480/0x95056041000
+  | 00:41:26 ktrace: 81333 vt017-proto CALL mlock(0x95056041000,0x4000)
+  | 00:41:26 ktrace: 81333 vt017-proto PLDG mlock, "", errno 1 Operation not permitted
+  | 00:41:26 ktrace: 81333 vt017-proto RET mlock -1 errno 78 Function not implemented
+  | 00:41:26 ktrace: 81333 vt017-proto CALL write(2,0x7d28065131b0,0x44)
+  | 00:41:26 ktrace: 81333 vt017-proto GIO fd 2 wrote 68 bytes
+  | 00:41:26 ktrace: "couldn't lock 16384 bytes of memory (gtk): Function not implemented
+  | 00:41:26 ktrace: "
+  | 00:41:26 ktrace: 81333 vt017-proto RET write 68/0x44
+  | 00:41:26 the program ended with status -15
+  | 00:41:26 orca ended with status None
+--- result-3
+  | vt017-proto: sets: promises "stdio rpath wpath cpath unix prot_exec flock proc error" later "stdio rpath wpath cpath error" paths [("/etc/fonts/fonts.conf", "r"), ("/etc/fonts/conf.d", "r"), ("/etc/fonts/conf.avail", "r"), ("/usr/X11R6/lib", "r"), ("/usr/local/share/themes", "r"), ("/usr/local/share/fonts", "r"), ("/usr/local/lib/gtk-4.0/4.0.0/immodules", "r"), ("/usr/local/lib/libibus-1.0.so.4.5"
+  | (process:81333): Gtk-WARNING **: 00:40:49.625: Locale not supported by C library.
+  | 	Using the fallback 'C' locale.
+  | (vt017-proto:81333): IBUS-WARNING **: 00:40:49.789: Failed to mkdir /home/tester/.rig/out/scratch/config/ibus/bus: No such file or directory
+  | couldn't lock 16384 bytes of memory (gtk): Function not implemented
+  | vt017-proto: password field: 1 characters; the expected text: no
+  | vt017-proto: password field: 2 characters; the expected text: no
+  | vt017-proto: password field: 3 characters; the expected text: no
+  | vt017-proto: password field: 4 characters; the expected text: no
+  | vt017-proto: password field: 5 characters; the expected text: no
+  | vt017-proto: password field: 6 characters; the expected text: no
+  | vt017-proto: password field: 7 characters; the expected text: no
+  | vt017-proto: password field: 8 characters; the expected text: no
+  | vt017-proto: password field: 9 characters; the expected text: no
+  | vt017-proto: password field: 10 characters; the expected text: no
+  | vt017-proto: password field: 11 characters; the expected text: no
+  | vt017-proto: password field: 12 characters; the expected text: yes
+--- result-5
+  | python: /usr/local/bin/python3; mode a6v2; program trial; environment VT017_FIXED=1 GSK_RENDERER=cairo VT017_WINDOW=password VT017_EXPECT=violetharbor VT017_PROMISES=stdio,rpath,wpath,cpath,unix,prot_exec,flock,proc,error VT017_PROMISES2=stdio,rpath,wpath,cpath,error
+  | program: /tmp/vt017-bin/vt017-proto 7ceb93b9f8b36c7443ede055eeeeb3327264dd25eb0d62b893744cbc3c509549
+  | t-vt017.py status 0
+
