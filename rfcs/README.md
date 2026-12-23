@@ -15,7 +15,9 @@ None.
 
 ## Proposed
 
-None.
+| ID | Title | Covers |
+|----|-------|--------|
+| 005 | [Updates, release upgrade, package repository, and offline packages](./proposed/005-updates-upgrade-repository-offline-packages.md) | VT-007, VT-008, VT-009, VT-010 |
 
 ## Implemented
 
