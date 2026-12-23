@@ -1,0 +1,101 @@
+A build of the port of the prototype, mode unsafe (VT-012)
+
+Run vt012-port-unsafe-1: guest vt017-b, started with snapshot from its recorded disk state.
+What the run checked:
+  disk state before the run: recorded vt017-b.qcow2 f64682f9298eb6180674f287cd4e528b1f6ff15a24d1fa3c9bad6a6e23c5cf28
+  disk state before the run: recorded vt017-b.vars.fd 7722fa3cffd615e6c3bf72f0b5569ec33f97fc83e39f33b12789f0454a90fd8a
+  disk state before the run: base vt032-build.qcow2 d3124cf3576da284c9a186f30e5319272120023aa5b9fab84bc6a193b6a08e0e
+  distribution file: 23819 bytes, SHA-256 QWcDI4v1dhso7oP9De9slYmMElQe59QA7Y1rT923w8Y=
+  crates offered: 1; crates.inc and distinfo agree with the list of the release tree
+  disk state after the run: recorded vt017-b.qcow2 f64682f9298eb6180674f287cd4e528b1f6ff15a24d1fa3c9bad6a6e23c5cf28
+  disk state after the run: recorded vt017-b.vars.fd 7722fa3cffd615e6c3bf72f0b5569ec33f97fc83e39f33b12789f0454a90fd8a
+  disk state after the run: base vt032-build.qcow2 d3124cf3576da284c9a186f30e5319272120023aa5b9fab84bc6a193b6a08e0e
+  file from the guest: status, 2 bytes, SHA-256 9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa
+
+Durations of the steps in seconds: from the line RIGSTEP of the step to the
+line of the next one. Guest: the clock of the guest. Rig: the time of the rig,
+noted when the rig read the line (every second), without the pauses of the guard.
+  step	guest seconds	rig seconds
+  versions	0	1
+  setup	0	0
+  extract	0	0
+  trial-unsafe	3	3
+
+Requests of the guest to the service of the rig, counted by status and place:
+  1 x 200 /rig/guest-port.sh
+  1 x 200 /rig/port-mode
+  1 x 200 /rig/port.tar
+  1 x 200 /vt-012/crates-io
+  1 x 200 /vt-012/distfiles
+
+Output of guest-port.sh:
+  | === guest-port begin
+  | mode: unsafe
+  | RIGSTEP versions 1797992734
+  | --- versions
+  | uname: OpenBSD 8.0 amd64
+  | rustc 1.98.1 (48a229cea 2026-09-01) (built from a source tarball)
+  | cargo 1.98.1 (797e8a9bc 2026-08-05) (built from a source tarball)
+  | RIGSTEP setup 1797992734
+  | --- setup
+  | give /usr/ports/distfiles to _pfetch:_pfetch (but not build-stats)
+  | give /usr/ports/pobj/locks to _pbuild:_pbuild
+  | give /usr/ports/packages to _pbuild:_pbuild
+  | give /usr/ports/packages/amd64 to _pbuild:_pbuild
+  | give /usr/ports/bulk/amd64 to _pbuild:_pbuild
+  | give /usr/ports/update/amd64 to _pbuild:_pbuild
+  | give /usr/ports/plist to _pbuild:_pbuild
+  | give /usr/ports/pobj to _pbuild:_pbuild
+  | give /usr/ports/packages/amd64/cache/ to _pfetch:_pfetch
+  | the line added to /usr/ports/infrastructure/db/user.list:
+  | 60100 _kuleahelper	_kuleahelper	sysutils/vt012-helperd
+  | Yes
+  | _pfetch
+  | _pbuild
+  | /usr/ports/pobj
+  | trial 
+  | pf: Status: Enabled for 0 days 00:01:35              Debug: err
+  | the loaded rules (pfctl -s rules):
+  |   | block return all
+  |   | pass all flags S/SA
+  |   | block return in on ! lo0 proto tcp from any to any port 6000:6010
+  |   | block return out log proto tcp all user = 55
+  |   | block return out log proto udp all user = 55
+  | RIGSTEP extract 1797992734
+  | --- extract
+  | ===> Building from scratch vt012-helperd-0.1.0
+  | ===>  Checking files for vt012-helperd-0.1.0
+  | >> Fetch http://10.0.2.100/vt-012/distfiles/vt012-helperd-0.1.0.tar.gz
+  | >> Fetch http://10.0.2.100/vt-012/crates-io/libc/0.2.186/download
+  | >> (SHA256) all files: OK
+  | ===> vt012-helperd-0.1.0 depends on: cargo-generate-vendor->=1.1 -> cargo-generate-vendor-1.1
+  | ===> vt012-helperd-0.1.0 depends on: rust-* -> rust-1.98.1
+  | ===>  Verifying specs:  c pthread c++abi
+  | ===>  found c.104.0 pthread.28.1 c++abi.10.0
+  | ===>  Extracting for vt012-helperd-0.1.0
+  | [modcargo] moving crates to /usr/ports/pobj/vt012-helperd-0.1.0/vt012-helperd-0.1.0/modcargo-crates
+  | make extract as tester: status 0
+  | RIGSTEP trial-unsafe 1797992734
+  | --- trial-unsafe
+  | the line added to vt012-helperd/src/grammar.rs:
+  | pub fn trial_unsafe() { unsafe { std::hint::unreachable_unchecked() } }
+  | the build with the added line: status 2 (a status other than 0 is the refusal)
+  | error: usage of an `unsafe` block
+  |    --> vt012-helperd/src/grammar.rs:435:25
+  |     |
+  | 435 | pub fn trial_unsafe() { unsafe { std::hint::unreachable_unchecked() } }
+  |     |                         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  |     |
+  |     = note: requested on the command line with `-F unsafe-code`
+  | error: could not compile `vt012-helperd` (lib) due to 1 previous error
+  | Caused by:
+  |   process didn't exit successfully: `/usr/local/bin/rustc --crate-name vt012_helperd --edition=2024 vt012-helperd/src/lib.rs --error-format=json --json=diagnostic-rendered-ansi,artifacts,future-incomp
+  | *** Error 101 in . (/usr/ports/devel/cargo/cargo.port.mk:362 'do-build': @cd /usr/ports/pobj/vt012-helperd-0.1.0/vt012-helperd-0.1.0 && /usr...)
+  | *** Error 2 in . (/usr/ports/infrastructure/mk/bsd.port.mk:3084 '/usr/ports/pobj/vt012-helperd-0.1.0/build-amd64/.build_done': @cd /usr/port...)
+  | *** Error 2 in /usr/ports/mystuff/sysutils/vt012-helperd (/usr/ports/infrastructure/mk/bsd.port.mk:2723 'build': @lock=vt012-helperd-0.1.0; ...)
+  | make build as tester: status 2
+  | RIGSTEP end 1797992737
+  | --- end
+  | RIGFILE out 9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa status
+  | archive written to /dev/rsd1c
+  | === guest-port end 0
