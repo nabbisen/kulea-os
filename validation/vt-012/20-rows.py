@@ -91,6 +91,8 @@ ACTIONS = {
     "login-second*": sign_in("second", "PW_SECOND"),
     "d2-shortcut": shortcut,
     "d2-console": text_console,
+    "window*": lambda context: (context.guest.wait_still(10, 300, context.current),
+                                context.guest.capture(context.current + ".png")),
 }
 
 TRIAL = "vt012-helperd-0.1.0-trial.tgz"
@@ -117,6 +119,13 @@ RUNS = {
     "k6": (["t-k5.sh", "t-search.py"], 1800),
     "l1": ([], 900),
     "x1": ([TRIAL], 900),
+    "r1": (["job-session.sh", "t-exec.py"], 900),
+    "r2": (["job-session.sh", "t-exec.py"], 1500),
+    "r3": (["job-session.sh", "t-exec.py"], 1500),
+    "r4": (["job-session.sh", "t-exec.py"], 1500),
+    "r5": (["job-session.sh", "t-exec.py"], 900),
+    "r6": (["job-session.sh", "t-exec.py"], 1200),
+    "w1": ([], 900),
 }
 
 
