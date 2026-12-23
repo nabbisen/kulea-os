@@ -96,6 +96,18 @@ def text_console(context):
     time.sleep(3)
 
 
+def unlock_prompt(path):
+    """Row K-1: the action PATH of VT-013, then one key that brings up the
+    unlock dialog of the locked and blanked screen, and a capture. Nothing is
+    typed into the dialog."""
+    def action(context):
+        path(context)
+        press(context.guest, "shift")
+        time.sleep(3)
+        context.guest.capture(context.current + "-locked.png")
+    return action
+
+
 def window(context):
     """The screen as it stands, once it is still (rows R). An action returns
     the text of its answer, or nothing."""
@@ -167,8 +179,8 @@ def main():
     actions = dict(ACTIONS)
     if run in SECOND:
         vt013 = vt013_module()
-        actions["sleep-k1"] = vt013.sleep_path(typing=False)
-        actions["hib-k1"] = vt013.hibernate_path(typing=False)
+        actions["sleep-k1"] = unlock_prompt(vt013.sleep_path(typing=False))
+        actions["hib-k1"] = unlock_prompt(vt013.hibernate_path(typing=False))
         actions["silent-k1"] = vt013.sleep_path(typing=False)
     state = guest.state_module()
     before = state.check_state(name)
