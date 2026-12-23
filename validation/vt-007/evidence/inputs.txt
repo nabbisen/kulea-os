@@ -1,0 +1,28 @@
+Files that VT-007 added to the local copy (H-005-01, WP-1)
+Source: https://cdn.openbsd.org/pub/OpenBSD (the default mirror of OpenBSD), over HTTPS
+
+file	size in bytes	SHA-256	check on the host
+8.0/packages-stable/amd64/brotli-1.2.1.tgz	451888	25fb57c9fcca94ab135d47e273342e4d314642d51be3d31b39b56c981b520779	agrees with the signed list (package key)
+8.0/packages-stable/amd64/cups-libs-2.4.21.tgz	1587739	609154a3bfecf751de8682f2f026b300def2c4419d3e887dd576db337dd41a1c	agrees with the signed list (package key)
+8.0/packages-stable/amd64/curl-8.24.0.tgz	5137106	119263e5a8655898b6c8bc6d432142bb63afe0cf4d7b0b24e39717a45412a98d	agrees with the signed list (package key)
+8.0/packages-stable/amd64/firefox-esr-153.9.0.tgz	117612299	4f6c73133e3d3041b790860ebd11c91b981c745cdeb5227360d5bd6de8118bf8	agrees with the signed list (package key)
+8.0/packages-stable/amd64/fribidi-1.0.18.tgz	59685	54bcb64f37181dd421352470c3275c9f788bf33b3998a6dc3b50588de2b46a1a	agrees with the signed list (package key)
+8.0/packages-stable/amd64/glib2-2.88.4.tgz	7485011	5f0392a4205be62de0e85700713e948141f792792922c6455567b36ae5c3771f	agrees with the signed list (package key)
+8.0/packages-stable/amd64/glib2-networking-2.90.1.tgz	214932	c9d6a6fa4ccbae87efe64db85e4e5fd5fe3bf278ce28db6af4b9e391b05562b4	agrees with the signed list (package key)
+8.0/packages-stable/amd64/harfbuzz-14.5.1.tgz	2338179	70c4b9b4b9bb4a51626be682eff50845009529903d60dbbc04a8dcea9fae076c	agrees with the signed list (package key)
+8.0/packages-stable/amd64/jpeg-3.2.2v0.tgz	5004028	b9aa754a4b607d77408136767f236d3430a6a273b92dc706e9848bad2ee81194	agrees with the signed list (package key)
+8.0/packages-stable/amd64/libarchive-3.8.11.tgz	3323835	f8717912d3b57682bf30504513f340ad51e1463a594b6a06f6f57d92a6086b34	agrees with the signed list (package key)
+8.0/packages-stable/amd64/libgsf-1.14.60.tgz	1129590	475254f8d1458656452f854d518c520ba9c294b4b6ec6a563c40b1dd6f73e711	agrees with the signed list (package key)
+8.0/packages-stable/amd64/libunbound-1.26.3.tgz	3179060	952ed92df9f3ae9773d7b296ffecf2b86ac2b1e49e888d333c3e66af6b6f1955	agrees with the signed list (package key)
+8.0/packages-stable/amd64/nss-3.130p0.tgz	3052530	9ed53754db7e7e183c0af860addbf2504572f655a483ace1ca30faab9b005331	agrees with the signed list (package key)
+8.0/packages-stable/amd64/openjp2-2.5.4p0.tgz	1093054	5c348210346c6da983362f4753f9c8b78aa8d6a50ef6c6ee60e13c38036b567b	agrees with the signed list (package key)
+8.0/packages-stable/amd64/polkit-128.tgz	272478	eb67cbecfe27a56ee32ac185d36f03c9799528f8e6aee8f1c4d2d18e556205d5	agrees with the signed list (package key)
+8.0/packages-stable/amd64/python-3.14.11.tgz	42404405	cc534371b40b4c61d958a29e7627ab004159cfc07957b11767eb9d460d54a9d9	agrees with the signed list (package key)
+8.0/packages-stable/amd64/quirks-7.228.tgz	11030	e134d5826bcc6326103ccdea2515805e50924830f11578d110051a095d0b0729	agrees with the signed list (package key)
+8.0/packages-stable/amd64/xz-5.8.5.tgz	829334	a07e4a789b79b3a879d09bde1acbf3d81e88b133600e6ecc7dd39dfb679ca844	agrees with the signed list (package key)
+8.0/packages-stable/amd64/zstd-1.5.7p1.tgz	2576384	df4ba4f41f0babcaef40fd4bc48cff170d12a2602f44e951ccd07ec1fc88abe9	agrees with the signed list (package key)
+8.0/packages-stable/amd64/SHA256.sig	55125	de91955a70a1928ff6ae27b98101adb60fac41eb73d89a87fe5aa69e3d0e7f26	signature verified (package key)
+8.0/packages/amd64/portslist-7.55.tgz	685782	01bd5b349fdc6b47c99a1dcb84ad6ac0a9ba2d0abb86f841b914c2ac9c7310fe	agrees with the signed list (package key)
+8.0/packages/amd64/index.txt	1000382	579b05f96b6a46786687d3dca9ae8ef9ceb752aeda51006985c2b302af016d21	not signed; used for row K-7 only
+dbupdates/80/SHA256.sig	242	98308a391318d4ba8ee17cc5a17f42c5c833d2ef7412cab8834ba43dbef01eb3	signature verified (base key)
+dbupdates/dbupdates.tgz	346087	25427d863fc07691b524d0a506ff80512cddba97085930c8d279e2172f215d6d	agrees with the signed list (base key)
