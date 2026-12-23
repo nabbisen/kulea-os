@@ -21,7 +21,7 @@ sleep 10
 rcctl enable sshd && rcctl start sshd
 pid=$(pgrep -f '^/usr/local/sbin/vt012-helperd$')
 echo "executor: $pid"
-ps -o pid,user,pledge,args -p "$pid"
+ps -ww -o pid,user,pledge,args -p "$pid"
 ktrace -di -t cnpx -f /tmp/kt.out -p "$pid" || echo "ktrace failed"
 
 client() { su -l tester -c /usr/local/bin/vt012-client; }
@@ -39,7 +39,7 @@ sleep 3
 
 ktrace -C
 echo "--- is the executor still there"
-ps -o pid,user,pledge,args -p "$pid"
+ps -ww -o pid,user,pledge,args -p "$pid"
 kdump -f /tmp/kt.out -p "$pid" >"$OUT/s1-kdump-executor.txt"
 kdump -f /tmp/kt.out | grep -E "PLDG|PSIG|execve|ARGS|NAMI" >"$OUT/s1-kdump-exec-namei.txt"
 echo "--- system calls of the executor, with the number of each"

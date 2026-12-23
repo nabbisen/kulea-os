@@ -23,7 +23,8 @@ ls -l /etc/rc.d/kulea_helperd
 cat /etc/rc.d/kulea_helperd
 echo "--- the service starts and runs"
 rcctl enable kulea_helperd && rcctl start kulea_helperd; echo "status $?"
-ps -axo pid,user,pledge,args | grep '[v]t012-helperd'
+ps -axww -o pid,user,pledge,args | grep '[v]t012-helperd'
+rcctl check kulea_helperd; echo "status of rcctl check: $?"
 ls -ld /var/run/kulea /var/run/kulea/*
 echo "--- stop, disable, pkg_delete"
 rcctl stop kulea_helperd; rcctl disable kulea_helperd
