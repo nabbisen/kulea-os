@@ -1,0 +1,2 @@
+Dec 23 08:06:14 rig kulea-helperd[25901]: started
+Dec 23 08:07:27 rig kulea-helperd[25901]: operation=OP-05 user=1000 name=tester class=A authorization=none result=ok action=suspend failures=0 time=1798013247

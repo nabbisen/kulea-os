@@ -24,9 +24,12 @@ sys.path.insert(0, os.path.join(TOP, "vt-032"))
 # captures that are copied, by their file name in the run
 # R-2: the screen after the sign-out of the account signed in automatically;
 # R-3: the sign-in window after each of the two abnormal ends (looked at: the
-# sign-in window of the profile and the desktop show no artwork of OpenBSD)
+# sign-in window of the profile and the desktop show no artwork of OpenBSD);
+# R-4: what the display shows after the end of xenodm(1);
+# K-1: the unlock dialog of the locked session, with the wallpaper of Xfce
 CAPTURES = ("window-after-second.png", "window-after-first.png", "window-after-xserver.png",
-            "window-restarted.png", "window-after-logout.png", "window-again.png")
+            "window-restarted.png", "window-after-logout.png", "window-again.png",
+            "sleep-k1-locked.png", "hib-k1-locked.png")
 
 
 class Only:

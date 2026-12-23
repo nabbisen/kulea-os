@@ -1,0 +1,63 @@
+=== run k1 begin (silent-k1)
+--- apmd: 27479 /usr/sbin/apmd
+--- swap and memory
+total: 2754350 1K-blocks allocated, 0 used, 2754350 available
+hw.physmem=4252233728
+fresh_home tester: autostart 
+RIGSIGNAL test login-tester
+RIGSIGNAL signed-in tester
+ack of the host: login-tester (after 19 s): 1
+session record after 0 s: 1000 :0 1798013193
+drwxr-xr-x  2 root  wheel  512 Dec 23 08:06 /var/run/kulea
+srw-rw-rw-  1 root  wheel    0 Dec 23 08:06 /var/run/kulea/helper.sock
+-rw-r--r--  1 root  wheel   19 Dec 23 08:06 /var/run/kulea/session
+session ready after 0 s (the launcher of the session wrote ~/.rig/ready)
+test t-k1.sh started through the launcher of the session
+RIGSIGNAL test silent-k1
+ack of the host: silent-k1 (after 1 s): 1
+status of the test: 0 after 174 s
+--- log of the test
+--- state before the request (time 1798013244)
+screensaver: The screensaver is inactive The screensaver is not inhibited 
+lock state file: mtime stat: /tmp/run/user/1000/kulea-lock-state: No such file or directory content cat: /tmp/run/user/1000/kulea-lock-state: No such file or directory
+--- the client sends OP-05 suspend (time 1798013246)
+connected
+result=ok exit-status=0
+the client ended (time 1798013247)
+resume logged by apmd(8): no
+--- state 20 s after the resume (time 1798013393)
+screensaver: The screensaver is active The screensaver is not inhibited 
+lock state file: mtime 1798013246 content 1798013246
+--- system log: apmd, the lock, the helper
+Dec 23 03:56:45 rig groupadd[93937]: new group added: name=_kuleahelper, gid=60100
+Dec 23 03:56:45 rig useradd[65907]: new user added: name=_kuleahelper, uid=60100, gid=60100, home=/var/empty, shell=/sbin/nologin
+Dec 23 08:07:26 rig apmd: system suspending
+Dec 23 08:07:26 rig apmd: system suspending
+Dec 23 08:06:14 rig kulea-helperd[25901]: started
+Dec 23 08:07:27 rig kulea-helperd[25901]: operation=OP-05 user=1000 name=tester class=A authorization=none result=ok action=suspend failures=0 time=1798013247
+--- dmesg, the last lines
+wsdisplay0 at efifb0 mux 1: console (std, vt100 emulation), using wskbd0
+wsdisplay0: screen 1-5 added (std, vt100 emulation)
+enable mbufs in high memory
+uhidev0 at uhub0 port 5 configuration 1 interface 0 "QEMU QEMU USB Tablet" rev 2.00/0.00 addr 2
+uhidev0: iclass 3/0
+ums0 at uhidev0: 5 buttons, Z dir
+wsmouse1 at ums0 mux 0
+uaudio0 at uhub0 port 6 configuration 1 interface 1 "QEMU QEMU USB Audio" rev 1.00/0.00 addr 3
+uaudio0: class v1, full-speed, sync, channels: 2 play, 0 rec, 3 ctls
+audio0 at uaudio0
+vscsi0 at root
+scsibus2 at vscsi0: 256 targets
+softraid0 at root
+scsibus3 at softraid0: 256 targets
+root on sd0a (c2a570b48af14701.a) swap on sd0b dump on sd0b
+--- log of the helper
+Dec 23 08:06:14 rig kulea-helperd[25901]: started
+Dec 23 08:07:27 rig kulea-helperd[25901]: operation=OP-05 user=1000 name=tester class=A authorization=none result=ok action=suspend failures=0 time=1798013247
+RIGFILE out 9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa job-status
+RIGFILE out 9a3ea9489e716daf8373bd787769329c34cafcdd652d50f41fcf51d59da9bd1f k1-log.txt
+RIGFILE out ff0200277764fd8a73b00b2f8b1f039afea22769f3bee12dc7f36e04c047c7c0 k1.txt
+RIGFILE out e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855 test.log
+archive of the results written to /dev/rsd1c
+=== job end 0
+RIGSIGNAL job-end 0

@@ -1,0 +1,36 @@
+     0.0s  QEMU started: 30-guest.sh RUNDIR DISK snapshot acpi-wake ahci ps2-kbd transfer
+(lines of this log on a pause of the run are not copied)
+    39.2s  signal of the guest: start-complete
+    39.2s  signal of the guest: job-received
+    39.2s  the checksums of all files of the job agree
+    41.2s  signal of the guest: job-start
+    41.2s  signal of the job: login-tester
+    41.2s  event RTC_CHANGE {"offset": 0, "qom-path": "/machine/unattached/device[4]/rtc"}
+    41.2s  event NIC_RX_FILTER_CHANGED {"path": "/machine/peripheral-anon/device[2]/virtio-backend"}
+   132.2s  display unchanged since 122.2s: sign-in window
+   132.3s  display captured: login-tester.png
+   132.3s  keys: 'tester\n'
+   134.8s  keys: '(password of tester)'
+   140.9s  answer to the job: login-tester
+   917.0s  signal of the job: sleep-k1
+   917.0s  answer to the job: sleep-k1
+   921.2s  event RTC_CHANGE {"offset": -758, "qom-path": "/machine/unattached/device[4]/rtc"}
+   921.3s  event SUSPEND {}
+   921.3s  MOMENT sleep-k1: the guest is suspended (state suspended)
+   921.3s  display captured: sleep-k1-suspended.png
+   931.3s  event WAKEUP {}
+   931.3s  MOMENT sleep-k1: wake event sent
+   931.3s  MOMENT sleep-k1: event WAKEUP seen; state running
+   931.3s  display captured: sleep-k1-wake-0.png
+   934.3s  display captured: sleep-k1-wake-3.png
+   937.3s  display captured: sleep-k1-wake-6.png
+   943.3s  display captured: sleep-k1-wake-12.png
+   943.3s  keys: shift
+   946.8s  display captured: sleep-k1-locked.png
+   946.8s  answer to the job: sleep-k1
+  2194.0s  signal of the job: resumed-sleep-k1
+  2194.0s  answer to the job: resumed-sleep-k1
+  2211.2s  event POWERDOWN {}
+  2238.9s  event RTC_CHANGE {"offset": -2020, "qom-path": "/machine/unattached/device[4]/rtc"}
+  2239.4s  event SHUTDOWN {"guest": true, "reason": "guest-shutdown"}
+  2239.4s  QEMU ended

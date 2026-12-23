@@ -1,0 +1,23 @@
+     0.0s  QEMU started: 30-guest.sh RUNDIR DISK snapshot ahci ps2-kbd transfer
+    28.2s  signal of the guest: start-complete
+    28.2s  signal of the guest: job-received
+    28.2s  the checksums of all files of the job agree
+    31.2s  signal of the guest: job-start
+    31.2s  signal of the job: login-tester
+    31.2s  event RTC_CHANGE {"offset": 0, "qom-path": "/machine/unattached/device[4]/rtc"}
+    31.2s  event NIC_RX_FILTER_CHANGED {"path": "/machine/peripheral-anon/device[2]/virtio-backend"}
+    41.3s  display unchanged since 31.2s: sign-in window
+    41.3s  display captured: login-tester.png
+    41.3s  keys: 'tester\n'
+    43.8s  keys: '(password of tester)'
+    50.0s  answer to the job: login-tester
+(lines of this log on a pause of the run are not copied)
+    97.0s  signal of the job: silent-k1
+    97.0s  answer to the job: silent-k1
+   415.6s  MOMENT silent-k1: no event SUSPEND within 120 s; state running
+   415.6s  display captured: silent-k1-nosuspend.png
+   415.6s  answer to the job: silent-k1
+   436.6s  event POWERDOWN {}
+   450.1s  event RTC_CHANGE {"offset": -190, "qom-path": "/machine/unattached/device[4]/rtc"}
+   450.7s  event SHUTDOWN {"guest": true, "reason": "guest-shutdown"}
+   450.7s  QEMU ended

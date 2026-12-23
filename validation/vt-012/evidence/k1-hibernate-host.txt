@@ -1,0 +1,42 @@
+     0.0s  QEMU started: 30-guest.sh RUNDIR DISK snapshot keep ahci ps2-kbd transfer
+    28.2s  signal of the guest: start-complete
+    28.2s  signal of the guest: job-received
+    28.2s  the checksums of all files of the job agree
+    31.2s  signal of the guest: job-start
+    31.2s  signal of the job: login-tester
+    31.2s  event RTC_CHANGE {"offset": -1, "qom-path": "/machine/unattached/device[4]/rtc"}
+    31.2s  event NIC_RX_FILTER_CHANGED {"path": "/machine/peripheral-anon/device[2]/virtio-backend"}
+    41.3s  display unchanged since 31.2s: sign-in window
+    41.3s  display captured: login-tester.png
+    41.3s  keys: 'tester\n'
+    43.8s  keys: '(password of tester)'
+    50.0s  answer to the job: login-tester
+(lines of this log on a pause of the run are not copied)
+    97.0s  signal of the job: hib-k1
+    97.0s  answer to the job: hib-k1
+   101.5s  event RTC_CHANGE {"offset": -1, "qom-path": "/machine/unattached/device[4]/rtc"}
+   106.4s  event SUSPEND_DISK {}
+   106.4s  event SHUTDOWN {"guest": true, "reason": "guest-shutdown"}
+   106.4s  event STOP {}
+   106.4s  MOMENT hib-k1: the guest powered off (state shutdown): {'guest': True, 'reason': 'guest-shutdown'}
+   106.4s  display captured: hib-k1-off.png
+   111.4s  event RESET {"guest": false, "reason": "host-qmp-system-reset"}
+   111.4s  event RESUME {}
+   111.4s  MOMENT hib-k1: reset and cont sent; state running
+   123.4s  MOMENT hib-k1: the job reports that the guest runs again
+   123.4s  event RTC_CHANGE {"offset": -1, "qom-path": "/machine/unattached/device[4]/rtc"}
+   123.4s  display captured: hib-k1-wake-0.png
+   126.4s  display captured: hib-k1-wake-3.png
+   129.4s  display captured: hib-k1-wake-6.png
+   135.5s  display captured: hib-k1-wake-12.png
+   135.5s  keys: shift
+   139.0s  display captured: hib-k1-locked.png
+   139.0s  answer to the job: hib-k1
+   140.0s  signal of the job: resumed-hib-k1
+   140.0s  answer to the job: resumed-hib-k1
+   145.0s  event POWERDOWN {}
+   158.3s  event RTC_CHANGE {"offset": -3, "qom-path": "/machine/unattached/device[4]/rtc"}
+   158.8s  event SHUTDOWN {"guest": true, "reason": "guest-shutdown"}
+   158.8s  event STOP {}
+   158.8s  event SHUTDOWN {"guest": false, "reason": "host-qmp-quit"}
+   158.8s  QEMU ended

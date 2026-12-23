@@ -1,0 +1,11 @@
+--- state before the request (time 1798015987)
+screensaver: The screensaver is inactive The screensaver is not inhibited 
+lock state file: mtime stat: /tmp/run/user/1000/kulea-lock-state: No such file or directory content cat: /tmp/run/user/1000/kulea-lock-state: No such file or directory
+--- the client sends OP-05 hibernate (time 1798015989)
+connected
+result=ok exit-status=0
+the client ended (time 1798015990)
+resume logged by apmd(8): yes
+--- state 20 s after the resume (time 1798016033)
+screensaver: The screensaver is active The screensaver is not inhibited 
+lock state file: mtime 1798016013 content 1798016013
