@@ -190,7 +190,12 @@ def main():
         return 1
     print(f"{os.path.basename(result.run)}: the job ended with status {result.status};"
           f" problems: {result.problems or 'none'}")
-    return 0 if result.status == 0 and not result.problems else 1
+    # a job goes on after a sign-in that did not happen: its status does not tell
+    missed = re.findall(rb"^(?:no ack of the host within .*|session record after \d+ s: cat: .*)",
+                        result.serial(), re.M)
+    if missed:
+        print(f"{os.path.basename(result.run)}: not valid: {missed[0].decode(errors='replace')}")
+    return 0 if result.status == 0 and not result.problems and not missed else 1
 
 
 if __name__ == "__main__":

@@ -14,14 +14,16 @@ chmod 755 "$DIR"
 . "$DIR/job-session.sh"
 if [ ! -f /root/r6-phase1.txt ]; then
 	echo "=== run r6 begin"
+	# the signal to the host is a line of standard output: it must reach the
+	# serial console at once, so the sign-in goes through tee(1)
+	sign_in_of tester 2>&1 | tee /root/r6-phase1.txt
 	{
-		sign_in_of tester
 		echo "=== phase 1, before the restart"
 		look "during the session"
 		rcctl disable kulea_helperd
 		ls -l /var/run/kulea
 		echo "boot time: $(sysctl -n kern.boottime)"
-	} >/root/r6-phase1.txt 2>&1
+	} >>/root/r6-phase1.txt 2>&1
 	cat /root/r6-phase1.txt
 	sync
 	reboot

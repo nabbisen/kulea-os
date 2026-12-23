@@ -14,6 +14,9 @@ echo "=== run r5 begin"
 {
 	sign_in_of tester
 	look "during the session of tester"
+	rcctl enable sshd && rcctl start sshd
+	rcctl check sshd >/dev/null
+	echo "sshd before the request: status of rcctl check: $?"
 	{
 		echo remote-login-off
 		echo "wait 80"
@@ -34,8 +37,8 @@ echo "=== run r5 begin"
 	echo suspend | client_as second
 	echo "--- a new client of tester"
 	echo suspend | client_as tester
-	rcctl get sshd status
-	echo "status of rcctl get sshd status: $?"
+	rcctl check sshd >/dev/null
+	echo "sshd after the requests: status of rcctl check: $?"
 } 2>&1 | tee "$OUT/r5.txt"
 echo "--- log of the helper"
 helper_log | tee "$OUT/r5-log.txt"

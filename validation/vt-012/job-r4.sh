@@ -36,6 +36,12 @@ echo "=== run r4 begin"
 	tree
 	echo "a client of tester (OP-05 suspend):"
 	echo suspend | client_as tester
+	echo "=== the session that was left is signed out"
+	logout_of tester
+	sleep 30
+	ask window-after-logout 600
+	look "30 s after the sign-out"
+	tree
 } 2>&1 | tee "$OUT/r4.txt"
 echo "--- log of the helper and of the display manager"
 { helper_log; cat /var/log/xenodm.log; } | tee "$OUT/r4-log.txt"
