@@ -28,8 +28,12 @@ EOT
 
 sh "$dir/d2-one.sh" "a start entry of the session" >"$out/d2-session.txt" 2>&1
 
-xfconf-query -c xfce4-keyboard-shortcuts -p '/commands/custom/<Primary><Alt>j' \
-    -n -t string -s "sh $dir/d2-key.sh"
+# The desktop reads its shortcuts from "custom" once it has copied the defaults
+# there, and from "default" before that; the shortcut is set in both.
+for kind in default custom; do
+	xfconf-query -c xfce4-keyboard-shortcuts -p "/commands/$kind/<Primary><Alt>j" \
+	    -n -t string -s "sh $dir/d2-key.sh"
+done
 sleep 5
 touch "$out/signal-d2-shortcut"
 n=0
