@@ -1,0 +1,47 @@
+=== run w1 begin
+RIGSIGNAL test login-tester
+RIGSIGNAL signed-in tester
+ack of the host: login-tester (after 19 s): 1
+session record after 0 s: 1000 :0 1798011792
+drwxr-xr-x  2 root  wheel  512 Dec 23 07:43 /var/run/kulea
+srw-rw-rw-  1 root  wheel    0 Dec 23 07:42 /var/run/kulea/helper.sock
+-rw-r--r--  1 root  wheel   19 Dec 23 07:43 /var/run/kulea/session
+ sshdsshd before: status of rcctl check: 0
+=== a restart while a request waits for its authentication
+connected
+result=authentication-required
+--- rcctl restart kulea_helperd
+ kulea_helperd kulea_helperd--- the client at its end
+connected
+result=authentication-required
+waited 15 s
+closed by the helper
+sshd after it: status of rcctl check: 0
+--- a new request of class B
+connected
+result=authentication-required
+sshd after that request, which was not authenticated: status of rcctl check: 0
+=== a restart during an active period
+connected
+result=authentication-required
+result=ok enabled=false running=false
+result=ok enabled=false running=false
+--- rcctl restart kulea_helperd
+ kulea_helperd kulea_helperd--- a request of class B after it
+connected
+result=authentication-required
+sshd at the end (the period before the restart had turned it off): status of rcctl check: 1
+--- log of the helper
+Dec 23 07:42:54 rig kulea-helperd[4548]: started
+Dec 23 07:43:39 rig kulea-helperd[87086]: started
+Dec 23 07:43:48 rig kulea-helperd[87086]: operation=OP-20 user=1000 name=tester class=B authorization=none result=dropped (the connection ended) failures=0 time=1798011828
+Dec 23 07:43:48 rig kulea-helperd[87086]: operation=OP-20 user=1000 name=tester class=B authorization=password result=ok failures=0 time=1798011828
+Dec 23 07:43:48 rig kulea-helperd[87086]: operation=OP-20 user=1000 name=tester class=B authorization=period result=ok failures=0 time=1798011828
+Dec 23 07:43:49 rig kulea-helperd[18966]: started
+Dec 23 07:43:49 rig kulea-helperd[18966]: operation=OP-20 user=1000 name=tester class=B authorization=none result=dropped (the connection ended) failures=0 time=1798011829
+RIGFILE out 9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa job-status
+RIGFILE out 46093d43d687b55fdb7d965f094d188d5d2a255168b5dcd51a197328734b8acb w1-log.txt
+RIGFILE out b64aaa2cf1f69a5343d473a9c846a2ff5aade955795e23456609972cd4e104e6 w1.txt
+archive of the results written to /dev/rsd1c
+=== job end 0
+RIGSIGNAL job-end 0

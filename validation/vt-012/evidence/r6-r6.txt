@@ -1,0 +1,28 @@
+RIGSIGNAL test login-tester
+ack of the host: login-tester (after 19 s): 1
+session record after 0 s: 1000 :0 1798011678
+drwxr-xr-x  2 root  wheel  512 Dec 23 07:41 /var/run/kulea
+srw-rw-rw-  1 root  wheel    0 Dec 23 07:41 /var/run/kulea/helper.sock
+-rw-r--r--  1 root  wheel   19 Dec 23 07:41 /var/run/kulea/session
+=== phase 1, before the restart
+--- during the session (07:41:39)
+drwxr-xr-x  2 root  wheel  512 Dec 23 07:41 /var/run/kulea
+srw-rw-rw-  1 root  wheel    0 Dec 23 07:41 /var/run/kulea/helper.sock
+-rw-r--r--  1 root  wheel   19 Dec 23 07:41 /var/run/kulea/session
+record: 1000 :0 1798011678
+crw-------  1 tester  tester   0, 0 Dec 23 07:41 /dev/console
+crw-------  1 root    wheel   12, 4 Dec 10 03:44 /dev/ttyC4
+total 4
+srw-rw-rw-  1 root  wheel   0 Dec 23 07:41 helper.sock
+-rw-r--r--  1 root  wheel  19 Dec 23 07:41 session
+boot time: 1798011647
+=== phase 2, after the restart; the service is disabled, so the helper has not started
+boot time: 1798011714
+ls: /var/run/kulea: No such file or directory
+ls: /var/run/kulea/*: No such file or directory
+no process of the helper
+=== the helper is started
+ kulea_helperddrwxr-xr-x  2 root  wheel  512 Dec 23 07:42 /var/run/kulea
+srw-rw-rw-  1 root  wheel    0 Dec 23 07:42 /var/run/kulea/helper.sock
+a client of tester, before a sign-in:
+closed by the helper

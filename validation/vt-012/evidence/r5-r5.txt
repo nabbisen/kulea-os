@@ -1,0 +1,40 @@
+RIGSIGNAL test login-tester
+ack of the host: login-tester (after 19 s): 1
+session record after 0 s: 1000 :0 1798011514
+drwxr-xr-x  2 root  wheel  512 Dec 23 07:38 /var/run/kulea
+srw-rw-rw-  1 root  wheel    0 Dec 23 07:38 /var/run/kulea/helper.sock
+-rw-r--r--  1 root  wheel   19 Dec 23 07:38 /var/run/kulea/session
+--- during the session of tester (07:38:55)
+drwxr-xr-x  2 root  wheel  512 Dec 23 07:38 /var/run/kulea
+srw-rw-rw-  1 root  wheel    0 Dec 23 07:38 /var/run/kulea/helper.sock
+-rw-r--r--  1 root  wheel   19 Dec 23 07:38 /var/run/kulea/session
+record: 1000 :0 1798011514
+crw-------  1 tester  tester   0, 0 Dec 23 07:38 /dev/console
+crw-------  1 root    wheel   12, 4 Dec 10 03:44 /dev/ttyC4
+ sshdsshd before the request: status of rcctl check: 0
+--- the client of tester after 5 s (07:39:00)
+connected
+result=authentication-required
+sign out of tester (xfce4-session 8601)
+status 0
+RIGSIGNAL test login-second
+ack of the host: login-second (after 20 s): 1
+waited 0 s for a record of user 1004: 1004 :0 1798011555
+--- during the session of second (07:39:20)
+drwxr-xr-x  2 root  wheel  512 Dec 23 07:39 /var/run/kulea
+srw-rw-rw-  1 root  wheel    0 Dec 23 07:38 /var/run/kulea/helper.sock
+-rw-r--r--  1 root  wheel   19 Dec 23 07:39 /var/run/kulea/session
+record: 1004 :0 1798011555
+crw--w--w-  1 second  second   0, 0 Dec 23 07:38 /dev/console
+crw-------  1 root    wheel   12, 4 Dec 10 03:44 /dev/ttyC4
+--- the client of tester is at its wait (07:39:20)
+connected
+result=authentication-required
+waited 80 s
+closed by the helper
+--- a client of second (OP-05 suspend)
+connected
+result=ok exit-status=0
+--- a new client of tester
+closed by the helper
+sshd after the requests: status of rcctl check: 0

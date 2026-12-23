@@ -1,0 +1,24 @@
+     0.0s  QEMU started: 30-guest.sh RUNDIR DISK snapshot transfer
+    25.2s  signal of the guest: start-complete
+    25.2s  signal of the guest: job-received
+    25.2s  the checksums of all files of the job agree
+    27.2s  signal of the guest: job-start
+    27.2s  signal of the job: login-tester
+    27.2s  event RTC_CHANGE {"offset": 0, "qom-path": "/machine/unattached/device[4]/rtc"}
+    27.2s  event NIC_RX_FILTER_CHANGED {"path": "/machine/peripheral-anon/device[3]/virtio-backend"}
+    37.3s  display unchanged since 27.2s: sign-in window
+    37.3s  display captured: login-tester.png
+    37.3s  keys: 'tester\n'
+    39.8s  keys: '(password of tester)'
+    46.0s  answer to the job: login-tester
+(lines of this log on a pause of the run are not copied)
+    67.0s  signal of the job: login-second
+    78.0s  display unchanged since 68.0s: sign-in window
+    78.0s  display captured: login-second.png
+    78.0s  keys: 'second\n'
+    80.6s  keys: '(password of second)'
+    86.7s  answer to the job: login-second
+   145.7s  event POWERDOWN {}
+   159.2s  event RTC_CHANGE {"offset": -1, "qom-path": "/machine/unattached/device[4]/rtc"}
+   159.7s  event SHUTDOWN {"guest": true, "reason": "guest-shutdown"}
+   159.7s  QEMU ended

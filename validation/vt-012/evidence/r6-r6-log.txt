@@ -1,0 +1,3 @@
+Dec 23 07:41:00 rig kulea-helperd[637]: started
+Dec 23 07:42:10 rig kulea-helperd[16876]: started
+Dec 23 07:42:10 rig kulea-helperd[16876]: connection refused: user 1000 is not the local session user

@@ -1,0 +1,81 @@
+=== run r6 begin
+RIGSIGNAL test login-tester
+RIGSIGNAL signed-in tester
+ack of the host: login-tester (after 19 s): 1
+session record after 0 s: 1000 :0 1798011678
+drwxr-xr-x  2 root  wheel  512 Dec 23 07:41 /var/run/kulea
+srw-rw-rw-  1 root  wheel    0 Dec 23 07:41 /var/run/kulea/helper.sock
+-rw-r--r--  1 root  wheel   19 Dec 23 07:41 /var/run/kulea/session
+RIGSIGNAL test login-tester
+ack of the host: login-tester (after 19 s): 1
+session record after 0 s: 1000 :0 1798011678
+drwxr-xr-x  2 root  wheel  512 Dec 23 07:41 /var/run/kulea
+srw-rw-rw-  1 root  wheel    0 Dec 23 07:41 /var/run/kulea/helper.sock
+-rw-r--r--  1 root  wheel   19 Dec 23 07:41 /var/run/kulea/session
+=== phase 1, before the restart
+--- during the session (07:41:39)
+drwxr-xr-x  2 root  wheel  512 Dec 23 07:41 /var/run/kulea
+srw-rw-rw-  1 root  wheel    0 Dec 23 07:41 /var/run/kulea/helper.sock
+-rw-r--r--  1 root  wheel   19 Dec 23 07:41 /var/run/kulea/session
+record: 1000 :0 1798011678
+crw-------  1 tester  tester   0, 0 Dec 23 07:41 /dev/console
+crw-------  1 root    wheel   12, 4 Dec 10 03:44 /dev/ttyC4
+total 4
+srw-rw-rw-  1 root  wheel   0 Dec 23 07:41 helper.sock
+-rw-r--r--  1 root  wheel  19 Dec 23 07:41 session
+boot time: 1798011647
+BdsDxe: loading Boot0005 "OpenBSD" from HD(1,GPT,A678216C-FCE0-4545-A923-D573CF9287C8,0x40,0x82000)/\EFI\OPENBSD\BOOTX64.EFI
+BdsDxe: starting Boot0005 "OpenBSD" from HD(1,GPT,A678216C-FCE0-4545-A923-D573CF9287C8,0x40,0x82000)/\EFI\OPENBSD\BOOTX64.EFI
+probing: pc0 com0 mem[640K 7M 24K 2014M 19M 32K 2048M]
+disk: hd0
+>> OpenBSD/amd64 BOOTX64 3.71
+|/-\|/-\|/boot> 
+-\|/-\|/-\booting hd0a:/bsd: |/-\|/23205813-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-+4826121\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/+464064-\|/-\|/-\|/-\|/-\|/-\|/-\|/+0+1392640- [2091078\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\+137+1572048|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\+1266956|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|]=0x2136ef8
+entry point at 0x1001000
+RIGSIGNAL start-complete
+RIGFILE in 589b6cd564e34700b51d1ce3e36eb9673eae6413b315f29317f1f124b92c5220 job-accounts.sh
+RIGFILE in 43fe62b7056d7daf4256a7c65a2a57aa0cae01ca4eb4baa766625dd2293119a3 job-common.sh
+RIGFILE in 53d3e2ae1609a45c0866704705fe807c7c414680452f44371c222b83e45d787b job-lib.sh
+RIGFILE in 4ab9544c1d827bf58118df72cc1a5bd3dfe2f28b5d255292a6563cfe458523de job-session.sh
+RIGFILE in 86b934d62747f776230d7436cc56a3a6309b8c5b7b821f6dd91109cf6106d493 job.sh
+RIGFILE in e51eb2b7945fbe80064b8f618f8fc8f520118315226a6de2995ba652eac9abed t-exec.py
+RIGSIGNAL job-received
+RIGSIGNAL job-start
+RIGSIGNAL test login-tester
+ack of the host: login-tester (after 19 s): 1
+session record after 0 s: 1000 :0 1798011678
+drwxr-xr-x  2 root  wheel  512 Dec 23 07:41 /var/run/kulea
+srw-rw-rw-  1 root  wheel    0 Dec 23 07:41 /var/run/kulea/helper.sock
+-rw-r--r--  1 root  wheel   19 Dec 23 07:41 /var/run/kulea/session
+=== phase 1, before the restart
+--- during the session (07:41:39)
+drwxr-xr-x  2 root  wheel  512 Dec 23 07:41 /var/run/kulea
+srw-rw-rw-  1 root  wheel    0 Dec 23 07:41 /var/run/kulea/helper.sock
+-rw-r--r--  1 root  wheel   19 Dec 23 07:41 /var/run/kulea/session
+record: 1000 :0 1798011678
+crw-------  1 tester  tester   0, 0 Dec 23 07:41 /dev/console
+crw-------  1 root    wheel   12, 4 Dec 10 03:44 /dev/ttyC4
+total 4
+srw-rw-rw-  1 root  wheel   0 Dec 23 07:41 helper.sock
+-rw-r--r--  1 root  wheel  19 Dec 23 07:41 session
+boot time: 1798011647
+=== phase 2, after the restart; the service is disabled, so the helper has not started
+boot time: 1798011714
+ls: /var/run/kulea: No such file or directory
+ls: /var/run/kulea/*: No such file or directory
+no process of the helper
+=== the helper is started
+ kulea_helperddrwxr-xr-x  2 root  wheel  512 Dec 23 07:42 /var/run/kulea
+srw-rw-rw-  1 root  wheel    0 Dec 23 07:42 /var/run/kulea/helper.sock
+a client of tester, before a sign-in:
+closed by the helper
+--- log of the helper
+Dec 23 07:41:00 rig kulea-helperd[637]: started
+Dec 23 07:42:10 rig kulea-helperd[16876]: started
+Dec 23 07:42:10 rig kulea-helperd[16876]: connection refused: user 1000 is not the local session user
+RIGFILE out 9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa job-status
+RIGFILE out fda5bea61cf7e4dc4ea7a7fbb0eb47a1bb387560c47d5188dbdcced2198a857a r6-log.txt
+RIGFILE out 1fc7964fd2b92e899fc96f927ccbd401840d2a3cb77717eef6ddc036d2bd161c r6.txt
+archive of the results written to /dev/rsd1c
+=== job end 0
+RIGSIGNAL job-end 0

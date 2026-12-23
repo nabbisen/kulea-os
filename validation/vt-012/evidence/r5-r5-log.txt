@@ -1,0 +1,5 @@
+Dec 23 07:38:16 rig kulea-helperd[38953]: started
+Dec 23 07:40:15 rig kulea-helperd[38953]: connection closed: user 1000 is not the local session user
+Dec 23 07:40:15 rig kulea-helperd[38953]: operation=OP-20 user=1000 name=tester class=B authorization=none result=dropped (the connection ended) failures=0 time=1798011615
+Dec 23 07:40:16 rig kulea-helperd[38953]: operation=OP-05 user=1004 name=second class=A authorization=none result=ok action=suspend failures=0 time=1798011616
+Dec 23 07:40:16 rig kulea-helperd[38953]: connection refused: user 1000 is not the local session user

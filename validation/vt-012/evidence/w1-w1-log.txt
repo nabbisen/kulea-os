@@ -1,0 +1,7 @@
+Dec 23 07:42:54 rig kulea-helperd[4548]: started
+Dec 23 07:43:39 rig kulea-helperd[87086]: started
+Dec 23 07:43:48 rig kulea-helperd[87086]: operation=OP-20 user=1000 name=tester class=B authorization=none result=dropped (the connection ended) failures=0 time=1798011828
+Dec 23 07:43:48 rig kulea-helperd[87086]: operation=OP-20 user=1000 name=tester class=B authorization=password result=ok failures=0 time=1798011828
+Dec 23 07:43:48 rig kulea-helperd[87086]: operation=OP-20 user=1000 name=tester class=B authorization=period result=ok failures=0 time=1798011828
+Dec 23 07:43:49 rig kulea-helperd[18966]: started
+Dec 23 07:43:49 rig kulea-helperd[18966]: operation=OP-20 user=1000 name=tester class=B authorization=none result=dropped (the connection ended) failures=0 time=1798011829

@@ -1,0 +1,25 @@
+sshd before: status of rcctl check: 0
+=== a restart while a request waits for its authentication
+connected
+result=authentication-required
+--- rcctl restart kulea_helperd
+ kulea_helperd kulea_helperd--- the client at its end
+connected
+result=authentication-required
+waited 15 s
+closed by the helper
+sshd after it: status of rcctl check: 0
+--- a new request of class B
+connected
+result=authentication-required
+sshd after that request, which was not authenticated: status of rcctl check: 0
+=== a restart during an active period
+connected
+result=authentication-required
+result=ok enabled=false running=false
+result=ok enabled=false running=false
+--- rcctl restart kulea_helperd
+ kulea_helperd kulea_helperd--- a request of class B after it
+connected
+result=authentication-required
+sshd at the end (the period before the restart had turned it off): status of rcctl check: 1
