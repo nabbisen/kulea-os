@@ -1,0 +1,41 @@
+=== run s3 begin
+ kulea_helperd kulea_helperdvt012-helperd-0.1.0-trial
+RIGSIGNAL test login-tester
+RIGSIGNAL signed-in tester
+ack of the host: login-tester (after 20 s): 1
+session record after 0 s: 1000 :0 1797996676
+drwxr-xr-x  2 root  wheel  512 Dec 23 03:31 /var/run/kulea
+srw-rw-rw-  1 root  wheel    0 Dec 23 03:31 /var/run/kulea/helper.sock
+-rw-r--r--  1 root  wheel   19 Dec 23 03:31 /var/run/kulea/session
+--- the locked memory that the classes allow
+87381
+=== trialmlockp
+connected
+closed by the helper
+--- the call and its result
+ 47081 vt012-helperd CALL  mlock(0x6fe14c9d000,0x425)
+ 47081 vt012-helperd PLDG  mlock, "", errno 1 Operation not permitted
+ 47081 vt012-helperd PSIG  SIGABRT SIG_DFL
+ 17453 vt012-helperd RET   poll 1
+ 17453 vt012-helperd CALL  recvfrom(6,0x1a5e0edd500,0x425,0,0,0)
+17453     1 root     stdio,rpath,wpath,cpath,fattr,unix,getpw,proc,exec               /usr/local/sbin/vt012-helperd
+=== trialmlockx
+connected
+closed by the helper
+--- the call and its result
+ 17453 vt012-helperd CALL  mlock(0x1a5e0ebc410,0xd)
+ 17453 vt012-helperd PLDG  mlock, "", errno 1 Operation not permitted
+ 17453 vt012-helperd PSIG  SIGABRT SIG_DFL
+ 12925 vt012-helperd RET   recvfrom 0
+ 12925 vt012-helperd CALL  sigaltstack(0x748f89b5e968,0)
+--- log of the helper
+Dec 23 03:30:54 rig kulea-helperd[43604]: started
+Dec 23 03:31:01 rig kulea-helperd[17453]: started
+Dec 23 03:31:36 rig kulea-helperd[47081]: trial: the parser locks the buffer of the secret
+Dec 23 03:31:38 rig kulea-helperd[17453]: trial: the executor locks the buffer of the secret
+RIGFILE out 9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa job-status
+RIGFILE out c0619eb0aef27d0af0d1f7ed8954c34a4c88bc16354e2feb376ec288045591d5 s3-log.txt
+RIGFILE out 52cb2c5fbb889c5093bb3b508ea1f7594e4350300756c2613a6fd2065bb465f2 s3.txt
+archive of the results written to /dev/rsd1c
+=== job end 0
+RIGSIGNAL job-end 0

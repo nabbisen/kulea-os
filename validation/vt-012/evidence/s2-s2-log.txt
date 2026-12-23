@@ -1,0 +1,3 @@
+Dec 23 03:29:28 rig kulea-helperd[18001]: started
+Dec 23 03:29:33 rig kulea-helperd[79378]: started
+Dec 23 03:30:08 rig kulea-helperd[79378]: trial: the executor opens a network connection

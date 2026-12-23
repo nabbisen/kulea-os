@@ -1,0 +1,21 @@
+=== before: enabled and started by the job
+ sshdstatus of rcctl get sshd status: 0
+ sshdstatus of rcctl check sshd: 0
+pkg_scripts=messagebus kulea_helperd
+tcp          0      0  *.22                   *.*                    LISTEN
+=== OP-20
+connected
+result=authentication-required
+result=ok enabled=false running=false
+=== after
+status of rcctl get sshd status: 1
+ sshd(failed)status of rcctl check sshd: 1
+pkg_scripts=messagebus kulea_helperd
+sshd_flags=NO
+=== OP-20 again, the service being disabled and stopped (within the period)
+connected
+result=ok enabled=false running=false
+status of rcctl get sshd status: 1
+ sshd(failed)status of rcctl check sshd: 1
+pkg_scripts=messagebus kulea_helperd
+sshd_flags=NO

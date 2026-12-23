@@ -1,0 +1,24 @@
+Dec 23 03:33:56 rig kulea-helperd[37220]: started
+Dec 23 03:34:37 rig kulea-helperd[37220]: operation=OP-32 user=1000 name=tester class=C authorization=password result=ok account=second failures=0 time=1797996877
+Dec 23 03:34:37 rig kulea-helperd[37220]: operation=OP-32 user=1000 name=tester class=C authorization=password result=ok account=tester failures=0 time=1797996877
+Dec 23 03:34:37 rig kulea-helperd[37220]: operation=OP-32 user=1000 name=tester class=C authorization=password result=ok account=second failures=0 time=1797996877
+Dec 23 03:34:37 rig kulea-helperd[37220]: operation=OP-32 user=1000 name=tester class=C authorization=password result=ok account=tester failures=0 time=1797996877
+Dec 23 03:34:37 rig kulea-helperd[37220]: operation=OP-32 user=1000 name=tester class=C authorization=password result=ok account=second failures=0 time=1797996877
+Dec 23 03:34:37 rig kulea-helperd[37220]: operation=OP-32 user=1000 name=tester class=C authorization=password result=ok account=tester failures=0 time=1797996877
+Dec 23 03:34:37 rig kulea-helperd[37220]: operation=OP-32 user=1000 name=tester class=C authorization=password result=ok account=second failures=0 time=1797996877
+Dec 23 03:34:37 rig kulea-helperd[37220]: operation=OP-32 user=1000 name=tester class=C authorization=password result=ok account=tester failures=0 time=1797996877
+Dec 23 03:34:37 rig kulea-helperd[37220]: operation=OP-32 user=1000 name=tester class=C authorization=password result=ok account=second failures=0 time=1797996877
+Dec 23 03:34:37 rig kulea-helperd[37220]: operation=OP-32 user=1000 name=tester class=C authorization=password result=ok account=tester failures=0 time=1797996877
+Dec 23 03:34:37 rig kulea-helperd[37220]: operation=OP-32 user=1000 name=tester class=C authorization=password result=ok account=second failures=0 time=1797996877
+Dec 23 03:34:37 rig kulea-helperd[37220]: operation=OP-32 user=1000 name=tester class=C authorization=password result=ok account=tester failures=0 time=1797996877
+Dec 23 03:34:38 rig kulea-helperd[37220]: operation=OP-32 user=1000 name=tester class=C authorization=password result=ok account=second failures=0 time=1797996878
+Dec 23 03:34:38 rig kulea-helperd[37220]: operation=OP-32 user=1000 name=tester class=C authorization=password result=ok account=tester failures=0 time=1797996878
+Dec 23 03:34:38 rig kulea-helperd[37220]: operation=OP-32 user=1000 name=tester class=C authorization=password result=ok account=second failures=0 time=1797996878
+Dec 23 03:34:38 rig kulea-helperd[37220]: operation=OP-32 user=1000 name=tester class=C authorization=password result=ok account=tester failures=0 time=1797996878
+Dec 23 03:34:38 rig kulea-helperd[37220]: operation=OP-32 user=1000 name=tester class=C authorization=password result=ok account=second failures=0 time=1797996878
+Dec 23 03:34:38 rig kulea-helperd[37220]: operation=OP-32 user=1000 name=tester class=C authorization=password result=ok account=tester failures=0 time=1797996878
+Dec 23 03:34:38 rig kulea-helperd[37220]: operation=OP-32 user=1000 name=tester class=C authorization=password result=ok account=second failures=0 time=1797996878
+Dec 23 03:34:38 rig kulea-helperd[37220]: operation=OP-32 user=1000 name=tester class=C authorization=password result=ok account=tester failures=0 time=1797996878
+Dec 23 03:34:39 rig kulea-helperd[37220]: operation=OP-32 user=1000 name=tester class=C authorization=password result=refused-invalid account=nosuchname failures=0 time=1797996879
+Dec 23 03:34:39 rig kulea-helperd[37220]: operation=OP-32 user=1000 name=tester class=C authorization=password result=refused-invalid account=daemon failures=0 time=1797996879
+Dec 23 03:34:39 rig kulea-helperd[37220]: operation=OP-32 user=1000 name=tester class=C authorization=password result=refused-precondition account=second failures=0 time=1797996879

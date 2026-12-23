@@ -1,0 +1,56 @@
+=== before
+total 20
+104197 -rw-r--r--  1 root  wheel  2385 Dec 14 03:43 Xresources
+104200 -rwxr-xr-x  1 root  wheel  1208 Dec 14 03:43 Xsession
+104229 -rwxr-xr-x  1 root  wheel   389 Dec 23 02:48 Xsetup_0
+104190 -rw-r--r--  1 root  wheel  1106 Dec 23 02:48 xenodm-config
+SHA256 (/etc/kulea/xenodm/xenodm-config) = af246a8a0e08e0e2f47f5a15ed8b8ccb36a28fee937addb4b5e54a574d64a662
+=== OP-32, 20 times, for second and tester in turn (class C: each with authentication)
+--- answers of the helper, counted
+   1 connected
+  20 result=authentication-required
+  10 result=ok account=second
+  10 result=ok account=tester
+--- the reader
+reads: 389000, errors: 0, changes of the inode seen: 20
+different contents seen: 3
+  181214 reads of 1106 octets, 21 lines, last line: 'DisplayManager.exportList:\tXDG_RUNTIME_DIR'
+  62333 reads of 1142 octets, 22 lines, last line: 'DisplayManager._0.autoLogin:\tsecond'
+  145453 reads of 1142 octets, 22 lines, last line: 'DisplayManager._0.autoLogin:\ttester'
+--- the calls of the executor on the file, for one replacement
+ 37220 vt012-helperd NAMI  "/usr/local/share/vt012/xenodm-config"
+ 37220 vt012-helperd NAMI  "/etc/kulea/xenodm/xenodm-config"
+ 37220 vt012-helperd CALL  unlink(0x753c931efc48)
+ 37220 vt012-helperd NAMI  "/etc/kulea/xenodm/xenodm-config.new"
+ 37220 vt012-helperd NAMI  "/etc/kulea/xenodm/xenodm-config.new"
+ 37220 vt012-helperd CALL  fchmod(4,0644<S_IRUSR|S_IWUSR|S_IRGRP|S_IROTH>)
+ 37220 vt012-helperd CALL  fsync(4)
+ 37220 vt012-helperd CALL  rename(0x753c931efc00,0x753c931efa80)
+ 37220 vt012-helperd NAMI  "/etc/kulea/xenodm/xenodm-config.new"
+ 37220 vt012-helperd NAMI  "/etc/kulea/xenodm/xenodm-config"
+ 37220 vt012-helperd NAMI  "/etc/kulea/xenodm/xenodm-config"
+ 37220 vt012-helperd NAMI  "/usr/local/share/vt012/xenodm-config"
+ 37220 vt012-helperd NAMI  "/etc/kulea/xenodm/xenodm-config"
+ 37220 vt012-helperd CALL  unlink(0x753c931efc48)
+ 37220 vt012-helperd NAMI  "/etc/kulea/xenodm/xenodm-config.new"
+ 37220 vt012-helperd NAMI  "/etc/kulea/xenodm/xenodm-config.new"
+=== after
+total 20
+104197 -rw-r--r--  1 root  wheel  2385 Dec 14 03:43 Xresources
+104200 -rwxr-xr-x  1 root  wheel  1208 Dec 14 03:43 Xsession
+104229 -rwxr-xr-x  1 root  wheel   389 Dec 23 02:48 Xsetup_0
+104190 -rw-r--r--  1 root  wheel  1142 Dec 23 03:34 xenodm-config
+DisplayManager.exportList:	XDG_RUNTIME_DIR
+DisplayManager._0.autoLogin:	tester
+=== an account that does not exist, and one below 1000
+connected
+result=authentication-required
+result=refused-invalid parameter=2
+result=authentication-required
+result=refused-invalid parameter=2
+=== a file that is not the packaged one with or without the setting
+connected
+result=authentication-required
+result=refused-precondition
+DisplayManager._0.autoLogin:	tester
+! a line of another program

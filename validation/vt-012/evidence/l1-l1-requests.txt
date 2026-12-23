@@ -1,0 +1,32 @@
+--- connection 1: OP-05 suspend, OP-05 hibernate (class A)
+connected
+result=ok exit-status=0
+result=refused-precondition
+--- connection 2: OP-20 with three wrong passwords
+connected
+result=authentication-required
+result=authentication-failed
+result=authentication-failed
+result=authentication-failed
+--- connection 3: OP-20 and no authentication (dropped)
+connected
+result=authentication-required
+--- connection 4: OP-14 for adm2 (an administrator) after one wrong password; then within the period: OP-14 of 7 characters, OP-14 for std1, OP-20
+connected
+result=authentication-required
+result=authentication-failed
+result=refused-precondition
+result=refused-invalid parameter=4
+result=ok
+result=ok enabled=false running=false
+--- connection 5: OP-32 for second (class C), and for an account that does not exist
+connected
+result=authentication-required
+result=ok account=second
+result=authentication-required
+result=refused-invalid parameter=2
+--- connection 6: an account that is not the session user
+closed by the helper
+--- connection 7: tester, no longer a member of wheel
+connected
+result=refused-not-administrator

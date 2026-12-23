@@ -1,0 +1,89 @@
+=== run d3 begin
+RIGSIGNAL test login-tester
+RIGSIGNAL signed-in tester
+ack of the host: login-tester (after 19 s): 1
+session record after 0 s: 1000 :0 1797996497
+drwxr-xr-x  2 root  wheel  512 Dec 23 03:28 /var/run/kulea
+srw-rw-rw-  1 root  wheel    0 Dec 23 03:27 /var/run/kulea/helper.sock
+-rw-r--r--  1 root  wheel   19 Dec 23 03:28 /var/run/kulea/session
+login	tester
+groups	tester wheel
+class	staff
+login_activ login_chpass login_crypto login_lchpass login_ldap login_passwd login_radius login_reject login_skey login_snk login_token login_yubikey 
+=== the class default: wrong password, password of another administrator, own password
+connected
+result=authentication-required
+result=authentication-failed
+result=authentication-failed
+result=ok enabled=false running=false
+--- default: the authentication programs
+=== process 29104: /usr/libexec/auth/login_passwd
+arguments: 'passwd' '-s' 'response' '--' 'tester' 'staff'
+environment:
+  PATH=/usr/bin:/bin:/usr/sbin:/sbin:/usr/X11R6/bin:/usr/local/bi\n:/usr/local/sbin
+  SHELL=/bin/sh
+  promise="stdio rpath tty id"
+  promise="stdio rpath"
+  paths looked up: /var/run/ld.so.hints /usr/lib/libc.so.104.0 /usr/lib/libutil.so.22.0 /etc/spwd.db
+=== process 46948: /usr/libexec/auth/login_passwd
+arguments: 'passwd' '-s' 'response' '--' 'tester' 'staff'
+environment:
+  PATH=/usr/bin:/bin:/usr/sbin:/sbin:/usr/X11R6/bin:/usr/local/bi\n:/usr/local/sbin
+  SHELL=/bin/sh
+  promise="stdio rpath tty id"
+  promise="stdio rpath"
+  paths looked up: /var/run/ld.so.hints /usr/lib/libc.so.104.0 /usr/lib/libutil.so.22.0 /etc/spwd.db
+=== process 34535: /usr/libexec/auth/login_passwd
+arguments: 'passwd' '-s' 'response' '--' 'tester' 'staff'
+environment:
+  PATH=/usr/bin:/bin:/usr/sbin:/sbin:/usr/X11R6/bin:/usr/local/bi\n:/usr/local/sbin
+  SHELL=/bin/sh
+  promise="stdio rpath tty id"
+  promise="stdio rpath"
+  paths looked up: /var/run/ld.so.hints /usr/lib/libutil.so.22.0 /usr/lib/libc.so.104.0 /etc/spwd.db
+executions of the named programs: 3, of all programs: 33
+=== the requester in the class vt012-skey
+class	vt012-skey
+ kulea_helperd kulea_helperdconnected
+result=authentication-required
+result=authentication-failed
+--- vt012-skey: the authentication programs
+=== process 23000: /usr/libexec/auth/login_skey
+arguments: 'skey' '-s' 'response' '--' 'tester' 'vt012-skey'
+environment:
+  PATH=/usr/bin:/bin:/usr/sbin:/sbin:/usr/X11R6/bin:/usr/local/bi\n:/usr/local/sbin
+  SHELL=/bin/sh
+  promise="stdio rpath wpath flock sendfd proc tty"
+  paths looked up: /var/run/ld.so.hints /usr/lib/libskey.so.7.0 /usr/lib/libc.so.104.0 /etc/skey
+executions of the named programs: 1, of all programs: 2
+=== the requester in the class vt012-yubikey
+class	vt012-yubikey
+ kulea_helperd kulea_helperdconnected
+result=authentication-required
+result=authentication-failed
+--- vt012-yubikey: the authentication programs
+=== process 41724: /usr/libexec/auth/login_yubikey
+arguments: 'yubikey' '-s' 'response' '--' 'tester' 'vt012-yubikey'
+environment:
+  PATH=/usr/bin:/bin:/usr/sbin:/sbin:/usr/X11R6/bin:/usr/local/bi\n:/usr/local/sbin
+  SHELL=/bin/sh
+  promise="stdio tty wpath rpath cpath"
+  paths looked up: /var/run/ld.so.hints /usr/lib/libc.so.104.0 /var/db/yubikey/tester.uid
+executions of the named programs: 1, of all programs: 2
+--- log of the helper and of the authentication programs
+Dec 23 03:27:59 rig kulea-helperd[87496]: started
+Dec 23 03:28:38 rig kulea-helperd[87496]: authentication failed for user 1000, attempt 1
+Dec 23 03:28:38 rig kulea-helperd[87496]: authentication failed for user 1000, attempt 2
+Dec 23 03:28:38 rig kulea-helperd[87496]: operation=OP-20 user=1000 name=tester class=B authorization=password result=ok failures=2 time=1797996518
+Dec 23 03:28:41 rig kulea-helperd[19889]: started
+Dec 23 03:28:41 rig kulea-helperd[19889]: authentication failed for user 1000, attempt 1
+Dec 23 03:28:41 rig kulea-helperd[19889]: operation=OP-20 user=1000 name=tester class=B authorization=none result=dropped (the connection ended) failures=1 time=1797996521
+Dec 23 03:28:43 rig kulea-helperd[86755]: started
+Dec 23 03:28:43 rig kulea-helperd[86755]: authentication failed for user 1000, attempt 1
+Dec 23 03:28:43 rig kulea-helperd[86755]: operation=OP-20 user=1000 name=tester class=B authorization=none result=dropped (the connection ended) failures=1 time=1797996523
+RIGFILE out 8aca425a59d338ed45dc9bdef7cdf95f5edbe7650ab08e4d67fbddcbc9b3dd92 d3-calls.txt
+RIGFILE out 47661546b2e69bcedc4127a14d8a82f7f55e19cc1f261d705c609ed5f2e2a611 d3-log.txt
+RIGFILE out 9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa job-status
+archive of the results written to /dev/rsd1c
+=== job end 0
+RIGSIGNAL job-end 0

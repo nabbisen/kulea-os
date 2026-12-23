@@ -1,0 +1,23 @@
+79378     1 root     stdio,rpath,wpath,cpath,fattr,unix,getpw,proc,exec               /usr/local/sbin/vt012-helperd
+connected
+closed by the helper
+--- the refused call
+ 79378 vt012-helperd RET   clock_gettime 0
+ 79378 vt012-helperd CALL  getpid()
+ 79378 vt012-helperd RET   getpid 79378/0x13612
+ 79378 vt012-helperd CALL  sendsyslog(0x708903bc2e50,72,0<>)
+ 79378 vt012-helperd RET   sendsyslog 0
+ 79378 vt012-helperd CALL  socket(AF_INET,0x8001<SOCK_STREAM|SOCK_CLOEXEC>,0)
+ 79378 vt012-helperd PLDG  socket, "inet", errno 1 Operation not permitted
+ 79378 vt012-helperd PSIG  SIGABRT SIG_DFL
+  8999 vt012-helperd RET   recvfrom 0
+  8999 vt012-helperd CALL  sigaltstack(0x6f94843425c8,0)
+  8999 vt012-helperd RET   sigaltstack 0
+--- processes of the helper after it
+ kulea_helperd(failed)status of rcctl check: 1
+total 4
+srw-rw-rw-  1 root  wheel   0 Dec 23 03:29 helper.sock
+-rw-r--r--  1 root  wheel  19 Dec 23 03:29 session
+cannot connect: Connection refused (os error 61)
+--- core files and new files
+/home/tester/.xsession-errors

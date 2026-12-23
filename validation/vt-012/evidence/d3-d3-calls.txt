@@ -1,0 +1,60 @@
+=== the class default: wrong password, password of another administrator, own password
+connected
+result=authentication-required
+result=authentication-failed
+result=authentication-failed
+result=ok enabled=false running=false
+--- default: the authentication programs
+=== process 29104: /usr/libexec/auth/login_passwd
+arguments: 'passwd' '-s' 'response' '--' 'tester' 'staff'
+environment:
+  PATH=/usr/bin:/bin:/usr/sbin:/sbin:/usr/X11R6/bin:/usr/local/bi\n:/usr/local/sbin
+  SHELL=/bin/sh
+  promise="stdio rpath tty id"
+  promise="stdio rpath"
+  paths looked up: /var/run/ld.so.hints /usr/lib/libc.so.104.0 /usr/lib/libutil.so.22.0 /etc/spwd.db
+=== process 46948: /usr/libexec/auth/login_passwd
+arguments: 'passwd' '-s' 'response' '--' 'tester' 'staff'
+environment:
+  PATH=/usr/bin:/bin:/usr/sbin:/sbin:/usr/X11R6/bin:/usr/local/bi\n:/usr/local/sbin
+  SHELL=/bin/sh
+  promise="stdio rpath tty id"
+  promise="stdio rpath"
+  paths looked up: /var/run/ld.so.hints /usr/lib/libc.so.104.0 /usr/lib/libutil.so.22.0 /etc/spwd.db
+=== process 34535: /usr/libexec/auth/login_passwd
+arguments: 'passwd' '-s' 'response' '--' 'tester' 'staff'
+environment:
+  PATH=/usr/bin:/bin:/usr/sbin:/sbin:/usr/X11R6/bin:/usr/local/bi\n:/usr/local/sbin
+  SHELL=/bin/sh
+  promise="stdio rpath tty id"
+  promise="stdio rpath"
+  paths looked up: /var/run/ld.so.hints /usr/lib/libutil.so.22.0 /usr/lib/libc.so.104.0 /etc/spwd.db
+executions of the named programs: 3, of all programs: 33
+=== the requester in the class vt012-skey
+class	vt012-skey
+ kulea_helperd kulea_helperdconnected
+result=authentication-required
+result=authentication-failed
+--- vt012-skey: the authentication programs
+=== process 23000: /usr/libexec/auth/login_skey
+arguments: 'skey' '-s' 'response' '--' 'tester' 'vt012-skey'
+environment:
+  PATH=/usr/bin:/bin:/usr/sbin:/sbin:/usr/X11R6/bin:/usr/local/bi\n:/usr/local/sbin
+  SHELL=/bin/sh
+  promise="stdio rpath wpath flock sendfd proc tty"
+  paths looked up: /var/run/ld.so.hints /usr/lib/libskey.so.7.0 /usr/lib/libc.so.104.0 /etc/skey
+executions of the named programs: 1, of all programs: 2
+=== the requester in the class vt012-yubikey
+class	vt012-yubikey
+ kulea_helperd kulea_helperdconnected
+result=authentication-required
+result=authentication-failed
+--- vt012-yubikey: the authentication programs
+=== process 41724: /usr/libexec/auth/login_yubikey
+arguments: 'yubikey' '-s' 'response' '--' 'tester' 'vt012-yubikey'
+environment:
+  PATH=/usr/bin:/bin:/usr/sbin:/sbin:/usr/X11R6/bin:/usr/local/bi\n:/usr/local/sbin
+  SHELL=/bin/sh
+  promise="stdio tty wpath rpath cpath"
+  paths looked up: /var/run/ld.so.hints /usr/lib/libc.so.104.0 /var/db/yubikey/tester.uid
+executions of the named programs: 1, of all programs: 2

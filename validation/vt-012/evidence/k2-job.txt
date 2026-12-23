@@ -1,0 +1,39 @@
+=== run k2 begin
+RIGSIGNAL test login-tester
+RIGSIGNAL signed-in tester
+ack of the host: login-tester (after 19 s): 1
+session record after 0 s: 1000 :0 1797996770
+drwxr-xr-x  2 root  wheel  512 Dec 23 03:32 /var/run/kulea
+srw-rw-rw-  1 root  wheel    0 Dec 23 03:32 /var/run/kulea/helper.sock
+-rw-r--r--  1 root  wheel   19 Dec 23 03:32 /var/run/kulea/session
+=== before: enabled and started by the job
+ sshdstatus of rcctl get sshd status: 0
+ sshdstatus of rcctl check sshd: 0
+pkg_scripts=messagebus kulea_helperd
+tcp          0      0  *.22                   *.*                    LISTEN
+=== OP-20
+connected
+result=authentication-required
+result=ok enabled=false running=false
+=== after
+status of rcctl get sshd status: 1
+ sshd(failed)status of rcctl check sshd: 1
+pkg_scripts=messagebus kulea_helperd
+sshd_flags=NO
+=== OP-20 again, the service being disabled and stopped (within the period)
+connected
+result=ok enabled=false running=false
+status of rcctl get sshd status: 1
+ sshd(failed)status of rcctl check sshd: 1
+pkg_scripts=messagebus kulea_helperd
+sshd_flags=NO
+--- log of the helper
+Dec 23 03:32:32 rig kulea-helperd[78830]: started
+Dec 23 03:33:12 rig kulea-helperd[78830]: operation=OP-20 user=1000 name=tester class=B authorization=password result=ok failures=0 time=1797996792
+Dec 23 03:33:12 rig kulea-helperd[78830]: operation=OP-20 user=1000 name=tester class=B authorization=period result=ok failures=0 time=1797996792
+RIGFILE out 9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa job-status
+RIGFILE out 051cefa62813163bed9af25452167ad3f07d2b767bac73890ca2226d6c19ad05 k2-log.txt
+RIGFILE out ca89a9a5840e0e60763dfecc17128f59a8f0d480e30aea6e0e21ba74aa6c8c57 k2.txt
+archive of the results written to /dev/rsd1c
+=== job end 0
+RIGSIGNAL job-end 0

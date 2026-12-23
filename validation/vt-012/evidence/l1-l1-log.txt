@@ -1,0 +1,16 @@
+Dec 23 03:43:45 rig kulea-helperd[1171]: operation=OP-05 user=1000 name=tester class=A authorization=none result=ok action=suspend failures=0 time=1797997425
+Dec 23 03:43:45 rig kulea-helperd[1171]: operation=OP-05 user=1000 name=tester class=A authorization=none result=refused-precondition action=hibernate failures=0 time=1797997425
+Dec 23 03:43:45 rig kulea-helperd[1171]: authentication failed for user 1000, attempt 1
+Dec 23 03:43:45 rig kulea-helperd[1171]: authentication failed for user 1000, attempt 2
+Dec 23 03:43:46 rig kulea-helperd[1171]: authentication failed for user 1000, attempt 3
+Dec 23 03:43:46 rig kulea-helperd[1171]: operation=OP-20 user=1000 name=tester class=B authorization=none result=authentication-failed failures=3 time=1797997426
+Dec 23 03:43:46 rig kulea-helperd[1171]: operation=OP-20 user=1000 name=tester class=B authorization=none result=dropped (the connection ended) failures=0 time=1797997426
+Dec 23 03:43:46 rig kulea-helperd[1171]: authentication failed for user 1000, attempt 1
+Dec 23 03:43:46 rig kulea-helperd[1171]: operation=OP-14 user=1000 name=tester class=B authorization=password result=refused-precondition account=adm2 failures=1 time=1797997426
+Dec 23 03:43:46 rig kulea-helperd[1171]: operation=OP-14 user=1000 name=tester class=B authorization=period result=refused-invalid account=std1 failures=0 time=1797997426
+Dec 23 03:43:46 rig kulea-helperd[1171]: operation=OP-14 user=1000 name=tester class=B authorization=period result=ok account=std1 failures=0 time=1797997426
+Dec 23 03:43:46 rig kulea-helperd[1171]: operation=OP-20 user=1000 name=tester class=B authorization=period result=ok failures=0 time=1797997426
+Dec 23 03:43:46 rig kulea-helperd[1171]: operation=OP-32 user=1000 name=tester class=C authorization=password result=ok account=second failures=0 time=1797997426
+Dec 23 03:43:46 rig kulea-helperd[1171]: operation=OP-32 user=1000 name=tester class=C authorization=password result=refused-invalid account=nosuchname failures=0 time=1797997426
+Dec 23 03:43:46 rig kulea-helperd[1171]: connection refused: user 1002 is not the local session user
+Dec 23 03:43:46 rig kulea-helperd[1171]: operation=OP-20 user=1000 name=tester class=B authorization=none result=refused-not-administrator failures=0 time=1797997426

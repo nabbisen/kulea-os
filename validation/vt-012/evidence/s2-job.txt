@@ -1,0 +1,42 @@
+=== run s2 begin
+ kulea_helperd kulea_helperdvt012-helperd-0.1.0-trial
+RIGSIGNAL test login-tester
+RIGSIGNAL signed-in tester
+ack of the host: login-tester (after 19 s): 1
+session record after 0 s: 1000 :0 1797996587
+drwxr-xr-x  2 root  wheel  512 Dec 23 03:29 /var/run/kulea
+srw-rw-rw-  1 root  wheel    0 Dec 23 03:29 /var/run/kulea/helper.sock
+-rw-r--r--  1 root  wheel   19 Dec 23 03:29 /var/run/kulea/session
+ sshd79378     1 root     stdio,rpath,wpath,cpath,fattr,unix,getpw,proc,exec               /usr/local/sbin/vt012-helperd
+connected
+closed by the helper
+--- the refused call
+ 79378 vt012-helperd RET   clock_gettime 0
+ 79378 vt012-helperd CALL  getpid()
+ 79378 vt012-helperd RET   getpid 79378/0x13612
+ 79378 vt012-helperd CALL  sendsyslog(0x708903bc2e50,72,0<>)
+ 79378 vt012-helperd RET   sendsyslog 0
+ 79378 vt012-helperd CALL  socket(AF_INET,0x8001<SOCK_STREAM|SOCK_CLOEXEC>,0)
+ 79378 vt012-helperd PLDG  socket, "inet", errno 1 Operation not permitted
+ 79378 vt012-helperd PSIG  SIGABRT SIG_DFL
+  8999 vt012-helperd RET   recvfrom 0
+  8999 vt012-helperd CALL  sigaltstack(0x6f94843425c8,0)
+  8999 vt012-helperd RET   sigaltstack 0
+--- processes of the helper after it
+ kulea_helperd(failed)status of rcctl check: 1
+total 4
+srw-rw-rw-  1 root  wheel   0 Dec 23 03:29 helper.sock
+-rw-r--r--  1 root  wheel  19 Dec 23 03:29 session
+cannot connect: Connection refused (os error 61)
+--- core files and new files
+/home/tester/.xsession-errors
+--- log of the helper and of the kernel
+Dec 23 03:29:28 rig kulea-helperd[18001]: started
+Dec 23 03:29:33 rig kulea-helperd[79378]: started
+Dec 23 03:30:08 rig kulea-helperd[79378]: trial: the executor opens a network connection
+RIGFILE out 9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa job-status
+RIGFILE out d1ccfba6b25bec00a96f0157d7aa5ee4a69aef826cbfed6b7a7f36d8dba00381 s2-log.txt
+RIGFILE out 9a34b46ece153b8078f49dd80b9288ffaa4ea9627de8f3eb502c00f79b62b6c5 s2.txt
+archive of the results written to /dev/rsd1c
+=== job end 0
+RIGSIGNAL job-end 0

@@ -1,0 +1,3 @@
+Dec 23 03:32:32 rig kulea-helperd[78830]: started
+Dec 23 03:33:12 rig kulea-helperd[78830]: operation=OP-20 user=1000 name=tester class=B authorization=password result=ok failures=0 time=1797996792
+Dec 23 03:33:12 rig kulea-helperd[78830]: operation=OP-20 user=1000 name=tester class=B authorization=period result=ok failures=0 time=1797996792

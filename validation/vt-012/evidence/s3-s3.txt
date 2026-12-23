@@ -1,0 +1,21 @@
+--- the locked memory that the classes allow
+87381
+=== trialmlockp
+connected
+closed by the helper
+--- the call and its result
+ 47081 vt012-helperd CALL  mlock(0x6fe14c9d000,0x425)
+ 47081 vt012-helperd PLDG  mlock, "", errno 1 Operation not permitted
+ 47081 vt012-helperd PSIG  SIGABRT SIG_DFL
+ 17453 vt012-helperd RET   poll 1
+ 17453 vt012-helperd CALL  recvfrom(6,0x1a5e0edd500,0x425,0,0,0)
+17453     1 root     stdio,rpath,wpath,cpath,fattr,unix,getpw,proc,exec               /usr/local/sbin/vt012-helperd
+=== trialmlockx
+connected
+closed by the helper
+--- the call and its result
+ 17453 vt012-helperd CALL  mlock(0x1a5e0ebc410,0xd)
+ 17453 vt012-helperd PLDG  mlock, "", errno 1 Operation not permitted
+ 17453 vt012-helperd PSIG  SIGABRT SIG_DFL
+ 12925 vt012-helperd RET   recvfrom 0
+ 12925 vt012-helperd CALL  sigaltstack(0x748f89b5e968,0)

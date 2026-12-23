@@ -1,0 +1,10 @@
+Dec 23 03:26:22 rig kulea-helperd[60804]: started
+Dec 23 03:27:02 rig kulea-helperd[60804]: operation=OP-05 user=1000 name=tester class=A authorization=none result=ok action=suspend failures=0 time=1797996422
+Dec 23 03:27:02 rig kulea-helperd[60804]: operation=OP-05 user=1000 name=tester class=A authorization=none result=refused-precondition action=hibernate failures=0 time=1797996422
+Dec 23 03:27:03 rig kulea-helperd[60804]: operation=OP-14 user=1000 name=tester class=B authorization=none result=dropped (the connection ended) account=std1 failures=0 time=1797996423
+Dec 23 03:27:03 rig kulea-helperd[60804]: operation=OP-20 user=1000 name=tester class=B authorization=none result=dropped (the connection ended) failures=0 time=1797996423
+Dec 23 03:27:04 rig kulea-helperd[60804]: operation=OP-32 user=1000 name=tester class=C authorization=none result=dropped (the connection ended) account=second failures=0 time=1797996424
+Dec 23 03:27:04 rig kulea-helperd[60804]: authentication failed for user 1000, attempt 1
+Dec 23 03:27:04 rig kulea-helperd[60804]: operation=OP-20 user=1000 name=tester class=B authorization=none result=dropped (the connection ended) failures=1 time=1797996424
+Dec 23 03:27:05 rig kulea-helperd[60804]: connection closed: user 1000 broke the request grammar
+Dec 23 03:27:12 rig last message repeated 15 times

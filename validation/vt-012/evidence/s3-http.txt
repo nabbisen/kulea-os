@@ -1,0 +1,5 @@
+requests that the rig service answered: 26
+requests for a path other than /rig/ (the polls of the test): 3
+2026-12-23T03:31:10Z 404 GET /pub/OpenBSD/8.0/packages-stable/amd64/ HTTP/1.1
+2026-12-23T03:31:10Z 200 GET /pub/OpenBSD/8.0/packages/amd64/ HTTP/1.1
+2026-12-23T03:31:10Z 200 GET /pub/OpenBSD/8.0/packages/amd64/quirks-7.227.tgz HTTP/1.1

@@ -1,0 +1,25 @@
+--- requests of the grammar, each on a connection of its own
+OP-05 suspend: accepted, response 0009820100010003000100
+OP-05 hibernate: accepted, response 00058201000105
+OP-14: accepted, response 00058201000101
+OP-20: accepted, response 00058201000101
+OP-32: accepted, response 00058201000101
+OP-20, before the authentication message: accepted, response 00058201000101
+authentication message (a wrong password): accepted, response 00058201000102
+--- messages that are refused
+unknown operation 7: closed
+unknown field 9 in OP-20: closed
+missing field: OP-05 without the action: closed
+repeated field: two actions: closed
+length 4095, a message of 4097 octets: closed
+length 0: closed
+second encoding: fields in another order: closed
+second encoding: enumeration of two octets: closed
+second encoding: an octet after the message: closed
+unknown kind 9: closed
+authentication without a pending request: closed
+a second hello: closed
+two requests at once: closed
+request before hello: closed
+hello of version 2: closed
+hello with a version of one octet: closed
