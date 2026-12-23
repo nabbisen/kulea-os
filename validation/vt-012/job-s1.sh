@@ -1,7 +1,8 @@
 #!/bin/sh
-# VT-012, row S-1, the search: every operation and an authentication with the
-# initial sets, traced, to see which promises and paths the executor uses and
-# whether a restriction stops anything. Root job (agent). ktrace records system
+# VT-012, row S-1: every operation and an authentication with the sets of the
+# package, traced, to see which promises and paths the executor uses and whether
+# a restriction stops anything. Run "s1-search" was made with the package of the
+# initial sets, run "s1-final" with that of the fixed sets. Root job (agent). ktrace records system
 # calls, path lookups, pledge violations, and the argument vectors of executed
 # programs; it records no data of reads and writes.
 DIR=$1

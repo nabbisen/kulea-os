@@ -100,6 +100,7 @@ TRIAL = "vt012-helperd-0.1.0-trial.tgz"
 RUNS = {
     "h2": (["vt012-helperd-0.1.0.tgz"], 600),
     "s1-search": ([], 900),
+    "s1-final": ([], 900),
     "g1": (["t-g1.py"], 900),
     "d1": (["t-hold.py"], 900),
     "d2": (["t-d2.sh"], 1200),
