@@ -20,7 +20,7 @@ As of 2026-12-23: **Phase 1, feasibility validation.** No software has been rele
 | Measure | State |
 |---|---|
 | Validation tasks of priority A, which gate G1 needs | 9 of 31 complete (VT-032, VT-039, VT-027, VT-044, VT-015, VT-013, VT-014, VT-017, VT-012) |
-| RFCs | 001, 002, and 004 done; 003 in progress |
+| RFCs | 001 to 004 done. The next one, for the third theme of section 4, is not yet proposed |
 | Decisions | 8 accepted at gate G0; 24 proposed, of which gate G1 decides most |
 
 ## 2. Versions and release units
@@ -71,7 +71,7 @@ The order is that of KOS-PMG-04, section 4.2. One theme is one RFC.
 | Theme | Validation tasks | State | Target window |
 |---|---|---|---|
 | Environment, release facts, base conformance | VT-032, VT-039, VT-027, VT-044 | Done (RFC 001, RFC 002) | — |
-| Desktop profile, session, toolkit, privilege | VT-015, VT-013, VT-014, VT-017, VT-012 | All 5 complete (RFC 003, to be closed) | December 2026 to January 2027 |
+| Desktop profile, session, toolkit, privilege | VT-015, VT-013, VT-014, VT-017, VT-012 | Done (RFC 003) | — |
 | Updates, release upgrade, package repository, offline packages | VT-007, VT-008, VT-009, VT-010 | Planned | January 2027 |
 | Installation and storage | VT-001, VT-002, VT-003, VT-033, VT-004, VT-005 | Planned | January to February 2027 |
 | Network, firewall, removable media, backup | VT-023, VT-024, VT-021, VT-040 | Planned | February 2027 |

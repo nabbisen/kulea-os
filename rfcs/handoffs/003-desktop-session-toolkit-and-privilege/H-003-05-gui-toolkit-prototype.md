@@ -3,7 +3,7 @@
 | Field | Value |
 |---|---|
 | Handoff | H-003-05 |
-| RFC | [RFC 003](../../accepted/003-desktop-session-toolkit-and-privilege.md), sections 5.2, 5.3, 5.5, 5.7, and 7; of [RFC 001](../../done/001-validation-environment-and-baseline-facts.md) the sections 5.1, 5.2, and 7 |
+| RFC | [RFC 003](../../done/003-desktop-session-toolkit-and-privilege.md), sections 5.2, 5.3, 5.5, 5.7, and 7; of [RFC 001](../../done/001-validation-environment-and-baseline-facts.md) the sections 5.1, 5.2, and 7 |
 | Validation task | VT-017 ([KOS-PMG-04](../../../docs/src/project/backlog.md), section 3.4) |
 | Issued by | Architecture role, 2026-12-21 |
 | For | Implementation and testing role |

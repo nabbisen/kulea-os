@@ -1,6 +1,6 @@
 # Handoffs for RFC 003
 
-Companion documents for [RFC 003 — Desktop profile, session, toolkit, and privilege](../../accepted/003-desktop-session-toolkit-and-privilege.md). The RFC states what is done and why. Each Handoff states how one unit of it is carried out and verified. The state of these documents is the state of the RFC.
+Companion documents for [RFC 003 — Desktop profile, session, toolkit, and privilege](../../done/003-desktop-session-toolkit-and-privilege.md). The RFC states what is done and why. Each Handoff states how one unit of it is carried out and verified. The state of these documents is the state of the RFC.
 
 The Handoffs are carried out in the order of the RFC, section 5.1. A Handoff is added here when the one before it has been reviewed.
 

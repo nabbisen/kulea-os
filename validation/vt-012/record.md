@@ -3,7 +3,7 @@
 | Item | Value |
 |---|---|
 | Task | VT-012 ([KOS-PMG-04](../../docs/src/project/backlog.md), section 3) |
-| RFC and Handoff | [RFC 003](../../rfcs/accepted/003-desktop-session-toolkit-and-privilege.md), sections 5.2 to 5.5 and 5.7; [H-003-06](../../rfcs/handoffs/003-desktop-session-toolkit-and-privilege/H-003-06-privileged-helper-prototype.md) |
+| RFC and Handoff | [RFC 003](../../rfcs/done/003-desktop-session-toolkit-and-privilege.md), sections 5.2 to 5.5 and 5.7; [H-003-06](../../rfcs/handoffs/003-desktop-session-toolkit-and-privilege/H-003-06-privileged-helper-prototype.md) |
 | Date | 2026-12-23. The clock of the guest reads UTC. |
 | Baseline release | OpenBSD 8.0, amd64, as released. No patch is applied. |
 | Carried out by | The developer role |

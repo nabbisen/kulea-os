@@ -3,7 +3,7 @@
 | Item | Value |
 |---|---|
 | Task | VT-015 ([KOS-PMG-04](../../docs/src/project/backlog.md), section 3) |
-| RFC and Handoff | [RFC 003](../../rfcs/accepted/003-desktop-session-toolkit-and-privilege.md), sections 5.2, 5.3 and 5.5; of [RFC 001](../../rfcs/done/001-validation-environment-and-baseline-facts.md) the sections 5.1, 5.2 and 7; [H-003-02](../../rfcs/handoffs/003-desktop-session-toolkit-and-privilege/H-003-02-xfce-profile.md) |
+| RFC and Handoff | [RFC 003](../../rfcs/done/003-desktop-session-toolkit-and-privilege.md), sections 5.2, 5.3 and 5.5; of [RFC 001](../../rfcs/done/001-validation-environment-and-baseline-facts.md) the sections 5.1, 5.2 and 7; [H-003-02](../../rfcs/handoffs/003-desktop-session-toolkit-and-privilege/H-003-02-xfce-profile.md) |
 | Date | 2026-12-14 and 2026-12-15 (prototype, runs and record; the addition of the review ran on 2026-12-14 and 2026-12-15). The clock of the guest reads 2026-12-14 UTC. |
 | Baseline release | OpenBSD 8.0, amd64, as released. No patch is applied. |
 | Carried out by | The developer role |

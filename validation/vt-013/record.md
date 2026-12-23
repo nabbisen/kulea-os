@@ -3,7 +3,7 @@
 | Item | Value |
 |---|---|
 | Task | VT-013 ([KOS-PMG-04](../../docs/src/project/backlog.md), section 3) |
-| RFC and Handoff | [RFC 003](../../rfcs/accepted/003-desktop-session-toolkit-and-privilege.md), sections 5.2 and 5.4; [H-003-03](../../rfcs/handoffs/003-desktop-session-toolkit-and-privilege/H-003-03-power-actions-and-lock.md) |
+| RFC and Handoff | [RFC 003](../../rfcs/done/003-desktop-session-toolkit-and-privilege.md), sections 5.2 and 5.4; [H-003-03](../../rfcs/handoffs/003-desktop-session-toolkit-and-privilege/H-003-03-power-actions-and-lock.md) |
 | Date | 2026-12-15 and 2026-12-16. The clock of the guest reads UTC and shows these two dates and, for part of the runs, 2026-12-14. |
 | Baseline release | OpenBSD 8.0, amd64, as released. No patch is applied. |
 | Carried out by | The developer role |

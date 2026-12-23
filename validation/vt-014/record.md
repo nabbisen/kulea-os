@@ -3,7 +3,7 @@
 | Item | Value |
 |---|---|
 | Task | VT-014 ([KOS-PMG-04](../../docs/src/project/backlog.md), section 3) |
-| RFC and Handoff | [RFC 003](../../rfcs/accepted/003-desktop-session-toolkit-and-privilege.md), sections 5.2, 5.5, 5.6, 5.7, and 7; [H-003-04](../../rfcs/handoffs/003-desktop-session-toolkit-and-privilege/H-003-04-login-class-and-limits.md) |
+| RFC and Handoff | [RFC 003](../../rfcs/done/003-desktop-session-toolkit-and-privilege.md), sections 5.2, 5.5, 5.6, 5.7, and 7; [H-003-04](../../rfcs/handoffs/003-desktop-session-toolkit-and-privilege/H-003-04-login-class-and-limits.md) |
 | Date | 2026-12-19 to 2026-12-20. The clock of the guest reads UTC. |
 | Baseline release | OpenBSD 8.0, amd64, as released. No patch is applied. `/etc/login.conf` of the guest is the file of the release in every run (section 3). |
 | Carried out by | The developer role |

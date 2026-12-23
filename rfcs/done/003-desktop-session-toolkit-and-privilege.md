@@ -1,6 +1,6 @@
 # RFC 003 — Desktop profile, session, toolkit, and privilege
 
-**Status.** Accepted
+**Status.** Implemented
 **Tracks.** The second group of Phase 1 (KOS-PMG-04, section 4.2): validation tasks VT-015, VT-013, VT-014, VT-017, and VT-012. The item that VT-032 left open: ADR-0019, section 8, item 2 (`vmd(8)`), in its functional part. Related decisions: ADR-0009 (Accepted); ADR-0006, ADR-0007, ADR-0008, ADR-0011, ADR-0016, ADR-0019, ADR-0024, ADR-0025, ADR-0028, ADR-0030, and ADR-0031 (Proposed).
 **Touches.** New directories under `validation/`, one for each task, and an addition to the record of VT-032. After the review of the records: the documents of section 14.
 
@@ -227,3 +227,4 @@ A change to an Approved document is shown to the project owner before it is made
 |---|---|
 | 2026-12-12 | Proposed. |
 | 2026-12-12 | Accepted by the project owner. Moved to `accepted/`. Sections 2 and 5.8: wording of the paging feature that `vmm(4)` needs. |
+| 2026-12-23 | Implemented. The records of VT-015, VT-013, VT-014, VT-017, and VT-012 and the addition to the record of VT-032 are complete and reviewed, and their consequences are decided with the versions 0.7.0, 0.8.0, 0.10.0, 0.12.0, 0.13.0, and 0.14.0 of the project (section 12). Of the record of VT-017, the way of one row is withheld by a decision of the project owner (its section 4.15) and is published later. Moved to `done/`. |
