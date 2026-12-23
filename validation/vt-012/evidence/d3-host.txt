@@ -9,10 +9,10 @@
     37.3s  display unchanged since 27.2s: sign-in window
     37.3s  display captured: login-tester.png
     37.3s  keys: 'tester\n'
-    39.8s  keys: '(password of tester)'
+    39.9s  keys: '(password of tester)'
     46.0s  answer to the job: login-tester
 (lines of this log on a pause of the run are not copied)
-    71.0s  event POWERDOWN {}
-    83.9s  event RTC_CHANGE {"offset": -1, "qom-path": "/machine/unattached/device[4]/rtc"}
-    84.4s  event SHUTDOWN {"guest": true, "reason": "guest-shutdown"}
-    84.5s  QEMU ended
+    75.5s  event POWERDOWN {}
+    88.9s  event RTC_CHANGE {"offset": -5, "qom-path": "/machine/unattached/device[4]/rtc"}
+    89.4s  event SHUTDOWN {"guest": true, "reason": "guest-shutdown"}
+    89.5s  QEMU ended

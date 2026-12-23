@@ -1,10 +1,10 @@
-Dec 23 03:27:59 rig kulea-helperd[87496]: started
-Dec 23 03:28:38 rig kulea-helperd[87496]: authentication failed for user 1000, attempt 1
-Dec 23 03:28:38 rig kulea-helperd[87496]: authentication failed for user 1000, attempt 2
-Dec 23 03:28:38 rig kulea-helperd[87496]: operation=OP-20 user=1000 name=tester class=B authorization=password result=ok failures=2 time=1797996518
-Dec 23 03:28:41 rig kulea-helperd[19889]: started
-Dec 23 03:28:41 rig kulea-helperd[19889]: authentication failed for user 1000, attempt 1
-Dec 23 03:28:41 rig kulea-helperd[19889]: operation=OP-20 user=1000 name=tester class=B authorization=none result=dropped (the connection ended) failures=1 time=1797996521
-Dec 23 03:28:43 rig kulea-helperd[86755]: started
-Dec 23 03:28:43 rig kulea-helperd[86755]: authentication failed for user 1000, attempt 1
-Dec 23 03:28:43 rig kulea-helperd[86755]: operation=OP-20 user=1000 name=tester class=B authorization=none result=dropped (the connection ended) failures=1 time=1797996523
+Dec 23 04:07:47 rig kulea-helperd[44875]: started
+Dec 23 04:08:26 rig kulea-helperd[44875]: authentication failed for user 1000, attempt 1
+Dec 23 04:08:26 rig kulea-helperd[44875]: authentication failed for user 1000, attempt 2
+Dec 23 04:08:26 rig kulea-helperd[44875]: operation=OP-20 user=1000 name=tester class=B authorization=password result=ok failures=2 time=1797998906
+Dec 23 04:08:29 rig kulea-helperd[62723]: started
+Dec 23 04:08:29 rig kulea-helperd[62723]: authentication failed for user 1000, attempt 1
+Dec 23 04:08:29 rig kulea-helperd[62723]: operation=OP-20 user=1000 name=tester class=B authorization=none result=dropped (the connection ended) failures=1 time=1797998909
+Dec 23 04:08:31 rig kulea-helperd[80018]: started
+Dec 23 04:08:31 rig kulea-helperd[80018]: authentication failed for user 1000, attempt 1
+Dec 23 04:08:31 rig kulea-helperd[80018]: operation=OP-20 user=1000 name=tester class=B authorization=none result=dropped (the connection ended) failures=1 time=1797998911

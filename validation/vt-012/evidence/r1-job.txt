@@ -1,0 +1,131 @@
+=== run r1 begin
+RIGSIGNAL test window-before
+ack of the host: window-before (after 15 s): 1
+--- at the sign-in window, before a sign-in (04:05:12)
+drwxr-xr-x  2 root  wheel  512 Dec 23 04:04 /var/run/kulea
+srw-rw-rw-  1 root  wheel    0 Dec 23 04:04 /var/run/kulea/helper.sock
+record: none
+crw-------  1 root  wheel   0, 0 Dec 23 04:04 /dev/console
+crw-------  1 root  wheel  12, 4 Dec 10 03:44 /dev/ttyC4
+RIGSIGNAL test login-tester
+RIGSIGNAL signed-in tester
+ack of the host: login-tester (after 34 s): 1
+session record after 0 s: 1000 :0 1797998758
+drwxr-xr-x  2 root  wheel  512 Dec 23 04:06 /var/run/kulea
+srw-rw-rw-  1 root  wheel    0 Dec 23 04:04 /var/run/kulea/helper.sock
+-rw-r--r--  1 root  wheel   19 Dec 23 04:05 /var/run/kulea/session
+--- during the session of tester (04:06:18)
+drwxr-xr-x  2 root  wheel  512 Dec 23 04:06 /var/run/kulea
+srw-rw-rw-  1 root  wheel    0 Dec 23 04:04 /var/run/kulea/helper.sock
+-rw-r--r--  1 root  wheel   19 Dec 23 04:05 /var/run/kulea/session
+record: 1000 :0 1797998758
+crw-------  1 tester  tester   0, 0 Dec 23 04:04 /dev/console
+crw-------  1 root    wheel   12, 4 Dec 10 03:44 /dev/ttyC4
+sign out of tester (xfce4-session 60144)
+status 0
+RIGSIGNAL test window-after
+ack of the host: window-after (after 11 s): 1
+--- at the sign-in window, after the sign-out (04:06:30)
+drwxr-xr-x  2 root  wheel  512 Dec 23 04:06 /var/run/kulea
+srw-rw-rw-  1 root  wheel    0 Dec 23 04:04 /var/run/kulea/helper.sock
+record: none
+crw--w--w-  1 root  wheel   0, 0 Dec 23 04:04 /dev/console
+crw-------  1 root  wheel  12, 4 Dec 10 03:44 /dev/ttyC4
+=== 1797998758.414343 process 2920: /usr/local/libexec/vt012/session-start
+arguments: '/bin/sh' '/usr/local/libexec/vt012/session-start'
+environment:
+  DISPLAY=:0
+  HOME=/home/tester
+  LOGNAME=tester
+  PATH=/sbin:/usr/sbin:/bin:/usr/bin:/usr/X11R6/bin
+  SHELL=/bin/sh
+  USER=tester
+  WINDOWPATH=5
+  XAUTHORITY=/etc/X11/xenodm/authdir/authfiles/A:0-k1IxUE
+=== 1797998758.422151 process 2920: /etc/X11/xenodm/GiveConsole
+arguments: '/bin/sh' '/etc/X11/xenodm/GiveConsole'
+environment:
+  DISPLAY=:0
+  HOME=/home/tester
+  LOGNAME=tester
+  PATH=/sbin:/usr/sbin:/bin:/usr/bin:/usr/X11R6/bin
+  PWD=/
+  SHELL=/bin/sh
+  USER=tester
+  WINDOWPATH=5
+  XAUTHORITY=/etc/X11/xenodm/authdir/authfiles/A:0-k1IxUE
+environment of GiveConsole against that of session-start: added ['PWD=/'], removed []
+=== 1797998758.430505 process 60144: /etc/kulea/xenodm/Xsession
+arguments: '/bin/sh' '/etc/kulea/xenodm/Xsession'
+environment:
+  DISPLAY=:0
+  HOME=/home/tester
+  LOGNAME=tester
+  PATH=/bin:/usr/bin:/sbin:/usr/sbin:/usr/X11R6/bin:/usr/local/bin:/usr/local/sbin
+  SHELL=/bin/ksh
+  USER=tester
+  WINDOWPATH=5
+  XDG_RUNTIME_DIR=/tmp/run/user/1000
+=== 1797998779.055883 process 49064: /usr/local/libexec/vt012/session-reset
+arguments: '/bin/sh' '/usr/local/libexec/vt012/session-reset'
+environment:
+  DISPLAY=:0
+  HOME=/home/tester
+  LOGNAME=tester
+  PATH=/sbin:/usr/sbin:/bin:/usr/bin:/usr/X11R6/bin
+  SHELL=/bin/sh
+  USER=tester
+  WINDOWPATH=5
+  XAUTHORITY=/etc/X11/xenodm/authdir/authfiles/A:0-k1IxUE
+=== 1797998779.060520 process 49064: /etc/X11/xenodm/TakeConsole
+arguments: '/bin/sh' '/etc/X11/xenodm/TakeConsole'
+environment:
+  DISPLAY=:0
+  HOME=/home/tester
+  LOGNAME=tester
+  PATH=/sbin:/usr/sbin:/bin:/usr/bin:/usr/X11R6/bin
+  PWD=/
+  SHELL=/bin/sh
+  USER=tester
+  WINDOWPATH=5
+  XAUTHORITY=/etc/X11/xenodm/authdir/authfiles/A:0-k1IxUE
+environment of TakeConsole against that of session-reset: added ['PWD=/'], removed []
+=== 1797998779.173128 process 82242: /etc/kulea/xenodm/Xsetup_0
+arguments: '/bin/sh' '/etc/kulea/xenodm/Xsetup_0'
+environment:
+  DISPLAY=:0
+  PATH=/sbin:/usr/sbin:/bin:/usr/bin:/usr/X11R6/bin
+  SHELL=/bin/sh
+  WINDOWPATH=5
+  XAUTHORITY=/etc/X11/xenodm/authdir/authfiles/A:0-k1IxUE
+executions of the named programs: 6, of all programs: 114
+--- log of the helper and of the display manager
+Dec 23 04:04:54 rig kulea-helperd[13056]: started
+xenodm info (pid 14142): Starting
+xenodm info (pid 14142): Starting X server on :0
+X.Org X Server 1.21.1.24
+X Protocol Version 11, Revision 0
+Current Operating System: OpenBSD rig.my.domain 8.0 GENERIC.MP#84 amd64
+Current version of pixman: 0.46.4
+	Before reporting problems, check http://wiki.x.org
+	to make sure that you have the latest version.
+Markers: (--) probed, (**) from config file, (==) default setting,
+	(++) from command line, (!!) notice, (II) informational,
+	(WW) warning, (EE) error, (NI) not implemented, (??) unknown.
+(==) Log file: "/var/log/Xorg.0.log", Time: Wed Dec 23 04:04:54 2026
+(==) Using system config directory "/usr/X11R6/share/X11/xorg.conf.d"
+xenodm info (pid 81707): consolePath: ttyC4
+xenodm info (pid 81707): sourcing /etc/kulea/xenodm/Xsetup_0
+xenodm info (pid 81707): sourcing /usr/local/libexec/vt012/session-start
+xenodm info (pid 60144): executing session /etc/kulea/xenodm/Xsession
+xenodm info (pid 81707): sourcing /usr/local/libexec/vt012/session-reset
+xenodm info (pid 14142): Starting X server on :0
+xenodm info (pid 64381): consolePath: ttyC4
+xenodm info (pid 64381): sourcing /etc/kulea/xenodm/Xsetup_0
+RIGFILE out 9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa job-status
+RIGFILE out c927ae8794b11a2b1fbc87185154bfbcc66f01524ea3a159f694e6fe4e248565 kt-r1-execve.txt
+RIGFILE out f792571bf42e58779772dd362428e9b9cc6d81e3b358c62e083b53d64932dd33 r1-log.txt
+RIGFILE out b95fa67c6e76650671e6613fca12333b48b260b525bcd9053c55a3696786a18f r1.txt
+archive of the results written to /dev/rsd1c
+=== job end 0
+RIGSIGNAL job-end 0

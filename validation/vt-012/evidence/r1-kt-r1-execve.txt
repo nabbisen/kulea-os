@@ -1,0 +1,568 @@
+ 12854 xenodm   1797998758.336224 CALL  execve(0x7aa52601e5f0,0x7aa52601e260,0xdb120a65ea0)
+ 12854 xenodm   1797998758.336227 NAMI  "/usr/libexec/auth/login_passwd"
+ 12854 login_passwd 1797998758.337855 NAMI  "/usr/libexec/ld.so"
+ 12854 login_passwd 1797998758.337877 RET   execve JUSTRETURN
+  2920 xenodm   1797998758.414343 CALL  execve(0xdb1d2f03930,0xdb1d2f16de0,0xdb1d2f0c8c0)
+  2920 xenodm   1797998758.414350 NAMI  "/usr/local/libexec/vt012/session-star\
+  2920 xenodm   1797998758.414387 NAMI  "/bin/sh"
+  2920 sh       1797998758.414618 RET   execve JUSTRETURN
+ 18250 sh       1797998758.415247 CALL  execve(0x104c1f605b0,0x104c1f71158,0x104c1f69310)
+ 18250 sh       1797998758.415251 NAMI  "/bin/rm"
+ 18250 rm       1797998758.415400 RET   execve JUSTRETURN
+ 32654 sh       1797998758.415864 CALL  execve(0x104c1f60850,0x104c1f52398,0x104c1f73a90)
+ 32654 sh       1797998758.415865 NAMI  "/usr/bin/id"
+ 32654 id       1797998758.415980 NAMI  "/usr/libexec/ld.so"
+ 32654 id       1797998758.416003 RET   execve JUSTRETURN
+ 83646 sh       1797998758.417132 CALL  execve(0x104c1f4da30,0x104c1f6a2b8,0x104c1f44c10)
+ 83646 sh       1797998758.417135 NAMI  "/usr/bin/install"
+ 83646 install  1797998758.417233 NAMI  "/usr/libexec/ld.so"
+ 83646 install  1797998758.417254 RET   execve JUSTRETURN
+ 80864 sh       1797998758.418465 CALL  execve(0x104c1f58d10,0x104c1f4b528,0x104c1f73c70)
+ 80864 sh       1797998758.418466 NAMI  "/usr/bin/mktemp"
+ 80864 mktemp   1797998758.418578 NAMI  "/usr/libexec/ld.so"
+ 80864 mktemp   1797998758.418598 RET   execve JUSTRETURN
+ 97417 sh       1797998758.419876 CALL  execve(0x104c1f60c30,0x104c1f70ee8,0x104c1f633d0)
+ 97417 sh       1797998758.419877 NAMI  "/bin/date"
+ 97417 date     1797998758.419996 RET   execve JUSTRETURN
+ 35497 sh       1797998758.420597 CALL  execve(0x104c1f607b0,0x104c1f4ec58,0x104c1f63010)
+ 35497 sh       1797998758.420599 NAMI  "/bin/chmod"
+ 35497 chmod    1797998758.420737 RET   execve JUSTRETURN
+ 46701 sh       1797998758.421192 CALL  execve(0x104c1f60710,0x104c1f4e358,0x104c1f737f0)
+ 46701 sh       1797998758.421194 NAMI  "/bin/mv"
+ 46701 mv       1797998758.421298 RET   execve JUSTRETURN
+ 70294 sh       1797998758.421744 CALL  execve(0x104c1f51d70,0x104c1f71e58,0x104c1f775b0)
+ 70294 sh       1797998758.421747 NAMI  "/bin/rm"
+ 70294 rm       1797998758.421851 RET   execve JUSTRETURN
+  2920 sh       1797998758.422151 CALL  execve(0x104c1f741f0,0x104c1f4f620,0x104c1f61190)
+  2920 sh       1797998758.422153 NAMI  "/etc/X11/xenodm/GiveConsole"
+  2920 sh       1797998758.422186 NAMI  "/bin/sh"
+  2920 sh       1797998758.422412 RET   execve JUSTRETURN
+ 10814 sh       1797998758.422969 CALL  execve(0x97959657550,0x97959672b18,0x97959661a30)
+ 10814 sh       1797998758.422971 NAMI  "/usr/bin/id"
+ 10814 id       1797998758.423075 NAMI  "/usr/libexec/ld.so"
+ 10814 id       1797998758.423095 RET   execve JUSTRETURN
+ 39868 sh       1797998758.424235 CALL  execve(0x9795964e4b0,0x97959672b18,0x97959665670)
+ 39868 sh       1797998758.424238 NAMI  "/sbin/chown"
+ 39868 chown    1797998758.424342 RET   execve JUSTRETURN
+ 85187 sh       1797998758.424972 CALL  execve(0x9795964e4b0,0x9795965bc18,0x97959676490)
+ 85187 sh       1797998758.424974 NAMI  "/sbin/chown"
+ 85187 chown    1797998758.425079 RET   execve JUSTRETURN
+ 58149 sh       1797998758.425627 CALL  execve(0x9795964e4b0,0x9795965de58,0x97959660730)
+ 58149 sh       1797998758.425629 NAMI  "/sbin/chown"
+ 58149 chown    1797998758.425739 RET   execve JUSTRETURN
+ 63028 sh       1797998758.426296 CALL  execve(0x97959675f70,0x97959676378,0x97959676250)
+ 63028 sh       1797998758.426298 NAMI  "/usr/X11R6/bin/sessreg"
+ 63028 sessreg  1797998758.426440 NAMI  "/usr/libexec/ld.so"
+ 63028 sessreg  1797998758.426460 RET   execve JUSTRETURN
+ 60144 xenodm   1797998758.430505 CALL  execve(0xdb1d2ef8800,0xdb1ee700d30,0xdb1d2f0c230)
+ 60144 xenodm   1797998758.430508 NAMI  "/etc/kulea/xenodm/Xsession"
+ 60144 xenodm   1797998758.430551 NAMI  "/bin/sh"
+ 60144 sh       1797998758.430869 RET   execve JUSTRETURN
+ 50704 sh       1797998758.431590 CALL  execve(0xe5a02159770,0xe5a0217bfd8,0xe5a0214e430)
+ 50704 sh       1797998758.431592 NAMI  "/bin/cp"
+ 50704 cp       1797998758.431813 RET   execve JUSTRETURN
+ 60144 sh       1797998758.432768 CALL  execve(0xe5a0216f750,0xe5a0215f770,0xe5a02143eb0)
+ 60144 sh       1797998758.432769 NAMI  "/usr/local/libexec/kulea/xfce-session"
+ 60144 sh       1797998758.432806 NAMI  "/bin/sh"
+ 60144 sh       1797998758.433012 RET   execve JUSTRETURN
+ 55803 sh       1797998758.433570 CALL  execve(0x569eae77f0,0x569eae24d8,0x569eac2780)
+ 55803 sh       1797998758.433571 NAMI  "/usr/local/bin/dbus-launch"
+ 55803 dbus-launch 1797998758.433792 NAMI  "/usr/libexec/ld.so"
+ 55803 dbus-launch 1797998758.433816 RET   execve JUSTRETURN
+ 18104 dbus-launch 1797998758.440109 CALL  execve(0xb339f8c4f87,0xb367accb000,0x778fafe35d98)
+ 18104 dbus-launch 1797998758.440111 NAMI  "/usr/local/bin/dbus-daemon"
+ 18104 dbus-daemon 1797998758.440429 NAMI  "/usr/libexec/ld.so"
+ 18104 dbus-daemon 1797998758.440450 RET   execve JUSTRETURN
+ 60144 sh       1797998758.450935 CALL  execve(0x569eae7be0,0x569eab5bc0,0x569eac9630)
+ 60144 sh       1797998758.450939 NAMI  "/usr/local/bin/startxfce4"
+ 60144 sh       1797998758.450989 NAMI  "/bin/sh"
+ 60144 sh       1797998758.451217 RET   execve JUSTRETURN
+ 60144 sh       1797998758.452236 CALL  execve(0x7e6697b9eb0,0x7e6697ed260,0x7e6697dcb10)
+ 60144 sh       1797998758.452238 NAMI  "/bin/sh"
+ 60144 sh       1797998758.452484 RET   execve JUSTRETURN
+ 55994 sh       1797998758.453405 CALL  execve(0x5de48a9af10,0x5de48a827f8,0x5de48a8b490)
+ 55994 sh       1797998758.453407 NAMI  "/usr/bin/id"
+ 55994 id       1797998758.453532 NAMI  "/usr/libexec/ld.so"
+ 55994 id       1797998758.453585 RET   execve JUSTRETURN
+ 25763 sh       1797998758.455425 CALL  execve(0x5de48aaa930,0x5de48a7c998,0x5de48aab1f0)
+ 25763 sh       1797998758.455435 NAMI  "/bin/cat"
+ 25763 cat      1797998758.455655 RET   execve JUSTRETURN
+ 68665 sh       1797998758.455716 CALL  execve(0x5de48aa5640,0x5de48a7b058,0x5de48aabd30)
+ 68665 sh       1797998758.455719 NAMI  "/usr/X11R6/bin/xrdb"
+ 68665 xrdb     1797998758.455949 NAMI  "/usr/libexec/ld.so"
+ 68665 xrdb     1797998758.455976 RET   execve JUSTRETURN
+ 46965 xrdb     1797998758.460252 CALL  execve(0x907bb095b2b,0x90861bbc000,0x72a8d36d4b28)
+ 46965 xrdb     1797998758.460257 NAMI  "/bin/sh"
+ 46965 sh       1797998758.460388 RET   execve JUSTRETURN
+ 67830 sh       1797998758.460916 CALL  execve(0x58c442f4890,0x58c442f5018,0x58c44307330)
+ 67830 sh       1797998758.460918 NAMI  "/usr/bin/cpp"
+ 67830 cpp      1797998758.461112 NAMI  "/usr/libexec/ld.so"
+ 67830 cpp      1797998758.461139 RET   execve JUSTRETURN
+ 19351 sh       1797998758.491284 CALL  execve(0x5de48a9b4c0,0x5de48a88f18,0x5de48aa6f10)
+ 19351 sh       1797998758.491287 NAMI  "/usr/local/bin/dbus-update-activation\
+ 19351 dbus-update-activation- 1797998758.491463 NAMI  "/usr/libexec/ld.so"
+ 19351 dbus-update-activation- 1797998758.491489 RET   execve JUSTRETURN
+ 60144 sh       1797998758.501531 CALL  execve(0x5de48aa4910,0x5de48a98e60,0x5de48a74970)
+ 60144 sh       1797998758.501533 NAMI  "/usr/local/bin/xfce4-session"
+ 60144 xfce4-session 1797998758.501927 NAMI  "/usr/libexec/ld.so"
+ 60144 xfce4-session 1797998758.501951 RET   execve JUSTRETURN
+ 40643 dbus-daemon 1797998758.598740 CALL  execve(0x96a74941b10,0x96a7496d6f0,0x96a7493b240)
+ 40643 dbus-daemon 1797998758.598744 NAMI  "/usr/local/libexec/at-spi-bus-laun\
+ 40643 at-spi-bus-launcher 1797998758.599024 NAMI  "/usr/libexec/ld.so"
+ 40643 at-spi-bus-launcher 1797998758.599051 RET   execve JUSTRETURN
+ 55466 at-spi-bus-launcher 1797998758.634064 CALL  execve(0x165b1160146,0x7107bc1fab30,0x7107bc1fae28)
+ 55466 at-spi-bus-launcher 1797998758.634075 NAMI  "/usr/local/bin/dbus-daemon"
+ 55466 dbus-daemon 1797998758.634256 NAMI  "/usr/libexec/ld.so"
+ 55466 dbus-daemon 1797998758.634284 RET   execve JUSTRETURN
+ 97524 dbus-daemon 1797998758.659331 CALL  execve(0x96a74941db0,0x96a74954280,0x96a7495d840)
+ 97524 dbus-daemon 1797998758.659336 NAMI  "/usr/local/lib/xfce4/xfconf/xfconf\
+ 97524 xfconfd  1797998758.659704 NAMI  "/usr/libexec/ld.so"
+ 97524 xfconfd  1797998758.659736 RET   execve JUSTRETURN
+ 72500 dbus-daemon 1797998758.676202 CALL  execve(0x9a293183a80,0x9a29315b980,0x9a2931500c0)
+ 72500 dbus-daemon 1797998758.676208 NAMI  "/usr/local/libexec/at-spi2-registr\
+ 72500 at-spi2-registryd 1797998758.676476 NAMI  "/usr/libexec/ld.so"
+ 72500 at-spi2-registryd 1797998758.676502 RET   execve JUSTRETURN
+ 65773 xfce4-session 1797998758.750702 CALL  execve(0x3880b48cb2b,0x788bba86b5c0,0x788bba86c1a8)
+ 65773 xfce4-session 1797998758.750709 NAMI  "/bin/sh"
+ 65773 sh       1797998758.751041 RET   execve JUSTRETURN
+ 72271 sh       1797998758.751530 CALL  execve(0x4185db1cb80,0x4185db2b098,0x4185db27010)
+ 72271 sh       1797998758.751532 NAMI  "/usr/X11R6/bin/iceauth"
+ 72271 iceauth  1797998758.751740 NAMI  "/usr/libexec/ld.so"
+ 72271 iceauth  1797998758.751763 RET   execve JUSTRETURN
+ 87898 xfce4-session 1797998758.757400 CALL  execve(0x387543b8c80,0x3875439ea60,0x387543bb3c0)
+ 87898 xfce4-session 1797998758.757403 NAMI  "/usr/bin/ssh-agent"
+ 87898 ssh-agent 1797998758.758201 NAMI  "/usr/libexec/ld.so"
+ 87898 ssh-agent 1797998758.758225 RET   execve JUSTRETURN
+ 99102 xfce4-session 1797998758.764429 CALL  execve(0x788bba86bba7,0x387543c4980,0x387e33bba80)
+ 99102 xfce4-session 1797998758.764431 NAMI  "/bin/dbus-update-activation-envi\
+ 99102 xfce4-session 1797998758.764434 RET   execve -1 errno 2 No such file or directory
+ 99102 xfce4-session 1797998758.764435 CALL  execve(0x788bba86bba3,0x387543c4980,0x387e33bba80)
+ 99102 xfce4-session 1797998758.764436 NAMI  "/usr/bin/dbus-update-activation-\
+ 99102 xfce4-session 1797998758.764439 RET   execve -1 errno 2 No such file or directory
+ 99102 xfce4-session 1797998758.764440 CALL  execve(0x788bba86bba6,0x387543c4980,0x387e33bba80)
+ 99102 xfce4-session 1797998758.764441 NAMI  "/sbin/dbus-update-activation-env\
+ 99102 xfce4-session 1797998758.764444 RET   execve -1 errno 2 No such file or directory
+ 99102 xfce4-session 1797998758.764444 CALL  execve(0x788bba86bba2,0x387543c4980,0x387e33bba80)
+ 99102 xfce4-session 1797998758.764445 NAMI  "/usr/sbin/dbus-update-activation\
+ 99102 xfce4-session 1797998758.764447 RET   execve -1 errno 2 No such file or directory
+ 99102 xfce4-session 1797998758.764448 CALL  execve(0x788bba86bb9d,0x387543c4980,0x387e33bba80)
+ 99102 xfce4-session 1797998758.764449 NAMI  "/usr/X11R6/bin/dbus-update-activ\
+ 99102 xfce4-session 1797998758.764452 RET   execve -1 errno 2 No such file or directory
+ 99102 xfce4-session 1797998758.764452 CALL  execve(0x788bba86bb9d,0x387543c4980,0x387e33bba80)
+ 99102 xfce4-session 1797998758.764453 NAMI  "/usr/local/bin/dbus-update-activ\
+ 99102 dbus-update-activation- 1797998758.764930 NAMI  "/usr/libexec/ld.so"
+ 99102 dbus-update-activation- 1797998758.764953 RET   execve JUSTRETURN
+ 86891 xfce4-session 1797998758.770965 CALL  execve(0x788bba86bbb7,0x387543b0b60,0x387e33bba80)
+ 86891 xfce4-session 1797998758.770967 NAMI  "/bin/gpgconf"
+ 86891 xfce4-session 1797998758.770972 RET   execve -1 errno 2 No such file or directory
+ 86891 xfce4-session 1797998758.770973 CALL  execve(0x788bba86bbb3,0x387543b0b60,0x387e33bba80)
+ 86891 xfce4-session 1797998758.770974 NAMI  "/usr/bin/gpgconf"
+ 86891 xfce4-session 1797998758.770978 RET   execve -1 errno 2 No such file or directory
+ 86891 xfce4-session 1797998758.770979 CALL  execve(0x788bba86bbb6,0x387543b0b60,0x387e33bba80)
+ 86891 xfce4-session 1797998758.770979 NAMI  "/sbin/gpgconf"
+ 86891 xfce4-session 1797998758.770983 RET   execve -1 errno 2 No such file or directory
+ 86891 xfce4-session 1797998758.770983 CALL  execve(0x788bba86bbb2,0x387543b0b60,0x387e33bba80)
+ 86891 xfce4-session 1797998758.770984 NAMI  "/usr/sbin/gpgconf"
+ 86891 xfce4-session 1797998758.770988 RET   execve -1 errno 2 No such file or directory
+ 86891 xfce4-session 1797998758.770989 CALL  execve(0x788bba86bbad,0x387543b0b60,0x387e33bba80)
+ 86891 xfce4-session 1797998758.770990 NAMI  "/usr/X11R6/bin/gpgconf"
+ 86891 xfce4-session 1797998758.770993 RET   execve -1 errno 2 No such file or directory
+ 86891 xfce4-session 1797998758.770994 CALL  execve(0x788bba86bbad,0x387543b0b60,0x387e33bba80)
+ 86891 xfce4-session 1797998758.770995 NAMI  "/usr/local/bin/gpgconf"
+ 86891 gpgconf  1797998758.771585 NAMI  "/usr/libexec/ld.so"
+ 86891 gpgconf  1797998758.771608 RET   execve JUSTRETURN
+ 37969 gpgconf  1797998758.775242 CALL  execve(0x897a91c8a50,0x897a91af8a0,0x70c3e1d54c28)
+ 37969 gpgconf  1797998758.775248 NAMI  "/usr/local/bin/gpg-connect-agent"
+ 37969 gpg-connect-agent 1797998758.775491 NAMI  "/usr/libexec/ld.so"
+ 37969 gpg-connect-agent 1797998758.775511 RET   execve JUSTRETURN
+ 95105 xfce4-session 1797998758.782315 CALL  execve(0x3875439f180,0x387543d49c0,0x387e33bba80)
+ 95105 xfce4-session 1797998758.782318 NAMI  "/usr/local/bin/gpg-agent"
+ 95105 gpg-agent 1797998758.783016 NAMI  "/usr/libexec/ld.so"
+ 95105 gpg-agent 1797998758.783041 RET   execve JUSTRETURN
+ 15440 xfce4-session 1797998758.803460 CALL  execve(0x3875439f280,0x387543d4b00,0x387e33aa780)
+ 15440 xfce4-session 1797998758.803463 NAMI  "/usr/local/libexec/at-spi-bus-la\
+ 15440 at-spi-bus-launcher 1797998758.803963 NAMI  "/usr/libexec/ld.so"
+ 15440 at-spi-bus-launcher 1797998758.803987 RET   execve JUSTRETURN
+ 72277 xfce4-session 1797998760.896477 CALL  execve(0x788bba86bbb7,0x387bae546b0,0x387e33bba80)
+ 72277 xfce4-session 1797998760.896481 NAMI  "/bin/xfwm4"
+ 72277 xfce4-session 1797998760.896490 RET   execve -1 errno 2 No such file or directory
+ 72277 xfce4-session 1797998760.896491 CALL  execve(0x788bba86bbb3,0x387bae546b0,0x387e33bba80)
+ 72277 xfce4-session 1797998760.896492 NAMI  "/usr/bin/xfwm4"
+ 72277 xfce4-session 1797998760.896502 RET   execve -1 errno 2 No such file or directory
+ 72277 xfce4-session 1797998760.896503 CALL  execve(0x788bba86bbb6,0x387bae546b0,0x387e33bba80)
+ 72277 xfce4-session 1797998760.896504 NAMI  "/sbin/xfwm4"
+ 72277 xfce4-session 1797998760.896509 RET   execve -1 errno 2 No such file or directory
+ 72277 xfce4-session 1797998760.896510 CALL  execve(0x788bba86bbb2,0x387bae546b0,0x387e33bba80)
+ 72277 xfce4-session 1797998760.896511 NAMI  "/usr/sbin/xfwm4"
+ 72277 xfce4-session 1797998760.896514 RET   execve -1 errno 2 No such file or directory
+ 72277 xfce4-session 1797998760.896515 CALL  execve(0x788bba86bbad,0x387bae546b0,0x387e33bba80)
+ 72277 xfce4-session 1797998760.896516 NAMI  "/usr/X11R6/bin/xfwm4"
+ 72277 xfce4-session 1797998760.896523 RET   execve -1 errno 2 No such file or directory
+ 72277 xfce4-session 1797998760.896523 CALL  execve(0x788bba86bbad,0x387bae546b0,0x387e33bba80)
+ 72277 xfce4-session 1797998760.896571 NAMI  "/usr/local/bin/xfwm4"
+ 72277 xfwm4    1797998760.897411 NAMI  "/usr/libexec/ld.so"
+ 72277 xfwm4    1797998760.897443 RET   execve JUSTRETURN
+ 93214 dbus-daemon 1797998760.945508 CALL  execve(0x96a7495b1c0,0x96a74954f90,0x96a7493b000)
+ 93214 dbus-daemon 1797998760.945514 NAMI  "/usr/local/libexec/gvfsd"
+ 93214 gvfsd    1797998760.945831 NAMI  "/usr/libexec/ld.so"
+ 93214 gvfsd    1797998760.945861 RET   execve JUSTRETURN
+ 87045 xfce4-session 1797998761.165154 CALL  execve(0x788bba86bab7,0x387543aa0d0,0x387e33bba80)
+ 87045 xfce4-session 1797998761.165157 NAMI  "/bin/xfsettingsd"
+ 87045 xfce4-session 1797998761.165165 RET   execve -1 errno 2 No such file or directory
+ 87045 xfce4-session 1797998761.165166 CALL  execve(0x788bba86bab3,0x387543aa0d0,0x387e33bba80)
+ 87045 xfce4-session 1797998761.165167 NAMI  "/usr/bin/xfsettingsd"
+ 87045 xfce4-session 1797998761.165175 RET   execve -1 errno 2 No such file or directory
+ 87045 xfce4-session 1797998761.165176 CALL  execve(0x788bba86bab6,0x387543aa0d0,0x387e33bba80)
+ 87045 xfce4-session 1797998761.165176 NAMI  "/sbin/xfsettingsd"
+ 87045 xfce4-session 1797998761.165180 RET   execve -1 errno 2 No such file or directory
+ 87045 xfce4-session 1797998761.165181 CALL  execve(0x788bba86bab2,0x387543aa0d0,0x387e33bba80)
+ 87045 xfce4-session 1797998761.165182 NAMI  "/usr/sbin/xfsettingsd"
+ 87045 xfce4-session 1797998761.165186 RET   execve -1 errno 2 No such file or directory
+ 87045 xfce4-session 1797998761.165187 CALL  execve(0x788bba86baad,0x387543aa0d0,0x387e33bba80)
+ 87045 xfce4-session 1797998761.165188 NAMI  "/usr/X11R6/bin/xfsettingsd"
+ 87045 xfce4-session 1797998761.165194 RET   execve -1 errno 2 No such file or directory
+ 87045 xfce4-session 1797998761.165194 CALL  execve(0x788bba86baad,0x387543aa0d0,0x387e33bba80)
+ 87045 xfce4-session 1797998761.165195 NAMI  "/usr/local/bin/xfsettingsd"
+ 87045 xfsettingsd 1797998761.165978 NAMI  "/usr/libexec/ld.so"
+ 87045 xfsettingsd 1797998761.166015 RET   execve JUSTRETURN
+ 47842 dbus-daemon 1797998761.383233 CALL  execve(0x96a749412d0,0x96a74955980,0x96a7493b6c0)
+ 47842 dbus-daemon 1797998761.383236 NAMI  "/usr/local/libexec/dconf-service"
+ 47842 dconf-service 1797998761.383519 NAMI  "/usr/libexec/ld.so"
+ 47842 dconf-service 1797998761.383548 RET   execve JUSTRETURN
+ 54645 xfce4-session 1797998761.407577 CALL  execve(0x788bba86bab7,0x387bae22ee0,0x387e33bba80)
+ 54645 xfce4-session 1797998761.407580 NAMI  "/bin/xfce4-panel"
+ 54645 xfce4-session 1797998761.407587 RET   execve -1 errno 2 No such file or directory
+ 54645 xfce4-session 1797998761.407589 CALL  execve(0x788bba86bab3,0x387bae22ee0,0x387e33bba80)
+ 54645 xfce4-session 1797998761.407590 NAMI  "/usr/bin/xfce4-panel"
+ 54645 xfce4-session 1797998761.407596 RET   execve -1 errno 2 No such file or directory
+ 54645 xfce4-session 1797998761.407597 CALL  execve(0x788bba86bab6,0x387bae22ee0,0x387e33bba80)
+ 54645 xfce4-session 1797998761.407598 NAMI  "/sbin/xfce4-panel"
+ 54645 xfce4-session 1797998761.407602 RET   execve -1 errno 2 No such file or directory
+ 54645 xfce4-session 1797998761.407604 CALL  execve(0x788bba86bab2,0x387bae22ee0,0x387e33bba80)
+ 54645 xfce4-session 1797998761.407605 NAMI  "/usr/sbin/xfce4-panel"
+ 54645 xfce4-session 1797998761.407610 RET   execve -1 errno 2 No such file or directory
+ 54645 xfce4-session 1797998761.407611 CALL  execve(0x788bba86baad,0x387bae22ee0,0x387e33bba80)
+ 54645 xfce4-session 1797998761.407613 NAMI  "/usr/X11R6/bin/xfce4-panel"
+ 54645 xfce4-session 1797998761.407619 RET   execve -1 errno 2 No such file or directory
+ 54645 xfce4-session 1797998761.407621 CALL  execve(0x788bba86baad,0x387bae22ee0,0x387e33bba80)
+ 54645 xfce4-session 1797998761.407622 NAMI  "/usr/local/bin/xfce4-panel"
+ 54645 xfce4-panel 1797998761.408397 NAMI  "/usr/libexec/ld.so"
+ 54645 xfce4-panel 1797998761.408442 RET   execve JUSTRETURN
+ 79988 xfce4-session 1797998761.464862 CALL  execve(0x788bba86bab7,0x387543d4880,0x387e33bba80)
+ 79988 xfce4-session 1797998761.464864 NAMI  "/bin/Thunar"
+ 79988 xfce4-session 1797998761.464871 RET   execve -1 errno 2 No such file or directory
+ 79988 xfce4-session 1797998761.464872 CALL  execve(0x788bba86bab3,0x387543d4880,0x387e33bba80)
+ 79988 xfce4-session 1797998761.464873 NAMI  "/usr/bin/Thunar"
+ 79988 xfce4-session 1797998761.464880 RET   execve -1 errno 2 No such file or directory
+ 79988 xfce4-session 1797998761.464880 CALL  execve(0x788bba86bab6,0x387543d4880,0x387e33bba80)
+ 79988 xfce4-session 1797998761.464881 NAMI  "/sbin/Thunar"
+ 79988 xfce4-session 1797998761.464885 RET   execve -1 errno 2 No such file or directory
+ 79988 xfce4-session 1797998761.464886 CALL  execve(0x788bba86bab2,0x387543d4880,0x387e33bba80)
+ 79988 xfce4-session 1797998761.464887 NAMI  "/usr/sbin/Thunar"
+ 79988 xfce4-session 1797998761.464890 RET   execve -1 errno 2 No such file or directory
+ 79988 xfce4-session 1797998761.464891 CALL  execve(0x788bba86baad,0x387543d4880,0x387e33bba80)
+ 79988 xfce4-session 1797998761.464892 NAMI  "/usr/X11R6/bin/Thunar"
+ 79988 xfce4-session 1797998761.464898 RET   execve -1 errno 2 No such file or directory
+ 79988 xfce4-session 1797998761.464899 CALL  execve(0x788bba86baad,0x387543d4880,0x387e33bba80)
+ 79988 xfce4-session 1797998761.464899 NAMI  "/usr/local/bin/Thunar"
+ 79988 thunar   1797998761.465820 NAMI  "/usr/libexec/ld.so"
+ 79988 thunar   1797998761.465847 RET   execve JUSTRETURN
+ 86960 xfce4-session 1797998761.588384 CALL  execve(0x788bba86bab7,0x388044f4e00,0x387e33bba80)
+ 86960 xfce4-session 1797998761.588386 NAMI  "/bin/xfdesktop"
+ 86960 xfce4-session 1797998761.588394 RET   execve -1 errno 2 No such file or directory
+ 86960 xfce4-session 1797998761.588395 CALL  execve(0x788bba86bab3,0x388044f4e00,0x387e33bba80)
+ 86960 xfce4-session 1797998761.588396 NAMI  "/usr/bin/xfdesktop"
+ 86960 xfce4-session 1797998761.588402 RET   execve -1 errno 2 No such file or directory
+ 86960 xfce4-session 1797998761.588403 CALL  execve(0x788bba86bab6,0x388044f4e00,0x387e33bba80)
+ 86960 xfce4-session 1797998761.588404 NAMI  "/sbin/xfdesktop"
+ 86960 xfce4-session 1797998761.588408 RET   execve -1 errno 2 No such file or directory
+ 86960 xfce4-session 1797998761.588409 CALL  execve(0x788bba86bab2,0x388044f4e00,0x387e33bba80)
+ 86960 xfce4-session 1797998761.588410 NAMI  "/usr/sbin/xfdesktop"
+ 86960 xfce4-session 1797998761.588413 RET   execve -1 errno 2 No such file or directory
+ 86960 xfce4-session 1797998761.588414 CALL  execve(0x788bba86baad,0x388044f4e00,0x387e33bba80)
+ 86960 xfce4-session 1797998761.588415 NAMI  "/usr/X11R6/bin/xfdesktop"
+ 86960 xfce4-session 1797998761.588420 RET   execve -1 errno 2 No such file or directory
+ 86960 xfce4-session 1797998761.588420 CALL  execve(0x788bba86baad,0x388044f4e00,0x387e33bba80)
+ 86960 xfce4-session 1797998761.588421 NAMI  "/usr/local/bin/xfdesktop"
+ 86960 xfdesktop 1797998761.589294 NAMI  "/usr/libexec/ld.so"
+ 86960 xfdesktop 1797998761.589318 RET   execve JUSTRETURN
+ 19047 xfce4-session 1797998761.869213 CALL  execve(0x387543b8500,0x38735eefee0,0x38791366180)
+ 19047 xfce4-session 1797998761.869216 NAMI  "/bin/sh"
+ 19047 sh       1797998761.869775 RET   execve JUSTRETURN
+ 15086 xfce4-session 1797998761.871093 CALL  execve(0x3875439f700,0x38754a5bd50,0x38754a589c0)
+ 15086 xfce4-session 1797998761.871096 NAMI  "/usr/X11R6/bin/xidle"
+ 15086 xidle    1797998761.871692 NAMI  "/usr/libexec/ld.so"
+ 15086 xidle    1797998761.871718 RET   execve JUSTRETURN
+ 41632 sh       1797998761.872884 CALL  execve(0xe07b888b290,0xe07b8886288,0xe07b888fd90)
+ 41632 sh       1797998761.872886 NAMI  "/usr/bin/env"
+ 41632 env      1797998761.873032 NAMI  "/usr/libexec/ld.so"
+ 41632 env      1797998761.873055 RET   execve JUSTRETURN
+ 23645 sh       1797998761.873060 CALL  execve(0xe07b8887270,0xe07b88a50d8,0xe07b8894b50)
+ 23645 sh       1797998761.873062 NAMI  "/usr/bin/grep"
+ 23645 grep     1797998761.873183 NAMI  "/usr/libexec/ld.so"
+ 23645 grep     1797998761.873205 RET   execve JUSTRETURN
+ 24447 xfce4-session 1797998761.874778 CALL  execve(0x788bba86b967,0x387543c90e0,0x38791366000)
+ 24447 xfce4-session 1797998761.874780 NAMI  "/bin/xfce4-screensaver"
+ 24447 xfce4-session 1797998761.874786 RET   execve -1 errno 2 No such file or directory
+ 24447 xfce4-session 1797998761.874786 CALL  execve(0x788bba86b963,0x387543c90e0,0x38791366000)
+ 24447 xfce4-session 1797998761.874788 NAMI  "/usr/bin/xfce4-screensaver"
+ 24447 xfce4-session 1797998761.874792 RET   execve -1 errno 2 No such file or directory
+ 24447 xfce4-session 1797998761.874792 CALL  execve(0x788bba86b966,0x387543c90e0,0x38791366000)
+ 24447 xfce4-session 1797998761.874793 NAMI  "/sbin/xfce4-screensaver"
+ 24447 xfce4-session 1797998761.874796 RET   execve -1 errno 2 No such file or directory
+ 24447 xfce4-session 1797998761.874797 CALL  execve(0x788bba86b962,0x387543c90e0,0x38791366000)
+ 24447 xfce4-session 1797998761.874798 NAMI  "/usr/sbin/xfce4-screensaver"
+ 24447 xfce4-session 1797998761.874801 RET   execve -1 errno 2 No such file or directory
+ 24447 xfce4-session 1797998761.874802 CALL  execve(0x788bba86b95d,0x387543c90e0,0x38791366000)
+ 24447 xfce4-session 1797998761.874803 NAMI  "/usr/X11R6/bin/xfce4-screensaver"
+ 24447 xfce4-session 1797998761.874808 RET   execve -1 errno 2 No such file or directory
+ 24447 xfce4-session 1797998761.874808 CALL  execve(0x788bba86b95d,0x387543c90e0,0x38791366000)
+ 24447 xfce4-session 1797998761.874809 NAMI  "/usr/local/bin/xfce4-screensaver"
+ 24447 xfce4-screensaver 1797998761.875489 NAMI  "/usr/libexec/ld.so"
+ 24447 xfce4-screensaver 1797998761.875519 RET   execve JUSTRETURN
+ 65672 xfce4-session 1797998761.877261 CALL  execve(0x788bba86b977,0x38804500c00,0x38754a58900)
+ 65672 xfce4-session 1797998761.877263 NAMI  "/bin/sh"
+ 65672 sh       1797998761.877769 RET   execve JUSTRETURN
+ 65672 sh       1797998761.878673 CALL  execve(0x77e3977bd90,0x77e39783320,0x77e3976ed90)
+ 65672 sh       1797998761.878674 NAMI  "/usr/local/lib/xfce4/notifyd/xfce4-no\
+ 65672 xfce4-notifyd 1797998761.878974 NAMI  "/usr/libexec/ld.so"
+ 65672 xfce4-notifyd 1797998761.878999 RET   execve JUSTRETURN
+ 65299 sh       1797998761.896104 CALL  execve(0xe07b8889bf0,0xe07b88a0be8,0xe07b889a250)
+ 65299 sh       1797998761.896107 NAMI  "/bin/sleep"
+ 65299 sleep    1797998761.896223 RET   execve JUSTRETURN
+ 83347 xfce4-session 1797998761.910633 CALL  execve(0x788bba86b967,0x388044f4d80,0x38754a58180)
+ 83347 xfce4-session 1797998761.910637 NAMI  "/bin/xfsettingsd"
+ 83347 xfce4-session 1797998761.910647 RET   execve -1 errno 2 No such file or directory
+ 83347 xfce4-session 1797998761.910651 CALL  execve(0x788bba86b963,0x388044f4d80,0x38754a58180)
+ 83347 xfce4-session 1797998761.910653 NAMI  "/usr/bin/xfsettingsd"
+ 83347 xfce4-session 1797998761.910658 RET   execve -1 errno 2 No such file or directory
+ 83347 xfce4-session 1797998761.910659 CALL  execve(0x788bba86b966,0x388044f4d80,0x38754a58180)
+ 83347 xfce4-session 1797998761.910660 NAMI  "/sbin/xfsettingsd"
+ 83347 xfce4-session 1797998761.910662 RET   execve -1 errno 2 No such file or directory
+ 83347 xfce4-session 1797998761.910663 CALL  execve(0x788bba86b962,0x388044f4d80,0x38754a58180)
+ 83347 xfce4-session 1797998761.910664 NAMI  "/usr/sbin/xfsettingsd"
+ 83347 xfce4-session 1797998761.910676 RET   execve -1 errno 2 No such file or directory
+ 83347 xfce4-session 1797998761.910678 CALL  execve(0x788bba86b95d,0x388044f4d80,0x38754a58180)
+ 83347 xfce4-session 1797998761.910680 NAMI  "/usr/X11R6/bin/xfsettingsd"
+ 83347 xfce4-session 1797998761.910683 RET   execve -1 errno 2 No such file or directory
+ 83347 xfce4-session 1797998761.910689 CALL  execve(0x788bba86b95d,0x388044f4d80,0x38754a58180)
+ 83347 xfce4-session 1797998761.910695 NAMI  "/usr/local/bin/xfsettingsd"
+ 83347 xfsettingsd 1797998761.911432 NAMI  "/usr/libexec/ld.so"
+ 83347 xfsettingsd 1797998761.911458 RET   execve JUSTRETURN
+ 43990 xfce4-session 1797998761.929274 CALL  execve(0x788bba86b967,0x388044f46b0,0x38735f0e300)
+ 43990 xfce4-session 1797998761.929277 NAMI  "/bin/xfce4-power-manager"
+ 43990 xfce4-session 1797998761.929284 RET   execve -1 errno 2 No such file or directory
+ 43990 xfce4-session 1797998761.929285 CALL  execve(0x788bba86b963,0x388044f46b0,0x38735f0e300)
+ 43990 xfce4-session 1797998761.929286 NAMI  "/usr/bin/xfce4-power-manager"
+ 43990 xfce4-session 1797998761.929291 RET   execve -1 errno 2 No such file or directory
+ 43990 xfce4-session 1797998761.929291 CALL  execve(0x788bba86b966,0x388044f46b0,0x38735f0e300)
+ 43990 xfce4-session 1797998761.929292 NAMI  "/sbin/xfce4-power-manager"
+ 43990 xfce4-session 1797998761.929298 RET   execve -1 errno 2 No such file or directory
+ 43990 xfce4-session 1797998761.929298 CALL  execve(0x788bba86b962,0x388044f46b0,0x38735f0e300)
+ 43990 xfce4-session 1797998761.929299 NAMI  "/usr/sbin/xfce4-power-manager"
+ 43990 xfce4-session 1797998761.929302 RET   execve -1 errno 2 No such file or directory
+ 43990 xfce4-session 1797998761.929303 CALL  execve(0x788bba86b95d,0x388044f46b0,0x38735f0e300)
+ 43990 xfce4-session 1797998761.929304 NAMI  "/usr/X11R6/bin/xfce4-power-manag\
+ 43990 xfce4-session 1797998761.929309 RET   execve -1 errno 2 No such file or directory
+ 43990 xfce4-session 1797998761.929310 CALL  execve(0x788bba86b95d,0x388044f46b0,0x38735f0e300)
+ 43990 xfce4-session 1797998761.929311 NAMI  "/usr/local/bin/xfce4-power-manag\
+ 43990 xfce4-power-manager 1797998761.930147 NAMI  "/usr/libexec/ld.so"
+ 43990 xfce4-power-manager 1797998761.930174 RET   execve JUSTRETURN
+  1870 dbus-daemon 1797998762.122582 CALL  execve(0x96a7493cb10,0x96a749552e0,0x96a74930240)
+  1870 dbus-daemon 1797998762.122588 NAMI  "/usr/local/lib/tumbler-1/tumblerd"
+  1870 tumblerd 1797998762.122946 NAMI  "/usr/libexec/ld.so"
+  1870 tumblerd 1797998762.122972 RET   execve JUSTRETURN
+ 79553 dbus-daemon 1797998762.132148 CALL  execve(0x96a749644b0,0x96a74955ed0,0x96a74930780)
+ 79553 dbus-daemon 1797998762.132151 NAMI  "/usr/local/lib/xfce4/notifyd/xfce4\
+ 79553 xfce4-notifyd 1797998762.132344 NAMI  "/usr/libexec/ld.so"
+ 79553 xfce4-notifyd 1797998762.132374 RET   execve JUSTRETURN
+ 85115 xfce4-power-manager 1797998762.359225 CALL  execve(0xb93a3de3980,0xb9457a4aaa0,0x7da68c611758)
+ 85115 xfce4-power-manager 1797998762.359228 NAMI  "/usr/local/sbin/xfpm-power\
+ 85115 xfpm-power-backlight-he 1797998762.359685 NAMI  "/usr/libexec/ld.so"
+ 85115 xfpm-power-backlight-he 1797998762.359708 RET   execve JUSTRETURN
+ 98914 xfce4-panel 1797998762.403341 CALL  execve(0x40110ac4ed0,0x400f87e0d00,0x401037b90c0)
+ 98914 xfce4-panel 1797998762.403351 NAMI  "/usr/local/lib/xfce4/panel/wrapper\
+ 98914 wrapper-2.0 1797998762.404088 NAMI  "/usr/libexec/ld.so"
+ 98914 wrapper-2.0 1797998762.404116 RET   execve JUSTRETURN
+ 67308 dbus-daemon 1797998762.490646 CALL  execve(0x96a74950300,0x96a749557c0,0x96a7494a240)
+ 67308 dbus-daemon 1797998762.490653 NAMI  "/usr/local/libexec/gvfsd-metadata"
+ 67308 gvfsd-metadata 1797998762.490994 NAMI  "/usr/libexec/ld.so"
+ 67308 gvfsd-metadata 1797998762.491021 RET   execve JUSTRETURN
+ 61563 gvfsd    1797998762.513797 CALL  execve(0xdf33e614780,0xdf33e6214e0,0x7196ca9a04c8)
+ 61563 gvfsd    1797998762.513799 NAMI  "/usr/local/libexec/gvfsd-trash"
+ 61563 gvfsd-trash 1797998762.514146 NAMI  "/usr/libexec/ld.so"
+ 61563 gvfsd-trash 1797998762.514172 RET   execve JUSTRETURN
+ 95457 xfce4-panel 1797998762.664337 CALL  execve(0x400f6ba6990,0x400a2093400,0x401037b90c0)
+ 95457 xfce4-panel 1797998762.664341 NAMI  "/usr/local/lib/xfce4/panel/wrapper\
+ 95457 wrapper-2.0 1797998762.665090 NAMI  "/usr/libexec/ld.so"
+ 95457 wrapper-2.0 1797998762.665119 RET   execve JUSTRETURN
+ 26359 sh       1797998762.905237 CALL  execve(0xe07b8889bf0,0xe07b88a01f8,0xe07b88accd0)
+ 26359 sh       1797998762.905240 NAMI  "/bin/sleep"
+ 26359 sleep    1797998762.905363 RET   execve JUSTRETURN
+ 64370 sh       1797998763.915270 CALL  execve(0xe07b8889bf0,0xe07b88a0408,0xe07b8876310)
+ 64370 sh       1797998763.915273 NAMI  "/bin/sleep"
+ 64370 sleep    1797998763.915410 RET   execve JUSTRETURN
+ 71180 sh       1797998764.925431 CALL  execve(0xe07b8889bf0,0xe07b8898c78,0xe07b88a6250)
+ 71180 sh       1797998764.925436 NAMI  "/bin/sleep"
+ 71180 sleep    1797998764.925638 RET   execve JUSTRETURN
+ 47061 sh       1797998765.935397 CALL  execve(0xe07b8889bf0,0xe07b88a0a08,0xe07b889c310)
+ 47061 sh       1797998765.935400 NAMI  "/bin/sleep"
+ 47061 sleep    1797998765.935537 RET   execve JUSTRETURN
+ 93544 sh       1797998766.945362 CALL  execve(0xe07b8889bf0,0xe07b88a0408,0xe07b8877cd0)
+ 93544 sh       1797998766.945366 NAMI  "/bin/sleep"
+ 93544 sleep    1797998766.945522 RET   execve JUSTRETURN
+ 80731 sh       1797998767.955376 CALL  execve(0xe07b8889bf0,0xe07b8886f78,0xe07b8884490)
+ 80731 sh       1797998767.955379 NAMI  "/bin/sleep"
+ 80731 sleep    1797998767.955517 RET   execve JUSTRETURN
+ 71960 sh       1797998768.965625 CALL  execve(0xe07b8889bf0,0xe07b8898e88,0xe07b888f9d0)
+ 71960 sh       1797998768.965630 NAMI  "/bin/sleep"
+ 71960 sleep    1797998768.965881 RET   execve JUSTRETURN
+ 49923 sh       1797998769.975544 CALL  execve(0xe07b8889bf0,0xe07b8899d38,0xe07b88b0010)
+ 49923 sh       1797998769.975548 NAMI  "/bin/sleep"
+ 49923 sleep    1797998769.975749 RET   execve JUSTRETURN
+ 23242 sh       1797998770.985356 CALL  execve(0xe07b8889bf0,0xe07b88a0648,0xe07b88756d0)
+ 23242 sh       1797998770.985359 NAMI  "/bin/sleep"
+ 23242 sleep    1797998770.985495 RET   execve JUSTRETURN
+ 71909 sh       1797998771.995690 CALL  execve(0xe07b8889bf0,0xe07b88a0d68,0xe07b88a9b50)
+ 71909 sh       1797998771.995696 NAMI  "/bin/sleep"
+ 71909 sleep    1797998771.995892 RET   execve JUSTRETURN
+ 14015 sh       1797998773.005493 CALL  execve(0xe07b8889bf0,0xe07b8899288,0xe07b8885910)
+ 14015 sh       1797998773.005497 NAMI  "/bin/sleep"
+ 14015 sleep    1797998773.005631 RET   execve JUSTRETURN
+ 59728 sh       1797998774.015642 CALL  execve(0xe07b8889bf0,0xe07b8899378,0xe07b889e490)
+ 59728 sh       1797998774.015647 NAMI  "/bin/sleep"
+ 59728 sleep    1797998774.015888 RET   execve JUSTRETURN
+ 65252 sh       1797998775.025660 CALL  execve(0xe07b8889bf0,0xe07b8899978,0xe07b887e010)
+ 65252 sh       1797998775.025664 NAMI  "/bin/sleep"
+ 65252 sleep    1797998775.025843 RET   execve JUSTRETURN
+ 54072 sh       1797998776.035359 CALL  execve(0xe07b8889bf0,0xe07b8898918,0xe07b889a3d0)
+ 54072 sh       1797998776.035362 NAMI  "/bin/sleep"
+ 54072 sleep    1797998776.035510 RET   execve JUSTRETURN
+ 79188 sh       1797998777.045573 CALL  execve(0xe07b8889bf0,0xe07b88866d8,0xe07b887b550)
+ 79188 sh       1797998777.045577 NAMI  "/bin/sleep"
+ 79188 sleep    1797998777.045762 RET   execve JUSTRETURN
+ 47600 sh       1797998778.055877 CALL  execve(0xe07b8889bf0,0xe07b8886858,0xe07b889c850)
+ 47600 sh       1797998778.055882 NAMI  "/bin/sleep"
+ 47600 sleep    1797998778.056110 RET   execve JUSTRETURN
+ 61301 xfce4-session 1797998778.973829 CALL  execve(0x3880b48cb2b,0x788bba86b9a0,0x387e33bba80)
+ 61301 xfce4-session 1797998778.973837 NAMI  "/bin/sh"
+ 61301 sh       1797998778.974260 RET   execve JUSTRETURN
+ 40260 sh       1797998778.975537 CALL  execve(0x8ae3c338d60,0x8ae3c3100d8,0x8ae3c33ba90)
+ 40260 sh       1797998778.975540 NAMI  "/usr/X11R6/bin/iceauth"
+ 40260 iceauth  1797998778.975663 NAMI  "/usr/libexec/ld.so"
+ 40260 iceauth  1797998778.975689 RET   execve JUSTRETURN
+ 22956 xfce4-session 1797998779.002902 CALL  execve(0x788bba86be07,0x3873b018020,0x387e33bba80)
+ 22956 xfce4-session 1797998779.002904 NAMI  "/bin/gpgconf"
+ 22956 xfce4-session 1797998779.002908 RET   execve -1 errno 2 No such file or directory
+ 22956 xfce4-session 1797998779.002910 CALL  execve(0x788bba86be03,0x3873b018020,0x387e33bba80)
+ 22956 xfce4-session 1797998779.002911 NAMI  "/usr/bin/gpgconf"
+ 22956 xfce4-session 1797998779.002917 RET   execve -1 errno 2 No such file or directory
+ 22956 xfce4-session 1797998779.002918 CALL  execve(0x788bba86be06,0x3873b018020,0x387e33bba80)
+ 22956 xfce4-session 1797998779.002919 NAMI  "/sbin/gpgconf"
+ 22956 xfce4-session 1797998779.002921 RET   execve -1 errno 2 No such file or directory
+ 22956 xfce4-session 1797998779.002922 CALL  execve(0x788bba86be02,0x3873b018020,0x387e33bba80)
+ 22956 xfce4-session 1797998779.002923 NAMI  "/usr/sbin/gpgconf"
+ 22956 xfce4-session 1797998779.002926 RET   execve -1 errno 2 No such file or directory
+ 22956 xfce4-session 1797998779.002927 CALL  execve(0x788bba86bdfd,0x3873b018020,0x387e33bba80)
+ 22956 xfce4-session 1797998779.002928 NAMI  "/usr/X11R6/bin/gpgconf"
+ 22956 xfce4-session 1797998779.002932 RET   execve -1 errno 2 No such file or directory
+ 22956 xfce4-session 1797998779.002933 CALL  execve(0x788bba86bdfd,0x3873b018020,0x387e33bba80)
+ 22956 xfce4-session 1797998779.002934 NAMI  "/usr/local/bin/gpgconf"
+ 22956 gpgconf  1797998779.003568 NAMI  "/usr/libexec/ld.so"
+ 22956 gpgconf  1797998779.003593 RET   execve JUSTRETURN
+ 27165 gpgconf  1797998779.006318 CALL  execve(0x2dc28736630,0x2dc286f7520,0x7d19c32f86c8)
+ 27165 gpgconf  1797998779.006323 NAMI  "/usr/local/bin/gpg-connect-agent"
+ 27165 gpg-connect-agent 1797998779.006470 NAMI  "/usr/libexec/ld.so"
+ 27165 gpg-connect-agent 1797998779.006494 RET   execve JUSTRETURN
+ 49064 xenodm   1797998779.055883 CALL  execve(0xdb1d2ef7cf0,0xdb138c1e540,0xdb1d2f0c8c0)
+ 49064 xenodm   1797998779.055891 NAMI  "/usr/local/libexec/vt012/session-rese\
+ 49064 xenodm   1797998779.055956 NAMI  "/bin/sh"
+ 49064 sh       1797998779.056204 RET   execve JUSTRETURN
+  1605 sh       1797998779.059502 CALL  execve(0xfadc4bffeb0,0xfadc4be4ed8,0xfadc4be9310)
+  1605 sh       1797998779.059506 NAMI  "/bin/rm"
+  1605 rm       1797998779.059621 RET   execve JUSTRETURN
+ 49064 sh       1797998779.060520 CALL  execve(0xfadc4bee700,0xfadc4bdb020,0xfadc4bd6b50)
+ 49064 sh       1797998779.060523 NAMI  "/etc/X11/xenodm/TakeConsole"
+ 49064 sh       1797998779.060584 NAMI  "/bin/sh"
+ 49064 sh       1797998779.060757 RET   execve JUSTRETURN
+ 35482 sh       1797998779.061545 CALL  execve(0xb6b7b735690,0xb6b7b72d398,0xb6b7b739070)
+ 35482 sh       1797998779.061547 NAMI  "/sbin/chown"
+ 35482 chown    1797998779.061652 RET   execve JUSTRETURN
+ 24657 sh       1797998779.063344 CALL  execve(0xb6b7b727ad0,0xb6b7b7333d8,0xb6b7b745d30)
+ 24657 sh       1797998779.063349 NAMI  "/bin/chmod"
+ 24657 chmod    1797998779.063459 RET   execve JUSTRETURN
+ 46766 sh       1797998779.064462 CALL  execve(0xb6b7b735690,0xb6b7b73bd98,0xb6b7b745e50)
+ 46766 sh       1797998779.064464 NAMI  "/sbin/chown"
+ 46766 chown    1797998779.064573 RET   execve JUSTRETURN
+ 36842 sh       1797998779.065578 CALL  execve(0xe07b8889bf0,0xe07b8899648,0xe07b8896e50)
+ 36842 sh       1797998779.065579 NAMI  "/bin/sleep"
+ 36842 sleep    1797998779.065690 RET   execve JUSTRETURN
+ 64863 sh       1797998779.066010 CALL  execve(0xb6b7b735690,0xb6b7b733258,0xb6b7b745b50)
+ 64863 sh       1797998779.066012 NAMI  "/sbin/chown"
+ 64863 chown    1797998779.066116 RET   execve JUSTRETURN
+ 97849 sh       1797998779.068279 CALL  execve(0xb6b7b72ad90,0xb6b7b70e2b8,0xb6b7b70e4f0)
+ 97849 sh       1797998779.068281 NAMI  "/usr/X11R6/bin/sessreg"
+ 97849 sessreg  1797998779.068378 NAMI  "/usr/libexec/ld.so"
+ 97849 sessreg  1797998779.068409 RET   execve JUSTRETURN
+ 43928 Xorg     1797998779.115043 CALL  execve(0xc3b4901be8b,0xc3d8ccc5000,0x71a7c5358228)
+ 43928 Xorg     1797998779.115048 NAMI  "/bin/sh"
+ 43928 sh       1797998779.115504 RET   execve JUSTRETURN
+  8885 sh       1797998779.116056 CALL  execve(0x61ad44b7550,0x61ad44da3d8,0x61ad44a73d0)
+  8885 sh       1797998779.116058 NAMI  "/usr/X11R6/bin/xkbcomp"
+  8885 xkbcomp  1797998779.116369 NAMI  "/usr/libexec/ld.so"
+  8885 xkbcomp  1797998779.116393 RET   execve JUSTRETURN
+ 31363 xenodm   1797998779.134380 CALL  execve(0xdb1d2ee2500,0xdb1d2f19a00,0xdb1d2ef7180)
+ 31363 xenodm   1797998779.134385 NAMI  "/usr/X11R6/bin/xrdb"
+ 31363 xrdb     1797998779.134568 NAMI  "/usr/libexec/ld.so"
+ 31363 xrdb     1797998779.134591 RET   execve JUSTRETURN
+ 25951 xrdb     1797998779.138452 CALL  execve(0xa3806e78b2b,0xa377a94e000,0x7ecda6c27c40)
+ 25951 xrdb     1797998779.138457 NAMI  "/bin/sh"
+ 25951 sh       1797998779.138594 RET   execve JUSTRETURN
+ 65101 sh       1797998779.139144 CALL  execve(0x3fc89fbe5d0,0x3fc89fbae18,0x3fc89fd2fb0)
+ 65101 sh       1797998779.139146 NAMI  "/usr/bin/cpp"
+ 65101 cpp      1797998779.139263 NAMI  "/usr/libexec/ld.so"
+ 65101 cpp      1797998779.139286 RET   execve JUSTRETURN
+ 82242 xenodm   1797998779.173128 CALL  execve(0xdb1d2ee2780,0xdb1d2f15790,0xdb1d2ef74b0)
+ 82242 xenodm   1797998779.173134 NAMI  "/etc/kulea/xenodm/Xsetup_0"
+ 82242 xenodm   1797998779.173191 NAMI  "/bin/sh"
+ 82242 sh       1797998779.173385 RET   execve JUSTRETURN
+ 62439 sh       1797998779.173905 CALL  execve(0x21ba5df3710,0x21ba5de1c58,0x21ba5dbcc40)
+ 62439 sh       1797998779.173907 NAMI  "/bin/rm"
+ 62439 rm       1797998779.174014 RET   execve JUSTRETURN
+ 47886 sh       1797998779.174401 CALL  execve(0x21ba5dc9040,0x21ba5dd2218,0x21ba5df2010)
+ 47886 sh       1797998779.174403 NAMI  "/usr/X11R6/bin/xsetroot"
+ 47886 xsetroot 1797998779.174555 NAMI  "/usr/libexec/ld.so"
+ 47886 xsetroot 1797998779.174578 RET   execve JUSTRETURN
+  7343 sh       1797998780.075596 CALL  execve(0xe07b8889bf0,0xe07b8899678,0xe07b88a9850)
+  7343 sh       1797998780.075599 NAMI  "/bin/sleep"
+  7343 sleep    1797998780.075836 RET   execve JUSTRETURN
+ 79114 sh       1797998781.085477 CALL  execve(0xe07b8889bf0,0xe07b8886588,0xe07b88b1e50)
+ 79114 sh       1797998781.085481 NAMI  "/bin/sleep"
+ 79114 sleep    1797998781.085701 RET   execve JUSTRETURN
+ 36489 sh       1797998782.095376 CALL  execve(0xe07b8889bf0,0xe07b8899b88,0xe07b88b0610)
+ 36489 sh       1797998782.095380 NAMI  "/bin/sleep"
+ 36489 sleep    1797998782.095608 RET   execve JUSTRETURN
+   431 sh       1797998783.105374 CALL  execve(0xe07b8889bf0,0xe07b88991f8,0xe07b8885b50)
+   431 sh       1797998783.105377 NAMI  "/bin/sleep"
+   431 sleep    1797998783.105537 RET   execve JUSTRETURN
+ 72730 sh       1797998784.115523 CALL  execve(0xe07b8889bf0,0xe07b8899108,0xe07b88b09d0)
+ 72730 sh       1797998784.115527 NAMI  "/bin/sleep"
+ 72730 sleep    1797998784.115676 RET   execve JUSTRETURN
+ 12227 sh       1797998785.125406 CALL  execve(0xe07b8889bf0,0xe07b88a07f8,0xe07b888f250)
+ 12227 sh       1797998785.125410 NAMI  "/bin/sleep"
+ 12227 sleep    1797998785.125569 RET   execve JUSTRETURN
+ 45701 sh       1797998786.135396 CALL  execve(0xe07b8889bf0,0xe07b88866d8,0xe07b88ab310)
+ 45701 sh       1797998786.135401 NAMI  "/bin/sleep"
+ 45701 sleep    1797998786.135607 RET   execve JUSTRETURN
+ 89831 sh       1797998787.145608 CALL  execve(0xe07b8889bf0,0xe07b88a06a8,0xe07b88a3190)
+ 89831 sh       1797998787.145611 NAMI  "/bin/sleep"
+ 89831 sleep    1797998787.145758 RET   execve JUSTRETURN
+ 36326 sh       1797998788.155495 CALL  execve(0xe07b8889bf0,0xe07b8898a08,0xe07b88ace50)
+ 36326 sh       1797998788.155499 NAMI  "/bin/sleep"
+ 36326 sleep    1797998788.155722 RET   execve JUSTRETURN
+ 19211 sh       1797998789.165691 CALL  execve(0xe07b8889bf0,0xe07b88a0708,0xe07b8884250)
+ 19211 sh       1797998789.165693 NAMI  "/bin/sleep"
+ 19211 sleep    1797998789.165824 RET   execve JUSTRETURN
+  9117 sh       1797998790.175514 CALL  execve(0xe07b8889bf0,0xe07b88a0e88,0xe07b887b010)
+  9117 sh       1797998790.175519 NAMI  "/bin/sleep"
+  9117 sleep    1797998790.175762 RET   execve JUSTRETURN
