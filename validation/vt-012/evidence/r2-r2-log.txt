@@ -1,0 +1,25 @@
+Dec 23 04:09:33 rig kulea-helperd[5881]: started
+Dec 23 04:10:12 rig kulea-helperd[5881]: operation=OP-32 user=1000 name=tester class=C authorization=password result=ok account=second failures=0 time=1797999012
+xenodm info (pid 3994): Starting
+xenodm info (pid 3994): Starting X server on :0
+
+X.Org X Server 1.21.1.24
+X Protocol Version 11, Revision 0
+Current Operating System: OpenBSD rig.my.domain 8.0 GENERIC.MP#84 amd64
+ 
+Current version of pixman: 0.46.4
+	Before reporting problems, check http://wiki.x.org
+	to make sure that you have the latest version.
+Markers: (--) probed, (**) from config file, (==) default setting,
+	(++) from command line, (!!) notice, (II) informational,
+	(WW) warning, (EE) error, (NI) not implemented, (??) unknown.
+(==) Log file: "/var/log/Xorg.0.log", Time: Wed Dec 23 04:10:50 2026
+(==) Using system config directory "/usr/X11R6/share/X11/xorg.conf.d"
+xenodm info (pid 64597): consolePath: ttyC4
+xenodm info (pid 64597): sourcing /usr/local/libexec/vt012/session-start
+xenodm info (pid 27967): executing session /etc/kulea/xenodm/Xsession
+xenodm info (pid 64597): sourcing /usr/local/libexec/vt012/session-reset
+xenodm info (pid 3994): Starting X server on :0
+xenodm info (pid 56729): consolePath: ttyC4
+xenodm info (pid 56729): sourcing /usr/local/libexec/vt012/session-start
+xenodm info (pid 68878): executing session /etc/kulea/xenodm/Xsession

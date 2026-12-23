@@ -1,0 +1,188 @@
+RIGSIGNAL test login-tester
+ack of the host: login-tester (after 19 s): 1
+session record after 0 s: 1000 :0 1797998991
+drwxr-xr-x  2 root  wheel  512 Dec 23 04:09 /var/run/kulea
+srw-rw-rw-  1 root  wheel    0 Dec 23 04:09 /var/run/kulea/helper.sock
+-rw-r--r--  1 root  wheel   19 Dec 23 04:09 /var/run/kulea/session
+--- during the session of tester (04:10:12)
+drwxr-xr-x  2 root  wheel  512 Dec 23 04:09 /var/run/kulea
+srw-rw-rw-  1 root  wheel    0 Dec 23 04:09 /var/run/kulea/helper.sock
+-rw-r--r--  1 root  wheel   19 Dec 23 04:09 /var/run/kulea/session
+record: 1000 :0 1797998991
+crw-------  1 tester  tester   0, 0 Dec 23 04:09 /dev/console
+crw-------  1 root    wheel   12, 4 Dec 10 03:44 /dev/ttyC4
+connected
+result=authentication-required
+result=ok account=second
+DisplayManager._0.autoLogin:	second
+=== the sign-out of tester; the display manager keeps running
+sign out of tester (xfce4-session 47657)
+status 0
+waited 1 s for a record of user 1004: 1004 :0 1797999012
+--- after the sign-out of tester (04:10:33)
+drwxr-xr-x  2 root  wheel  512 Dec 23 04:10 /var/run/kulea
+srw-rw-rw-  1 root  wheel    0 Dec 23 04:09 /var/run/kulea/helper.sock
+-rw-r--r--  1 root  wheel   19 Dec 23 04:10 /var/run/kulea/session
+record: 1004 :0 1797999012
+crw--w--w-  1 second  second   0, 0 Dec 23 04:09 /dev/console
+crw-------  1 root    wheel   12, 4 Dec 10 03:44 /dev/ttyC4
+ 5881     1 root     /usr/local/sbin/vt012-helperd
+20257     1 root     /usr/X11R6/bin/xenodm -config /etc/kulea/xenodm/xenodm-config
+99247 20257 _x11     /usr/X11R6/bin/X :0 vt05 -auth /etc/X11/xenodm/authdir/authfiles/A:0-yzetDg (Xorg)
+79159 20257 root     xenodm: :0 (xenodm)
+35029 79159 second   xfce4-session
+RIGSIGNAL test window-after-tester
+ack of the host: window-after-tester (after 11 s): 1
+=== 1797999012.305892 process 26341: /usr/local/libexec/vt012/session-reset
+arguments: '/bin/sh' '/usr/local/libexec/vt012/session-reset'
+environment:
+  DISPLAY=:0
+  HOME=/home/tester
+  LOGNAME=tester
+  PATH=/sbin:/usr/sbin:/bin:/usr/bin:/usr/X11R6/bin
+  SHELL=/bin/sh
+  USER=tester
+  WINDOWPATH=5
+  XAUTHORITY=/etc/X11/xenodm/authdir/authfiles/A:0-yzetDg
+=== 1797999012.308145 process 26341: /etc/X11/xenodm/TakeConsole
+arguments: '/bin/sh' '/etc/X11/xenodm/TakeConsole'
+environment:
+  DISPLAY=:0
+  HOME=/home/tester
+  LOGNAME=tester
+  PATH=/sbin:/usr/sbin:/bin:/usr/bin:/usr/X11R6/bin
+  PWD=/
+  SHELL=/bin/sh
+  USER=tester
+  WINDOWPATH=5
+  XAUTHORITY=/etc/X11/xenodm/authdir/authfiles/A:0-yzetDg
+environment of TakeConsole against that of session-reset: added ['PWD=/'], removed []
+=== 1797999012.385220 process 91424: /usr/local/libexec/vt012/session-start
+arguments: '/bin/sh' '/usr/local/libexec/vt012/session-start'
+environment:
+  DISPLAY=:0
+  HOME=/home/second
+  LOGNAME=second
+  PATH=/sbin:/usr/sbin:/bin:/usr/bin:/usr/X11R6/bin
+  SHELL=/bin/sh
+  USER=second
+  WINDOWPATH=5
+  XAUTHORITY=/etc/X11/xenodm/authdir/authfiles/A:0-yzetDg
+=== 1797999012.393286 process 91424: /etc/X11/xenodm/GiveConsole
+arguments: '/bin/sh' '/etc/X11/xenodm/GiveConsole'
+environment:
+  DISPLAY=:0
+  HOME=/home/second
+  LOGNAME=second
+  PATH=/sbin:/usr/sbin:/bin:/usr/bin:/usr/X11R6/bin
+  PWD=/
+  SHELL=/bin/sh
+  USER=second
+  WINDOWPATH=5
+  XAUTHORITY=/etc/X11/xenodm/authdir/authfiles/A:0-yzetDg
+environment of GiveConsole against that of session-start: added ['PWD=/'], removed []
+=== 1797999012.401344 process 35029: /etc/kulea/xenodm/Xsession
+arguments: '/bin/sh' '/etc/kulea/xenodm/Xsession'
+environment:
+  DISPLAY=:0
+  HOME=/home/second
+  LOGNAME=second
+  PATH=/bin:/usr/bin:/sbin:/usr/sbin:/usr/X11R6/bin:/usr/local/bin:/usr/local/sbin
+  SHELL=/bin/ksh
+  USER=second
+  WINDOWPATH=5
+  XDG_RUNTIME_DIR=/tmp/run/user/1004
+executions of the named programs: 5, of all programs: 118
+=== a start of the display manager (rcctl restart xenodm)
+ xenodm xenodmwaited 0 s for a record of user 1004: 1004 :0 1797999051
+--- after the start of the display manager (04:11:15)
+drwxr-xr-x  2 root  wheel  512 Dec 23 04:11 /var/run/kulea
+srw-rw-rw-  1 root  wheel    0 Dec 23 04:09 /var/run/kulea/helper.sock
+-rw-r--r--  1 root  wheel   19 Dec 23 04:10 /var/run/kulea/session
+record: 1004 :0 1797999051
+crw--w--w-  1 second  second   0, 0 Dec 23 04:09 /dev/console
+crw-------  1 root    wheel   12, 4 Dec 10 03:44 /dev/ttyC4
+ 5881     1 root     /usr/local/sbin/vt012-helperd
+ 3994     1 root     /usr/X11R6/bin/xenodm -config /etc/kulea/xenodm/xenodm-config
+49985  3994 _x11     /usr/X11R6/bin/X :0 vt05 -auth /etc/X11/xenodm/authdir/authfiles/A:0-wdx0Qj (Xorg)
+64597  3994 root     xenodm: :0 (xenodm)
+27967 64597 second   xfce4-session
+RIGSIGNAL test window-after-start
+ack of the host: window-after-start (after 11 s): 1
+=== the sign-out of the account signed in automatically
+sign out of second (xfce4-session 27967)
+status 0
+--- 30 s after the sign-out of second (04:11:57)
+drwxr-xr-x  2 root  wheel  512 Dec 23 04:11 /var/run/kulea
+srw-rw-rw-  1 root  wheel    0 Dec 23 04:09 /var/run/kulea/helper.sock
+-rw-r--r--  1 root  wheel   19 Dec 23 04:11 /var/run/kulea/session
+record: 1004 :0 1797999087
+crw--w--w-  1 second  second   0, 0 Dec 23 04:09 /dev/console
+crw-------  1 root    wheel   12, 4 Dec 10 03:44 /dev/ttyC4
+ 5881     1 root     /usr/local/sbin/vt012-helperd
+ 3994     1 root     /usr/X11R6/bin/xenodm -config /etc/kulea/xenodm/xenodm-config
+49985  3994 _x11     /usr/X11R6/bin/X :0 vt05 -auth /etc/X11/xenodm/authdir/authfiles/A:0-wdx0Qj (Xorg)
+56729  3994 root     xenodm: :0 (xenodm)
+68878 56729 second   xfce4-session
+RIGSIGNAL test window-after-second
+ack of the host: window-after-second (after 15 s): 1
+=== 1797999087.442280 process 29205: /usr/local/libexec/vt012/session-reset
+arguments: '/bin/sh' '/usr/local/libexec/vt012/session-reset'
+environment:
+  DISPLAY=:0
+  HOME=/home/second
+  LOGNAME=second
+  PATH=/sbin:/usr/sbin:/bin:/usr/bin:/usr/X11R6/bin
+  SHELL=/bin/sh
+  USER=second
+  WINDOWPATH=5
+  XAUTHORITY=/etc/X11/xenodm/authdir/authfiles/A:0-wdx0Qj
+=== 1797999087.443610 process 29205: /etc/X11/xenodm/TakeConsole
+arguments: '/bin/sh' '/etc/X11/xenodm/TakeConsole'
+environment:
+  DISPLAY=:0
+  HOME=/home/second
+  LOGNAME=second
+  PATH=/sbin:/usr/sbin:/bin:/usr/bin:/usr/X11R6/bin
+  PWD=/
+  SHELL=/bin/sh
+  USER=second
+  WINDOWPATH=5
+  XAUTHORITY=/etc/X11/xenodm/authdir/authfiles/A:0-wdx0Qj
+environment of TakeConsole against that of session-reset: added ['PWD=/'], removed []
+=== 1797999087.507236 process 2997: /usr/local/libexec/vt012/session-start
+arguments: '/bin/sh' '/usr/local/libexec/vt012/session-start'
+environment:
+  DISPLAY=:0
+  HOME=/home/second
+  LOGNAME=second
+  PATH=/sbin:/usr/sbin:/bin:/usr/bin:/usr/X11R6/bin
+  SHELL=/bin/sh
+  USER=second
+  WINDOWPATH=5
+  XAUTHORITY=/etc/X11/xenodm/authdir/authfiles/A:0-wdx0Qj
+=== 1797999087.515466 process 2997: /etc/X11/xenodm/GiveConsole
+arguments: '/bin/sh' '/etc/X11/xenodm/GiveConsole'
+environment:
+  DISPLAY=:0
+  HOME=/home/second
+  LOGNAME=second
+  PATH=/sbin:/usr/sbin:/bin:/usr/bin:/usr/X11R6/bin
+  PWD=/
+  SHELL=/bin/sh
+  USER=second
+  WINDOWPATH=5
+  XAUTHORITY=/etc/X11/xenodm/authdir/authfiles/A:0-wdx0Qj
+environment of GiveConsole against that of session-start: added ['PWD=/'], removed []
+=== 1797999087.523277 process 68878: /etc/kulea/xenodm/Xsession
+arguments: '/bin/sh' '/etc/kulea/xenodm/Xsession'
+environment:
+  DISPLAY=:0
+  HOME=/home/second
+  LOGNAME=second
+  PATH=/bin:/usr/bin:/sbin:/usr/sbin:/usr/X11R6/bin:/usr/local/bin:/usr/local/sbin
+  SHELL=/bin/ksh
+  USER=second
+  WINDOWPATH=5
+  XDG_RUNTIME_DIR=/tmp/run/user/1004
+executions of the named programs: 5, of all programs: 83
