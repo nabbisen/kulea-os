@@ -3,7 +3,7 @@
 | Field | Value |
 |---|---|
 | Document ID | KOS-PMG-03 |
-| Version | 1.0.1 |
+| Version | 1.0.2 |
 | Status | Approved by the project owner on 2026-12-08 |
 | Date | 2026-12-23 |
 
@@ -63,7 +63,7 @@ The register is reviewed at every decision gate (KOS-PMG-02, section 5.2), at ev
 | ID | Risk | Likelihood | Impact | Response | Owner |
 |---|---|---|---|---|---|
 | RSK-10 | The unmodified installation script does not operate from a live environment as ADR-0012 proposes. | Medium | Medium | Reduce. VT-001 and VT-002 decide before any Installer development. The standard installer path is specified as the alternative and is validated by VT-003. Consequence of the alternative: installation is not graphical in the first general release. | Architecture |
-| RSK-11 | The Privileged Helper cannot authenticate an administrator or identify the local session user in the specified way. | Medium | High | Reduce. VT-012 decides before development of the distribution layer. ADR-0008 records the alternatives. | Architecture |
+| RSK-11 | The Privileged Helper cannot authenticate an administrator or identify the local session user in the specified way. | Medium | High | Reduce. VT-012 showed a prototype that authenticates an administrator through BSD Authentication and identifies the local session user as specified, for the password style, and with the limit after an abnormal end of the display manager that the header of ADR-0008 records. The decision is taken at gate G1. ADR-0008 records the alternatives. | Architecture |
 | RSK-12 | A GTK 4 program does not operate under the `unveil(2)` restriction that NFR-SEC-006 requires, or is not read by the screen reader. | Medium | Medium | Reduce. VT-017 showed a prototype that operates under `unveil(2)` and `pledge(2)` and is read by the screen reader, with the exceptions that the header of ADR-0007 records. The decision is taken at gate G1. ADR-0007 records the alternative toolkits. A change of NFR-SEC-006 requires a decision of the project owner. | Architecture |
 | RSK-13 | The session is not locked on one of the suspend paths without additional session software (NFR-SEC-009). | Medium | Medium | Reduce. VT-013 tests every path in both configurations. The alternative adds packaged session software and its entries in the threat model. | Architecture |
 | RSK-14 | The screen reader does not produce speech on the baseline release, or the sign-in screen cannot be operated with it. | Medium | Medium | Reduce. VT-018 decides. AX-006 is a SHOULD requirement. A release that does not meet it states so in the accessibility conformance statement (AX-016). The limit at the sign-in screen is a stated limitation (KOS-REQ-04, section 6). | Architecture |

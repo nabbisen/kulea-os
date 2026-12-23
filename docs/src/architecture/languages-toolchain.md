@@ -3,7 +3,7 @@
 | Field | Value |
 |---|---|
 | Document ID | KOS-ARC-03 |
-| Version | 1.0.1 |
+| Version | 1.0.2 |
 | Status | Approved by the project owner on 2026-12-08 |
 | Date | 2026-12-23 |
 
@@ -111,7 +111,7 @@ The rules CR-1 to CR-12 apply to all Rust code of the project. The static checks
 | CR-11 | Build scripts of project crates access no network and run only tools that are part of the baseline release. | TC-4, NFR-MNT-003 |
 | CR-12 | Every crate declares the edition and the `rust-version` of the workspace. A language or library feature that is newer than the baseline compiler is not used. | TC-3 |
 
-The panic hook of CR-3 uses a documented property of the standard library: "The panic hook is invoked when a thread panics, but before the panic runtime is invoked. As such, the hook will run with both the aborting and unwinding runtimes." ([S-RUST-STD]). The termination of a helper process at a panic in a package built through the cargo module is a test of the Privileged Helper prototype (VT-012).
+The panic hook of CR-3 uses a documented property of the standard library: "The panic hook is invoked when a thread panics, but before the panic runtime is invoked. As such, the hook will run with both the aborting and unwinding runtimes." ([S-RUST-STD]). The termination of a helper process at a panic in a package built through the cargo module is a test of the Privileged Helper prototype (VT-012). VT-012 shows it for both process roles: the hook records the event and ends the process (record of VT-012, section 6.2).
 
 ## 4. C, shell, make, and Python
 

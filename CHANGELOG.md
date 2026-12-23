@@ -8,6 +8,17 @@ The versions 0.2.0 to 0.8.0 were published under the numbers 1.0.0 to 1.0.6 of t
 
 ## Versions
 
+### 0.14.0 (2026-12-23)
+
+Changes after validation task VT-012, which built a prototype of the Privileged Helper and examined its two processes, its authentication, its operations, and the session record of the display manager in guests of the test rig (`validation/vt-012/record.md`). They are made under RFC 003, section 14, with the approval of the project owner. No requirement and no decision is changed. ADR-0008 and ADR-0028 stay Proposed: gate G1 decides them. VT-012 is the last task of RFC 003.
+
+- ADR-0008, ADR-0028: the header records the result. The three conditions of ADR-0008, section 6, are met. One statement is not shown: a record for every request.
+- KOS-SEC-03 (1.0.5): what VT-012 showed of `passwd(1)`, of BSD Authentication, and of the sets (sections 4.4, 4.5, 5.5, 5.6); the encoding of the prototype (5.4); secrets are not in locked memory (5.7); three conditions for the log records (5.8); what `ok` means for a suspend (5.9); the session record with automatic sign-in and after an abnormal end of the display manager (6.2 to 6.4); the class has to set `passwordtries` (2.2).
+- KOS-ARC-04 (1.0.8), section 10: two limitations, on automatic sign-in and on an abnormal end of the display manager.
+- KOS-ARC-08 (1.0.2), section 4.1: when a change of the automatic sign-in setting takes effect.
+- KOS-ARC-03 (1.0.2), section 3.5: the panic hook, shown. KOS-PMG-03 (1.0.2): RSK-11 updated.
+- `ROADMAP.md`: the position of the project.
+
 ### 0.13.0 (2026-12-23)
 
 Changes after validation task VT-017, which built a prototype with GTK 4 and examined its build, its tests, its accessibility, its input methods, and its confinement in guests of the test rig (`validation/vt-017/record.md`). They are made under RFC 003, section 14, with the approval of the project owner. No requirement and no decision is changed. ADR-0007, ADR-0024, and ADR-0025 stay Proposed: gate G1 decides them.

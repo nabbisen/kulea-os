@@ -19,7 +19,7 @@ As of 2026-12-23: **Phase 1, feasibility validation.** No software has been rele
 
 | Measure | State |
 |---|---|
-| Validation tasks of priority A, which gate G1 needs | 8 of 31 complete (VT-032, VT-039, VT-027, VT-044, VT-015, VT-013, VT-014, VT-017) |
+| Validation tasks of priority A, which gate G1 needs | 9 of 31 complete (VT-032, VT-039, VT-027, VT-044, VT-015, VT-013, VT-014, VT-017, VT-012) |
 | RFCs | 001, 002, and 004 done; 003 in progress |
 | Decisions | 8 accepted at gate G0; 24 proposed, of which gate G1 decides most |
 
@@ -45,7 +45,8 @@ The release unit of the present phase is one reviewed unit of work whose result 
 | 0.11.0 | The documentation is published as a book, and its consistency checks are in the repository (RFC 004) | 2026-12-19 |
 | 0.12.0 | Results of VT-014 entered in the documents | 2026-12-21 |
 | 0.13.0 | Results of VT-017 entered in the documents | 2026-12-23 |
-| 0.14.0 | The next version: the results of VT-012 | — |
+| 0.14.0 | Results of VT-012 entered in the documents | 2026-12-23 |
+| 0.15.0 | The next version: the first results of the next group of validation tasks | — |
 
 The versions 0.2.0 to 0.8.0 were first published under the numbers 1.0.0 to 1.0.6. [`CHANGELOG.md`](CHANGELOG.md) names both numbers for each.
 
@@ -70,7 +71,7 @@ The order is that of KOS-PMG-04, section 4.2. One theme is one RFC.
 | Theme | Validation tasks | State | Target window |
 |---|---|---|---|
 | Environment, release facts, base conformance | VT-032, VT-039, VT-027, VT-044 | Done (RFC 001, RFC 002) | — |
-| Desktop profile, session, toolkit, privilege | VT-015, VT-013, VT-014, VT-017, VT-012 | In progress (RFC 003): 4 of 5 complete | December 2026 to January 2027 |
+| Desktop profile, session, toolkit, privilege | VT-015, VT-013, VT-014, VT-017, VT-012 | All 5 complete (RFC 003, to be closed) | December 2026 to January 2027 |
 | Updates, release upgrade, package repository, offline packages | VT-007, VT-008, VT-009, VT-010 | Planned | January 2027 |
 | Installation and storage | VT-001, VT-002, VT-003, VT-033, VT-004, VT-005 | Planned | January to February 2027 |
 | Network, firewall, removable media, backup | VT-023, VT-024, VT-021, VT-040 | Planned | February 2027 |

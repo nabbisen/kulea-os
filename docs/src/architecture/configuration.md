@@ -3,9 +3,9 @@
 | Field | Value |
 |---|---|
 | Document ID | KOS-ARC-08 |
-| Version | 1.0.1 |
+| Version | 1.0.2 |
 | Status | Approved by the project owner on 2026-12-08 |
-| Date | 2026-12-15 |
+| Date | 2026-12-23 |
 
 ## 1. Purpose
 
@@ -108,7 +108,7 @@ The table lists every configuration file that a kulea OS component changes on an
 | `/etc/localtime` | Time zone, a symbolic link | OP-16 | The target exists below `/usr/share/zoneinfo`. | None. Programs read the link when they start. | The previous link is restored. |
 | `/etc/kbdtype` | Keyboard layout of the text console ([S-MAN-KBD]) | OP-17 | The layout is an entry of the layout list of the release. | `kbd(8)` | The previous file is written back and applied. |
 | `/etc/kulea/language`, `/etc/kulea/keyboard` | Default language of sessions. Keyboard layout of the sign-in screen and of sessions. One line each. | OP-17. The installation back end, through the same code, in state S9 of [KOS-ARC-05](install-boot-storage.md), section 3.3. | The value is an entry of the list of the release ([ADR-0025](../adr/0025-localization-and-input-methods.md)). | Read at the next start of the sign-in screen and of a session | The previous file is written back. |
-| `/etc/kulea/xenodm/xenodm-config` | The automatic sign-in setting of the display manager configuration | OP-32, OP-22 | The account exists. The present file is recognized. Only the line of the setting changes. | The next start of the display manager | The previous file is written back. |
+| `/etc/kulea/xenodm/xenodm-config` | The automatic sign-in setting of the display manager configuration | OP-32, OP-22 | The account exists. The present file is recognized. Only the line of the setting changes. | The next end of a session, or the next start of the display manager: `xenodm(1)` reads a changed file again when a session ends (record of VT-012, section 6.6) | The previous file is written back. |
 | The account database: `/etc/master.passwd`, `/etc/group`, and the files generated from them | Accounts, passwords, roles | Only through `useradd(8)`, `usermod(8)`, `userdel(8)`, and `passwd(1)`: OP-13, OP-14, OP-30, OP-31 ([S-MAN-USERADD]) | The parameters, as the catalog specifies | Immediate | The tools replace the databases themselves. The helper reads back the result and reports a difference. |
 
 The baseline release installs no `/etc/sysctl.conf`. It installs an example below `/etc/examples` ([S-SRC-ETC-DIST]). OP-21 and OP-35 create the file when it is absent.

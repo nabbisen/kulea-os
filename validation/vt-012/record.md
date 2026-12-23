@@ -7,7 +7,7 @@
 | Date | 2026-12-23. The clock of the guest reads UTC. |
 | Baseline release | OpenBSD 8.0, amd64, as released. No patch is applied. |
 | Carried out by | The developer role |
-| State | Complete. Every row has a result. For review. |
+| State | Complete. Every row has a result. Reviewed and accepted on 2026-12-23; the decisions are in section 11. |
 | Result | 26 rows Shown, 1 Shown not to hold (L-1: a request that does not end has no record). The three questions of ADR-0008, section 6, are each answered with yes (section 2.1). Two findings ask for a decision: automatic sign-in (R-2) and an abnormal end of `xenodm(1)` (R-4). |
 
 ## 1. Question
@@ -116,6 +116,8 @@ The rows D-5, P-1, S-2, S-3, and X-1 run with the flavor `trial` of the package,
 
 **P-1.** A panic in the parser: one record with role, file, and line; that connection closes, others stay. A panic in the executor: one record; every connection closes and no process of the helper is left; the socket file stays, so that a client gets "Connection refused" until the service is started again. No core file (`p1-*`).
 
+*Added at the review by the architecture role:* "no core file" in D-5 and P-1 has a condition. The executor sets the limit of the core file size to zero when it starts (`design.md`, section 2.11, item 2), as KOS-SEC-03, section 5.7, item 4, asks, and the guest has `kern.nosuidcoredump=1`. The rows show that this holds for both process roles. They do not show what a process leaves without it.
+
 ### 6.3 The sets of the executor (S)
 
 **S-1.** Compared with the initial set of KOS-SEC-03, section 5.6, `stdio rpath wpath cpath fattr proc exec getpw unix`: no name is added and none is left out. The search ran with the initial sets and found no refused call; two paths were then narrowed (`design.md`, section 4), and every row ran with the result. The trace is one trace of all steps (`s1-final-*`); the column "step" below is taken from the source.
@@ -193,6 +195,7 @@ The executor writes this record when the request ends. **A request that does not
 
 - K-6: the process list is sampled; a process of very short life can be missed there, and is covered by the traces only if `xenodm(1)` or the helper is its ancestor. Memory is not searched.
 - S-1: one trace for all steps.
+- W-1 (added at the review by the architecture role): the helper was restarted during an authentication in progress and during an active period. A restart during an operation in execution, which the row WF-08 of KOS-SEC-05 also names, was not run.
 - K-1: a guest of the rig, not hardware. That it slept is the event of the emulator.
 - R-3: the two ends tried are those of the row. The `xenodm` process of the display was not killed.
 - R-4: not tried whether ending the left X server by hand lets `xenodm(1)` start again.
@@ -217,4 +220,20 @@ The executor writes this record when the request ends. **A request that does not
 
 ## 11. Decisions
 
-To be written by the review.
+Decided by the architecture role and approved by the project owner with version 0.14.0 of the project (`CHANGELOG.md`). The numbers are those of section 10. ADR-0008 and ADR-0028 stay Proposed; gate G1 decides them.
+
+| Consequence | Decision |
+|---|---|
+| The rows as a whole | The headers of ADR-0008 and ADR-0028 record the results. The three conditions of ADR-0008, section 6, are met, and alternative B is not evaluated again. KOS-PMG-03: RSK-11. |
+| 1, 2, 10 (the log records) | KOS-SEC-03, section 5.8: a record when a request is accepted and another with its result; a sequence number in each record; a record of the abnormal end of a parser. L-1 stays Shown not to hold for the prototype, which is not changed. |
+| 3 (the sets do not bind the tools) | No change: KOS-SEC-03, section 5.6, item 3, states it. Item 2 of that section records that the initial set is sufficient for the four operations. |
+| 4 (secrets and swap) | KOS-SEC-03, section 5.7: stated as it is. Whether a buffer is locked before `pledge(2)` is an open question for gate G1. |
+| 5 (`passwordtries`) | KOS-SEC-03, section 2.2, and the header of ADR-0028: the class has to set it. The behavior is the documented one of the release. The value 0 was not tried and is set with the class at gate G1. |
+| 6 (the exit status of `passwd(1)`) | KOS-SEC-03, sections 4.4 and 4.5: the result is a verification afterwards, not the exit status. |
+| 7 (when OP-32 takes effect) | KOS-ARC-08, section 4.1: corrected. |
+| 8, 9 (a sign-out under automatic sign-in; the setup program) | KOS-ARC-04, section 10: a limitation. KOS-SEC-03, section 6.2. Whether the product offers automatic sign-in in this form, and whether the profile turns off the rereading of the configuration, are open questions for gate G1. |
+| 11 (an abnormal end of the display manager) | KOS-SEC-03, section 6.3, item 3: corrected. KOS-ARC-04, section 10: a limitation. What ends the remaining server is an open question for gate G1. |
+| 12 (`ok` of a suspend) | KOS-SEC-03, section 5.9, item 4: taken as proposed. |
+| `design.md`, F-3 (`nobody` as a target of OP-14 and OP-32) | No change yet. The entries of the catalog are made exact when the catalog is specified for the implementation. |
+| The encoding of the requests | KOS-SEC-03, section 5.4: the encoding of the prototype is named as an input and not as the encoding of the helper. |
+| A class with another authentication style | KOS-SEC-03, section 5.5: stated. Consequence 5 of ADR-0008, section 7, already says that such an account uses `doas(1)`. |

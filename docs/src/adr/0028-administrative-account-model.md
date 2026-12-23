@@ -10,6 +10,7 @@
 | Evidence class | Validation pending |
 | Decision gate | G1 |
 | Result of VT-014 | 2026-12-20, on OpenBSD 8.0 in a guest of the test rig (record of VT-014). Section 8, item 1: shown. A class file in `/etc/login.conf.d` governs a session that `xenodm(1)` starts, the fallback session, a start entry, and a sign-in on the text console, and takes its authentication styles and password hashing from `default`. Under the reference workload the browser and the office suite reach no limit of `default` or of `staff`. The limits proposed for the class are those of `default` for the data size and the open files, and 192 and 384 processes. The installation script of the release assigns `staff`, as fact 2 states. The environment of a class does not reach a session of the display manager. |
+| Result of VT-012 | 2026-12-23, on OpenBSD 8.0 in a guest of the test rig (record of VT-012). Section 8, item 2: shown. The helper accepts the password of the administrator who requests, and refuses a wrong password and the password of another administrator. It reads the role at each request: an account that was removed from `wheel` between two requests of one connection is refused at the second. With the default of the release, `passwd(1)` accepts on the fourth attempt a password that its rules refused three times; the class of the product has to set `passwordtries`. |
 
 ## 1. Context
 

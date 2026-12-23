@@ -3,7 +3,7 @@
 | Field | Value |
 |---|---|
 | Document ID | KOS-ARC-04 |
-| Version | 1.0.7 |
+| Version | 1.0.8 |
 | Status | Approved by the project owner on 2026-12-08 |
 | Date | 2026-12-23 |
 
@@ -517,6 +517,8 @@ The following limitations belong to the specified design. They are published in 
 17. **A component that the kernel ends for a refused call shows nothing.** A program under `pledge(2)` that makes a call outside its promises is ended. Started from the desktop, it disappears without a message and without a line in a log. It leaves a core file in the home directory, readable by its owner only, which in VT-017 held the text that had been typed into the program (record of VT-017, sections 4.10 and 4.13). Whether a refusal is reported, and whether a component may leave a core file, are open questions for gate G1.
 18. **Keyboard focus and contrast of GTK 4 programs under the theme of the session.** With the theme of the profile, the keyboard focus on a button and on a check box of a GTK 4 program changes no pixel, the border of the check box has a contrast of 1.77 to 1, and the check box is 23 pixels high (AX-004, AX-012). With the high-contrast theme the focus is drawn when the theme is set before the program starts (record of VT-017, sections 4.14 and 6). The theme of the profile for GTK 4 programs is chosen at gate G1.
 19. **Text size changed while a program runs.** A GTK 4 program that starts at 200 % keeps its layout. After a change to 200 % while it ran, the lower part of its window was below the display of the guest (record of VT-017, section 4.14).
+20. **Automatic sign-in leaves no sign-in window.** When automatic sign-in is turned on, it takes effect at the next sign-out: the account that is named is signed in, whoever signed out. A sign-out of that account signs it in again at once. No sign-in window appears, and no other account can sign in at the display until an administrator turns automatic sign-in off. The setup program of the profile does not run for such a sign-in, so nothing that a session needs depends on it alone (record of VT-012, section 6.6). Whether the product offers automatic sign-in in this form is an open question for gate G1.
+21. **No sign-in window after an abnormal end of the display manager.** If the main process of the display manager ends during a session, the session goes on. The display manager cannot be started again while the X server of the ended one runs, and after the sign-out no sign-in window appears until the computer is restarted (record of VT-012, section 6.6). What the product does in this state is an open question for gate G1.
 
 <!-- source-links -->
 [S-CINNAMON-REPO]: ../reference/sources.md#s-cinnamon-repo
