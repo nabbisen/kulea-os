@@ -112,7 +112,7 @@ No row needs: the result `refused-busy` (the executor runs one operation at a ti
 
 | Guest | From | For |
 |---|---|---|
-| `vt012-b` | a copy of `vt017-b` | Build |
+| `vt017-b` | the build host of VT-017, started with `snapshot` | Build |
 | `vt012-s` | a copy of `vt015-d` | Rows of the session |
 | `vt012-k` | a copy of a guest of VT-013 | Row K-1 |
 
