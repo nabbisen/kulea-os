@@ -1,0 +1,7 @@
+#!/bin/sh
+# VT-012: reset program of the console display (KOS-SEC-03, section 6.2).
+# xenodm(1) runs it as root after a session. It removes the session record and
+# then executes the program of the release with the same environment.
+
+/bin/rm -f /var/run/kulea/session
+exec /etc/X11/xenodm/TakeConsole "$@"

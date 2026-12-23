@@ -1,0 +1,7 @@
+# VT-012, H-003-06: the workspace of the prototype of the Privileged Helper.
+# Test data of the validation task; it never becomes a component of the
+# product. The profile of the release build is that of the module devel/cargo.
+
+[workspace]
+members = ["vt012-platform", "vt012-helperd"]
+resolver = "3"

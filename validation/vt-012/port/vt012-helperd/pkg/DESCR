@@ -1,0 +1,5 @@
+Prototype of the Privileged Helper of the validation task VT-012 of kulea OS.
+It is test data and not a component of a product. It performs four operations
+for the user of the graphical session on the console: suspend or hibernate,
+change the password of a standard account, turn off remote login, and turn on
+automatic sign-in.

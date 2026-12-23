@@ -1,0 +1,26 @@
+[package]
+name = "vt012-helperd"
+version = "0.1.0"
+edition = "2024"
+rust-version = "1.98"
+publish = false
+
+# The cases of the tests of rows D-5, S-2, S-3, and P-1. The package of the
+# prototype is built without it.
+[features]
+trial = ["vt012-platform/trial"]
+
+[dependencies]
+vt012-platform = { path = "../vt012-platform" }
+
+# The lints of KOS-ARC-03. The platform library alone holds unsafe code.
+[lints.rust]
+unsafe_code = "forbid"
+
+[lints.clippy]
+unwrap_used = "deny"
+expect_used = "deny"
+panic = "deny"
+todo = "deny"
+unimplemented = "deny"
+indexing_slicing = "deny"

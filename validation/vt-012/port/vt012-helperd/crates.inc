@@ -1,0 +1,1 @@
+MODCARGO_CRATES +=	libc	0.2.186	# MIT OR Apache-2.0

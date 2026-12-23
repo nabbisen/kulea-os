@@ -1,0 +1,11 @@
+@newgroup _kuleahelper:60100
+@newuser _kuleahelper:60100:_kuleahelper:daemon:VT-012 helper prototype:/var/empty:/sbin/nologin
+@rcscript ${RCDIR}/kulea_helperd
+@bin bin/vt012-client
+libexec/vt012/
+libexec/vt012/session-reset
+libexec/vt012/session-start
+@bin sbin/vt012-helperd
+share/vt012/
+share/vt012/Xsetup_0
+share/vt012/xenodm-config

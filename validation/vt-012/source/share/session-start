@@ -1,0 +1,19 @@
+#!/bin/sh
+# VT-012: startup program of the console display (KOS-SEC-03, section 6.2).
+# xenodm(1) runs it as root after a sign-in and waits for it. It writes the
+# session record and then executes the program of the release with the same
+# environment. A record that cannot be written does not prevent the session.
+
+record=/var/run/kulea/session
+/bin/rm -f "$record"
+if uid=$(/usr/bin/id -u -- "$USER") && [ -n "$DISPLAY" ]; then
+	/usr/bin/install -d -o root -g wheel -m 0755 "${record%/*}"
+	if new=$(/usr/bin/mktemp "$record.XXXXXXXXXX"); then
+		if echo "$uid $DISPLAY $(/bin/date +%s)" >"$new" &&
+		    /bin/chmod 0644 "$new"; then
+			/bin/mv -f "$new" "$record"
+		fi
+		/bin/rm -f "$new"
+	fi
+fi
+exec /etc/X11/xenodm/GiveConsole "$@"

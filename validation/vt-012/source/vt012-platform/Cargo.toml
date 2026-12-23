@@ -1,0 +1,12 @@
+[package]
+name = "vt012-platform"
+version = "0.1.0"
+edition = "2024"
+rust-version = "1.98"
+publish = false
+
+[features]
+trial = []
+
+[dependencies]
+libc = "=0.2.186"

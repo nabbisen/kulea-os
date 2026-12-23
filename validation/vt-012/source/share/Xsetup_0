@@ -1,0 +1,7 @@
+#!/bin/sh
+# kulea OS: setup script of the console display (KOS-ARC-04, section 4.2).
+# Prototype of VT-012: the script of VT-015 with the removal of the session
+# record (KOS-SEC-03, section 6.2). It sets a plain background and starts no
+# window. xenodm(1) does not run it when a user is signed in automatically.
+/bin/rm -f /var/run/kulea/session
+/usr/X11R6/bin/xsetroot -solid '#10202e'

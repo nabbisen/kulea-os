@@ -1,0 +1,10 @@
+#!/bin/ksh
+# VT-012: service script of the prototype of the Privileged Helper.
+
+daemon="${TRUEPREFIX}/sbin/vt012-helperd"
+
+. /etc/rc.d/rc.subr
+
+rc_reload=NO
+
+rc_cmd $1

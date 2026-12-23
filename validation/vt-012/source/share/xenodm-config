@@ -1,0 +1,21 @@
+! kulea OS: display manager configuration (KOS-ARC-04, section 4.2).
+! Prototype of VT-012: a file of evidence, not of a product.
+!
+! The file of VT-015 with one change: the startup and reset entries of the
+! console display name the two session record programs of VT-012 (KOS-SEC-03,
+! section 6.2), which execute the programs of the release. The resource
+! autoLogin is not set. The operation OP-32 adds it as the last line.
+DisplayManager.authDir:		/etc/X11/xenodm
+DisplayManager.errorLogFile:	/var/log/xenodm.log
+DisplayManager.servers:		/etc/X11/xenodm/Xservers
+DisplayManager*resources:	/etc/kulea/xenodm/Xresources
+DisplayManager*authorize:	true
+DisplayManager*startup:		/etc/X11/xenodm/Xstartup
+DisplayManager*session:		/etc/kulea/xenodm/Xsession
+DisplayManager*reset:		/etc/X11/xenodm/Xreset
+DisplayManager*authComplain:	true
+DisplayManager._0.setup:	/etc/kulea/xenodm/Xsetup_0
+DisplayManager._0.startup:	/usr/local/libexec/vt012/session-start
+DisplayManager._0.reset:	/usr/local/libexec/vt012/session-reset
+DisplayManager.*.authName:	MIT-MAGIC-COOKIE-1
+DisplayManager.exportList:	XDG_RUNTIME_DIR
