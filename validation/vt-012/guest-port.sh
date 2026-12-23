@@ -55,6 +55,18 @@ permit nopass setenv { TRUSTED_PKG_PATH } tester as root cmd /usr/sbin/pkg_add
 permit nopass tester as root cmd /usr/sbin/pkg_delete
 EOT
 (cd $PORT && make fix-permissions) || { echo "=== guest-port end 1"; exit 1; }
+# The ports tree of the build environment registers each account of the project
+# by one line in its account registry (ADR-0021, section 6, rule 7); without
+# the line pkg_create(1) refuses the package. The run is a snapshot.
+USERLIST=/usr/ports/infrastructure/db/user.list
+if grep -E '^60100[[:space:]]|_kuleahelper' $USERLIST; then
+	echo "the account registry holds the name or the identifier already"
+	echo "=== guest-port end 1"
+	exit 1
+fi
+printf '60100 _kuleahelper\t_kuleahelper\tsysutils/vt012-helperd\n' >>$USERLIST
+echo "the line added to $USERLIST:"
+tail -n 1 $USERLIST
 su tester -c "cd $PORT && make show='PORTS_PRIVSEP FETCH_USER BUILD_USER WRKOBJDIR FLAVORS'"
 echo "pf: $(pfctl -s info 2>&1 | head -n 1)"
 echo "the loaded rules (pfctl -s rules):"

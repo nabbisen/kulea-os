@@ -48,7 +48,7 @@ The parser still encodes each accepted message again and compares the octets (KO
 | `/usr/local/share/vt012/xenodm-config`, `Xsetup_0` | The packaged display manager configuration and the setup program of the profile |
 | `/var/run/kulea/helper.sock`, `/var/run/kulea/session` | Socket and session record |
 
-The account and the group `_kuleahelper` have the identifier 60100, the login class `daemon`, the home directory `/var/empty`, and the shell `/sbin/nologin`.
+The account and the group `_kuleahelper` have the identifier 60100, the login class `daemon`, the home directory `/var/empty`, and the shell `/sbin/nologin`. The packing list marks the identifier as required, and the build host registers the account by one line in the account registry of its ports tree, both as ADR-0021, section 6, rule 7, states.
 
 ### 2.4 Processes
 

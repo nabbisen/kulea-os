@@ -1,5 +1,5 @@
-@newgroup _kuleahelper:60100
-@newuser _kuleahelper:60100:_kuleahelper:daemon:VT-012 helper prototype:/var/empty:/sbin/nologin
+@newgroup _kuleahelper:!60100
+@newuser _kuleahelper:!60100:_kuleahelper:daemon:VT-012 helper prototype:/var/empty:/sbin/nologin
 @rcscript ${RCDIR}/kulea_helperd
 @bin bin/vt012-client
 libexec/vt012/
