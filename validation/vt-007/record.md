@@ -1,0 +1,345 @@
+# VT-007 Update mechanics, first part: the update tools
+
+| Item | Value |
+|---|---|
+| Task | VT-007 ([KOS-PMG-04](../../docs/src/project/backlog.md), section 3.2) |
+| RFC and Handoff | [RFC 005](../../rfcs/accepted/005-updates-upgrade-repository-offline-packages.md); [H-005-01](../../rfcs/handoffs/005-updates-upgrade-repository-offline-packages/H-005-01-update-tools.md) |
+| Date | 2026-12-23 and 2026-12-24. The clock of the guest reads UTC. |
+| Baseline release | OpenBSD 8.0, amd64. The patch level of each guest is stated in section 3 |
+| Carried out by | The developer role |
+| State | First part. The repair after a loss of power is H-005-02 |
+| Result | Partly confirmed |
+
+## 1. Question
+
+KOS-PMG-04 asks, for `syspatch(8)`, `dbupdate(8)`, `pkg_add(1)`, and `fw_update(8)`: the options for a check without change, the output and exit status under success and under each failure, the conditions that require a restart, the behavior when one step fails, the installation of firmware with `fw_update -p` from a local copy, the source of the description of a base patch, the duration and data volume of one check, the way in which the applications to restart are determined, the dry run of a user without privilege, the agreement of the search index with the repositories, and the check commands that the performance indicator measures. The repair of an interrupted package operation belongs to the second part.
+
+## 2. Result
+
+The three tools `syspatch(8)`, `pkg_add(1)`, and `fw_update(8)` run without interaction as a daemon runs them and check without installing. **None of the three can be judged by its exit status alone**, and `pkg_add(1)` and `fw_update(8)` end with 0 in cases in which something was not installed. The comparison by name of KOS-ARC-06, section 4.5, item 2, misses applications, and a failed `syspatch(8)` run can leave a directory that the restart rule of item 1 reads as an installed patch. `dbupdate(8)` takes no other source; its rows ran against a stand-in for `ftp.openbsd.org` inside the guest (section 3.3). It ends with 0 when it could not retrieve anything, and it installs the zone files and the certificates in two steps of which the second can fail.
+
+The words of a result are those of RFC 003, section 5.2.
+
+| Row | Result | In one line |
+|---|---|---|
+| P-1 | Shown | With 35 patches missing `syspatch -c` lists 35 identifiers, status 0, and changes no path; as another user status 1, "need root privileges" |
+| P-2 | Shown | One run installs all 35; a second prints nothing, status 2; during the kernel relink status 1, while `-c` still works |
+| P-3 | Shown | All six failures end with status 1; a later run installs the rest |
+| P-4 | Shown not to hold | A failed run can leave the directory of a patch that is not installed; 26 of the 35 patches hold files of the kernel relink |
+| P-5 | Shown | Each of the 35 identifiers leads to one signed patch file, which verifies with the base key and begins with the description |
+| B-1 | Shown | `dbupdate(8)` is absent before erratum 005 and present after it, needs `root`, and takes its two addresses from its own text only |
+| B-2 | Shown | With an update present and with none, `-n` and the run end with 0; the text tells them apart. An update changes `cert.pem`, the zone files, and their mode and group |
+| B-3 | Shown | A source that cannot be reached and a server that is not trusted end with status **0**; a changed list and archive with 1; a full `/` leaves a part installed, status 1 |
+| B-4 | Shown | The output names no restart. A program that loaded `cert.pem` before the update keeps trusting a certificate that the update removed |
+| K-1 | Shown | `-u -s` lists the candidates for 24.0 MB; `-u -n` retrieves the whole packages. With updates present both report five packages as not installable, status 1 |
+| K-2 | Shown | `pkg_add -u -I -x` asks nothing, ends with 0, and updates all 19 packages; a second run changes nothing |
+| K-3 | Shown for the six failures; Not determined for the one form | Six failures shown; a needed package that is missing is passed over with status 0. Not determined: a missing package that the installed version does not satisfy |
+| K-4 | Shown | An unchanged configuration file is replaced by the new sample; a changed one is kept and named |
+| K-5 | Shown not to hold | The comparison by name misses the package of a script, and libraries that are used indirectly |
+| K-6 | Shown | As another user `pkg_add -n` ends with 0 and writes only under `/tmp` |
+| K-7 | Shown | The index of `portslist` and the listing of the repository agree for 11,423 of 13,060 names with version |
+| F-1 | Shown | `fw_update -n` installs nothing; without a driver it asks for nothing; as another user status 1 |
+| F-2 | Shown | `fw_update -p` installs from a URL and from a directory; a second run keeps the package |
+| F-3 | Shown | Four failures. A changed and a missing firmware package end with status **0** |
+| F-4 | Not observable in the rig | The local copy holds one signed version of one firmware package |
+| F-5 | Shown | No output names a restart; the entry of the package database is newer than the start of the system, the installed files are not |
+| M-1 | Shown | A complete check receives 24.3 to 25.3 million bytes in 6.4 to 6.6 s with updates present, and 6.6 to 6.8 million in 3.0 to 3.1 s with none; nearly all is `pkg_add`. Step 2 is composed from row B-2 |
+| M-2 | Shown not to hold for step 2; Shown for steps 1, 3, and 5 | Steps 1, 3, and 5 change no path in either state. Step 2, `dbupdate -n`, creates `/var/dbupdate` and a file in it |
+| M-3 | Shown | `syspatch -c`, `pkg_add -u -s`, and `fw_update -n`; `syspatch` and `fw_update` need `root` |
+
+### 2.1 The table of outcomes
+
+Each command ran as a daemon runs it (section 3.2). "Restart required" is stated in section 6.
+
+**`syspatch`**
+
+| Outcome | Status | What marks it |
+|---|---|---|
+| Installed | 0 | "Installing patch …", then "Errata can be reviewed under /var/syspatch" |
+| Nothing to install | 2 | no output |
+| Failed, nothing changed: source not reachable | 1 | standard error "syspatch: connect: Operation timed out", after 75 s |
+| Failed, nothing changed: signed list changed | 1 | "signify: signature verification failed" |
+| Failed, nothing changed: file system full, read-only | 1 | "syspatch: No space left on sd0f, aborting", "syspatch: Read-only filesystem, aborting"; standard output already says "Installing patch 001_ppp" |
+| Failed, part installed: archive 010 changed or shortened | 1 | **standard output** "(SHA256) syspatch80-010_xserver.tgz: FAILED"; 001 to 009 installed |
+| Restart required | 0 | "Relinking to create unique kernel... done; reboot to load the new kernel", by the source only for patches with kernel objects |
+
+Status and text together tell the lines apart. The status 1 alone does not say whether something was installed. "Installing patch X" does not say that X was installed. Updated itself and run again: not observable, no patch of the 35 updates `syspatch(8)`.
+
+**`dbupdate`** (all of it observed against the stand-in of section 3.3; the source that cannot be reached also without it, row B-1)
+
+| Outcome | Status | What marks it |
+|---|---|---|
+| Installed | 0 | "dbupdate: installed new zoneinfo", "dbupdate: installed new cert.pem" (`-n`: "would have installed new …") |
+| Nothing to install | 0 | "dbupdate: databases have not changed." |
+| Failed, nothing changed: source not reachable | **0** | "dbupdate: no databases available." |
+| Failed, nothing changed: server not trusted | **0** | "dbupdate: no databases available." |
+| Failed, nothing changed: signed list changed | 1 | standard error "signify: signature verification failed" |
+| Failed, nothing changed: archive changed | 1 | standard error "dbupdates.tgz: FAIL" |
+| Failed, part installed: `/` full | 1 | standard output "dbupdate: installed new zoneinfo", standard error "cat: stdout: No space left on device"; `cert.pem` unchanged |
+| Restart required | — | no output names it |
+
+The status does not tell a failed retrieval from a success. Status and text together tell every line apart, except that the two causes of a failed retrieval give the same line. A caller has to know the three texts of standard output.
+
+**`pkg_add -u -I -x`**
+
+| Outcome | Status | What marks it |
+|---|---|---|
+| Installed | 0 | the line of `quirks`, and here "Updating font cache: ok". No package is named |
+| Nothing to install | 0 | the line of `quirks` |
+| Failed, nothing changed: source not reachable | 1 | "Couldn't find any update", "ftp: connect: Operation timed out", within 151 s |
+| Failed, nothing changed: `/usr/local` full, read-only | 1 | "… is not large enough (file)", "… is read-only (file)" |
+| Failed, part installed: one archive changed or shortened | 1 | "Premature end of archive", "Installation of curl-8.24.0 failed, partial installation recorded as partial-curl-8.24.0" |
+| A needed package missing from the source, the installed version still serving | **0** | **nothing**; 18 packages updated, one not |
+| Restart required | — | no output names it |
+
+"Installed", "nothing to install", and "a package was passed over" are **not** told apart by status and text. The installed packages before and after do.
+
+**`fw_update -p`**
+
+| Outcome | Status | What marks it |
+|---|---|---|
+| Installed | 0 | "fw_update: add vmm; update none" (`-n` prints the same line and installs nothing) |
+| Nothing to install | 0 | "fw_update: add none; update none", with "; keep vmm" when installed |
+| Failed, nothing changed: source not reachable | 1 | "fw_update: failed.", "Cannot fetch …/SHA256.sig" |
+| Failed, nothing changed: signed list changed | 1 | "fw_update: failed.", "Signature check of SHA256.sig failed" |
+| Failed, nothing changed: firmware package changed | **0** | "add vmm failed (…)", "Checksum test for … failed." |
+| Failed, nothing changed: firmware package missing | **0** | "add vmm failed (…)", "Cannot fetch … (404 Not Found)" |
+| Failed, part installed | not produced | the local copy holds one firmware package |
+| Restart required | — | no output names it |
+
+The status does not tell a failed package from success. The text does.
+
+### 2.2 The command sequences as run
+
+**Check** (KOS-ARC-06, section 4.2), rows M:
+
+| Step | Command |
+|---|---|
+| 1 | `syspatch -c` |
+| 2 | `dbupdate -n`, run apart, in the guest of the stand-in (row B-2) |
+| 3 | `pkg_add -u -s -I -x` |
+| 4 | no subject: the rig holds no kulea package |
+| 5 | `fw_update -n -p http://10.0.2.100/firmware/8.0` |
+| 6 | no subject: there is no release descriptor |
+
+**Installation** (section 4.4), each step in its own rows, not as one run:
+
+| Step | Command |
+|---|---|
+| 1a | `syspatch`, and again while `syspatch -c` lists a patch |
+| 1b | `dbupdate`, in the guest of the stand-in (rows B-2 to B-4) |
+| 2 | `pkg_add -u -I -x` |
+| 3 | no subject |
+| 4 | `fw_update -p http://10.0.2.100/firmware/8.0`; the product has no `-p` |
+
+## 3. Environment
+
+### 3.1 Host and guests
+
+The host operating system is that of the record of [VT-032](../vt-032/record.md), section 3, with QEMU 11.2.0, KVM, the firmware of the checksum stated there, `signify` 33, and Python 3.14.10 with the standard library only. The processor model is not published. Every run ran under [`guard.py`](../vt-027/guard.py) at the lowest priority, one guest at a time. The guest is that of [`30-guest.sh`](../vt-032/30-guest.sh), with no network but the service of the rig at `http://10.0.2.100`.
+
+| Guest | Made from | State at the start of its rows | Image and variable store, SHA-256 |
+|---|---|---|---|
+| `vt007-s` | `vt027-a` of VT-027, with the agent of the rig and `/etc/installurl` of the service (`setup-s.sh`) | no base patch, no package | `b03ef4feac0701d7bfd232dc798a5f4a07e9b9be6211355fd45b360886333898`, `ff97fe90f81de7cd5f59498278c2774a266d0782ca3cb5a686e01b1779bf7d92` |
+| `vt007-p` | `vt007-s` after row P-2 | 35 patches | `f22d94e0e462c6d83aeca2c5bc417ac0518e06590aadf952c61324270357e23b`, `4013b7bb3316099440ff82b44dff708a4d028c3df099b0d0c3c39b031e03f38a` |
+| `vt007-d` | `vt015-d` of VT-015 | the desktop of the profile, no base patch, 19 updates present | `1b852318121dee63631d43561304982424aadd33c2cfa4afa87710d83117be0d`, `9772e01d3ffbeb0035cab113d58078db80b4bce60d48f19c4cb9272a539beb16` |
+| `vt007-du` | `vt007-d` after row K-2 | the 19 updates installed | `024a3ddb707711944b03b58fe051453b2c1113b9ca50341d174838373ffd13c8`, `6f8b09c473f8041e0ea56e739d98d5d29ddf10cd9808fc87695e37d6fae7f2af` |
+| `vt007-dm` | `vt007-d` after `job-m0.sh` | patches 001 to 034, 035 missing, packages as `vt007-d` | `da0a5e5e3555f90573033ca3d8a079a30c95d43e7329f2e98f30ef0d8f62724c`, `6f8b09c473f8041e0ea56e739d98d5d29ddf10cd9808fc87695e37d6fae7f2af` |
+| `vt007-dn` | `vt007-du` after `job-m0.sh` | 35 patches, packages updated | `edbd163c716c0c9823c1b1ba69a0b85cfdfb466803d1e2fc89ab35fad811be14`, `a8a349fc9ff9ced0904455fd15f39997817cb9cc41247637fce60396861c9342` |
+
+The desktop guests have the base image `vt032-g` (`157d56f078618d07360763a326ca681dad3e879334ed84a1ee1fbfc847a3af68`). `vt027-a` had no recorded state before this task, so that its identity with the guest of VT-027 rests on the read-back before the change (no patch, no package); it was recorded when it was copied (image `2ff40f7a76af0fecaf84fd84772e43e040ab05875c39a794a42d4b195567ca9e`).
+
+Accounts of the guests (test data): `root` with `rig-root-password`, `tester` with `rig-user-password`.
+
+### 3.2 The conditions of a run
+
+A job of the agent of the rig runs each command as `rc.d(8)` runs a daemon, `su -fl -c daemon -s /bin/sh root -c "COMMAND"`: as `root`, without a controlling terminal, standard input from `/dev/null`, standard output and standard error into two files, the data size limit 4194304 KB and 128 open files, and this environment:
+
+```text
+HOME=/root
+LOGNAME=root
+PATH=/usr/bin:/bin:/usr/sbin:/sbin:/usr/X11R6/bin:/usr/local/bin:/usr/local/sbin
+PWD=/root
+SHELL=/bin/sh
+USER=root
+```
+
+The files of a run lie on a memory file system, which the measurement of VT-027 does not walk. "At the console" means that `root` signed in at a text console and ran the command under `script(1)`; the command wrote its status itself. Traffic is captured in the guest on port 80; an amount is what the guest received over HTTP from the service of the rig. The transport of the product adds to it.
+
+### 3.3 The stand-in for `ftp.openbsd.org`
+
+`dbupdate(8)` takes its two addresses from its own text only (O-7). The rows **B-2, B-3, and B-4** therefore ran against a stand-in ([`standin.sh`](./standin.sh)). This is an exception to H-005-01, section 9, item 4, which the project owner approved on 2026-12-24, for these rows only. The guest of each such run was changed in two ways, and its state was discarded after the run:
+
+1. the name `ftp.openbsd.org` resolves to the guest itself (`/etc/hosts`), where `httpd(8)` serves the files of the local copy, or for a failure the changed copy;
+2. one certificate authority more is trusted: a test authority, constrained to that name, valid two days, whose key was removed after one signature.
+
+`dbupdate(8)`, the key with which it verifies, its addresses, HTTPS, and its certificate check are unchanged. **What the stand-in does not show: the certificate chain, the server, and the name resolution of `ftp.openbsd.org` itself.**
+
+In `B-2` and `B-3` the authority stands in `/etc/ssl/cert.pem` and in `/etc/ssl/cert.local.pem`, a file that a system of the product does not have and that `dbupdate(8)` puts in front of the certificates it installs. The 113 certificates after an update are the 112 of the archive and the authority of the test. In `B-4` it stands in `cert.pem` only, so that the update removes it. The checksums of `cert.pem` in the evidence are of a file with the authority in it.
+
+## 4. Artifacts
+
+| What | Where stated |
+|---|---|
+| The installation sets and the 35 binary base patches | records of [VT-032](../vt-032/record.md) and [VT-027](../vt-027/record.md), section 4 |
+| The signed patch files of the errata | record of VT-027; verified again in the guest (row P-5) |
+| The packages of the desktop guest | record of [VT-015](../vt-015/record.md), section 4 |
+| `vmm-firmware-1.16.3p12.tgz`, 2,238,590 bytes, SHA-256 `a99d495eb7d0b556397bea8a60406254c5c8fbfd41015d790ad0130093808d73`, and its signed list | record of VT-032 (firmware key verified there) |
+| The files that this task added to the local copy: the updated packages, `portslist`, two versions each of `vnstat` and `ngircd`, `index.txt`, the directory of `dbupdate(8)` | [`evidence/inputs.txt`](./evidence/inputs.txt), with size, SHA-256, and verification; the list written before the retrieval is [`evidence/inputs-list.txt`](./evidence/inputs-list.txt) |
+
+## 5. Procedure
+
+Each command runs from the project root. A command that starts a guest runs under `python3 -I -B validation/vt-027/guard.py LABEL -- COMMAND`.
+
+1. `sh validation/vt-007/10-inputs.sh list`, then `fetch`: the files of section 4.
+2. `python3 -I -B validation/vt-007/20-guest.py make`, `setup-s`: `vt007-s` and `vt007-d`. `vt007-p`, `vt007-dm`, and `vt007-dn` are copies (`20-guest.py copy SOURCE NAME`); `vt007-du` is made by the run `k2`.
+3. `python3 -I -B validation/vt-007/30-variants.py syspatch`, `packages`, `firmware`, `dbupdates`: the changed, shortened, and missing copies. No file of the local copy is written.
+4. `python3 -I -B validation/vt-007/40-rows.py RUN...`: the rows. `40-rows.py` lists each run with its guest, job, and time limit.
+5. `python3 -I -B validation/vt-007/50-evidence.py RUN...`: the evidence. For the run of section 7 whose side on the host failed, `python3 -I -B validation/vt-007/45-recover.py m-updates RUN` comes before it. Of rows M each command has twelve runs in the guest; the evidence holds the first five whose duration no pause of the heat guard touched, under the numbers 1 to 5 of their order, and `service.log` of these two rows holds the requests of those runs and of the commands at the console and of the other user, ordered by command and without times; no amount and no duration is taken from it.
+6. `python3 -I -B validation/vt-007/35-depends.py BEFORE AFTER`: the dependencies of the updates (row K-3).
+
+| Rows | Runs | Job |
+|---|---|---|
+| P-1, B-1 | `p1`, `p4` | `job-p1.sh`, `job-p4.sh` |
+| P-2 | `p2`, `p2-again`, `p2t` | `job-p2.sh`, `job-p2t.sh` |
+| P-3 | `p3-*` | `job-p3.sh` |
+| P-4, P-5 | `p2`, `p4` | `job-p4.sh` |
+| B-2 to B-4 | `b2-daemon`, `b2-console`, `b3-*`, `b4` | `job-b2.sh` to `job-b4.sh`, `standin.sh` |
+| K-1 to K-7 | `k*`, `libs-*` | `job-k*.sh`, `job-libs.sh` |
+| F-1 to F-3, F-5 | `f1`, `f1-driver`, `f2`, `f3` | `job-f1.sh` to `job-f3.sh` |
+| M-1 to M-3 | `m0-dm`, `m0-dn`, `m-updates`, `m-none` | `job-m0.sh`, `job-m.sh` |
+
+## 6. Observations
+
+The evidence of a run is in `evidence/RUN/`: for each command `.cmd`, `.out`, `.err`, `.status`, `.time`, where captured `.net`, at the console `.tty`, for measurements `paths-A-B.txt`, and `service.log`.
+
+### 6.1 `syspatch(8)` (P)
+
+- **O-1.** `syspatch -c` with patches missing and with none ends with 0; only the output differs. It does not verify archives: with archive 010 changed it lists all 35. No path of 27,913 changes (`p1`).
+- **O-2.** A second `syspatch` after an installation ends with 2. No further run was needed to install all 35 (`p2`).
+- **O-3.** While the kernel relink runs, `syspatch` ends with 1, "cannot apply patches while reorder_kernel is running" (`p2`). The failures of `syspatch` end within 8 s, except that of the source that cannot be reached, after 75 s (`p3-*/p3-run.time`).
+- **O-4.** With `/usr` full or read-only nothing is installed and `syspatch -l` lists nothing, and `/var/syspatch/80-001_ppp` exists as a new, empty directory. A patch counts as installed only with its `rollback.tgz` (`p3-full`, `p3-readonly`).
+- **O-5.** 26 of the 35 patches hold files of `usr/share/relink/kernel` (`p4/p4-relink.txt`).
+- **O-6.** For each identifier there is one `patches/8.0/common/ID.patch.sig`; all 35 verify with the base key; the description is the text before "Apply by", at most 10 lines (`p4/p5.txt`).
+
+### 6.2 `dbupdate(8)` (B)
+
+- **O-7.** Absent before erratum 005, present after it (`p1/b1-before.txt`, `p4`). Its options are `-f` and `-n`. Both addresses are in the script, on `https://ftp.openbsd.org/`; it reads no `/etc/installurl`, variable, or configuration file for a source.
+- **O-8.** `dbupdate -n` with no reachable source ends with 0, "dbupdate: no databases available.", and creates `/var/dbupdate` (`p4/b1-n.*`, `p4/paths-b1-a-b1-b.txt`). As another user it does not run.
+- **O-9.** With an update present, `dbupdate -n` ends with 0 and names what it would install; a second `-n` does the same and retrieves the archive again. `dbupdate` ends with 0 and installs; a second run and `-n` then print "databases have not changed." and retrieve the signed list only (242 bytes; with an update 242 and 346,087) (`b2-daemon`). At the console the outputs are the same, status 0 (`b2-console`).
+- **O-10.** After the update `cert.pem` is `cert.local.pem` followed by the `cert.pem` of the archive, and the zone files equal those of the archive (`b2-daemon/b2-readback.txt`). **`/etc/ssl/cert.pem` changes from mode 0444, group `bin`, to mode 0644, group `wheel`, and the group of the zone files and directories from `bin` to `wheel`** (`b2-daemon/paths-b2-c-b2-d.txt`).
+- **O-11.** With the server stopped and with a certificate that is not trusted, `-n` and the run print "no databases available." and end with 0; `ftp(1)` alone ends with 1, "certificate verification failed" (`b3-unreach`, `b3-untrusted`). With a changed list or archive both end with 1 and nothing changes but `/var/dbupdate` (`b3-badlist`, `b3-badarch`). After the cause is removed a run installs.
+- **O-12.** With `/` full, `dbupdate -n` ends with 0, "would have installed …"; the run installs the zone files, then ends with 1. `cert.pem` is unchanged, the temporary file `/etc/ssl/cert.*` of the run stays behind (623 bytes, mode 0600), and `/var/dbupdate/in-SHA256` is empty. With space again, a run installs both and ends with 0 (`b3-rootfull`).
+- **O-13.** No output names a restart. A program that had loaded `cert.pem` with libssl before the update still accepts a server whose authority the update removed; a connection of libtls, which reads the file when it connects, and a program started afterwards reject it (`b4`).
+
+### 6.3 `pkg_add(1)` (K)
+
+- **O-14.** With no update, `-u -n` and `-u -s` print the line of `quirks`, end with 0, and receive 6.7 to 6.8 MB in 23 requests. No path changes in either state (`k1-*`).
+- **O-15.** With updates present `-u -s` receives 24,030,968 bytes and `-u -n` 217,309,007; the installation receives 217,702,437 (`k1-present`, `k2-again`).
+- **O-16.** With updates present both dry runs print 73 lines "name-old->new: ok", 18 with a new version and 55 with the same, and "Couldn't find updates for …", "Couldn't install …" for `glib2-networking`, `gtk+3`, `gtk+4`, `gvfs`, `mousepad`, with "@tag … definition not found", status 1. The installation installs them without an error (`k1-present`, `k2-again`).
+- **O-17.** All 237 installed packages name the signer `openbsd-80-pkg` in `+CONTENTS` (`k2-again`, `k1-none`).
+- **O-18.** At a console without `-I` and `-x` there are progress meters and no question (`k2p-console`).
+- **O-19.** The outcomes of section 2.1. The failures end within 9 s, except that of the source that cannot be reached, which ends within 151 s (twice the 75 s of `syspatch`). After each failure a second run with the cause removed ends with 0 and leaves no partial package (`k3-*`).
+- **O-20.** With `nss` missing, the update ends with 0 and says nothing. None of the 19 updates needs a newer version of a dependency than the old system has, and none adds a package (`libs-d`, `libs-du`).
+- **O-21.** An unchanged `/etc/vnstat.conf` is replaced by the new sample without a word. A changed one is kept: "You should also check /etc/vnstat.conf (which was modified)", status 0; the output does not say where the new sample is (`k4`, `k4-changed`).
+- **O-22.** An ambiguous name and a name that is not installed end with 0 and install nothing (`k4`).
+- **O-23.** With a session of 41 processes, all 32 processes that load a file of an updated package were named by the comparison of names with direct dependents, and no other. Of 71 pairs of process and package that `ldd(1)` shows, 65 were found and 6 missed: `harfbuzz`, `fribidi`, and `jpeg`, which `mousepad` reaches through other packages. A script of `glib2`, `gdbus-codegen`, is seen as `python3.14`, so `glib2` was not matched to it. 46 pairs were named that `ldd(1)` does not show. With dependents of dependents no pair was missed, 200 were named that `ldd(1)` does not show, and `gpg-agent`, which loads nothing of them, was named (`k5`).
+- **O-24.** `pkg_add -n` of another user retrieves the whole package (200,906 bytes in 3 requests), writes only under `/tmp`, changes none of 91,530 paths, and prints "The following new rcscripts were installed: /etc/rc.d/vnstatd" (`k6`).
+- **O-25.** `portslist`: 685,838 bytes received, 4,468,853 bytes installed. Its index and `index.txt` (13,060 names) have 11,423 names with version in common; 1,120 are only in `index.txt`, 1,119 of them `debug-` packages; 193 only in the index of `portslist`, 34 of them firmware; 344 differ in version (`k7`).
+
+### 6.4 `fw_update(8)` (F)
+
+- **O-26.** Without a driver, `fw_update -n`, with and without `-p` and `-v`, ends with 0, "add none; update none", and sends no request (`f1`).
+- **O-27.** With `vmm(4)`, `-n -p` retrieves the signed list only (2,985 bytes) and prints "add vmm"; with `-v` also "Get/Verify …", although the package is not retrieved. No path changes. Without `-p`, status 1, "no address associated with name" (`f1-driver`).
+- **O-28.** As another user `-n` ends with 1, "need root privileges"; `-l` ends with 0.
+- **O-29.** `-p` installs from the service (2,241,678 bytes, 2.2 s) and from a directory with the signed list. Ten paths are added: seven files under `/etc/firmware` and the entry `/var/db/pkg/vmm-firmware-1.16.3p12`. A second run ends with 0, "keep vmm" (`f2`).
+- **O-30.** `fw_update -d vmm` removes the package and ends with **1** (`f2`).
+- **O-31.** The four failures of section 2.1 end within 2.2 s and install nothing; no path changes (`f3`). The unreachable host was a name that does not resolve; a host that does not answer was not run.
+- **O-32.** After the installation, the entry of the package database and its `+CONTENTS` carry the time of the installation, later than the start of the system. The files under `/etc/firmware` and `+DESC` keep the times of the package (`f2/f5.txt`, `f2/f2-after.txt`).
+
+### 6.5 The complete check (M)
+
+- **O-33.** The complete check, with 237 installed packages in both states. "Updates present": patch 035 missing and the 19 package updates of `vt007-d`. Of each command the figures are those of the first five runs whose duration no pause of the heat guard touched (`m-updates/m-durations.txt`, `m-none/m-durations.txt`). The amounts are those of the service of the rig over HTTP, with its headers; name resolution, TLS, and redirects of the product add to them, and its duration depends on the mirror and the network.
+
+| Step | Command | Updates present: bytes; requests; seconds | No update: bytes; requests; seconds |
+|---|---|---|---|
+| 1 | `syspatch -c` | 254,960 to 407,768; 2; 0.1 | 3,840; 1; 0.1 |
+| 2 | `dbupdate -n` | 346,329; 2; 0.1 | 242; 1; 0.0 |
+| 3 | `pkg_add -u -s -I -x` | 23,746,294 to 24,544,888; 86 or 87; 6.1 to 6.3 | 6,562,179 to 6,827,899; 23; 2.8 to 2.9 |
+| 5 | `fw_update -n -p …` | 0; 0; 0.1 | 0; 0; 0.1 |
+| Sum | | 24,347,583 to 25,298,985; 6.4 to 6.6 | 6,566,261 to 6,831,981; 3.0 to 3.1 |
+
+**The sum is composed of two measurements and is not one run.** Steps 1, 3, and 5 are from the rows M. Step 2 is from row B-2 (`b2-daemon`), in the guest of the stand-in: the bytes of the bodies from the log of its server (`standin-access.txt`), without headers and TLS, one run for each state, over the loopback interface of the guest.
+
+- **O-34.** The requests (`*.net` and `service.log` of the two runs).
+  - `syspatch -c` asks for the signed list and for the archive of each missing patch, and does not wait for all of it: of the archive of patch 035 (403,826 bytes) between about 251,000 bytes and the whole arrive. With 35 patches missing it receives 6,648,937 bytes in 36 requests (row P-1).
+  - `pkg_add -u -s` with updates asks for 81 paths, in some runs for one archive twice. With no update it sends 23 requests: the two directory listings (43,622 and 825,206 bytes), `quirks`, `updatedb` twice, and the beginnings of the archives of the 18 installed packages that `packages-stable` holds. **A check with nothing to update still receives 6.6 to 6.8 million bytes, and its requests name those 18 packages to the mirror.**
+  - `fw_update -n` sends no request: no device of the guest of these rows asks for firmware. With such a device it retrieves the signed list, 2,985 bytes (O-27).
+- **O-35.** No path differs between the measurement before and the one after twelve runs of steps 1, 3, and 5, in either state, of 91,635 and 91,654 objects (`paths-m-a-m-b.txt`). Step 2 adds `/var/dbupdate` and `/var/dbupdate/in-SHA256` (`b2-daemon/paths-b2-a-b2-b.txt`).
+- **O-36.** The commands as an administrator types them, as `root` at a console under `script(1)`, one run each (`*.tty`). As typed on a system, `fw_update -n` has no `-p`.
+
+| Command | Requires | Updates present: real time, status | No update: real time, status |
+|---|---|---|---|
+| `time syspatch -c` | `root`, `/etc/installurl` | 0.12 s, 0 | 0.07 s, 0 |
+| `time pkg_add -u -s` | `/etc/installurl`; not `root` | 6.59 s, 1 | 2.92 s, 0 |
+| `time fw_update -n` | `root` | 0.11 s, 0 | 0.09 s, 0 |
+
+As another user `syspatch -c` and `fw_update -n` end with 1, "need root privileges", and `pkg_add -u -s -I -x` runs with the status of `root` (`m-user-*`). The indicator of KOS-OPS-04, section 6.3, is taken with no update available: the three commands together take about 3.1 s in the rig.
+
+## 7. Differences
+
+| Difference | Reason |
+|---|---|
+| Rows B-2 to B-4 ran against a stand-in (section 3.3) | An exception to section 9, item 4, approved by the project owner on 2026-12-24 |
+| The complete check of rows M leaves out `dbupdate -n`; its figures for that step are those of row B-2 | No step of another tool runs in a guest with the stand-in |
+| Row B-4 compiles a program in C in the guest with `cc(1)` | To hold certificates in a running program in two known ways. `cc(1)` is a tool of the base system (RFC 001, section 5.1, rule 7); the other procedure files are shell or Perl |
+| Files added to the local copy during the runs were not listed with their size before they were retrieved | They are listed in `evidence/inputs.txt`; from now on the list is written first |
+| The source that cannot be reached is an address where nothing answers (`syspatch`, `pkg_add`), and a name that does not resolve (`fw_update`) | One form each |
+| `p2-again` and `k2-again` repeat rows P-2 and K-2 without keeping the new state | The sizes of the first runs were computed from captured segments, which are lost under load. They are now computed from TCP sequence numbers |
+| Files were added to the local copy during the runs: `portslist` of `packages-stable`, two versions of `vnstat` and `ngircd` | Asked for by a run, each verified with the package key |
+| `vt007-dm` and `vt007-dn` are made for rows M | M-1 asks for both states |
+| One run of `m-updates` passed the limit of 1800 s of a run at the console: the command that the rig typed had a letter twice and did not start. The row was run again, once. `job-m.sh` now delays the repeat of the keyboard of the guest to an hour before the runs at the console | A cause in the rig: a pause of the heat guard during a keystroke makes the guest repeat the key |
+| The repeated run also passed that limit, on the host only: the signal of the job for the third command at the console followed a transcript without an end of line, and the rig did not read it. The job ran to its end with status 0, and the command at the console ran, after the job had stopped waiting for it. **The evidence of `m-updates` is the archive of this run**, taken with [`45-recover.py`](./45-recover.py), every file with the checksum that the guest printed. No third run was made. `job-lib.sh` now ends the line | A cause in the rig. The twelve checks of M-1 and both measurements of M-2 ran before the missed signal |
+
+## 8. Limits
+
+- The source is the service of the rig over HTTP. Name resolution, TLS, redirects, and a mirror that changes during a run are not observed.
+- "Loads" is what `ldd(1)` lists. What a program opens with `dlopen(3)` or reads as data is not seen (O-23).
+- One set of updates, one firmware package, one desktop. The amounts of a check hold for the number of installed packages stated (section 6.5).
+- A guest of the rig, not hardware.
+- Rows M: the firmware step retrieves nothing in this guest (O-34), and the figure of step 2 is one run for each state over a loopback interface (O-33).
+- `dbupdate(8)`: the certificate chain, the server, and the name resolution of `ftp.openbsd.org` are not observed (section 3.3). One set of databases.
+
+## 9. Proposed consequences
+
+| No. | For | Proposal |
+|---|---|---|
+| 1 | KOS-ARC-06, section 4.4, and OP-10 | No step takes the exit status for the result. The read-back decides: `syspatch -c` and `-l`, the installed packages before and after, `fw_update`'s entries (O-2, O-19, O-20, O-31) |
+| 2 | KOS-ARC-06, section 4.2, step 3 | State that the dry run reports packages as not installable that the installation then installs, and how the check shows them (O-16) |
+| 3 | KOS-ARC-06, section 4.2, step 3 | The mode is `-u -s` (O-15) |
+| 4 | KOS-ARC-06, section 4.2, "changes nothing" | `dbupdate -n` creates `/var/dbupdate` (O-8) |
+| 5 | KOS-ARC-06, section 4.5, item 1 | A patch counts as installed with its `rollback.tgz`, not with its directory (O-4). For firmware the time of the entry of the package database, not of the files (O-32) |
+| 6 | KOS-ARC-06, section 4.5, item 2 | Say whether dependents are direct or all. A script is seen under the name of its interpreter (O-23) |
+| 7 | KOS-ARC-06, section 4.6, item 3 | A changed package is reported as "Premature end of archive", not as a signature that does not match (O-19) |
+| 8 | KOS-ARC-06, sections 4.2 and 4.4, step 1b | The result of `dbupdate(8)` is taken from its text, not from its status: a failed retrieval ends with 0 (O-8, O-11) |
+| 9 | KOS-ARC-06, sections 4.4 and 10.2 | A run of `dbupdate(8)` can install the zone files and not the certificates, and leaves a file in `/etc/ssl` (O-12) |
+| 10 | KOS-ARC-06, section 4.5 | After a change of `cert.pem`, running programs may keep the old certificates, and no output says so (O-13) |
+| 11 | The checks of the file sets (VT-027, VT-044) and whatever verifies an installed system | After `dbupdate(8)`, `cert.pem` and the zone files differ from the file sets in mode or group as well as in content (O-10) |
+| 12 | KOS-ARC-06, section 4.3 | The table says that the mirror gets data requests for the packages with a newer version. It also gets them for installed packages of `packages-stable` that are current, and a check with nothing to update receives 6.6 to 6.8 million bytes (O-34) |
+| 13 | KOS-OPS-04, section 6.3, indicator 5 | Name the commands of step 3, `syspatch -c`, `pkg_add -u -s`, `fw_update -n`, and say whether `dbupdate -n`, which the unified check also runs, is timed (O-36) |
+
+## 10. Coverage
+
+| Subject of KOS-PMG-04 | Rows | Open |
+|---|---|---|
+| Check without change | P-1, B-2, K-1, F-1, M-1, M-2 | |
+| Output and status under success and failure | P-2, P-3, B-2, B-3, K-2, K-3, F-2, F-3 | |
+| Conditions that require a restart | P-4, B-4, F-5, K-5 | |
+| One step fails | P-3, B-3, K-3, F-3 | |
+| Firmware from a local copy | F-2 | |
+| Description of a base patch | P-5 | |
+| Duration and data volume of a check | M-1, B-2 | |
+| Applications to restart | K-5 | |
+| Dry run without privilege; search index | K-6, K-7 | |
+| Commands of the performance indicator | M-3 | |
+| Repair of a package operation after a loss of power | — | **H-005-02** |
