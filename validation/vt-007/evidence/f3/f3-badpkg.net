@@ -1,0 +1,3 @@
+2985	GET /vt-007/fw-badpkg/8.0/SHA256.sig
+2238693	GET /vt-007/fw-badpkg/8.0/vmm-firmware-1.16.3p12.tgz
+sum: 2241678 bytes in 2 connections

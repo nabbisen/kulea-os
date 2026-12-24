@@ -1,0 +1,1 @@
+Paths that differ between the measurements f3-badlist-a (27913 objects) and f3-badlist-b (27913 objects): 0

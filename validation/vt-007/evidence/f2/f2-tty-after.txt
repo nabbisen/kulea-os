@@ -1,0 +1,26 @@
+--- the package database, after the run at the console
+vmm-firmware-1.16.3p12
+total 8
+-r--r--r--  1 0  0  824 Dec 24 04:15:59 2026 +CONTENTS
+-r--r--r--  1 0  0  528 Dec  2 16:59:01 2026 +DESC
+SeaBIOS and EDK II binary images for vmd(8)
+SeaBIOS and EDK II OVMF images for use with vmm(4).
+
+SeaBIOS is an open source implementation of a 16bit X86 BIOS. It can run
+in an emulator or it can run natively on X86 hardware with the use of
+coreboot.
+
+OVMF is the EDK II UEFI firmware platform for virtual machines.  This
+package builds a 4MB, X64, non-SMM OVMF image with serial output and the
+platform adaptations needed by vmd(8).
+
+Maintainer: The OpenBSD ports mailing-list <ports@openbsd.org>
+
+WWW: https://www.seabios.org/
+-rw-r--r--  1 0  7   266240 Dec  2 16:59:01 2026 /etc/firmware/vmm-bios
+-rw-r--r--  1 0  7    19086 Dec  2 16:59:01 2026 /etc/firmware/vmm-bios-license
+-rw-r--r--  1 0  7  4194304 Dec  2 16:59:01 2026 /etc/firmware/vmm-uefi
+-rw-r--r--  1 0  7  3653632 Dec  2 16:59:01 2026 /etc/firmware/vmm-uefi-code
+-rw-r--r--  1 0  7    48780 Dec  2 16:59:01 2026 /etc/firmware/vmm-uefi-license
+-rw-r--r--  1 0  7   540672 Dec  2 16:59:01 2026 /etc/firmware/vmm-uefi-vars
+-rw-r--r--  1 0  7      523 Dec  2 16:59:01 2026 /etc/firmware/vmm.dsdt

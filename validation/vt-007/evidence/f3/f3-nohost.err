@@ -1,0 +1,2 @@
+Cannot fetch http://firmware.openbsd.org/firmware/8.0/SHA256.sig
+error: firmware.openbsd.org: no address associated with name

@@ -1,0 +1,2 @@
+--- the package database, before
+ls: /etc/firmware/vmm*: No such file or directory
