@@ -129,6 +129,9 @@ EOF
 	echo "--- at the console: $2"
 	echo "exit status $(cat /mnt/o/$1.tty-status 2>/dev/null)"
 	dd if="/mnt/o/$1.tty" bs=4000 count=1 2>/dev/null | tr '\r' '\n' | tail -30
+	# a transcript with progress meters may not end its last line, and the
+	# rig reads a signal of the job only at the start of a line
+	echo
 }
 
 # wait_relink: until no relinking of the kernel runs, the test of syspatch(8).

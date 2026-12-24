@@ -1,0 +1,24 @@
+43622	GET /pub/OpenBSD/8.0/packages-stable/amd64/
+11131	GET /pub/OpenBSD/8.0/packages-stable/amd64/quirks-7.228.tgz
+825206	GET /pub/OpenBSD/8.0/packages/amd64/
+329960	GET /pub/OpenBSD/8.0/packages/amd64/updatedb-0p0.tgz
+344560	GET /pub/OpenBSD/8.0/packages-stable/amd64/harfbuzz-14.5.1.tgz
+338720	GET /pub/OpenBSD/8.0/packages-stable/amd64/glib2-2.88.4.tgz
+332880	GET /pub/OpenBSD/8.0/packages-stable/amd64/python-3.14.11.tgz
+294920	GET /pub/OpenBSD/8.0/packages-stable/amd64/xz-5.8.5.tgz
+296380	GET /pub/OpenBSD/8.0/packages-stable/amd64/zstd-1.5.7p1.tgz
+59786	GET /pub/OpenBSD/8.0/packages-stable/amd64/fribidi-1.0.18.tgz
+299300	GET /pub/OpenBSD/8.0/packages-stable/amd64/jpeg-3.2.2v0.tgz
+294920	GET /pub/OpenBSD/8.0/packages-stable/amd64/brotli-1.2.1.tgz
+272580	GET /pub/OpenBSD/8.0/packages-stable/amd64/polkit-128.tgz
+337260	GET /pub/OpenBSD/8.0/packages-stable/amd64/cups-libs-2.4.21.tgz
+338720	GET /pub/OpenBSD/8.0/packages-stable/amd64/curl-8.24.0.tgz
+296380	GET /pub/OpenBSD/8.0/packages-stable/amd64/firefox-esr-153.9.0.tgz
+331420	GET /pub/OpenBSD/8.0/packages-stable/amd64/nss-3.130p0.tgz
+331420	GET /pub/OpenBSD/8.0/packages-stable/amd64/libunbound-1.26.3.tgz
+215034	GET /pub/OpenBSD/8.0/packages-stable/amd64/glib2-networking-2.90.1.tgz
+334340	GET /pub/OpenBSD/8.0/packages-stable/amd64/libarchive-3.8.11.tgz
+294920	GET /pub/OpenBSD/8.0/packages-stable/amd64/libgsf-1.14.60.tgz
+299300	GET /pub/OpenBSD/8.0/packages-stable/amd64/openjp2-2.5.4p0.tgz
+305140	GET /pub/OpenBSD/8.0/packages/amd64/updatedb-0p0.tgz
+sum: 6827899 bytes in 23 connections

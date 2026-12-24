@@ -1,0 +1,3 @@
+installed packages: 237
+-r-xr-xr-x  1 root  bin  3053 Oct 22 16:19 /usr/sbin/dbupdate
+keyboard.repeat.del1 -> 3600000

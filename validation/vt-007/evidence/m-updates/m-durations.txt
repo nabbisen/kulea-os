@@ -1,0 +1,15 @@
+The complete check: of each command the first five runs whose duration no
+pause of the heat guard touched, numbered in their order.
+
+syspatch -c
+  duration in seconds: 0.1 0.1 0.1 0.1 0.1 (from 0.1 to 0.1)
+  bytes received: 266640 263720 407768 254960 266640
+  connections: 2 2 2 2 2
+pkg_add -u -s -I -x
+  duration in seconds: 6.3 6.2 6.2 6.2 6.1 (from 6.1 to 6.3)
+  bytes received: 24118475 23746294 24544888 24387094 23814288
+  connections: 86 86 87 87 86
+fw_update -n -p http://10.0.2.100/firmware/8.0
+  duration in seconds: 0.1 0.1 0.1 0.1 0.1 (from 0.1 to 0.1)
+  bytes received: 0 0 0 0 0
+  connections: 0 0 0 0 0

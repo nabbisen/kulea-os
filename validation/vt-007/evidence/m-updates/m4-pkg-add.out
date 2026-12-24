@@ -1,0 +1,87 @@
+quirks-7.228 signed on 2026-12-20T21:51:59Z
+quirks-7.227->7.228: ok
+adwaita-icon-theme-50.0:xz-5.8.4->5.8.5: ok
+adwaita-icon-theme-50.0:zstd-1.5.7p0->1.5.7p1: ok
+adwaita-icon-theme-50.0:python-3.14.7p0->3.14.11: ok
+adwaita-icon-theme-50.0:glib2-2.88.3p1->2.88.4: ok
+adwaita-icon-theme-50.0:harfbuzz-14.5.0->14.5.1: ok
+adwaita-icon-theme-50.0:fribidi-1.0.17->1.0.18: ok
+adwaita-icon-theme-50.0:jpeg-3.2.0v0->3.2.2v0: ok
+adwaita-icon-theme-50.0:tiff-4.7.2->4.7.2: ok
+adwaita-icon-theme-50.0:gdk-pixbuf-2.44.8->2.44.8: ok
+adwaita-icon-theme-50.0:librsvg-2.63.2v0->2.63.2v0: ok
+adwaita-icon-theme-50.0:gtk4-update-icon-cache-4.22.5->4.22.5: ok
+adwaita-icon-theme-50.0:adwaita-icon-theme-legacy-46.2p0->46.2p0: ok
+adwaita-icon-theme-50.0->50.0: ok
+brotli-1.2.0->1.2.1: ok
+consolekit2-1.2.7p0:polkit-127p0->128: ok
+cups-libs-2.4.19p0->2.4.21: ok
+curl-8.22.0->8.24.0: ok
+Direct dependencies for gtk+3-3.24.52->3.24.52 resolve to hicolor-icon-theme-0.18 desktop-file-utils-0.28p0 adwaita-icon-theme-50.0 libxkbcommon-1.13.2 wayland-1.26.0 pango-1.58.2 glib2-2.88.4 gtk4-update-icon-cache-4.22.5 dconf-0.40.0p2 at-spi2-core-2.60.6 gdk-pixbuf-2.44.8
+Full dependency tree is shared-mime-info-2.5.1 adwaita-icon-theme-50.0 desktop-file-utils-0.28p0 glew-2.3.1 jpeg-3.2.2v0 dbus-1.16.2p1v0 libxkbcommon-1.13.2 wayland-1.26.0 gettext-runtime-1.0 cairo-1.18.6 png-1.6.59 glib2-2.88.4 pango-1.58.2 dav1d-1.5.4 dconf-0.40.0p2 libiconv-1.19 lz4-1.10.0 xz-5.8.5 at-spi2-core-2.60.6 librsvg-2.63.2v0 adwaita-icon-theme-legacy-46.2p0 graphite2-1.3.15 tiff-4.7.2 lzo2-2.10p2 gdk-pixbuf-2.44.8 hicolor-icon-theme-0.18 .libs-jpeg-3.2.0v0 python-3.14.11 gtk4-update-icon-cache-4.22.5 pcre2-10.48 epoll-shim-0.0.20240608 harfbuzz-14.5.1 fribidi-1.0.18 sqlite3-3.53.2 py3-packaging-26.3 zstd-1.5.7p1 glfw-3.4p2 bzip2-1.0.8p0 libxml-2.15.4 lerc-4.2.0 libffi-3.8.0
+exo-4.20.0p0:libxfce4ui-4.20.2p0->4.20.2p0: ok
+exo-4.20.0p0->4.20.0p0: ok
+ffmpeg-9.0.2v1:libv4l-1.24.1->1.24.1: ok
+ffmpeg-9.0.2v1:libwebp-1.6.0p2->1.6.0p2: ok
+ffmpeg-9.0.2v1->9.0.2v1: ok
+ffmpegthumbnailer-2.2.2p0->2.2.2p0: ok
+firefox-esr-153.9.0:nss-3.130->3.130p0: ok
+firefox-esr-153.4.0->153.9.0: ok
+garcon-4.20.0p0->4.20.0p0: ok
+gcr4-4.4.1:lcms2-2.18pl20260420->2.18pl20260420: ok
+gcr4-4.4.1:gst-plugins-base-1.28.7p0->1.28.7p0: ok
+gcr4-4.4.1:gst-plugins-bad-1.28.7->1.28.7: ok
+Direct dependencies for gtk+4-4.22.5->4.22.5 resolve to cups-libs-2.4.21 gdk-pixbuf-2.44.8 vulkan-loader-1.4.357.0 gst-plugins-bad-1.28.7 dconf-0.40.0p2 gtk4-update-icon-cache-4.22.5 graphene-1.10.8p1 glib2-2.88.4 pango-1.58.2 wayland-1.26.0 libxkbcommon-1.13.2 adwaita-icon-theme-50.0 desktop-file-utils-0.28p0
+Full dependency tree is glib2-2.88.4 orc-0.4.44 flac-1.5.0 soundtouch-2.3.3 libogg-1.3.6p0 opus-1.6.1 jpeg-3.2.2v0 adwaita-icon-theme-50.0 libxkbcommon-1.13.2 libtheora-1.2.0v0 cdparanoia-3.a9.8p5 lzo2-2.10p2 lame-3.101 gdk-pixbuf-2.44.8 libiconv-1.19 lz4-1.10.0 gmp-6.3.0p0 xz-5.8.5 libsndfile-1.2.2p0 .libs-jpeg-3.2.0v0 python-3.14.11 gtk4-update-icon-cache-4.22.5 lcms2-2.18pl20260420 py3-packaging-26.3 cups-libs-2.4.21 gstreamer1-1.28.7 libxml-2.15.4 epoll-shim-0.0.20240608 pcre2-10.48 fribidi-1.0.18 sqlite3-3.53.2 libvorbis-1.3.7 pango-1.58.2 graphene-1.10.8p1 dconf-0.40.0p2 json-glib-1.10.8p0 dav1d-1.5.4 glew-2.3.1 dbus-1.16.2p1v0 shared-mime-info-2.5.1 desktop-file-utils-0.28p0 png-1.6.59 cairo-1.18.6 wayland-1.26.0 gettext-runtime-1.0 libass-0.17.5 vulkan-loader-1.4.357.0 adwaita-icon-theme-legacy-46.2p0 gst-plugins-base-1.28.7p0 libevent-2.1.13 graphite2-1.3.15 tiff-4.7.2 libunibreak-7.0 librsvg-2.63.2v0 avahi-libs-0.9rc5p0 vulkan-headers-1.4.357.0 mpg123-1.33.7 iso-codes-4.20.1 hicolor-icon-theme-0.18 zstd-1.5.7p1 lerc-4.2.0 libffi-3.8.0 libbs2b-3.1.0p6 glfw-3.4p2 bzip2-1.0.8p0 harfbuzz-14.5.1 nettle-4.0p0 gst-plugins-bad-1.28.7
+gcr4-4.4.1:libunbound-1.26.1->1.26.3: ok
+gcr4-4.4.1->4.4.1: ok
+Direct dependencies for glib2-networking-2.80.1p0->2.90.1 resolve to gsettings-desktop-schemas-50.1 gnutls-3.8.13p1 glib2-2.88.4 libproxy-0.5.12
+Full dependency tree is gmp-6.3.0p0 lz4-1.10.0 libiconv-1.19 xz-5.8.5 libidn2-2.3.0p0 gnutls-3.8.13p1 curl-8.24.0 ngtcp2-1.25.0 libproxy-0.5.12 gettext-runtime-1.0 duktape-2.7.0p1 glib2-2.88.4 dconf-0.40.0p2 libunbound-1.26.3 pcre2-10.48 brotli-1.2.1 nettle-4.0p0 gsettings-desktop-schemas-50.1 sqlite3-3.53.2 py3-packaging-26.3 nghttp2-1.70.0 zstd-1.5.7p1 nghttp3-1.18.0 bzip2-1.0.8p0 libffi-3.8.0 p11-kit-0.26.5 libtasn1-4.21.0 libunistring-0.9.7 python-3.14.11
+greybird-3.23.4p0->3.23.4p0: ok
+gspell-1.14.5->1.14.5: ok
+gst-libav-1.28.7->1.28.7: ok
+gst-plugins-good-1.28.7->1.28.7: ok
+gtk-layer-shell-0.10.1->0.10.1: ok
+gtksourceview4-4.8.4p2->4.8.4p2: ok
+gvfs-1.60.3:libarchive-3.8.9->3.8.11: ok
+Direct dependencies for gvfs-1.60.3->1.60.3 resolve to gcr4-4.4.1 libsoup3-3.6.6 avahi-glib-0.9rc5p0 libsecret-0.21.8.2 glib2-2.88.4 libarchive-3.8.11 dconf-0.40.0p2
+Full dependency tree is hicolor-icon-theme-0.18 pinentry-1.3.3 mpg123-1.33.7 vulkan-headers-1.4.357.0 avahi-libs-0.9rc5p0 harfbuzz-14.5.1 glfw-3.4p2 npth-1.8 libsecret-0.21.8.2 zstd-1.5.7p1 wayland-1.26.0 avahi-glib-0.9rc5p0 duktape-2.7.0p1 gnutls-3.8.13p1 shared-mime-info-2.5.1 dbus-1.16.2p1v0 glew-2.3.1 json-glib-1.10.8p0 libvorbis-1.3.7 pango-1.58.2 librsvg-2.63.2v0 libgcrypt-1.12.4 libunibreak-7.0 libassuan-3.0.2p0 glib2-networking-2.80.1p0 graphite2-1.3.15 adwaita-icon-theme-legacy-46.2p0 lcms2-2.18pl20260420 gtk4-update-icon-cache-4.22.5 python-3.14.11 .libs-jpeg-3.2.0v0 pcre2-10.48 libxml-2.15.4 cups-libs-2.4.21 nghttp2-1.70.0 py3-packaging-26.3 nghttp3-1.18.0 adwaita-icon-theme-50.0 opus-1.6.1 ngtcp2-1.25.0 curl-8.24.0 libsndfile-1.2.2p0 libb2-0.98.1v0 gmp-6.3.0p0 libiconv-1.19 libidn2-2.3.0p0 libtheora-1.2.0v0 p11-kit-0.26.5 iso-codes-4.20.1 nettle-4.0p0 gst-plugins-bad-1.28.7 libusb1-1.0.30 brotli-1.2.1 bzip2-1.0.8p0 libbs2b-3.1.0p6 libffi-3.8.0 lerc-4.2.0 gettext-runtime-1.0 cairo-1.18.6 png-1.6.59 desktop-file-utils-0.28p0 dav1d-1.5.4 dconf-0.40.0p2 graphene-1.10.8p1 libevent-2.1.13 tiff-4.7.2 libpsl-0.21.1p1 gst-plugins-base-1.28.7p0 gnupg-2.5.24p0v0 vulkan-loader-1.4.357.0 libass-0.17.5 libunistring-0.9.7 libtasn1-4.21.0 sqlite3-3.53.2 gsettings-desktop-schemas-50.1 fribidi-1.0.18 libsoup3-3.6.6 epoll-shim-0.0.20240608 gstreamer1-1.28.7 libarchive-3.8.11 libxkbcommon-1.13.2 libgpg-error-1.61 jpeg-3.2.2v0 libproxy-0.5.12 gcr4-4.4.1 libogg-1.3.6p0 soundtouch-2.3.3 flac-1.5.0 libunbound-1.26.3 gtk+4-4.22.5 glib2-2.88.4 libksba-1.8.1 orc-0.4.44 xz-5.8.5 lz4-1.10.0 gdk-pixbuf-2.44.8 lame-3.101 lzo2-2.10p2 cdparanoia-3.a9.8p5
+libdbusmenu-16.04.0p5->16.04.0p5: ok
+libgsf-1.14.59->1.14.60: ok
+libnotify-0.8.8p0->0.8.8p0: ok
+libplacebo-7.351.0v0->7.351.0v0: ok
+libwnck3-43.3->43.3: ok
+libxfce4windowing-4.20.7->4.20.7: ok
+Direct dependencies for mousepad-0.7.0->0.7.0 resolve to gtk4-update-icon-cache-4.22.5 libxfce4ui-4.20.2p0 desktop-file-utils-0.28p0 gtksourceview4-4.8.4p2 gspell-1.14.5
+Full dependency tree is gtksourceview4-4.8.4p2 glib2-2.88.4 libxfce4util-4.20.1 adwaita-icon-theme-50.0 jpeg-3.2.2v0 libxkbcommon-1.13.2 gdk-pixbuf-2.44.8 lzo2-2.10p2 lz4-1.10.0 libiconv-1.19 libgtop2-2.41.3p5 xz-5.8.5 at-spi2-core-2.60.6 python-3.14.11 gtk4-update-icon-cache-4.22.5 startup-notification-0.12p9 .libs-jpeg-3.2.0v0 mozilla-dicts-en-GB-1.3p1 py3-packaging-26.3 libxml-2.15.4 gtk+3-3.24.52 pcre2-10.48 epoll-shim-0.0.20240608 xfconf-4.20.0 sqlite3-3.53.2 libvoikko-4.3.3 fribidi-1.0.18 aspell-0.60.8.2 pango-1.58.2 dav1d-1.5.4 dconf-0.40.0p2 gspell-1.14.5 desktop-file-utils-0.28p0 shared-mime-info-2.5.1 dbus-1.16.2p1v0 enchant2-2.8.21 glew-2.3.1 hunspell-1.7.3 gettext-runtime-1.0 wayland-1.26.0 png-1.6.59 cairo-1.18.6 adwaita-icon-theme-legacy-46.2p0 libxfce4ui-4.20.2p0 tiff-4.7.2 graphite2-1.3.15 librsvg-2.63.2v0 hicolor-icon-theme-0.18 zstd-1.5.7p1 glfw-3.4p2 bzip2-1.0.8p0 libffi-3.8.0 lerc-4.2.0 harfbuzz-14.5.1 icu4c-78.3v0
+mpv-0.41.0p1->0.41.0p1: ok
+openjp2-2.5.4->2.5.4p0: ok
+parole-4.20.0->4.20.0: ok
+poppler-26.09.0->26.09.0: ok
+qtbase-5.15.19pl0p0->5.15.19pl0p0: ok
+qtsvg-5.15.19pl0->5.15.19pl0: ok
+qtx11extras-5.15.19pl0->5.15.19pl0: ok
+ristretto-0.14.0->0.14.0: ok
+sdl-image-1.2.12p5->1.2.12p5: ok
+thunar-4.20.10:xfce4-panel-4.20.8->4.20.8: ok
+thunar-4.20.10->4.20.10: ok
+tumbler-4.20.2->4.20.2: ok
+vlc-3.0.24->3.0.24: ok
+vte3-0.84.1->0.84.1: ok
+xfce-4.20.0p0:xfce4-settings-4.20.5->4.20.5: ok
+xfce-4.20.0p0:xfce4-taskmanager-1.6.0->1.6.0: ok
+xfce-4.20.0p0:xfce4-terminal-1.2.0->1.2.0: ok
+xfce-4.20.0p0:xfdesktop-4.20.2->4.20.2: ok
+xfce-4.20.0p0:xfwm4-4.20.0p2->4.20.0p2: ok
+xfce-4.20.0p0:xfwm4-themes-4.10.0p0->4.10.0p0: ok
+xfce-4.20.0p0:xfce4-appfinder-4.20.0p0->4.20.0p0: ok
+xfce-4.20.0p0:xfce4-mixer-4.20.0p0->4.20.0p0: ok
+xfce-4.20.0p0:xfce4-notifyd-0.9.7p0->0.9.7p0: ok
+xfce-4.20.0p0:xfce4-screensaver-4.20.2p0->4.20.2p0: ok
+xfce-4.20.0p0:xfce4-session-4.20.4->4.20.4: ok
+xfce-4.20.0p0->4.20.0p0: ok
+xfce4-power-manager-4.20.1->4.20.1: ok
+xfce4-xkb-0.9.0p0->0.9.0p0: ok
+Couldn't find updates for glib2-networking-2.80.1p0 gtk+3-3.24.52 gtk+4-4.22.5 gvfs-1.60.3 mousepad-0.7.0
+Couldn't install glib2-networking-2.90.1 gtk+3-3.24.52 gtk+4-4.22.5 gvfs-1.60.3 mousepad-0.7.0
+/dev/sd0h on /usr/local: 1091764 bytes (highwater 360467052 bytes)
