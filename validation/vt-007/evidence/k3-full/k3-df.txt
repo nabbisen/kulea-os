@@ -1,0 +1,2 @@
+Filesystem  1K-blocks      Used     Avail Capacity  Mounted on
+/dev/sd0h     4894334   4893324   -243706   106%    /usr/local

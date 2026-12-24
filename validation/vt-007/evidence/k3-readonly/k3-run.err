@@ -1,0 +1,4 @@
+Error: /dev/sd0h on /usr/local is read-only (/usr/local/libdata/perl5/site_perl/OpenBSD/Quirks.pm)
+Error: /dev/sd0h on /usr/local is read-only (/usr/local/libdata/perl5/site_perl/OpenBSD/Quirks.pm)
+Error: /dev/sd0h on /usr/local is read-only (/usr/local/bin/lzmadec)
+Error: ... more files for /dev/sd0h on /usr/local

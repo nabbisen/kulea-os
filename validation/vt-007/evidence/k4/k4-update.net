@@ -1,0 +1,9 @@
+43622	GET /pub/OpenBSD/8.0/packages-stable/amd64/
+11131	GET /pub/OpenBSD/8.0/packages-stable/amd64/quirks-7.228.tgz
+825206	GET /pub/OpenBSD/8.0/packages/amd64/
+329960	GET /pub/OpenBSD/8.0/packages/amd64/updatedb-0p0.tgz
+146153	GET /pub/OpenBSD/8.0/packages-stable/amd64/vnstat-2.14v0.tgz
+259490	GET /pub/OpenBSD/8.0/packages-stable/amd64/ngircd-29.tgz
+64	GET /pub/OpenBSD/8.0/packages-stable/amd64/ngircd-29-ident.tgz
+259490	GET /pub/OpenBSD/8.0/packages-stable/amd64/ngircd-29.tgz
+sum: 1875116 bytes in 8 connections

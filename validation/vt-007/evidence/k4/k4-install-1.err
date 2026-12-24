@@ -1,0 +1,2 @@
+useradd: Warning: home directory `/var/db/vnstat' doesn't exist, and -m was not specified
+useradd: Warning: home directory `/var/ngircd' doesn't exist, and -m was not specified

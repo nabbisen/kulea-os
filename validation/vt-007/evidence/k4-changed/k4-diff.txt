@@ -1,0 +1,8 @@
+--- diff of /etc/ngircd/ngircd.conf against the file before the update
+--- diff of /etc/vnstat.conf against the file before the update
+--- files of the two configurations
+-rw-r--r--  1 root  wheel  6600 Dec 24 02:25 /etc/vnstat.conf
+
+/etc/ngircd/:
+total 4
+-rw-r--r--  1 root  _ngircd  49 Dec 24 02:25 ngircd.conf

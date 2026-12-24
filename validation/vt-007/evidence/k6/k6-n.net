@@ -1,0 +1,4 @@
+43622	GET /pub/OpenBSD/8.0/packages-stable/amd64/
+11131	GET /pub/OpenBSD/8.0/packages-stable/amd64/quirks-7.228.tgz
+146153	GET /pub/OpenBSD/8.0/packages-stable/amd64/vnstat-2.14v0.tgz
+sum: 200906 bytes in 3 connections

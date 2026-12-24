@@ -1,0 +1,22 @@
+quirks-7.228 signed on 2026-12-20T21:51:59Z
+/dev/sd0h on /usr/local: 27747 bytes (missing 487467 blocks)
+/dev/sd0h on /usr/local: 2299551 bytes (missing 491904 blocks)
+/dev/sd0h on /usr/local: 8738532 bytes (missing 504480 blocks)
+/dev/sd0h on /usr/local: 98010501 bytes (missing 678839 blocks)
+/dev/sd0h on /usr/local: 17196446 bytes (missing 520999 blocks)
+/dev/sd0h on /usr/local: 16348033 bytes (missing 519342 blocks)
+/dev/sd0h on /usr/local: 167089 bytes (missing 487739 blocks)
+/dev/sd0h on /usr/local: 7134392 bytes (missing 501347 blocks)
+/dev/sd0h on /usr/local: 970344 bytes (missing 489308 blocks)
+/dev/sd0h on /usr/local: 919268 bytes (missing 489208 blocks)
+/dev/sd0h on /usr/local: 4940198 bytes (missing 497061 blocks)
+/dev/sd0h on /usr/local: 16084988 bytes (missing 518828 blocks)
+/dev/sd0h on /usr/local: 7560548 bytes (missing 502179 blocks)
+/dev/sd0h on /usr/local: 358878935 bytes (missing 1188348 blocks)
+/dev/sd0h on /usr/local: 10249316 bytes (missing 507431 blocks)
+/dev/sd0h on /usr/local: 642070 bytes (missing 488667 blocks)
+/dev/sd0h on /usr/local: 10308840 bytes (missing 507547 blocks)
+/dev/sd0h on /usr/local: 3194910 bytes (missing 493653 blocks)
+/dev/sd0h on /usr/local: 3070778 bytes (missing 493410 blocks)
+Couldn't find updates for brotli-1.2.0 cups-libs-2.4.19p0 curl-8.22.0 firefox-esr-153.4.0 fribidi-1.0.17 glib2-2.88.3p1 glib2-networking-2.80.1p0 harfbuzz-14.5.0 jpeg-3.2.0v0 libarchive-3.8.9 libgsf-1.14.59 libunbound-1.26.1 nss-3.130 openjp2-2.5.4 polkit-127p0 python-3.14.7p0 quirks-7.227 xz-5.8.4 zstd-1.5.7p0
+Couldn't install brotli-1.2.1 cups-libs-2.4.21 curl-8.24.0 firefox-esr-153.9.0 fribidi-1.0.18 glib2-2.88.4 glib2-networking-2.90.1 harfbuzz-14.5.1 jpeg-3.2.2v0 libarchive-3.8.11 libgsf-1.14.60 libunbound-1.26.3 nss-3.130p0 openjp2-2.5.4p0 polkit-128 python-3.14.11 quirks-7.228 xz-5.8.5 zstd-1.5.7p1

@@ -1,0 +1,11 @@
+== ngircd-27
+@sample /etc/ngircd/
+@sample /var/ngircd/
+== vnstat-2.13v0
+@sha G/6P738L0q+wvmCbACEhJDOR0nkyMTt4VXXjrPK7KiM=
+@sample /var/log/vnstat/
+@sample /var/db/vnstat/
+@sha xkaehaJILAnzX/ktqqRA/OzNwSu0M3lkhoTO9DU6/00=
+@sample /etc/vnstat.conf
+-rw-r--r--  1 root  wheel  6551 Dec 24 02:25 /etc/vnstat.conf
+SHA256 (/etc/vnstat.conf) = c6469e85a2482c09f35ff92daaa440fceccdc12bb43379648684cef4353aff4d

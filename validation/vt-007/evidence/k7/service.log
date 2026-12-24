@@ -1,0 +1,8 @@
+2026-12-24T00:22:37Z 404 GET /vt-007-mark/k7-install-begin HTTP/1.1
+2026-12-24T00:22:37Z 200 GET /pub/OpenBSD/8.0/packages-stable/amd64/ HTTP/1.1
+2026-12-24T00:22:37Z 200 GET /pub/OpenBSD/8.0/packages-stable/amd64/quirks-7.228.tgz HTTP/1.1
+2026-12-24T00:22:37Z 200 GET /pub/OpenBSD/8.0/packages-stable/amd64/portslist-7.55.tgz HTTP/1.1
+2026-12-24T00:22:37Z 404 GET /vt-007-mark/k7-install-end HTTP/1.1
+2026-12-24T00:22:40Z 404 GET /vt-007-mark/k7-size-begin HTTP/1.1
+2026-12-24T00:22:40Z 404 GET /vt-007-mark/k7-size-end HTTP/1.1
+2026-12-24T00:22:40Z 200 GET /pub/OpenBSD/8.0/packages/amd64/index.txt HTTP/1.1

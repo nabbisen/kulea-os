@@ -1,0 +1,4 @@
+43622	GET /pub/OpenBSD/8.0/packages-stable/amd64/
+11131	GET /pub/OpenBSD/8.0/packages-stable/amd64/quirks-7.228.tgz
+685838	GET /pub/OpenBSD/8.0/packages-stable/amd64/portslist-7.55.tgz
+sum: 740591 bytes in 3 connections

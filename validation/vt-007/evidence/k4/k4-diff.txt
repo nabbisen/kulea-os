@@ -1,0 +1,24 @@
+--- diff of /etc/ngircd/ngircd.conf against the file before the update
+--- diff of /etc/vnstat.conf against the file before the update
+1c1
+< # vnStat 2.13 configuration file
+---
+> # vnStat 2.14 configuration file
+139a140,142
+> # visibility of note about MonthRotate in outputs showing monthly data
+> # (0 = never, 1 = when MonthRotate != 1, 2 = always)
+> ;MonthRotateVisible 1
+212a216,222
+> ;CommonWidth 0
+> ;FontFile ""
+> ;FontSize 12
+> ;FontScaleHeader 130
+> ;FontScaleTitle 130
+> ;FontScaleAxis 85
+> ;FontScaleTimestamp 85
+--- files of the two configurations
+-rw-r--r--  1 root  wheel  6820 Dec 24 02:23 /etc/vnstat.conf
+
+/etc/ngircd/:
+total 4
+-rw-r--r--  1 root  _ngircd  49 Dec 24 02:22 ngircd.conf

@@ -1,0 +1,46 @@
+10c10
+< brotli-1.2.0
+---
+> brotli-1.2.1
+15c15
+< cups-libs-2.4.19p0
+---
+> cups-libs-2.4.21
+32c32
+< fribidi-1.0.17
+---
+> fribidi-1.0.18
+40c40
+< glib2-2.88.3p1
+---
+> glib2-2.88.4
+65c65
+< harfbuzz-14.5.0
+---
+> harfbuzz-14.5.1
+70c70
+< jpeg-3.2.0v0
+---
+> jpeg-3.2.2v0
+164a165
+> partial-curl-8.24.0
+168c169
+< polkit-127p0
+---
+> polkit-128
+184c185
+< python-3.14.7p0
+---
+> python-3.14.11
+188c189
+< quirks-7.227
+---
+> quirks-7.228
+235c236
+< xz-5.8.4
+---
+> xz-5.8.5
+237c238
+< zstd-1.5.7p0
+---
+> zstd-1.5.7p1

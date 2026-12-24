@@ -1,0 +1,1 @@
+Paths that differ between the measurements k6-a (91530 objects) and k6-b (91530 objects): 0

@@ -1,0 +1,4 @@
+Error: /dev/sd0h on /usr/local is not large enough (/usr/local/libdata/perl5/site_perl/OpenBSD/Quirks.pm)
+Error: /dev/sd0h on /usr/local is not large enough (/usr/local/bin/lzmadec)
+Error: /dev/sd0h on /usr/local is not large enough (/usr/local/bin/lzmainfo)
+Error: ... more files do not fit on /dev/sd0h on /usr/local

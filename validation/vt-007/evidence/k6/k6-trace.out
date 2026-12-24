@@ -1,0 +1,7 @@
+quirks-7.228 signed on 2026-12-20T21:51:59Z
+quirks-7.227->7.228: ok
+vnstat-2.14v0: ok
+The following new rcscripts were installed: /etc/rc.d/vnstatd
+See rcctl(8) for details.
+New and changed readme(s):
+	/usr/local/share/doc/pkg-readmes/vnstat

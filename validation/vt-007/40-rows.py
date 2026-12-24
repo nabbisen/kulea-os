@@ -41,12 +41,24 @@ def p3(fault):
     return dict(guest="vt007-s", job="p3", limit=3600, param=f"FAULT={fault}\n")
 
 
+def b3(fault):
+    return dict(guest="vt007-p", job="b3", limit=2400, param=f"FAULT={fault}\n", files=["standin.sh"])
+
+
+def k3(fault):
+    return dict(guest="vt007-d", job="k3", limit=3600, param=f"FAULT={fault}\n")
+
+
 # run: guest, job, limit in seconds, and optionally the parameters of the job
 # (param), "persist" (the new state is recorded), "console" (the key of the
-# text console; None when the display shows it already)
+# text console; None when the display shows it already), "signin" (tester
+# signs in to the desktop when the job asks) and "files" (further files of the
+# job)
 RUNS = {
     "p1": dict(guest="vt007-s", job="p1", limit=2400, console=None),
     "p2": dict(guest="vt007-p", job="p2", limit=3600, persist=True),
+    # P-2 and K-2 again, with their traffic, in runs that change no guest
+    "p2-again": dict(guest="vt007-s", job="p2", limit=3600),
     "p2t": dict(guest="vt007-s", job="p2t", limit=3600, console=None),
     "p3-unreach": p3("unreach"),
     "p3-badlist": p3("badlist"),
@@ -55,7 +67,15 @@ RUNS = {
     "p3-full": p3("full"),
     "p3-readonly": p3("readonly"),
     "p4": dict(guest="vt007-p", job="p4", limit=2400, console=None),
-    "d0": dict(guest="vt007-d", job="d0", limit=5400),
+    "b2-daemon": dict(guest="vt007-p", job="b2", limit=2400, param="PART=daemon\n", files=["standin.sh"]),
+    "b2-console": dict(guest="vt007-p", job="b2", limit=2400, console=None, param="PART=console\n",
+                       files=["standin.sh"]),
+    "b3-unreach": b3("unreach"),
+    "b3-untrusted": b3("untrusted"),
+    "b3-badlist": b3("badlist"),
+    "b3-badarch": b3("badarch"),
+    "b3-rootfull": b3("rootfull"),
+    "b4": dict(guest="vt007-p", job="b4", limit=2400, files=["standin.sh"]),
     "f1": dict(guest="vt007-s", job="f1", limit=2400, console=None, param="DRIVER=without\n"),
     "f1-driver": dict(guest="vt007-s", job="f1", limit=2400, console=None, param="DRIVER=with\n",
                       options=["nested"]),
@@ -63,7 +83,36 @@ RUNS = {
     "f3": dict(guest="vt007-s", job="f3", limit=3600, options=["nested"]),
     "m0-dm": dict(guest="vt007-dm", job="m0", limit=3600, persist=True, param="REVERT=yes\n"),
     "m0-dn": dict(guest="vt007-dn", job="m0", limit=3600, persist=True, param="REVERT=no\n"),
+    "m-updates": dict(guest="vt007-dm", job="m", limit=3600, console="f2", param="STATE=updates\n",
+                      files=["standin.sh"]),
+    "m-none": dict(guest="vt007-dn", job="m", limit=3600, console="f2", param="STATE=none\n",
+                   files=["standin.sh"]),
+    "k1-present": dict(guest="vt007-d", job="k1", limit=2400, console="f2"),
+    "k1-none": dict(guest="vt007-du", job="k1", limit=2400, console="f2"),
+    "k2-again": dict(guest="vt007-d", job="k2", limit=2400),
+    "k2": dict(guest="vt007-du", job="k2", limit=2400, persist=True),
+    "k2p-daemon": dict(guest="vt007-d", job="k2p", limit=2400, param="PART=daemon\n"),
+    "k2p-console": dict(guest="vt007-d", job="k2p", limit=2400, console="f2", param="PART=console\n"),
+    "k3-unreach": k3("unreach"),
+    "k3-badpkg": k3("badpkg"),
+    "k3-short": k3("short"),
+    "k3-missingdep": k3("missingdep"),
+    "k3-full": k3("full"),
+    "k3-readonly": k3("readonly"),
+    "libs-d": dict(guest="vt007-d", job="libs", limit=1200),
+    "libs-du": dict(guest="vt007-du", job="libs", limit=1200),
+    "k4": dict(guest="vt007-d", job="k4", limit=2400, param="CASE=unchanged\n"),
+    "k4-changed": dict(guest="vt007-d", job="k4", limit=2400, param="CASE=changed\n"),
+    "k5": dict(guest="vt007-d", job="k5", limit=2400, signin=True, files=["t-k5.sh", "restart.pl"]),
+    "k6": dict(guest="vt007-d", job="k6", limit=2400),
+    "k7": dict(guest="vt007-d", job="k7", limit=2400),
 }
+
+
+def signin(context):
+    """tester signs in on the login window of xenodm."""
+    context.guest.wait_still(10, 300, "login window of xenodm")
+    context.sign_in()
 
 
 def done(run):
@@ -79,12 +128,23 @@ def note(run, directory, good):
         f.write(f"{run}\t{directory}\t{'good' if good else 'not good'}\n")
 
 
+def shell_errors(directory):
+    """Lines that the shell of the guest wrote about the job itself: an
+    undefined function or a failed redirection does not end a job."""
+    path = os.path.join(directory, "serial.log")
+    with open(path, "rb") as f:
+        return [line.decode("ascii", "replace").strip() for line in f
+                if line.startswith(b"/tmp/job.")]
+
+
 def carry_out(name):
     spec = RUNS[name]
     guests = guest_module()
     guest = spec["guest"]
     persist = spec.get("persist", False)
     actions = {"missing-*": common.missing}
+    if spec.get("signin"):
+        actions["signin"] = signin
     if "console" in spec:
         actions["console-*"] = common.console("root", common.ROOT_PASSWORD, spec["console"])
     extra = []
@@ -94,6 +154,7 @@ def carry_out(name):
         with open(path, "w", encoding="ascii") as f:
             f.write(spec["param"])
         extra = [("param", common.read(path))]
+    extra += [(f, common.read(os.path.join(HERE, f))) for f in spec.get("files", [])]
     holder = {}
 
     def run():
@@ -101,7 +162,11 @@ def carry_out(name):
         result = common.run_job(guest, name, spec["job"], actions=actions, limit=spec["limit"],
                                 options=options, extra=extra)
         holder["result"] = result
-        return result is not None and result.status == 0 and not result.problems
+        errors = shell_errors(result.run) if result else []
+        for line in errors:
+            print(f"error of the job's shell: {line}")
+        return (result is not None and result.status == 0 and not result.problems
+                and not errors)
 
     if persist:
         good = guests.persist(guest, run) == 0

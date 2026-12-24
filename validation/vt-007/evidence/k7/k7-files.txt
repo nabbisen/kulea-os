@@ -1,0 +1,2 @@
+-rw-r--r--  1 root  bin  4223376 Dec 20 00:11 /usr/local/share/ports-INDEX
+-rw-r--r--  1 root  bin   245258 Dec 20 00:11 /usr/local/share/sqlports.list

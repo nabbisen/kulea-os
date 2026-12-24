@@ -1,0 +1,3 @@
+@name python-3.14.11
+@signer openbsd-80-pkg
+@digital-signature signify2:2026-12-20T21:51:59Z:external

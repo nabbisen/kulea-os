@@ -196,9 +196,10 @@ cmd_evidence() {
 			line "8.0/packages-stable/$ARCH/$(basename "$f")" "$f" "agrees with the signed list (package key)"
 		done
 		line "8.0/packages-stable/$ARCH/SHA256.sig" "$STABLE/SHA256.sig" "signature verified (package key)"
-		p=$(sed -n 's/^release package\t\([^\t]*\)\t.*/\1/p' "$EVID/inputs-list.txt")
-		(cd "$PKGS" && signify -C -q -p "$pkey_abs" -x SHA256.sig "$p") || die "$p does not verify"
-		line "8.0/packages/$ARCH/$p" "$PKGS/$p" "agrees with the signed list (package key)"
+		for p in $(sed -n 's/^release package\t\([^\t]*\)\t.*/\1/p' "$EVID/inputs-list.txt" "$EVID/inputs-list-k4.txt"); do
+			(cd "$PKGS" && signify -C -q -p "$pkey_abs" -x SHA256.sig "$p") || die "$p does not verify"
+			line "8.0/packages/$ARCH/$p" "$PKGS/$p" "agrees with the signed list (package key)"
+		done
 		line "8.0/packages/$ARCH/index.txt" "$PKGS/index.txt" "not signed; used for row K-7 only"
 		(cd "$DBDIR" && signify -C -q -p "$bkey_abs" -x 80/SHA256.sig dbupdates.tgz) ||
 			die "dbupdates.tgz does not verify"

@@ -1,0 +1,2 @@
+Ustar [http://10.0.2.100/vt-007/pkg-badpkg/8.0/packages-stable/amd64/curl-8.24.0.tgz][lib/libcurl.a]: Premature end of archive
+pkg_add: Installation of curl-8.24.0 failed, partial installation recorded as partial-curl-8.24.0

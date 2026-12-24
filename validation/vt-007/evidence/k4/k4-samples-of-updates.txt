@@ -1,0 +1,35 @@
+brotli-1.2.0: 0 @sample lines
+cups-libs-2.4.19p0: 1 @sample lines
+@sample /etc/cups/
+curl-8.22.0: 0 @sample lines
+firefox-esr-153.4.0: 13 @sample lines
+@sample /etc/firefox-esr/
+@sample /etc/firefox-esr/pledge.content
+@sample /etc/firefox-esr/pledge.gpu
+@sample /etc/firefox-esr/pledge.main
+@sample /etc/firefox-esr/pledge.rdd
+@sample /etc/firefox-esr/pledge.socket
+@sample /etc/firefox-esr/pledge.utility
+@sample /etc/firefox-esr/unveil.content
+@sample /etc/firefox-esr/unveil.gpu
+@sample /etc/firefox-esr/unveil.main
+@sample /etc/firefox-esr/unveil.rdd
+@sample /etc/firefox-esr/unveil.socket
+@sample /etc/firefox-esr/unveil.utility
+fribidi-1.0.17: 0 @sample lines
+glib2-2.88.3p1: 0 @sample lines
+glib2-networking-2.80.1p0: 0 @sample lines
+harfbuzz-14.5.0: 0 @sample lines
+jpeg-3.2.0v0: 0 @sample lines
+libarchive-3.8.9: 0 @sample lines
+libgsf-1.14.59: 0 @sample lines
+libunbound-1.26.1: 0 @sample lines
+nss-3.130: 0 @sample lines
+openjp2-2.5.4: 0 @sample lines
+polkit-127p0: 2 @sample lines
+@sample /etc/polkit-1/
+@sample /etc/polkit-1/rules.d/
+python-3.14.7p0: 0 @sample lines
+quirks-7.228: 0 @sample lines
+xz-5.8.4: 0 @sample lines
+zstd-1.5.7p0: 0 @sample lines

@@ -1,0 +1,43 @@
+updated packages: 19
+pid	comm	named by the rule, direct dependents (updated package)	named with dependents of dependents	loads files of (ldd)
+39861	xfce4-session	fribidi-1.0.18 glib2-2.88.4 harfbuzz-14.5.1 jpeg-3.2.2v0 polkit-128	fribidi-1.0.18 glib2-2.88.4 harfbuzz-14.5.1 jpeg-3.2.2v0 polkit-128 python-3.14.11 xz-5.8.5 zstd-1.5.7p1	fribidi-1.0.18 glib2-2.88.4 harfbuzz-14.5.1 jpeg-3.2.2v0 polkit-128
+43333	dbus-launch	-	-	-
+47091	dbus-daemon	-	-	-
+15294	at-spi-bus-launcher	glib2-2.88.4	glib2-2.88.4 python-3.14.11 xz-5.8.5 zstd-1.5.7p1	glib2-2.88.4
+40560	dbus-daemon	-	-	-
+92242	xfconfd	glib2-2.88.4	glib2-2.88.4 python-3.14.11 xz-5.8.5 zstd-1.5.7p1	glib2-2.88.4
+27765	at-spi2-registryd	glib2-2.88.4	glib2-2.88.4 python-3.14.11 xz-5.8.5 zstd-1.5.7p1	glib2-2.88.4
+76616	ssh-agent	-	-	-
+36855	gpg-agent	-	brotli-1.2.1 glib2-2.88.4 libunbound-1.26.3 python-3.14.11 xz-5.8.5 zstd-1.5.7p1	-
+6358	xfwm4	fribidi-1.0.18 glib2-2.88.4 harfbuzz-14.5.1 jpeg-3.2.2v0	fribidi-1.0.18 glib2-2.88.4 harfbuzz-14.5.1 jpeg-3.2.2v0 python-3.14.11 xz-5.8.5 zstd-1.5.7p1	fribidi-1.0.18 glib2-2.88.4 harfbuzz-14.5.1 jpeg-3.2.2v0
+63618	gvfsd	glib2-2.88.4 libarchive-3.8.11	brotli-1.2.1 cups-libs-2.4.21 curl-8.24.0 fribidi-1.0.18 glib2-2.88.4 glib2-networking-2.90.1 harfbuzz-14.5.1 jpeg-3.2.2v0 libarchive-3.8.11 libunbound-1.26.3 python-3.14.11 xz-5.8.5 zstd-1.5.7p1	glib2-2.88.4
+45136	xfsettingsd	fribidi-1.0.18 glib2-2.88.4 harfbuzz-14.5.1 jpeg-3.2.2v0	fribidi-1.0.18 glib2-2.88.4 harfbuzz-14.5.1 jpeg-3.2.2v0 python-3.14.11 xz-5.8.5 zstd-1.5.7p1	fribidi-1.0.18 glib2-2.88.4 harfbuzz-14.5.1 jpeg-3.2.2v0
+92981	dconf-service	glib2-2.88.4	glib2-2.88.4 python-3.14.11 xz-5.8.5 zstd-1.5.7p1	glib2-2.88.4
+73634	xfce4-panel	fribidi-1.0.18 glib2-2.88.4 harfbuzz-14.5.1 jpeg-3.2.2v0	fribidi-1.0.18 glib2-2.88.4 harfbuzz-14.5.1 jpeg-3.2.2v0 python-3.14.11 xz-5.8.5 zstd-1.5.7p1	fribidi-1.0.18 glib2-2.88.4 harfbuzz-14.5.1 jpeg-3.2.2v0
+52938	thunar	fribidi-1.0.18 glib2-2.88.4 harfbuzz-14.5.1 jpeg-3.2.2v0	brotli-1.2.1 cups-libs-2.4.21 curl-8.24.0 fribidi-1.0.18 glib2-2.88.4 glib2-networking-2.90.1 harfbuzz-14.5.1 jpeg-3.2.2v0 libarchive-3.8.11 libunbound-1.26.3 python-3.14.11 xz-5.8.5 zstd-1.5.7p1	fribidi-1.0.18 glib2-2.88.4 harfbuzz-14.5.1 jpeg-3.2.2v0
+89862	xfdesktop	fribidi-1.0.18 glib2-2.88.4 harfbuzz-14.5.1 jpeg-3.2.2v0	brotli-1.2.1 cups-libs-2.4.21 curl-8.24.0 fribidi-1.0.18 glib2-2.88.4 glib2-networking-2.90.1 harfbuzz-14.5.1 jpeg-3.2.2v0 libarchive-3.8.11 libunbound-1.26.3 python-3.14.11 xz-5.8.5 zstd-1.5.7p1	fribidi-1.0.18 glib2-2.88.4 harfbuzz-14.5.1 jpeg-3.2.2v0
+17241	sh	-	-	-
+35951	xidle	-	-	-
+60376	xfce4-screensaver	glib2-2.88.4 python-3.14.11	fribidi-1.0.18 glib2-2.88.4 harfbuzz-14.5.1 jpeg-3.2.2v0 python-3.14.11 xz-5.8.5 zstd-1.5.7p1	fribidi-1.0.18 glib2-2.88.4 harfbuzz-14.5.1 jpeg-3.2.2v0
+19501	xfce4-power-manager	fribidi-1.0.18 glib2-2.88.4 harfbuzz-14.5.1 jpeg-3.2.2v0 polkit-128	fribidi-1.0.18 glib2-2.88.4 harfbuzz-14.5.1 jpeg-3.2.2v0 polkit-128 python-3.14.11 xz-5.8.5 zstd-1.5.7p1	fribidi-1.0.18 glib2-2.88.4 harfbuzz-14.5.1 jpeg-3.2.2v0 polkit-128
+186	xfce4-notifyd	fribidi-1.0.18 glib2-2.88.4 harfbuzz-14.5.1 jpeg-3.2.2v0	fribidi-1.0.18 glib2-2.88.4 harfbuzz-14.5.1 jpeg-3.2.2v0 python-3.14.11 xz-5.8.5 zstd-1.5.7p1	fribidi-1.0.18 glib2-2.88.4 harfbuzz-14.5.1 jpeg-3.2.2v0
+80984	tumblerd	curl-8.24.0 fribidi-1.0.18 glib2-2.88.4 harfbuzz-14.5.1 jpeg-3.2.2v0 libgsf-1.14.60 openjp2-2.5.4p0 xz-5.8.5 zstd-1.5.7p1	curl-8.24.0 fribidi-1.0.18 glib2-2.88.4 harfbuzz-14.5.1 jpeg-3.2.2v0 libgsf-1.14.60 openjp2-2.5.4p0 python-3.14.11 xz-5.8.5 zstd-1.5.7p1	glib2-2.88.4 jpeg-3.2.2v0
+89517	gvfsd-metadata	glib2-2.88.4 libarchive-3.8.11	brotli-1.2.1 cups-libs-2.4.21 curl-8.24.0 fribidi-1.0.18 glib2-2.88.4 glib2-networking-2.90.1 harfbuzz-14.5.1 jpeg-3.2.2v0 libarchive-3.8.11 libunbound-1.26.3 python-3.14.11 xz-5.8.5 zstd-1.5.7p1	glib2-2.88.4
+18560	gvfsd-trash	glib2-2.88.4 libarchive-3.8.11	brotli-1.2.1 cups-libs-2.4.21 curl-8.24.0 fribidi-1.0.18 glib2-2.88.4 glib2-networking-2.90.1 harfbuzz-14.5.1 jpeg-3.2.2v0 libarchive-3.8.11 libunbound-1.26.3 python-3.14.11 xz-5.8.5 zstd-1.5.7p1	glib2-2.88.4
+94336	wrapper-2.0	fribidi-1.0.18 glib2-2.88.4 harfbuzz-14.5.1 jpeg-3.2.2v0	fribidi-1.0.18 glib2-2.88.4 harfbuzz-14.5.1 jpeg-3.2.2v0 python-3.14.11 xz-5.8.5 zstd-1.5.7p1	fribidi-1.0.18 glib2-2.88.4 harfbuzz-14.5.1 jpeg-3.2.2v0
+34676	wrapper-2.0	fribidi-1.0.18 glib2-2.88.4 harfbuzz-14.5.1 jpeg-3.2.2v0	fribidi-1.0.18 glib2-2.88.4 harfbuzz-14.5.1 jpeg-3.2.2v0 python-3.14.11 xz-5.8.5 zstd-1.5.7p1	fribidi-1.0.18 glib2-2.88.4 harfbuzz-14.5.1 jpeg-3.2.2v0
+31533	sh	-	-	-
+75958	firefox-esr	firefox-esr-153.9.0 glib2-2.88.4 harfbuzz-14.5.1 nss-3.130p0	firefox-esr-153.9.0 fribidi-1.0.18 glib2-2.88.4 harfbuzz-14.5.1 jpeg-3.2.2v0 nss-3.130p0 python-3.14.11 xz-5.8.5 zstd-1.5.7p1	firefox-esr-153.9.0
+92434	mousepad	glib2-2.88.4	fribidi-1.0.18 glib2-2.88.4 harfbuzz-14.5.1 jpeg-3.2.2v0 python-3.14.11 xz-5.8.5 zstd-1.5.7p1	fribidi-1.0.18 glib2-2.88.4 harfbuzz-14.5.1 jpeg-3.2.2v0
+35686	python3.14	python-3.14.11 xz-5.8.5 zstd-1.5.7p1	python-3.14.11 xz-5.8.5 zstd-1.5.7p1	python-3.14.11
+95837	firefox-esr	firefox-esr-153.9.0 glib2-2.88.4 harfbuzz-14.5.1 nss-3.130p0	firefox-esr-153.9.0 fribidi-1.0.18 glib2-2.88.4 harfbuzz-14.5.1 jpeg-3.2.2v0 nss-3.130p0 python-3.14.11 xz-5.8.5 zstd-1.5.7p1	firefox-esr-153.9.0
+16290	firefox-esr	firefox-esr-153.9.0 glib2-2.88.4 harfbuzz-14.5.1 nss-3.130p0	firefox-esr-153.9.0 fribidi-1.0.18 glib2-2.88.4 harfbuzz-14.5.1 jpeg-3.2.2v0 nss-3.130p0 python-3.14.11 xz-5.8.5 zstd-1.5.7p1	firefox-esr-153.9.0
+68020	firefox-esr	firefox-esr-153.9.0 glib2-2.88.4 harfbuzz-14.5.1 nss-3.130p0	firefox-esr-153.9.0 fribidi-1.0.18 glib2-2.88.4 harfbuzz-14.5.1 jpeg-3.2.2v0 nss-3.130p0 python-3.14.11 xz-5.8.5 zstd-1.5.7p1	firefox-esr-153.9.0
+17641	firefox-esr	firefox-esr-153.9.0 glib2-2.88.4 harfbuzz-14.5.1 nss-3.130p0	firefox-esr-153.9.0 fribidi-1.0.18 glib2-2.88.4 harfbuzz-14.5.1 jpeg-3.2.2v0 nss-3.130p0 python-3.14.11 xz-5.8.5 zstd-1.5.7p1	firefox-esr-153.9.0
+20972	firefox-esr	firefox-esr-153.9.0 glib2-2.88.4 harfbuzz-14.5.1 nss-3.130p0	firefox-esr-153.9.0 fribidi-1.0.18 glib2-2.88.4 harfbuzz-14.5.1 jpeg-3.2.2v0 nss-3.130p0 python-3.14.11 xz-5.8.5 zstd-1.5.7p1	firefox-esr-153.9.0
+68123	firefox-esr	firefox-esr-153.9.0 glib2-2.88.4 harfbuzz-14.5.1 nss-3.130p0	firefox-esr-153.9.0 fribidi-1.0.18 glib2-2.88.4 harfbuzz-14.5.1 jpeg-3.2.2v0 nss-3.130p0 python-3.14.11 xz-5.8.5 zstd-1.5.7p1	firefox-esr-153.9.0
+14303	firefox-esr	firefox-esr-153.9.0 glib2-2.88.4 harfbuzz-14.5.1 nss-3.130p0	firefox-esr-153.9.0 fribidi-1.0.18 glib2-2.88.4 harfbuzz-14.5.1 jpeg-3.2.2v0 nss-3.130p0 python-3.14.11 xz-5.8.5 zstd-1.5.7p1	firefox-esr-153.9.0
+51533	firefox-esr	firefox-esr-153.9.0 glib2-2.88.4 harfbuzz-14.5.1 nss-3.130p0	firefox-esr-153.9.0 fribidi-1.0.18 glib2-2.88.4 harfbuzz-14.5.1 jpeg-3.2.2v0 nss-3.130p0 python-3.14.11 xz-5.8.5 zstd-1.5.7p1	firefox-esr-153.9.0
+35886	firefox-esr	firefox-esr-153.9.0 glib2-2.88.4 harfbuzz-14.5.1 nss-3.130p0	firefox-esr-153.9.0 fribidi-1.0.18 glib2-2.88.4 harfbuzz-14.5.1 jpeg-3.2.2v0 nss-3.130p0 python-3.14.11 xz-5.8.5 zstd-1.5.7p1	firefox-esr-153.9.0
+46757	firefox-esr	firefox-esr-153.9.0 glib2-2.88.4 harfbuzz-14.5.1 nss-3.130p0	firefox-esr-153.9.0 fribidi-1.0.18 glib2-2.88.4 harfbuzz-14.5.1 jpeg-3.2.2v0 nss-3.130p0 python-3.14.11 xz-5.8.5 zstd-1.5.7p1	firefox-esr-153.9.0
+51480	sleep	-	-	-

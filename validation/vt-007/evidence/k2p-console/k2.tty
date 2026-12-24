@@ -1,0 +1,85 @@
+Script started on Thu Dec 24 00:42:54 2026
+quirks-7.228 signed on 2026-12-20T21:51:59Z
+quirks-7.227->7.228: ok
+adwaita-icon-theme-50.0:fribidi-1.0.17->1.0.18: ok
+adwaita-icon-theme-50.0:xz-5.8.4->5.8.5: ok
+adwaita-icon-theme-50.0:zstd-1.5.7p0->1.5.7p1: ok
+adwaita-icon-theme-50.0:python-3.14.7p0->3.14.11: ok
+adwaita-icon-theme-50.0:glib2-2.88.3p1->2.88.4: ok
+adwaita-icon-theme-50.0:harfbuzz-14.5.0->14.5.1: ok
+adwaita-icon-theme-50.0:jpeg-3.2.0v0->3.2.2v0: ok
+adwaita-icon-theme-50.0:tiff-4.7.2->4.7.2: ok
+adwaita-icon-theme-50.0:gdk-pixbuf-2.44.8->2.44.8: ok
+adwaita-icon-theme-50.0:librsvg-2.63.2v0->2.63.2v0: ok
+adwaita-icon-theme-50.0:gtk4-update-icon-cache-4.22.5->4.22.5: ok
+adwaita-icon-theme-50.0:adwaita-icon-theme-legacy-46.2p0->46.2p0: ok
+adwaita-icon-theme-50.0->50.0: ok
+brotli-1.2.0->1.2.1: ok
+consolekit2-1.2.7p0:polkit-127p0->128: ok
+cups-libs-2.4.19p0->2.4.21: ok
+curl-8.22.0->8.24.0: ok
+exo-4.20.0p0:gtk+3-3.24.52->3.24.52: ok
+exo-4.20.0p0:libxfce4ui-4.20.2p0->4.20.2p0: ok
+exo-4.20.0p0->4.20.0p0: ok
+ffmpeg-9.0.2v1:libwebp-1.6.0p2->1.6.0p2: ok
+ffmpeg-9.0.2v1:libv4l-1.24.1->1.24.1: ok
+ffmpeg-9.0.2v1->9.0.2v1: ok
+ffmpegthumbnailer-2.2.2p0->2.2.2p0: ok
+firefox-esr-153.9.0:nss-3.130->3.130p0: ok
+firefox-esr-153.4.0->153.9.0: ok
+garcon-4.20.0p0->4.20.0p0: ok
+gcr4-4.4.1:libunbound-1.26.1->1.26.3: ok
+gcr4-4.4.1:lcms2-2.18pl20260420->2.18pl20260420: ok
+gcr4-4.4.1:gst-plugins-base-1.28.7p0->1.28.7p0: ok
+gcr4-4.4.1:gst-plugins-bad-1.28.7->1.28.7: ok
+gcr4-4.4.1:gtk+4-4.22.5->4.22.5: ok
+gcr4-4.4.1->4.4.1: ok
+glib2-networking-2.80.1p0->2.90.1: ok
+greybird-3.23.4p0->3.23.4p0: ok
+gspell-1.14.5->1.14.5: ok
+gst-libav-1.28.7->1.28.7: ok
+gst-plugins-good-1.28.7->1.28.7: ok
+gtk-layer-shell-0.10.1->0.10.1: ok
+gtksourceview4-4.8.4p2->4.8.4p2: ok
+gvfs-1.60.3:libarchive-3.8.9->3.8.11: ok
+gvfs-1.60.3->1.60.3: ok
+libdbusmenu-16.04.0p5->16.04.0p5: ok
+libgsf-1.14.59->1.14.60: ok
+libnotify-0.8.8p0->0.8.8p0: ok
+libplacebo-7.351.0v0->7.351.0v0: ok
+libwnck3-43.3->43.3: ok
+libxfce4windowing-4.20.7->4.20.7: ok
+mousepad-0.7.0->0.7.0: ok
+mpv-0.41.0p1->0.41.0p1: ok
+openjp2-2.5.4->2.5.4p0: ok
+parole-4.20.0->4.20.0: ok
+poppler-26.09.0->26.09.0: ok
+qtbase-5.15.19pl0p0->5.15.19pl0p0: ok
+qtsvg-5.15.19pl0->5.15.19pl0: ok
+qtx11extras-5.15.19pl0->5.15.19pl0: ok
+ristretto-0.14.0->0.14.0: ok
+sdl-image-1.2.12p5->1.2.12p5: ok
+thunar-4.20.10:xfce4-panel-4.20.8->4.20.8: ok
+thunar-4.20.10->4.20.10: ok
+tumbler-4.20.2->4.20.2: ok
+vlc-3.0.24->3.0.24: ok
+vte3-0.84.1->0.84.1: ok
+xfce-4.20.0p0:xfce4-appfinder-4.20.0p0->4.20.0p0: ok
+xfce-4.20.0p0:xfce4-terminal-1.2.0->1.2.0: ok
+xfce-4.20.0p0:xfdesktop-4.20.2->4.20.2: ok
+xfce-4.20.0p0:xfwm4-4.20.0p2->4.20.0p2: ok
+xfce-4.20.0p0:xfwm4-themes-4.10.0p0->4.10.0p0: ok
+xfce-4.20.0p0:xfce4-mixer-4.20.0p0->4.20.0p0: ok
+xfce-4.20.0p0:xfce4-notifyd-0.9.7p0->0.9.7p0: ok
+xfce-4.20.0p0:xfce4-screensaver-4.20.2p0->4.20.2p0: ok
+xfce-4.20.0p0:xfce4-session-4.20.4->4.20.4: ok
+xfce-4.20.0p0:xfce4-settings-4.20.5->4.20.5: ok
+xfce-4.20.0p0:xfce4-taskmanager-1.6.0->1.6.0: ok
+xfce-4.20.0p0->4.20.0p0: ok
+xfce4-power-manager-4.20.1->4.20.1: ok
+xfce4-xkb-0.9.0p0->0.9.0p0: ok
+Running tags: ok
+Read shared items: ok
+Updating font cache: ok
+
+Script done on Thu Dec 24 00:43:17 2026

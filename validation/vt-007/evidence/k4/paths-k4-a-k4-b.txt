@@ -1,0 +1,48 @@
+Paths that differ between the measurements k4-a (91584 objects) and k4-b (91585 objects): 47
+changed /etc/vnstat.conf (size, sha256)
+changed /usr/local/bin/vnstat (size, sha256)
+changed /usr/local/man/man1/vnstat.1 (size, sha256)
+changed /usr/local/man/man5/ngircd.conf.5 (size, sha256)
+changed /usr/local/man/man5/vnstat.conf.5 (size, sha256)
+changed /usr/local/man/man8/ngircd.8 (size, sha256)
+changed /usr/local/man/man8/vnstatd.8 (size, sha256)
+changed /usr/local/man/mandoc.db (sha256)
+changed /usr/local/sbin/ngircd (size, sha256)
+changed /usr/local/sbin/vnstatd (size, sha256)
+changed /usr/local/share/doc/ngircd/AUTHORS.md (size, sha256)
+changed /usr/local/share/doc/ngircd/Bopm.txt (sha256)
+added   /usr/local/share/doc/ngircd/CONTRIBUTING.md
+changed /usr/local/share/doc/ngircd/ChangeLog (size, sha256)
+changed /usr/local/share/doc/ngircd/Commands.txt (size, sha256)
+changed /usr/local/share/doc/ngircd/Container.md (size, sha256)
+removed /usr/local/share/doc/ngircd/Contributing.txt
+changed /usr/local/share/doc/ngircd/HowToRelease.txt (size, sha256)
+changed /usr/local/share/doc/ngircd/INSTALL.md (size, sha256)
+changed /usr/local/share/doc/ngircd/Modes.txt (size, sha256)
+changed /usr/local/share/doc/ngircd/NEWS (size, sha256)
+changed /usr/local/share/doc/ngircd/PAM.txt (size, sha256)
+changed /usr/local/share/doc/ngircd/Protocol.txt (size, sha256)
+added   /usr/local/share/doc/ngircd/QuickStart.md
+changed /usr/local/share/doc/ngircd/README.md (size, sha256)
+changed /usr/local/share/doc/ngircd/SSL.md (size, sha256)
+changed /usr/local/share/examples/ngircd/sample-ngircd.conf (size, sha256)
+changed /usr/local/share/examples/vnstat/vnstat.conf (size, sha256)
+changed /var/db/pkg/libiconv-1.19/+REQUIRED_BY (sha256)
+removed /var/db/pkg/ngircd-27
+removed /var/db/pkg/ngircd-27/+CONTENTS
+removed /var/db/pkg/ngircd-27/+DESC
+removed /var/db/pkg/ngircd-27/+REQUIRING
+added   /var/db/pkg/ngircd-29
+added   /var/db/pkg/ngircd-29/+CONTENTS
+added   /var/db/pkg/ngircd-29/+DESC
+added   /var/db/pkg/ngircd-29/+REQUIRING
+changed /var/db/pkg/sqlite3-3.53.2/+REQUIRED_BY (sha256)
+removed /var/db/pkg/vnstat-2.13v0
+removed /var/db/pkg/vnstat-2.13v0/+CONTENTS
+removed /var/db/pkg/vnstat-2.13v0/+DESC
+removed /var/db/pkg/vnstat-2.13v0/+REQUIRING
+added   /var/db/pkg/vnstat-2.14v0
+added   /var/db/pkg/vnstat-2.14v0/+CONTENTS
+added   /var/db/pkg/vnstat-2.14v0/+DESC
+added   /var/db/pkg/vnstat-2.14v0/+REQUIRING
+changed /var/log/messages (size, sha256)

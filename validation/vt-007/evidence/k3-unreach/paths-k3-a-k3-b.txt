@@ -1,0 +1,1 @@
+Paths that differ between the measurements k3-a (91531 objects) and k3-b (91531 objects): 0

@@ -1,0 +1,12 @@
+Warning in gtk+3-3.24.52: @tag glib-compile-schemas definition not found
+Error in gtk+3-3.24.52: @tag glib-compile-schemas definition not found
+Warning in gtk+4-4.22.5: @tag glib-compile-schemas definition not found
+Error in gtk+4-4.22.5: @tag glib-compile-schemas definition not found
+Warning in glib2-networking-2.80.1p0: @tag gio-querymodules definition not found
+Error in glib2-networking-2.90.1: @tag gio-querymodules definition not found
+Warning in gvfs-1.60.3: @tag gio-querymodules definition not found
+Warning in gvfs-1.60.3: @tag glib-compile-schemas definition not found
+Error in gvfs-1.60.3: @tag gio-querymodules definition not found
+Error in gvfs-1.60.3: @tag glib-compile-schemas definition not found
+Warning in mousepad-0.7.0: @tag glib-compile-schemas definition not found
+Error in mousepad-0.7.0: @tag glib-compile-schemas definition not found

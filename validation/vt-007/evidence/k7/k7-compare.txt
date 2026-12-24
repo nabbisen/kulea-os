@@ -1,0 +1,1666 @@
+names in index.txt: 13060
+names in ports-INDEX: 12042
+equal (name and version): 11423
+only in index.txt: 1120
+only in ports-INDEX: 193
+different version: 344
+--- only in index.txt
+debug-abiword 3.0.9pre20260702
+debug-accountsservice 23.13.9p1
+debug-acpica 20251212
+debug-agar 1.7.0
+debug-agartest 1.7.0
+debug-alpine 2.26p3
+debug-apache-httpd 2.4.69
+debug-apertium 3.9.12
+debug-apertium-anaphora 1.1.1
+debug-apertium-lex-tools 0.5.0
+debug-apertium-recursive 1.2.1
+debug-apertium-separable 0.7.1
+debug-apl 1.9pl20250903p1
+debug-aqualung 2.0p1v0
+debug-aqualung-cdda 2.0p1v0
+debug-aria2 1.37.0
+debug-arping 2.29
+debug-asterisk 22.11.0 20.21.0p0
+debug-asterisk-calendar 22.11.0 20.21.0p0
+debug-asterisk-fax 20.21.0p0 22.11.0
+debug-asterisk-g729 1.4.5
+debug-asterisk-http_post 20.21.0p0 22.11.0
+debug-asterisk-kqueue 20.21.0p0 22.11.0
+debug-asterisk-ldap 20.21.0p0 22.11.0
+debug-asterisk-lua 22.11.0 20.21.0p0
+debug-asterisk-odbc 20.21.0p0 22.11.0
+debug-asterisk-pgsql 20.21.0p0 22.11.0
+debug-asterisk-snmp 20.21.0p0 22.11.0
+debug-asterisk-speex 20.21.0p0 22.11.0
+debug-asterisk-tds 22.11.0 20.21.0p0
+debug-asterisk-vm_imap 22.11.0 20.21.0p0
+debug-asterisk-vm_odbc 22.11.0 20.21.0p0
+debug-astmanproxy 1.22pre20081208p2
+debug-at-spi2-core 2.60.6
+debug-atk2mm 2.28.5
+debug-atkmm236 2.36.4
+debug-aurorae 6.7.5
+debug-autocutsel 0.10.1p1
+debug-avahi 0.9rc5p0
+debug-avahi-glib 0.9rc5p0
+debug-avahi-gtk3 0.9rc5p0
+debug-avahi-gui 0.9rc5p0
+debug-avahi-libs 0.9rc5p0
+debug-babl 0.1.128
+debug-bacula-bat 15.0.3p1
+debug-bacula-client 15.0.3p1
+debug-bacula-mysql 15.0.3p1
+debug-bacula-pgsql 15.0.3p1
+debug-bacula-server 15.0.3p1
+debug-bacula-sqlite3 15.0.3p1
+debug-barrage 1.0.8
+debug-bash 5.3.20
+debug-bcal 2.5
+debug-bfs 3.0.4p2
+debug-bgpq4 1.15p0
+debug-bible-kjv 4.44
+debug-bird 3.3.2 2.19.2
+debug-bison 3.8.2p0
+debug-blender 4.5.3p9
+debug-blobby 1.1.1p0
+debug-bochs 3.1p0
+debug-bochs-debug 3.1p0
+debug-boehm-gc 8.2.12
+debug-botan2 2.19.5p2
+debug-breeze 6.7.5
+debug-brltty 6.9.1
+debug-brotli 1.2.0
+debug-bstring 1.1.1
+debug-btop 1.4.7
+debug-bvi 1.5.0
+debug-bzip2 1.0.8p0
+debug-c-client 2.26p2v0
+debug-c-icap 0.5.13p0
+debug-c-icap-db 0.5.13p0
+debug-c-icap-ldap 0.5.13p0
+debug-c-icap-modules 0.5.7
+debug-cagebreak 3.2.1
+debug-catgirl 2.2a
+debug-ccache 4.14
+debug-cde 2.5.4pre0
+debug-cdogs-sdl 2.1.0
+debug-cfdg 3.4
+debug-chiaki 2.2.0p1
+debug-chocolate-doom 3.1.1
+debug-cjson 1.7.19
+debug-clutter 1.26.4p6
+debug-codeblocks 25.03p1
+debug-cogl 1.22.8p6
+debug-colobot 0.2.2p1
+debug-consolekit2 1.2.7p0
+debug-coreutils 9.11
+debug-cow 0.3p0
+debug-crispy-doom 7.1
+debug-cups 2.4.19p0
+debug-cups-browsed 2.1.1p1
+debug-cups-filters 2.0.1p3
+debug-cups-libs 2.4.19p0
+debug-curl 8.22.0
+debug-cyrus-imapd 3.13.7
+debug-cyrus-imapd-clamav 3.13.7
+debug-darktable 5.6.1
+debug-dash 0.5.13.5
+debug-dash-static 0.5.13.5
+debug-dbus 1.16.2p1v0
+debug-dbus-daemon-launch-helper 1.16.2
+debug-dconf 0.40.0p2
+debug-dconf-editor 49.0
+debug-deadbeef 1.10.3
+debug-deja-dup 50.2p0
+debug-desktop-file-utils 0.28p0
+debug-deutex 5.2.3
+debug-dhewm3 1.5.5
+debug-dia 0.98.0alpha20260425
+debug-dico 2.12p0
+debug-diffstat 1.69
+debug-dillo 3.3.0
+debug-dnsdist 2.1.2
+debug-dnsdist-h3 2.1.2
+debug-docbook-to-man 0.0p3
+debug-docbook2mdoc 1.1.0
+debug-docopt.cpp 0.6.3
+debug-dovecot 2.3.21.1p3v0
+debug-dovecot-fts-flatcurve 1.0.5
+debug-dovecot-gssapi 2.3.21.1p3v0
+debug-dovecot-ldap 2.3.21.1p3v0
+debug-dovecot-ldap-gssapi 2.3.21.1p3v0
+debug-dovecot-mysql 2.3.21.1p3v0
+debug-dovecot-mysql-gssapi 2.3.21.1p3v0
+debug-dovecot-pigeonhole 0.5.21.1v1
+debug-dovecot-pigeonhole-ldap 0.5.21.1v1
+debug-dovecot-postgresql 2.3.21.1p3v0
+debug-dovecot-postgresql-gssapi 2.3.21.1p3v0
+debug-dpic 2025.08.01
+debug-drc 3.2.3
+debug-dropbear 2026.94
+debug-dsda-doom 0.29.4
+debug-dustrac 2.2.0
+debug-dwz 0.16p2
+debug-e2fsprogs 1.47.3
+debug-ebook2cw 0.8.5
+debug-ebook2cwgui 0.1.2
+debug-efivar 38p0
+debug-emacs-gtk2 31.1
+debug-emacs-gtk3 31.1
+debug-emacs-no_x11 31.1
+debug-emacs-pgtk 31.1
+debug-enchant2 2.8.21
+debug-eog 50.3
+debug-eog-plugins 44.1p2
+debug-epiphany 50.6p0
+debug-epson-inkjet-printer-escpr 1.8.9
+debug-es-de 3.4.1
+debug-espeak 1.52.0
+debug-ettercap 0.8.4.1
+debug-ettercap-no_x11 0.8.4.1
+debug-evolution 3.60.2
+debug-evolution-data-server 3.60.2
+debug-evolution-ews 3.60.2
+debug-exempi 2.6.3
+debug-exfetch 1.9
+debug-exo 4.20.0p0
+debug-falkon 26.08.1
+debug-fallout1-ce 1.1.0
+debug-fallout2-ce 1.3.0
+debug-fastnetmon 1.2.9p0
+debug-fdm 2.2p0
+debug-ffmpeg 9.0.2v1
+debug-file-roller 44.7p0
+debug-file-roller-nautilus 44.7
+debug-firefox 157.0p0
+debug-firefox-esr 153.4.0
+debug-flac 1.5.0
+debug-flac123 2.1.1
+debug-flintlib 3.3.1
+debug-fltk 1.3.11
+debug-fluidsynth 2.5.6
+debug-folks 0.15.12
+debug-foot 1.28.0
+debug-foundry 1.1.1
+debug-fping 5.5
+debug-freecad 1.1.0p1
+debug-freeradius 3.2.10
+debug-freeradius-freetds 3.2.10
+debug-freeradius-iodbc 3.2.10
+debug-freeradius-ldap 3.2.10
+debug-freeradius-memcached 3.2.10
+debug-freeradius-mysql 3.2.10
+debug-freeradius-pgsql 3.2.10
+debug-freeradius-python3 3.2.10
+debug-freerdp 3.32.0
+debug-fribidi 1.0.17
+debug-fvwm2 2.7.0p0
+debug-fvwm3 1.1.0p0
+debug-garcon 4.20.0p0
+debug-gawk 5.4.1
+debug-gcpio 2.15p0
+debug-gcr 3.41.2
+debug-gcr4 4.4.1
+debug-gd 2.3.3
+debug-gdb 17.2
+debug-gdk-pixbuf 2.44.8
+debug-gdk-pixbuf-xlib 2.40.2p0
+debug-gdl 3.40.0p6
+debug-gdm 48.0p14
+debug-geary 46.0p2
+debug-gedit 50.0
+debug-gedit-plugins 50.0
+debug-gegl04 0.4.72p1
+debug-gelatod 1.8
+debug-gettext-runtime 1.0
+debug-gettext-tools 1.0
+debug-ggrep 3.11p0
+debug-ghostscript 10.08.0
+debug-ghostscript-gtk 10.08.0
+debug-gigolo 0.6.0
+debug-gimp 2.10.38p11 3.2.6p1
+debug-git 2.55.0p0
+debug-gitg 50
+debug-gitwrapper 0.129
+debug-gjs 1.88.1
+debug-glib2 2.88.3p1
+debug-glib2-networking 2.80.1p0
+debug-glib2mm 2.66.10
+debug-glibmm268 2.88.1
+debug-glycin 2.2.1
+debug-gmake 4.4.1p0
+debug-gmic 3.0.2p6
+debug-gmime30 3.2.15p0
+debug-gmp 6.3.0p0
+debug-gmpxx 6.3.0p0
+debug-gnome-autoar 0.5.2
+debug-gnome-builder 50.0p0
+debug-gnome-calendar 50.0p0
+debug-gnome-clocks 50.0
+debug-gnome-color-manager 3.36.2p1
+debug-gnome-connections 50.0p0
+debug-gnome-console 50.0
+debug-gnome-contacts 50.0p3
+debug-gnome-control-center 49.9p0
+debug-gnome-desktop 44.5
+debug-gnome-desktop4 44.5
+debug-gnome-keyring 50.0
+debug-gnome-maps 50.5
+debug-gnome-menus 3.38.1
+debug-gnome-notes 40.2p0
+debug-gnome-online-accounts 3.58.1
+debug-gnome-session 49alpha1p0
+debug-gnome-settings-daemon 49.1p2
+debug-gnome-shell 49.10p2
+debug-gnome-system-monitor 50.0
+debug-gnome-terminal 3.60.0
+debug-gnome-terminal-nautilus 3.60.0
+debug-gnome-text-editor 50.1
+debug-gnucash 5.16
+debug-gnugk 5.15
+debug-gnumeric 1.12.62
+debug-gnupg 2.5.24p0v0
+debug-gnutls 3.8.13p1
+debug-gobject-introspection 1.86.0
+debug-godot 4.7.2p0
+debug-godot-editor 4.7.2p0
+debug-godot3 3.6.2p2
+debug-godot3-sharp 3.6.2p2
+debug-godot44 4.4.1p1
+debug-goffice 0.10.62
+debug-gom 0.5.6
+debug-got 0.129
+debug-gotd 0.129
+debug-gotsysd 0.129
+debug-gotwebd 0.129
+debug-gphoto 2.5.32
+debug-grilo 0.3.19
+debug-grim 1.5.0
+debug-gromox-core 3.10
+debug-gromox-mapi 3.10
+debug-gsed 4.9p1
+debug-gsm 1.0.24
+debug-gspell 1.14.5
+debug-gssdp 1.6.6
+debug-gst-devtools 1.28.7
+debug-gst-editing-services 1.28.7
+debug-gst-libav 1.28.7
+debug-gst-plugin-pipewire 1.6.9
+debug-gst-plugins-bad 1.28.7
+debug-gst-plugins-base 1.28.7p0
+debug-gst-plugins-good 1.28.7
+debug-gst-plugins-ugly 1.28.7
+debug-gst-rtsp-server 1.28.7
+debug-gst-thumbnailers 1.0.0
+debug-gstreamer1 1.28.7
+debug-gstreamer1mm 1.10.0p10
+debug-gthumb 3.12.11
+debug-gtk+2 2.24.33p8
+debug-gtk+2-cups 2.24.33p6
+debug-gtk+3 3.24.52
+debug-gtk+3-cups 3.24.52
+debug-gtk+4 4.22.5
+debug-gtk+4-demos 4.22.5
+debug-gtk3mm 3.24.11
+debug-gtk4-update-icon-cache 4.22.5
+debug-gtkmm40 4.22.0p0
+debug-gtksourceview4 4.8.4p2
+debug-gtksourceview5 5.20.0
+debug-gtkwave 3.3.128
+debug-gtranslator 47.1
+debug-gucharmap 18.0.0
+debug-gupnp 1.6.10
+debug-gupnp-av 0.14.5
+debug-gupnp-dlna 0.12.0p7
+debug-gupnp-igd 1.6.0p1
+debug-gupnp-tools 0.12.4
+debug-gutenprint 5.3.5
+debug-gvfs 1.60.3
+debug-gvfs-goa 1.60.3
+debug-gvfs-nfs 1.60.3
+debug-gvfs-onedrive 1.60.3
+debug-gvfs-smb 1.60.3
+debug-h323plus 1.28.0
+debug-haproxy 3.2.25
+debug-hare 0.26.0
+debug-harec 0.26.0
+debug-harfbuzz 14.5.0
+debug-harfbuzz-icu 14.5.0
+debug-hashlink 1.15pl0p2
+debug-havoc 0.7.0
+debug-helvum 0.6.2p0
+debug-highlight 3.62p0
+debug-horizon-eda 2.7.2p0
+debug-hpaio 3.26.6
+debug-hpcups 3.26.6
+debug-hpijs 3.26.6
+debug-hplip 3.26.6
+debug-hplip-common 3.26.6
+debug-html2text 2.4.0pl20260113
+debug-htmldoc 1.9.24
+debug-htop 3.5.3
+debug-hubbub 0.3.8
+debug-hydra 9.7p0
+debug-hydra-gui 9.7
+debug-hyperscan-avx2 5.4.2p0
+debug-hyperscan-sse4_2 5.4.2p0
+debug-hyperscan-ssse3 5.4.2p0
+debug-i3 4.25.1
+debug-ibus 1.5.34
+debug-ibus-anthy 1.5.17
+debug-ibus-gtk2 1.5.34
+debug-ibus-gtk3 1.5.34
+debug-ibus-gtk4 1.5.34
+debug-icbd 1.9p2
+debug-icecast 2.5.0p0
+debug-icinga2 2.16.5p0v0
+debug-icinga2-ido-mysql 2.16.5p0v0
+debug-icinga2-ido-pgsql 2.16.5p0v0
+debug-icu4c 78.3v0
+debug-igmpproxy 0.4p1
+debug-igraph 1.0.1
+debug-imap-uw 2.26p1v0
+debug-imapproxy 1.2.8pre2022.05
+debug-imath 3.2.3p0
+debug-iodine 0.7.0p8
+debug-ioquake3 2020.09.29p2
+debug-iozone 3.494
+debug-iperf3 3.20
+debug-ipmitool 1.8.19p2
+debug-irssi 1.4.5
+debug-irssi-otr 1.4.5
+debug-isc-bind 9.20.29p0v3
+debug-isc-bind-geoip 9.20.29p0v3
+debug-isync 1.5.1p0
+debug-iverilog 13.0p0
+debug-jdk 21.0.12.8.1v0 25.0.4.7.1v0 11.0.32.9.1p1v0 17.0.20.8.1v0
+debug-jpeg 3.2.0v0
+debug-js140 140.16.0v1
+debug-jwm 2.4.6p0
+debug-kactivitymanagerd 6.7.5
+debug-kamailio 5.5.4p6
+debug-kamailio-berkeley 5.5.4p5
+debug-kamailio-carrierroute 5.5.4p5
+debug-kamailio-ldap 5.5.4p5
+debug-kamailio-mysql 5.5.4p5
+debug-kamailio-perl 5.5.4p5
+debug-kamailio-postgresql 5.5.4p5
+debug-kamailio-presence 5.5.4p5
+debug-kamailio-radius 5.5.4p5
+debug-kamailio-snmpstats 5.5.4p5
+debug-kamailio-xml 5.5.4p5
+debug-kconfig 5.116.0
+debug-kcoreaddons 5.116.0
+debug-kdbusaddons 5.116.0
+debug-kdecoration 6.7.5
+debug-kdepim-runtime 26.08.1
+debug-kea 3.2.0p0
+debug-kea-mysql 3.2.0p0
+debug-kea-pgsql 3.2.0p0
+debug-kf6-kconfig 6.30.0
+debug-kf6-kcoreaddons 6.30.0
+debug-kf6-kdbusaddons 6.30.0
+debug-kf6-kdeplasma-addons 6.7.5
+debug-kf6-kidletime 6.30.0
+debug-kf6-kio 6.30.0
+debug-kf6-kitemmodels 6.30.0
+debug-kf6-kjobwidgets 6.30.0
+debug-kf6-kparts 6.30.0
+debug-kf6-krunner 6.30.0
+debug-kf6-ktexttemplate 6.30.0
+debug-kf6-libkscreen 6.7.5
+debug-kf6-solid 6.30.0
+debug-kf6-systemsettings 6.7.5
+debug-kgamma 6.7.5
+debug-kglobalacceld 6.7.5
+debug-kicad 10.0.6p0v0
+debug-kidletime 5.116.0
+debug-kinfocenter 6.7.5
+debug-kinit 5.116.0
+debug-kio 5.116.0p0
+debug-kitemmodels 5.116.0
+debug-kjobwidgets 5.116.0
+debug-kmail 26.08.1
+debug-kmenuedit 6.7.5
+debug-kmymoney 5.2.2
+debug-knighttime 6.7.5
+debug-knot 3.5.8p0
+debug-kparts 5.116.0
+debug-kpipewire 6.7.5
+debug-krunner 5.116.0
+debug-kscreen 6.7.5
+debug-kscreenlocker 6.7.5
+debug-ksshaskpass 6.7.5
+debug-ksystemstats 6.7.5
+debug-kwin 6.7.5
+debug-kwin-x11 6.7.5
+debug-kwrited 6.7.5
+debug-labwc 0.20.2
+debug-lagrange 1.20.9
+debug-lapack 3.12.1p0
+debug-lcdf-typetools 2.110
+debug-lcms2 2.18pl20260420
+debug-lftp 4.9.3p0
+debug-libHX 4.28
+debug-liba52 0.7.5p4
+debug-libadwaita 1.9.4v0
+debug-libalkimia 8.2.1p0
+debug-libarchive 3.8.9
+debug-libatomic_ops 7.10.0
+debug-libcamera 0.7.2p2
+debug-libcamera-qcam 0.7.2p0
+debug-libcamera-tools 0.7.2p0
+debug-libcss 0.9.2
+debug-libcupsfilters 2.2.2pre0
+debug-libdeflate 1.26
+debug-libdex 1.1.0
+debug-libdigidocpp 4.1.0p1
+debug-libdnet 1.18.2
+debug-libdom 0.4.2
+debug-libebur128 1.2.6
+debug-libetpan 1.9.4p1
+debug-libev 4.33
+debug-libevdev-openbsd 20231111p0
+debug-libevent 2.1.13
+debug-libexif 0.6.26
+debug-libexmdbpp 1.11p2
+debug-libfastjson 1.2304.0
+debug-libffi 3.8.0
+debug-libfm-extra 1.3.2p3
+debug-libgcrypt 1.12.4
+debug-libgedit-amtk 5.10.0
+debug-libgedit-gfls 0.4.2
+debug-libgedit-gtksourceview 299.7.1
+debug-libgedit-tepl 6.14.0
+debug-libgee 0.20.8
+debug-libgit2 1.9.7
+debug-libgit2-glib 1.2.1
+debug-libgpg-error 1.61
+debug-libgphoto 2.5.34
+debug-libgsf 1.14.59
+debug-libgtop2 2.41.3p5
+debug-libgusb 0.4.9
+debug-libgweather4 4.6.0
+debug-libhandy 1.8.3p0
+debug-libhiredis 1.4.1
+debug-libical 4.0.5
+debug-libical-glib 4.0.5
+debug-libiconv 1.19
+debug-libidn 1.44
+debug-libimagequant 2.18.0
+debug-libinotify 20240724
+debug-libinput-openbsd 1.30.2p1
+debug-libjxl 0.12.0
+debug-libksysguard 6.7.5
+debug-libliftoff 0.5.0
+debug-liblouis 3.39.0
+debug-libmagic 5.48
+debug-libmediainfo 26.05
+debug-libmicrohttpd 1.0.10
+debug-libnettle 3.10.2p0
+debug-libnsbmp 0.1.7
+debug-libnsfb 0.2.2
+debug-libnsgif 1.0.0
+debug-libnslog 0.1.3
+debug-libnspsl 0.1.7
+debug-libnsutils 0.1.1
+debug-libogg 1.3.6p0
+debug-libosip2 5.3.2
+debug-libpanel 1.10.4
+debug-libparserutils 0.2.5
+debug-libpeas 1.38.1
+debug-libpeas2 2.2.1
+debug-libpipewire 1.6.9
+debug-libplacebo 7.351.0v0
+debug-libppd 2.1.1p1
+debug-libproxy 0.5.12
+debug-libpsl 0.21.1p1
+debug-libpst 0.6.76p6
+debug-libptytty 2.0
+debug-libpwquality 1.4.5p4
+debug-libretro-genesis-plus-gx 1.7.5pl20201208p0
+debug-libretro-mgba 0.10.5p0
+debug-libretro-nestopia 1.53.2
+debug-libretro-ppsspp 1.19.3
+debug-libretro-sameboy 1.0.3
+debug-librewolf 156.0pl1
+debug-librsvg 2.63.2v0
+debug-libsass 3.6.6v0
+debug-libserialport 0.1.2
+debug-libshumate 1.7.0
+debug-libsigc++ 2.12.1p0
+debug-libsigc++30 3.8.1
+debug-libsigrok 0.5.2p12
+debug-libsigrokdecode 0.5.3p7
+debug-libslang 2.3.3p0
+debug-libsoup 2.74.3p4
+debug-libsoup3 3.6.6
+debug-libspectre 0.2.12p2
+debug-libspelling 0.4.10
+debug-libsrtp 2.8.1
+debug-libssh 0.12.2
+debug-libstdthreads 0.3.3
+debug-libstrophe 0.14.0
+debug-libsvgtiny 0.1.8
+debug-libtalloc 2.5.0
+debug-libtasn1 4.21.0
+debug-libtextstyle 1.0
+debug-libtorrent 0.16.24v0
+debug-libudev-openbsd 20260922
+debug-libunbound 1.26.1
+debug-libunibreak 7.0
+debug-libupnp 1.14.25
+debug-liburcu 0.15.7
+debug-libusb1 1.0.30
+debug-libusb1-debug 1.0.30
+debug-libutf8proc 2.11.3
+debug-libuv 1.52.1p0
+debug-libvirt 12.7.0
+debug-libvirt-glib 5.0.0
+debug-libvorbis 1.3.7
+debug-libvterm 0.3.3v0
+debug-libwapcaplet 0.4.3
+debug-libwebp 1.6.0p2
+debug-libwnck3 43.3
+debug-libwpe 1.16.3
+debug-libxfce4ui 4.20.2p0
+debug-libxfce4util 4.20.1
+debug-libxfce4windowing 4.20.7
+debug-libxkbcommon 1.13.2
+debug-libxml 2.15.4
+debug-libxml++ 2.42.3p0
+debug-libxml++40 4.0.3p0
+debug-libxml++50 5.6.1
+debug-libxslt 1.1.45
+debug-libyuv 1948
+debug-libzen 0.4.41
+debug-liquid-dsp 1.8.2p0
+debug-lldpd 1.0.22
+debug-lldpd-snmp 1.0.22
+debug-lmdb 0.9.33
+debug-lmms 1.2.2p2
+debug-localsearch 3.11.2
+debug-login_krb5 7.3
+debug-love 11.5p2 0.8.0p20 0.10.2p3
+debug-lttoolbox 3.8.2p0
+debug-luajit 2.1.1788856981
+debug-lunasvg 3.5.0p0
+debug-lz4 1.10.0
+debug-mailutil-uw 2.26p1v0
+debug-mangl 1.1.5p0
+debug-manuals 50.1
+debug-mariadb-client 12.3.3p2v1
+debug-mariadb-server 12.3.3p2v1
+debug-mariadb-tests 12.3.3p2v1
+debug-mate-desktop 1.28.2p1
+debug-mawk 1.3.4.20260302
+debug-mc 4.8.33
+debug-mcast-proxy 1.0.20260103
+debug-mdbtools 1.0.1v0
+debug-mediainfo 26.05
+debug-mednafen 1.32.1p0
+debug-mednaffe 0.9.3
+debug-megatools 1.11.5.20250706
+debug-melonds 1.1
+debug-mgba 0.10.5p0
+debug-mgba-qt 0.10.5p0
+debug-midish 1.5.0
+debug-milou 6.7.5
+debug-minidlna 1.3.3p4
+debug-mlt7 7.40.0
+debug-mlt7-gpl2 7.40.0
+debug-mlvpn 2.3.5p2
+debug-monitoring-plugins 3.0.3v0
+debug-monitoring-plugins-dbi 3.0.3v0
+debug-monitoring-plugins-fping 3.0.3v0
+debug-monitoring-plugins-game 3.0.3v0
+debug-monitoring-plugins-ldap 3.0.3v0
+debug-monitoring-plugins-mysql 3.0.3v0
+debug-monitoring-plugins-pgsql 3.0.3v0
+debug-monitoring-plugins-radius 3.0.3v0
+debug-monitoring-plugins-snmp 3.0.3v0
+debug-mosh 1.4.0p7
+debug-mosquitto 2.1.2
+debug-mousepad 0.7.0
+debug-mp3splt-gtk 0.9.2p8
+debug-mpfr 4.2.2
+debug-mpg123 1.33.7
+debug-mpv 0.41.0p1
+debug-msgraph 0.3.5
+debug-msitools 0.106p1
+debug-mumble 1.4.287p13
+debug-mupdf 1.28.5
+debug-mupdf-js 1.28.5
+debug-mupen64plus-audio-sdl 2.6.0
+debug-mupen64plus-core 2.6.0
+debug-mupen64plus-input-sdl 2.6.0
+debug-mupen64plus-rsp-cxd4 2.6.0
+debug-mupen64plus-rsp-hle 2.6.0
+debug-mupen64plus-rsp-z64 2.6.0
+debug-mupen64plus-ui-console 2.6.0p0
+debug-mupen64plus-video-arachnoid 2.6.0
+debug-mupen64plus-video-glide64 2.6.0
+debug-mupen64plus-video-glide64mk2 2.6.0
+debug-mupen64plus-video-rice 2.6.0
+debug-mupen64plus-video-z64 2.6.0
+debug-murmur 1.4.287p13
+debug-mutt 2.4.2v3
+debug-mutt-gpgme 2.4.2v3
+debug-mutt-gpgme-sasl 2.4.2v3
+debug-mutt-sasl 2.4.2v3
+debug-mutt-sasl-slang 2.4.2v3
+debug-mutter 49.8
+debug-nano 9.2
+debug-nasm 3.01
+debug-nautilus 50.3.1p0
+debug-neomutt 20260616v0
+debug-neomutt-gpgme 20260616v0
+debug-neomutt-gpgme-notmuch 20260616v0
+debug-neomutt-gpgme-sasl 20260616v0
+debug-neomutt-gpgme-sasl-notmuch 20260616v0
+debug-neomutt-notmuch 20260616v0
+debug-neomutt-sasl 20260616v0
+debug-neovim 0.12.5
+debug-nestopia 1.53.2
+debug-net-snmp 5.9.5.2p1
+debug-netatalk 4.6.0p0v0
+debug-netpbm 11.14.00p0
+debug-netsurf 3.11p2
+debug-netsurf-fb 3.11p1
+debug-nettle 4.0p0
+debug-newsboat 2.44p0
+debug-nfdump 1.7.10
+debug-nghttp2 1.70.0
+debug-nghttp3 1.18.0
+debug-ngtcp2 1.25.0
+debug-nmap 7.99
+debug-nnn 5.3p0
+debug-nnn-nerd 5.3p0
+debug-node 24.21.0v0
+debug-notmuch 0.40p1
+debug-nsgenbind 0.9
+debug-nspr 4.40
+debug-nss 3.130
+debug-obs-studio 32.2.2
+debug-oicb 1.3.1
+debug-oniguruma 6.9.10
+debug-open62541 1.3.19
+debug-open62541-ns0_full 1.3.19
+debug-openarena 0.8.8p4
+debug-openarena-server 0.8.8p3
+debug-openexr 3.5.1
+debug-openexr-tools 3.5.1
+debug-openjp2 2.5.4
+debug-openldap-client 2.6.15v0
+debug-openldap-client-gssapi 2.6.15v0
+debug-openldap-server 2.6.15v0
+debug-openldap-server-aci 2.6.15v0
+debug-openldap-server-aci-gssapi 2.6.15v0
+debug-openldap-server-gssapi 2.6.15v0
+debug-openscad 2026.09.17
+debug-openssl 3.5.9v0 4.0.3v0
+debug-openttd 15.3
+debug-opentyrian 2.1.20221123p1
+debug-openvpn 2.7.7
+debug-openvpn-mbedtls 2.7.7
+debug-openvpn-otp 1.0pl0
+debug-opus 1.6.1
+debug-opusfile 0.12
+debug-orage 4.20.3p1
+debug-p11-kit 0.26.5
+debug-p5-Gtk2-GladeXML 1.008p0
+debug-pango 1.58.2
+debug-pangomm 2.46.5
+debug-pangomm248 2.58.0
+debug-papers 50.3
+debug-papers-nautilus 50.3
+debug-par 1.52p4
+debug-par-i18n 1.52p4
+debug-pari 2.17.2
+debug-parole 4.20.0
+debug-pcaudiolib 1.3
+debug-pdfio 1.6.5
+debug-php 8.5.11 8.3.33p0 8.4.26
+debug-php-apache 8.5.11 8.3.33p0 8.4.26
+debug-php-bz2 8.4.26 8.5.11 8.3.33p0
+debug-php-cgi 8.3.33p0 8.4.26 8.5.11
+debug-php-curl 8.5.11 8.4.26 8.3.33p0
+debug-php-dba 8.3.33p0 8.4.26 8.5.11
+debug-php-dbg 8.5.11 8.4.26 8.3.33p0
+debug-php-enchant 8.3.33p0 8.5.11 8.4.26
+debug-php-gd 8.5.11 8.4.26 8.3.33p0
+debug-php-gmp 8.4.26 8.5.11 8.3.33p0
+debug-php-imap 8.3.33p0
+debug-php-intl 8.5.11 8.4.26 8.3.33p0
+debug-php-ldap 8.5.11 8.4.26 8.3.33p0
+debug-php-mysqli 8.3.33p0 8.4.26 8.5.11
+debug-php-odbc 8.4.26 8.3.33p0 8.5.11
+debug-php-pcntl 8.5.11 8.4.26 8.3.33p0
+debug-php-pdo_dblib 8.4.26 8.5.11 8.3.33p0
+debug-php-pdo_mysql 8.5.11 8.4.26 8.3.33p0
+debug-php-pdo_odbc 8.3.33p0 8.5.11 8.4.26
+debug-php-pdo_pgsql 8.3.33p0 8.5.11 8.4.26
+debug-php-pdo_sqlite 8.3.33p0 8.4.26 8.5.11
+debug-php-pgsql 8.5.11 8.4.26 8.3.33p0
+debug-php-pspell 8.3.33p0
+debug-php-shmop 8.5.11 8.3.33p0 8.4.26
+debug-php-snmp 8.5.11 8.4.26 8.3.33p0
+debug-php-soap 8.5.11 8.3.33p0 8.4.26
+debug-php-sqlite3 8.5.11 8.3.33p0 8.4.26
+debug-php-tidy 8.5.11 8.3.33p0 8.4.26
+debug-php-xsl 8.4.26 8.5.11 8.3.33p0
+debug-php-zip 8.3.33p0 8.4.26 8.5.11
+debug-pico 5.09p26
+debug-pilot 2.99p26
+debug-pipewire 1.6.9p1
+debug-plasma-browser-integration 6.7.5
+debug-plasma-desktop 6.7.5
+debug-plasma-integration 6.7.5
+debug-plasma-nano 6.7.5
+debug-plasma-pa 6.7.5
+debug-plasma-sdk 6.7.5
+debug-plasma-workspace 6.7.5
+debug-plasma5support 6.7.5
+debug-pmenu 3.1.1
+debug-png 1.6.59
+debug-pod2mdoc 0.2p1
+debug-poke 5.0
+debug-pokerth 2.1.9
+debug-pokerth-legacy 2.1.9
+debug-polkit 127p0
+debug-polkit-kde-agent 6.7.5
+debug-polybar 3.7.2
+debug-poppler 26.09.0
+debug-poppler-qt5 26.09.0
+debug-poppler-qt6 26.09.0
+debug-poppler-utils 26.09.0
+debug-postfix 3.11.7p0v0 3.5.28
+debug-postfix-ldap 3.11.7p0v0 3.5.28
+debug-postfix-mysql 3.5.28 3.11.7p0v0
+debug-postfix-pgsql 3.11.7p0v0 3.5.28
+debug-postfix-sasl2 3.5.28 3.11.7p0v0
+debug-postfix-sasl2-ldap 3.5.28 3.11.7p0v0
+debug-postfix-sasl2-mysql 3.5.28 3.11.7p0v0
+debug-postfix-sasl2-pgsql 3.11.7p0v0 3.5.28
+debug-postgresql-client 18.6
+debug-postgresql-contrib 18.6
+debug-postgresql-pg_upgrade 18.6
+debug-postgresql-plpython 18.6
+debug-postgresql-previous 17.11
+debug-postgresql-server 18.6
+debug-pound 4.19
+debug-povray 3.7.0.10p1
+debug-powerdevil 6.7.5
+debug-powerdns 5.1.4p0
+debug-powerdns-ldap 5.1.4
+debug-powerdns-mysql 5.1.4
+debug-powerdns-pgsql 5.1.4
+debug-ppsspp 1.19.3p0
+debug-profanity 0.15.1p0
+debug-prusaslicer 2.9.6p0
+debug-ptlib 2.10.9.6v0
+debug-pulseaudio 17.0p4
+debug-pulseview 0.4.2p4
+debug-py-libdnet 1.18.2
+debug-py3-ICU 2.16.2p0
+debug-py3-Pillow 12.3.0
+debug-py3-ansible-libssh 1.2.3pre20250327p1
+debug-py3-cups 2.0.4p4
+debug-py3-git2 1.20.1
+debug-py3-gobject3 3.56.3
+debug-py3-gstreamer1 1.28.7
+debug-py3-libpst 0.6.76p6
+debug-py3-numpy 2.5.3
+debug-py3-pandas 3.0.6
+debug-py3-rcsparse 20151027p9
+debug-py3-smbc 1.0.25.1p2
+debug-py3-talloc 2.5.0
+debug-py3-tdb 1.4.15
+debug-py3-unitypy 1.24.2
+debug-pyside6 6.11.2
+debug-pyside6-tools 6.11.2
+debug-python 2.7.18p16 3.14.7p0
+debug-python-bsddb 2.7.18p0
+debug-python-gdbm 2.7.18p0 3.14.7
+debug-python-tkinter 3.14.7 2.7.18p1
+debug-qbe 1.3
+debug-qdigidoc4 4.7.0p1
+debug-qemu 11.1.1p1
+debug-qemu-ga 11.1.1p1
+debug-qgis 4.2.3
+debug-qpdf 12.4.2
+debug-qrq 0.3.5
+debug-qt3d 5.15.19pl0
+debug-qt5-mysql 5.15.19pl0
+debug-qt5-postgresql 5.15.19pl0
+debug-qt5-tds 5.15.19pl0
+debug-qt6-mysql 6.11.2
+debug-qt6-postgresql 6.11.2
+debug-qt6-qt3d 6.11.2
+debug-qt6-qt5compat 6.11.2
+debug-qt6-qtbase 6.11.2p1
+debug-qt6-qtcharts 6.11.2
+debug-qt6-qtconnectivity 6.11.2
+debug-qt6-qtdatavis3d 6.11.2
+debug-qt6-qtdeclarative 6.11.2
+debug-qt6-qtgraphs 6.11.2
+debug-qt6-qtgrpc 6.11.2p0
+debug-qt6-qthttpserver 6.11.2
+debug-qt6-qtimageformats 6.11.2
+debug-qt6-qtlocation 6.11.2
+debug-qt6-qtlottie 6.11.2
+debug-qt6-qtmultimedia 6.11.2p0
+debug-qt6-qtnetworkauth 6.11.2
+debug-qt6-qtpositioning 6.11.2
+debug-qt6-qtquick3d 6.11.2
+debug-qt6-qtquick3dphysics 6.11.2
+debug-qt6-qtquickeffectmaker 6.11.2
+debug-qt6-qtquicktimeline 6.11.2
+debug-qt6-qtremoteobjects 6.11.2
+debug-qt6-qtscxml 6.11.2
+debug-qt6-qtsensors 6.11.2
+debug-qt6-qtserialbus 6.11.2
+debug-qt6-qtserialport 6.11.2
+debug-qt6-qtshadertools 6.11.2
+debug-qt6-qtspeech 6.11.2
+debug-qt6-qtsvg 6.11.2
+debug-qt6-qttools 6.11.2
+debug-qt6-qtvirtualkeyboard 6.11.2
+debug-qt6-qtwayland 6.11.2
+debug-qt6-qtwebchannel 6.11.2
+debug-qt6-qtwebengine 6.11.2p0
+debug-qt6-qtwebsockets 6.11.2
+debug-qt6-qtwebview 6.11.2
+debug-qtbase 5.15.19pl0p0
+debug-qtcharts 5.15.19pl0
+debug-qtconnectivity 5.15.19pl0
+debug-qtdatavis3d 5.15.19pl0
+debug-qtdeclarative 5.15.19pl0
+debug-qtgamepad 5.15.19pl0
+debug-qtgraphicaleffects 5.15.19pl0
+debug-qtimageformats 5.15.19pl0
+debug-qtlocation 5.15.19pl0
+debug-qtlottie 5.15.19pl0
+debug-qtmultimedia 5.15.19pl0
+debug-qtnetworkauth 5.15.19pl0
+debug-qtpurchasing 5.15.19pl0
+debug-qtquickcontrols 5.15.19pl0
+debug-qtquickcontrols2 5.15.19pl0
+debug-qtremoteobjects 5.15.19pl0
+debug-qtscript 5.15.19pl0
+debug-qtscxml 5.15.19pl0
+debug-qtsensors 5.15.19pl0
+debug-qtserialbus 5.15.19pl0
+debug-qtserialport 5.15.19pl0
+debug-qtspeech 5.15.19pl0
+debug-qtsvg 5.15.19pl0
+debug-qttools 5.15.19pl0p0
+debug-qtvirtualkeyboard 5.15.19pl0
+debug-qtwayland 5.15.19pl0
+debug-qtwebchannel 5.15.19pl0
+debug-qtwebengine 5.15.19pl0p0
+debug-qtwebglplugin 5.15.19pl0
+debug-qtwebsockets 5.15.19pl0
+debug-qtwebview 5.15.19pl0
+debug-qtx11extras 5.15.19pl0
+debug-qtxmlpatterns 5.15.19pl0
+debug-quadrapassel 50.2p0
+debug-radare2 5.8.8p1
+debug-random_run 2.18
+debug-ratpoison 1.4.9p1
+debug-recoil 6.4.5
+debug-recoll 1.44.1
+debug-recoll-gui 1.44.1
+debug-recutils 1.9p0
+debug-redis 8.10.2 6.2.24p0
+debug-remmina 1.4.43
+debug-retroarch 1.21.0p1
+debug-rgbds 1.0.3
+debug-rhash 1.4.6
+debug-ristretto 0.14.0
+debug-rmail 1.0p1
+debug-rofi 1.7.9.1
+debug-rox-filer 2.11pl20230717p0
+debug-rrdtool 1.9.0p0
+debug-rrdupdate 1.9.0p0
+debug-rspamd 4.2.0p0v0
+debug-rspamd-hyperscan 4.2.0p0v0
+debug-rsync 3.5.1
+debug-rsync-minimal 3.5.1
+debug-rtorrent 0.16.24v0
+debug-ruby 3.4.11 3.3.12 4.0.7
+debug-ruby40-rrd 1.9.0p0
+debug-rxvt-unicode 9.31p2
+debug-rxvt-unicode-everything 9.31p2
+debug-rxvt-unicode-small 9.31p2
+debug-samba 4.25.0v0
+debug-sameboy 1.0.3
+debug-sane-airscan 0.99.38
+debug-sane-backends 1.4.0p3
+debug-sane-backends-escl 1.4.0p3
+debug-sane-backends-snmp 1.4.0p3
+debug-sassc 3.6.2
+debug-sbcl 2.6.7
+debug-screen 5.0.2
+debug-scrypt 1.3.3
+debug-scummvm 2026.3.0
+debug-sdl2 2.32.10p1
+debug-sdl2-mixer 2.8.2
+debug-seahorse 47.0.1p1
+debug-seamonkey 2.53.24p1
+debug-seatd 0.9.3p0
+debug-seq2gif 0.10.4pre1
+debug-sfk 2.0.0.3
+debug-shairport-sync 4.3.7p0
+debug-shiboken6 6.11.2
+debug-shiboken6-generator 6.11.2
+debug-shmux 1.0.3p1
+debug-shorten 3.6.1p0
+debug-shotcut 26.8.1
+debug-shotwell 33.0
+debug-sigil 2.6.2p0
+debug-signalbackup-tools 20260822
+debug-sigrok-cli 0.7.2p1
+debug-simple-scan 50.0
+debug-siproxd 0.8.4
+debug-slurp 1.5.0
+debug-snapshot 51.0p0
+debug-sndiokeys 1.3.0
+debug-sngrep 1.8.4
+debug-solid 5.116.0
+debug-spectrwm 3.7.0p0
+debug-speech-dispatcher 0.12.1p0
+debug-speex 1.2.1
+debug-speexdsp 1.2.1
+debug-spidermonkey140 140.16.0v1
+debug-sqlcipher 4.19.0
+debug-sqlite3 3.53.2
+debug-squashfs-tools 4.6.1
+debug-squid 7.7p0v0
+debug-squid-krb5 7.7p0v0
+debug-squid-ldap 7.7v0
+debug-sshguard 2.5.1
+debug-sslh 2.3.1p1
+debug-stella 7.0p0
+debug-stepmania 5.0.12p2v0
+debug-stone-soup 0.34.0p0
+debug-stone-soup-no_x11 0.34.0p0
+debug-suricata 7.0.7p0
+debug-svt-av1 4.0.1
+debug-sway 1.12
+debug-swaybg 1.2.2
+debug-swayidle 1.9.0
+debug-swayimg 5.2p1
+debug-swaylock 1.8.5
+debug-synfig 1.5.5p1
+debug-synfigstudio 1.5.5p0
+debug-tagtool 0.12.3p30
+debug-taisei 1.4.4
+debug-tcsh 6.24.16
+debug-tcsh-static 6.24.16
+debug-tdb 1.4.15
+debug-texi2mdoc 0.1.2p2
+debug-texlive_base 2026
+debug-texlive_mktexlsr 2026
+debug-texlive_synctex 2026
+debug-tg_owt 0.0.0.20260409p0
+debug-thunar 4.20.10
+debug-thunderbird 153.4.0
+debug-tiff 4.7.2
+debug-tigervnc 1.16.2v0
+debug-tinysparql 3.11.1
+debug-tinyssh 0.0.20250501p0
+debug-totem-pl-parser 3.26.7
+debug-trackballs 1.3.5
+debug-transmission 4.1.3
+debug-transmission-gtk 4.1.3
+debug-transmission-qt 4.1.3
+debug-tshark 4.6.9
+debug-tumble 0.36p0
+debug-tumbler 4.20.2
+debug-tuxpaint 0.9.35
+debug-uchardet 0.0.8
+debug-unibilium 2.1.1
+debug-unicon 13.3beta1
+debug-unrar 7.23v2
+debug-uqm 0.8.0p0v0
+debug-urbanterror 4.3.4p1
+debug-vbam 2.2.3p0
+debug-vcmi 1.6.8p1
+debug-vectoroids 1.1.2
+debug-verbiste 0.1.49p0
+debug-vgmstream 2117
+debug-vim 9.2.1125p0
+debug-vim-classic 8.3.0pl20260916
+debug-vim-classic-gtk3 8.3.0pl20260916
+debug-vim-classic-gtk3-lua 8.3.0pl20260916
+debug-vim-classic-gtk3-python3 8.3.0pl20260916
+debug-vim-classic-lua 8.3.0pl20260916
+debug-vim-classic-python3 8.3.0pl20260916
+debug-vim-gtk3 9.2.1125p0
+debug-vim-gtk3-lua 9.2.1125p0
+debug-vim-gtk3-perl-python3-ruby 9.2.1125p0
+debug-vim-gtk3-python3 9.2.1125p0
+debug-vim-lua 9.2.1125p0
+debug-vim-perl-python3-ruby 9.2.1125p0
+debug-vim-python3 9.2.1125p0
+debug-vim-ruby 9.2.1125p0
+debug-virt-viewer 11.0p1
+debug-vis 0.9p1
+debug-vms-empire 1.18
+debug-vorbis-tools 1.4.3p0
+debug-vte3 0.84.1
+debug-vte3-gtk4 0.84.1
+debug-vvdec 3.1.0pl20260121
+debug-vvenc 1.14.0p1
+debug-w3m 0.5.6
+debug-w3m-image 0.5.6
+debug-wayback 0.3p0
+debug-waybar 0.15.0p2
+debug-wayland 1.26.0
+debug-webkitgtk41 2.54.0p0
+debug-webkitgtk60 2.54.0p0
+debug-webp-pixbuf-loader 0.2.7
+debug-weston 16.0.0
+debug-wev 1.1.0
+debug-whisper.cpp 1.9.4
+debug-widelands 1.3.1
+debug-wireguard-tools 1.0.20210914p3v0
+debug-wireplumber 0.5.17p1
+debug-wireshark 4.6.9
+debug-wlopm 1.0.0
+debug-wlr-randr 0.5.0
+debug-wlroots 0.19.3v0 0.20.1v0
+debug-wmenu 0.2.0
+debug-wpebackend-fdo 1.16.1
+debug-wslay 1.1.1
+debug-wxWidgets-gtk3 3.2.11
+debug-wxWidgets-media 3.2.11
+debug-wxWidgets-webview 3.2.11
+debug-x264 20250909
+debug-xapian-core 2.0.0
+debug-xdg-dbus-proxy 0.1.9
+debug-xdg-desktop-portal 1.20.3p1
+debug-xdg-desktop-portal-gnome 50.0
+debug-xdg-desktop-portal-gtk 1.15.3
+debug-xdg-desktop-portal-xapp 1.1.3
+debug-xdotool 4.20260303.1v0
+debug-xfce4-appfinder 4.20.0p0
+debug-xfce4-dev-tools 4.20.0
+debug-xfce4-dict 0.8.10
+debug-xfce4-mixer 4.20.0p0
+debug-xfce4-notifyd 0.9.7p0
+debug-xfce4-panel 4.20.8
+debug-xfce4-power-manager 4.20.1
+debug-xfce4-screensaver 4.20.2p0
+debug-xfce4-screenshooter 1.11.3
+debug-xfce4-session 4.20.4
+debug-xfce4-settings 4.20.5
+debug-xfce4-taskmanager 1.6.0
+debug-xfce4-terminal 1.2.0
+debug-xfconf 4.20.0
+debug-xfdashboard 1.1.0
+debug-xfdesktop 4.20.2
+debug-xfmpc 0.4.0
+debug-xfwm4 4.20.0p2
+debug-xnec2c 4.4.17
+debug-xnecview 1.37p0
+debug-xonix 1.4p10
+debug-xournalpp 1.3.7p0
+debug-xpm-pixbuf 1.0p0
+debug-xscreensaver 6.15p1
+debug-xv 5.2.0
+debug-xwayland 24.1.13
+debug-xxhash 0.8.3p0
+debug-xz 5.8.4
+debug-yash 2.61
+debug-yelp 49.2
+debug-ytalk 3.1.1p6
+debug-ytalk-no_x11 3.1.1p6
+debug-z3 5.0.0
+debug-zbar 0.23.93p3
+debug-zstd 1.5.7p0
+debug-zxing 20190320p3
+debug-zxing-cpp 2.2.1p1
+nginx-headers-more 1.30.5p0
+--- only in ports-INDEX
+9libs 1.0p11
+9menu 1.10
+ADMsnmp 0.1p1
+JLS 25.0
+JVMS 2.0
+Wnn-data 4.2p0
+Wnn-xwnmo 4.2p12
+acx-firmware 1.4p6
+advancemame 5.0
+ald 0.1.7p1
+amd-firmware 20250708
+amdgpu-firmware 20260519
+amdsev-firmware 20260110
+amiwm 0.22.2
+apertium-crh 0.2.0p4
+apertium-crh-tur 0.3.0p4
+apertium-cy-en 0.1.1p4
+apertium-eo-es 1.0.0p5
+apertium-mlt-ara 0.2.1p1
+apertium-oci-fra 1.0.0p1
+apertium-spa-cat 2.2.0p2
+apertium-tur 0.2.0p4
+apple-boot-firmware 1.7
+arm-compute-library 53.3.0
+arm64-qcom-dtb-firmware 2.7p5
+athn-firmware 1.1p4
+barrier 2.3.4p0
+bootgcc 8.4.0p8
+bwfm-firmware 20200316.1.3p5
+bwi-firmware 1.4p5
+cannadict 3.5b2p1
+cannalib 3.5b2p6
+cannaserver 3.5b2p8
+cegui 0.8.7p3
+cil 1.7.3p7
+crossfire 1.3.2
+ctrace 0.9p2
+dcc 2.3.169
+eduke32 2.0.0.9511p3
+elementary-code 8.3.0
+farsi-bfonts-ttf 2.0p2
+fasm 1.73.04
+fifengine 0.4.2pl20220725p1
+flightgear 2024.1.3
+flightgear-data 2024.1.3
+fpc 3.2.2p0
+freefonts 0.10p3
+freeze 2.5p3
+fritzing 0.9.2bp6
+fs2open 26.0.1
+gerbil 0.16p1
+glib2-bootstrap 2.88.4
+graywolf 0.1.6p2
+gtg 0.6.0p5
+html 4.01
+ice-firmware 20250311
+intel-firmware 20260925v0
+inteldrm-firmware 20260519
+iodbc-admin 3.52.16
+ipw-firmware 1.3p4
+irssi-xmpp 0.54p3
+ish 2.01a5p3
+ispell-german 3.4.06
+iwi-firmware 3.1p4
+iwm-firmware 20240410
+iwn-firmware 5.11p1
+iwx-firmware 20251021p0
+ja-Wnn 4.2p17
+ja-Wnndict 4.2p1
+ja-kinput2-canna 3.0p7
+ja-kinput2-canna-wnn 3.0p7
+ja-kinput2-wnn 3.0p7
+ja-onew-canna 2.2.10p5
+ja-onew-wnn4 2.2.10p5
+ja-onew-wnn4-canna 2.2.10p5
+jag 0.3.7
+jdk-ca-certs 1.0p0
+kajongg 26.08.1
+ko-Wnn 4.2p11
+ko-Wnndict 4.2p1
+krdc 26.08.1
+ksnip 1.11.0
+ldc 1.35.0p1
+libappindicator 12.10.0
+libindicator 12.10.1
+macutil 2.0b3p4
+majordomo 1.94.5p7
+makehuman 1.3.0p1
+malo-firmware 1.4p5
+mimepp 1.0p1
+minecraft-server 26.3
+mlpack 3.4.2p1
+msaptosfonts 4.40
+msctfonts 1.0
+msfluentfonts 1.0
+msttcorefonts 2.0p5
+msttcorefonts-no_comic 2.0p5
+mtw-firmware 20230804
+mwx-firmware 20260309p0
+mxconns 3.1.10p0
+nblood 1.01.20231020p2
+nginx-headers_more 1.30.9
+nono 1.8.1
+nssl 005p5
+ogle-altivec 0.9.2p26
+ogre 1.9.0p7
+ogre-samples 1.9.0p7
+ogx-firmware 20171128
+oolite 1.73.4p21
+openmsx 21.0
+opentyrian-data 2.1
+orthanc-plugin-postgresql 4.0p5
+orthanc-plugin-webviewer 2.8p4
+otus-firmware 1.0p1
+p5-Apache-DB 0.18
+p5-GPG 0.06p3
+p5-Lingua-EN-Summarize 0.2p1
+p5-gnupod 0.99.8p5
+pg_sqlite_fdw 2.5.0
+pgt-firmware 1.2p5
+pkfonts-dpi118 1.0p1
+pkfonts-dpi240 1.0p1
+pkfonts-dpi300 1.0p1
+pkfonts-dpi360 1.0p1
+pkfonts-dpi400 1.0p1
+pkfonts-dpi600 1.0p1
+pkgconfig 0.29.2p2
+pmacct 1.7.9
+pmacct-mysql 1.7.9
+pmacct-postgresql 1.7.9
+pnp4nagios 0.6.26p3
+pnp4nagios-cgi 0.6.26p3
+py3-flask-appbuilder 5.1.0p1
+py3-flask-limiter 3.12p0
+py3-mlpack 3.4.2p5
+py3-test-lazy-fixture 0.6.3p4
+qcad 3.32.4.0
+qcpas-firmware 20250410
+qflow 1.4.83p4
+qwx-firmware 20240909p0
+qwz-firmware 20260309
+radeondrm-firmware 20260519
+retrosmart-icon-theme 0.20170803p0
+riscv64-spacemit-dtb-firmware 1.0
+rstudio 1.3.959p15
+ruby34-diff-lcs 1.5.1
+ruby34-isolate 3.2.1p4
+ruby34-rake-compiler 1.2.5
+ruby34-rspec 3.8.0p1
+ruby34-rspec-core 3.8.2
+ruby34-rspec-expectations 3.8.4
+ruby34-rspec-mocks 3.8.1
+ruby34-rspec-support 3.8.2
+salt-testing 2018.9.21p8
+sauerbraten 20201227
+sauerbraten-data 20201227p0
+scorched3d 44p4
+snappy-java 1.1.10.8
+soundtracker 1.0.1
+spiff 1.0p1
+squeezecenter 7.3.3p9
+sumwars 0.5.8p7
+sunclock-maps 3.57
+sushi 46.0p2
+tarsnap 1.0.41p0
+tde2e 1.8.65
+terraria-server 1.4.5.8
+thcrut 0.1p1
+tphdisk 1.0p1
+tpwireless 0.2p0
+uath-firmware 2.0p1
+ulpt-firmware 1.0p0
+unarj 2.43p3
+unifi 10.6.106p0 9.0.118p0
+unknown-horizons 2019.1pl20231221
+upgt-firmware 1.1p5
+uvideo-firmware 1.2p3
+v 0.4.5
+valgrind 3.21.0p2
+vmm-firmware 1.16.3p12
+vmware-vncpasswd 0.0
+wily_9libs 0.13.41p0v1
+wmx 8p4
+wpi-firmware 3.2p1
+xbomber 0.8p2
+xephem 3.2.3p9
+zelda3-data 0.3p0
+zelda3-rom 0.0
+zelda3-sprites 0.1pre20221101
+zh-Wnn 4.2p11
+zh-Wnndict 4.2p1
+zh-fonts-taipei 1.01p2
+zmtx-zmrx 1.02p2
+--- different version (index.txt / ports-INDEX)
+ImageMagick 6.9.13.55 / 6.9.13.59
+age 1.3.2 / 1.4.0
+age-plugin-yubikey 0.5.1 / 0.6.0
+aide 0.19.4 / 0.19.5
+amavisd-new 2.14.0p0 / 2.14.0p1
+amavisd-new-utils 2.14.0 / 2.14.0p1
+amule 3.1.0 / 3.2.0
+amuled 3.1.0 / 3.2.0
+amuleweb 3.1.0 / 3.2.0
+ap2-mod_perl 2.0.13 / 2.0.14
+apache-httpd 2.4.69 / 2.4.72
+bird 3.3.2 2.19.2 / 2.20.1 3.4.1
+blackbox_exporter 0.28.0 / 0.30.0
+borgbackup 2.0.0beta24p0v0 1.4.5 / 1.4.5p0 2.0.0beta24p1v0
+brotli 1.2.0 / 1.2.1
+cabextract 1.11 / 1.12
+caddy 2.11.4p2 / 2.11.9
+capstone 5.0 / 5.0.9
+certbot 5.8.0 / 5.12.0
+chromium 154.0.8037.92 / 156.0.8078.73
+clamav 1.5.4 / 1.5.5
+claws-mail 4.4.0p1 / 4.4.1p0
+claws-mail-bogofilter 4.4.0p1 / 4.4.1
+claws-mail-bogofilter-ldap 4.4.0p1 / 4.4.1
+claws-mail-ldap 4.4.0p1 / 4.4.1p0
+claws-mail-pdfviewer 4.4.0p1 / 4.4.1
+claws-mail-pdfviewer-ldap 4.4.0p1 / 4.4.1
+claws-mail-spamassassin 4.4.0p1 / 4.4.1
+claws-mail-spamassassin-ldap 4.4.0p1 / 4.4.1
+composer 2.9.8v0 / 2.11.4v0
+cups 2.4.19p0 / 2.4.21
+cups-libs 2.4.19p0 / 2.4.21
+curl 8.22.0 / 8.24.0
+cyberchef 11.4.0 / 11.5.0
+cyrus-imapd 3.13.7 / 3.14.0beta1
+cyrus-imapd-clamav 3.13.7 / 3.14.0beta1
+deno 2.9.7 / 2.9.8
+dovecot-pigeonhole 0.5.21.1v1 / 0.5.21.1p0v1
+dovecot-pigeonhole-ldap 0.5.21.1v1 / 0.5.21.1p0v1
+dropbear 2026.94 / 2026.95
+ejabberd 26.07 / 26.09p0
+elixir 1.20.4 / 1.20.5
+eog 50.3 / 50.4
+erl27-rebar3 3.27.1 / 3.28.1p1
+erl28-rebar3 3.27.1 / 3.28.1p1
+erl29-rebar3 3.27.1 / 3.28.1p1
+erlang 29.1.1v0 27.3.4.18v0 28.5.0.7v0 / 29.2v0 28.5.0.10v0 27.3.4.21v0
+erlang-wx 27.3.4.18v0 29.1.1v0 28.5.0.7v0 / 29.2v0 28.5.0.10v0 27.3.4.21v0
+fetchmail 6.6.8 / 6.6.9
+firefox 157.0p0 / 162.0.1
+firefox-esr 153.4.0 / 153.9.0
+freecad 1.1.0p1 / 1.1.4
+freeipmi 1.6.19 / 1.6.20
+freeradius 3.2.10 / 3.2.11
+freeradius-freetds 3.2.10 / 3.2.11
+freeradius-iodbc 3.2.10 / 3.2.11
+freeradius-ldap 3.2.10 / 3.2.11
+freeradius-memcached 3.2.10 / 3.2.11
+freeradius-mysql 3.2.10 / 3.2.11
+freeradius-pgsql 3.2.10 / 3.2.11
+freeradius-python3 3.2.10 / 3.2.11
+freerdp 3.32.0 / 3.34.2
+fribidi 1.0.17 / 1.0.18
+garglk 2026.1.1v0 / 2026.1.1p0v0
+gd 2.3.3 / 2.3.3p0
+get_iplayer 3.36 / 3.37
+ghostscript 10.08.0 / 10.08.1
+ghostscript-gtk 10.08.0 / 10.08.1
+gitwrapper 0.129 / 0.130
+glib2 2.88.3p1 / 2.88.4
+glib2-networking 2.80.1p0 / 2.90.1
+glycin 2.2.1 / 2.2.3
+gnugk 5.15 / 5.16
+got 0.129 / 0.130
+gotd 0.129 / 0.130
+gotsysd 0.129 / 0.130
+gotwebd 0.129 / 0.130
+gpatch 2.8 / 2.8.1
+gpgme 2.2.0 / 2.2.0p0
+gumbo 0.14.0 / 0.14.1
+handbrake 1.10.2p2 / 1.10.2p3
+harfbuzz 14.5.0 / 14.5.1
+harfbuzz-icu 14.5.0 / 14.5.1
+hashlink 1.15pl0p2 / 1.15pl0p3
+hyperscan-avx2 5.4.2p0 / 5.4.2.1p0
+hyperscan-sse4_2 5.4.2p0 / 5.4.2.1p0
+hyperscan-ssse3 5.4.2p0 / 5.4.2.1p0
+iamb 0.0.12 / 0.0.12p0
+icinga-web2 2.13.0 / 2.13.2
+icinga2 2.16.5p0v0 / 2.16.7v0
+icinga2-ido-mysql 2.16.5p0v0 / 2.16.7v0
+icinga2-ido-pgsql 2.16.5p0v0 / 2.16.7v0
+isc-bind 9.20.29p0v3 / 9.20.32v3
+isc-bind-geoip 9.20.29p0v3 / 9.20.32v3
+jdk 11.0.32.9.1p1v0 25.0.4.7.1v0 17.0.20.8.1v0 21.0.12.8.1v0 / 17.0.21.1.2.1v0 21.0.13.1.2.1v0 25.0.5.1.2.1v0 11.0.33.1.1.1v0
+jpeg 3.2.0v0 / 3.2.2v0
+json-c 0.19 / 0.19p0
+kea 3.2.0p0 / 3.2.1
+kea-mysql 3.2.0p0 / 3.2.1
+kea-pgsql 3.2.0p0 / 3.2.1
+krita 6.0.3p1 / 6.0.3p2
+lfe 2.2.2 / 2.2.2p0
+libarchive 3.8.9 / 3.8.11
+libcares 1.34.8 / 1.34.9
+libgsf 1.14.59 / 1.14.60
+libjxl 0.12.0 / 0.13.0
+libmediainfo 26.05 / 26.10
+libmilter 8.19.0.2p0 / 8.19.0.2p1
+libmspack 0.11alphav2 / 0.12alphap0v2
+librenms 26.9.1.1p0v0 / 26.10.2v0
+librenms-doc 26.9.1.1p0v0 / 26.10.2v0
+librewolf 156.0pl1 / 162.0.1pl1
+libtalloc 2.5.0 / 2.6.0
+libunbound 1.26.1 / 1.26.3
+linphone 6.1.2 / 6.1.2p0
+lucee 6.2.8.20p0 / 6.2.9.4
+mapserver 8.6.6 / 8.6.7
+mapserver-utils 8.6.6 / 8.6.7
+mariadb-client 12.3.3p2v1 / 12.3.4p1v1
+mariadb-server 12.3.3p2v1 / 12.3.4p1v1
+mariadb-tests 12.3.3p2v1 / 12.3.4p1v1
+mbedtls 3.6.7 / 3.6.8
+mediainfo 26.05 / 26.10
+mercurial 7.2.4 / 7.2.6
+mercurial-x11 7.2.4 / 7.2.6
+mimedefang 3.7.1 / 3.7.2
+mlmmj 2.2.0p0 / 2.2.3
+mongodb 4.4.30p4 / 4.4.30p4 8.0.12p0
+mosquitto 2.1.2 / 2.1.4
+mtools 4.0.48 / 4.0.50
+mutt 2.4.2v3 / 2.4.3v3
+mutt-gpgme 2.4.2v3 / 2.4.3v3
+mutt-gpgme-sasl 2.4.2v3 / 2.4.3v3
+mutt-sasl 2.4.2v3 / 2.4.3v3
+mutt-sasl-slang 2.4.2v3 / 2.4.3v3
+nautilus 50.3.1p0 / 50.4
+neatvnc 1.0.1 / 1.0.1p0
+netatalk 4.6.0p0v0 / 4.6.1v0
+newsraft 0.37 / 0.38
+nextcloud 33.0.9p0 35.0.0 34.0.4 / 33.0.9p1 34.0.7p0 35.0.4p0
+nginx 1.30.5p0 / 1.30.9
+nginx-cache_purge 1.30.5p0 / 1.30.9
+nginx-geoip2 1.30.5p0 / 1.30.9
+nginx-image_filter 1.30.5p0 / 1.30.9
+nginx-ldap_auth 1.30.5p0 / 1.30.9
+nginx-lua 1.30.5p0 / 1.30.9
+nginx-mailproxy 1.30.5p0 / 1.30.9
+nginx-modsecurity 1.30.5p0 / 1.30.9
+nginx-naxsi 1.30.5p0 / 1.30.9
+nginx-njs 1.30.5p0 / 1.30.9
+nginx-perl 1.30.5p0 / 1.30.9
+nginx-rtmp 1.30.5p0 / 1.30.9
+nginx-securelink 1.30.5p0 / 1.30.9
+nginx-stream 1.30.5p0 / 1.30.9
+nginx-xslt 1.30.5p0 / 1.30.9
+ngircd 27 / 29
+ngircd-ident 27 / 29
+node 24.21.0v0 / 24.24.0v0
+nss 3.130 / 3.130p0
+openexr 3.5.1 / 3.5.3
+openexr-doc 3.5.1 / 3.5.3
+openexr-tools 3.5.1 / 3.5.3
+openjp2 2.5.4 / 2.5.4p0
+openjph 0.32.0 / 0.32.0p0
+openldap-client 2.6.15v0 / 2.6.16v0
+openldap-client-gssapi 2.6.15v0 / 2.6.16v0
+openldap-server 2.6.15v0 / 2.6.16v0
+openldap-server-aci 2.6.15v0 / 2.6.16v0
+openldap-server-aci-gssapi 2.6.15v0 / 2.6.16v0
+openldap-server-gssapi 2.6.15v0 / 2.6.16v0
+opensmtpd-filter-spamassassin 0.8 / 0.8p0
+openssl 4.0.3v0 3.5.9v0 / 3.5.10v0 4.0.3v0
+openvpn 2.7.7 / 2.7.10
+openvpn-mbedtls 2.7.7 / 2.7.10
+orca 50.2 / 50.3
+p5-Image-ExifTool 13.56 / 13.68
+p5-Mail-SpamAssassin 4.0.2 / 4.0.3
+p5-PDF-API2 2.048 / 2.049
+p5-Text-CSV_XS 1.64 / 1.65
+p5-Time-TimeDate 2.35 / 2.37
+p5-mapscript 8.6.6 / 8.6.7
+pdfio 1.6.5 / 1.6.5p0
+pgbouncer 1.26.0 / 1.26.2
+pgpool-II 4.6.7p2 / 4.6.8
+php 8.4.26 8.5.11 8.3.33p0 / 8.5.14 8.4.29 8.3.38
+php-apache 8.4.26 8.5.11 8.3.33p0 / 8.5.14 8.4.29 8.3.38
+php-bz2 8.3.33p0 8.5.11 8.4.26 / 8.3.38 8.4.29 8.5.14
+php-cgi 8.4.26 8.3.33p0 8.5.11 / 8.5.14 8.3.38 8.4.29
+php-curl 8.4.26 8.5.11 8.3.33p0 / 8.3.38 8.4.29 8.5.14
+php-dba 8.3.33p0 8.5.11 8.4.26 / 8.3.38 8.4.29 8.5.14
+php-dbg 8.5.11 8.3.33p0 8.4.26 / 8.3.38 8.4.29 8.5.14
+php-enchant 8.5.11 8.3.33p0 8.4.26 / 8.4.29 8.5.14 8.3.38
+php-gd 8.5.11 8.4.26 8.3.33p0 / 8.5.14 8.3.38 8.4.29
+php-gmp 8.5.11 8.3.33p0 8.4.26 / 8.3.38 8.4.29 8.5.14
+php-imap 8.3.33p0 / 8.3.38
+php-intl 8.5.11 8.3.33p0 8.4.26 / 8.5.14 8.4.29 8.3.38
+php-ldap 8.3.33p0 8.5.11 8.4.26 / 8.4.29 8.5.14 8.3.38
+php-mapscript 8.6.6 / 8.6.7
+php-mysqli 8.3.33p0 8.4.26 8.5.11 / 8.5.14 8.3.38 8.4.29
+php-odbc 8.4.26 8.5.11 8.3.33p0 / 8.3.38 8.5.14 8.4.29
+php-pcntl 8.4.26 8.5.11 8.3.33p0 / 8.4.29 8.5.14 8.3.38
+php-pdo_dblib 8.3.33p0 8.4.26 8.5.11 / 8.3.38 8.4.29 8.5.14
+php-pdo_mysql 8.5.11 8.4.26 8.3.33p0 / 8.5.14 8.3.38 8.4.29
+php-pdo_odbc 8.5.11 8.4.26 8.3.33p0 / 8.3.38 8.5.14 8.4.29
+php-pdo_pgsql 8.3.33p0 8.4.26 8.5.11 / 8.3.38 8.4.29 8.5.14
+php-pdo_sqlite 8.3.33p0 8.4.26 8.5.11 / 8.4.29 8.5.14 8.3.38
+php-pgsql 8.3.33p0 8.5.11 8.4.26 / 8.3.38 8.4.29 8.5.14
+php-pspell 8.3.33p0 / 8.3.38
+php-shmop 8.4.26 8.5.11 8.3.33p0 / 8.4.29 8.5.14 8.3.38
+php-snmp 8.5.11 8.3.33p0 8.4.26 / 8.5.14 8.4.29 8.3.38
+php-soap 8.4.26 8.5.11 8.3.33p0 / 8.3.38 8.5.14 8.4.29
+php-sqlite3 8.3.33p0 8.4.26 8.5.11 / 8.3.38 8.4.29 8.5.14
+php-tidy 8.4.26 8.3.33p0 8.5.11 / 8.3.38 8.4.29 8.5.14
+php-xsl 8.4.26 8.3.33p0 8.5.11 / 8.5.14 8.4.29 8.3.38
+php-zip 8.4.26 8.5.11 8.3.33p0 / 8.5.14 8.4.29 8.3.38
+pizauth 1.1.0 / 1.1.1
+plakar 1.1.7 / 1.1.8
+polkit 127p0 / 128
+postfix 3.11.7p0v0 3.5.28 / 3.5.29 3.11.8v0
+postfix-ldap 3.5.28 3.11.7p0v0 / 3.11.8v0 3.5.29
+postfix-mysql 3.11.7p0v0 3.5.28 / 3.11.8v0 3.5.29
+postfix-pgsql 3.11.7p0v0 3.5.28 / 3.11.8v0 3.5.29
+postfix-sasl2 3.11.7p0v0 3.5.28 / 3.5.29 3.11.8v0
+postfix-sasl2-ldap 3.11.7p0v0 3.5.28 / 3.5.29 3.11.8v0
+postfix-sasl2-mysql 3.11.7p0v0 3.5.28 / 3.5.29 3.11.8v0
+postfix-sasl2-pgsql 3.11.7p0v0 3.5.28 / 3.11.8v0 3.5.29
+postgresql-client 18.6 / 18.7
+postgresql-contrib 18.6 / 18.7
+postgresql-docs 18.6 / 18.7
+postgresql-pg_upgrade 18.6 / 18.7
+postgresql-plpython 18.6 / 18.7
+postgresql-previous 17.11 / 17.12
+postgresql-server 18.6 / 18.7
+powerdns 5.1.4p0 / 5.1.7
+powerdns-ldap 5.1.4 / 5.1.7
+powerdns-mysql 5.1.4 / 5.1.7
+powerdns-pgsql 5.1.4 / 5.1.7
+powerdns-recursor 5.4.6 / 5.4.8
+prismlauncher 11.1.0 / 11.1.1
+prosody 13.0.7 / 13.0.8
+py3-Pillow 12.3.0 / 13.0.0
+py3-acme 5.8.0 / 5.12.0
+py3-aioquic 1.3.0 / 1.3.0p0
+py3-asyncssh 2.22.0 / 2.24.1
+py3-bleach 6.3.0p2 / 6.4.0
+py3-brotli 1.2.0 / 1.2.1
+py3-brotlicffi 1.2.0.1p0 / 1.2.1.0
+py3-capstone 5.0p3 / 5.0.9
+py3-josepy 2.2.0p0 / 2.4.0
+py3-mapscript 8.6.6 / 8.6.7
+py3-multipart 2.0.0 / 2.0.2
+py3-pip 26.2.1 / 26.2.2
+py3-pymysql 1.1.0p2 / 1.2.3
+py3-python-discovery 1.5.0 / 1.6.4
+py3-sqlparse 0.5.5p1 / 0.6.1
+py3-talloc 2.5.0 / 2.6.0
+py3-tz 2026.4 / 2026.6
+py3-tzdata 2026.4 / 2026.6
+py3-virtualenv 21.9.1 / 21.14.12
+py3-yt_dlp_ejs 0.8.0 / 0.9.0
+python 3.14.7p0 2.7.18p16 / 2.7.18p16 3.14.11
+python-gdbm 3.14.7 2.7.18p0 / 3.14.11 2.7.18p0
+python-idle 2.7.18p1 3.14.7 / 2.7.18p1 3.14.11
+python-tests 2.7.18p1 3.14.7 / 3.14.11 2.7.18p1
+python-tkinter 3.14.7 2.7.18p1 / 2.7.18p1 3.14.11
+quirks 7.227 / 7.228
+racktables 0.22.0p1 / 0.22.1
+rclone 1.75.1 / 1.76.1
+redis 8.10.2 6.2.24p0 / 8.10.3p0 6.2.24p0
+restic 0.19.1 / 0.20.0
+roundcubemail 1.7.4 / 1.7.7
+routinator 0.15.2 / 0.15.3
+rspamd 4.2.0p0v0 / 4.3.3v0
+rspamd-hyperscan 4.2.0p0v0 / 4.3.3v0
+rsync 3.5.1 / 3.5.2p0
+rsync-minimal 3.5.1 / 3.5.2p0
+ruby 3.3.12 3.4.11 4.0.7 / 3.4.12 4.0.9 3.3.13
+ruby33-ri_docs 3.3.12 / 3.3.13
+ruby34-ri_docs 3.4.11 / 3.4.12
+ruby40-ri_docs 4.0.7 / 4.0.9
+samba 4.25.0v0 / 4.25.4v0
+samba-docs 4.25.0v0 / 4.25.4v0
+screen 5.0.2 / 5.0.3
+sendmail 8.19.0.2p0 / 8.19.0.2p1
+sendmail-ldap 8.19.0.2p0 / 8.19.0.2p1
+sendmail-ldap-sasl 8.19.0.2p0 / 8.19.0.2p1
+sendmail-sasl 8.19.0.2p0 / 8.19.0.2p1
+sequoia-sq 1.4.0 / 1.5.1
+shotcut 26.8.1 / 26.9.27
+sngrep 1.8.4 / 1.10.0
+sogo 5.12.11 / 5.12.14
+sope 5.12.11 / 5.12.14
+sope-mysql 5.12.11 / 5.12.14
+sope-postgres 5.12.11 / 5.12.14
+squid 7.7p0v0 / 7.8p0v0
+squid-krb5 7.7p0v0 / 7.8p0v0
+squid-ldap 7.7v0 / 7.8p0v0
+sslscan 2.2.3p0 / 2.2.3p1
+stagit 1.2 / 1.3
+sysclean 4.2 / 4.2p0
+tb-browser 15.0.24 / 16.0.4
+tb-noscript 13.6.35.1984 / 13.6.40.1984
+thunderbird 153.4.0 / 153.9.0
+tigervnc 1.16.2v0 / 1.16.2p0v0
+tnef 1.4.18 / 1.5.0
+tomcat 11.0.26 9.0.122 10.1.60 / 10.1.63 9.0.125 11.0.30
+tomcat-examples 9.0.122 11.0.26 10.1.60 / 10.1.63 11.0.30 9.0.125
+tor 0.4.9.13 / 0.4.9.18
+tor-browser 15.0.24 / 16.0.4
+tshark 4.6.9 / 4.6.11
+unrtf 0.21.10 / 0.21.13
+uv 0.12.16 / 0.13.4
+vaultwarden 1.37.3 / 1.37.5
+vaultwarden-mysql 1.37.3 / 1.37.5
+vaultwarden-postgresql 1.37.3 / 1.37.5
+vaultwarden-web 2026.7.0 / 2026.10.1
+vim 9.2.1125p0 / 9.2.1559
+vim-classic 8.3.0pl20260916 / 8.3.1
+vim-classic-gtk3 8.3.0pl20260916 / 8.3.1
+vim-classic-gtk3-lua 8.3.0pl20260916 / 8.3.1
+vim-classic-gtk3-python3 8.3.0pl20260916 / 8.3.1
+vim-classic-lua 8.3.0pl20260916 / 8.3.1
+vim-classic-python3 8.3.0pl20260916 / 8.3.1
+vim-gtk3 9.2.1125p0 / 9.2.1559
+vim-gtk3-lua 9.2.1125p0 / 9.2.1559
+vim-gtk3-perl-python3-ruby 9.2.1125p0 / 9.2.1559
+vim-gtk3-python3 9.2.1125p0 / 9.2.1559
+vim-lua 9.2.1125p0 / 9.2.1559
+vim-perl-python3-ruby 9.2.1125p0 / 9.2.1559
+vim-python3 9.2.1125p0 / 9.2.1559
+vim-ruby 9.2.1125p0 / 9.2.1559
+visidata 3.4pl1 / 3.5.1
+vkquake 1.36.0 / 1.37.0p2
+vnstat 2.13v0 / 2.14v0
+vnstati 2.13v0 / 2.14v0
+vvdec 3.1.0pl20260121 / 3.3.0
+webkitgtk41 2.54.0p0 / 2.54.5
+webkitgtk60 2.54.0p0 / 2.54.5
+wireshark 4.6.9 / 4.6.11
+xwayland 24.1.13 / 24.1.15
+xz 5.8.4 / 5.8.5
+yt-dlp 2026.08.19 / 2026.12.06
+zsh 5.9.2 / 5.9.3
+zstd 1.5.7p0 / 1.5.7p1

@@ -1,0 +1,68 @@
+10c10
+< brotli-1.2.0
+---
+> brotli-1.2.1
+15,16c15,16
+< cups-libs-2.4.19p0
+< curl-8.22.0
+---
+> cups-libs-2.4.21
+> curl-8.24.0
+30c30
+< firefox-esr-153.4.0
+---
+> firefox-esr-153.9.0
+32c32
+< fribidi-1.0.17
+---
+> fribidi-1.0.18
+40,41c40,41
+< glib2-2.88.3p1
+< glib2-networking-2.80.1p0
+---
+> glib2-2.88.4
+> glib2-networking-2.90.1
+65c65
+< harfbuzz-14.5.0
+---
+> harfbuzz-14.5.1
+70c70
+< jpeg-3.2.0v0
+---
+> jpeg-3.2.2v0
+75c75
+< libarchive-3.8.9
+---
+> libarchive-3.8.11
+96c96
+< libgsf-1.14.59
+---
+> libgsf-1.14.60
+121c121
+< libunbound-1.26.1
+---
+> libunbound-1.26.3
+156c156
+< openjp2-2.5.4
+---
+> openjp2-2.5.4p0
+168c168
+< polkit-127p0
+---
+> polkit-128
+184c184
+< python-3.14.7p0
+---
+> python-3.14.11
+188c188
+< quirks-7.227
+---
+> quirks-7.228
+235c235
+< xz-5.8.4
+---
+> xz-5.8.5
+237c237
+< zstd-1.5.7p0
+---
+> zstd-1.5.7p1

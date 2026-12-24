@@ -1,0 +1,1 @@
+/dev/sd0h on /usr/local type ffs (local, nodev, wxallowed, read-only)

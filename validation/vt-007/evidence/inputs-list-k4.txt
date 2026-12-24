@@ -1,0 +1,17 @@
+What row K-4 adds to the local copy beyond inputs-list.txt, before the retrieval.
+Reason: the row needs a package whose sample configuration file differs between
+its release version and its update. Of the 19 updated packages of the desktop
+guest, one installs sample files, firefox-esr (k4-samples-of-updates.txt); the
+sample files of its two versions were not compared. The row uses vnstat, whose
+sample file differs; ngircd is the second package. The release versions are
+installed first and then updated. Sizes: as the listings of the mirror state
+them.
+
+kind	file	size in bytes
+release package	vnstat-2.13v0.tgz	140163
+release package	ngircd-27.tgz	242473
+update	vnstat-2.14v0.tgz	146051
+update	ngircd-29.tgz	259388
+
+sum: 788075 bytes
+Not in the sum: dependencies that pkg_add asks for and that the local copy lacks.

@@ -1,0 +1,41 @@
+39861 xfce4-session           xfce4-session
+43333 dbus-launch             /usr/local/bin/dbus-launch --sh-syntax --exit-wit
+47091 dbus-daemon             /usr/local/bin/dbus-daemon --syslog --fork --prin
+15294 at-spi-bus-launcher     /usr/local/libexec/at-spi-bus-launcher
+40560 dbus-daemon             /usr/local/bin/dbus-daemon --config-file=/usr/loc
+92242 xfconfd                 /usr/local/lib/xfce4/xfconf/xfconfd
+27765 at-spi2-registryd       /usr/local/libexec/at-spi2-registryd
+76616 ssh-agent               /usr/bin/ssh-agent -s
+36855 gpg-agent               /usr/local/bin/gpg-agent --sh --daemon
+ 6358 xfwm4                   xfwm4
+63618 gvfsd                   /usr/local/libexec/gvfsd
+45136 xfsettingsd             xfsettingsd
+92981 dconf-service           /usr/local/libexec/dconf-service
+73634 xfce4-panel             xfce4-panel
+52938 thunar                  Thunar --daemon (thunar)
+89862 xfdesktop               xfdesktop
+17241 sh                      /bin/sh /home/tester/.rig/launcher.sh
+35951 xidle                   /usr/X11R6/bin/xidle
+60376 xfce4-screensaver       xfce4-screensaver
+19501 xfce4-power-manager     xfce4-power-manager
+  186 xfce4-notifyd           /usr/local/lib/xfce4/notifyd/xfce4-notifyd
+80984 tumblerd                /usr/local/lib/tumbler-1/tumblerd
+89517 gvfsd-metadata          /usr/local/libexec/gvfsd-metadata
+18560 gvfsd-trash             /usr/local/libexec/gvfsd-trash --spawner :1.9 /or
+94336 wrapper-2.0             /usr/local/lib/xfce4/panel/wrapper-2.0 /usr/local
+34676 wrapper-2.0             /usr/local/lib/xfce4/panel/wrapper-2.0 /usr/local
+31533 sh                      sh /home/tester/.rig/in/test.sh /home/tester/.rig
+75958 firefox-esr             firefox-esr about:blank
+92434 mousepad                mousepad
+35686 python3.14              python3 /usr/local/bin/gdbus-codegen --body --out
+95837 firefox-esr             /usr/local/lib/firefox-esr/firefox-esr -contentpr
+16290 firefox-esr             /usr/local/lib/firefox-esr/firefox-esr -contentpr
+68020 firefox-esr             firefox-esr: -/usr/local/lib/firefox-esr/firefox-
+17641 firefox-esr             firefox-esr: -/usr/local/lib/firefox-esr/firefox-
+20972 firefox-esr             firefox-esr: -/usr/local/lib/firefox-esr/firefox-
+68123 firefox-esr             firefox-esr: -/usr/local/lib/firefox-esr/firefox-
+14303 firefox-esr             firefox-esr: -/usr/local/lib/firefox-esr/firefox-
+51533 firefox-esr             firefox-esr: -/usr/local/lib/firefox-esr/firefox-
+35886 firefox-esr             firefox-esr: -/usr/local/lib/firefox-esr/firefox-
+46757 firefox-esr             firefox-esr: -/usr/local/lib/firefox-esr/firefox-
+51480 sleep                   sleep 1

@@ -1,0 +1,2 @@
+SHA256 (/etc/ngircd/ngircd.conf) = 48ef69bf169ff62150a7412a2ef7b16097286931351039428b0625fa483b5e43
+SHA256 (/etc/vnstat.conf) = c6469e85a2482c09f35ff92daaa440fceccdc12bb43379648684cef4353aff4d

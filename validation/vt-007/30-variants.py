@@ -2,7 +2,7 @@
 """VT-007: the variants of the source that a failure needs (H-005-01, section
 5, design item 3).
 
-usage: python3 -I -B validation/vt-007/30-variants.py syspatch
+usage: python3 -I -B validation/vt-007/30-variants.py syspatch|firmware|packages|dbupdates
 
 Each variant is a directory below served/vt-007/ with the layout of the
 mirror. Its files are hard links to the files of the local copy, except the
@@ -105,9 +105,63 @@ def firmware():
               f"of the local copy {os.path.getsize(os.path.join(source, changed))} bytes")
 
 
+def packages():
+    """The two package directories of the service, as the guest sees them,
+    with one file of packages-stable changed, shortened or missing. The
+    listing (index.html) stays the same, so a missing file is still named."""
+    served = os.path.join(rig.WORK, "served", "pub", "OpenBSD", "8.0")
+    for variant, name in (("badpkg", "curl-8.24.0.tgz"), ("short", "curl-8.24.0.tgz"),
+                          ("missingdep", "nss-3.130p0.tgz")):
+        top = os.path.join(SERVED, "pkg-" + variant)
+        shutil.rmtree(top, ignore_errors=True)
+        for sub in ("packages", "packages-stable"):
+            source = os.path.join(served, sub, "amd64")
+            target = os.path.join(top, "8.0", sub, "amd64")
+            os.makedirs(target)
+            for entry in sorted(os.listdir(source)):
+                path = os.path.join(source, entry)
+                if os.path.isfile(path):
+                    os.link(path, os.path.join(target, entry))
+        path = os.path.join(top, "8.0", "packages-stable", "amd64", name)
+        size = os.path.getsize(path)
+        if variant == "missingdep":
+            os.unlink(path)
+            print(f"pkg-{variant}: {name} is missing")
+            continue
+        with open(path, "rb") as f:
+            data = f.read()
+        replace(path, flipped(data, len(data) // 2) if variant == "badpkg" else data[:len(data) // 2])
+        print(f"pkg-{variant}: {name}: {os.path.getsize(path)} bytes, SHA-256 {digest(path)}; "
+              f"of the local copy {size} bytes")
+
+
+def dbupdates():
+    """The directory of dbupdate(8), with the signed list or the archive
+    changed. The stand-in of a guest (standin.sh) retrieves it from here."""
+    source = os.path.join(MIRROR, "dbupdates")
+    for variant, name in (("badlist", os.path.join("80", "SHA256.sig")), ("badarch", "dbupdates.tgz")):
+        top = os.path.join(SERVED, "db-" + variant)
+        shutil.rmtree(top, ignore_errors=True)
+        os.makedirs(os.path.join(top, "80"))
+        for entry in (os.path.join("80", "SHA256.sig"), "dbupdates.tgz"):
+            os.link(os.path.join(source, entry), os.path.join(top, entry))
+        path = os.path.join(top, name)
+        with open(path, "rb") as f:
+            data = f.read()
+        if variant == "badlist":
+            # one digit of the checksum in the signed message
+            at = data.rindex(b" = ") + 3
+            changed = data[:at] + (b"0" if data[at:at + 1] != b"0" else b"1") + data[at + 1:]
+        else:
+            changed = flipped(data, len(data) // 2)
+        replace(path, changed)
+        print(f"db-{variant}: {name}: SHA-256 {digest(path)}; "
+              f"of the local copy {digest(os.path.join(source, name))}")
+
+
 if __name__ == "__main__":
-    what = {"syspatch": syspatch, "firmware": firmware}
+    what = {"syspatch": syspatch, "firmware": firmware, "packages": packages, "dbupdates": dbupdates}
     if len(sys.argv) == 2 and sys.argv[1] in what:
         what[sys.argv[1]]()
     else:
-        rig.fail("usage: 30-variants.py syspatch|firmware")
+        rig.fail("usage: 30-variants.py syspatch|firmware|packages|dbupdates")

@@ -1,0 +1,1 @@
+/var/db/pkg/partial-curl-8.24.0
