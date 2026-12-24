@@ -1,0 +1,1 @@
+Paths that differ between the measurements b3-b (28032 objects) and b3-c (28032 objects): 0

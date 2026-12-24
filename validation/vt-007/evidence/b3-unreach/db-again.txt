@@ -1,0 +1,7 @@
+certificates in /etc/ssl/cert.pem: 113
+of them the authority of the test: 1
+SHA256 (/etc/ssl/cert.pem) = de70c2abfac0c4527374d5a122839d8239e75cc209708bd9b7d81f2e2c90601f
+files under /usr/share/zoneinfo: 605, SHA256 over their contents in the order of the names: 17bb8efd471d76234328d3a5d83fe62dff812b24d3a4712347e4dc84e9318ba1
+total 8
+-rw-r--r--  1 root  wheel  260 Dec 24 01:43 in-SHA256
+-rw-r--r--  1 root  wheel  242 Dec 24 01:43 out-SHA256.sig
