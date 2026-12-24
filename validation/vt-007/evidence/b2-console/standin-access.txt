@@ -1,0 +1,5 @@
+ftp.openbsd.org 127.0.0.1 - - [24/Dec/2026:01:34:32 +0000] "GET /pub/OpenBSD/dbupdates/80/SHA256.sig HTTP/1.1" 200 242
+ftp.openbsd.org 127.0.0.1 - - [24/Dec/2026:01:34:32 +0000] "GET /pub/OpenBSD/dbupdates/dbupdates.tgz HTTP/1.1" 200 346087
+ftp.openbsd.org 127.0.0.1 - - [24/Dec/2026:01:34:57 +0000] "GET /pub/OpenBSD/dbupdates/80/SHA256.sig HTTP/1.1" 200 242
+ftp.openbsd.org 127.0.0.1 - - [24/Dec/2026:01:34:57 +0000] "GET /pub/OpenBSD/dbupdates/dbupdates.tgz HTTP/1.1" 200 346087
+ftp.openbsd.org 127.0.0.1 - - [24/Dec/2026:01:35:32 +0000] "GET /pub/OpenBSD/dbupdates/80/SHA256.sig HTTP/1.1" 200 242

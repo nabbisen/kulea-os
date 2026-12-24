@@ -1,0 +1,4 @@
+cert.pem is cert.local.pem followed by cert.pem of the archive
+certificates in cert.pem of the archive: 112
+--- diff -rq of the zone files of the archive and of the system
+no difference

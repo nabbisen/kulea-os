@@ -1,0 +1,12 @@
+2026-12-24T02:12:50Z 200 GET /vt-007/db-badarch/80/SHA256.sig HTTP/1.1
+2026-12-24T02:12:50Z 200 GET /vt-007/db-badarch/dbupdates.tgz HTTP/1.1
+2026-12-24T02:13:07Z 404 GET /vt-007-mark/b3-n-begin HTTP/1.1
+2026-12-24T02:13:07Z 404 GET /vt-007-mark/b3-n-end HTTP/1.1
+2026-12-24T02:13:17Z 404 GET /vt-007-mark/b3-run-begin HTTP/1.1
+2026-12-24T02:13:17Z 404 GET /vt-007-mark/b3-run-end HTTP/1.1
+2026-12-24T02:13:26Z 200 GET /pub/OpenBSD/dbupdates/80/SHA256.sig HTTP/1.1
+2026-12-24T02:13:26Z 200 GET /pub/OpenBSD/dbupdates/dbupdates.tgz HTTP/1.1
+2026-12-24T02:13:26Z 404 GET /vt-007-mark/b3-again-begin HTTP/1.1
+2026-12-24T02:13:26Z 404 GET /vt-007-mark/b3-again-end HTTP/1.1
+2026-12-24T02:13:26Z 404 GET /vt-007-mark/b3-again-n-begin HTTP/1.1
+2026-12-24T02:13:26Z 404 GET /vt-007-mark/b3-again-n-end HTTP/1.1

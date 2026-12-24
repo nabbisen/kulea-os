@@ -1,0 +1,8 @@
+2026-12-24T01:37:12Z 200 GET /pub/OpenBSD/dbupdates/80/SHA256.sig HTTP/1.1
+2026-12-24T01:37:12Z 200 GET /pub/OpenBSD/dbupdates/dbupdates.tgz HTTP/1.1
+2026-12-24T01:37:12Z 404 GET /vt-007-mark/b2-n-tty-begin HTTP/1.1
+2026-12-24T01:37:37Z 404 GET /vt-007-mark/b2-n-tty-end HTTP/1.1
+2026-12-24T01:37:37Z 404 GET /vt-007-mark/b2-install-tty-begin HTTP/1.1
+2026-12-24T01:38:04Z 404 GET /vt-007-mark/b2-install-tty-end HTTP/1.1
+2026-12-24T01:38:04Z 404 GET /vt-007-mark/b2-none-tty-begin HTTP/1.1
+2026-12-24T01:40:16Z 404 GET /vt-007-mark/b2-none-tty-end HTTP/1.1

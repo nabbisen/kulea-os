@@ -1,0 +1,2 @@
+Paths that differ between the measurements b2-b (28038 objects) and b2-c (28038 objects): 1
+changed /var/www/logs/access.log (size, sha256)

@@ -1,0 +1,3 @@
+Paths that differ between the measurements b3-a (28036 objects) and b3-b (28037 objects): 2
+added   /var/dbupdate
+changed /var/www/logs/access.log (size, sha256)

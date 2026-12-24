@@ -1,0 +1,5 @@
+certificates in /etc/ssl/cert.pem: 127
+of them the authority of the test: 1
+SHA256 (/etc/ssl/cert.pem) = bfd8dbc061cea87759ce40e08bb45d0d1d3d13c91da15f9586c900bc44dc914f
+files under /usr/share/zoneinfo: 605, SHA256 over their contents in the order of the names: 07946b496c3e1adcb07402edb1f74cd1747423b54f31695e12343c1775c70668
+total 0

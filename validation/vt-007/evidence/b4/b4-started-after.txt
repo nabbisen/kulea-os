@@ -1,0 +1,2 @@
+at its start: libssl, certificates loaded at start: rejected: unable to get local issuer certificate
+at its start: libtls, file read at this connection: rejected: certificate verification failed: unable to get local issuer certificate

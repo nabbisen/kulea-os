@@ -1,0 +1,8 @@
+total 700
+-rw-------  1 0  0     623 Dec 24 02:19 cert.aYDgbfZY
+-rw-r--r--  1 0  0     623 Dec 24 02:18 cert.local.pem
+-r--r--r--  1 0  7  321996 Dec 24 02:18 cert.pem
+-rw-r--r--  1 0  0    2703 Oct  7 04:39 ikeca.cnf
+-r--r--r--  1 0  7     745 Oct  7 04:39 openssl.cnf
+drwx------  2 0  0     512 Oct  7 04:39 private
+-r--r--r--  1 0  7    1006 Oct  7 04:39 x509v3.cnf
