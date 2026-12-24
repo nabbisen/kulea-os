@@ -1,0 +1,225 @@
+Paths that differ between the measurements p2-a (27914 objects) and p2-b (28021 objects): 224
+changed /bin/eject (sha256)
+changed /bin/mt (sha256)
+changed /bsd (size, sha256)
+changed /etc/ssl/cert.pem (size, sha256)
+changed /sbin/dump (sha256)
+changed /sbin/ifconfig (sha256)
+changed /sbin/ipsecctl (sha256)
+changed /sbin/isakmpd (size, sha256)
+changed /sbin/mount_nfs (sha256)
+changed /sbin/pfctl (sha256)
+changed /sbin/ping (sha256)
+changed /sbin/ping6 (sha256)
+changed /sbin/rdump (sha256)
+changed /sbin/restore (sha256)
+changed /sbin/route (sha256)
+changed /sbin/rrestore (sha256)
+changed /sbin/umount (sha256)
+changed /usr/X11R6/bin/Xephyr (size, sha256)
+changed /usr/X11R6/bin/Xnest (size, sha256)
+changed /usr/X11R6/bin/Xorg (size, sha256)
+changed /usr/X11R6/bin/Xvfb (size, sha256)
+changed /usr/X11R6/bin/cxpm (size, sha256)
+changed /usr/X11R6/lib/libX11.a (size, sha256)
+changed /usr/X11R6/lib/libX11.so.19.0 (size, sha256)
+changed /usr/X11R6/lib/libXfont2.a (size, sha256)
+changed /usr/X11R6/lib/libXfont2.so.3.0 (size, sha256)
+changed /usr/X11R6/lib/libXi.a (size, sha256)
+changed /usr/X11R6/lib/libXi.so.12.2 (size, sha256)
+changed /usr/X11R6/lib/libXpm.a (size, sha256)
+changed /usr/X11R6/lib/libXpm.so.10.0 (size, sha256)
+changed /usr/X11R6/lib/libXrender.a (sha256)
+changed /usr/X11R6/lib/libXrender.so.6.0 (sha256)
+changed /usr/X11R6/lib/libXtst.a (size, sha256)
+changed /usr/X11R6/lib/libXtst.so.11.0 (size, sha256)
+changed /usr/X11R6/lib/libfontenc.a (size, sha256)
+changed /usr/X11R6/lib/libfontenc.so.4.0 (size, sha256)
+changed /usr/X11R6/lib/modules/libexa.la (size, sha256)
+changed /usr/X11R6/lib/modules/libglamoregl.so (size, sha256)
+changed /usr/X11R6/lib/modules/libint10.la (size, sha256)
+changed /usr/X11R6/lib/modules/libshadowfb.la (size, sha256)
+changed /usr/X11R6/lib/modules/libvgahw.la (size, sha256)
+changed /usr/X11R6/lib/modules/libwfb.la (size, sha256)
+changed /usr/lib/libc.a (sha256)
+changed /usr/lib/libc.so.104.0 (sha256)
+changed /usr/lib/libc_p.a (sha256)
+changed /usr/lib/libssl.a (size, sha256)
+changed /usr/lib/libssl.so.60.2 (size, sha256)
+changed /usr/lib/libssl_p.a (size, sha256)
+changed /usr/lib/libz.a (size, sha256)
+changed /usr/lib/libz.so.7.2 (size, sha256)
+changed /usr/lib/libz_p.a (size, sha256)
+added   /usr/sbin/dbupdate
+changed /usr/sbin/nsd (size, sha256)
+changed /usr/sbin/nsd-checkconf (size, sha256)
+changed /usr/sbin/nsd-checkzone (size, sha256)
+changed /usr/sbin/nsd-control (size, sha256)
+added   /usr/share/man/man8/dbupdate.8
+changed /usr/share/man/man8/isakmpd.8 (size, sha256)
+changed /usr/share/relink/kernel (mode)
+changed /usr/share/relink/kernel/GENERIC.MP (gid)
+changed /usr/share/relink/kernel/GENERIC.MP/aesni.o (mode, gid, size, sha256)
+changed /usr/share/relink/kernel/GENERIC.MP/bsd (gid, size, sha256)
+changed /usr/share/relink/kernel/GENERIC.MP/bsd-comp.o (mode, gid, size, sha256)
+changed /usr/share/relink/kernel/GENERIC.MP/deflate.o (mode, gid, size, sha256)
+changed /usr/share/relink/kernel/GENERIC.MP/fq_codel.o (mode, gid, size, sha256)
+changed /usr/share/relink/kernel/GENERIC.MP/gap.link (sha256)
+changed /usr/share/relink/kernel/GENERIC.MP/gap.o (gid, size, sha256)
+changed /usr/share/relink/kernel/GENERIC.MP/if.o (mode, gid, sha256)
+changed /usr/share/relink/kernel/GENERIC.MP/if_bnxt.o (mode, gid, sha256)
+changed /usr/share/relink/kernel/GENERIC.MP/if_em.o (mode, gid, sha256)
+changed /usr/share/relink/kernel/GENERIC.MP/if_iavf.o (mode, gid, sha256)
+changed /usr/share/relink/kernel/GENERIC.MP/if_ice.o (mode, gid, sha256)
+changed /usr/share/relink/kernel/GENERIC.MP/if_igc.o (mode, gid, sha256)
+changed /usr/share/relink/kernel/GENERIC.MP/if_ix.o (mode, gid, sha256)
+changed /usr/share/relink/kernel/GENERIC.MP/if_ixl.o (mode, gid, sha256)
+changed /usr/share/relink/kernel/GENERIC.MP/if_rport.o (mode, gid, sha256)
+changed /usr/share/relink/kernel/GENERIC.MP/if_spppsubr.o (mode, gid, size, sha256)
+changed /usr/share/relink/kernel/GENERIC.MP/if_vio.o (mode, gid, sha256)
+changed /usr/share/relink/kernel/GENERIC.MP/if_vmx.o (mode, gid, sha256)
+changed /usr/share/relink/kernel/GENERIC.MP/infback.o (mode, gid, size, sha256)
+changed /usr/share/relink/kernel/GENERIC.MP/inflate.o (mode, gid, size, sha256)
+changed /usr/share/relink/kernel/GENERIC.MP/ip6_output.o (mode, gid, sha256)
+changed /usr/share/relink/kernel/GENERIC.MP/ip_output.o (mode, gid, sha256)
+changed /usr/share/relink/kernel/GENERIC.MP/kern_event.o (mode, gid, size, sha256)
+changed /usr/share/relink/kernel/GENERIC.MP/kern_sysctl.o (mode, gid, size, sha256)
+changed /usr/share/relink/kernel/GENERIC.MP/kern_unveil.o (mode, gid, size, sha256)
+changed /usr/share/relink/kernel/GENERIC.MP/lorder (sha256)
+changed /usr/share/relink/kernel/GENERIC.MP/nd6_nbr.o (mode, gid, size, sha256)
+changed /usr/share/relink/kernel/GENERIC.MP/pf.o (mode, gid, size, sha256)
+changed /usr/share/relink/kernel/GENERIC.MP/process_machdep.o (mode, gid, size, sha256)
+changed /usr/share/relink/kernel/GENERIC.MP/relink.log (sha256)
+changed /usr/share/relink/kernel/GENERIC.MP/spec_vnops.o (mode, gid, size, sha256)
+changed /usr/share/relink/kernel/GENERIC.MP/tcp_debug.o (mode, gid, size, sha256)
+changed /usr/share/relink/kernel/GENERIC.MP/tcp_input.o (mode, gid, size, sha256)
+changed /usr/share/relink/kernel/GENERIC.MP/tcp_output.o (mode, gid, size, sha256)
+changed /usr/share/relink/kernel/GENERIC.MP/tcp_subr.o (mode, gid, size, sha256)
+changed /usr/share/relink/kernel/GENERIC.MP/tcp_timer.o (mode, gid, size, sha256)
+changed /usr/share/relink/kernel/GENERIC.MP/tcp_usrreq.o (mode, gid, size, sha256)
+changed /usr/share/relink/kernel/GENERIC.MP/tty_pty.o (mode, gid, size, sha256)
+changed /usr/share/relink/kernel/GENERIC.MP/utvfu.o (mode, gid, size, sha256)
+changed /usr/share/relink/kernel/GENERIC.MP/uvideo.o (mode, gid, size, sha256)
+changed /usr/share/relink/kernel/GENERIC.MP/uvm_io.o (mode, gid, size, sha256)
+changed /usr/share/relink/kernel/GENERIC.MP/uvm_pager.o (mode, gid, size, sha256)
+changed /usr/share/relink/kernel/GENERIC.MP/uvm_vnode.o (mode, gid, size, sha256)
+changed /usr/share/relink/kernel/GENERIC.MP/vers.o (mode, gid, sha256)
+changed /usr/share/relink/kernel/GENERIC.MP/vfs_lockf.o (mode, gid, size, sha256)
+changed /usr/share/relink/kernel/GENERIC.MP/vfs_subr.o (mode, gid, size, sha256)
+changed /usr/share/relink/kernel/GENERIC.MP/video.o (mode, gid, size, sha256)
+changed /usr/share/relink/kernel/GENERIC.MP/wsdisplay.o (mode, gid, size, sha256)
+changed /usr/share/relink/kernel/GENERIC.MP/wsemul_vt100.o (mode, gid, size, sha256)
+changed /usr/share/relink/kernel/GENERIC.MP/wsemul_vt100_subr.o (mode, gid, size, sha256)
+changed /usr/share/relink/usr/lib/libc.so.104.0.a (sha256)
+changed /var/db/kernel.SHA256 (sha256)
+added   /var/syspatch/80-001_ppp
+added   /var/syspatch/80-001_ppp/001_ppp.patch.sig
+added   /var/syspatch/80-001_ppp/rollback.tgz
+added   /var/syspatch/80-002_nsd
+added   /var/syspatch/80-002_nsd/002_nsd.patch.sig
+added   /var/syspatch/80-002_nsd/rollback.tgz
+added   /var/syspatch/80-003_aesgmac
+added   /var/syspatch/80-003_aesgmac/003_aesgmac.patch.sig
+added   /var/syspatch/80-003_aesgmac/rollback.tgz
+added   /var/syspatch/80-004_video
+added   /var/syspatch/80-004_video/004_video.patch.sig
+added   /var/syspatch/80-004_video/rollback.tgz
+added   /var/syspatch/80-005_dbupdate
+added   /var/syspatch/80-005_dbupdate/005_dbupdate.patch.sig
+added   /var/syspatch/80-005_dbupdate/rollback.tgz
+added   /var/syspatch/80-006_isakmpd
+added   /var/syspatch/80-006_isakmpd/006_isakmpd.patch.sig
+added   /var/syspatch/80-006_isakmpd/rollback.tgz
+added   /var/syspatch/80-007_xlibs
+added   /var/syspatch/80-007_xlibs/007_xlibs.patch.sig
+added   /var/syspatch/80-007_xlibs/rollback.tgz
+added   /var/syspatch/80-008_pffq
+added   /var/syspatch/80-008_pffq/008_pffq.patch.sig
+added   /var/syspatch/80-008_pffq/rollback.tgz
+added   /var/syspatch/80-009_unveil
+added   /var/syspatch/80-009_unveil/009_unveil.patch.sig
+added   /var/syspatch/80-009_unveil/rollback.tgz
+added   /var/syspatch/80-010_xserver
+added   /var/syspatch/80-010_xserver/010_xserver.patch.sig
+added   /var/syspatch/80-010_xserver/rollback.tgz
+added   /var/syspatch/80-011_zlib
+added   /var/syspatch/80-011_zlib/011_zlib.patch.sig
+added   /var/syspatch/80-011_zlib/rollback.tgz
+added   /var/syspatch/80-012_syszlib
+added   /var/syspatch/80-012_syszlib/012_syszlib.patch.sig
+added   /var/syspatch/80-012_syszlib/rollback.tgz
+added   /var/syspatch/80-013_libressl
+added   /var/syspatch/80-013_libressl/013_libressl.patch.sig
+added   /var/syspatch/80-013_libressl/rollback.tgz
+added   /var/syspatch/80-014_kbind
+added   /var/syspatch/80-014_kbind/014_kbind.patch.sig
+added   /var/syspatch/80-014_kbind/rollback.tgz
+added   /var/syspatch/80-015_libcasr
+added   /var/syspatch/80-015_libcasr/015_libcasr.patch.sig
+added   /var/syspatch/80-015_libcasr/rollback.tgz
+added   /var/syspatch/80-016_tcpsack
+added   /var/syspatch/80-016_tcpsack/016_tcpsack.patch.sig
+added   /var/syspatch/80-016_tcpsack/rollback.tgz
+added   /var/syspatch/80-017_tcpsyn
+added   /var/syspatch/80-017_tcpsyn/017_tcpsyn.patch.sig
+added   /var/syspatch/80-017_tcpsyn/rollback.tgz
+added   /var/syspatch/80-018_nd6dad
+added   /var/syspatch/80-018_nd6dad/018_nd6dad.patch.sig
+added   /var/syspatch/80-018_nd6dad/rollback.tgz
+added   /var/syspatch/80-019_wscons
+added   /var/syspatch/80-019_wscons/019_wscons.patch.sig
+added   /var/syspatch/80-019_wscons/rollback.tgz
+added   /var/syspatch/80-020_xfontlibs
+added   /var/syspatch/80-020_xfontlibs/020_xfontlibs.patch.sig
+added   /var/syspatch/80-020_xfontlibs/rollback.tgz
+added   /var/syspatch/80-021_pty
+added   /var/syspatch/80-021_pty/021_pty.patch.sig
+added   /var/syspatch/80-021_pty/rollback.tgz
+added   /var/syspatch/80-022_kqueue
+added   /var/syspatch/80-022_kqueue/022_kqueue.patch.sig
+added   /var/syspatch/80-022_kqueue/rollback.tgz
+added   /var/syspatch/80-023_vnode
+added   /var/syspatch/80-023_vnode/023_vnode.patch.sig
+added   /var/syspatch/80-023_vnode/rollback.tgz
+added   /var/syspatch/80-024_swpgonly
+added   /var/syspatch/80-024_swpgonly/024_swpgonly.patch.sig
+added   /var/syspatch/80-024_swpgonly/rollback.tgz
+added   /var/syspatch/80-025_mxcsr
+added   /var/syspatch/80-025_mxcsr/025_mxcsr.patch.sig
+added   /var/syspatch/80-025_mxcsr/rollback.tgz
+added   /var/syspatch/80-026_wsdelete
+added   /var/syspatch/80-026_wsdelete/026_wsdelete.patch.sig
+added   /var/syspatch/80-026_wsdelete/rollback.tgz
+added   /var/syspatch/80-027_sppp
+added   /var/syspatch/80-027_sppp/027_sppp.patch.sig
+added   /var/syspatch/80-027_sppp/rollback.tgz
+added   /var/syspatch/80-028_tcpqlen
+added   /var/syspatch/80-028_tcpqlen/028_tcpqlen.patch.sig
+added   /var/syspatch/80-028_tcpqlen/rollback.tgz
+added   /var/syspatch/80-029_tcpfinwait
+added   /var/syspatch/80-029_tcpfinwait/029_tcpfinwait.patch.sig
+added   /var/syspatch/80-029_tcpfinwait/rollback.tgz
+added   /var/syspatch/80-030_uvmiomin
+added   /var/syspatch/80-030_uvmiomin/030_uvmiomin.patch.sig
+added   /var/syspatch/80-030_uvmiomin/rollback.tgz
+added   /var/syspatch/80-031_pfkeyunref
+added   /var/syspatch/80-031_pfkeyunref/031_pfkeyunref.patch.sig
+added   /var/syspatch/80-031_pfkeyunref/rollback.tgz
+added   /var/syspatch/80-032_sysvmin
+added   /var/syspatch/80-032_sysvmin/032_sysvmin.patch.sig
+added   /var/syspatch/80-032_sysvmin/rollback.tgz
+added   /var/syspatch/80-033_tcpfinkeep
+added   /var/syspatch/80-033_tcpfinkeep/033_tcpfinkeep.patch.sig
+added   /var/syspatch/80-033_tcpfinkeep/rollback.tgz
+added   /var/syspatch/80-034_pfscrub
+added   /var/syspatch/80-034_pfscrub/034_pfscrub.patch.sig
+added   /var/syspatch/80-034_pfscrub/rollback.tgz
+added   /var/syspatch/80-035_pfafto
+added   /var/syspatch/80-035_pfafto/035_pfafto.patch.sig
+added   /var/syspatch/80-035_pfafto/rollback.tgz
+changed /var/www/bin/bgpctl (sha256)
+changed /var/www/bin/ping (sha256)
+changed /var/www/bin/ping6 (sha256)
+changed /var/www/bin/traceroute (sha256)
+changed /var/www/bin/traceroute6 (sha256)
+changed content of /var/db/kernel.SHA256

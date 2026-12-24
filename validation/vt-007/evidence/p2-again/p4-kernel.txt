@@ -1,0 +1,4 @@
+-rwx------  1 0  0  33456572 Dec 24 02:39:51 2026 /bsd
+-rwx------  1 0  0  33431884 Dec 23 13:28:24 2026 /bsd.booted
+SHA256 (/bsd) = 61048fb8f447b73ccc8c9c5cb709bf9f90971eadc0045c9d1d8a5d690e2d3833
+SHA256 (/bsd.booted) = 997dba137938ca18fe54050c99d5c5408ae9af5f2e94e49401898c30c8a93c16

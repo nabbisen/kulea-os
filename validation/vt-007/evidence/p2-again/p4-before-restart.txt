@@ -1,0 +1,38 @@
+--- after the installation, before a restart
+start of the system: 1798079944 (2026-12-24T02:39:04Z)
+total 140
+drwxr-xr-x  2 0  7  512 Dec 24 02:39:40 2026 80-001_ppp
+drwxr-xr-x  2 0  7  512 Dec 24 02:39:41 2026 80-002_nsd
+drwxr-xr-x  2 0  7  512 Dec 24 02:39:41 2026 80-003_aesgmac
+drwxr-xr-x  2 0  7  512 Dec 24 02:39:41 2026 80-004_video
+drwxr-xr-x  2 0  7  512 Dec 24 02:39:41 2026 80-005_dbupdate
+drwxr-xr-x  2 0  7  512 Dec 24 02:39:41 2026 80-006_isakmpd
+drwxr-xr-x  2 0  7  512 Dec 24 02:39:41 2026 80-007_xlibs
+drwxr-xr-x  2 0  7  512 Dec 24 02:39:41 2026 80-008_pffq
+drwxr-xr-x  2 0  7  512 Dec 24 02:39:41 2026 80-009_unveil
+drwxr-xr-x  2 0  7  512 Dec 24 02:39:42 2026 80-010_xserver
+drwxr-xr-x  2 0  7  512 Dec 24 02:39:42 2026 80-011_zlib
+drwxr-xr-x  2 0  7  512 Dec 24 02:39:42 2026 80-012_syszlib
+drwxr-xr-x  2 0  7  512 Dec 24 02:39:42 2026 80-013_libressl
+drwxr-xr-x  2 0  7  512 Dec 24 02:39:42 2026 80-014_kbind
+drwxr-xr-x  2 0  7  512 Dec 24 02:39:44 2026 80-015_libcasr
+drwxr-xr-x  2 0  7  512 Dec 24 02:39:44 2026 80-016_tcpsack
+drwxr-xr-x  2 0  7  512 Dec 24 02:39:44 2026 80-017_tcpsyn
+drwxr-xr-x  2 0  7  512 Dec 24 02:39:44 2026 80-018_nd6dad
+drwxr-xr-x  2 0  7  512 Dec 24 02:39:44 2026 80-019_wscons
+drwxr-xr-x  2 0  7  512 Dec 24 02:39:44 2026 80-020_xfontlibs
+drwxr-xr-x  2 0  7  512 Dec 24 02:39:44 2026 80-021_pty
+drwxr-xr-x  2 0  7  512 Dec 24 02:39:44 2026 80-022_kqueue
+drwxr-xr-x  2 0  7  512 Dec 24 02:39:44 2026 80-023_vnode
+drwxr-xr-x  2 0  7  512 Dec 24 02:39:44 2026 80-024_swpgonly
+drwxr-xr-x  2 0  7  512 Dec 24 02:39:45 2026 80-025_mxcsr
+drwxr-xr-x  2 0  7  512 Dec 24 02:39:45 2026 80-026_wsdelete
+drwxr-xr-x  2 0  7  512 Dec 24 02:39:45 2026 80-027_sppp
+drwxr-xr-x  2 0  7  512 Dec 24 02:39:45 2026 80-028_tcpqlen
+drwxr-xr-x  2 0  7  512 Dec 24 02:39:45 2026 80-029_tcpfinwait
+drwxr-xr-x  2 0  7  512 Dec 24 02:39:45 2026 80-030_uvmiomin
+drwxr-xr-x  2 0  7  512 Dec 24 02:39:45 2026 80-031_pfkeyunref
+drwxr-xr-x  2 0  7  512 Dec 24 02:39:45 2026 80-032_sysvmin
+drwxr-xr-x  2 0  7  512 Dec 24 02:39:46 2026 80-033_tcpfinkeep
+drwxr-xr-x  2 0  7  512 Dec 24 02:39:46 2026 80-034_pfscrub
+drwxr-xr-x  2 0  7  512 Dec 24 02:39:46 2026 80-035_pfafto

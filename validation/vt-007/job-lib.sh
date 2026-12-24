@@ -48,19 +48,25 @@ as_daemon() {
 	su -fl -c daemon -s /bin/sh root -c "$1"
 }
 
+# seconds since the epoch, with fractions
+clock() {
+	perl -MTime::HiRes=time -e 'printf "%.2f\n", time'
+}
+
 inv() {
 	_name=$1
 	printf '%s\n' "$2" >"$O/$_name.cmd"
 	mark "$_name-begin"
-	_start=$(date +%s)
+	_start=$(clock)
 	as_daemon "$2" </dev/null >"$O/$_name.out" 2>"$O/$_name.err"
 	_status=$?
-	_end=$(date +%s)
+	_end=$(clock)
 	mark "$_name-end"
+	_dur=$(echo "$_end $_start" | awk '{printf "%.1f", $1 - $2}')
 	echo "$_status" >"$O/$_name.status"
-	echo $((_end - _start)) >"$O/$_name.time"
+	echo "$_dur" >"$O/$_name.time"
 	echo "--- $_name: $2"
-	echo "exit status $_status after $((_end - _start)) s"
+	echo "exit status $_status after $_dur s"
 	echo "standard output:"
 	head -60 "$O/$_name.out"
 	echo "standard error:"
@@ -70,6 +76,9 @@ inv() {
 
 net_inv() {
 	_cap=$1
+	# the capture loses fewer packets with the largest buffer of bpf(4); a
+	# setting of the running system, not a file
+	sysctl net.bpf.bufsize="$(sysctl -n net.bpf.maxbufsize)" >/dev/null
 	tcpdump -n -i vio0 -s 512 -w "/mnt/$_cap.pcap" tcp and host 10.0.2.100 >/dev/null 2>"/mnt/$_cap.tcpdump" &
 	_tcpdump=$!
 	sleep 2
@@ -101,8 +110,9 @@ console_inv() {
 	rm -f "/tmp/console-done-$1"
 	cat >"/tmp/console-$1.sh" <<EOF
 cd /root
-script -c '$2' /mnt/o/$1.tty >/dev/null
-echo \$? >/mnt/o/$1.tty-status
+# script(1) exits with 0 whatever the command returns, so the command writes
+# its status itself.
+script -c '$2; echo \$? >/mnt/o/$1.tty-status' /mnt/o/$1.tty >/dev/null
 : >/tmp/console-done-$1
 EOF
 	mark "$1-tty-begin"
@@ -118,7 +128,7 @@ EOF
 	rm -f "/tmp/console-$1.sh" "/tmp/console-done-$1"
 	echo "--- at the console: $2"
 	echo "exit status $(cat /mnt/o/$1.tty-status 2>/dev/null)"
-	head -c 4000 "/mnt/o/$1.tty" | tr '\r' '\n' | tail -30
+	dd if="/mnt/o/$1.tty" bs=4000 count=1 2>/dev/null | tr '\r' '\n' | tail -30
 }
 
 # wait_relink: until no relinking of the kernel runs, the test of syspatch(8).

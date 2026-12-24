@@ -1,4 +1,4 @@
-Paths that differ between the measurements p3-a (27914 objects) and p3-b (27943 objects): 65
+Paths that differ between the measurements p3-a (27914 objects) and p3-b (27943 objects): 66
 changed /bsd (size, sha256)
 changed /etc/ssl/cert.pem (size, sha256)
 changed /sbin/isakmpd (size, sha256)
@@ -26,7 +26,7 @@ changed /usr/share/relink/kernel/GENERIC.MP/aesni.o (mode, gid, size, sha256)
 changed /usr/share/relink/kernel/GENERIC.MP/bsd (gid, size, sha256)
 changed /usr/share/relink/kernel/GENERIC.MP/bsd-comp.o (mode, gid, size, sha256)
 changed /usr/share/relink/kernel/GENERIC.MP/fq_codel.o (mode, gid, size, sha256)
-changed /usr/share/relink/kernel/GENERIC.MP/gap.link (size, sha256)
+changed /usr/share/relink/kernel/GENERIC.MP/gap.link (sha256)
 changed /usr/share/relink/kernel/GENERIC.MP/gap.o (gid, size, sha256)
 changed /usr/share/relink/kernel/GENERIC.MP/kern_unveil.o (mode, gid, size, sha256)
 changed /usr/share/relink/kernel/GENERIC.MP/lorder (sha256)
@@ -36,6 +36,7 @@ changed /usr/share/relink/kernel/GENERIC.MP/uvideo.o (mode, gid, size, sha256)
 changed /usr/share/relink/kernel/GENERIC.MP/vers.o (mode, gid, sha256)
 changed /usr/share/relink/kernel/GENERIC.MP/video.o (mode, gid, size, sha256)
 changed /var/db/kernel.SHA256 (sha256)
+changed /var/log/messages (size, sha256)
 added   /var/syspatch/80-001_ppp
 added   /var/syspatch/80-001_ppp/001_ppp.patch.sig
 added   /var/syspatch/80-001_ppp/rollback.tgz

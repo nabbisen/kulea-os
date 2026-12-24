@@ -7,7 +7,8 @@ RUN is a name of 40-rows.py that has a good result. For each, the last good
 run is taken and written to evidence/RUN/:
 
   the outputs of the job: command lines, both outputs, exit statuses, times,
-  requests with their sizes, transcripts of the console, read-backs;
+  requests with their sizes, transcripts of the console (of an overwritten
+  line, the last text), read-backs;
   paths-A-B.txt for each two successive measurements A and B: every path that
   was added, removed or changed, with the attributes that differ (also when
   there is none; the measurements themselves stay in the work area);
@@ -35,6 +36,15 @@ NOT_COPIED = {"dbupdate.sh"}       # a file of OpenBSD; the record states its SH
 FORBIDDEN = re.compile(rb"cpu[0-9]+:|\b[0-9.]+ ?[MG]Hz\b|\b(vmx|svm)\b|(VMX|SVM)/"
                        rb"|load average|temperature|^guard:|pause detected", re.I | re.M)
 ESCAPE = re.compile(rb"\x1b\[[0-9;?]*[A-Za-z]|\x1b[()][A-Za-z0-9]|\x1b[=>]")
+
+
+def shown(data):
+    """A transcript of the console as text: without the control sequences,
+    and of a line that the tool overwrote (a progress meter), the last text
+    that is not blank."""
+    data = ESCAPE.sub(b"", data).replace(b"\r\n", b"\n")
+    return b"\n".join(next((part for part in reversed(line.split(b"\r")) if part.strip()), b"")
+                      for line in data.split(b"\n"))
 
 
 def read(path):
@@ -106,7 +116,7 @@ def evidence_of(run):
         elif name.endswith(COPIED) and name not in NOT_COPIED:
             data = read(path)
             if name.endswith(".tty"):
-                data = ESCAPE.sub(b"", data).replace(b"\r\n", b"\n").replace(b"\r", b"\n")
+                data = shown(data)
             files[name] = data
     for labels in groups.values():
         for a, b in zip(labels, labels[1:]):
