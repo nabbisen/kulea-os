@@ -116,7 +116,7 @@ The rows D-5, P-1, S-2, S-3, and X-1 run with the flavor `trial` of the package,
 
 **P-1.** A panic in the parser: one record with role, file, and line; that connection closes, others stay. A panic in the executor: one record; every connection closes and no process of the helper is left; the socket file stays, so that a client gets "Connection refused" until the service is started again. No core file (`p1-*`).
 
-*Added at the review by the architecture role:* "no core file" in D-5 and P-1 has a condition. The executor sets the limit of the core file size to zero when it starts (`design.md`, section 2.11, item 2), as KOS-SEC-03, section 5.7, item 4, asks, and the guest has `kern.nosuidcoredump=1`. The rows show that this holds for both process roles. They do not show what a process leaves without it.
+*Added at the review by the architecture role, and corrected with version 0.15.0 after the developer role read it:* "no core file" says two different things in these rows. In P-1 the panic hook ends the process with `exit` (`source/vt012-helperd/src/report.rs`). A process that ends in this way writes no core file, whatever the settings are, so P-1 shows nothing about core dumps being disabled. In D-5 (the parser) and S-2 (the executor) the kernel ended the process with a signal, and no core file was found. For these the executor had set the limit of the core file size to zero when it started (`design.md`, section 2.11, item 2), as KOS-SEC-03, section 5.7, item 4, asks, and the guest had `kern.nosuidcoredump=1`. The rows do not show which of the two prevented the file, or what such a process leaves without them.
 
 ### 6.3 The sets of the executor (S)
 
@@ -195,7 +195,7 @@ The executor writes this record when the request ends. **A request that does not
 
 - K-6: the process list is sampled; a process of very short life can be missed there, and is covered by the traces only if `xenodm(1)` or the helper is its ancestor. Memory is not searched.
 - S-1: one trace for all steps.
-- W-1 (added at the review by the architecture role): the helper was restarted during an authentication in progress and during an active period. A restart during an operation in execution, which the row WF-08 of KOS-SEC-05 also names, was not run.
+- W-1 (added at the review by the architecture role, and corrected with version 0.15.0 after the developer role read it): the helper was restarted while a request waited for its password, which the client had been asked for and had not sent, and during an active period. Not run: a restart while a password is being checked, and a restart during an operation in execution. The row WF-08 of KOS-SEC-05 names "an authentication in progress, and one operation of each class in execution".
 - K-1: a guest of the rig, not hardware. That it slept is the event of the emulator.
 - R-3: the two ends tried are those of the row. The `xenodm` process of the display was not killed.
 - R-4: not tried whether ending the left X server by hand lets `xenodm(1)` start again.

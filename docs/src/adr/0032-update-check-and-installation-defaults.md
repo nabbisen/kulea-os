@@ -9,6 +9,7 @@
 | Decision owner | Project owner |
 | Evidence class | Policy |
 | Decision gate | G1 |
+| Result of VT-007 | 2026-12-24, on OpenBSD 8.0 in guests of the test rig, first part (record of VT-007). Section 8, item 1: established for the four tools of OpenBSD; the kulea packages and the release descriptor do not exist yet. The check commands are `syspatch -c`, `dbupdate -n`, `pkg_add -u -s -I -x`, and `fw_update -n`. The result of each is in its output and not in its exit status. One complete check received 6.6 to 6.8 million bytes in 3.0 to 3.1 seconds with no update available, and 24.3 to 25.3 million bytes in 6.4 to 6.6 seconds with updates available, in a guest with 237 installed packages and from a copy of the sources; the step of `dbupdate(8)` was measured apart. At every check the requests name installed packages to the mirror, also when nothing is to update. `dbupdate -n` creates a directory. Item 2: the figures are part of the evidence for gate G1. Item 8: open; it is the second part of VT-007. |
 
 ## 1. Context
 

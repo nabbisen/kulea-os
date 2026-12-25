@@ -8,6 +8,24 @@ The versions 0.2.0 to 0.8.0 were published under the numbers 1.0.0 to 1.0.6 of t
 
 ## Versions
 
+### 0.15.0 (2026-12-26)
+
+Changes after the first part of validation task VT-007, which ran the update tools `syspatch(8)`, `dbupdate(8)`, `pkg_add(1)`, and `fw_update(8)` in guests of the test rig as a daemon runs them: their check modes, their installation, and their outcomes under failure (`validation/vt-007/record.md`). They are made under RFC 005 with the approval of the project owner. No requirement and no decision is changed. ADR-0032 stays Proposed: gate G1 decides it. The second part of VT-007, the repair after a loss of power, is open.
+
+- KOS-ARC-06 (1.0.2): the commands of the check and what the check writes and transmits (sections 4.2 and 4.3); a category that could not be checked is shown as not checked (4.2); no step takes an exit status for its result (4.4); the restart indication counts a patch by its rollback archive and includes an update of the system databases (4.5); the applications to restart are found through the dependents of dependents (4.5); what a changed package leaves (4.6, 10.1); the mode of the preview, and the search index (9); what the consistency check of the base patches does not find (10.2); a limitation on the list of applications to restart (11).
+- ADR-0004, ADR-0032: the header records the result.
+- KOS-SEC-03 (1.0.6), section 4.3: OP-01 and OP-10 take no exit status for a result; `dbupdate -n` creates a directory.
+- KOS-SEC-04 (1.0.1), section 6: what VT-007 shows of two assumptions of the model.
+- KOS-OPS-04 (1.0.1), section 6.3: the commands that indicator 5 times. KOS-ARC-05 (1.0.3): how `fw_update(8)` reports a failed verification.
+- `ROADMAP.md`: the position of the project.
+
+Corrections of version 0.14.0, after the developer role read the sentences that the review had added to the record of VT-012. Nothing is added by them.
+
+- KOS-SEC-03 (1.0.6), section 5.7, item 4: VT-012 found no core file after the kernel had ended a process. After a panic the hook of the prototype ends the process by `exit`, so that case shows nothing about core dumps. Version 0.14.0 named both as shown.
+- KOS-ARC-04 (1.0.9), section 10, limitation 21: that a restart of the computer brings the sign-in window back was not tried. Version 0.14.0 stated it as observed.
+- KOS-SEC-05 (1.0.3), section 6.4: which part of the test of row WF-08 VT-012 ran.
+- `validation/vt-012/record.md`, sections 6.2 and 9: the two sentences that the review added, corrected in the same sense.
+
 ### 0.14.0 (2026-12-23)
 
 Changes after validation task VT-012, which built a prototype of the Privileged Helper and examined its two processes, its authentication, its operations, and the session record of the display manager in guests of the test rig (`validation/vt-012/record.md`). They are made under RFC 003, section 14, with the approval of the project owner. No requirement and no decision is changed. ADR-0008 and ADR-0028 stay Proposed: gate G1 decides them. VT-012 is the last task of RFC 003.

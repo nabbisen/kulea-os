@@ -3,9 +3,9 @@
 | Field | Value |
 |---|---|
 | Document ID | KOS-OPS-04 |
-| Version | 1.0.0 |
+| Version | 1.0.1 |
 | Status | Approved by the project owner on 2026-12-08 |
-| Date | 2026-12-08 |
+| Date | 2026-12-26 |
 
 ## 1. Purpose
 
@@ -154,7 +154,7 @@ The time that the operator spends on the screens before the confirmation is outs
 
 1. Sign in, open the Update Manager, and wait until it shows its last result.
 2. Record the display, start the check, and stop the recording when the result is shown. Wait 60 seconds between runs.
-3. After the last run, an administrator measures, with `time(1)` in a terminal, the duration of the check commands of the base patch tool, the package tool, and the firmware tool that VT-007 establishes.
+3. After the last run, an administrator measures, with `time(1)` in a terminal, the duration of the check commands that VT-007 established: `syspatch -c`, `pkg_add -u -s`, and `fw_update -n`, and `dbupdate -n` where the tool is present. In the test rig the first three took about 3.1 seconds together with no update available (record of VT-007, row M-3).
 
 The durations of step 3 are recorded with the indicator. They show which part of the indicator the tools of the baseline release use.
 

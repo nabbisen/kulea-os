@@ -11,6 +11,7 @@
 | Decision gate | G0 |
 | Decision date | 2026-12-08 |
 | Conditions | None. VT-007 verifies the decided approach after the decision (section 8). |
+| Result of VT-007 | 2026-12-24, on OpenBSD 8.0 in guests of the test rig, first part (record of VT-007). Section 8, item 2: established. `pkg_add -u -s -I -x` lists the candidates and `pkg_add -u -I -x` installs them, both without interaction and run as a daemon runs them. The exit status does not carry the result: the dry run ends with 1 when updates are available, and the installation ends with 0 when the source lacks one of the updated packages. The outputs and statuses under six failures are in section 2.1 of the record. One form of a missing package is not determined. |
 
 ## 1. Context
 

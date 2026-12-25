@@ -7,7 +7,7 @@
 | Date | 2026-12-23 and 2026-12-24. The clock of the guest reads UTC. |
 | Baseline release | OpenBSD 8.0, amd64. The patch level of each guest is stated in section 3 |
 | Carried out by | The developer role |
-| State | First part. The repair after a loss of power is H-005-02 |
+| State | First part. Every row has a result. Reviewed and accepted on 2026-12-26; the decisions are in section 11. The repair after a loss of power is the second part (H-005-02) |
 | Result | Partly confirmed |
 
 ## 1. Question
@@ -344,3 +344,25 @@ As another user `syspatch -c` and `fw_update -n` end with 1, "need root privileg
 | Dry run without privilege; search index | K-6, K-7 | |
 | Commands of the performance indicator | M-3 | |
 | Repair of a package operation after a loss of power | — | **H-005-02** |
+
+## 11. Decisions
+
+Decided by the architecture role and approved by the project owner with version 0.15.0 of the project (`CHANGELOG.md`). The numbers are those of section 9. ADR-0032 stays Proposed; gate G1 decides it.
+
+| Consequence | Decision |
+|---|---|
+| The rows as a whole | The headers of ADR-0004 and ADR-0032 record the results |
+| 1, 8 (no exit status as a result) | KOS-ARC-06, section 4.2, item 4, and section 4.4, note 5; KOS-SEC-03, section 4.3, OP-01 and OP-10: taken as proposed. A category that was not checked is part of the result as not checked (section 4.2, item 5), and the read-back of `dbupdate(8)` is the one line for no change (section 4.4) |
+| 2 (packages that the dry run reports as not installable) | KOS-ARC-06, section 4.2, item 4: stated. The check does not report a package as not installable on the word of the dry run alone. How it presents them is specified with the helper |
+| 3 (the mode of the dry run) | KOS-ARC-06, section 4.2: `-u -s` |
+| 4 (`dbupdate -n` creates a directory) | KOS-ARC-06, section 4.2; KOS-SEC-03, OP-01; KOS-SEC-04, section 6.6, assumption A4: the check installs nothing, and this one step writes |
+| 5 (what counts as an installed patch) | KOS-ARC-06, sections 4.5, 10.2, and 10.4: a patch directory counts with its rollback archive. The check of section 10.2 does not find a patch replaced in part; that belongs to the second part. For firmware the design already uses the entry of the package database |
+| 6 (applications to restart) | KOS-ARC-06, section 4.5, item 2: the dependents of dependents are included, so that no application that uses an updated library is missed. The comparison can then name an application too many, and it does not find scripts; section 11 has it as a limitation. One session was examined |
+| 7 (a changed package) | KOS-ARC-06, section 4.6, item 3, and section 10.1: stated |
+| 9 (a part of the databases installed) | KOS-ARC-06, section 4.4, note 6: stated. What the repair does with it belongs to the second part |
+| 10 (programs keep the old certificates) | KOS-ARC-06, section 4.5, item 1: an update of the system databases leads to the restart indication. From which state of the system it is derived is open |
+| 11 (mode and group after `dbupdate`) | KOS-ARC-06, section 4.4, note 6: stated. The file set checks of VT-027 and VT-044 are not changed; they describe a system as installed |
+| 12 (what a check names to the mirror) | KOS-ARC-06, section 4.3, and the header of ADR-0032: corrected. It is part of what gate G1 weighs for the daily check |
+| 13 (the commands of the indicator) | KOS-OPS-04, section 6.3: the three commands, and `dbupdate -n` where the tool is present |
+| K-6, K-7 (the preview and the search index) | KOS-ARC-06, section 9: the preview uses the mode `-s`, since the mode `-n` of the row retrieves the complete package; `-s` is not yet run for this use. The output of the tool is not shown. The version of an entry comes from the repository listing |
+| F-3 (a firmware package that fails) | KOS-ARC-05, section 3.5: stated |

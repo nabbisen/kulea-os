@@ -3,9 +3,9 @@
 | Field | Value |
 |---|---|
 | Document ID | KOS-SEC-04 |
-| Version | 1.0.0 |
+| Version | 1.0.1 |
 | Status | Approved by the project owner on 2026-12-08 |
-| Date | 2026-12-08 |
+| Date | 2026-12-26 |
 
 ## 1. Purpose
 
@@ -511,7 +511,7 @@ The following facts of the baseline release shape the workflow.
 - A1. `pkg_add(1)` verifies the signature of a package before it decompresses and unpacks it, and rejects unsigned packages by default ([S-MAN-PKG-ADD]).
 - A2. `pkg_delete(1)` does not delete a package that other installed packages require ([S-MAN-PKG-DELETE]).
 - A3. After an interruption, `pkg_check(8)` leaves a package database that passes its own checks ([S-MAN-PKG-CHECK]).
-- A4. An interruption leaves each package of the running operation absent, installed, or recorded as partial. The states and the result of the repair for each are established by fault injection, proposed as an extension of VT-007.
+- A4. An interruption leaves each package of the running operation absent, installed, or recorded as partial. The states and the result of the repair for each are established by fault injection, by the second part of VT-007.
 
 ### 6.6 WF-05 Routine update
 
@@ -602,9 +602,9 @@ The following facts of the baseline release shape the workflow.
 **Model configuration and assumptions.** The minimum configuration has two base patches, one official package with one dependency, one kulea package, one firmware item, a verification failure, a tool failure, and a consistency failure in each step, a running relink, two runs, and at most two `PowerLoss` transitions.
 
 - A1. Each tool verifies its artifacts before it installs them (KOS-ARC-06, section 3.1).
-- A2. An interruption of a step leaves each item of that step not installed, installed, or partial. The states that `syspatch(8)`, `pkg_add(1)`, and `fw_update(8)` leave after loss of power are established by fault injection, proposed as an extension of VT-007.
-- A3. Each tool installs only what is missing, so that a repeated step converges ([S-MAN-SYSPATCH], [S-MAN-PKG-ADD], [S-MAN-FW-UPDATE]). Observed by VT-007.
-- A4. The check modes of the tools change nothing. Observed by VT-007.
+- A2. An interruption of a step leaves each item of that step not installed, installed, or partial. The states that `syspatch(8)`, `pkg_add(1)`, and `fw_update(8)` leave after loss of power are established by fault injection, by the second part of VT-007.
+- A3. Each tool installs only what is missing, so that a repeated step converges ([S-MAN-SYSPATCH], [S-MAN-PKG-ADD], [S-MAN-FW-UPDATE]). VT-007 shows it for each of the four tools: a second run installs nothing, and a run after the cause of a failure is removed installs the rest (record of VT-007, rows P-2, P-3, B-2, B-3, K-2, K-3, and F-2).
+- A4. The check modes of the tools install nothing, so that no item changes its state by a check. VT-007 shows that `syspatch -c`, the dry run of `pkg_add(1)`, and `fw_update -n` change no path, and that `dbupdate -n` creates the directory `/var/dbupdate` and a file in it (record of VT-007, row M-2).
 
 ### 6.7 WF-06 Release upgrade
 

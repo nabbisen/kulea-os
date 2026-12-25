@@ -3,9 +3,9 @@
 | Field | Value |
 |---|---|
 | Document ID | KOS-ARC-06 |
-| Version | 1.0.1 |
+| Version | 1.0.2 |
 | Status | Approved by the project owner on 2026-12-08 |
-| Date | 2026-12-12 |
+| Date | 2026-12-26 |
 
 ## 1. Purpose
 
@@ -108,7 +108,7 @@ Installing --consistency check fails--> Repair needed (section 10)
 
 ### 4.2 Check
 
-The check is operation OP-01, a class A operation. It changes nothing on the system.
+The check is operation OP-01, a class A operation. It installs nothing. One of its steps writes to the system: `dbupdate -n` creates the directory `/var/dbupdate` and a file in it. The other steps change no path (record of VT-007, rows B-1 and M-2).
 
 1. **Trigger.** The Session Agent requests a scheduled check at the start of a session and every 24 hours afterward, when a default route exists and the last completed check is older than 24 hours ([KOS-ARC-04](desktop.md), section 7). The Update Manager requests a check when the user asks for one, and the Setup Assistant requests one at first sign-in (FR-FBS-004). The request states whether the check is scheduled or requested by the user.
 2. **Record of the last check.** The helper stores the result and the time of the last completed check in its state directory, for the whole system. It limits the rate of the operation, and within the limit it answers from the stored result (KOS-SEC-03, section 4.2). The stored result is not system state: installed patches, packages, and firmware are always read from the system (AR-3).
@@ -118,13 +118,15 @@ The check is operation OP-01, a class A operation. It changes nothing on the sys
    | Order | Category | Command | Notes |
    |---|---|---|---|
    | 1 | Base patches | `syspatch -c` | Lists the patches that are not installed. The option is documented as suitable for `cron(8)` and requires root ([S-MAN-SYSPATCH], [S-SRC-SYSPATCH]). |
-   | 2 | System databases | `dbupdate -n` | Run when the tool is present. Reports what a run would install ([S-MAN-DBUPDATE]). |
-   | 3 | Official packages | `pkg_add -u` in a dry-run mode | `pkg_add(1)` documents two dry-run modes, `-n` and `-s`. VT-007 selects the mode that lists the candidate versions without retrieving complete packages. |
+   | 2 | System databases | `dbupdate -n` | Run when the tool is present. Reports what a run would install ([S-MAN-DBUPDATE]). The tool takes its source from its own text and from no setting. It ends with status 0 also when it could not retrieve its list. The helper therefore takes the result from the output, which has one line for an update, one for no change, and one for a failed retrieval (record of VT-007, rows B-1 to B-3). |
+   | 3 | Official packages | `pkg_add -u -s -I -x` | `pkg_add(1)` documents two dry-run modes, `-n` and `-s`. Both print the same list of candidates. For the same updates, `-s` received 24.0 million bytes in VT-007 and `-n` 217.3 million, the complete packages (row K-1). |
    | 4 | kulea packages | `pkg_add -u` in the same dry-run mode, for the installed packages whose names begin with `kulea-` | Package path of section 6.3. |
    | 5 | Firmware | `fw_update -n` | Reports the steps that a run would take ([S-MAN-FW-UPDATE]). |
    | 6 | Release descriptor | Retrieval and verification by the descriptor process (section 7.3) | Supplies the upgrade offer and the maintenance status. |
 
-5. **Result.** The result is the list of available items. Each item has its category, its identifier or package name, the installed and the available version where the category has versions, and a description (FR-UPD-003). The description of a package is its one-line comment. The identifier of a base patch comes from `syspatch -c`, which reports identifiers only. The description of a base patch is taken from the signed patch file that OpenBSD publishes for the erratum ([S-OB-80-ERRATA]). The retrieval and verification of that file are established by VT-007. The result also carries the signature date that `pkg_add(1)` displays for the `quirks` package, as the age of the package data in use, the warnings of `pkg_add(1)` about packages with security issues that cannot be updated (section 2.2, fact 6), and the values of the accepted release descriptor.
+   The helper does not take the exit status of a tool for the result of its step (record of VT-007, section 2.1). `syspatch -c` ends with 0 with and without missing patches. With updates available, the dry run of `pkg_add(1)` ends with 1 and reports packages as not installable that the installation then installs without an error (row K-1). The check does not report a package as not installable on the word of the dry run alone. How it presents such packages is specified with the helper.
+
+5. **Result.** The result is the list of available items. A category whose source was not reached, or whose tool failed, is part of the result as not checked, and the Update Manager does not state for it that no update is available. Each item has its category, its identifier or package name, the installed and the available version where the category has versions, and a description (FR-UPD-003). The description of a package is its one-line comment. The identifier of a base patch comes from `syspatch -c`, which reports identifiers only. The description of a base patch is taken from the signed patch file that OpenBSD publishes for the erratum ([S-OB-80-ERRATA]). VT-007 shows that each identifier leads to one file `IDENTIFIER.patch.sig` in the patch directory of the release on the mirror, which verifies with the base key of the release, and whose text before "Apply by" is the description (row P-5). The result also carries the signature date that `pkg_add(1)` displays for the `quirks` package, as the age of the package data in use, the warnings of `pkg_add(1)` about packages with security issues that cannot be updated (section 2.2, fact 6), and the values of the accepted release descriptor.
 6. **Notification.** When the result contains at least one item, the Session Agent shows the status item for available updates. In the session of an administrator it also raises a notification when the result differs from the result that was last announced in that session. In the session of a standard account the status item states that an administrator installs updates (FR-UPD-005).
 
 The scheduled check runs only while a user is signed in, because the Session Agent triggers it. A system at the sign-in screen performs no check. The next sign-in starts one.
@@ -135,12 +137,14 @@ The tools retrieve files with `ftp(1)` of the base system, whose requests carry 
 
 | Destination | Transport | Requested | Visible to the server |
 |---|---|---|---|
-| Mirror of `/etc/installurl` | HTTPS for the default mirror | The signed patch list, a part of each patch archive that is not installed, the package directory listings, the `quirks` package, and data of the packages for which a newer version exists | Network address, time, release, architecture, and the patches and packages concerned |
-| `firmware.openbsd.org` | HTTP | The signed firmware list | Network address, time, and release. The request is readable on the network path. |
-| `ftp.openbsd.org` | HTTPS | The signed list of the system databases, and the archive when the list has changed | Network address, time, and release |
+| Mirror of `/etc/installurl` | HTTPS for the default mirror | The signed patch list, a part of each patch archive that is not installed, the signed patch file of each such patch, the package directory listings, the `quirks` package, and the beginning of the archive of each installed package that `packages-stable` holds, also when no newer version exists. With updates available the requests name further installed packages (record of VT-007, section 6.5) | Network address, time, release, architecture, the patches concerned, and the names of the installed packages that `packages-stable` holds, at every check |
+| `firmware.openbsd.org` | HTTP | The signed firmware list, when a device of the computer asks for firmware. Without such a device `fw_update -n` sends no request (record of VT-007, row F-1) | Network address, time, and release. The request is readable on the network path. |
+| `ftp.openbsd.org` | HTTPS | The signed list of the system databases, and the archive when the list has changed. While an update is available and not installed, every check retrieves the archive again (record of VT-007, row B-2) | Network address, time, and release |
 | kulea package repository | HTTPS | The directory listing, data of kulea packages for which a newer version exists, and the release descriptor | Network address, time, release, architecture, and the kulea packages concerned |
 
-These connections are entries of the documented connection list of NFR-PRV-002. Their completeness, and the amount of data that a daily check transfers, are established by VT-026 and VT-007.
+These connections are entries of the documented connection list of NFR-PRV-002. Their completeness is established by VT-026.
+
+VT-007 measured one complete check of the four tools of OpenBSD, in a guest with 237 installed packages and from a copy of the sources over HTTP (record of VT-007, section 6.5). With no update available it received 6.6 to 6.8 million bytes in 3.0 to 3.1 seconds. With one base patch and 19 package updates available it received 24.3 to 25.3 million bytes in 6.4 to 6.6 seconds. Nearly all of it is the package step. The step of `dbupdate(8)` was measured apart and added. The figures hold for that number of packages. Name resolution, TLS, and the mirror add to them, and the kulea packages and the release descriptor are not in them.
 
 ### 4.4 Installation
 
@@ -153,33 +157,37 @@ The steps run in the following fixed order. The order follows the dependencies o
 | Step | Category | Command | Preconditions checked by the helper | Read-back |
 |---|---|---|---|---|
 | 1a Base patches | Base patches | `syspatch` | No kernel relink is running. `syspatch(8)` refuses to apply patches while the relink that follows every system start is running ([S-SRC-SYSPATCH], [S-SRC-REORDER-KERNEL]). The helper waits for the relink for a bounded time and otherwise marks the step as deferred. | `syspatch -c` lists no patch. `syspatch -l` lists the installed patches. |
-| 1b System databases | Base patches (section 2.3) | `dbupdate` | The tool is present. | `dbupdate -n` reports no pending change. |
-| 2 Official packages | Official packages | `pkg_add -u` without interaction and without progress meter | The package path contains the official repositories only, so that the installed kulea packages have no candidate in it. | The dry run lists no candidate. Signer check of section 3.2, rule 5. |
+| 1b System databases | Base patches (section 2.3) | `dbupdate` | The tool is present. | `dbupdate -n` prints that the databases have not changed. Its line for a failed retrieval is not this result. |
+| 2 Official packages | Official packages | `pkg_add -u -I -x`, without interaction and without progress meter | The package path contains the official repositories only, so that the installed kulea packages have no candidate in it. | The installed packages are compared with the candidates of the check, and the dry run lists no candidate. Signer check of section 3.2, rule 5. |
 | 3 kulea packages | kulea packages | `pkg_add -u` in the same manner, for the installed packages whose names begin with `kulea-` | The package path is the one of section 6.3. | As for step 2. |
 | 4 Firmware | Firmware | `fw_update` | None. | `fw_update -n` reports no step. |
 
 Notes on the steps:
 
-1. `syspatch(8)` checks the free space and the write access of each affected filesystem before it installs a patch, keeps a rollback archive of the replaced files under `/var/syspatch`, and reverts a patch whose installation fails ([S-SRC-SYSPATCH]). `pkg_add(1)` reports a filesystem that is read-only or not large enough before it installs a package ([S-SRC-PKG-VSTAT]). These checks of the tools implement NFR-REL-005 for the routine update.
-2. `syspatch(8)` ends with exit status 2 when no additional patch was installed, and also when it has updated itself and must be run again ([S-MAN-SYSPATCH], [S-SRC-SYSPATCH]). The helper decides between the two cases by the read-back, and runs the tool a second time when patches are still listed.
-3. A package update replaces a configuration file that the package installed as a sample only when the installed file is unchanged. A file that the administrator changed is kept ([S-MAN-PKG-CREATE], [S-SRC-PKG-SAMPLE]).
+1. `syspatch(8)` checks the free space and the write access of each affected filesystem before it installs a patch, keeps a rollback archive of the replaced files under `/var/syspatch`, and reverts a patch whose installation fails ([S-SRC-SYSPATCH]). `pkg_add(1)` reports a filesystem that is read-only or not large enough before it installs a package ([S-SRC-PKG-VSTAT]). These checks of the tools implement NFR-REL-005 for the routine update. VT-007 shows both refusals. After the refusal of `syspatch(8)` an empty directory of the first patch remains under `/var/syspatch` (rows P-3 and P-4).
+2. `syspatch(8)` ends with exit status 2 when no additional patch was installed, and also when it has updated itself and must be run again ([S-MAN-SYSPATCH], [S-SRC-SYSPATCH]). The helper decides between the two cases by the read-back, and runs the tool a second time when patches are still listed. In VT-007 one run installed all 35 patches of the examined state and a second run ended with 2; no patch among them updates `syspatch(8)` itself (row P-2).
+3. A package update replaces a configuration file that the package installed as a sample only when the installed file is unchanged. A file that the administrator changed is kept ([S-MAN-PKG-CREATE], [S-SRC-PKG-SAMPLE]). VT-007 shows both: the unchanged file is replaced without a message, and the output names the changed one (row K-4).
 4. Each step can be repeated after completion or interruption with the same resulting state, because each tool installs only what is missing (NFR-REL-004).
+5. No step takes the exit status of its tool for its result. The read-back decides (record of VT-007, section 2.1). `syspatch(8)` ends with 1 for every failure, whether a part of the patches was installed or none. `dbupdate(8)` ends with 0 when it could not retrieve its list. `pkg_add -u` ends with 0 and prints nothing about it when the source lacks one of the updated packages and the installed version still serves the packages that need it; the other packages are updated. `fw_update(8)` ends with 0 when a firmware package is changed or missing, and says so in its output.
+6. `dbupdate(8)` installs the zone files before the certificates. With a full root filesystem it installed the first and not the second, ended with 1, and left a temporary file in `/etc/ssl`. A later run installed both (record of VT-007, row B-3). After an update, `/etc/ssl/cert.pem` and the zone files differ from the file sets of the release in mode or group as well as in content (row B-2). A verification of an installed system takes this into account.
 
-The non-interactive use of the tools, their exit statuses, and their behavior under each failure are established by VT-007.
+VT-007 established the use of the tools without interaction, their exit statuses, and their behavior under each failure, with each tool run as a daemon runs it, without a terminal. The table of outcomes is in section 2.1 of its record. The behavior after a loss of power is the subject of its second part.
 
 ### 4.5 Result and restart indication
 
 After the last step the Update Manager shows, for each item of the approved list, whether it is installed (FR-UPD-006). The further indications are derived from the system each time they are displayed, so that they remain correct after a restart of the Update Manager. The helper returns them with the result of OP-10. They need no privilege, and the Update Manager computes them again through the platform library when it is opened (KOS-SEC-03, section 4.4).
 
-1. **Restart required.** A restart is indicated when a base patch or a firmware package was installed after the system was started. The patch directories under `/var/syspatch` and the firmware entries of the package database are compared with the start time of the system. The indication ends with the next start. A patch that replaces kernel objects causes `syspatch(8)` to relink the kernel, and the new kernel is used from the next start ([S-SRC-SYSPATCH]). Patched libraries and programs of the base system are used by processes that start after the patch. The rule is coarse by intent: every base patch leads to the indication.
-2. **Applications to restart.** For each package that the run updated, the names of the files that the package installs are compared with the command names of the running processes of the session, and the installed packages that depend on the updated package are included. The Update Manager names the applications found in this way and states that signing out ends all of them. The accuracy of the comparison by name is established by VT-007.
+1. **Restart required.** A restart is indicated when a base patch or a firmware package was installed after the system was started. The patch directories under `/var/syspatch` that hold a rollback archive and the firmware entries of the package database are compared with the start time of the system. A patch directory without a rollback archive is not an installed patch: a run that failed left one (record of VT-007, row P-4). Of a firmware package the entry of the package database carries the time of the installation, and the installed files do not (row F-5). The indication ends with the next start. A patch that replaces kernel objects causes `syspatch(8)` to relink the kernel, and the new kernel is used from the next start ([S-SRC-SYSPATCH]). Patched libraries and programs of the base system are used by processes that start after the patch. The rule is coarse by intent: every base patch leads to the indication. Of the 35 patches of the examined state, 26 hold files of the kernel relink (row P-4).
+
+   An installed update of the system databases leads to the same indication. `dbupdate(8)` names no restart, and VT-007 shows that a program which loaded the certificates before the update goes on trusting a certificate that the update removed (row B-4). From which state of the system the indication is derived in this case is not yet established.
+2. **Applications to restart.** For each package that the run updated, the names of the files that the package installs are compared with the command names of the running processes of the session, and the installed packages that depend on the updated package are included. The Update Manager names the applications found in this way and states that signing out ends all of them. VT-007 examined the comparison in one session of 41 processes (row K-5). With the packages that depend directly on an updated package it named the 32 processes that load a file of an updated package and no other, and it missed 6 of 71 pairs of process and package: libraries that a program reaches through another package. With the dependents of dependents it missed no pair and named one process that loads nothing of the updated packages. A script runs under the name of its interpreter, and its package is not found by the name. The comparison therefore includes the dependents of dependents: it can name an application that need not be restarted, and it does not find scripts.
 3. **History.** The helper appends the record of the run to the update history (section 10.3) and removes the journal entry.
 
 ### 4.6 Failure isolation
 
 1. A step whose tool reports a failure, and after which the consistency check of section 10.2 passes, does not end the run. The following steps run, and the result marks the items of the failed step as not installed (FR-UPD-017).
 2. A step after which the consistency check fails ends the run. The workflow enters the state Repair needed.
-3. An item whose verification fails is not installed. The result names the item and the failure (FR-UPD-004). Later base patches of the same run are not installed either, because patches are installed in sequence. They remain in the list of available items.
+3. An item whose verification fails is not installed. The result names the item and the failure (FR-UPD-004). Later base patches of the same run are not installed either, because patches are installed in sequence. They remain in the list of available items. VT-007 shows this for a changed patch archive: the patches before it are installed, and `syspatch(8)` names the archive (row P-3). A changed package is not installed, and its installed version stays. `pkg_add(1)` reports it as a premature end of the archive and not as a signature that does not match, and it records a partial package (section 10.1). The helper cannot tell a changed package from a shortened one by the message (row K-3).
 4. A step that could not start, for example because the network was lost, leaves its items in the list. A later run installs them.
 
 ### 4.7 Reverting a base patch
@@ -394,14 +402,14 @@ The software tool of the FR-SWM requirements is a view of the Update Manager (KC
 | Function | Design | Requirement |
 |---|---|---|
 | Search | Names, versions, and one-line descriptions of official packages are read from the text index of the ports tree that the official `portslist` package installs. OpenBSD builds this package from the ports tree, marks it for update with every build, and includes in each index line whether a package may be distributed and for which architectures it is built ([S-PORTS-SQLPORTS]). The view shows the entries for which the repository listing contains a package. kulea packages are listed from the kulea package repository. `pkg_info -Q` searches names only, and only in the first repository of the path unless `-a` is given ([S-MAN-PKG-INFO]). | FR-SWM-001 |
-| Preview | Before authorization, the view obtains the additional packages and the change in disk use from a dry run of the installation, which it starts itself without privilege ([S-MAN-PKG-ADD]). The dry run changes nothing. The package tools end with an error for a user other than root only outside the dry-run mode ([S-SRC-PKG-ADD]). The catalog of the Privileged Helper therefore has no operation for the preview. | FR-SWM-002 |
+| Preview | Before authorization, the view obtains the additional packages and the change in disk use from a dry run of the installation, which it starts itself without privilege ([S-MAN-PKG-ADD]). The dry run uses the mode `-s` of the check, which reports the change in disk use and does not retrieve complete packages ([S-MAN-PKG-ADD]). The package tools end with an error for a user other than root only outside the dry-run mode ([S-SRC-PKG-ADD]). The catalog of the Privileged Helper therefore has no operation for the preview. VT-007 ran the dry run of an installation by a user without privilege in the mode `-n` (row K-6): it changed nothing outside `/tmp`, and it retrieved the complete package. The mode `-s` is not yet run for this use. The output of the dry run has lines that read as if something had been installed, for example on new `rc.d(8)` scripts. The view does not show the output of the tool. | FR-SWM-002 |
 | Installation | Operation OP-11, class B. The helper runs `pkg_add(1)` for the validated names with the package path of section 6.3, followed by the signer check and the read-back of the package database. A package installed in this way is recorded by `pkg_add(1)` as manually installed. | FR-SWM-002, FR-SWM-004, FR-SWM-005 |
 | Removal | Operation OP-12, class B. The helper runs `pkg_delete(1)`, which refuses to delete a package that other installed packages require and lists those packages ([S-MAN-PKG-DELETE]). The packages of the desktop profile and the kulea OS components declare the packages they need as dependencies, so that the refusal covers them. The view marks such packages before a removal is requested, from the reverse dependencies in the package database ([S-MAN-PKG-INFO]), and names the component that requires them. | FR-SWM-003 |
 | Sources | The view shows the two sources of section 6.3 and has no control for adding a source. | FR-SWM-005 |
 | Interrupted operation | Section 10. | FR-SWM-006 |
 | Mirror | Operation OP-18 writes `/etc/installurl` with a mirror selected from the list that OpenBSD publishes, and the next check uses it. | FR-SWM-007 |
 
-The size of the `portslist` package and the agreement of its index with the content of the repositories have not been examined on a running system. VT-007 examines both, and it observes the dry run of an installation that a user without privilege starts.
+VT-007 examined the `portslist` package (row K-7). 0.7 million bytes are retrieved for it, and it installs 4.5 million. Its index and the listing of the package directory, which has 13,060 names, agree in name and version for 11,423 packages. 344 names have another version in the index. 1,120 names are in the listing only, all but one of them `debug-` packages, and 193 are in the index only. The view therefore takes the version of an entry from the repository listing and its description from the index.
 
 **Guidance:** The view presents applications by the name and description of their package. A catalog with categories, ratings, or screenshots is not part of the design, because it would need data that neither OpenBSD nor the project maintains.
 
@@ -414,18 +422,18 @@ Before the helper starts a tool that changes the base system or the package data
 An interrupted operation is detected in two ways.
 
 1. A journal entry without a running operation shows that an operation was interrupted, for example by a loss of power.
-2. A package whose name begins with `partial-` in the package database shows an installation that `pkg_add(1)` recorded as interrupted. `pkg_add(1)` documents that it records an installation interrupted by a signal in this way ([S-MAN-PKG-ADD]). `pkg_add(1)` also left such a package when it refused a package file whose signature check failed after the first part of the file, without an interruption (record of VT-032). A refused installation can therefore leave files on the disk. The helper records such a package in the journal as an interrupted package operation when it finds it, and it looks for one after every package operation that did not succeed.
+2. A package whose name begins with `partial-` in the package database shows an installation that `pkg_add(1)` recorded as interrupted. `pkg_add(1)` documents that it records an installation interrupted by a signal in this way ([S-MAN-PKG-ADD]). `pkg_add(1)` also left such a package when it refused a package file whose signature check failed after the first part of the file, without an interruption (record of VT-032). A refused installation can therefore leave files on the disk. VT-007 shows the same for a changed and for a shortened package during an update, and that a second run of the update with the cause removed ends with success and leaves no such package (record of VT-007, row K-3). The helper records such a package in the journal as an interrupted package operation when it finds it, and it looks for one after every package operation that did not succeed.
 
 The helper evaluates both at its start and at each check. The Update Manager reports the interrupted operation when it is opened and offers the repair (FR-SWM-006). The workflow is then in the state Repair needed, and the helper accepts no other package operation until the repair has run.
 
 ### 10.2 Consistency check and repair
 
 1. The consistency check of the package database is `pkg_check(8)` in the mode that performs checks without changes. `pkg_check(8)` verifies the packing lists, the dependencies in both directions, and the presence and checksums of the files of every package ([S-MAN-PKG-CHECK]).
-2. The consistency check of the base patches is the agreement of `syspatch -l` with the patch directories. `syspatch(8)` reverts a patch whose installation fails ([S-SRC-SYSPATCH]).
+2. The consistency check of the base patches is the agreement of `syspatch -l` with the patch directories. `syspatch -l` lists the directories that hold a rollback archive, and `syspatch(8)` reverts a patch whose installation fails ([S-SRC-SYSPATCH]). A patch directory without a rollback archive is left by a run that failed before it installed the patch (record of VT-007, row P-4). It is no installed patch and no inconsistency, and the next run of `syspatch(8)` removes it ([S-SRC-SYSPATCH]). This check does not find a patch whose files were replaced in part. Whether an interruption leaves such a state is examined by the second part of VT-007.
 3. The repair is operation OP-24, a class B operation that the helper accepts only while the journal records an interrupted package operation (KOS-SEC-03, section 4.3). It runs `pkg_check(8)` with the option that removes invalid package information, and reads the result back with the consistency check. OpenBSD documents `pkg_check(8)` as the tool "to recover after a catastrophic system failure in the middle of" a package installation or removal ([S-MAN-PKG-CHECK]).
 4. After the repair, the Update Manager performs a new check and offers the interrupted update or installation again. The items of the interrupted operation that the package database no longer contains are part of that offer. The tools install what is missing.
 
-The states that an interruption of each step leaves behind, and the result of the repair for each, are established by fault injection: for the routine update as a proposed extension of VT-007, and for the release upgrade by VT-006.
+The states that an interruption of each step leaves behind, and the result of the repair for each, are established by fault injection: for the routine update by the second part of VT-007, and for the release upgrade by VT-006.
 
 ### 10.3 History
 
@@ -440,9 +448,9 @@ The following dependencies are on behavior that OpenBSD does not document as a s
 | Dependency | Used for |
 |---|---|
 | Output of `syspatch -c` and `syspatch -l`, and the exit statuses of `syspatch(8)` | Check, read-back |
-| Directory names under `/var/syspatch` | Restart indication |
+| Directory names under `/var/syspatch` and the rollback archive in each | Restart indication, consistency check |
 | Output of the dry-run modes of `pkg_add(1)`, including the signature date of `quirks` and the warnings | Check, preview |
-| Output of `fw_update -n` and of `dbupdate -n` | Check, read-back |
+| Output of `fw_update -n` and of `dbupdate -n`, with the lines by which `dbupdate(8)` tells an update, no change, and a failed retrieval apart | Check, read-back |
 | Output of `pkg_check(8)` and the `partial-` naming of `pkg_add(1)` | Consistency check, detection |
 | The report of `sysmerge -b` about unhandled files | Configuration merge |
 | `/etc/rc.firsttime` as written by `sysupgrade(8)` and by the upgrade environment | Start of the completion script |
@@ -460,6 +468,7 @@ The following dependencies are on behavior that OpenBSD does not document as a s
 7. **The upgrade has a text phase.** Between the second restart and the sign-in screen, the upgrade continues on the console. With disk encryption the passphrase is entered at each of the two restarts, so the upgrade needs a person at the computer (section 5.2).
 8. **An interrupted base upgrade needs the recovery procedure.** A loss of power while the upgrade environment installs the file sets leaves a system that is recovered by repeating the upgrade from an installation kernel of the target release (section 5.6).
 9. **Firmware requests are not encrypted.** `fw_update(8)` retrieves over HTTP. The integrity of the firmware rests on its signature, and the requests are readable on the network path (section 4.3).
+10. **The list of applications to restart is an aid.** It is found by names (section 4.5). It can name an application that need not be restarted, and it does not find a script, which runs under the name of its interpreter. Signing out ends every application of the session.
 
 <!-- source-links -->
 [S-MAN-DBUPDATE]: ../reference/sources.md#s-man-dbupdate

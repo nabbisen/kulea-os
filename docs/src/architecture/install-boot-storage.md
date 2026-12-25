@@ -3,9 +3,9 @@
 | Field | Value |
 |---|---|
 | Document ID | KOS-ARC-05 |
-| Version | 1.0.2 |
+| Version | 1.0.3 |
 | Status | Approved by the project owner on 2026-12-08 |
-| Date | 2026-12-12 |
+| Date | 2026-12-26 |
 
 ## 1. Purpose
 
@@ -181,7 +181,7 @@ The back end runs the script in a way that leaves the script and its programs un
 
 On an error the site script ends with a non-zero status. The installation script then stops with the message that the site script failed and does not create its completion marker ([S-SRC-INSTALL-SUB]). In the graphical path this is failure F2. In the standard installer path the user sees the message of the installer.
 
-Before it runs the site script, the installation script calls `fw_update(8)` once itself, without a source directory ([S-SRC-INSTALL-SUB]). Without a network this call installs nothing. Its duration, package installation from the site script under each of the two kernels, and the way in which `fw_update(8)` reports a failed verification are established by VT-001, VT-003, VT-007, and VT-010.
+Before it runs the site script, the installation script calls `fw_update(8)` once itself, without a source directory ([S-SRC-INSTALL-SUB]). Without a network this call installs nothing. Its duration, package installation from the site script under each of the two kernels, and the way in which `fw_update(8)` reports a failed verification are established by VT-001, VT-003, VT-007, and VT-010. VT-007 shows that `fw_update(8)` ends with status 1 when the signed list fails its verification, and with status 0 when a firmware package fails its checksum or cannot be retrieved; in both cases it says so in its output (record of VT-007, row F-3).
 
 ## 4. Storage layout
 
