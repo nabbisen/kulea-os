@@ -54,9 +54,23 @@ checks() {
 # state LABEL: the read-back, then the measurement, then the checks. The
 # measurement comes before the checks, so that nothing that a check writes is
 # in it.
+# The lines of +REQUIRED_BY and +REQUIRING stand in an order that differs from
+# run to run. Their checksum with the lines sorted tells whether only the order
+# differs.
+sorted_lists() {
+	case $TOOL in
+	pkg_add | pkg_delete) ;;
+	*) return 0 ;;
+	esac
+	for f in /var/db/pkg/*/+REQUIRED_BY /var/db/pkg/*/+REQUIRING; do
+		[ -f "$f" ] && echo "$f $(sort "$f" | sha256 -q)"
+	done >"$O/$1-sorted.txt"
+}
+
 state() {
 	wait_relink
 	readback "$1"
 	measure "$1"
+	sorted_lists "$1"
 	checks "$1"
 }

@@ -168,7 +168,8 @@ def requests(run):
 def outputs(run, target, prefix=""):
     source = os.path.join(run, "o")
     for name in sorted(os.listdir(source)):
-        if name.endswith(COPIED) and name not in ("times.txt",):
+        if (name.endswith(COPIED) and name != "times.txt"
+                and not name.endswith("-sorted.txt")):
             put(target, prefix + name, first.read(os.path.join(source, name)))
 
 
@@ -202,6 +203,12 @@ class Reference:
         self.varying = keys_that_differ(b[0], b[1]) | keys_that_differ(a[0], a[1])
         self.varying |= {k for m in (*a, *b) for k in m if OF_A_START.search(k)}
         self.replaced = keys_that_differ(self.before, self.after) - self.varying
+        # the sorted lists after an uninterrupted run, of the latest control
+        # run that took them
+        self.listed = {}
+        for entry in noted():
+            if entry[0].startswith(f"control {tool} ") and entry[-1] == "good":
+                self.listed = sorted_of(directory_of(entry[1])) or self.listed
 
 
 def reference(tool):
@@ -283,7 +290,29 @@ def states(r, target, state, means1, means2):
         left = changed(r, r.after, repaired)
         put(target, label + ".txt", text(
             [f"# {len(left)} paths differ from the state after an uninterrupted run"]
-            + [described(k, r.after, repaired) for k in left]))
+            + [described(k, r.after, repaired) + order(r, run, k) for k in left]))
+
+
+def sorted_of(run):
+    """The checksums with the lines sorted of the lists of dependencies."""
+    path = os.path.join(run, "o", "repaired-sorted.txt")
+    if not os.path.exists(path):
+        path = os.path.join(run, "o", "after-sorted.txt")
+    if not os.path.exists(path):
+        return {}
+    return dict(line.rsplit(" ", 1) for line in first.read(path).decode("ascii").split("\n")
+                if line)
+
+
+def order(r, run, key):
+    """For a list of dependencies that differs: whether the order of its lines
+    is all that differs from the list after an uninterrupted run."""
+    if not r.listed:
+        return ""
+    after, here = r.listed.get(key), sorted_of(directory_of(run)).get(key)
+    if after is None or here is None:
+        return ""
+    return ": the same lines in another order" if after == here else ": other lines"
 
 
 def changed(r, one, other):

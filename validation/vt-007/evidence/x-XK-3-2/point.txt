@@ -1,0 +1,7 @@
+command: pkg_add -u -I -x
+event: ('request', '/garcon-')
+delay: 0.0 s
+last request: /pub/OpenBSD/8.0/packages/amd64/garcon-4.20.0p0.tgz
+the output of the tool ends with:
+quirks-7.228 signed on 2026-12-20T21:51:59Z
+
