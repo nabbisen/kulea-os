@@ -1,0 +1,2 @@
+--- -firefox-esr-153.9.0 -------------------
+You may wish to remove /usr/local/share/fonts/firefox-esr from your font path

@@ -1,0 +1,6 @@
+# pkg_add -n: size of the file in the local copy, and the request. The
+# guest can have read less of a file than its size (received-*.txt, bytes
+# that its network interface received)
+       43521  200 GET /pub/OpenBSD/8.0/packages-stable/amd64/ HTTP/1.1
+       11030  200 GET /pub/OpenBSD/8.0/packages-stable/amd64/quirks-7.228.tgz HTTP/1.1
+   117612299  200 GET /pub/OpenBSD/8.0/packages-stable/amd64/firefox-esr-153.9.0.tgz HTTP/1.1

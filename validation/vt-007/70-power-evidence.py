@@ -402,17 +402,24 @@ def xr2():
     print("XR-2 written")
 
 
-def sizes(run):
-    """The requests of a run, each with the size of the file in the local copy
-    that answered it."""
-    lines = []
-    for line in requests(run).decode("ascii").splitlines():
-        path = line.split()[2]
+def sizes(run, mode):
+    """The requests that the run of a preview mode made, between the two marks
+    of the job, each with the size of the file in the local copy that answered
+    it."""
+    lines, inside = [], False
+    for entry in first.read(os.path.join(run, "http.log")).decode("ascii").splitlines():
+        words = entry.split()
+        path = words[3]
+        if path.startswith("/vt-007-mark/"):
+            inside = path == f"/vt-007-mark/preview-{mode}-begin"
+            continue
+        if not inside:
+            continue
         file = os.path.join(rig.WORK, "served", path.lstrip("/"))
         if path.endswith("/"):
             file = os.path.join(file, "index.html")
         size = os.path.getsize(file) if os.path.isfile(file) else "-"
-        lines.append(f"{size!s:>12}  {line}")
+        lines.append(f"{size!s:>12}  {' '.join(words[1:])}")
     return lines
 
 
@@ -431,13 +438,16 @@ def v1():
         target = os.path.join(EVIDENCE, f"x-V-1-{number}")
         put(target, "point.txt", text(["the preview of " + state, "no removal of power"]))
         outputs(run, target)
-        put(target, "requests.txt", text(
-            ["# size of the file in the local copy, and the request; what the guest",
-             "# read of a file can be less than its size (received-*.txt)"] + sizes(run)))
         for mode in ("s", "n"):
+            put(target, f"requests-{mode}.txt", text(
+                [f"# pkg_add -{mode}: size of the file in the local copy, and the request. The",
+                 "# guest can have read less of a file than its size (received-*.txt, bytes",
+                 "# that its network interface received)"] + sizes(run, mode)))
             m = [measurement(os.path.join(run, "o", f"{when}-{mode}.measure"))
                  for when in ("before", "after")]
-            keys = changed(r, *m)
+            # every path: the two measurements are of one start, so that nothing
+            # is taken out as varying
+            keys = sorted(keys_that_differ(*m))
             put(target, f"changes-of-{mode}.txt", text(
                 [f"# {len(keys)} paths differ after pkg_add -{mode} from before it"]
                 + [described(k, *m) for k in keys]))

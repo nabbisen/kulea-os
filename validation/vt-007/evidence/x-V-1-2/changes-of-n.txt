@@ -1,0 +1,1 @@
+# 0 paths differ after pkg_add -n from before it

@@ -156,8 +156,9 @@ ROWS = {
     "XK-6": dict(tool="pkg-add-x", delay=0.03,
                  event=("request", XK6_OTHERS, 2), passed=("request", XK6_OTHERS, 3)),
     # the only line of pkg_delete -v comes before its files are removed; the
-    # tool ends 0.4 s later in the control run
-    "XK-7": dict(tool="pkg-delete", delay=0.0,
+    # tool ends 0.3 to 0.4 s later in the control runs. In a trial with no
+    # delay no file had been removed yet
+    "XK-7": dict(tool="pkg-delete", delay=0.1,
                  event=("output", r"Deleting vlc-3\.0\.24"),
                  passed=("end", None)),
     # XR-1: the second means of repair, on the state of XR-3, with the power

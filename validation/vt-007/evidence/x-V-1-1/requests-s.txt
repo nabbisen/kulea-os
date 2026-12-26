@@ -1,0 +1,17 @@
+# pkg_add -s: size of the file in the local copy, and the request. The
+# guest can have read less of a file than its size (received-*.txt, bytes
+# that its network interface received)
+       43521  200 GET /pub/OpenBSD/8.0/packages-stable/amd64/ HTTP/1.1
+       11030  200 GET /pub/OpenBSD/8.0/packages-stable/amd64/quirks-7.228.tgz HTTP/1.1
+      825104  200 GET /pub/OpenBSD/8.0/packages/amd64/ HTTP/1.1
+    22679479  200 GET /pub/OpenBSD/8.0/packages/amd64/vlc-3.0.24.tgz HTTP/1.1
+      198618  200 GET /pub/OpenBSD/8.0/packages/amd64/libdvbpsi-1.3.3.tgz HTTP/1.1
+      482915  200 GET /pub/OpenBSD/8.0/packages/amd64/lua-5.2.4p3.tgz HTTP/1.1
+      845169  200 GET /pub/OpenBSD/8.0/packages/amd64/libupnp-1.14.25.tgz HTTP/1.1
+       93201  200 GET /pub/OpenBSD/8.0/packages/amd64/libebml-1.4.7.tgz HTTP/1.1
+      262282  200 GET /pub/OpenBSD/8.0/packages/amd64/libmatroska-1.7.2.tgz HTTP/1.1
+      402413  200 GET /pub/OpenBSD/8.0/packages/amd64/libidn-1.44.tgz HTTP/1.1
+      251032  200 GET /pub/OpenBSD/8.0/packages/amd64/libnfs-7.0.0pl20260825.tgz HTTP/1.1
+      288032  200 GET /pub/OpenBSD/8.0/packages/amd64/libsmb2-6.2.0pl20260809.tgz HTTP/1.1
+      137362  200 GET /pub/OpenBSD/8.0/packages/amd64/libsoxr-0.1.3p0.tgz HTTP/1.1
+    22679479  200 GET /pub/OpenBSD/8.0/packages/amd64/vlc-3.0.24.tgz HTTP/1.1
