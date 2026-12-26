@@ -1,0 +1,12 @@
+# of the 10 paths that an uninterrupted run changes: 0 old, 1 new, 9 neither
+# other paths that differ from the state without a run: 0
+new     /var/db/pkg/vmm-firmware-1.16.3p12
+neither added   /etc/firmware/vmm-bios
+neither added   /etc/firmware/vmm-bios-license
+neither added   /etc/firmware/vmm-uefi
+neither added   /etc/firmware/vmm-uefi-code
+neither added   /etc/firmware/vmm-uefi-license
+neither added   /etc/firmware/vmm-uefi-vars
+neither added   /etc/firmware/vmm.dsdt
+neither added   /var/db/pkg/vmm-firmware-1.16.3p12/+CONTENTS
+neither added   /var/db/pkg/vmm-firmware-1.16.3p12/+DESC

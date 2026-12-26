@@ -1,0 +1,3 @@
+# 2 paths differ from the state after an uninterrupted run
+changed /var/db/pkg/vmm-firmware-1.16.3p12/+CONTENTS (sha256)
+changed /var/db/pkg/vmm-firmware-1.16.3p12/+DESC (sha256)

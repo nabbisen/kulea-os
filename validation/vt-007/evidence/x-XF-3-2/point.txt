@@ -1,0 +1,7 @@
+command: fw_update -p http://10.0.2.100/firmware/8.0
+event: ('end', None)
+delay: 0.0 s
+last request: /firmware/8.0/vmm-firmware-1.16.3p12.tgz
+the output of the tool ends with:
+fw_update: add vmm; update none
+

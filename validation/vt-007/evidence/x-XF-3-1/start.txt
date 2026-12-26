@@ -1,0 +1,59 @@
+Automatic boot in progress: starting file system checks.
+/dev/sd0a (b8c9b20b3cc0f638.a): INCORRECT BLOCK COUNT I=104149 (224 should be 64) (CORRECTED)
+/dev/sd0a (b8c9b20b3cc0f638.a): INCORRECT BLOCK COUNT I=104150 (8224 should be 416) (CORRECTED)
+/dev/sd0a (b8c9b20b3cc0f638.a): INCORRECT BLOCK COUNT I=104151 (7168 should be 416) (CORRECTED)
+/dev/sd0a (b8c9b20b3cc0f638.a): INCORRECT BLOCK COUNT I=104154 (1088 should be 416) (CORRECTED)
+/dev/sd0a (b8c9b20b3cc0f638.a): FREE BLK COUNT(S) WRONG IN SUPERBLK (SALVAGED)
+/dev/sd0a (b8c9b20b3cc0f638.a): SUMMARY INFORMATION BAD (SALVAGED)
+/dev/sd0a (b8c9b20b3cc0f638.a): BLK(S) MISSING IN BIT MAPS (SALVAGED)
+/dev/sd0a (b8c9b20b3cc0f638.a): 1873 files, 67128 used, 437583 free (47 frags, 54692 blocks, 0.0% fragmentation)
+/dev/sd0a (b8c9b20b3cc0f638.a): MARKING FILE SYSTEM CLEAN
+/dev/sd0l (b8c9b20b3cc0f638.l): 10 files, 9 used, 4673678 free (14 frags, 584208 blocks, 0.0% fragmentation)
+/dev/sd0l (b8c9b20b3cc0f638.l): MARKING FILE SYSTEM CLEAN
+/dev/sd0d (b8c9b20b3cc0f638.d): INCORRECT BLOCK COUNT I=3 (4 should be 0) (CORRECTED)
+/dev/sd0d (b8c9b20b3cc0f638.d): INCORRECT BLOCK COUNT I=181440 (4 should be 0) (CORRECTED)
+/dev/sd0d (b8c9b20b3cc0f638.d): UNREF FILE I=3  OWNER=root MODE=100600
+/dev/sd0d: SIZE=0 MTIME=(left out)  (CLEARED)
+/dev/sd0d (b8c9b20b3cc0f638.d): ZERO LENGTH DIR I=181440  OWNER=root MODE=40700
+/dev/sd0d: SIZE=0 MTIME=(left out)  (CLEARED)
+/dev/sd0d (b8c9b20b3cc0f638.d): 19 files, 28 used, 1094523 free (51 frags, 136809 blocks, 0.0% fragmentation)
+/dev/sd0d (b8c9b20b3cc0f638.d): MARKING FILE SYSTEM CLEAN
+/dev/sd0f (b8c9b20b3cc0f638.f): UNREF FILE I=25980  OWNER=root MODE=100444
+/dev/sd0f: SIZE=343624 MTIME=(left out)  (CLEARED)
+/dev/sd0f (b8c9b20b3cc0f638.f): UNREF FILE I=362885  OWNER=root MODE=100444
+/dev/sd0f: SIZE=4084640 MTIME=(left out)  (CLEARED)
+/dev/sd0f (b8c9b20b3cc0f638.f): FREE BLK COUNT(S) WRONG IN SUPERBLK (SALVAGED)
+/dev/sd0f (b8c9b20b3cc0f638.f): SUMMARY INFORMATION BAD (SALVAGED)
+/dev/sd0f (b8c9b20b3cc0f638.f): BLK(S) MISSING IN BIT MAPS (SALVAGED)
+/dev/sd0f (b8c9b20b3cc0f638.f): 19874 files, 835717 used, 1200074 free (762 frags, 149914 blocks, 0.0% fragmentation)
+/dev/sd0f (b8c9b20b3cc0f638.f): MARKING FILE SYSTEM CLEAN
+/dev/sd0g (b8c9b20b3cc0f638.g): 5587 files, 138356 used, 366355 free (115 frags, 45780 blocks, 0.0% fragmentation)
+/dev/sd0g (b8c9b20b3cc0f638.g): MARKING FILE SYSTEM CLEAN
+/dev/sd0h (b8c9b20b3cc0f638.h): 74 files, 73 used, 2447094 free (70 frags, 305878 blocks, 0.0% fragmentation)
+/dev/sd0h (b8c9b20b3cc0f638.h): MARKING FILE SYSTEM CLEAN
+/dev/sd0k (b8c9b20b3cc0f638.k): 1 files, 1 used, 4578966 free (14 frags, 572369 blocks, 0.0% fragmentation)
+/dev/sd0k (b8c9b20b3cc0f638.k): MARKING FILE SYSTEM CLEAN
+/dev/sd0j (b8c9b20b3cc0f638.j): 1 files, 1 used, 1273446 free (14 frags, 159179 blocks, 0.0% fragmentation)
+/dev/sd0j (b8c9b20b3cc0f638.j): MARKING FILE SYSTEM CLEAN
+/dev/sd0e (b8c9b20b3cc0f638.e): UNREF FILE I=181470  OWNER=root MODE=100444
+/dev/sd0e: SIZE=11256 MTIME=(left out)  (CLEARED)
+/dev/sd0e (b8c9b20b3cc0f638.e): LINK COUNT DIR I=414750  OWNER=root MODE=40755
+/dev/sd0e: SIZE=512 MTIME=(left out)  COUNT 3 SHOULD BE 2 (ADJUSTED)
+/dev/sd0e (b8c9b20b3cc0f638.e): FREE BLK COUNT(S) WRONG IN SUPERBLK (SALVAGED)
+/dev/sd0e (b8c9b20b3cc0f638.e): SUMMARY INFORMATION BAD (SALVAGED)
+/dev/sd0e (b8c9b20b3cc0f638.e): BLK(S) MISSING IN BIT MAPS (SALVAGED)
+/dev/sd0e (b8c9b20b3cc0f638.e): 173 files, 4135 used, 1715248 free (136 frags, 214389 blocks, 0.0% fragmentation)
+/dev/sd0e (b8c9b20b3cc0f638.e): MARKING FILE SYSTEM CLEAN
+pf enabled
+clearing /tmp
+starting network
+reordering: ld.so libc libcrypto ssh-agent smtpd-ca smtpd-control smtpd-dispatcher smtpd-lka smtpd-queue smtpd-scheduler sshd-auth sshd-session httpd smtpd sshd.
+starting early daemons: syslogd pflogd ntpd.
+starting RPC daemons:.
+savecore: no core dump
+checking quotas: done.
+kern.securelevel: 0 -> 1
+creating runtime link editor directory cache.
+preserving editor files.
+starting network daemons: smtpd sndiod.
+starting local daemons: cron.
