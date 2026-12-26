@@ -1,0 +1,111 @@
+Automatic boot in progress: starting file system checks.
+/dev/sd0a (c2a570b48af14701.a): 1952 files, 66911 used, 437800 free (40 frags, 54720 blocks, 0.0% fragmentation)
+/dev/sd0a (c2a570b48af14701.a): MARKING FILE SYSTEM CLEAN
+/dev/sd0l (c2a570b48af14701.l): 229 files, 262 used, 4673425 free (25 frags, 584175 blocks, 0.0% fragmentation)
+/dev/sd0l (c2a570b48af14701.l): MARKING FILE SYSTEM CLEAN
+/dev/sd0d (c2a570b48af14701.d): 21 files, 29 used, 1094522 free (50 frags, 136809 blocks, 0.0% fragmentation)
+/dev/sd0d (c2a570b48af14701.d): MARKING FILE SYSTEM CLEAN
+/dev/sd0f (c2a570b48af14701.f): UNREF FILE I=51845  OWNER=root MODE=100444
+/dev/sd0f: SIZE=4084640 MTIME=(left out)  (CLEARED)
+/dev/sd0f (c2a570b48af14701.f): UNREF FILE I=414781  OWNER=root MODE=100444
+/dev/sd0f: SIZE=343624 MTIME=(left out)  (CLEARED)
+/dev/sd0f (c2a570b48af14701.f): FREE BLK COUNT(S) WRONG IN SUPERBLK (SALVAGED)
+/dev/sd0f (c2a570b48af14701.f): SUMMARY INFORMATION BAD (SALVAGED)
+/dev/sd0f (c2a570b48af14701.f): BLK(S) MISSING IN BIT MAPS (SALVAGED)
+/dev/sd0f (c2a570b48af14701.f): 19874 files, 835718 used, 1200073 free (801 frags, 149909 blocks, 0.0% fragmentation)
+/dev/sd0f (c2a570b48af14701.f): MARKING FILE SYSTEM CLEAN
+/dev/sd0g (c2a570b48af14701.g): 5587 files, 138356 used, 366355 free (139 frags, 45777 blocks, 0.0% fragmentation)
+/dev/sd0g (c2a570b48af14701.g): MARKING FILE SYSTEM CLEAN
+/dev/sd0h (c2a570b48af14701.h): INCORRECT BLOCK COUNT I=26463 (960 should be 416) (CORRECTED)
+/dev/sd0h (c2a570b48af14701.h): INCORRECT BLOCK COUNT I=27753 (960 should be 0) (CORRECTED)
+/dev/sd0h (c2a570b48af14701.h): INCORRECT BLOCK COUNT I=78305 (8 should be 0) (CORRECTED)
+/dev/sd0h (c2a570b48af14701.h): INCORRECT BLOCK COUNT I=130535 (7872 should be 0) (CORRECTED)
+/dev/sd0h (c2a570b48af14701.h): INCORRECT BLOCK COUNT I=130623 (68 should be 0) (CORRECTED)
+/dev/sd0h (c2a570b48af14701.h): INCORRECT BLOCK COUNT I=130642 (16 should be 0) (CORRECTED)
+/dev/sd0h (c2a570b48af14701.h): INCORRECT BLOCK COUNT I=130751 (44 should be 0) (CORRECTED)
+/dev/sd0h (c2a570b48af14701.h): INCORRECT BLOCK COUNT I=130815 (40 should be 0) (CORRECTED)
+/dev/sd0h (c2a570b48af14701.h): INCORRECT BLOCK COUNT I=130879 (48 should be 0) (CORRECTED)
+/dev/sd0h (c2a570b48af14701.h): INCORRECT BLOCK COUNT I=130893 (100 should be 0) (CORRECTED)
+/dev/sd0h (c2a570b48af14701.h): INCORRECT BLOCK COUNT I=234004 (12 should be 0) (CORRECTED)
+/dev/sd0h (c2a570b48af14701.h): INCORRECT BLOCK COUNT I=234060 (4 should be 0) (CORRECTED)
+/dev/sd0h (c2a570b48af14701.h): INCORRECT BLOCK COUNT I=267903 (672 should be 0) (CORRECTED)
+/dev/sd0h (c2a570b48af14701.h): INCORRECT BLOCK COUNT I=267930 (204 should be 0) (CORRECTED)
+/dev/sd0h (c2a570b48af14701.h): INCORRECT BLOCK COUNT I=288152 (120 should be 0) (CORRECTED)
+/dev/sd0h (c2a570b48af14701.h): INCORRECT BLOCK COUNT I=315165 (8 should be 0) (CORRECTED)
+/dev/sd0h (c2a570b48af14701.h): INCORRECT BLOCK COUNT I=344767 (1248 should be 0) (CORRECTED)
+/dev/sd0h (c2a570b48af14701.h): INCORRECT BLOCK COUNT I=344830 (52 should be 0) (CORRECTED)
+/dev/sd0h (c2a570b48af14701.h): INCORRECT BLOCK COUNT I=344833 (32 should be 0) (CORRECTED)
+/dev/sd0h (c2a570b48af14701.h): INCORRECT BLOCK COUNT I=544805 (20 should be 0) (CORRECTED)
+/dev/sd0h (c2a570b48af14701.h): INCORRECT BLOCK COUNT I=572661 (4 should be 0) (CORRECTED)
+/dev/sd0h (c2a570b48af14701.h): LINK COUNT FILE I=26463  OWNER=root MODE=100644
+/dev/sd0h: SIZE=464088 MTIME=(left out)  COUNT 2 SHOULD BE 1 (ADJUSTED)
+/dev/sd0h (c2a570b48af14701.h): UNREF FILE I=27753  OWNER=root MODE=100644
+/dev/sd0h: SIZE=0 MTIME=(left out)  (CLEARED)
+/dev/sd0h (c2a570b48af14701.h): UNREF FILE I=78305  OWNER=root MODE=100644
+/dev/sd0h: SIZE=0 MTIME=(left out)  (CLEARED)
+/dev/sd0h (c2a570b48af14701.h): UNREF FILE I=130535  OWNER=root MODE=100644
+/dev/sd0h: SIZE=0 MTIME=(left out)  (CLEARED)
+/dev/sd0h (c2a570b48af14701.h): UNREF FILE I=130623  OWNER=root MODE=100644
+/dev/sd0h: SIZE=0 MTIME=(left out)  (CLEARED)
+/dev/sd0h (c2a570b48af14701.h): UNREF FILE I=130642  OWNER=root MODE=100755
+/dev/sd0h: SIZE=0 MTIME=(left out)  (CLEARED)
+/dev/sd0h (c2a570b48af14701.h): UNREF FILE I=130751  OWNER=root MODE=100644
+/dev/sd0h: SIZE=0 MTIME=(left out)  (CLEARED)
+/dev/sd0h (c2a570b48af14701.h): UNREF FILE I=130815  OWNER=root MODE=100644
+/dev/sd0h: SIZE=0 MTIME=(left out)  (CLEARED)
+/dev/sd0h (c2a570b48af14701.h): UNREF FILE I=130879  OWNER=root MODE=100644
+/dev/sd0h: SIZE=0 MTIME=(left out)  (CLEARED)
+/dev/sd0h (c2a570b48af14701.h): UNREF FILE I=130893  OWNER=root MODE=100644
+/dev/sd0h: SIZE=0 MTIME=(left out)  (CLEARED)
+/dev/sd0h (c2a570b48af14701.h): UNREF FILE I=234004  OWNER=root MODE=100644
+/dev/sd0h: SIZE=0 MTIME=(left out)  (CLEARED)
+/dev/sd0h (c2a570b48af14701.h): UNREF FILE I=234060  OWNER=root MODE=100644
+/dev/sd0h: SIZE=0 MTIME=(left out)  (CLEARED)
+/dev/sd0h (c2a570b48af14701.h): UNREF FILE I=267903  OWNER=root MODE=100644
+/dev/sd0h: SIZE=0 MTIME=(left out)  (CLEARED)
+/dev/sd0h (c2a570b48af14701.h): UNREF FILE I=267930  OWNER=root MODE=100644
+/dev/sd0h: SIZE=0 MTIME=(left out)  (CLEARED)
+/dev/sd0h (c2a570b48af14701.h): UNREF FILE I=288152  OWNER=root MODE=100644
+/dev/sd0h: SIZE=0 MTIME=(left out)  (CLEARED)
+/dev/sd0h (c2a570b48af14701.h): UNREF FILE I=315165  OWNER=root MODE=100644
+/dev/sd0h: SIZE=0 MTIME=(left out)  (CLEARED)
+/dev/sd0h (c2a570b48af14701.h): UNREF FILE I=344767  OWNER=root MODE=100644
+/dev/sd0h: SIZE=0 MTIME=(left out)  (CLEARED)
+/dev/sd0h (c2a570b48af14701.h): UNREF FILE I=344830  OWNER=root MODE=100644
+/dev/sd0h: SIZE=0 MTIME=(left out)  (CLEARED)
+/dev/sd0h (c2a570b48af14701.h): UNREF FILE I=344833  OWNER=root MODE=100644
+/dev/sd0h: SIZE=0 MTIME=(left out)  (CLEARED)
+/dev/sd0h (c2a570b48af14701.h): UNREF FILE I=544805  OWNER=root MODE=100755
+/dev/sd0h: SIZE=0 MTIME=(left out)  (CLEARED)
+/dev/sd0h (c2a570b48af14701.h): UNREF FILE I=572661  OWNER=root MODE=100644
+/dev/sd0h: SIZE=0 MTIME=(left out)  (CLEARED)
+/dev/sd0h (c2a570b48af14701.h): FREE BLK COUNT(S) WRONG IN SUPERBLK (SALVAGED)
+/dev/sd0h (c2a570b48af14701.h): SUMMARY INFORMATION BAD (SALVAGED)
+/dev/sd0h (c2a570b48af14701.h): BLK(S) MISSING IN BIT MAPS (SALVAGED)
+/dev/sd0h (c2a570b48af14701.h): 61647 files, 1185738 used, 1261429 free (2053 frags, 157422 blocks, 0.1% fragmentation)
+/dev/sd0h (c2a570b48af14701.h): MARKING FILE SYSTEM CLEAN
+/dev/sd0k (c2a570b48af14701.k): 1 files, 1 used, 4578966 free (14 frags, 572369 blocks, 0.0% fragmentation)
+/dev/sd0k (c2a570b48af14701.k): MARKING FILE SYSTEM CLEAN
+/dev/sd0j (c2a570b48af14701.j): 1 files, 1 used, 1273446 free (14 frags, 159179 blocks, 0.0% fragmentation)
+/dev/sd0j (c2a570b48af14701.j): MARKING FILE SYSTEM CLEAN
+/dev/sd0e (c2a570b48af14701.e): UNREF FILE I=233305  OWNER=root MODE=100444
+/dev/sd0e: SIZE=64734 MTIME=(left out)  (CLEARED)
+/dev/sd0e (c2a570b48af14701.e): FREE BLK COUNT(S) WRONG IN SUPERBLK (SALVAGED)
+/dev/sd0e (c2a570b48af14701.e): SUMMARY INFORMATION BAD (SALVAGED)
+/dev/sd0e (c2a570b48af14701.e): BLK(S) MISSING IN BIT MAPS (SALVAGED)
+/dev/sd0e (c2a570b48af14701.e): 1290 files, 8869 used, 1710514 free (154 frags, 213795 blocks, 0.0% fragmentation)
+/dev/sd0e (c2a570b48af14701.e): MARKING FILE SYSTEM CLEAN
+pf enabled
+clearing /tmp
+starting network
+reordering: ld.so libc libcrypto ssh-agent smtpd-ca smtpd-control smtpd-dispatcher smtpd-lka smtpd-queue smtpd-scheduler sshd-auth sshd-session httpd smtpd sshd.
+starting early daemons: syslogd pflogd ntpd.
+starting RPC daemons:.
+savecore: no core dump
+checking quotas: done.
+kern.securelevel: 0 -> 1
+creating runtime link editor directory cache.
+preserving editor files.
+starting network daemons: smtpd sndiod.
+starting package daemons: messagebus.
+starting local daemons: apmd cron xenodm.

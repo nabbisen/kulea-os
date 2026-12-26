@@ -1,0 +1,11 @@
+# 10 paths differ from the state after an uninterrupted run
+added   /etc/X11/xenodm/authdir/authfiles/A:0-dxvJtF
+changed /usr/local/man/mandoc.db (sha256)
+changed /usr/local/share/icons/hicolor/icon-theme.cache (size, sha256)
+changed /var/db/pkg/avahi-libs-0.9rc5p0/+REQUIRED_BY (sha256): the same lines in another order
+changed /var/db/pkg/libcddb-1.3.2p2/+REQUIRED_BY (size, sha256): other lines
+removed /var/db/pkg/libtasn1-4.21.0/+REQUIRED_BY
+changed /var/db/pkg/libudfread-1.1.2/+REQUIRED_BY (size, sha256): other lines
+removed /var/db/pkg/sdl-1.2.15p12/+REQUIRED_BY
+changed /var/db/pkg/x264-20250909/+REQUIRED_BY (sha256): the same lines in another order
+changed /var/log/Xorg.0.log.old (sha256)

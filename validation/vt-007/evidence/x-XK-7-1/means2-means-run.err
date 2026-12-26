@@ -1,0 +1,2 @@
+makewhatis: dbm_map(mandoc.db): Inconsistent file size 464088 (expected 4)
+/usr/local/man//mandoc.db: Inappropriate file type or format: Automatically recreating from scratch

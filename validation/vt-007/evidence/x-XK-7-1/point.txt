@@ -1,0 +1,7 @@
+command: pkg_delete -I -v vlc
+event: ('output', 'Deleting vlc-3\\.0\\.24')
+delay: 0.1 s
+last request: none
+the output of the tool ends with:
+Deleting vlc-3.0.24
+

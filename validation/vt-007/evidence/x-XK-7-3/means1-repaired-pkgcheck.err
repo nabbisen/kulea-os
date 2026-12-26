@@ -1,0 +1,26 @@
+libtasn1-4.21.0 is missing reverse dependencies: gnutls-3.8.13p1 p11-kit-0.26.5
+zstd-1.5.7p1 is missing reverse dependencies: gnutls-3.8.13p1 lcms2-2.18pl20260420 libarchive-3.8.11 python-3.14.11 qtbase-5.15.19pl0p0 sdl-image-1.2.12p5 tiff-4.7.2 tumbler-4.20.2
+cairo-1.18.6 is missing reverse dependencies: exo-4.20.0p0 firefox-esr-153.9.0 garcon-4.20.0p0 gst-plugins-bad-1.28.7 gst-plugins-base-1.28.7p0 gst-plugins-good-1.28.7 gtk+3-3.24.52 gtk+4-4.22.5 gtksourceview4-4.8.4p2 harfbuzz-14.5.1 libdbusmenu-16.04.0p5 librsvg-2.63.2v0 libwnck3-43.3 libxfce4ui-4.20.2p0 libxfce4windowing-4.20.7 pango-1.58.2 parole-4.20.0 poppler-26.09.0 py3-cairo-1.29.1 py3-gobject3-3.56.3 qtbase-5.15.19pl0p0 ristretto-0.14.0 thunar-4.20.10 tumbler-4.20.2 vte3-0.84.1 xfce4-appfinder-4.20.0p0 xfce4-mixer-4.20.0p0 xfce4-notifyd-0.9.7p0 xfce4-panel-4.20.8 xfce4-power-manager-4.20.1 xfce4-screensaver-4.20.2p0 xfce4-session-4.20.4 xfce4-settings-4.20.5 xfce4-taskmanager-1.6.0 xfce4-terminal-1.2.0 xfce4-xkb-0.9.0p0 xfdesktop-4.20.2 xfwm4-4.20.0p2
+taglib-2.0.2 is missing reverse dependencies: gst-plugins-good-1.28.7 parole-4.20.0
+mpg123-1.33.7 is missing reverse dependencies: lame-3.101 libbs2b-3.1.0p6 libsndfile-1.2.2p0 tumbler-4.20.2 twolame-0.4.0p0
+opus-1.6.1: bogus reverse dependencies: libbs
+opus-1.6.1 has too many reverse dependencies: libbs
+opus-1.6.1 is missing reverse dependencies: libbs2b-3.1.0p6
+dbus-1.16.2p1v0 is missing reverse dependencies: at-spi2-core-2.60.6 avahi-glib-0.9rc5p0 avahi-libs-0.9rc5p0 consolekit2-1.2.7p0 dbus-daemon-launch-helper-1.16.2 dbus-glib-0.114v0 exo-4.20.0p0 firefox-esr-153.9.0 garcon-4.20.0p0 libdbusmenu-16.04.0p5 libxfce4ui-4.20.2p0 libxfce4windowing-4.20.7 parole-4.20.0 qtbase-5.15.19pl0p0 thunar-4.20.10 xfce4-appfinder-4.20.0p0 xfce4-notifyd-0.9.7p0 xfce4-panel-4.20.8 xfce4-power-manager-4.20.1 xfce4-screensaver-4.20.2p0 xfce4-session-4.20.4 xfce4-settings-4.20.5 xfdesktop-4.20.2 xfwm4-4.20.0p2
+libcddb-1.3.2p2: bogus reverse dependencies: lib
+libcddb-1.3.2p2 has too many reverse dependencies: lib
+libcddb-1.3.2p2 is missing reverse dependencies: libcdio-2.2.0
+pcre2-10.48: bogus reverse dependencies: encha
+pcre2-10.48 has too many reverse dependencies: encha
+pcre2-10.48 is missing reverse dependencies: enchant2-2.8.21
+at-spi2-core-2.60.6: bogus reverse dependencies: xfce4-setti
+at-spi2-core-2.60.6 has too many reverse dependencies: xfce4-setti
+at-spi2-core-2.60.6 is missing reverse dependencies: xfce4-settings-4.20.5
+glib2-2.88.4: bogus reverse dependencies: libs
+glib2-2.88.4 has too many reverse dependencies: libs
+glib2-2.88.4 is missing reverse dependencies: libsoup3-3.6.6
+libudfread-1.1.2: bogus reverse dependencies: libblur
+libudfread-1.1.2 has too many reverse dependencies: libblur
+libudfread-1.1.2 is missing reverse dependencies: libbluray-1.3.4p1
+lame-3.101 is missing reverse dependencies: ffmpeg-9.0.2v1 gst-plugins-good-1.28.7 libbs2b-3.1.0p6 libsndfile-1.2.2p0 tumbler-4.20.2 twolame-0.4.0p0
+sdl-1.2.15p12 is missing reverse dependencies: sdl-image-1.2.12p5
