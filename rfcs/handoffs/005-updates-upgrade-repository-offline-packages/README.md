@@ -7,3 +7,4 @@ The Handoffs are carried out in the order of the RFC, section 5.1. A Handoff is 
 | Handoff | Content |
 |---|---|
 | [H-005-01](./H-005-01-update-tools.md) | The update tools: check and installation (VT-007, first part) |
+| [H-005-02](./H-005-02-loss-of-power-and-repair.md) | A loss of power during a routine update, and the repair (VT-007, second part) |
