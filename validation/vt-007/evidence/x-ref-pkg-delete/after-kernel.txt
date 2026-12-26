@@ -7,4 +7,4 @@ install -F -m 700 bsd /bsd && sha256 -h /var/db/kernel.SHA256 /bsd
 
 Kernel has been relinked and is active on next reboot.
 
-SHA256 (/bsd) = ffe0c1adca27a004baae4f8bb59a74a2765e5c9e053d548ac412e9f3546cbdcb
+SHA256 (/bsd) = bcc69a94d756165b70065f9e90caa3baad9eec4cf14c4521b53924d338b6c8b9

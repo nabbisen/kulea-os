@@ -807,22 +807,22 @@ changed /var/db/pkg/libdvdnav-6.1.1v0/+REQUIRED_BY (size, sha256)
 changed /var/db/pkg/libdvdread-6.1.3/+REQUIRED_BY (size, sha256)
 changed /var/db/pkg/libebml-1.4.7/+REQUIRED_BY (size, sha256)
 removed /var/db/pkg/libidn-1.44/+REQUIRED_BY
+changed /var/db/pkg/libidn2-2.3.0p0/+REQUIRED_BY (size, sha256)
 removed /var/db/pkg/libmatroska-1.7.2/+REQUIRED_BY
 removed /var/db/pkg/libnfs-7.0.0pl20260825/+REQUIRED_BY
 removed /var/db/pkg/libsmb2-6.2.0pl20260809/+REQUIRED_BY
 removed /var/db/pkg/libsoxr-0.1.3p0/+REQUIRED_BY
 changed /var/db/pkg/libtasn1-4.21.0/+REQUIRED_BY (size, sha256)
 changed /var/db/pkg/libudfread-1.1.2/+REQUIRED_BY (size, sha256)
-changed /var/db/pkg/libunibreak-7.0/+REQUIRED_BY (size, sha256)
 removed /var/db/pkg/libupnp-1.14.25/+REQUIRED_BY
 removed /var/db/pkg/lua-5.2.4p3/+REQUIRED_BY
 removed /var/db/pkg/protobuf-7.36.2/+REQUIRED_BY
+changed /var/db/pkg/qtbase-5.15.19pl0p0/+REQUIRED_BY (size, sha256)
 removed /var/db/pkg/qtsvg-5.15.19pl0/+REQUIRED_BY
 removed /var/db/pkg/qtx11extras-5.15.19pl0/+REQUIRED_BY
 changed /var/db/pkg/sdl-1.2.15p12/+REQUIRED_BY (size, sha256)
 removed /var/db/pkg/sdl-image-1.2.12p5/+REQUIRED_BY
 changed /var/db/pkg/speexdsp-1.2.1/+REQUIRED_BY (size, sha256)
-changed /var/db/pkg/taglib-2.0.2/+REQUIRED_BY (size, sha256)
 removed /var/db/pkg/vlc-3.0.24
 removed /var/db/pkg/vlc-3.0.24/+CONTENTS
 removed /var/db/pkg/vlc-3.0.24/+DESC

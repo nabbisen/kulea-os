@@ -1,1 +1,1 @@
-pkg_delete -I vlc
+pkg_delete -I -v vlc

@@ -2,9 +2,9 @@
 /bsd
 /bsd.booted
 /etc/X11/xenodm/authdir/authfiles/A:0-7KRtvX
-/etc/X11/xenodm/authdir/authfiles/A:0-BCORPb
+/etc/X11/xenodm/authdir/authfiles/A:0-HM9bXI
+/etc/X11/xenodm/authdir/authfiles/A:0-WB37Xk
 /etc/X11/xenodm/authdir/authfiles/A:0-lv2Eup
-/etc/X11/xenodm/authdir/authfiles/A:0-w9Oyz2
 /etc/motd
 /etc/random.seed
 /tmp/.X0-lock
@@ -61,11 +61,11 @@
 /var/db/pkg/libgcrypt-1.12.4/+REQUIRED_BY
 /var/db/pkg/libgpg-error-1.61/+REQUIRED_BY
 /var/db/pkg/libiconv-1.19/+REQUIRED_BY
-/var/db/pkg/libidn2-2.3.0p0/+REQUIRED_BY
 /var/db/pkg/libnotify-0.8.8p0/+REQUIRED_BY
 /var/db/pkg/libogg-1.3.6p0/+REQUIRED_BY
 /var/db/pkg/librsvg-2.63.2v0/+REQUIRED_BY
 /var/db/pkg/libtheora-1.2.0v0/+REQUIRED_BY
+/var/db/pkg/libunibreak-7.0/+REQUIRED_BY
 /var/db/pkg/libunistring-0.9.7/+REQUIRED_BY
 /var/db/pkg/libv4l-1.24.1/+REQUIRED_BY
 /var/db/pkg/libvorbis-1.3.7/+REQUIRED_BY
@@ -81,9 +81,9 @@
 /var/db/pkg/pango-1.58.2/+REQUIRED_BY
 /var/db/pkg/pcre2-10.48/+REQUIRED_BY
 /var/db/pkg/png-1.6.59/+REQUIRED_BY
-/var/db/pkg/qtbase-5.15.19pl0p0/+REQUIRED_BY
 /var/db/pkg/speex-1.2.1/+REQUIRED_BY
 /var/db/pkg/svt-av1-4.0.1/+REQUIRED_BY
+/var/db/pkg/taglib-2.0.2/+REQUIRED_BY
 /var/db/pkg/tiff-4.7.2/+REQUIRED_BY
 /var/db/pkg/wayland-1.26.0/+REQUIRED_BY
 /var/db/pkg/xvidcore-1.3.7/+REQUIRED_BY
