@@ -105,6 +105,8 @@ Everything else: the documents, the RFCs, the files of earlier tasks, the proced
 | XK-7 | `vt007-du`, `pkg_delete -I -v` of one package with many files that no other needs | while its files are removed | the same |
 | XK-8 | `vt007-d`, `pkg_add -u -I -x`, then `sync` | within one second after `sync` has ended | KOS-ARC-06 §4.4; KOS-SEC-04 §6.6 A2 |
 | XK-9 | `vt007-d`, `pkg_add -u -I -x` | 60 seconds after the command has ended, with nothing run in between | the same |
+| XS-1 | `vt007-d`; every file system that the command writes to is mounted with the option `sync` (`mount -u -o sync`) before `pkg_add -u -I -x` | the point of XK-2 | KOS-ARC-06 §4.4, §10.1; KOS-SEC-05 §6.3 |
+| XS-2 | the same | the point of XK-4 | the same |
 | XF-1 | the guest and the command of row F-2 of the first part | while the firmware package is retrieved | KOS-SEC-04 §6.6 A2; KOS-SEC-05 §6.4 WF-05 |
 | XF-2 | the same | while the firmware package is installed | the same |
 | XF-3 | the same | within one second after the command has ended | KOS-SEC-05 §6.3 item 1 |
@@ -114,6 +116,8 @@ Everything else: the documents, the RFCs, the files of earlier tasks, the proced
 | V-1 | `vt007-du`, as the user `tester`: `pkg_add -s` and `pkg_add -n` of the package of XK-6 in the state of that row, and of one package of more than 50 MB that is removed for the purpose | no removal. For each mode: output, exit status, the requests with their sizes, every path that changes, `/tmp` included, and whether the output names the additional packages and the change in disk use | KOS-ARC-06 §9, row "Preview" |
 
 For XR-1 the statement is that of design item 7 with the second means in clause d. For XR-2 and V-1 the record states what was observed against the sentence of the document that the row names. XR-3 is the one exception to section 9, item 2: its three steps are fixed here, and it applies to that row only. If no repetition of XK-2 fails to start, XR-3 is "Not observable in the rig".
+
+For XS-1 and XS-2 the statement is that of design item 7. The references are two starts without the tool and two runs that are not interrupted, each with the mount; the means of repair run with the same mount. The record states besides: which file systems were mounted so and what `mount(8)` then reports for them; the duration of the run that is not interrupted, with the mount and without it; and whether `mount -u -o nosync` after the step brings back the options of before. One trial of XS-1 comes first. If the run with the mount takes more than ten times as long as without it, stop and report before the repetitions (section 12).
 
 ### WP-3 The record
 
@@ -186,11 +190,12 @@ Write the question at the top of the review request, with: what you were doing, 
 2. Before each commit, run the check of section 10, item 1, and confirm with `git status` that no other file is staged.
 3. **Do not push.** The architecture role reviews the local commits and pushes after it has accepted them. The branch `embargo/vt-017-a6` is not touched.
 4. Write the review request at the path in the header: a summary, the files, the decisions you took and why, every difference from this Handoff, the commands with their results, and what you want the review to look at.
-5. **Report in four parts,** each at the top of the review request, each small enough to be reviewed in one sitting:
+5. **Report in five parts,** each at the top of the review request, each small enough to be reviewed in one sitting:
    - Part 1 after WP-1: the means, the control runs, and one point of each tool. **Wait for the review of Part 1** before the series.
    - Part 2: the rows XP-1 to XP-5.
    - Part 3: the rows XK-1 to XK-5, XK-8, XK-9, and XR-1 to XR-3.
-   - Part 4: the rows XK-6, XK-7, XF-1 to XF-3, and V-1, with the record complete.
+   - Part 4: the rows XK-6, XK-7, XF-1 to XF-3, and V-1.
+   - Part 5: the rows XS-1 and XS-2, with the record complete.
 6. Delete files by name. `git clean` is not used in the shared working tree.
 
 ## 14. Amendments
@@ -198,3 +203,4 @@ Write the question at the top of the review request, with: what you were doing, 
 | Date | Change |
 |---|---|
 | 2026-12-26 | After Part 1 (the means, with one trial of a point of each tool). XK-7: the command has `-v`; without it `pkg_delete(1)` prints nothing, and the row had no event. XK-8 and XK-9 are added: a trial of XK-5 left files that were neither old nor new after the command had ended with status 0, and the two rows ask what makes the result of an update durable. XR-3 is added: in two trials of XK-2 the guest did not start without an input, and the row asks what the documented step of `fsck(8)` then gives. XR-1 and XR-2 name the state they use. The other rows are unchanged |
+| 2026-12-27 | After Parts 3 and 4. XS-1 and XS-2 are added as Part 5: in the rows XK-2 to XK-5 a loss of power left a state that no means repaired, and in XK-8 a `sync` after the command kept the result of the run. The two rows ask whether a mount with the option `sync` during the step keeps the state repairable at the points of XK-2 and XK-4. The other rows are unchanged |
