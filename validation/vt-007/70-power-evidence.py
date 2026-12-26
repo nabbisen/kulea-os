@@ -265,6 +265,19 @@ def classify(r, state, run):
     return lines
 
 
+def point_of(data):
+    """point.txt of a run. Where the end of the output that it quotes holds
+    bytes outside printable ASCII, the quotation is left out and the lines
+    above it stand."""
+    mark = b"the output of the tool ends with:\n"
+    head, found, tail = data.replace(b"\r\n", b"\n").partition(mark)
+    if not found or not RAW.search(tail):
+        return data
+    return head + text(["the end of the output of the tool is not copied: it holds bytes outside",
+                        "printable ASCII, which can be bytes of other blocks of the disk of the",
+                        "guest"])
+
+
 def row(name):
     reps = [x for x in noted() if x[0] == name and x[1] == "rep"]
     if not reps:
@@ -276,7 +289,8 @@ def row(name):
     for number, entry in enumerate(reps[:3], 1):
         _, _, cut, state, means1, means2, status = entry
         target = os.path.join(EVIDENCE, f"x-{name}-{number}")
-        put(target, "point.txt", first.read(os.path.join(directory_of(cut), "point.txt")))
+        put(target, "point.txt", point_of(first.read(os.path.join(directory_of(cut),
+                                                                  "point.txt"))))
         put(target, "service.log", requests(directory_of(cut)))
         if state == "-":
             put(target, "state.txt", text([status]))

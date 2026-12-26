@@ -1,0 +1,10 @@
+# means1-means-run.err is not copied: it holds bytes outside printable ASCII, tab, and
+# line end, which can be bytes of other blocks of the disk of the guest.
+# It has 490 lines; 41 of them hold such a byte. By kind:
+    30  a file that does not exist
+    30  a packing list that cannot be read
+    33  an invalid character in a path name
+    10  something that is not found
+   325  a collision of files
+    12  a package that cannot be installed
+    50  another line

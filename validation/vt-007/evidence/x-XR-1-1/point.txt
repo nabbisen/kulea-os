@@ -1,0 +1,7 @@
+command: pkg_check -f -I
+event: ('output', 'xfce4-settings-4\\.20\\.5 is missing dependencies')
+delay: 5.0 s
+last request: none
+the end of the output of the tool is not copied: it holds bytes outside
+printable ASCII, which can be bytes of other blocks of the disk of the
+guest

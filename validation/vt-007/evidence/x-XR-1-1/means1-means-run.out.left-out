@@ -1,0 +1,6 @@
+# means1-means-run.out is not copied: it holds bytes outside printable ASCII, tab, and
+# line end, which can be bytes of other blocks of the disk of the guest.
+# It has 26 lines; 4 of them hold such a byte. By kind:
+     5  something that is not found
+     1  a package that cannot be installed
+    20  another line
