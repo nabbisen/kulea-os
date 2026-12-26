@@ -1,0 +1,11 @@
+# 10 paths that an uninterrupted run changes
+added   /etc/firmware/vmm-bios
+added   /etc/firmware/vmm-bios-license
+added   /etc/firmware/vmm-uefi
+added   /etc/firmware/vmm-uefi-code
+added   /etc/firmware/vmm-uefi-license
+added   /etc/firmware/vmm-uefi-vars
+added   /etc/firmware/vmm.dsdt
+added   /var/db/pkg/vmm-firmware-1.16.3p12
+added   /var/db/pkg/vmm-firmware-1.16.3p12/+CONTENTS
+added   /var/db/pkg/vmm-firmware-1.16.3p12/+DESC

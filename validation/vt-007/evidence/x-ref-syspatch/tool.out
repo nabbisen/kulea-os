@@ -1,0 +1,72 @@
+Get/Verify syspatch80-001_ppp.tgz
+Installing patch 001_ppp
+Get/Verify syspatch80-002_nsd.tgz
+Installing patch 002_nsd
+Get/Verify syspatch80-003_aesgmac.tgz
+Installing patch 003_aesgmac
+Get/Verify syspatch80-004_video.tgz
+Installing patch 004_video
+Get/Verify syspatch80-005_dbupdate.tgz
+Installing patch 005_dbupdate
+Get/Verify syspatch80-006_isakmpd.tgz
+Installing patch 006_isakmpd
+Get/Verify syspatch80-007_xlibs.tgz
+Installing patch 007_xlibs
+Get/Verify syspatch80-008_pffq.tgz
+Installing patch 008_pffq
+Get/Verify syspatch80-009_unveil.tgz
+Installing patch 009_unveil
+Get/Verify syspatch80-010_xserver.tgz
+Installing patch 010_xserver
+Get/Verify syspatch80-011_zlib.tgz
+Installing patch 011_zlib
+Get/Verify syspatch80-012_syszlib.tgz
+Installing patch 012_syszlib
+Get/Verify syspatch80-013_libressl.tgz
+Installing patch 013_libressl
+Get/Verify syspatch80-014_kbind.tgz
+Installing patch 014_kbind
+Get/Verify syspatch80-015_libcasr.tgz
+Installing patch 015_libcasr
+Get/Verify syspatch80-016_tcpsack.tgz
+Installing patch 016_tcpsack
+Get/Verify syspatch80-017_tcpsyn.tgz
+Installing patch 017_tcpsyn
+Get/Verify syspatch80-018_nd6dad.tgz
+Installing patch 018_nd6dad
+Get/Verify syspatch80-019_wscons.tgz
+Installing patch 019_wscons
+Get/Verify syspatch80-020_xfontlibs.tgz
+Installing patch 020_xfontlibs
+Get/Verify syspatch80-021_pty.tgz
+Installing patch 021_pty
+Get/Verify syspatch80-022_kqueue.tgz
+Installing patch 022_kqueue
+Get/Verify syspatch80-023_vnode.tgz
+Installing patch 023_vnode
+Get/Verify syspatch80-024_swpgonly.tgz
+Installing patch 024_swpgonly
+Get/Verify syspatch80-025_mxcsr.tgz
+Installing patch 025_mxcsr
+Get/Verify syspatch80-026_wsdelete.tgz
+Installing patch 026_wsdelete
+Get/Verify syspatch80-027_sppp.tgz
+Installing patch 027_sppp
+Get/Verify syspatch80-028_tcpqlen.tgz
+Installing patch 028_tcpqlen
+Get/Verify syspatch80-029_tcpfinwait.tgz
+Installing patch 029_tcpfinwait
+Get/Verify syspatch80-030_uvmiomin.tgz
+Installing patch 030_uvmiomin
+Get/Verify syspatch80-031_pfkeyunref.tgz
+Installing patch 031_pfkeyunref
+Get/Verify syspatch80-032_sysvmin.tgz
+Installing patch 032_sysvmin
+Get/Verify syspatch80-033_tcpfinkeep.tgz
+Installing patch 033_tcpfinkeep
+Get/Verify syspatch80-034_pfscrub.tgz
+Installing patch 034_pfscrub
+Get/Verify syspatch80-035_pfafto.tgz
+Installing patch 035_pfafto
+Relinking to create unique kernel... done; reboot to load the new kernel
+Errata can be reviewed under /var/syspatch

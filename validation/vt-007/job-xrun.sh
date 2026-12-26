@@ -1,0 +1,40 @@
+#!/bin/sh
+# VT-007, second part: one run of the tool in which the rig removes the power,
+# or, with CONTROL=yes, the same run to its end followed by the state of the
+# system (the reference "after an uninterrupted run"). The parameters TOOL,
+# CMD, and CONTROL are the file "param" of the job.
+DIR=$1
+DEVICE=$2
+. "$DIR/job-lib.sh"
+. "$DIR/lib7.sh"
+. "$DIR/xlib.sh"
+. "$DIR/param"
+begin_run
+wait_relink
+: >"$O/tool.out"
+: >"$O/tool.err"
+rm -f /mnt/follow.stop
+perl "$DIR/follow.pl" /mnt/follow.stop o "$O/tool.out" e "$O/tool.err" &
+_follow=$!
+sleep 1
+: >/mnt/before.stamp
+# what was written before the tool starts is on the disk
+sync
+sleep 2
+echo "RIGTOOL start"
+as_daemon "$CMD" </dev/null >"$O/tool.out" 2>"$O/tool.err"
+_status=$?
+echo "RIGTOOL end $_status"
+: >/mnt/follow.stop
+wait "$_follow"
+echo "$_status" >"$O/tool.status"
+printf '%s\n' "$CMD" >"$O/tool.cmd"
+if [ "$CONTROL" = yes ]; then
+	perl "$DIR/times.pl" "$TOOL" /mnt/before.stamp >"$O/times.txt" 2>&1
+	cat "$O/times.txt"
+	if [ "$TOOL" = syspatch ]; then
+		cp /usr/sbin/syspatch "$O/syspatch.sh"
+	fi
+	state after
+fi
+end_run 0

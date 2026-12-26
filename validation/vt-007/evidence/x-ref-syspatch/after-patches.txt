@@ -1,0 +1,73 @@
+--- directories under /var/syspatch
+80-001_ppp: 001_ppp.patch.sig rollback.tgz 
+80-002_nsd: 002_nsd.patch.sig rollback.tgz 
+80-003_aesgmac: 003_aesgmac.patch.sig rollback.tgz 
+80-004_video: 004_video.patch.sig rollback.tgz 
+80-005_dbupdate: 005_dbupdate.patch.sig rollback.tgz 
+80-006_isakmpd: 006_isakmpd.patch.sig rollback.tgz 
+80-007_xlibs: 007_xlibs.patch.sig rollback.tgz 
+80-008_pffq: 008_pffq.patch.sig rollback.tgz 
+80-009_unveil: 009_unveil.patch.sig rollback.tgz 
+80-010_xserver: 010_xserver.patch.sig rollback.tgz 
+80-011_zlib: 011_zlib.patch.sig rollback.tgz 
+80-012_syszlib: 012_syszlib.patch.sig rollback.tgz 
+80-013_libressl: 013_libressl.patch.sig rollback.tgz 
+80-014_kbind: 014_kbind.patch.sig rollback.tgz 
+80-015_libcasr: 015_libcasr.patch.sig rollback.tgz 
+80-016_tcpsack: 016_tcpsack.patch.sig rollback.tgz 
+80-017_tcpsyn: 017_tcpsyn.patch.sig rollback.tgz 
+80-018_nd6dad: 018_nd6dad.patch.sig rollback.tgz 
+80-019_wscons: 019_wscons.patch.sig rollback.tgz 
+80-020_xfontlibs: 020_xfontlibs.patch.sig rollback.tgz 
+80-021_pty: 021_pty.patch.sig rollback.tgz 
+80-022_kqueue: 022_kqueue.patch.sig rollback.tgz 
+80-023_vnode: 023_vnode.patch.sig rollback.tgz 
+80-024_swpgonly: 024_swpgonly.patch.sig rollback.tgz 
+80-025_mxcsr: 025_mxcsr.patch.sig rollback.tgz 
+80-026_wsdelete: 026_wsdelete.patch.sig rollback.tgz 
+80-027_sppp: 027_sppp.patch.sig rollback.tgz 
+80-028_tcpqlen: 028_tcpqlen.patch.sig rollback.tgz 
+80-029_tcpfinwait: 029_tcpfinwait.patch.sig rollback.tgz 
+80-030_uvmiomin: 030_uvmiomin.patch.sig rollback.tgz 
+80-031_pfkeyunref: 031_pfkeyunref.patch.sig rollback.tgz 
+80-032_sysvmin: 032_sysvmin.patch.sig rollback.tgz 
+80-033_tcpfinkeep: 033_tcpfinkeep.patch.sig rollback.tgz 
+80-034_pfscrub: 034_pfscrub.patch.sig rollback.tgz 
+80-035_pfafto: 035_pfafto.patch.sig rollback.tgz 
+--- syspatch -l
+001_ppp
+002_nsd
+003_aesgmac
+004_video
+005_dbupdate
+006_isakmpd
+007_xlibs
+008_pffq
+009_unveil
+010_xserver
+011_zlib
+012_syszlib
+013_libressl
+014_kbind
+015_libcasr
+016_tcpsack
+017_tcpsyn
+018_nd6dad
+019_wscons
+020_xfontlibs
+021_pty
+022_kqueue
+023_vnode
+024_swpgonly
+025_mxcsr
+026_wsdelete
+027_sppp
+028_tcpqlen
+029_tcpfinwait
+030_uvmiomin
+031_pfkeyunref
+032_sysvmin
+033_tcpfinkeep
+034_pfscrub
+035_pfafto
+status 0

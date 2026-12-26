@@ -1,0 +1,24 @@
+Automatic boot in progress: starting file system checks.
+/dev/sd0a (c2a570b48af14701.a): file system is clean; not checking
+/dev/sd0l (c2a570b48af14701.l): file system is clean; not checking
+/dev/sd0d (c2a570b48af14701.d): file system is clean; not checking
+/dev/sd0f (c2a570b48af14701.f): file system is clean; not checking
+/dev/sd0g (c2a570b48af14701.g): file system is clean; not checking
+/dev/sd0h (c2a570b48af14701.h): file system is clean; not checking
+/dev/sd0k (c2a570b48af14701.k): file system is clean; not checking
+/dev/sd0j (c2a570b48af14701.j): file system is clean; not checking
+/dev/sd0e (c2a570b48af14701.e): file system is clean; not checking
+pf enabled
+clearing /tmp
+starting network
+reordering: ld.so libc libcrypto ssh-agent smtpd-ca smtpd-control smtpd-dispatcher smtpd-lka smtpd-queue smtpd-scheduler sshd-auth sshd-session httpd smtpd sshd.
+starting early daemons: syslogd pflogd ntpd.
+starting RPC daemons:.
+savecore: no core dump
+checking quotas: done.
+kern.securelevel: 0 -> 1
+creating runtime link editor directory cache.
+preserving editor files.
+starting network daemons: smtpd sndiod.
+starting package daemons: messagebus.
+starting local daemons: apmd cron xenodm.
