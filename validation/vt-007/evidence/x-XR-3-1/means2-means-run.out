@@ -1,0 +1,7 @@
+quirks-7.228 signed on 2026-12-20T21:51:59Z
+| not found anywhere
+Direct dependencies for libgsf-1.14.59->1.14.60 resolve to gdk-pixbuf-2.44.8 libxml-2.15.4 bzip2-1.0.8p0
+Full dependency tree is tiff-4.7.2 sqlite3-3.53.2 zstd-1.5.7p1 xz-5.8.5 glib2-2.88.4 gettext-runtime-1.0 libxml-2.15.4 jpeg-3.2.0v0 libiconv-1.19 gdk-pixbuf-2.44.8 py3-packaging-26.3 jpeg-3.2.2v0 bzip2-1.0.8p0 shared-mime-info-2.5.1 python-3.14.11 pcre2-10.48 png-1.6.59 lerc-4.2.0 libffi-3.8.0
+system(/bin/sh, -c, /usr/local/bin/gio-querymodules /usr/local/lib/gio/modules) failed:  exit(1)
+Couldn't find updates for firefox-esr-153.4.0 libarchive-3.8.9 libgsf-1.14.59
+Couldn't install brotli-1.2.1 cups-libs-2.4.21 ffmpeg-9.0.2v1 ffmpegthumbnailer-2.2.2p0 firefox-esr-153.9.0 fribidi-1.0.18 gtk4-update-icon-cache-4.22.5 harfbuzz-14.5.1 jpeg-3.2.2v0 libarchive-3.8.11 libgsf-1.14.60 libv4l-1.24.1 nss-3.130p0 polkit-128 quirks-7.228 xz-5.8.5 zstd-1.5.7p1

@@ -28,9 +28,14 @@ point    the repetitions of one row. One repetition:
          3. a copy of that disk; the first means of repair on the one, the
             second on the other, each in a start of its own.
          A repetition counts only when the point was hit: the event was seen,
-         no pause of the heat guard fell between the event and the removal,
          and the tool had not gone on to what the row names as "passed". Else
-         it is run again, at most ATTEMPTS times in all for the row.
+         it is run again, at most ATTEMPTS times in all for the row. A
+         repetition is also discarded for a cause of the rig.
+make xk6 the state from which XK-6 starts, made once from vt007-du and kept.
+xr3      the row XR-3: the start of a repetition of XK-2 that did not end
+         without an input, with the three steps of the Handoff at its prompt.
+xr2      the row XR-2: "base" on the state that XR-3 leaves, "xk6" on the state
+         of XK-6 after its start.
 
 A repetition that is done is noted in the work area (vt-007/power.txt), so that
 the same command continues a series after a stop.
@@ -75,6 +80,9 @@ START = 300          # start of a guest after a removal of power; about 30 s
                      # in the runs without one
 LIMIT = 1800         # one job
 ATTEMPTS = 12        # starts of the tool for one row, hit or not
+RIG_ATTEMPTS = 30    # the same with those discarded for a cause of the rig
+# what a verdict begins with when the point itself was not hit
+MISSED = ("not hit: the tool had gone on", "not hit: the event was not seen")
 
 # TOOL: the guest, the command, the further options of the guest, and whether
 # there is a second means of repair (H-005-02, section 5, design item 6)
@@ -83,10 +91,20 @@ TOOLS = {
     "pkg-add": dict(guest="vt007-d", cmd="pkg_add -u -I -x", options=[], second=True),
     # vlc: the package of vt007-du with the most entries in its list (466)
     # that no other package needs (job-xprobe.sh)
-    "pkg-delete": dict(guest="vt007-du", cmd="pkg_delete -I vlc", options=[], second=True),
+    "pkg-delete": dict(guest="vt007-du", cmd="pkg_delete -I -v vlc", options=[], second=True),
+    # the reinstallation of XK-6, from the state that "make xk6" leaves
+    "pkg-add-x": dict(guest="vt007-du", cmd="pkg_add -I -x vlc", options=[], second=True,
+                      kind="pkg_add", made="xk6"),
+    # the second means of repair as the command that XR-1 interrupts
+    "pkg-check": dict(guest="vt007-d", cmd="pkg_check -f -I", options=[], second=True,
+                      kind="pkg_add", made="xr-base"),
     "fw-update": dict(guest="vt007-s", cmd=f"fw_update -p {FWURL}", options=["nested"],
                       second=False),
 }
+
+# the package of XK-6 and every package that only it needs
+XK6_NAMES = ("vlc abseil-cpp double-conversion gtest libdvbpsi libebml libidn "
+             "libmatroska libnfs libsmb2 libsoxr libupnp lua-5.2.4p3")
 
 # ROW: the tool, the event, the delay after it in seconds, and what shows that
 # the tool had gone past the point ("passed": the next thing that the tool
@@ -95,17 +113,44 @@ TOOLS = {
 # pattern of what the tool has written), or ("end", None): the tool has ended.
 # The delays were placed from the times of the control runs, and are fixed here
 # before the first repetition of a row.
+# never seen: for a point after the command has ended nothing that the tool
+# does can show that it had gone further
+NEVER = ("output", r"(?!)")
 ROWS = {
+    # the first package that is replaced is quirks; the tool asks for its file
+    # a second time when it installs it, then for xz
+    "XK-1": dict(tool="pkg-add", delay=0.0,
+                 event=("request", r"/quirks-7\.228\.tgz$", 2),
+                 passed=("request", r"/xz-")),
     # the middle package: firefox-esr, the 27th of the 73 that are replaced in
     # the control runs, the largest; the tool asks for its file a second time
     # when it installs it, and for the next one 2.1 s later
     "XK-2": dict(tool="pkg-add", delay=1.2,
                  event=("request", r"/firefox-esr-153\.9\.0\.tgz$", 2),
                  passed=("request", r"/garcon-")),
-    # within 1 s after the command ended; nothing that the tool does can show
-    # that it had gone further
-    "XK-5": dict(tool="pkg-add", delay=0.0, event=("end", None),
-                 passed=("output", r"(?!)")),
+    # between the middle package and the next one: the request for the next
+    "XK-3": dict(tool="pkg-add", delay=0.0,
+                 event=("request", r"/garcon-"),
+                 passed=("request", r"/libunbound-")),
+    # after the last package, the tool works on the font cache
+    "XK-4": dict(tool="pkg-add", delay=0.0,
+                 event=("output", r"Updating font cache"),
+                 passed=("output", r"font cache: ok")),
+    # within 1 s after the command has ended
+    "XK-5": dict(tool="pkg-add", delay=0.0, event=("end", None), passed=NEVER),
+    # within 1 s after sync(8), run when the command has ended, has ended
+    "XK-8": dict(tool="pkg-add", delay=0.0, event=("end", None), passed=NEVER,
+                 after="sync"),
+    # 60 s after the command has ended, with nothing run in between
+    "XK-9": dict(tool="pkg-add", delay=60.0, event=("end", None), passed=NEVER,
+                 hold=True),
+    # the request for the package of the firmware; its files are written 1 s
+    # later, and the run ends
+    "XF-1": dict(tool="fw-update", delay=0.0,
+                 event=("request", r"/vmm-firmware-[^/]*\.tgz$"),
+                 passed=("output", r"; update")),
+    # within 1 s after the command has ended
+    "XF-3": dict(tool="fw-update", delay=0.0, event=("end", None), passed=NEVER),
     # the files of the firmware package were written 1.01 to 1.03 s after the
     # line in both control runs
     "XF-2": dict(tool="fw-update", delay=1.02,
@@ -221,8 +266,12 @@ def cut_run(holder, row):
         pauses = rig.CLOCK.pauses
         end = time.monotonic() + row["delay"]
         while time.monotonic() < end:
-            time.sleep(max(0.0, min(0.002, end - time.monotonic())))
+            # a long delay is slept in longer steps
+            step = 0.002 if end - time.monotonic() < 2 else 1.0
+            time.sleep(max(0.0, min(step, end - time.monotonic())))
             watch.poll()
+            if step == 1.0:
+                rig.CLOCK.poll(g)
         rig.CLOCK.poll(g)
         g.process.kill()
         g.process.wait()
@@ -262,6 +311,44 @@ def delete(*disks):
                     os.unlink(path)
 
 
+def made(label):
+    """The disk that "make LABEL" left."""
+    found = [x for x in noted() if x[0] == "made" and x[1] == label]
+    if label == "xr-base":          # left by the run of XR-3
+        found = [["made", label, x[2]] for x in noted() if x[0] == "XR-3" and x[1] == "base"]
+    if not found or not os.path.exists(found[-1][2]):
+        rig.fail(f"{label}: not made")
+    return found[-1][2]
+
+
+def start_disk(spec, label):
+    """A copy of the state from which the command of a tool starts."""
+    if "made" in spec:
+        return second_copy(made(spec["made"]), spec["guest"], label)
+    return disk_copy(spec["guest"], label)
+
+
+def kind_of(tool):
+    """The name of the tool as the jobs know it."""
+    return TOOLS[tool].get("kind", tool.replace("-", "_"))
+
+
+def make_xk6():
+    """The state of XK-6, made once from vt007-du and kept in the work area."""
+    if any(x[0] == "made" and x[1] == "xk6" and os.path.exists(x[2]) for x in noted()):
+        print("make xk6: done already")
+        return 0
+    disk = disk_copy("vt007-du", "made-xk6")
+    result = run("vt007-du", "x-made-xk6", "xmake", disk, {"NAMES": XK6_NAMES})
+    if result is None:
+        delete(disk)
+        print("make xk6: NOT GOOD")
+        return 1
+    note("made", "xk6", disk, os.path.basename(result.run))
+    print("make xk6: good")
+    return 0
+
+
 def files_of(job, param, extra=()):
     text = "".join(f"{k}='{v}'\n" for k, v in param.items()).encode("ascii")
     more = [("xlib.sh", common.read(os.path.join(HERE, "job-xlib.sh"))),
@@ -290,7 +377,7 @@ def run(guest, label, job, disk, param, options=(), flow=None, start_limit=START
 
 def state_run(tool, label, disk, means, patch=""):
     spec = TOOLS[tool]
-    param = {"TOOL": tool.replace("-", "_"), "MEANS": means, "CMD": spec["cmd"], "PATCH": patch}
+    param = {"TOOL": kind_of(tool), "MEANS": means, "CMD": spec["cmd"], "PATCH": patch}
     return run(spec["guest"], label, "xstate", disk, param, spec["options"])
 
 
@@ -313,12 +400,12 @@ def reference(kind, tool, number):
     if any(x[0] == key and x[-1] == "good" for x in noted()):
         print(f"{key}: done already")
         return 0
-    disk = disk_copy(spec["guest"], kind)
+    disk = start_disk(spec, kind)
     try:
         if kind == "before":
             result = state_run(tool, f"x-before-{tool}", disk, 0)
         else:
-            param = {"TOOL": tool.replace("-", "_"), "CMD": spec["cmd"], "CONTROL": "yes"}
+            param = {"TOOL": kind_of(tool), "CMD": spec["cmd"], "CONTROL": "yes"}
             holder = {}
             result = run(spec["guest"], f"x-control-{tool}", "xrun", disk, param,
                          spec["options"], whole_run(holder))
@@ -333,8 +420,9 @@ def one_try(name, row):
     """One start of the tool with the removal of power. Return the disk, the
     directory of the run, and the verdict ("hit" or why not)."""
     spec = TOOLS[row["tool"]]
-    disk = disk_copy(spec["guest"], name)
-    param = {"TOOL": row["tool"].replace("-", "_"), "CMD": spec["cmd"], "CONTROL": "no"}
+    disk = start_disk(spec, name)
+    param = {"TOOL": kind_of(row["tool"]), "CMD": spec["cmd"], "CONTROL": "no",
+             "AFTER": row.get("after", ""), "HOLD": "yes" if row.get("hold") else "no"}
     holder = {}
     try:
         run(spec["guest"], f"x-{name}", "xrun", disk, param, spec["options"],
@@ -352,7 +440,8 @@ def one_try(name, row):
         else:
             verdict = "hit"
         with open(os.path.join(holder["run"], "point.txt"), "w", encoding="utf-8") as f:
-            f.write(f"event: {row['event']}\ndelay: {row['delay']} s\n"
+            command = spec["cmd"] + (", then sync" if row.get("after") == "sync" else "")
+            f.write(f"command: {command}\nevent: {row['event']}\ndelay: {row['delay']} s\n"
                     f"last request: {watch.requests[-1] if watch.requests else 'none'}\n"
                     f"the output of the tool ends with:\n{watch.written[-600:]}\n")
     return disk, os.path.basename(holder.get("run", "-")), verdict
@@ -361,7 +450,8 @@ def one_try(name, row):
 def repetition(name, row):
     """Carry out one repetition. Return True when the point was hit and the
     states were taken; None when the point was not hit."""
-    tool, spec = row["tool"], TOOLS[row["tool"]]
+    tool = row.get("repair", row["tool"])
+    spec = TOOLS[tool]
     disk, cut, verdict = one_try(name, row)
     other = None
     try:
@@ -369,12 +459,22 @@ def repetition(name, row):
         print(f"{name}: {cut}: {verdict}")
         if verdict != "hit":
             return None
+        # for XR-3: the disk as the removal left it, until one repetition of
+        # XK-2 has a start that does not end without an input
+        kept = None
+        if name == "XK-2" and not any(x[0] == "XR-3" for x in noted()):
+            kept = second_copy(disk, spec["guest"], "xr3")
         after = state_run(tool, f"x-{name}-state", disk, 0)
         if after is None:
             # clause a: the guest does not start, or the state cannot be taken;
             # the run is kept and looked at
+            if kept:
+                note("XR-3", "disk", kept, cut)
             note(name, "rep", cut, "-", "-", "-", "no state after the start")
             return True
+        delete(kept)
+        if name == "XK-6" and not any(x[0] == "XR-2" and x[1] == "disk6" for x in noted()):
+            note("XR-2", "disk6", second_copy(disk, spec["guest"], "xr2-xk6"), cut)
         if spec["second"]:
             other = second_copy(disk, spec["guest"], name)
         first = state_run(tool, f"x-{name}-means1", disk, 1, row.get("patch", ""))
@@ -393,16 +493,101 @@ def point(name, repetitions):
     for WP-1: its repetitions are not those of the row."""
     row = ROWS[name.removeprefix("trial-")]
     done = [x for x in noted() if x[0] == name and x[1] == "rep"]
-    tries = len([x for x in noted() if x[0] == name and x[1] == "try"])
     while len(done) < repetitions:
-        if tries >= ATTEMPTS:
-            print(f"{name}: {tries} starts, {len(done)} repetitions: not hit often enough")
+        tries = [x[3] for x in noted() if x[0] == name and x[1] == "try"]
+        missed = sum(1 for v in tries if v == "hit" or v.startswith(MISSED))
+        if missed >= ATTEMPTS or len(tries) >= RIG_ATTEMPTS:
+            print(f"{name}: {len(done)} repetitions: not hit often enough")
             return 1
         repetition(name, row)
-        tries += 1
         done = [x for x in noted() if x[0] == name and x[1] == "rep"]
     print(f"{name}: {len(done)} repetitions")
     return 0
+
+
+def at_the_prompt(guest):
+    """The three steps of XR-3 at the prompt of the failed check: a shell,
+    fsck -y, and a restart. The output of fsck goes to the serial port, from
+    where the rig reads it; nothing else is run."""
+    guest.wait_still(60, 900, "the prompt of the failed check")
+    guest.capture("xr3-prompt.png")
+    guest.type("\n")
+    guest.wait_still(5, 120, "the shell")
+    guest.type("fsck -y >/dev/cua00 2>&1; echo XR3-fsck-status $? >/dev/cua00\n")
+    rig.wait_serial_match(guest, 0, r"XR3-fsck-status [0-9]+", 900)
+    guest.wait_still(5, 120, "the shell after fsck")
+    guest.capture("xr3-after-fsck.png")
+    guest.type("reboot\n")
+
+
+def xr3():
+    """XR-3, and the states that XR-1 and XR-2 take over."""
+    if any(x[0] == "XR-3" and x[1] == "rep" for x in noted()):
+        print("XR-3: done already")
+        return 0
+    kept = [x for x in noted() if x[0] == "XR-3" and x[1] == "disk"]
+    if not kept:
+        print("XR-3: no repetition of XK-2 has a start that did not end")
+        return 1
+    spec = TOOLS["pkg-add"]
+    disk = second_copy(kept[-1][2], spec["guest"], "xr3-run")
+    wait_for_signal = flows.Context.signal
+    prompted = []
+
+    def signal(context, what, timeout):
+        if what == "start-complete" and not prompted:
+            prompted.append(True)
+            at_the_prompt(context.guest)
+        return wait_for_signal(context, what, timeout)
+
+    other = base = None
+    flows.Context.signal = signal
+    try:
+        after = state_run("pkg-add", "x-XR-3-state", disk, 0)
+    finally:
+        flows.Context.signal = wait_for_signal
+    try:
+        if after is None:
+            print("XR-3: no state after the restart: look at the run")
+            return 1
+        # the state of XR-3 after its start: kept for XR-1 and XR-2
+        base = second_copy(disk, spec["guest"], "xr-base")
+        other = second_copy(disk, spec["guest"], "xr3-means2")
+        first = state_run("pkg-add", "x-XR-3-means1", disk, 1)
+        second = state_run("pkg-add", "x-XR-3-means2", other, 2)
+        note("XR-3", "base", base)
+        note("XR-3", "rep", kept[-1][3], os.path.basename(after.run),
+             os.path.basename(first.run) if first else "-",
+             os.path.basename(second.run) if second else "-",
+             "good" if first and second else "a means without a state")
+        delete(kept[-1][2])
+        print("XR-3: done")
+        return 0
+    finally:
+        delete(disk, other)
+
+
+def xr2(which):
+    """XR-2 on the state that XR-3 leaves ("base", which XR-1 uses too), or on
+    the state of XK-6 after its start ("xk6")."""
+    if which == "base":
+        base = [x[2] for x in noted() if x[0] == "XR-3" and x[1] == "base"]
+        spec = TOOLS["pkg-add"]
+    else:
+        base = [x[2] for x in noted() if x[0] == "XR-2" and x[1] == "disk6"]
+        spec = TOOLS["pkg-add-x"]
+    if not base:
+        print(f"XR-2: no state {which}")
+        return 1
+    disk = second_copy(base[-1], spec["guest"], "xr2")
+    try:
+        result = run(spec["guest"], "x-XR-2", "xr2", disk, {"TOOL": "pkg_add"})
+    finally:
+        delete(disk)
+    note("XR-2", "rep", which, os.path.basename(result.run) if result else "-",
+         "good" if result else "not good")
+    print(f"XR-2 {which}: {'good' if result else 'NOT GOOD'}")
+    return 0 if result else 1
 
 
 def probe(guest, job="xprobe"):
@@ -426,8 +611,16 @@ def main():
     elif len(a) in (2, 3) and a[0] == "point" and a[1].removeprefix("trial-") in ROWS:
         guest = TOOLS[ROWS[a[1].removeprefix("trial-")]["tool"]]["guest"]
         work = lambda: point(a[1], int(a[2]) if len(a) == 3 else 3)
+    elif a == ["xr3"]:
+        guest, work = TOOLS["pkg-add"]["guest"], xr3
+    elif a in (["xr2", "base"], ["xr2", "xk6"]):
+        guest = TOOLS["pkg-add" if a[1] == "base" else "pkg-add-x"]["guest"]
+        work = lambda: xr2(a[1])
+    elif a == ["make", "xk6"]:
+        guest, work = TOOLS["pkg-add-x"]["guest"], make_xk6
     else:
-        rig.fail("usage: 60-power.py probe GUEST [JOB] | before TOOL N | control TOOL N | point ROW [N]")
+        rig.fail("usage: 60-power.py probe GUEST [JOB] | before TOOL N | control TOOL N"
+                 " | point ROW [N] | make xk6 | xr3 | xr2 base|xk6")
     guests.check(guest)
     try:
         return work()

@@ -2,7 +2,10 @@
 # VT-007, second part: one run of the tool in which the rig removes the power,
 # or, with CONTROL=yes, the same run to its end followed by the state of the
 # system (the reference "after an uninterrupted run"). The parameters TOOL,
-# CMD, and CONTROL are the file "param" of the job.
+# CMD, and CONTROL are the file "param" of the job, and for two rows AFTER
+# ("sync": sync(8) runs when the command has ended, before the end is told) and
+# HOLD ("yes": after the end is told, nothing more is run; the rig removes the
+# power while the job waits).
 DIR=$1
 DEVICE=$2
 . "$DIR/job-lib.sh"
@@ -24,7 +27,9 @@ sleep 2
 echo "RIGTOOL start"
 as_daemon "$CMD" </dev/null >"$O/tool.out" 2>"$O/tool.err"
 _status=$?
+[ "$AFTER" = sync ] && sync
 echo "RIGTOOL end $_status"
+[ "$HOLD" = yes ] && sleep 900
 : >/mnt/follow.stop
 wait "$_follow"
 echo "$_status" >"$O/tool.status"

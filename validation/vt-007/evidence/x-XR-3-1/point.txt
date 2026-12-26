@@ -1,0 +1,4 @@
+the disk of XK-2, repetition 1, as the removal of power left it
+at the prompt of the failed check: RETURN for a shell, fsck -y, reboot
+fsck -y ended with status 0
+the guest then started without an input

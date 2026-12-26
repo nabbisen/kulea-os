@@ -28,8 +28,9 @@ row ROW    evidence/x-ROW-N/ for each repetition of the row, numbered 1 to 3
              the outputs, statuses, read-backs, and requests.
 xr3        evidence/x-XR-3-1/: the output of fsck(8) at the prompt, and then
            as for a row.
-xr2        evidence/x-XR-2-1/: the outputs of the check of the packages, and
-           the paths that each of its two modes changes.
+xr2        evidence/x-XR-2-N/: the outputs of the check of the packages, and
+           the paths that each of its two modes changes; 1 on the state of
+           XR-3, 2 on the state of XK-6.
 
 An output with a byte outside printable ASCII, tab, and line end is not copied
 as it is (review of H-005-02, section 1.3): it can carry bytes of other blocks
@@ -245,7 +246,8 @@ def row(name):
     if not reps:
         rig.fail(f"{name}: no repetition")
     rows = module("power007", os.path.join(HERE, "60-power.py")).ROWS
-    tool = rows[name.removeprefix("trial-")]["tool"]
+    entry = rows[name.removeprefix("trial-")]
+    tool = entry.get("repair", entry["tool"])
     r = Reference(tool)
     for number, entry in enumerate(reps[:3], 1):
         _, _, cut, state, means1, means2, status = entry
@@ -301,8 +303,9 @@ def xr3():
     begin = serial.index(b"\n", serial.index(b"entry point at")) + 1
     status = re.compile(rb"^XR3-fsck-status ([0-9]+)$", re.M).search(serial, begin)
     put(target, "fsck.txt", serial[begin:status.start()])
+    number = [x[2] for x in noted() if x[0] == "XK-2" and x[1] == "rep"].index(cut) + 1
     put(target, "point.txt", text(
-        [f"the state of XK-2 after the removal of power, of the run {cut.rsplit('-', 1)[0]}",
+        [f"the disk of XK-2, repetition {number}, as the removal of power left it",
          "at the prompt of the failed check: RETURN for a shell, fsck -y, reboot",
          f"fsck -y ended with status {status.group(1).decode()}",
          "the guest then started without an input"]))
@@ -312,22 +315,29 @@ def xr3():
 
 
 def xr2():
-    found = [x for x in noted() if x[0] == "XR-2" and x[1] == "rep" and x[-1] == "good"]
-    if not found:
+    done = {x[2]: x[3] for x in noted()
+            if x[0] == "XR-2" and x[1] == "rep" and x[-1] == "good"}
+    if not done:
         rig.fail("XR-2: no repetition")
-    run = directory_of(found[-1][2])
     r = Reference("pkg-add")
-    target = os.path.join(EVIDENCE, "x-XR-2-1")
-    outputs(run, target)
-    put(target, "service.log", requests(run))
-    m = {label: measurement(os.path.join(run, "o", label + ".measure"))
-         for label in ("state", "after-check-n", "after-check-f")}
-    for label, one, other in (("check-n", "state", "after-check-n"),
-                              ("check-f", "after-check-n", "after-check-f")):
-        keys = changed(r, m[one], m[other])
-        put(target, f"changes-of-{label}.txt", text(
-            [f"# {len(keys)} paths changed while this check ran"]
-            + [described(k, m[one], m[other]) for k in keys]))
+    for which, number, state in (
+            ("base", 1, "the state of XR-3 after its start, which XR-1 uses"),
+            ("xk6", 2, "the state of XK-6 after the start")):
+        if which not in done:
+            continue
+        run = directory_of(done[which])
+        target = os.path.join(EVIDENCE, f"x-XR-2-{number}")
+        put(target, "point.txt", text([state, "no removal of power"]))
+        outputs(run, target)
+        put(target, "service.log", requests(run))
+        m = {label: measurement(os.path.join(run, "o", label + ".measure"))
+             for label in ("state", "after-check-n", "after-check-f")}
+        for label, one, other in (("check-n", "state", "after-check-n"),
+                                  ("check-f", "after-check-n", "after-check-f")):
+            keys = changed(r, m[one], m[other])
+            put(target, f"changes-of-{label}.txt", text(
+                [f"# {len(keys)} paths changed while this check ran"]
+                + [described(k, m[one], m[other]) for k in keys]))
     print("XR-2 written")
 
 
