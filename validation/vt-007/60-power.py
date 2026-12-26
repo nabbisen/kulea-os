@@ -31,6 +31,7 @@ point    the repetitions of one row. One repetition:
          and the tool had not gone on to what the row names as "passed". Else
          it is run again, at most ATTEMPTS times in all for the row. A
          repetition is also discarded for a cause of the rig.
+v1       the row V-1 for one of its two packages, "vlc" or "firefox".
 make xk6 the state from which XK-6 starts, made once from vt007-du and kept.
 xr3      the row XR-3: the start of a repetition of XK-2 that did not end
          without an input, with the three steps of the Handoff at its prompt.
@@ -102,9 +103,13 @@ TOOLS = {
                       second=False),
 }
 
-# the package of XK-6 and every package that only it needs
-XK6_NAMES = ("vlc abseil-cpp double-conversion gtest libdvbpsi libebml libidn "
-             "libmatroska libnfs libsmb2 libsoxr libupnp lua-5.2.4p3")
+# the package of XK-6 and nine packages that no other package needs, as
+# pkg_delete(1) confirms when it removes them
+XK6_NAMES = ("vlc libdvbpsi libebml libidn libmatroska libnfs libsmb2 libsoxr "
+             "libupnp lua-5.2.4p3")
+
+XK6_OTHERS = (r"/(libdvbpsi|libebml|libidn|libmatroska|libnfs|libsmb2|libsoxr|libupnp|lua)"
+              r"-[^/]*\.tgz$")
 
 # ROW: the tool, the event, the delay after it in seconds, and what shows that
 # the tool had gone past the point ("passed": the next thing that the tool
@@ -144,6 +149,24 @@ ROWS = {
     # 60 s after the command has ended, with nothing run in between
     "XK-9": dict(tool="pkg-add", delay=60.0, event=("end", None), passed=NEVER,
                  hold=True),
+    # the second package of the set: pkg_add installs the nine others first, in
+    # an order that differs from run to run, asks for each archive when it
+    # installs it, and writes its files 20 to 150 ms later. The event is the
+    # second request for one of the nine, whichever it is; point.txt names it
+    "XK-6": dict(tool="pkg-add-x", delay=0.03,
+                 event=("request", XK6_OTHERS, 2), passed=("request", XK6_OTHERS, 3)),
+    # the only line of pkg_delete -v comes before its files are removed; the
+    # tool ends 0.4 s later in the control run
+    "XK-7": dict(tool="pkg-delete", delay=0.0,
+                 event=("output", r"Deleting vlc-3\.0\.24"),
+                 passed=("end", None)),
+    # XR-1: the second means of repair, on the state of XR-3, with the power
+    # removed about 6 s into a run that lasted 16 s in the control run; the
+    # line of the event came 1.0 s after its start. The state and the means of
+    # repair afterwards are those of the package update
+    "XR-1": dict(tool="pkg-check", repair="pkg-add", delay=5.0,
+                 event=("output", r"xfce4-settings-4\.20\.5 is missing dependencies"),
+                 passed=("end", None)),
     # the request for the package of the firmware; its files are written 1 s
     # later, and the run ends
     "XF-1": dict(tool="fw-update", delay=0.0,
@@ -590,6 +613,27 @@ def xr2(which):
     return 0 if result else 1
 
 
+# the package of each run of V-1, and the one that is removed for it first
+V1 = {"vlc": dict(package="vlc", remove=""),
+      "firefox": dict(package="firefox-esr", remove="firefox-esr")}
+
+
+def v1(which):
+    """V-1: the preview modes of pkg_add, on the state of XK-6 for vlc, and on
+    a copy of vt007-du for the other package, of more than 50 MB."""
+    spec = TOOLS["pkg-add-x" if which == "vlc" else "pkg-delete"]
+    disk = start_disk(spec, "v1")
+    param = {"TOOL": "pkg_add", "PKG": V1[which]["package"], "REMOVE": V1[which]["remove"]}
+    try:
+        result = run(spec["guest"], "x-V-1", "v1", disk, param)
+    finally:
+        delete(disk)
+    note("V-1", "rep", which, os.path.basename(result.run) if result else "-",
+         "good" if result else "not good")
+    print(f"V-1 {which}: {'good' if result else 'NOT GOOD'}")
+    return 0 if result else 1
+
+
 def probe(guest, job="xprobe"):
     disk = disk_copy(guest, "probe")
     try:
@@ -616,11 +660,13 @@ def main():
     elif a in (["xr2", "base"], ["xr2", "xk6"]):
         guest = TOOLS["pkg-add" if a[1] == "base" else "pkg-add-x"]["guest"]
         work = lambda: xr2(a[1])
+    elif a in (["v1", "vlc"], ["v1", "firefox"]):
+        guest, work = "vt007-du", lambda: v1(a[1])
     elif a == ["make", "xk6"]:
         guest, work = TOOLS["pkg-add-x"]["guest"], make_xk6
     else:
         rig.fail("usage: 60-power.py probe GUEST [JOB] | before TOOL N | control TOOL N"
-                 " | point ROW [N] | make xk6 | xr3 | xr2 base|xk6")
+                 " | point ROW [N] | make xk6 | xr3 | xr2 base|xk6 | v1 vlc|firefox")
     guests.check(guest)
     try:
         return work()
