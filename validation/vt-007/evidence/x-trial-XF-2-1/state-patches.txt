@@ -1,0 +1,3 @@
+--- directories under /var/syspatch
+--- syspatch -l
+status 0

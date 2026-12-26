@@ -1,0 +1,15 @@
+# of the 10 paths that an uninterrupted run changes: 7 old, 0 new, 3 neither
+# other paths that differ from the state without a run: 3
+old     /etc/firmware/vmm-bios-license
+old     /etc/firmware/vmm-uefi-license
+old     /etc/firmware/vmm-uefi-vars
+old     /etc/firmware/vmm.dsdt
+old     /var/db/pkg/vmm-firmware-1.16.3p12
+old     /var/db/pkg/vmm-firmware-1.16.3p12/+CONTENTS
+old     /var/db/pkg/vmm-firmware-1.16.3p12/+DESC
+neither added   /etc/firmware/vmm-bios
+neither added   /etc/firmware/vmm-uefi
+neither added   /etc/firmware/vmm-uefi-code
+other   added   /var/db/pkg/.firmware-kDGlMKs6o
+other   added   /var/db/pkg/.firmware-kDGlMKs6o/+CONTENTS
+other   added   /var/db/pkg/.firmware-kDGlMKs6o/+DESC

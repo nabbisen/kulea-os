@@ -1,0 +1,5 @@
+event: ('output', ' add vmm')
+delay: 1.02 s
+last request: /firmware/8.0/vmm-firmware-1.16.3p12.tgz
+the output of the tool ends with:
+fw_update: add vmm

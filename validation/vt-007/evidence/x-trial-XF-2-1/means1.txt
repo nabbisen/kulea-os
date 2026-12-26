@@ -1,0 +1,4 @@
+# 3 paths differ from the state after an uninterrupted run
+added   /var/db/pkg/.firmware-kDGlMKs6o
+added   /var/db/pkg/.firmware-kDGlMKs6o/+CONTENTS
+added   /var/db/pkg/.firmware-kDGlMKs6o/+DESC

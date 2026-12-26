@@ -1,0 +1,6 @@
+event: ('request', '/firefox-esr-153\\.9\\.0\\.tgz$', 2)
+delay: 1.2 s
+last request: /pub/OpenBSD/8.0/packages-stable/amd64/firefox-esr-153.9.0.tgz
+the output of the tool ends with:
+quirks-7.228 signed on 2026-12-20T21:51:59Z
+
