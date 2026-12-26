@@ -1,0 +1,96 @@
+# 95 paths changed while this check ran
+removed /var/db/pkg/.libs-jpeg-3.2.0v0
+removed /var/db/pkg/.libs-jpeg-3.2.0v0/+CONTENTS
+removed /var/db/pkg/.libs-jpeg-3.2.0v0/+DESC
+removed /var/db/pkg/.libs-jpeg-3.2.0v0/+REQUIRED_BY
+changed /var/db/pkg/adwaita-icon-theme-50.0/+REQUIRED_BY (sha256)
+changed /var/db/pkg/adwaita-icon-theme-50.0/+REQUIRING (sha256)
+changed /var/db/pkg/adwaita-icon-theme-legacy-46.2p0/+REQUIRED_BY (sha256)
+changed /var/db/pkg/adwaita-icon-theme-legacy-46.2p0/+REQUIRING (sha256)
+removed /var/db/pkg/brotli-1.2.1
+removed /var/db/pkg/brotli-1.2.1/+CONTENTS
+removed /var/db/pkg/brotli-1.2.1/+DESC
+removed /var/db/pkg/brotli-1.2.1/+REQUIRED_BY
+changed /var/db/pkg/cairo-1.18.6/+REQUIRING (sha256)
+removed /var/db/pkg/cups-libs-2.4.21
+removed /var/db/pkg/cups-libs-2.4.21/+CONTENTS
+removed /var/db/pkg/cups-libs-2.4.21/+DESC
+removed /var/db/pkg/cups-libs-2.4.21/+REQUIRED_BY
+changed /var/db/pkg/dbus-daemon-launch-helper-1.16.2/+REQUIRED_BY (size, sha256)
+changed /var/db/pkg/dconf-0.40.0p2/+REQUIRED_BY (sha256)
+changed /var/db/pkg/dconf-0.40.0p2/+REQUIRING (sha256)
+removed /var/db/pkg/ffmpeg-9.0.2v1
+removed /var/db/pkg/ffmpeg-9.0.2v1/+CONTENTS
+removed /var/db/pkg/ffmpeg-9.0.2v1/+DESC
+removed /var/db/pkg/ffmpegthumbnailer-2.2.2p0
+removed /var/db/pkg/ffmpegthumbnailer-2.2.2p0/+CONTENTS
+removed /var/db/pkg/ffmpegthumbnailer-2.2.2p0/+DESC
+removed /var/db/pkg/ffmpegthumbnailer-2.2.2p0/+REQUIRED_BY
+changed /var/db/pkg/firefox-esr-153.4.0/+REQUIRING (size, sha256)
+removed /var/db/pkg/fribidi-1.0.18
+removed /var/db/pkg/fribidi-1.0.18/+CONTENTS
+removed /var/db/pkg/fribidi-1.0.18/+DESC
+changed /var/db/pkg/giflib-6.1.3p0/+REQUIRED_BY (sha256)
+removed /var/db/pkg/glew-2.3.1/+REQUIRED_BY
+removed /var/db/pkg/glfw-3.4p2/+REQUIRED_BY
+changed /var/db/pkg/glib2-networking-2.80.1p0/+REQUIRING (sha256)
+changed /var/db/pkg/glslang-16.5.0/+REQUIRING (sha256)
+changed /var/db/pkg/graphene-1.10.8p1/+REQUIRING (sha256)
+changed /var/db/pkg/greybird-3.23.4p0/+REQUIRING (size, sha256)
+changed /var/db/pkg/gsettings-desktop-schemas-50.1/+REQUIRING (sha256)
+changed /var/db/pkg/gstreamer1-1.28.7/+REQUIRING (sha256)
+removed /var/db/pkg/gtk4-update-icon-cache-4.22.5
+removed /var/db/pkg/gtk4-update-icon-cache-4.22.5/+CONTENTS
+removed /var/db/pkg/gtk4-update-icon-cache-4.22.5/+DESC
+removed /var/db/pkg/harfbuzz-14.5.1
+removed /var/db/pkg/harfbuzz-14.5.1/+CONTENTS
+removed /var/db/pkg/harfbuzz-14.5.1/+DESC
+removed /var/db/pkg/jpeg-3.2.2v0
+removed /var/db/pkg/jpeg-3.2.2v0/+CONTENTS
+removed /var/db/pkg/jpeg-3.2.2v0/+DESC
+changed /var/db/pkg/libarchive-3.8.9/+REQUIRING (sha256)
+changed /var/db/pkg/libgsf-1.14.59/+REQUIRING (size, sha256)
+changed /var/db/pkg/libgtop2-2.41.3p5/+REQUIRED_BY (sha256)
+changed /var/db/pkg/libsecret-0.21.8.2/+REQUIRING (sha256)
+removed /var/db/pkg/libv4l-1.24.1
+removed /var/db/pkg/libv4l-1.24.1/+CONTENTS
+removed /var/db/pkg/libv4l-1.24.1/+DESC
+removed /var/db/pkg/libv4l-1.24.1/+REQUIRING
+changed /var/db/pkg/libvidstab-1.1.0/+REQUIRED_BY (size, sha256)
+changed /var/db/pkg/libvoikko-4.3.3/+REQUIRING (sha256)
+changed /var/db/pkg/nghttp2-1.70.0/+REQUIRED_BY (sha256)
+changed /var/db/pkg/nghttp3-1.18.0/+REQUIRED_BY (sha256)
+changed /var/db/pkg/ngtcp2-1.25.0/+REQUIRED_BY (sha256)
+removed /var/db/pkg/nss-3.130p0
+removed /var/db/pkg/nss-3.130p0/+CONTENTS
+removed /var/db/pkg/nss-3.130p0/+DESC
+removed /var/db/pkg/nss-3.130p0/+REQUIRED_BY
+removed /var/db/pkg/nss-3.130p0/+REQUIRING
+changed /var/db/pkg/openjp2-2.5.4/+REQUIRING (size, sha256)
+removed /var/db/pkg/polkit-128
+removed /var/db/pkg/polkit-128/+CONTENTS
+removed /var/db/pkg/polkit-128/+DESC
+changed /var/db/pkg/py3-MarkupSafe-3.0.3p1/+REQUIRING (sha256)
+changed /var/db/pkg/py3-cairo-1.29.1/+REQUIRING (sha256)
+changed /var/db/pkg/py3-cryptodome-3.23.0/+REQUIRING (sha256)
+changed /var/db/pkg/py3-markdown-3.10.3p0/+REQUIRING (sha256)
+changed /var/db/pkg/py3-more-itertools-10.8.0p1/+REQUIRING (sha256)
+changed /var/db/pkg/py3-packaging-26.3/+REQUIRING (sha256)
+changed /var/db/pkg/py3-wheel-0.48.0/+REQUIRING (sha256)
+changed /var/db/pkg/qtsvg-5.15.19pl0/+REQUIRING (size, sha256)
+changed /var/db/pkg/qtx11extras-5.15.19pl0/+REQUIRING (size, sha256)
+removed /var/db/pkg/quirks-7.228
+removed /var/db/pkg/quirks-7.228/+CONTENTS
+removed /var/db/pkg/quirks-7.228/+DESC
+removed /var/db/pkg/quirks-7.228/+REQUIRING
+removed /var/db/pkg/sdl2-2.32.10p1/+REQUIRED_BY
+changed /var/db/pkg/svt-av1-4.0.1/+REQUIRED_BY (size, sha256)
+removed /var/db/pkg/updatedb-0p0/+REQUIRED_BY
+changed /var/db/pkg/xfwm4-themes-4.10.0p0/+REQUIRING (size, sha256)
+changed /var/db/pkg/xvidcore-1.3.7/+REQUIRED_BY (size, sha256)
+removed /var/db/pkg/xz-5.8.5
+removed /var/db/pkg/xz-5.8.5/+CONTENTS
+removed /var/db/pkg/xz-5.8.5/+DESC
+removed /var/db/pkg/zstd-1.5.7p1
+removed /var/db/pkg/zstd-1.5.7p1/+CONTENTS
+removed /var/db/pkg/zstd-1.5.7p1/+DESC
