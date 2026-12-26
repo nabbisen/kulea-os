@@ -4,6 +4,7 @@ the work area into the repository.
 
 usage: python3 -I -B validation/vt-007/70-power-evidence.py ref TOOL...
        python3 -I -B validation/vt-007/70-power-evidence.py row ROW...
+       python3 -I -B validation/vt-007/70-power-evidence.py xr3 | xr2
 
 ref TOOL   evidence/x-ref-TOOL/, from the two starts without a run and the two
            control runs of the tool:
@@ -25,6 +26,15 @@ row ROW    evidence/x-ROW-N/ for each repetition of the row, numbered 1 to 3
                             every path that differs from the state after an
                             uninterrupted run, after that means of repair
              the outputs, statuses, read-backs, and requests.
+xr3        evidence/x-XR-3-1/: the output of fsck(8) at the prompt, and then
+           as for a row.
+xr2        evidence/x-XR-2-1/: the outputs of the check of the packages, and
+           the paths that each of its two modes changes.
+
+An output with a byte outside printable ASCII, tab, and line end is not copied
+as it is (review of H-005-02, section 1.3): it can carry bytes of other blocks
+of the disk of the guest. In its place stands NAME.left-out, which says what it
+was and counts its lines by kind.
 
 No file that is written holds a time of the clock or a duration: a log with
 times from which a repetition is missing would show where a pause of the heat
@@ -90,7 +100,43 @@ def good(key):
     return directory_of(found[-1])
 
 
+RAW = re.compile(rb"[^\t\n\x20-\x7e]")
+# the kinds of the lines of an output that is left out; the first that fits
+KINDS = (
+    ("a checksum that does not match", rb"^checksum for .* does not match"),
+    ("a path that should exist", rb"should exist"),
+    ("a file that does not exist", rb"does not exist"),
+    ("a packing list without a name", rb"[Nn]o pkgname in (plist|packing-list)"),
+    ("a bad packing list", rb"bad packing-list"),
+    ("a name that does not match the entry", rb"pkgname does not match"),
+    ("an unknown element of a packing list", rb"^Unknown element"),
+    ("a packing list that cannot be read", rb"couldn't read packing-list"),
+    ("an invalid character in a path name", rb"^Invalid .* character in pathname"),
+    ("the heading of a package", rb"^--- "),
+    ("something that is not found", rb"not found"),
+    ("a collision of files", rb"Collision|from .*checksum\)"),
+    ("a package that cannot be installed", rb"^Can't install|^Couldn't install"),
+)
+
+
+def counted(name, data):
+    lines = data.split(b"\n")
+    if lines and not lines[-1]:
+        lines.pop()
+    number = dict.fromkeys([k for k, _ in KINDS] + ["another line"], 0)
+    for line in lines:
+        number[next((k for k, p in KINDS if re.search(p, line)), "another line")] += 1
+    raw = sum(1 for line in lines if RAW.search(line))
+    return text([f"# {name} is not copied: it holds bytes outside printable ASCII, tab, and",
+                 "# line end, which can be bytes of other blocks of the disk of the guest.",
+                 f"# It has {len(lines)} lines; {raw} of them hold such a byte. By kind:"]
+                + [f"{n:6d}  {k}" for k, n in number.items() if n])
+
+
 def put(target, name, data):
+    data = data.replace(b"\r\n", b"\n")
+    if RAW.search(data):
+        data, name = counted(name, data), name + ".left-out"
     data = MTIME.sub(b"MTIME=(left out)", data)
     for line in data.split(b"\n"):
         if first.FORBIDDEN.search(line) or (CLOCK.search(line) and DATED not in line):
@@ -214,21 +260,75 @@ def row(name):
             if os.path.exists(screen):
                 put(target, "start-screen.txt", first.read(screen))
             continue
-        outputs(directory_of(state), target)
-        put(target, "state.txt", text(classify(
-            r, measurement(os.path.join(directory_of(state), "o", "state.measure")))))
-        for label, run in (("means1", means1), ("means2", means2)):
-            if run == "-":
-                continue
-            outputs(directory_of(run), target, label + "-")
-            put(target, label + "-service.log", requests(directory_of(run)))
-            repaired = measurement(os.path.join(directory_of(run), "o", "repaired.measure"))
-            left = sorted(k for k in keys_that_differ(r.after, repaired) - r.varying
-                          if not OF_A_START.search(k))
-            put(target, label + ".txt", text(
-                [f"# {len(left)} paths differ from the state after an uninterrupted run"]
-                + [described(k, r.after, repaired) for k in left]))
+        states(r, target, state, means1, means2)
     print(f"{name}: {len(reps[:3])} repetitions written")
+
+
+def states(r, target, state, means1, means2):
+    """The state after a start, and after each means of repair."""
+    outputs(directory_of(state), target)
+    if os.path.getsize(os.path.join(directory_of(state), "o", "start.txt")) == 0:
+        put(target, "start.txt", text(
+            ["# not taken: the first lines of this start had left the message buffer"]))
+    put(target, "state.txt", text(classify(
+        r, measurement(os.path.join(directory_of(state), "o", "state.measure")))))
+    for label, run in (("means1", means1), ("means2", means2)):
+        if run == "-":
+            continue
+        outputs(directory_of(run), target, label + "-")
+        put(target, label + "-service.log", requests(directory_of(run)))
+        repaired = measurement(os.path.join(directory_of(run), "o", "repaired.measure"))
+        left = changed(r, r.after, repaired)
+        put(target, label + ".txt", text(
+            [f"# {len(left)} paths differ from the state after an uninterrupted run"]
+            + [described(k, r.after, repaired) for k in left]))
+
+
+def changed(r, one, other):
+    return sorted(k for k in keys_that_differ(one, other) - r.varying
+                  if not OF_A_START.search(k))
+
+
+def xr3():
+    found = [x for x in noted() if x[0] == "XR-3" and x[1] == "rep"]
+    if not found:
+        rig.fail("XR-3: no repetition")
+    _, _, cut, state, means1, means2, _ = found[-1]
+    target = os.path.join(EVIDENCE, "x-XR-3-1")
+    serial = first.read(os.path.join(directory_of(state), "serial.log")).replace(b"\r", b"")
+    # what the serial port received after the kernel was loaded and before the
+    # status line: the output of fsck(8)
+    begin = serial.index(b"\n", serial.index(b"entry point at")) + 1
+    status = re.compile(rb"^XR3-fsck-status ([0-9]+)$", re.M).search(serial, begin)
+    put(target, "fsck.txt", serial[begin:status.start()])
+    put(target, "point.txt", text(
+        [f"the state of XK-2 after the removal of power, of the run {cut.rsplit('-', 1)[0]}",
+         "at the prompt of the failed check: RETURN for a shell, fsck -y, reboot",
+         f"fsck -y ended with status {status.group(1).decode()}",
+         "the guest then started without an input"]))
+    put(target, "service.log", requests(directory_of(state)))
+    states(Reference("pkg-add"), target, state, means1, means2)
+    print("XR-3 written")
+
+
+def xr2():
+    found = [x for x in noted() if x[0] == "XR-2" and x[1] == "rep" and x[-1] == "good"]
+    if not found:
+        rig.fail("XR-2: no repetition")
+    run = directory_of(found[-1][2])
+    r = Reference("pkg-add")
+    target = os.path.join(EVIDENCE, "x-XR-2-1")
+    outputs(run, target)
+    put(target, "service.log", requests(run))
+    m = {label: measurement(os.path.join(run, "o", label + ".measure"))
+         for label in ("state", "after-check-n", "after-check-f")}
+    for label, one, other in (("check-n", "state", "after-check-n"),
+                              ("check-f", "after-check-n", "after-check-f")):
+        keys = changed(r, m[one], m[other])
+        put(target, f"changes-of-{label}.txt", text(
+            [f"# {len(keys)} paths changed while this check ran"]
+            + [described(k, m[one], m[other]) for k in keys]))
+    print("XR-2 written")
 
 
 def main():
@@ -239,8 +339,10 @@ def main():
     elif len(a) > 1 and a[0] == "row":
         for name in a[1:]:
             row(name)
+    elif a in (["xr3"], ["xr2"]):
+        xr3() if a == ["xr3"] else xr2()
     else:
-        rig.fail("usage: 70-power-evidence.py ref TOOL... | row ROW...")
+        rig.fail("usage: 70-power-evidence.py ref TOOL... | row ROW... | xr3 | xr2")
     return 0
 
 

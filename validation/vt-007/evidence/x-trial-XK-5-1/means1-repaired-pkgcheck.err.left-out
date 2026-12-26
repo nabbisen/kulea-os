@@ -1,0 +1,9 @@
+# means1-repaired-pkgcheck.err is not copied: it holds bytes outside printable ASCII, tab, and
+# line end, which can be bytes of other blocks of the disk of the guest.
+# It has 1876 lines; 730 of them hold such a byte. By kind:
+    29  a packing list without a name
+     8  a bad packing list
+     7  a name that does not match the entry
+     4  an unknown element of a packing list
+   770  an invalid character in a path name
+  1058  another line

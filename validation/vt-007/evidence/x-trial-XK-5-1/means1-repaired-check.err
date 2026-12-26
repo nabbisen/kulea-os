@@ -1,0 +1,4 @@
+Use of uninitialized value in string eq at /usr/libdata/perl5/OpenBSD/Signature.pm line 147.
+Use of uninitialized value $s in hash element at /usr/libdata/perl5/OpenBSD/PackageName.pm line 47.
+Use of uninitialized value $n in pattern match (m//) at /usr/libdata/perl5/OpenBSD/PackageName.pm line 52.
+pkg_add: Can't locate object method "compare" via package "OpenBSD::PackageName::Stem"

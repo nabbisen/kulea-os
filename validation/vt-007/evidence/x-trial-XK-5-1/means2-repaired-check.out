@@ -1,0 +1,14 @@
+quirks-7.228 signed on 2026-12-20T21:51:59Z
+| not found anywhere
+| not found anywhere
+| not found anywhere
+Direct dependencies for lcms2-2.18pl20260420 resolve to tiff-4.7.2
+Full dependency tree is lerc-4.2.0 jpeg-3.2.0v0 jpeg-3.2.2v0 xz-5.8.5 tiff-4.7.2 zstd-1.5.7p1
+| not found anywhere
+| /usr/local/lib/libgraphite2.so.2.0 (graphite2-1.3.15): not reachable
+| not found anywhere
+Direct dependencies for libdbusmenu-16.04.0p5 resolve to gtk+3-3.24.52 json-glib-1.10.8p0
+Full dependency tree is at-spi2-core-2.60.6 py3-packaging-26.3 libiconv-1.19 harfbuzz-14.5.1 adwaita-icon-theme-legacy-46.2p0 dconf-0.40.0p2 wayland-1.26.0 fribidi-1.0.17 gtk+3-3.24.52 libffi-3.8.0 xz-5.8.5 sqlite3-3.53.2 dbus-1.16.2p1v0 epoll-shim-0.0.20240608 glib2-2.88.4 jpeg-3.2.0v0 libxkbcommon-1.13.2 jpeg-3.2.2v0 bzip2-1.0.8p0 desktop-file-utils-0.28p0 lzo2-2.10p2 shared-mime-info-2.5.1 adwaita-icon-theme-50.0 fribidi-1.0.18 hicolor-icon-theme-0.18 json-glib-1.10.8p0 gdk-pixbuf-2.44.8 gettext-runtime-1.0 librsvg-2.63.2v0 pcre2-10.48 lerc-4.2.0 libxml-2.15.4 cairo-1.18.6 gtk4-update-icon-cache-4.22.5 tiff-4.7.2 python-3.14.11 pango-1.58.2 zstd-1.5.7p1 dav1d-1.5.4 png-1.6.59
+Direct dependencies for vte3-0.84.1 resolve to gnutls-3.8.13p1 simdutf-9.2.1 desktop-file-utils-0.28p0 gtk+3-3.24.52 lz4-1.10.0 vte3-common-0.84.1 icu4c-78.3v0
+Full dependency tree is libidn2-2.3.0p0 dconf-0.40.0p2 gnutls-3.8.13p1 sqlite3-3.53.2 xz-5.8.5 libunbound-1.26.3 gmp-6.3.0p0 epoll-shim-0.0.20240608 desktop-file-utils-0.28p0 lzo2-2.10p2 bzip2-1.0.8p0 shared-mime-info-2.5.1 gdk-pixbuf-2.44.8 icu4c-78.3v0 libtasn1-4.21.0 tiff-4.7.2 gtk4-update-icon-cache-4.22.5 python-3.14.11 pango-1.58.2 png-1.6.59 brotli-1.2.1 adwaita-icon-theme-legacy-46.2p0 libiconv-1.19 harfbuzz-14.5.1 py3-packaging-26.3 at-spi2-core-2.60.6 nettle-4.0p0 vte3-common-0.84.1 gtk+3-3.24.52 fribidi-1.0.17 wayland-1.26.0 p11-kit-0.26.5 libffi-3.8.0 dbus-1.16.2p1v0 jpeg-3.2.0v0 libxkbcommon-1.13.2 jpeg-3.2.2v0 glib2-2.88.4 libunistring-0.9.7 simdutf-9.2.1 lz4-1.10.0 adwaita-icon-theme-50.0 fribidi-1.0.18 gettext-runtime-1.0 hicolor-icon-theme-0.18 librsvg-2.63.2v0 cairo-1.18.6 libxml-2.15.4 lerc-4.2.0 pcre2-10.48 libunbound-1.26.1 zstd-1.5.7p1 dav1d-1.5.4
+Couldn't install brotli-1.2.1 cups-libs-2.4.21 fribidi-1.0.18 garcon-4.20.0p0 glib2-networking-2.90.1 gst-plugins-bad-1.28.7 gst-plugins-base-1.28.7p0 gtk-layer-shell-0.10.1 gtk4-update-icon-cache-4.22.5 harfbuzz-14.5.1 jpeg-3.2.2v0 lcms2-2.18pl20260420 libarchive-3.8.11 libdbusmenu-16.04.0p5 libunbound-1.26.3 libv4l-1.24.1 openjp2-2.5.4p0 polkit-128 quirks-7.228 thunar-4.20.10 vte3-0.84.1 xz-5.8.5 zstd-1.5.7p1
