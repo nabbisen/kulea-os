@@ -1,0 +1,10 @@
+--- kernel
+/bsd
+/bsd.booted
+(SHA256) /bsd: OK
+--- end of relink.log
+install -F -m 700 bsd /bsd && sha256 -h /var/db/kernel.SHA256 /bsd
+
+Kernel has been relinked and is active on next reboot.
+
+SHA256 (/bsd) = 9b1b0eea4af5cdc700999a70bb167330d575949b5f56891c5ae565a17d3c463f

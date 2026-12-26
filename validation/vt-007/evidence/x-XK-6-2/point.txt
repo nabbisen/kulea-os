@@ -1,0 +1,7 @@
+command: pkg_add -I -x vlc
+event: ('request', '/(libdvbpsi|libebml|libidn|libmatroska|libnfs|libsmb2|libsoxr|libupnp|lua)-[^/]*\\.tgz$', 2)
+delay: 0.03 s
+last request: /pub/OpenBSD/8.0/packages/amd64/libnfs-7.0.0pl20260825.tgz
+the output of the tool ends with:
+quirks-7.228 signed on 2026-12-20T21:51:59Z
+

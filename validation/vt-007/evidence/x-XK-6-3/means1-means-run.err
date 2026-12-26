@@ -1,0 +1,4 @@
+No pkgname in packing-list for libebml-1.4.7
+Can't install libmatroska-1.7.2 because of libraries
+|library ebml.4.0 not found
+Can't install vlc-3.0.24: can't resolve libmatroska-1.7.2

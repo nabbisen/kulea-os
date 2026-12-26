@@ -1,0 +1,5 @@
+quirks-7.228 signed on 2026-12-20T21:51:59Z
+| not found anywhere
+Direct dependencies for libmatroska-1.7.2 resolve to libebml-1.4.7
+Full dependency tree is libebml-1.4.7
+Couldn't install libmatroska-1.7.2 vlc-3.0.24

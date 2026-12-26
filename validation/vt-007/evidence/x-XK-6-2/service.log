@@ -1,0 +1,6 @@
+200 GET /pub/OpenBSD/8.0/packages-stable/amd64/ HTTP/1.1
+200 GET /pub/OpenBSD/8.0/packages-stable/amd64/quirks-7.228.tgz HTTP/1.1
+200 GET /pub/OpenBSD/8.0/packages/amd64/ HTTP/1.1
+200 GET /pub/OpenBSD/8.0/packages/amd64/vlc-3.0.24.tgz HTTP/1.1
+200 GET /pub/OpenBSD/8.0/packages/amd64/libsoxr-0.1.3p0.tgz HTTP/1.1
+200 GET /pub/OpenBSD/8.0/packages/amd64/libnfs-7.0.0pl20260825.tgz HTTP/1.1

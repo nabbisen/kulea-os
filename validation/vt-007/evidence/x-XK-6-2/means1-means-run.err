@@ -1,0 +1,5 @@
+No pkgname in packing-list for libnfs-7.0.0pl20260825
+No pkgname in packing-list for libsoxr-0.1.3p0
+Can't install vlc-3.0.24 because of libraries
+|library nfs.4.0 not found
+|library soxr.1.2 not found
