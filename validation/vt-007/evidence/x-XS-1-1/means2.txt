@@ -1,0 +1,36 @@
+# 35 paths differ from the state after an uninterrupted run
+added   /etc/X11/xenodm/authdir/authfiles/A:0-IkojyF
+removed /root/.cache
+added   /usr/local/lib/firefox-esr/browser/pkg.4jBrUswskK
+added   /usr/local/lib/firefox-esr/gmp-clearkey/0.1/pkg.d2F3S9eddp
+added   /usr/local/lib/firefox-esr/pkg.02ItJDIpTR
+added   /usr/local/lib/firefox-esr/pkg.5Sfr55z886
+added   /usr/local/lib/firefox-esr/pkg.G3THlATtmF
+added   /usr/local/lib/firefox-esr/pkg.OnCm2iHMgo
+added   /usr/local/lib/firefox-esr/pkg.RtwRsgD06p
+added   /usr/local/lib/firefox-esr/pkg.bd9Y3BVvHX
+added   /usr/local/lib/firefox-esr/pkg.lgLQcvKXNz
+added   /usr/local/lib/firefox-esr/pkg.n3GuL7qxPK
+added   /usr/local/lib/firefox-esr/pkg.ne5UxD84NN
+added   /usr/local/lib/firefox-esr/pkg.ni15wA4bYA
+added   /usr/local/lib/firefox-esr/pkg.oyooCKRb6P
+added   /usr/local/lib/firefox-esr/pkg.vrK3l9wCDn
+added   /usr/local/lib/firefox-esr/pkg.zfpnXV2xpv
+changed /var/db/pkg/brotli-1.2.1/+REQUIRED_BY (sha256): the same lines in another order
+changed /var/db/pkg/cups-libs-2.4.21/+REQUIRING (sha256): the same lines in another order
+changed /var/db/pkg/curl-8.24.0/+REQUIRED_BY (sha256): the same lines in another order
+changed /var/db/pkg/duktape-2.7.0p1/+REQUIRED_BY (sha256): the same lines in another order
+changed /var/db/pkg/graphene-1.10.8p1/+REQUIRED_BY (sha256): the same lines in another order
+changed /var/db/pkg/gsettings-desktop-schemas-50.1/+REQUIRED_BY (sha256): the same lines in another order
+changed /var/db/pkg/json-glib-1.10.8p0/+REQUIRED_BY (sha256): the same lines in another order
+changed /var/db/pkg/libarchive-3.8.11/+REQUIRED_BY (sha256): the same lines in another order
+changed /var/db/pkg/libtasn1-4.21.0/+REQUIRED_BY (sha256): the same lines in another order
+changed /var/db/pkg/nghttp3-1.18.0/+REQUIRED_BY (sha256): the same lines in another order
+changed /var/db/pkg/ngtcp2-1.25.0/+REQUIRED_BY (sha256): the same lines in another order
+changed /var/db/pkg/nspr-4.40/+REQUIRED_BY (sha256): the same lines in another order
+changed /var/db/pkg/shared-mime-info-2.5.1/+REQUIRED_BY (sha256): the same lines in another order
+changed /var/db/pkg/thunar-4.20.10/+REQUIRED_BY (sha256): the same lines in another order
+changed /var/db/pkg/x265-4.3/+REQUIRED_BY (sha256): the same lines in another order
+changed /var/log/Xorg.0.log.old (sha256)
+added   /var/lost+found
+added   /var/lost+found/#233290

@@ -1,0 +1,32 @@
+# The last screen of the start after the removal of power, written down by
+# hand from the capture of the display (failed.png of the run, work area). The
+# lines above it had left the screen. File modification times are left out.
+/dev/sd0f (c2a570b48af14701.f): SUMMARY INFORMATION BAD (SALVAGED)
+/dev/sd0f (c2a570b48af14701.f): BLK(S) MISSING IN BIT MAPS (SALVAGED)
+/dev/sd0f (c2a570b48af14701.f): 19874 files, 835703 used, 1200088 free (792 frags, 149912 blocks, 0.0% fragmentation)
+/dev/sd0f (c2a570b48af14701.f): MARKING FILE SYSTEM CLEAN
+/dev/sd0g (c2a570b48af14701.g): 5587 files, 138356 used, 366355 free (139 frags, 45777 blocks, 0.0% fragmentation)
+/dev/sd0g (c2a570b48af14701.g): MARKING FILE SYSTEM CLEAN
+PARTIALLY TRUNCATED INODE I=27723
+/dev/sd0h (c2a570b48af14701.h): UNEXPECTED INCONSISTENCY; RUN fsck_ffs MANUALLY.
+/dev/sd0k (c2a570b48af14701.k): 1 files, 1 used, 4578966 free (14 frags, 572369 blocks, 0.0% fragmentation)
+/dev/sd0k (c2a570b48af14701.k): MARKING FILE SYSTEM CLEAN
+/dev/sd0j (c2a570b48af14701.j): 1 files, 1 used, 1273446 free (14 frags, 159179 blocks, 0.0% fragmentation)
+/dev/sd0j (c2a570b48af14701.j): MARKING FILE SYSTEM CLEAN
+/dev/sd0e (c2a570b48af14701.e): INCORRECT BLOCK COUNT I=233304 (128 should be 0) (CORRECTED)
+/dev/sd0e (c2a570b48af14701.e): UNREF FILE  I=233290  OWNER=root MODE=100444
+/dev/sd0e: SIZE=64641 MTIME=(left out)  (RECONNECTED)
+/dev/sd0e (c2a570b48af14701.e): NO lost+found DIRECTORY (CREATED)
+/dev/sd0e (c2a570b48af14701.e): UNREF FILE I=233291  OWNER=root MODE=100444
+/dev/sd0e: SIZE=64641 MTIME=(left out)  (CLEARED)
+/dev/sd0e (c2a570b48af14701.e): UNREF FILE I=233304  OWNER=root MODE=100444
+/dev/sd0e: SIZE=0 MTIME=(left out)  (CLEARED)
+/dev/sd0e (c2a570b48af14701.e): FREE BLK COUNT(S) WRONG IN SUPERBLK (SALVAGED)
+/dev/sd0e (c2a570b48af14701.e): SUMMARY INFORMATION BAD (SALVAGED)
+/dev/sd0e (c2a570b48af14701.e): BLK(S) MISSING IN BIT MAPS (SALVAGED)
+/dev/sd0e (c2a570b48af14701.e): 1293 files, 8897 used, 1710486 free (142 frags, 213793 blocks, 0.0% fragmentation)
+/dev/sd0e (c2a570b48af14701.e): MARKING FILE SYSTEM CLEAN
+THE FOLLOWING FILE SYSTEM HAD AN UNEXPECTED INCONSISTENCY:
+	ffs: c2a570b48af14701.h (/usr/local)
+Automatic file system check failed; help!
+Enter pathname of shell or RETURN for sh:
