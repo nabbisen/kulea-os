@@ -1,0 +1,4 @@
+# 3 paths differ from the state after an uninterrupted run
+added   /var/db/pkg/.firmware-XXXXXXXXXX
+added   /var/db/pkg/.firmware-XXXXXXXXXX/+CONTENTS
+added   /var/db/pkg/.firmware-XXXXXXXXXX/+DESC

@@ -46,6 +46,9 @@ as it is (review of H-005-02, section 1.3): it can carry bytes of other blocks
 of the disk of the guest. In its place stands NAME.left-out, which says what it
 was and counts its lines by kind.
 
+The random characters at the end of the name of a temporary directory of
+fw_update(8) are written as XXXXXXXXXX.
+
 No file that is written holds a time of the clock or a duration: a log with
 times from which a repetition is missing would show where a pause of the heat
 guard was (review of H-005-01, sections 4 and 5), and the form is the same for
@@ -84,6 +87,10 @@ CLOCK = re.compile(rb"\b[0-2][0-9]:[0-5][0-9]:[0-5][0-9]\b"
 # the modification time that fsck_ffs(8) prints for a file that it repairs
 MTIME = re.compile(rb"MTIME=[A-Z][a-z]{2} +[0-9]+ +[0-9]{2}:[0-9]{2} [0-9]{4}")
 DATED = b"signed on "
+# the directory that fw_update(8) makes for a package while it installs it: its
+# name ends in characters at random, which can spell a word that must not
+# be published
+TEMPORARY = re.compile(rb"(\.firmware-)[A-Za-z0-9]+")
 OF_THE_RIG = re.compile(r"/tmp/(job\.|rig-)")
 # what a start writes by itself, beside what differs between the references:
 # the copy of the booted kernel, the copy of ld.so, and the message of the day
@@ -148,6 +155,7 @@ def put(target, name, data):
     if RAW.search(data):
         data, name = counted(name, data), name + ".left-out"
     data = MTIME.sub(b"MTIME=(left out)", data)
+    data = TEMPORARY.sub(rb"\1XXXXXXXXXX", data)
     for line in data.split(b"\n"):
         if first.FORBIDDEN.search(line) or (CLOCK.search(line) and DATED not in line):
             rig.fail(f"{target}/{name}: a line that is not published: {line[:80]!r}")

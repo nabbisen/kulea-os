@@ -1,0 +1,7 @@
+--- installed packages
+--- package entries whose name begins with partial-
+none
+--- entries of the package database that hold firmware
+none
+--- files of /etc/firmware of vmm
+none

@@ -1,0 +1,5 @@
+Directory /var/db/pkg/.firmware-XXXXXXXXXX/ is not world-readable
+.firmware-XXXXXXXXXX: no pkgname in plist
+skipping .firmware-XXXXXXXXXX
+skipping .firmware-XXXXXXXXXX
+skipping .firmware-XXXXXXXXXX
