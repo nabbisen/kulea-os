@@ -1,0 +1,7 @@
+quirks-7.228 signed on 2026-12-20T21:51:59Z
+| not found anywhere
+| not found anywhere
+| not found anywhere
+Direct dependencies for lcms2-2.18pl20260420 resolve to tiff-4.7.2
+Full dependency tree is xz-5.8.5 jpeg-3.2.2v0 jpeg-3.2.0v0 lerc-4.2.0 tiff-4.7.2 zstd-1.5.7p1
+Couldn't install brotli-1.2.1 cups-libs-2.4.21 fribidi-1.0.18 garcon-4.20.0p0 glib2-networking-2.90.1 gst-plugins-bad-1.28.7 gst-plugins-base-1.28.7p0 gtk+3-3.24.52 gtk+4-4.22.5 gtk-layer-shell-0.10.1 gtk4-update-icon-cache-4.22.5 harfbuzz-14.5.1 jpeg-3.2.2v0 lcms2-2.18pl20260420 libarchive-3.8.11 libdbusmenu-16.04.0p5 libunbound-1.26.3 libv4l-1.24.1 libwebp-1.6.0p2 openjp2-2.5.4p0 polkit-128 quirks-7.228 thunar-4.20.10 vte3-0.84.1 xz-5.8.5 zstd-1.5.7p1

@@ -1,0 +1,9 @@
+# means2-means-pkgcheck.err is not copied: it holds bytes outside printable ASCII, tab, and
+# line end, which can be bytes of other blocks of the disk of the guest.
+# It has 1785 lines; 727 of them hold such a byte. By kind:
+    30  a packing list without a name
+     9  a bad packing list
+     6  a name that does not match the entry
+     4  an unknown element of a packing list
+   766  an invalid character in a path name
+   970  another line

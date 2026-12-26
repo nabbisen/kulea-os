@@ -1,0 +1,26 @@
+# 25 paths differ from the state after an uninterrupted run
+added   /etc/X11/xenodm/authdir/authfiles/A:0-tnkPDv
+changed /var/db/pkg/abseil-cpp-20260817.0/+REQUIRED_BY (sha256): the same lines in another order
+changed /var/db/pkg/adwaita-icon-theme-50.0/+REQUIRED_BY (sha256): the same lines in another order
+changed /var/db/pkg/adwaita-icon-theme-50.0/+REQUIRING (sha256): the same lines in another order
+changed /var/db/pkg/dbus-daemon-launch-helper-1.16.2/+REQUIRED_BY (sha256): the same lines in another order
+changed /var/db/pkg/dconf-0.40.0p2/+REQUIRED_BY (sha256): the same lines in another order
+changed /var/db/pkg/gsettings-desktop-schemas-50.1/+REQUIRED_BY (sha256): the same lines in another order
+changed /var/db/pkg/gsettings-desktop-schemas-50.1/+REQUIRING (sha256): the same lines in another order
+changed /var/db/pkg/gstreamer1-1.28.7/+REQUIRING (sha256): the same lines in another order
+changed /var/db/pkg/iso-codes-4.20.1/+REQUIRED_BY (sha256): the same lines in another order
+changed /var/db/pkg/libsecret-0.21.8.2/+REQUIRED_BY (sha256): the same lines in another order
+changed /var/db/pkg/libsecret-0.21.8.2/+REQUIRING (sha256): the same lines in another order
+changed /var/db/pkg/libtasn1-4.21.0/+REQUIRED_BY (sha256): the same lines in another order
+changed /var/db/pkg/libvidstab-1.1.0/+REQUIRED_BY (sha256): the same lines in another order
+changed /var/db/pkg/libxfce4windowing-4.20.7/+REQUIRED_BY (sha256): the same lines in another order
+changed /var/db/pkg/nghttp2-1.70.0/+REQUIRED_BY (sha256): the same lines in another order
+changed /var/db/pkg/nghttp3-1.18.0/+REQUIRED_BY (sha256): the same lines in another order
+changed /var/db/pkg/py3-wheel-0.48.0/+REQUIRING (sha256): the same lines in another order
+changed /var/db/pkg/svt-av1-4.0.1/+REQUIRED_BY (sha256): the same lines in another order
+changed /var/db/pkg/xvidcore-1.3.7/+REQUIRED_BY (sha256): the same lines in another order
+changed /var/log/Xorg.0.log.old (size, sha256)
+changed /var/log/authlog (size, sha256)
+added   /var/log/authlog.0.gz
+changed /var/log/maillog.0.gz (size, sha256)
+added   /var/log/maillog.1.gz

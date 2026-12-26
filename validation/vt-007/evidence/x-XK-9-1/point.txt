@@ -1,0 +1,8 @@
+command: pkg_add -u -I -x
+event: ('end', None)
+delay: 60.0 s
+last request: /pub/OpenBSD/8.0/packages/amd64/xfce4-xkb-0.9.0p0.tgz
+the output of the tool ends with:
+quirks-7.228 signed on 2026-12-20T21:51:59Z
+Updating font cache: ok
+

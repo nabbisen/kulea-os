@@ -1,0 +1,32 @@
+No pkgname in packing-list for firefox-esr-153.9.0
+No pkgname in packing-list for xfce-4.20.0p0
+No pkgname in packing-list for cups-libs-2.4.21
+No pkgname in packing-list for .libs-jpeg-3.2.0v0
+No pkgname in packing-list for libdbusmenu-16.04.0p5
+No pkgname in packing-list for brotli-1.2.1
+No pkgname in packing-list for zstd-1.5.7p1
+No pkgname in packing-list for polkit-128
+No pkgname in packing-list for gspell-1.14.5
+No pkgname in packing-list for qtx11extras-5.15.19pl0
+No pkgname in packing-list for qtsvg-5.15.19pl0
+No pkgname in packing-list for lcms2-2.18pl20260420
+No pkgname in packing-list for libarchive-3.8.11
+No pkgname in packing-list for xfce4-appfinder-4.20.0p0
+No pkgname in packing-list for gst-libav-1.28.7
+No pkgname in packing-list for glib2-networking-2.90.1
+No pkgname in packing-list for libplacebo-7.351.0v0
+No pkgname in packing-list for quirks-7.228
+No pkgname in packing-list for sdl-image-1.2.12p5
+No pkgname in packing-list for gtk-layer-shell-0.10.1
+No pkgname in packing-list for vte3-0.84.1
+No pkgname in packing-list for harfbuzz-14.5.1
+No pkgname in packing-list for gtk4-update-icon-cache-4.22.5
+No pkgname in packing-list for ffmpegthumbnailer-2.2.2p0
+No pkgname in packing-list for xfce4-screensaver-4.20.2p0
+No pkgname in packing-list for libv4l-1.24.1
+No pkgname in packing-list for xfce4-taskmanager-1.6.0
+No pkgname in packing-list for openjp2-2.5.4p0
+No pkgname in packing-list for xz-5.8.5
+Warning: couldn't read packing-list from installed package fribidi-1.0.17
+File /var/db/pkg/fribidi-1.0.17/+CONTENTS does not exist
+pkg_add: can't locate fribidi-1.0.17

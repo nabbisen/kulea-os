@@ -1,0 +1,8 @@
+# state-pkgcheck.out is not copied: it holds bytes outside printable ASCII, tab, and
+# line end, which can be bytes of other blocks of the disk of the guest.
+# It has 2311 lines; 391 of them hold such a byte. By kind:
+  1689  a checksum that does not match
+   503  a path that should exist
+    55  the heading of a package
+    56  something that is not found
+     8  another line

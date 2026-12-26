@@ -1,0 +1,8 @@
+# means2-means-pkgcheck.out is not copied: it holds bytes outside printable ASCII, tab, and
+# line end, which can be bytes of other blocks of the disk of the guest.
+# It has 2367 lines; 393 of them hold such a byte. By kind:
+  1687  a checksum that does not match
+   539  a path that should exist
+    53  the heading of a package
+    80  something that is not found
+     8  another line

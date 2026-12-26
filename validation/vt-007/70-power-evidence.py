@@ -4,7 +4,7 @@ the work area into the repository.
 
 usage: python3 -I -B validation/vt-007/70-power-evidence.py ref TOOL...
        python3 -I -B validation/vt-007/70-power-evidence.py row ROW...
-       python3 -I -B validation/vt-007/70-power-evidence.py xr3 | xr2
+       python3 -I -B validation/vt-007/70-power-evidence.py xr3 | xr2 | v1
 
 ref TOOL   evidence/x-ref-TOOL/, from the two starts without a run and the two
            control runs of the tool:
@@ -21,7 +21,11 @@ row ROW    evidence/x-ROW-N/ for each repetition of the row, numbered 1 to 3
              point.txt      where the run was when the power was removed
              state.txt      every path of replaced.txt as old, new, or neither
                             after the start, and every other path that differs
-                            from the state without a run
+                            from the state without a run. A list of
+                            dependencies (+REQUIRED_BY, +REQUIRING) is marked,
+                            here and below, when its checksum with the lines
+                            sorted was taken: the same lines as after an
+                            uninterrupted run in another order, or other lines
              means1.txt, means2.txt
                             every path that differs from the state after an
                             uninterrupted run, after that means of repair
@@ -31,6 +35,11 @@ xr3        evidence/x-XR-3-1/: the output of fsck(8) at the prompt, and then
 xr2        evidence/x-XR-2-N/: the outputs of the check of the packages, and
            the paths that each of its two modes changes; 1 on the state of
            XR-3, 2 on the state of XK-6.
+
+v1         evidence/x-V-1-N/: the outputs of the two preview modes, the bytes
+           that the guest received, the requests with the sizes of the files,
+           and the paths that differ after each mode; 1 for vlc, 2 for
+           firefox-esr.
 
 An output with a byte outside printable ASCII, tab, and line end is not copied
 as it is (review of H-005-02, section 1.3): it can carry bytes of other blocks
@@ -226,7 +235,7 @@ def reference(tool):
     print(f"x-ref-{tool}: {len(r.replaced)} replaced, {len(r.varying)} varying")
 
 
-def classify(r, state):
+def classify(r, state, run):
     old, new, neither = [], [], []
     for key in sorted(r.replaced):
         value = state.get(key)
@@ -243,8 +252,8 @@ def classify(r, state):
              f"# other paths that differ from the state without a run: {len(other)}"]
     lines += [f"old     {k}" for k in old]
     lines += [f"new     {k}" for k in new]
-    lines += [f"neither {described(k, r.before, state)}" for k in neither]
-    lines += [f"other   {described(k, r.before, state)}" for k in other]
+    lines += [f"neither {described(k, r.before, state)}" + order(r, run, k) for k in neither]
+    lines += [f"other   {described(k, r.before, state)}" + order(r, run, k) for k in other]
     return lines
 
 
@@ -280,7 +289,7 @@ def states(r, target, state, means1, means2):
         put(target, "start.txt", text(
             ["# not taken: the first lines of this start had left the message buffer"]))
     put(target, "state.txt", text(classify(
-        r, measurement(os.path.join(directory_of(state), "o", "state.measure")))))
+        r, measurement(os.path.join(directory_of(state), "o", "state.measure")), state)))
     for label, run in (("means1", means1), ("means2", means2)):
         if run == "-":
             continue
@@ -295,18 +304,19 @@ def states(r, target, state, means1, means2):
 
 def sorted_of(run):
     """The checksums with the lines sorted of the lists of dependencies."""
-    path = os.path.join(run, "o", "repaired-sorted.txt")
-    if not os.path.exists(path):
-        path = os.path.join(run, "o", "after-sorted.txt")
-    if not os.path.exists(path):
+    found = [os.path.join(run, "o", label + "-sorted.txt")
+             for label in ("repaired", "after", "state")]
+    found = [path for path in found if os.path.exists(path)]
+    if not found:
         return {}
-    return dict(line.rsplit(" ", 1) for line in first.read(path).decode("ascii").split("\n")
+    return dict(line.rsplit(" ", 1) for line in first.read(found[0]).decode("ascii").split("\n")
                 if line)
 
 
 def order(r, run, key):
     """For a list of dependencies that differs: whether the order of its lines
-    is all that differs from the list after an uninterrupted run."""
+    is all that differs from the list after an uninterrupted run, or whether it
+    holds other lines than that one."""
     if not r.listed:
         return ""
     after, here = r.listed.get(key), sorted_of(directory_of(run)).get(key)
@@ -370,6 +380,48 @@ def xr2():
     print("XR-2 written")
 
 
+def sizes(run):
+    """The requests of a run, each with the size of the file in the local copy
+    that answered it."""
+    lines = []
+    for line in requests(run).decode("ascii").splitlines():
+        path = line.split()[2]
+        file = os.path.join(rig.WORK, "served", path.lstrip("/"))
+        if path.endswith("/"):
+            file = os.path.join(file, "index.html")
+        size = os.path.getsize(file) if os.path.isfile(file) else "-"
+        lines.append(f"{size!s:>12}  {line}")
+    return lines
+
+
+def v1():
+    done = {x[2]: x[3] for x in noted()
+            if x[0] == "V-1" and x[1] == "rep" and x[-1] == "good"}
+    if not done:
+        rig.fail("V-1: no run")
+    r = Reference("pkg-add")
+    for which, number, state in (
+            ("vlc", 1, "vlc, in the state from which XK-6 starts"),
+            ("firefox", 2, "firefox-esr, removed for the purpose from vt007-du")):
+        if which not in done:
+            continue
+        run = directory_of(done[which])
+        target = os.path.join(EVIDENCE, f"x-V-1-{number}")
+        put(target, "point.txt", text(["the preview of " + state, "no removal of power"]))
+        outputs(run, target)
+        put(target, "requests.txt", text(
+            ["# size of the file in the local copy, and the request; what the guest",
+             "# read of a file can be less than its size (received-*.txt)"] + sizes(run)))
+        for mode in ("s", "n"):
+            m = [measurement(os.path.join(run, "o", f"{when}-{mode}.measure"))
+                 for when in ("before", "after")]
+            keys = changed(r, *m)
+            put(target, f"changes-of-{mode}.txt", text(
+                [f"# {len(keys)} paths differ after pkg_add -{mode} from before it"]
+                + [described(k, *m) for k in keys]))
+    print("V-1 written")
+
+
 def main():
     a = sys.argv[1:]
     if len(a) > 1 and a[0] == "ref":
@@ -378,10 +430,10 @@ def main():
     elif len(a) > 1 and a[0] == "row":
         for name in a[1:]:
             row(name)
-    elif a in (["xr3"], ["xr2"]):
-        xr3() if a == ["xr3"] else xr2()
+    elif a in (["xr3"], ["xr2"], ["v1"]):
+        {"xr3": xr3, "xr2": xr2, "v1": v1}[a[0]]()
     else:
-        rig.fail("usage: 70-power-evidence.py ref TOOL... | row ROW... | xr3 | xr2")
+        rig.fail("usage: 70-power-evidence.py ref TOOL... | row ROW... | xr3 | xr2 | v1")
     return 0
 
 
