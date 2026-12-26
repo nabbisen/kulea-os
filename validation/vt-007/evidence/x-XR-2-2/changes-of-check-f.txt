@@ -1,0 +1,4 @@
+# 3 paths changed while this check ran
+removed /var/db/pkg/libupnp-1.14.25
+removed /var/db/pkg/libupnp-1.14.25/+CONTENTS
+removed /var/db/pkg/libupnp-1.14.25/+DESC
