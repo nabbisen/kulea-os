@@ -4,6 +4,16 @@
 
 FWURL=http://10.0.2.100/firmware/8.0
 
+# mounted OPTION: for the rows with a mount (the file "param" names the mount
+# points as MOUNT), set "sync" or "nosync" on each, and keep what mount(8)
+# then reports.
+mounted() {
+	for _f in $MOUNT; do
+		mount -u -o "$1" "$_f" || echo "mount -u -o $1 $_f: status $?"
+	done
+	mount >"$O/mount-$1.txt"
+}
+
 # What the tools read back, without a command that writes anything.
 readback() {
 	{

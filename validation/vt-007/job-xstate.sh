@@ -7,6 +7,7 @@
 #           second (H-005-02, section 5, design item 6)
 #   CMD     the command of the row
 #   PATCH   the interrupted patch, for the second means of syspatch
+#   MOUNT   mount points that are mounted with the option "sync" first
 # A run of this job is made in a start of its own.
 DIR=$1
 DEVICE=$2
@@ -31,6 +32,7 @@ dmesg -s >/mnt/console
 cat "$O/start.txt"
 mount >"$O/mount.txt"
 wait_relink
+[ -n "$MOUNT" ] && mounted sync
 case $MEANS in
 0)
 	state state

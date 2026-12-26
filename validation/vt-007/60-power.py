@@ -93,6 +93,10 @@ TOOLS = {
     # vlc: the package of vt007-du with the most entries in its list (466)
     # that no other package needs (job-xprobe.sh)
     "pkg-delete": dict(guest="vt007-du", cmd="pkg_delete -I -v vlc", options=[], second=True),
+    # the update with every file system that it writes to mounted "sync" (/tmp
+    # beside them, where a tool can put temporary files)
+    "pkg-add-sync": dict(guest="vt007-d", cmd="pkg_add -u -I -x", options=[], second=True,
+                         kind="pkg_add", mount="/ /var /usr/local /tmp"),
     # the reinstallation of XK-6, from the state that "make xk6" leaves
     "pkg-add-x": dict(guest="vt007-du", cmd="pkg_add -I -x vlc", options=[], second=True,
                       kind="pkg_add", made="xk6"),
@@ -183,6 +187,11 @@ ROWS = {
 }
 
 
+# the points of XK-2 and XK-4 with the mount (H-005-02, rows XS-1 and XS-2)
+ROWS["XS-1"] = dict(ROWS["XK-2"], tool="pkg-add-sync")
+ROWS["XS-2"] = dict(ROWS["XK-4"], tool="pkg-add-sync")
+
+
 class Removed(Exception):
     """The rig has removed the power: the run of the job ends here."""
 
@@ -268,7 +277,12 @@ def whole_run(holder):
         holder["run"] = context.result.run
         rig.CLOCK.last = time.monotonic()
         watch = Watch(context.result.run)
+        wait_for(context, watch, lambda: watch.began is not None, LIMIT)
+        rig.CLOCK.poll(context.guest)
+        since = rig.CLOCK.now()
         wait_for(context, watch, lambda: watch.ended is not None, LIMIT)
+        rig.CLOCK.poll(context.guest)
+        holder["duration"] = rig.CLOCK.now() - since
         watch.save(context.result.run)
     return flow
 
@@ -399,9 +413,12 @@ def run(guest, label, job, disk, param, options=(), flow=None, start_limit=START
     return result
 
 
-def state_run(tool, label, disk, means, patch=""):
+def state_run(tool, label, disk, means, patch="", mount=False):
     spec = TOOLS[tool]
-    param = {"TOOL": kind_of(tool), "MEANS": means, "CMD": spec["cmd"], "PATCH": patch}
+    param = {"TOOL": kind_of(tool), "MEANS": means, "CMD": spec["cmd"], "PATCH": patch,
+             # a means of repair runs with the mount of its tool; a state after a
+             # removal of power is taken without it
+             "MOUNT": spec.get("mount", "") if means or mount else ""}
     return run(spec["guest"], label, "xstate", disk, param, spec["options"])
 
 
@@ -427,12 +444,15 @@ def reference(kind, tool, number):
     disk = start_disk(spec, kind)
     try:
         if kind == "before":
-            result = state_run(tool, f"x-before-{tool}", disk, 0)
+            result = state_run(tool, f"x-before-{tool}", disk, 0, mount=True)
         else:
-            param = {"TOOL": kind_of(tool), "CMD": spec["cmd"], "CONTROL": "yes"}
+            param = {"TOOL": kind_of(tool), "CMD": spec["cmd"], "CONTROL": "yes",
+                     "MOUNT": spec.get("mount", "")}
             holder = {}
             result = run(spec["guest"], f"x-control-{tool}", "xrun", disk, param,
                          spec["options"], whole_run(holder))
+            if result:                  # without the pauses of the heat guard
+                note("duration", os.path.basename(result.run), f"{holder['duration']:.1f}")
     finally:
         delete(disk)
     note(key, os.path.basename(result.run) if result else "-", "good" if result else "not good")
@@ -446,7 +466,8 @@ def one_try(name, row):
     spec = TOOLS[row["tool"]]
     disk = start_disk(spec, name)
     param = {"TOOL": kind_of(row["tool"]), "CMD": spec["cmd"], "CONTROL": "no",
-             "AFTER": row.get("after", ""), "HOLD": "yes" if row.get("hold") else "no"}
+             "AFTER": row.get("after", ""), "HOLD": "yes" if row.get("hold") else "no",
+             "MOUNT": spec.get("mount", "")}
     holder = {}
     try:
         run(spec["guest"], f"x-{name}", "xrun", disk, param, spec["options"],
