@@ -1,10 +1,10 @@
-# VT-007 Update mechanics, first part: the update tools
+# VT-007 Update mechanics
 
 | Item | Value |
 |---|---|
 | Task | VT-007 ([KOS-PMG-04](../../docs/src/project/backlog.md), section 3.2) |
-| RFC and Handoff | [RFC 005](../../rfcs/accepted/005-updates-upgrade-repository-offline-packages.md); [H-005-01](../../rfcs/handoffs/005-updates-upgrade-repository-offline-packages/H-005-01-update-tools.md) |
-| Date | 2026-12-23 and 2026-12-24. The clock of the guest reads UTC. |
+| RFC and Handoff | [RFC 005](../../rfcs/accepted/005-updates-upgrade-repository-offline-packages.md); [H-005-01](../../rfcs/handoffs/005-updates-upgrade-repository-offline-packages/H-005-01-update-tools.md) (first part), [H-005-02](../../rfcs/handoffs/005-updates-upgrade-repository-offline-packages/H-005-02-loss-of-power-and-repair.md) (second part) |
+| Date | 2026-12-23 and 2026-12-24 (first part), 2026-12-26 and 2026-12-27 (second part). The clock of the guest reads UTC. |
 | Baseline release | OpenBSD 8.0, amd64. The patch level of each guest is stated in section 3 |
 | Carried out by | The developer role |
 | State | First part. Every row has a result. Reviewed and accepted on 2026-12-26; the decisions are in section 11. The repair after a loss of power is the second part (H-005-02) |
@@ -341,9 +341,9 @@ As another user `syspatch -c` and `fw_update -n` end with 1, "need root privileg
 | Description of a base patch | P-5 | |
 | Duration and data volume of a check | M-1, B-2 | |
 | Applications to restart | K-5 | |
-| Dry run without privilege; search index | K-6, K-7 | |
+| Dry run without privilege; search index | K-6, K-7, V-1 | |
 | Commands of the performance indicator | M-3 | |
-| Repair of a package operation after a loss of power | — | **H-005-02** |
+| Repair of a package operation after a loss of power | XK-1 to XK-9, XS-1, XS-2, XF-1 to XF-3, XR-1 to XR-3 (section 13) | Section 17 |
 
 ## 11. Decisions
 
@@ -366,3 +366,164 @@ Decided by the architecture role and approved by the project owner with version 
 | 13 (the commands of the indicator) | KOS-OPS-04, section 6.3: the three commands, and `dbupdate -n` where the tool is present |
 | K-6, K-7 (the preview and the search index) | KOS-ARC-06, section 9: the preview uses the mode `-s`, since the mode `-n` of the row retrieves the complete package; `-s` is not yet run for this use. The output of the tool is not shown. The version of an entry comes from the repository listing |
 | F-3 (a firmware package that fails) | KOS-ARC-05, section 3.5: stated |
+
+## 12. Second part: the question
+
+What does a loss of power leave at the steps of a package update, a package reinstallation and removal, and a firmware installation, and do the tools' own means bring the system back to the state of a run that was not interrupted? ([H-005-02](../../rfcs/handoffs/005-updates-upgrade-repository-offline-packages/H-005-02-loss-of-power-and-repair.md); KOS-ARC-06, sections 10.1 and 10.2.) And does a mount with the option `sync` during an update keep the state one that can be repaired?
+
+## 13. Second part: result
+
+**Of the 13 rows with a removal of power and without the mount, 3 are "Shown": XK-1, XK-8, and XF-1.** Of the other 10, clause a fails in 2 (XK-2 and XK-3, where b to d cannot be observed), b in 7 (XK-4 to XK-7, XF-2, XF-3, XR-1), c in 6 (XK-4 to XK-7, XF-3, XR-1), and d in 8 (XK-4 to XK-7, XK-9, XF-2, XF-3, XR-1). The clauses are those of statement X below. While `pkg_add -u` replaces packages, and in the second after it has reported success, a loss of power left a guest that does not start without input, or files that are neither old nor new under packages that are listed as installed; neither means of repair brought the state back. No package was recorded as `partial-`, and `pkg_check(8)` and `fw_update(8)` can end with status 0 while something is wrong. After `sync(8)` the same loss of power left nothing but the order of lines.
+
+**The mount with the option `sync` during the update narrows the damage and does not remove it.** The two rows with it, XS-1 and XS-2, are not "Shown" either: at the point in the middle of the update the guest still did not start in one repetition of three and in the trial; at the point after the last package every file of the update was the old or the new one, except one generated file that was empty in every repetition and, once, two symbolic links without a target, with every check reporting nothing.
+
+**Statement X of a row**: a, the guest starts without input; b, every item of the interrupted step is not installed, installed, or recorded as partial, and no file is neither the old nor the new one; c, no read-back and no check reports an item as installed that is not completely installed; d, the first means of repair brings the state of a run that was not interrupted. A row is "Shown" when all four hold in every repetition. For XR-1 clause d names the second means. XR-2 and V-1 are measured against the sentence of the document that they name, and XR-3 against the clauses b, c, and d after its three steps.
+
+| Row | The power is removed | Result | In one line |
+|---|---|---|---|
+| XK-1 | while the first package is retrieved | Shown | Nothing is replaced; a new run completes the update |
+| XK-2 | while the files of the middle package are replaced | Shown not to hold: a (all 3) | The guest does not start: the check of `/usr/local` stops |
+| XK-3 | between two packages | Shown not to hold: a (all 3) | The same |
+| XK-4 | after the last package, before the command ends | Shown not to hold: b, c, d (all 3) | About 2840 of 2962 replaced paths neither old nor new |
+| XK-5 | within 1 s after the command has ended | Shown not to hold: b, c, d (all 3) | The same |
+| XK-6 | while the second package of a set is installed | Shown not to hold: b, c, d (all 3) | Packages are listed with damaged packing lists, and files are neither |
+| XK-7 | while the files of a package are removed | Shown not to hold: b, c, d (all 3) | The package stays listed with files gone; a new run ends with 0, leaves the icon cache as it was before, and leaves `mandoc.db` other than an uninterrupted run does |
+| XK-8 | within 1 s after `sync` has ended | Shown | Only the order of lines in lists of dependencies differs |
+| XK-9 | 60 s after the command has ended | Shown not to hold: d (all 3) | a, b, and c hold. One file without a name is reconnected to `/var/lost+found` and stays |
+| XF-1 | while the firmware package is retrieved | Shown | Nothing installed; a new run installs it |
+| XF-2 | while the firmware package is installed | Shown not to hold: b (repetition 3), d (all 3) | A temporary entry stays in the package database; once, two files partly written |
+| XF-3 | within 1 s after the command has ended | Shown not to hold: b, c, d (all 3) | The entry and the files exist with other content; a new run does not repair the entry and ends with 0 |
+| XS-1 | as XK-2, with the mount `sync` | Shown not to hold: a (repetition 2); b, d (repetitions 1 and 3) | Once no start, as in the trial; else temporary files stay after the repair |
+| XS-2 | as XK-4, with the mount `sync` | Shown not to hold: b (all 3), c (repetition 2), d (all 3) | A generated font list is empty, once two links have no target; no means restores them and no check says so |
+| XR-1 | once more, during the second means of repair | Shown not to hold: b, c, d (1 repetition) | As damaged as before |
+| XR-2, state of XR-3 | not removed: the check of the packages | Shown not to hold: assumption A3 of KOS-SEC-04, section 6.5 | After `pkg_check -f` the database does not pass its own check (O-50) |
+| XR-2, state of XK-6 | the same | Shown: the same assumption | The database passes its check; 69 files that are neither stay, which no entry names (O-50) |
+| XR-3 | not removed: `fsck -y` by hand after XK-2 | Shown not to hold: b, c, d; the guest starts after the three steps | 2704 of 2962 paths neither |
+| V-1 | not removed: the two previews of an installation | Shown: KOS-ARC-06, section 9, "Preview" | Both name the additional packages; `-s` also the disk use, and it retrieves far less |
+
+## 14. Second part: the means
+
+### 14.1 The removal of power and the points
+
+The power is removed by `SIGKILL` of the QEMU process on a raw copy of the recorded disk image; the recorded state is not written. The disk is `virtio-blk` with the default cache of QEMU: what the guest had not written to its device is lost, and what QEMU had taken is kept by the host. A loss in the write cache of a drive is not modelled.
+
+A point is an event that the rig observes and a delay after it: a request that the service receives, a line that the tool prints (`follow.pl` sends new output to the serial port every 5 ms), or the end of the command. The rig looks every 2 ms. A repetition counts when the event was seen and the tool had not gone on to what shows that the point was passed, and no pause of the heat guard lay between event and removal. Event and delay were fixed before the first repetition of a row. A trial of a point is not a repetition. A start whose point was not hit is discarded and repeated: one in XK-6, where `pkg_add` had gone on, and none in another row. A start is also discarded for a cause of the rig.
+
+| Row | Event | Delay | Passed when seen |
+|---|---|---|---|
+| XK-1 | second request of `quirks`, the first package replaced | 0 | request of `xz` |
+| XK-2 | second request of `firefox-esr`, the middle package (27th of 73, 58 files, 360 MB) | 1.2 s | request of `garcon` |
+| XK-3 | request of `garcon` | 0 | request of `libunbound` |
+| XK-4 | line `Updating font cache` | 0 | `ok` after it |
+| XK-5 | end of the command | 0 | — |
+| XK-6 | second request for one of the nine packages that are installed before `vlc` | 0.03 s | the third such request |
+| XK-7 | line `Deleting vlc-3.0.24` | 0.1 s | end of the command |
+| XK-8 | end of `pkg_add`, then `sync` | 0 | — |
+| XK-9 | end of the command | 60 s | — |
+| XS-1 | as XK-2 | 1.2 s | as XK-2 |
+| XS-2 | as XK-4 | 0 | as XK-4 |
+| XF-1 | request of the `vmm-firmware` package | 0 | line `; update` |
+| XF-2 | line ` add vmm` | 1.02 s | line `; update` |
+| XF-3 | end of the command | 0 | — |
+| XR-1 | line `xfce4-settings-4.20.5 is missing dependencies` of `pkg_check -f -I` | 5.0 s | end of the command |
+
+**Where the points lie.** `pkg_add(1)` wrote the files of `firefox-esr` under temporary names for about 2.1 s and renamed them into place within about 10 ms: the point of XK-2 lies in the writing, and the moment of the renaming was not hit. The order in which the nine packages of XK-6 are installed differs from run to run; which package a repetition reached is in its `point.txt`. `pkg_delete -I -v` prints its one line before it removes a file: with no delay no file had been removed in a trial.
+
+### 14.2 States, references, and comparison
+
+After the removal the same copy is started once without the tool: the state of the guest, its messages of the start, and the read-backs. From that disk a copy is taken for each means of repair, so that one does not hide what the other does. The first means is a new run of the command; the second, for `pkg_add` and `pkg_delete`, is `pkg_check -f -I` and then the command. `fw_update` has the first only. No other means is used; where a start stops and waits for input, the repetition ends there, except in XR-3.
+
+For each tool two starts without it and two uninterrupted runs give the references. A path is replaced when it differs between them, and varying when it differs between two runs of the same kind. A replaced path after the removal is old, new, or neither. After a repair every path is listed that differs from the uninterrupted run and is not varying. Four paths that a start writes by itself are left out (`/bsd.booted`, `/usr/libexec/ld.so.save`, `/etc/motd`, `/var/spool/smtpd/purge/`), and the files of the rig under `/tmp`.
+
+| Tool | Guest | Command | Replaced | Varying |
+|---|---|---|---|---|
+| `pkg_add` update | `vt007-d` | `pkg_add -u -I -x` | 2962 | 239 |
+| `pkg_add` update, mount `sync` | `vt007-d` | `pkg_add -u -I -x` | 2958 | 246 |
+| `pkg_add` reinstallation | a copy of `vt007-du` from which `vlc` and nine packages that only it needs are removed | `pkg_add -I -x vlc` | 1224 | 121 |
+| `pkg_delete` | `vt007-du` | `pkg_delete -I -v vlc` | 831 | 101 |
+| `fw_update` | `vt007-s`, with `vmm(4)` | `fw_update -p http://10.0.2.100/firmware/8.0` | 10 | 36 |
+
+The lines of `+REQUIRED_BY` and `+REQUIRING` stand in an order that differs from run to run. Their checksum with the lines sorted is taken too, and the evidence marks a list as "the same lines in another order" or "other lines".
+
+**Differences that are not counted against clause d**, beside the order of lines, because a start writes these paths by itself: `/etc/X11/xenodm/authdir/authfiles/A:0-*` (another name at every start), `/var/log/Xorg.0.log.old`, and in some repetitions the rotation of two logs (`/var/log/authlog`, `/var/log/authlog.0.gz`, `/var/log/maillog.0.gz`, `/var/log/maillog.1.gz`).
+
+**Mount options** of every guest: each local file system is `ffs` with `local`, with `nodev`, `nosuid`, and `wxallowed` as usual, without `softdep` and without `sync` (`evidence/x-*/mount.txt`).
+
+**The mount of the rows XS.** Before the command, `mount -u -o sync` is run on `/`, `/var`, and `/usr/local`, the file systems that the update writes to, and on `/tmp`, where a tool can put temporary files. `mount(8)` then reports `synchronous` for each of them beside its other options, which stay. `mount -u -o nosync` after a run that was not interrupted brings back the options of before (`evidence/x-ref-pkg-add-sync/mount-*.txt`). The references of these rows are two starts and two uninterrupted runs with the mount; the means of repair run with the mount; the state after a removal is taken without it. The update took about 49 s with the mount and 17 s without it (one run each, timed by the rig).
+
+**Outputs with other bytes.** After some removals the outputs of `pkg_check(8)` hold bytes outside printable ASCII that can come from other blocks of the disk. Such an output is not in the evidence: `NAME.left-out` says so and counts its lines by kind. The ten or so random characters of a temporary directory of `fw_update(8)` are written as `XXXXXXXXXX`.
+
+## 15. Second part: observations
+
+The evidence of a repetition is in `evidence/x-ROW-N/`: `point.txt`, `state.txt`, the outputs, statuses, and read-backs after the start, and for each means `meansM-*` and `meansM.txt`, the paths that differ from the uninterrupted run.
+
+### 15.1 Update of packages (`pkg_add -u`)
+
+- **O-37.** Removed while the first package is retrieved: the guest starts, every replaced path is old, `pkg_check` finds nothing, and a new run ends with 0 in the state of an uninterrupted run (XK-1).
+- **O-38.** Removed during the replacement of `firefox-esr` or before the next package: in six of six repetitions `fsck -p` stops at `/usr/local` with "UNEXPECTED INCONSISTENCY; RUN fsck_ffs MANUALLY", each time on the same inconsistency: a directory entry (`FILE=/man/man3/curl_free.3`, a manual page of a package that was replaced earlier) for an inode that is not allocated (`UNALLOCATED I=31494`). The start waits for input (XK-2, XK-3; `start-screen.txt`, written down by hand from the display).
+- **O-39.** `fsck -y` at that prompt ends with 0 and the guest then starts (XR-3). 2704 of 2962 replaced paths are neither old nor new.
+- **O-40.** Removed after the last package, or within 1 s after the command ended with 0: the guest starts; 2837 to 2840 of 2962 replaced paths are neither, 117 new, the rest old (XK-4, XK-5). The files have their new size and other content, and lists of the package database are damaged.
+- **O-41.** In these states all 237 packages stay listed as installed and none as `partial-`.
+- **O-42.** A new run of the update ends with 1: in six of seven repetitions on an error of Perl (`Can't locate object method "compare"`), in one on a package that it cannot locate (XK-5, repetition 2). `pkg_check -f -I` and then the update end with 1, "Couldn't install …". More than 3000 paths differ from the uninterrupted run after either (XK-4, XK-5, XR-3).
+- **O-43.** With `sync(8)` between the end of the command and the removal, the guest starts, every package is installed, `pkg_check -n -I` finds nothing, and only the order of lines differs (XK-8).
+- **O-44.** 60 s after the end of the command without `sync`: as XK-8, and in all three repetitions `fsck -p` reconnects one file of 64,641 bytes without a name to `/var/lost+found`, which neither means removes (XK-9).
+
+### 15.2 Reinstallation and removal
+
+- **O-45.** Removed while the second package of the reinstalled set is installed: the guest starts; 44 to 126 of 1224 paths are neither old nor new. One or two packages of the set are listed as installed with a packing list that `pkg_check(8)` cannot read ("no pkgname in plist", "bad packing-list"), and it passes over them with status 0. None is listed as `partial-`. A new run of the installation and the second means end with 1, and more than 800 paths differ from the uninterrupted run (XK-6).
+- **O-46.** Removed while the files of `vlc` are deleted: the guest starts; 567 to 707 of 831 paths are already new, and `vlc` is still listed as installed, not as `partial-`. `pkg_check -n -I` names the missing files and ends with 0. A new run of `pkg_delete` ends with 0 and `vlc` is gone. In all three repetitions `icons/hicolor/icon-theme.cache` then keeps the size it had before the removal, and `man/mandoc.db` differs in content from the uninterrupted run; the second means gives the same two. In one repetition the lists of dependencies of other packages had lost lines, which the first means did not restore and the second did (XK-7).
+
+### 15.3 Firmware
+
+- **O-47.** Removed while the package is retrieved: nothing is installed, `fw_update -n` offers it, and a new run installs it completely (XF-1).
+- **O-48.** Removed while it is installed: the database holds a directory `.firmware-XXXXXXXXXX`, and in one repetition of three two of the firmware files are partly written. A new run installs the firmware and ends with 0; the directory stays, and `pkg_check` passes over it with "skipping" (XF-2).
+- **O-49.** Removed within 1 s after the command ended: the entry and the seven files exist, with the right names and mostly the right sizes and other content; the entry is damaged. The read-back of the database shows the firmware; `fw_update -n` offers to add it. A new run writes the files, then prints "Failed to register: … is not firmware" and "add vmm failed", **and ends with status 0**; the entry stays damaged (XF-3).
+
+### 15.4 The check and the repair of the package database
+
+- **O-50.** On the state of XR-3: `pkg_check -n -I` changes no path and ends with 0 although it reports mismatches. `pkg_check -f -I` ends with 0 and changes 95 paths: among them it removes the entries of 14 packages, `quirks`, `xz`, `zstd`, `nss`, and `ffmpeg` of them. The check afterwards ends with 0 and still reports 402 lines of checksums that do not match and 1802 of paths that should exist (XR-2). On the state of XK-6, repetition 1: `-n` changes nothing; `-f` removes the one damaged entry, `libupnp`; the check afterwards ends with 0 and reports nothing. Of the 71 paths of that state that are neither old nor new, 2 are the files of that entry, which `-f` removes, 43 are files of `libupnp`, and 26 are files of `libidn`, which had no entry; the outputs of the means of repair name the package of each file (`x-XK-6-1/means*-means-run.*`). No entry of the database names the 69 files, so the check does not look at them (XR-2).
+- **O-51.** A second loss of power during `pkg_check -f -I` leaves a guest that starts, with the database and files as damaged; the second means then ends with 1 (XR-1).
+
+### 15.5 The preview of an installation
+
+- **O-52.** `pkg_add -s -I -x` and `pkg_add -n -I -x` of the user `tester` end with 0 and change no path, `/tmp` included, after the run. Both name the additional packages ("vlc-3.0.24:libebml-1.4.7: ok"). `-s` states the change in disk use ("/dev/sd0h on /usr/local: 77250409 bytes"); `-n` does not. For `vlc` with nine further packages `-s` received 3,815,727 bytes and `-n` 27,855,841; for `firefox-esr` alone 366,063 and 122,020,723 (V-1).
+
+### 15.6 The update with the mount `sync`
+
+- **O-53.** Removed while the files of the middle package are replaced (XS-1). In one repetition of three, and in the trial before them (`x-trial-XS-1-1`), `fsck -p` stops at `/usr/local` with "UNEXPECTED INCONSISTENCY" after "PARTIALLY TRUNCATED INODE I=27723", and the start waits for input. In the other two the guest starts, no file of a package holds other content than the old or the new, and `pkg_check -n -I` finds nothing; the lists of dependencies are between the two states, and so is `ld.so.hints`, which the start writes. A new run ends with 0; 15 temporary files of the interrupted package (`pkg.*`, under `/usr/local/lib/firefox-esr`) stay, and neither means removes them. The file of XK-9 is reconnected to `/var/lost+found` as well (XS-1).
+- **O-54.** Removed after the last package, before the command ends (XS-2). The guest starts in all three, and every list of dependencies holds the lines of the uninterrupted run. `/usr/local/share/fonts/firefox-esr/fonts.scale` is empty in all three, where it has 83 bytes before and after an uninterrupted run. In repetition 2 the links `/usr/local/bin/xfrun4` and `/usr/local/share/xdg-terminals/org.gnome.Vte.App.Gtk3.desktop` have an empty or unreadable target. The packages are listed as installed, `pkg_check -n -I` reports nothing, and a new run, of either means, ends with 0 and leaves all of them as they are. The file of XK-9 is reconnected to `/var/lost+found` in all three (XS-2).
+
+## 16. Second part: differences
+
+| Difference | Reason |
+|---|---|
+| XK-1 was run again after its three repetitions | The comparison of the lists of dependencies with their lines sorted was added after them. The first repetitions had the same outcomes |
+| XR-2 on the state of XK-6 uses repetition 1 | The row names no repetition |
+| The rows XS mount `/tmp` beside the three file systems that the update writes to | A tool can put temporary files there |
+| The rows XS keep the delays of XK-2 and XK-4, although the writing takes longer with the mount | The rows name those points |
+| XR-3 types `fsck -y` with its output sent to the serial port, followed by a line with its status | The rig reads it there |
+| The control runs of `pkg_delete` were made again with `-v` | The amended command of XK-7 |
+| `point.txt` of XR-1 does not quote the end of the output | It holds other bytes |
+
+## 17. Second part: limits
+
+- One point in time for each row. Every other point is not covered; in particular the renaming of the files of a package, a quarter, half, and three quarters of a step.
+- `dbupdate(8)`, an update under the helper, and hardware are not covered. The removal of power is the end of a virtual machine; the write cache of a drive is not modelled.
+- XK-8 shows what three repetitions gave. Whether `sync(8)` returns only when the data are on the disk was not examined.
+- The mount `sync` was examined at two points of one update only, not for removal, installation, or firmware.
+- One set of updates, one set of packages, one firmware package. `ffs` with the mount options of section 14.2 only.
+- No data set was placed beside the system. What a loss of power does to files that no tool was writing was not examined.
+- The damage that a repetition shows depends on what the guest had written to its device at that moment; three repetitions do not give the range.
+
+## 18. Second part: proposed consequences
+
+| No. | For | Proposal |
+|---|---|---|
+| 14 | KOS-ARC-06, section 4.4 | A step that installs is not ended until what it wrote is on the disk: `sync(8)` after each tool and before the result is reported (O-40, O-43) |
+| 15 | KOS-ARC-06, section 10.1 | A `partial-` entry does not show an installation that a loss of power interrupted; the journal is the only sign, and it must itself be on the disk before the tool starts (O-41) |
+| 16 | KOS-ARC-06, section 10.2, items 1 to 4 | The result of `pkg_check(8)` is taken from its output, not from its status. State what follows when the check still fails after the repair (O-42, O-50) |
+| 17 | KOS-ARC-06, section 10.2, item 3 | `pkg_check -f` can remove the entries of packages that the system needs, `quirks` among them, before the tools can install them again (O-50) |
+| 18 | KOS-ARC-06, section 10; KOS-SEC-05, section 6.3 | A loss of power during the replacement of packages can leave a system that the update tools do not repair and that does not start without a person. State what the product offers then: reinstallation, or a copy of the system taken before (O-38, O-42) |
+| 19 | KOS-ARC-06, section 9, "Preview" | The mode `-s` gives the additional packages and the disk use without retrieving whole packages (O-52) |
+| 20 | KOS-ARC-05, section 3.5 | After an interrupted firmware installation the entry of the database can stay damaged, and `fw_update(8)` ends with 0 (O-49) |
+| 21 | KOS-ARC-06, section 4.4 | A mount with the option `sync` during the step does not make an update safe against a loss of power: the guest can still fail to start, and a file or a link can be left empty without any check saying so. If the design uses it, say what it does not give; an update takes about three times as long (O-53, O-54) |
