@@ -7,7 +7,7 @@
 | Date | 2026-12-23 and 2026-12-24 (first part), 2026-12-26 and 2026-12-27 (second part). The clock of the guest reads UTC. |
 | Baseline release | OpenBSD 8.0, amd64. The patch level of each guest is stated in section 3 |
 | Carried out by | The developer role |
-| State | First part. Every row has a result. Reviewed and accepted on 2026-12-26; the decisions are in section 11. The repair after a loss of power is the second part (H-005-02) |
+| State | Complete. Every row has a result. The first part (sections 1 to 11) was reviewed and accepted on 2026-12-26, the second part (sections 12 to 19) on 2026-12-27; the decisions are in the sections 11 and 19. The results of the rows XP-1 to XP-5 are withheld for now (coverage table) |
 | Result | Partly confirmed |
 
 ## 1. Question
@@ -344,6 +344,7 @@ As another user `syspatch -c` and `fw_update -n` end with 1, "need root privileg
 | Dry run without privilege; search index | K-6, K-7, V-1 | |
 | Commands of the performance indicator | M-3 | |
 | Repair of a package operation after a loss of power | XK-1 to XK-9, XS-1, XS-2, XF-1 to XF-3, XR-1 to XR-3 (section 13) | Section 17 |
+| Base patches after a loss of power | XP-1 to XP-5 | The rows XP-1 to XP-5 (a loss of power during `syspatch(8)`) are run. Their results are withheld for now ([KOS-OPS-05](../../docs/src/operations/maintenance-support.md), section 5.6) |
 
 ## 11. Decisions
 
@@ -527,3 +528,19 @@ The evidence of a repetition is in `evidence/x-ROW-N/`: `point.txt`, `state.txt`
 | 19 | KOS-ARC-06, section 9, "Preview" | The mode `-s` gives the additional packages and the disk use without retrieving whole packages (O-52) |
 | 20 | KOS-ARC-05, section 3.5 | After an interrupted firmware installation the entry of the database can stay damaged, and `fw_update(8)` ends with 0 (O-49) |
 | 21 | KOS-ARC-06, section 4.4 | A mount with the option `sync` during the step does not make an update safe against a loss of power: the guest can still fail to start, and a file or a link can be left empty without any check saying so. If the design uses it, say what it does not give; an update takes about three times as long (O-53, O-54) |
+
+## 19. Second part: decisions
+
+Decided by the architecture role and approved by the project owner with version 0.16.0 of the project (`CHANGELOG.md`). The numbers are those of section 18. ADR-0032 stays Proposed; gate G1 decides it.
+
+| Consequence | Decision |
+|---|---|
+| The rows as a whole | KOS-ARC-06, section 10.5, has what a loss of power left at each point. KOS-SEC-04, sections 6.5 and 6.6, and KOS-SEC-05, section 6.4, record what does not hold. The header of ADR-0032 records the result |
+| 14 (`sync(8)` after each tool) | KOS-ARC-06, section 4.4, note 7: taken as proposed, for every tool of the installation |
+| 15 (the journal is the only sign) | KOS-ARC-06, section 10.1: taken as proposed |
+| 16 (`pkg_check(8)` by its output) | KOS-ARC-06, section 10.2, item 1: taken as proposed. What follows when the check still fails after the repair is part of the open question of section 10.5 |
+| 17 (`pkg_check -f` removes entries) | KOS-ARC-06, section 10.2, item 3, records it. Whether the repair keeps this step is part of the open question |
+| 18 (a system that the tools do not repair) | Not decided with this version. KOS-ARC-06, section 10.5 and section 11, limitations 1 and 11, state it, and `ROADMAP.md` says when it is decided |
+| 19 (the preview) | KOS-ARC-06, section 9: taken as proposed |
+| 20 (the entry of the firmware) | KOS-ARC-05, section 3.5: recorded |
+| 21 (the mount with the option `sync`) | Not decided with this version; part of the open question. KOS-ARC-06, section 10.5, records what the rows showed |

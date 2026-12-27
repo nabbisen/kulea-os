@@ -3,9 +3,9 @@
 | Field | Value |
 |---|---|
 | Document ID | KOS-SEC-05 |
-| Version | 1.0.3 |
+| Version | 1.0.4 |
 | Status | Approved by the project owner on 2026-12-08 |
-| Date | 2026-12-26 |
+| Date | 2026-12-27 |
 
 ## 1. Purpose
 
@@ -233,11 +233,11 @@ VT-032 established the procedure that ends a guest at a chosen step and starts i
 ### 6.3 Procedure
 
 1. **Injection points.** The step boundaries of a workflow are the transitions of its table in KOS-SEC-04, section 6, that change persistent state. Each boundary yields two points: before the transition has started, and after it has completed. A step that one tool of the baseline release performs yields three further points, at one quarter, one half, and three quarters of the duration that the step had in an uninterrupted run.
-2. **Preparation.** The guest starts from a recorded disk image. The reference data set of KOS-REQ-05, section 3.4, is in the home directory and is written to storage before the workflow starts.
+2. **Preparation.** The guest starts from a recorded disk image. The test home directory of KOS-REQ-05, section 3.4, is in place and is written to storage before the workflow starts.
 3. **Injection.** The workflow runs to the injection point, and the guest is ended without shutdown. Each run has one injection. A separate series injects a second loss of power during the recovery.
 4. **Restart.** The guest is started again with the same disk image.
 5. **Recovery.** The harness performs the recovery procedure that the user guide documents for the workflow, and nothing else. A step that the documentation does not contain is a failure of the test.
-6. **Evaluation.** The run passes when the system starts, the consistency check of the workflow passes, the reference data set is unchanged outside the stated target of the workflow, the interrupted operation is not reported as completed, and the state is either the state that preceded the workflow or the state that the recovery procedure specifies.
+6. **Evaluation.** The run passes when the system starts, the consistency check of the workflow passes, the test home directory is unchanged outside the stated target of the workflow, the interrupted operation is not reported as completed, and the state is either the state that preceded the workflow or the state that the recovery procedure specifies.
 
 ### 6.4 Workflows
 
@@ -246,8 +246,8 @@ VT-032 established the procedure that ends a guest at a chosen step and starts i
 | WF-01 Installation | Every state from the summary to the release of the disk, and the phases of the installation script | A new installation from the media | Before the confirmation, the image of every disk is unchanged. Afterward, the new installation completes and passes its read-back. A disk that was not selected is unchanged in every run. | VT-006, BL-057 |
 | WF-02 Disk passphrase change | The change of the passphrase | A start with the previous or with the new passphrase | The volume opens with exactly one of the two, and the system starts. | VT-005, with the extension that KOS-SEC-04, section 6.3, proposes |
 | WF-03 Boot and recovery | Every stage of a start, including the first start after installation and after an upgrade | A restart | The system reaches the sign-in screen, and the work scheduled for the first start is complete. | VT-006 |
-| WF-04 Package installation and removal | The journal records, the run of the tool, the signer check | The repair that the software view offers | The consistency check of [KOS-ARC-06](../architecture/packages-updates.md), section 10.2 | Second part of VT-007 |
-| WF-05 Routine update | Every step from base patches to firmware | The repair and a new run | The same check. Every approved item is installed after the new run. | Second part of VT-007 |
+| WF-04 Package installation and removal | The journal records, the run of the tool, the signer check | The repair that the software view offers | The consistency check of [KOS-ARC-06](../architecture/packages-updates.md), section 10.2 | VT-007, second part: the run does not pass for an installation. After a loss of power during one, the repair and a new run did not complete the installation, and files stayed that were neither the old nor the new ones and that the check does not see (rows XK-6 and XR-2). After one during a removal a new run completed it, with two generated files that differ (row XK-7). The points at a quarter, a half, and three quarters of a step were not run, and no test home directory was in place |
+| WF-05 Routine update | Every step from base patches to firmware | The repair and a new run | The same check. Every approved item is installed after the new run. | VT-007, second part: the run does not pass for the package steps and the firmware step. It passes where the tool had replaced nothing yet, and after `sync(8)` (rows XK-1 to XK-9, XF-1 to XF-3, XR-3). The rows of VT-007 on a loss of power during `syspatch(8)` are run; their results are withheld for now ([KOS-OPS-05](../operations/maintenance-support.md), section 5.6). The same limits as for WF-04 |
 | WF-06 Release upgrade | The steps U2 to U9, without and with disk encryption | KOS-ARC-06, section 5.6 | The running release is the target release, and the check of step U9 passes. | VT-006, VT-008 |
 | WF-07 Trust anchor management | The package operation that replaces the key files, within the runs of WF-05 and WF-06 | The recovery of that workflow | The key files are those of KOS-SEC-06, section 3.1, for the series, and an altered artifact is rejected. | VT-009 |
 | WF-08 Privileged operation request | An authentication in progress, and one operation of each class in execution | A restart | No authorization period is active, no pending request was performed, and the next class B request requires authentication. | VT-012, for a restart while a request waits for its password and for a restart during an active period. Not yet run: a restart while a password is checked, and during an operation in execution (record of VT-012, section 9) |

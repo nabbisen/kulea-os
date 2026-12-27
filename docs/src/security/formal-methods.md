@@ -3,9 +3,9 @@
 | Field | Value |
 |---|---|
 | Document ID | KOS-SEC-04 |
-| Version | 1.0.1 |
+| Version | 1.0.2 |
 | Status | Approved by the project owner on 2026-12-08 |
-| Date | 2026-12-26 |
+| Date | 2026-12-27 |
 
 ## 1. Purpose
 
@@ -510,8 +510,8 @@ The following facts of the baseline release shape the workflow.
 
 - A1. `pkg_add(1)` verifies the signature of a package before it decompresses and unpacks it, and rejects unsigned packages by default ([S-MAN-PKG-ADD]).
 - A2. `pkg_delete(1)` does not delete a package that other installed packages require ([S-MAN-PKG-DELETE]).
-- A3. After an interruption, `pkg_check(8)` leaves a package database that passes its own checks ([S-MAN-PKG-CHECK]).
-- A4. An interruption leaves each package of the running operation absent, installed, or recorded as partial. The states and the result of the repair for each are established by fault injection, by the second part of VT-007.
+- A3. After an interruption, `pkg_check(8)` leaves a package database that passes its own checks ([S-MAN-PKG-CHECK]). VT-007 shows that this does not hold in general: on the state that a loss of power during an update had left, the database did not pass the check after the repair. On the state after an interrupted installation it did (record of VT-007, row XR-2).
+- A4. An interruption leaves each package of the running operation absent, installed, or recorded as partial. VT-007 shows that this does not hold after a loss of power: packages stayed listed as installed with files that were neither the old nor the new ones, and none was recorded as partial (record of VT-007, rows XK-4 to XK-7). Under `PowerLoss` the model therefore does not describe the system, and the recovery guarantee of this workflow is not established (KOS-ARC-06, section 10.5).
 
 ### 6.6 WF-05 Routine update
 
@@ -602,7 +602,7 @@ The following facts of the baseline release shape the workflow.
 **Model configuration and assumptions.** The minimum configuration has two base patches, one official package with one dependency, one kulea package, one firmware item, a verification failure, a tool failure, and a consistency failure in each step, a running relink, two runs, and at most two `PowerLoss` transitions.
 
 - A1. Each tool verifies its artifacts before it installs them (KOS-ARC-06, section 3.1).
-- A2. An interruption of a step leaves each item of that step not installed, installed, or partial. The states that `syspatch(8)`, `pkg_add(1)`, and `fw_update(8)` leave after loss of power are established by fault injection, by the second part of VT-007.
+- A2. An interruption of a step leaves each item of that step not installed, installed, or partial. VT-007 shows that this does not hold for `pkg_add(1)` and `fw_update(8)` after a loss of power, except where the tool had replaced nothing yet and after `sync(8)` (record of VT-007, rows XK-1 to XK-9 and XF-1 to XF-3). The rows of VT-007 on a loss of power during `syspatch(8)` are run; their results are withheld for now ([KOS-OPS-05](../operations/maintenance-support.md), section 5.6). Under `PowerLoss` the model therefore does not describe the system, and the recovery guarantee of this workflow is not established (KOS-ARC-06, section 10.5).
 - A3. Each tool installs only what is missing, so that a repeated step converges ([S-MAN-SYSPATCH], [S-MAN-PKG-ADD], [S-MAN-FW-UPDATE]). VT-007 shows it for each of the four tools: a second run installs nothing, and a run after the cause of a failure is removed installs the rest (record of VT-007, rows P-2, P-3, B-2, B-3, K-2, K-3, and F-2).
 - A4. The check modes of the tools install nothing, so that no item changes its state by a check. VT-007 shows that `syspatch -c`, the dry run of `pkg_add(1)`, and `fw_update -n` change no path, and that `dbupdate -n` creates the directory `/var/dbupdate` and a file in it (record of VT-007, row M-2).
 

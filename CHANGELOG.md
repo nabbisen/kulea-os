@@ -8,6 +8,21 @@ The versions 0.2.0 to 0.8.0 were published under the numbers 1.0.0 to 1.0.6 of t
 
 ## Versions
 
+### 0.16.0 (2026-12-27)
+
+Changes after the second part of validation task VT-007, which removed the power at fixed points of an update, an installation, and a removal of packages and of an installation of firmware, and then applied the repair that the design names (`validation/vt-007/record.md`, sections 12 to 19). They are made under RFC 005 with the approval of the project owner. No requirement and no decision is changed. ADR-0032 stays Proposed: gate G1 decides it.
+
+The result in one sentence: where the tool had replaced nothing yet, and after `sync(8)`, a new run completes the step; at the other points neither a new run nor the repair restored the packages, and while packages were replaced the system did not start without a person. For this case the design does not meet NFR-REL-004 and FR-SWM-006. What the product does then is not decided with this version (KOS-ARC-06, section 10.5).
+
+The results of the rows on `syspatch(8)` are withheld for now under KOS-OPS-05, section 5.6.
+
+- KOS-ARC-06 (1.0.3): after which interruptions a step can be repeated (section 4.4, note 4); the helper runs `sync(8)` when a tool has ended (4.4, note 7); the preview in both modes (9); the journal is on the disk before a tool starts, and no package is recorded as partial after a loss of power (10.1); the consistency check is read from its output, and what the repair did not restore (10.2); a new section 10.5 with what a loss of power left at each point, what a mount with the option `sync` changed, and what is open; limitation 1, and a new limitation 11 on a system that does not start (11).
+- KOS-SEC-04 (1.0.2), sections 6.5 and 6.6: the assumptions A3 and A4 of the package workflow and A2 of the routine update do not hold after a loss of power; the recovery guarantee of the two workflows is not established.
+- KOS-SEC-05 (1.0.4): the result of the first runs of WF-04 and WF-05 (section 6.4); a reference to the test data corrected (6.3).
+- KOS-ARC-05 (1.0.4), section 3.5: what an interrupted firmware installation leaves in the package database.
+- ADR-0032: the header records the result of item 8.
+- `ROADMAP.md`: the position of the project, and when the open question is decided.
+
 ### 0.15.0 (2026-12-26)
 
 Changes after the first part of validation task VT-007, which ran the update tools `syspatch(8)`, `dbupdate(8)`, `pkg_add(1)`, and `fw_update(8)` in guests of the test rig as a daemon runs them: their check modes, their installation, and their outcomes under failure (`validation/vt-007/record.md`). They are made under RFC 005 with the approval of the project owner. No requirement and no decision is changed. ADR-0032 stays Proposed: gate G1 decides it. The second part of VT-007, the repair after a loss of power, is open.
