@@ -1,0 +1,4 @@
+--- vte3-0.84.1 -------------------
+/usr/local/share/xdg-terminals/org.gnome.Vte.App.Gtk3.desktop should point to ../applications/org.gnome.Vte.App.Gtk3.desktop but points to  instead
+--- xfce4-appfinder-4.20.0p0 -------------------
+/usr/local/bin/xfrun4 should point to xfce4-appfinder but points to  instead
