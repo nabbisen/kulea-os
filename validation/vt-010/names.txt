@@ -1,0 +1,60 @@
+# VT-010, H-005-04, design item 1: the names of the working set, and of the
+# candidates of row C-2. The working set is a means of the measurement and no
+# decision. Fields, separated by "|": the set, the package name in the
+# package directory of the release, and the line that names it.
+#
+# Sets: P profile; I-ibus and I-fcitx the two candidates of the input method,
+# between which no document and no earlier task decides; A applications; L the
+# Japanese language packs of the applications of A; K what the kulea test
+# packages need from the release; C-FUNCTION-N the N-th candidate of an open
+# function of ADR-0030, section 4 (row C-2, computation only).
+P|xfce-4.20.0p0|KOS-ARC-04 3.2, lines "Window manager" to "Terminal, text editor, image viewer": meta-package
+P|xfce4-power-manager-4.20.1|KOS-ARC-04 3.2, line "Battery indicator, display brightness, display power management"
+P|xfce4-xkb-0.9.0p0|KOS-ARC-04 3.2, line "Keyboard layout indicator"
+P|noto-cjk-20240730p0|KOS-ARC-04 3.2, line "Fonts"; ADR-0025 6, rule 7
+P|orca-50.2|KOS-ARC-04 3.2, line "Screen reader, speech service, synthesizer"; ADR-0024 6, rule 3
+P|speech-dispatcher-0.12.1p0|the same line: the speech service
+P|espeak-1.52.0|the same line: the synthesizer (ADR-0024 1, fact 5)
+P|toad-1.15|KOS-ARC-04 3.2, line "Automatic mounting of removable storage"; ADR-0031 6, rule 1
+P|xfce4-screenshooter-1.11.3|KOS-ARC-04 3.2, line "Default applications outside the meta-package"; ADR-0030 6, rule 6. The meta-package xfce does not hold it
+I-ibus|ibus-1.5.34|KOS-ARC-04 3.2, line "Input method framework and engine"; ADR-0025 1, the candidate IBus; installed by VT-017
+I-ibus|ibus-gtk4-1.5.34|the toolkit module of IBus; installed by VT-017
+I-ibus|ibus-anthy-1.5.17|the engine; installed by VT-017
+I-fcitx|fcitx-5.1.11p1|the same line; ADR-0025 1, the candidate fcitx5; installed by VT-017
+I-fcitx|fcitx-gtk-5.1.3p1|the toolkit module of fcitx5; installed by VT-017
+I-fcitx|fcitx-anthy-5.1.5p1|the engine; installed by VT-017
+A|firefox-esr-153.4.0|H-005-04 5, design item 1; ADR-0030 6, rule 4
+A|thunderbird-153.4.0|H-005-04 5, design item 1
+A|libreoffice-26.8.0.3v0|H-005-04 5, design item 1: first candidate, office suite
+A|atril-1.28.6|the same: first candidate, PDF viewer
+A|mpv-0.41.0p1|the same: first candidate, audio and video player
+A|xarchiver-0.5.4.23p0|the same: first candidate, archive manager
+A|galculator-2.1.4p9|the same: first candidate, calculator
+L|firefox-esr-i18n-ja-153.4.0|H-005-04 5, design item 1; ADR-0025 6, rule 8
+L|thunderbird-i18n-ja-153.4.0|the same
+L|libreoffice-i18n-ja-26.8.0.3v0|the same
+K|py3-atspi-2.58.2|run dependency of kulea-test-daemon (record of VT-009)
+K|json-c-0.19|run dependency of kulea-test-daemon (record of VT-009)
+C-office-1|libreoffice-26.8.0.3v0|ADR-0030 4, office suite
+C-office-2|abiword-3.0.9pre20260702|the same: the pair abiword with gnumeric
+C-office-2|gnumeric-1.12.62|the same
+C-office-3|calligra-26.08.1p0|the same
+C-pdf-1|atril-1.28.6|ADR-0030 4, PDF viewer
+C-pdf-2|papers-50.3|the same
+C-pdf-3|mupdf-1.28.5|the same
+C-pdf-4|zathura-0.5.14|the same
+C-pdf-5|xpdf-4.06v0|the same
+C-pdf-4p|zathura-0.5.14|zathura shows a PDF only with a plugin package: with the poppler plugin
+C-pdf-4p|zathura-pdf-poppler-0.3.4|the same
+C-pdf-4m|zathura-0.5.14|the same: with the mupdf plugin
+C-pdf-4m|zathura-pdf-mupdf-0.4.6|the same
+C-media-1|mpv-0.41.0p1|ADR-0030 4, audio and video player
+C-media-2|vlc-3.0.24|the same
+C-media-3|parole-4.20.0|the same
+C-archive-1|xarchiver-0.5.4.23p0|ADR-0030 4, archive manager
+C-archive-2|engrampa-1.28.3p0|the same
+C-archive-3|file-roller-44.7p0|the same
+C-calc-1|galculator-2.1.4p9|ADR-0030 4, calculator
+C-calc-2|gnome-calculator-50.0p0|the same
+C-calc-3|mate-calc-1.28.0|the same
+C-calc-4|kcalc-26.08.1|the same

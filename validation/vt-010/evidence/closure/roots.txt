@@ -1,0 +1,43 @@
+abiword-3.0.9pre20260702|editors/abiword
+atril-1.28.6|x11/mate/atril
+calligra-26.08.1p0|editors/calligra
+engrampa-1.28.3p0|x11/mate/engrampa
+espeak-1.52.0|audio/espeak
+fcitx-5.1.11p1|inputmethods/fcitx
+fcitx-anthy-5.1.5p1|inputmethods/fcitx-anthy
+fcitx-gtk-5.1.3p1|inputmethods/fcitx-gtk
+file-roller-44.7p0|x11/gnome/file-roller x11/gnome/file-roller,-main
+firefox-esr-153.4.0|www/firefox-esr
+firefox-esr-i18n-ja-153.4.0|www/firefox-esr-i18n/ja
+galculator-2.1.4p9|math/galculator
+gnome-calculator-50.0p0|x11/gnome/calculator
+gnumeric-1.12.62|math/gnumeric
+ibus-1.5.34|inputmethods/ibus inputmethods/ibus,-main
+ibus-anthy-1.5.17|inputmethods/ibus-anthy
+ibus-gtk4-1.5.34|inputmethods/ibus,-gtk4
+json-c-0.19|devel/json-c
+kcalc-26.08.1|x11/kde-applications/kcalc
+libreoffice-26.8.0.3v0|editors/libreoffice editors/libreoffice,-main
+libreoffice-i18n-ja-26.8.0.3v0|editors/libreoffice,-i18n-ja
+mate-calc-1.28.0|x11/mate/calc
+mpv-0.41.0p1|multimedia/mpv
+mupdf-1.28.5|textproc/mupdf
+noto-cjk-20240730p0|fonts/noto/cjk
+orca-50.2|x11/gnome/orca
+papers-50.3|x11/gnome/papers x11/gnome/papers,-main
+parole-4.20.0|x11/xfce4/parole
+py3-atspi-2.58.2|x11/gnome/py-atspi
+speech-dispatcher-0.12.1p0|audio/speech-dispatcher
+thunderbird-153.4.0|mail/mozilla-thunderbird
+thunderbird-i18n-ja-153.4.0|mail/thunderbird-i18n/ja
+toad-1.15|sysutils/toad
+vlc-3.0.24|x11/vlc x11/vlc, x11/vlc,-main
+xarchiver-0.5.4.23p0|x11/xarchiver
+xfce-4.20.0p0|meta/xfce meta/xfce,-main
+xfce4-power-manager-4.20.1|x11/xfce4/xfce4-power-manager
+xfce4-screenshooter-1.11.3|x11/xfce4/xfce4-screenshooter
+xfce4-xkb-0.9.0p0|x11/xfce4/xfce4-xkb
+xpdf-4.06v0|textproc/xpdf
+zathura-0.5.14|textproc/zathura/core
+zathura-pdf-mupdf-0.4.6|textproc/zathura/plugins/mupdf
+zathura-pdf-poppler-0.3.4|textproc/zathura/plugins/poppler

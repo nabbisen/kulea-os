@@ -1,0 +1,260 @@
+#!/usr/bin/env python3
+"""VT-010, rows C-1 to C-3 (H-005-04): the sets of packages, their number and
+their size.
+
+usage: python3 -I -B validation/vt-010/30-closure.py RUNDIR
+
+RUNDIR is the run of job-closure.sh, which holds o/edges.txt (the run and
+library dependencies of the closure of all names, from the official package
+sqlports) and o/roots.txt (the names that the database knows). The names and
+their sets are in names.txt.
+
+A size is that of the package file as index.txt of the package directory of
+the release states it (not signed). Where the local copy holds an updated
+package of a name (packages-stable), the file that the medium holds is that
+one, and its size is that of the file. The dependencies are those of the
+release for every name.
+
+Written below evidence/closure/:
+  c1.tsv    the working set: each package, its size in index.txt, the file
+            that the medium holds and its size, and the sets that need it
+  c2.tsv    for each candidate of each open function: the packages that it
+            adds to the closure of P with firefox-esr and thunderbird
+  sums.txt  the sums of the rows C-1 and C-3
+  edges.txt, roots.txt, types.txt, tools.txt   the files of the run
+The list of the package files of the medium is written to the state of the
+task in the work area (medium-ibus.txt, medium-fcitx.txt, medium-both.txt).
+"""
+
+import itertools
+import os
+import re
+import shutil
+import sys
+
+sys.dont_write_bytecode = True
+HERE = os.path.dirname(os.path.abspath(__file__))
+sys.path.insert(0, HERE)
+import common  # noqa: E402
+import rig  # noqa: E402
+
+MIB = 1048576
+LIMIT_MIB = 7000                        # NFR-PRF-003
+MIRROR = os.path.join(rig.WORK, "mirror/pub/OpenBSD/8.0")
+STABLE = os.path.join(MIRROR, "packages-stable/amd64")
+STABLE_INDEX = os.path.join(rig.WORK, "vt-007/lists/stable.index.txt")
+KULEA = os.path.join(rig.WORK, "served/vt-009/test/8.0/amd64")
+KULEA_FILES = ["kulea-test-daemon-0.1.0.tgz", "kulea-test-same-0.1.0.tgz",
+               "kulea-test-config-80.0.0.tgz"]
+SETS = ["base80.tgz", "comp80.tgz", "game80.tgz", "man80.tgz", "xbase80.tgz", "xfont80.tgz",
+        "xserv80.tgz", "xshare80.tgz", "bsd", "bsd.mp", "bsd.rd"]
+QUIRKS = "quirks-7.227"                 # pkg_add installs it with every request
+OPEN = ["office", "pdf", "media", "archive", "calc"]
+
+
+def index_sizes(path):
+    sizes = {}
+    with open(path, encoding="utf-8") as f:
+        for line in f:
+            fields = line.split()
+            if len(fields) > 5 and fields[-1].endswith(".tgz"):
+                sizes[fields[-1][:-4]] = int(fields[4])
+    return sizes
+
+
+def split(name):
+    """A package name as (stem, version, flavor)."""
+    m = re.match(r"^(.*)-(\d[^-]*)((?:-[^\d-][^-]*)*)$", name)
+    return m.groups() if m else (name, "", "")
+
+
+def read_names():
+    sets, lines = {}, {}
+    with open(os.path.join(HERE, "names.txt"), encoding="utf-8") as f:
+        for line in f:
+            if line.startswith("#") or not line.strip():
+                continue
+            kind, name, where = line.rstrip("\n").split("|")
+            sets.setdefault(kind, []).append(name)
+            lines.setdefault(name, []).append((kind, where))
+    return sets, lines
+
+
+def main():
+    if len(sys.argv) != 2:
+        rig.fail("usage: 30-closure.py RUNDIR")
+    run = sys.argv[1]
+    sets, _ = read_names()
+    release = index_sizes(common.INDEX)
+
+    needs = {}
+    with open(os.path.join(run, "o", "edges.txt"), encoding="utf-8") as f:
+        for line in f:
+            a, b = line.split("|")[:2]
+            needs.setdefault(a, set()).add(b)
+    with open(os.path.join(run, "o", "roots.txt"), encoding="utf-8") as f:
+        unknown = [line.split("|")[0] for line in f if not line.rstrip("\n").split("|")[1]]
+    if unknown:
+        rig.fail(f"names that the database does not know: {unknown}")
+
+    def closure(names):
+        seen, todo = set(), list(names)
+        while todo:
+            name = todo.pop()
+            if name not in seen:
+                seen.add(name)
+                todo.extend(needs.get(name, ()))
+        return seen
+
+    held = {}
+    for entry in sorted(os.listdir(STABLE)):
+        if entry.endswith(".tgz"):
+            stem, _, flavor = split(entry[:-4])
+            held[(stem, flavor)] = (entry[:-4], os.path.getsize(os.path.join(STABLE, entry)))
+
+    def medium(name):
+        stem, _, flavor = split(name)
+        if (stem, flavor) in held:
+            return held[(stem, flavor)]
+        return name, release[name]
+
+    def size(names):
+        return sum(release[n] for n in names)
+
+    def held_size(names):
+        return sum(medium(n)[1] for n in names)
+
+    def line(label, names):
+        return (f"{label}\t{len(names)}\t{size(names)}\t{size(names) / MIB:.1f}\t"
+                f"{held_size(names)}\t{held_size(names) / MIB:.1f}")
+
+    kulea = sum(os.path.getsize(os.path.join(KULEA, n)) for n in KULEA_FILES)
+    head = "set\tpackages\tbytes by index.txt\tMiB\tbytes as the medium holds them\tMiB"
+    out = ["VT-010, rows C-1 and C-3. Every sum is of the working set of names.txt or of a",
+           "part of it; no sum is the size of a default application set. P: profile; A:",
+           "applications; L: their Japanese language packs; K: what the kulea test packages",
+           f"need from the release. Every closure holds {QUIRKS}. 1 MiB is {MIB} bytes.",
+           "", "Row C-1", head]
+
+    variants = {"ibus": sets["I-ibus"], "fcitx": sets["I-fcitx"],
+                "both": sets["I-ibus"] + sets["I-fcitx"]}
+    applications = sets["A"] + sets["L"]
+    for label, im in [("no input method", [])] + list(variants.items()):
+        p = closure(sets["P"] + im + [QUIRKS])
+        pa = closure(sets["P"] + im + applications + [QUIRKS])
+        working = closure(sets["P"] + im + applications + sets["K"] + [QUIRKS])
+        named = set(sets["P"] + im + applications) | {QUIRKS}
+        out += [line(f"P ({label})", p), line(f"P with A and L ({label})", pa),
+                line(f"of P with A and L, not named ({label})", pa - named),
+                line(f"P, A, L, and what K needs ({label})", working)]
+    out += [f"the three kulea test packages of K, to be added for the working set\t3\t\t\t{kulea}\t{kulea / MIB:.3f}",
+            line("A without the language packs, added to P (ibus)",
+                 closure(sets["P"] + sets["I-ibus"] + sets["A"] + [QUIRKS])
+                 - closure(sets["P"] + sets["I-ibus"] + [QUIRKS])),
+            line("the language packs L, added to P with A (ibus)",
+                 closure(sets["P"] + sets["I-ibus"] + applications + [QUIRKS])
+                 - closure(sets["P"] + sets["I-ibus"] + sets["A"] + [QUIRKS]))]
+
+    # Row C-2: what each candidate adds to P with the browser and the email
+    # client, without language packs
+    browser_mail = [n for n in sets["A"] if split(n)[0] in ("firefox-esr", "thunderbird")]
+    candidates = sorted(k for k in sets if k.startswith("C-"))
+    bases = {v: closure(sets["P"] + im + browser_mail + [QUIRKS]) for v, im in variants.items()}
+    rows = ["VT-010, row C-2: the packages that each candidate adds to the closure of P with",
+            "firefox-esr and thunderbird, by computation. No language pack is counted.",
+            "", "function\tcandidate\tpackages added (ibus)\tbytes by index.txt\tMiB\t"
+            "packages added (fcitx)\tMiB\tpackages added by name"]
+    for key in candidates:
+        function = key.split("-")[1]
+        added = closure(list(bases["ibus"]) + sets[key]) - bases["ibus"]
+        other = closure(list(bases["fcitx"]) + sets[key]) - bases["fcitx"]
+        rows.append(f"{function}\t{' with '.join(sets[key])}\t{len(added)}\t{size(added)}\t"
+                    f"{size(added) / MIB:.1f}\t{len(other)}\t{size(other) / MIB:.1f}\t"
+                    f"{' '.join(sorted(added))}")
+
+    # Row C-3: the smallest and the largest set that the candidates give, and
+    # the file sets of the release
+    files = sum(os.path.getsize(os.path.join(MIRROR, "amd64", n)) for n in SETS)
+    # zathura without a plugin shows no PDF: it is not counted as a candidate
+    by_function = [[k for k in candidates if k.split("-")[1] == f and k != "C-pdf-4"]
+                   for f in OPEN]
+    totals = []
+    for choice in itertools.product(*by_function):
+        names = sets["P"] + sets["I-ibus"] + browser_mail + [QUIRKS] + sets["K"]
+        names += [n for k in choice for n in sets[k]]
+        packs = [n for n in sets["L"] if split(n)[0].split("-i18n")[0]
+                 in {split(x)[0] for x in names}]
+        total = closure(names + packs)
+        totals.append((held_size(total) + kulea, len(total) + 3, choice))
+    totals.sort()
+    out += ["", "Row C-3 (input method: ibus; fcitx and both are given by row C-1)", "",
+            "file sets of the release in the local copy",
+            "file\tbytes"]
+    out += [f"{n}\t{os.path.getsize(os.path.join(MIRROR, 'amd64', n))}" for n in SETS]
+    out += [f"all\t{files}\t({files / MIB:.1f} MiB)", "",
+            "case\tpackages\tpackage bytes\tMiB\tfile sets MiB\tremains of 7,000 MiB\t"
+            "candidates"]
+    work = closure(sets["P"] + sets["I-ibus"] + applications + sets["K"] + [QUIRKS])
+    cases = [("the working set", (held_size(work) + kulea, len(work) + 3, ())),
+             ("smallest candidates", totals[0]), ("largest candidates", totals[-1])]
+    for label, (bytes_, count, choice) in cases:
+        rest = LIMIT_MIB * MIB - files - bytes_
+        chosen = " ".join(n for k in choice for n in sets[k]) or "the set A of names.txt"
+        out.append(f"{label}\t{count}\t{bytes_}\t{bytes_ / MIB:.1f}\t{files / MIB:.1f}\t"
+                   f"{rest / MIB:.1f}\t{chosen}")
+    out.append(f"combinations computed: {len(totals)}; zathura is counted with a plugin only")
+
+    # the updated packages: those that the medium holds, and those that the
+    # listing of the directory offers and the local copy does not hold
+    everything = closure(sets["P"] + variants["both"] + applications + sets["K"] + [QUIRKS])
+    newer = {}
+    with open(STABLE_INDEX, encoding="utf-8") as f:
+        for text in f:
+            fields = text.split()
+            if fields and fields[-1].endswith(".tgz"):
+                stem, _, flavor = split(fields[-1][:-4])
+                newer.setdefault((stem, flavor), []).append(fields[-1][:-4])
+    out += ["", "Updated packages of names of the closure (both input methods)",
+            "release name\tupdated package that the medium holds"]
+    out += [f"{n}\t{medium(n)[0]}" for n in sorted(everything) if medium(n)[0] != n]
+    out += ["", "Names with an updated package in the listing of packages-stable that the",
+            "local copy does not hold (the package of the release is taken)",
+            "release name\tupdated packages listed"]
+    for n in sorted(everything):
+        stem, _, flavor = split(n)
+        if (stem, flavor) in newer and (stem, flavor) not in held:
+            out.append(f"{n}\t{' '.join(sorted(newer[(stem, flavor)]))}")
+
+    directory = os.path.join(HERE, "evidence", "closure")
+    os.makedirs(directory, exist_ok=True)
+    for name in ("edges.txt", "roots.txt", "types.txt", "tools.txt"):   # as the guest wrote them
+        shutil.copyfile(os.path.join(run, "o", name), os.path.join(directory, name))
+    with open(os.path.join(directory, "sums.txt"), "w", encoding="utf-8") as f:
+        f.write("\n".join(out) + "\n")
+    with open(os.path.join(directory, "c2.tsv"), "w", encoding="utf-8") as f:
+        f.write("\n".join(rows) + "\n")
+
+    part = {"P": closure(sets["P"] + [QUIRKS]), "I-ibus": closure(sets["I-ibus"]),
+            "I-fcitx": closure(sets["I-fcitx"]), "A": closure(sets["A"]),
+            "L": closure(sets["L"]), "K": closure(sets["K"])}
+    table = ["VT-010, row C-1: the closure of the working set, with both candidates of the",
+             "input method. \"needed by\" names each part whose closure holds the package.", "",
+             "release name\tbytes by index.txt\tfile on the medium\tbytes\tneeded by"]
+    for n in sorted(everything):
+        of = " ".join(k for k, v in part.items() if n in v)
+        table.append(f"{n}\t{release[n]}\t{medium(n)[0]}\t{medium(n)[1]}\t{of}")
+    with open(os.path.join(directory, "c1.tsv"), "w", encoding="utf-8") as f:
+        f.write("\n".join(table) + "\n")
+
+    os.makedirs(common.WORK, mode=0o700, exist_ok=True)
+    for label, im in variants.items():
+        chosen = closure(sets["P"] + im + applications + sets["K"] + [QUIRKS])
+        with open(os.path.join(common.WORK, f"medium-{label}.txt"), "w", encoding="ascii") as f:
+            for n in sorted(chosen):
+                where = "packages-stable" if medium(n)[0] != n else "packages"
+                f.write(f"{where}/{medium(n)[0]}.tgz\n")
+    print("\n".join(out))
+
+
+if __name__ == "__main__":
+    main()

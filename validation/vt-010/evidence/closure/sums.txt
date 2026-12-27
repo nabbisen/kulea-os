@@ -1,0 +1,87 @@
+VT-010, rows C-1 and C-3. Every sum is of the working set of names.txt or of a
+part of it; no sum is the size of a default application set. P: profile; A:
+applications; L: their Japanese language packs; K: what the kulea test packages
+need from the release. Every closure holds quirks-7.227. 1 MiB is 1048576 bytes.
+
+Row C-1
+set	packages	bytes by index.txt	MiB	bytes as the medium holds them	MiB
+P (no input method)	261	667867039	636.9	668626941	637.7
+P with A and L (no input method)	322	1392547759	1328.0	1393037750	1328.5
+of P with A and L, not named (no input method)	302	785146394	748.8	785907377	749.5
+P, A, L, and what K needs (no input method)	322	1392547759	1328.0	1393037750	1328.5
+P (ibus)	265	690002435	658.0	690762337	658.8
+P with A and L (ibus)	326	1414683155	1349.1	1415173146	1349.6
+of P with A and L, not named (ibus)	303	792678649	756.0	793439632	756.7
+P, A, L, and what K needs (ibus)	326	1414683155	1349.1	1415173146	1349.6
+P (fcitx)	270	694096241	661.9	694856143	662.7
+P with A and L (fcitx)	329	1415266223	1349.7	1415756214	1350.2
+of P with A and L, not named (fcitx)	306	797142619	760.2	797903602	760.9
+P, A, L, and what K needs (fcitx)	329	1415266223	1349.7	1415756214	1350.2
+P (both)	273	708699382	675.9	709459284	676.6
+P with A and L (both)	332	1429869364	1363.6	1430359355	1364.1
+of P with A and L, not named (both)	306	797142619	760.2	797903602	760.9
+P, A, L, and what K needs (both)	332	1429869364	1363.6	1430359355	1364.1
+the three kulea test packages of K, to be added for the working set	3			5012187	4.780
+A without the language packs, added to P (ibus)	58	717492516	684.3	717222605	684.0
+the language packs L, added to P with A (ibus)	3	7188204	6.9	7188204	6.9
+
+Row C-3 (input method: ibus; fcitx and both are given by row C-1)
+
+file sets of the release in the local copy
+file	bytes
+base80.tgz	556114868
+comp80.tgz	103842427
+game80.tgz	2809404
+man80.tgz	8619287
+xbase80.tgz	48710086
+xfont80.tgz	23575174
+xserv80.tgz	12021505
+xshare80.tgz	4677743
+bsd	33274491
+bsd.mp	33437596
+bsd.rd	4897648
+all	831980229	(793.4 MiB)
+
+case	packages	package bytes	MiB	file sets MiB	remains of 7,000 MiB	candidates
+the working set	329	1420185333	1354.4	793.4	4852.2	the set A of names.txt
+smallest candidates	317	1094401206	1043.7	793.4	5162.9	abiword-3.0.9pre20260702 gnumeric-1.12.62 zathura-0.5.14 zathura-pdf-poppler-0.3.4 parole-4.20.0 xarchiver-0.5.4.23p0 galculator-2.1.4p9
+largest candidates	434	2122736023	2024.4	793.4	4182.2	calligra-26.08.1p0 atril-1.28.6 vlc-3.0.24 engrampa-1.28.3p0 gnome-calculator-50.0p0
+combinations computed: 648; zathura is counted with a plugin only
+
+Updated packages of names of the closure (both input methods)
+release name	updated package that the medium holds
+brotli-1.2.0	brotli-1.2.1
+cups-libs-2.4.19p0	cups-libs-2.4.21
+curl-8.22.0	curl-8.24.0
+firefox-esr-153.4.0	firefox-esr-153.9.0
+fribidi-1.0.17	fribidi-1.0.18
+glib2-2.88.3p1	glib2-2.88.4
+glib2-networking-2.80.1p0	glib2-networking-2.90.1
+harfbuzz-14.5.0	harfbuzz-14.5.1
+jpeg-3.2.0v0	jpeg-3.2.2v0
+libarchive-3.8.9	libarchive-3.8.11
+libgsf-1.14.59	libgsf-1.14.60
+libunbound-1.26.1	libunbound-1.26.3
+nss-3.130	nss-3.130p0
+openjp2-2.5.4	openjp2-2.5.4p0
+polkit-127p0	polkit-128
+python-3.14.7p0	python-3.14.11
+quirks-7.227	quirks-7.228
+xz-5.8.4	xz-5.8.5
+zstd-1.5.7p0	zstd-1.5.7p1
+
+Names with an updated package in the listing of packages-stable that the
+local copy does not hold (the package of the release is taken)
+release name	updated packages listed
+ghostscript-10.08.0	ghostscript-10.08.1
+harfbuzz-icu-14.5.0	harfbuzz-icu-14.5.1
+json-c-0.19	json-c-0.19p0
+libjxl-0.12.0	libjxl-0.13.0
+mariadb-client-12.3.3p2v1	mariadb-client-12.3.4p1v1
+openldap-client-2.6.15v0	openldap-client-2.6.16v0
+orca-50.2	orca-50.3
+p5-Time-TimeDate-2.35	p5-Time-TimeDate-2.37
+postgresql-client-18.6	postgresql-client-18.7
+thunderbird-153.4.0	thunderbird-153.9.0
+webkitgtk41-2.54.0p0	webkitgtk41-2.54.5
+webkitgtk60-2.54.0p0	webkitgtk60-2.54.5
