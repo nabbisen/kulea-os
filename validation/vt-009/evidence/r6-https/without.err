@@ -1,0 +1,3 @@
+https://localhost/repo/8.0/amd64/: ftp: TLS handshake failure: certificate verification failed: unable to get local issuer certificate
+https://localhost/repo/8.0/amd64/: empty
+Can't find kulea-test-daemon

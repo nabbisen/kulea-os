@@ -1,0 +1,2 @@
+useradd: uid 60199 is already in use
+system(/usr/sbin/useradd, -u, 60199, -g, _kuleatest, -L, daemon, -c, kulea test account, -d, /var/empty, -s, /sbin/nologin, --, _kuleatest) failed: exit(1)

@@ -1,0 +1,7 @@
+kuleatest-80-pkg.pub absent
+kuleatest-80-media.pub absent
+kuleatest-81-pkg.pub absent
+kuleatest-81-media.pub absent
+kuleatest-82-pkg.pub absent
+kuleatest-82-media.pub absent
+files in /etc/signify: 36

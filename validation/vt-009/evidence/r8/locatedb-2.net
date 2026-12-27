@@ -1,0 +1,6 @@
+64	GET /vt-009-mark/locatedb-2-begin
+825206	GET /pub/OpenBSD/8.0/packages/amd64/
+11107	GET /pub/OpenBSD/8.0/packages/amd64/quirks-7.227.tgz
+11210425	GET /pub/OpenBSD/8.0/packages/amd64/pkglocatedb-1.5.tgz
+64	GET /vt-009-mark/locatedb-2-end
+sum: 12046866 bytes in 5 connections

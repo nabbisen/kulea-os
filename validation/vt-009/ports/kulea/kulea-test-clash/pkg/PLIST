@@ -1,0 +1,4 @@
+@man man/man1/bzip2.1
+share/examples/kulea-test-clash/
+share/examples/kulea-test-clash/existing
+share/examples/kulea-test-clash/new

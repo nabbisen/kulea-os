@@ -1,0 +1,10 @@
+2026-12-27T16:39:31Z 404 GET /vt-009-mark/update-begin HTTP/1.1
+2026-12-27T16:39:31Z 200 GET /pub/OpenBSD/8.0/packages/amd64/ HTTP/1.1
+2026-12-27T16:39:31Z 200 GET /pub/OpenBSD/8.0/packages/amd64/quirks-7.227.tgz HTTP/1.1
+2026-12-27T16:39:31Z 200 GET /pub/OpenBSD/8.0/packages/amd64/updatedb-0p0.tgz HTTP/1.1
+2026-12-27T16:39:32Z 404 GET /vt-009-mark/update-end HTTP/1.1
+2026-12-27T16:39:58Z 404 GET /vt-009-mark/add-begin HTTP/1.1
+2026-12-27T16:39:58Z 200 GET /pub/OpenBSD/8.0/packages/amd64/ HTTP/1.1
+2026-12-27T16:39:58Z 200 GET /pub/OpenBSD/8.0/packages/amd64/quirks-7.227.tgz HTTP/1.1
+2026-12-27T16:39:58Z 200 GET /pub/OpenBSD/8.0/packages/amd64/xfce4-xkb-0.9.0p0.tgz HTTP/1.1
+2026-12-27T16:39:58Z 404 GET /vt-009-mark/add-end HTTP/1.1

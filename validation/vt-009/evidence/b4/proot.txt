@@ -1,0 +1,14 @@
+loguser: _pbuild
+fetchuser: _pfetch
+builduser: _pbuild
+chroot=/usr/obj/build
+PORTSDIR=/usr/ports
+DISTDIR=/usr/ports/distfiles
+WRKOBJDIR=/usr/ports/pobj
+LOCKDIR=/usr/ports/pobj/locks
+LOGDIR=/usr/ports/logs
+PACKAGE_REPOSITORY=/usr/ports/packages
+PLIST_REPOSITORY=/usr/ports/plist
+BULK_COOKIES_DIR=/usr/ports/bulk
+/sys does not exist
+/usr/share/relink/kernel.tgz does not exist

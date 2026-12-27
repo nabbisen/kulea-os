@@ -1,0 +1,25 @@
+===> Building from scratch kulea-test-config-80.0.0
+===>  Checking files for kulea-test-config-80.0.0
+`/usr/ports/distfiles/kulea-test-config-80.0.0.tar.gz' is up to date.
+>> (SHA256) all files: OK
+===>  Extracting for kulea-test-config-80.0.0
+===>  Patching for kulea-test-config-80.0.0
+===>  Compiler link: clang -> /usr/bin/clang
+===>  Compiler link: clang++ -> /usr/bin/clang++
+===>  Compiler link: cc -> /usr/bin/cc
+===>  Compiler link: c++ -> /usr/bin/c++
+===>  Generating configure for kulea-test-config-80.0.0
+===>  Configuring for kulea-test-config-80.0.0
+===>  Faking installation for kulea-test-config-80.0.0
+/usr/ports/pobj/kulea-test-config-80.0.0/bin/install -d -m 755 /usr/ports/pobj/kulea-test-config-80.0.0/fake-amd64/usr/local/share/examples/kulea-test-config
+/usr/ports/pobj/kulea-test-config-80.0.0/bin/install -c -m 644 /usr/ports/pobj/kulea-test-config-80.0.0/kulea-test-config-80.0.0/*.pub /usr/ports/pobj/kulea-test-config-80.0.0/fake-amd64/usr/local/share/examples/kulea-test-config/
+===>  Building package for kulea-test-config-80.0.0
+Create /usr/ports/packages/amd64/no-arch/kulea-test-config-80.0.0.tgz
+Creating package kulea-test-config-80.0.0
+reading plist...
+checking dependencies
+checksumming
+
+archiving
+Link to /usr/ports/packages/amd64/all/kulea-test-config-80.0.0.tgz
+Link to /usr/ports/packages/amd64/ftp/kulea-test-config-80.0.0.tgz

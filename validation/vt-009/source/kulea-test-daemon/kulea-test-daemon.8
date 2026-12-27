@@ -1,0 +1,23 @@
+.Dd December 28, 2026
+.Dt KULEA-TEST-DAEMON 8
+.Os
+.Sh NAME
+.Nm kulea-test-daemon
+.Nd test daemon of the validation task VT-009
+.Sh SYNOPSIS
+.Nm /usr/local/libexec/kulea/kulea-test-daemon
+.Sh DESCRIPTION
+.Nm
+detaches and waits.
+It does nothing else and reads no file.
+It is test data and never becomes a component of the product.
+.Sh FILES
+.Bl -tag -width Ds
+.It Pa /etc/kulea/test-daemon.conf
+Test configuration file, installed as a sample.
+The program does not read it.
+It holds one line of the form
+.Li message= Ns Ar text .
+.It Pa /usr/local/share/kulea/test-daemon.data
+Test data file.
+.El

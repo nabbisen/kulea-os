@@ -1,0 +1,16 @@
+Paths that differ between the measurements change-a (91550 objects) and change-b (91550 objects): 15
+removed /etc/signify/kuleatest-80-media.pub
+removed /etc/signify/kuleatest-80-pkg.pub
+added   /etc/signify/kuleatest-82-media.pub
+added   /etc/signify/kuleatest-82-pkg.pub
+removed /usr/local/share/examples/kulea-test-config/kuleatest-80-media.pub
+removed /usr/local/share/examples/kulea-test-config/kuleatest-80-pkg.pub
+added   /usr/local/share/examples/kulea-test-config/kuleatest-82-media.pub
+added   /usr/local/share/examples/kulea-test-config/kuleatest-82-pkg.pub
+removed /var/db/pkg/kulea-test-config-80.0.0
+removed /var/db/pkg/kulea-test-config-80.0.0/+CONTENTS
+removed /var/db/pkg/kulea-test-config-80.0.0/+DESC
+added   /var/db/pkg/kulea-test-config-81.0.0
+added   /var/db/pkg/kulea-test-config-81.0.0/+CONTENTS
+added   /var/db/pkg/kulea-test-config-81.0.0/+DESC
+changed /var/log/messages (size, sha256)

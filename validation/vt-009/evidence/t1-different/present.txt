@@ -1,0 +1,4 @@
+/etc/kulea
+/usr/local/libexec/kulea
+/usr/local/share/kulea
+/var/db/pkg/kulea-test-config-80.0.0

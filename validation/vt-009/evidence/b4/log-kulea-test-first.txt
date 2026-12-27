@@ -1,0 +1,55 @@
+>>> Building on localhost under kulea/kulea-test-first
+	BDEPENDS = [archivers/bzip2]
+	FULLPKGNAME = kulea-test-first-0.1.0
+	sites =
+		SITES = http://10.0.2.100/vt-009/distfiles/
+(Junk lock obtained for localhost at 1798394168.74)
+>>> Running depends in kulea/kulea-test-first at 1798394168.74
+/usr/sbin/pkg_add -aI -Drepair bzip2-1.0.8p0
+was: /usr/sbin/pkg_add -aI -Drepair bzip2-1.0.8p0
+/usr/sbin/pkg_add -aI -Drepair bzip2-1.0.8p0
+>>> Running show-prepare-results in kulea/kulea-test-first at 1798394168.96
+===> kulea/kulea-test-first
+===> Building from scratch kulea-test-first-0.1.0
+===> kulea-test-first-0.1.0 depends on: bzip2-* -> bzip2-1.0.8p0
+bzip2-1.0.8p0
+(Junk lock released for localhost at 1798394169.06)
+>>> Running patch in kulea/kulea-test-first at 1798394169.07
+===> kulea/kulea-test-first
+===>  Checking files for kulea-test-first-0.1.0
+>> No DISTFILES nor PATCHFILES.
+===>  Extracting for kulea-test-first-0.1.0
+===>  Patching for kulea-test-first-0.1.0
+===>  Compiler link: clang -> /usr/bin/clang
+===>  Compiler link: clang++ -> /usr/bin/clang++
+===>  Compiler link: cc -> /usr/bin/cc
+===>  Compiler link: c++ -> /usr/bin/c++
+>>> Running configure in kulea/kulea-test-first at 1798394169.14
+===> kulea/kulea-test-first
+===>  Generating configure for kulea-test-first-0.1.0
+===>  Configuring for kulea-test-first-0.1.0
+>>> Running build in kulea/kulea-test-first at 1798394169.19
+===> kulea/kulea-test-first
+>>> Running fake in kulea/kulea-test-first at 1798394169.26
+===> kulea/kulea-test-first
+===>  Faking installation for kulea-test-first-0.1.0
+/usr/ports/pobj/kulea-test-first-0.1.0/bin/install -d -m 755 /usr/ports/pobj/kulea-test-first-0.1.0/fake-amd64/usr/local/share/examples/kulea-test-first
+echo test >/usr/ports/pobj/kulea-test-first-0.1.0/fake-amd64/usr/local/share/examples/kulea-test-first/marker
+>>> Running package in kulea/kulea-test-first at 1798394169.38
+===> kulea/kulea-test-first
+`/usr/ports/pobj/kulea-test-first-0.1.0/fake-amd64/.fake_done' is up to date.
+===>  Building package for kulea-test-first-0.1.0
+Create /usr/ports/packages/amd64/no-arch/kulea-test-first-0.1.0.tgz
+Creating package kulea-test-first-0.1.0
+reading plist...
+checking dependencies
+checksumming
+
+archiving
+Link to /usr/ports/packages/amd64/all/kulea-test-first-0.1.0.tgz
+Link to /usr/ports/packages/amd64/ftp/kulea-test-first-0.1.0.tgz
+>>> Running clean in kulea/kulea-test-first at 1798394169.61
+===> kulea/kulea-test-first
+===>  Cleaning for kulea-test-first-0.1.0
+>>> Ended at 1798394169.69
+max_stuck=0.00/depends=0.22/show-prepare-results=0.11/patch=0.07/configure=0.05/build=0.07/fake=0.12/package=0.23/clean=0.08

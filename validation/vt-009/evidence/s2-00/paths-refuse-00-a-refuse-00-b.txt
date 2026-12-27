@@ -1,0 +1,1 @@
+Paths that differ between the measurements refuse-00-a (91536 objects) and refuse-00-b (91536 objects): 0

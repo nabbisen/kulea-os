@@ -1,0 +1,9 @@
+give /usr/ports/distfiles to _pfetch:_pfetch (but not build-stats)
+give /usr/ports/pobj/locks to _pbuild:_pbuild
+give /usr/ports/packages to _pbuild:_pbuild
+give /usr/ports/packages/amd64 to _pbuild:_pbuild
+give /usr/ports/bulk/amd64 to _pbuild:_pbuild
+give /usr/ports/update/amd64 to _pbuild:_pbuild
+give /usr/ports/plist to _pbuild:_pbuild
+give /usr/ports/pobj to _pbuild:_pbuild
+give /usr/ports/packages/amd64/cache/ to _pfetch:_pfetch

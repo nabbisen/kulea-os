@@ -1,0 +1,4 @@
+344927 1798393094 2000000 /usr/local/share/kulea/test-same/one
+344928 1798393094 1400000 /usr/local/share/kulea/test-same/three
+344929 1798393094 1600000 /usr/local/share/kulea/test-same/two
+stat: : No such file or directory

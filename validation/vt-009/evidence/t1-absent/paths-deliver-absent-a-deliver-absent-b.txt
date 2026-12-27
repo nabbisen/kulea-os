@@ -1,0 +1,11 @@
+Paths that differ between the measurements deliver-absent-a (91541 objects) and deliver-absent-b (91550 objects): 10
+added   /etc/signify/kuleatest-81-media.pub
+added   /usr/local/share/examples/kulea-test-config
+added   /usr/local/share/examples/kulea-test-config/kuleatest-80-media.pub
+added   /usr/local/share/examples/kulea-test-config/kuleatest-80-pkg.pub
+added   /usr/local/share/examples/kulea-test-config/kuleatest-81-media.pub
+added   /usr/local/share/examples/kulea-test-config/kuleatest-81-pkg.pub
+added   /var/db/pkg/kulea-test-config-80.0.0
+added   /var/db/pkg/kulea-test-config-80.0.0/+CONTENTS
+added   /var/db/pkg/kulea-test-config-80.0.0/+DESC
+changed /var/log/messages (size, sha256)

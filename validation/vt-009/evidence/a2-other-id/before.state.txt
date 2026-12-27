@@ -1,0 +1,15 @@
+-- account and group
+/etc/passwd:_kuleatest:*:60100:32766::/var/empty:/sbin/nologin
+login class: ""
+-- service script
+ls: /etc/rc.d/kulea_test_daemon: No such file or directory
+-- enabled services of kulea, and rc.conf.local
+none enabled
+4:xenodm_flags=-config /etc/kulea/xenodm/xenodm-config
+-- files
+ls: /etc/kulea/test-daemon.conf: No such file or directory
+ls: /usr/local/libexec/kulea/kulea-test-daemon: No such file or directory
+ls: /usr/local/share/examples/kulea-test-daemon/test-daemon.conf: No such file or directory
+configuration differs from the sample, or one is absent
+-- process
+not running

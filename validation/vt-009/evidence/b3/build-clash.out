@@ -1,0 +1,28 @@
+===> Building from scratch kulea-test-clash-0.1.0
+===>  Checking files for kulea-test-clash-0.1.0
+>> Fetch http://10.0.2.100/vt-009/distfiles/kulea-test-clash-0.1.0.tar.gz
+>> (SHA256) all files: OK
+===>  Extracting for kulea-test-clash-0.1.0
+===>  Patching for kulea-test-clash-0.1.0
+===>  Compiler link: clang -> /usr/bin/clang
+===>  Compiler link: clang++ -> /usr/bin/clang++
+===>  Compiler link: cc -> /usr/bin/cc
+===>  Compiler link: c++ -> /usr/bin/c++
+===>  Generating configure for kulea-test-clash-0.1.0
+===>  Configuring for kulea-test-clash-0.1.0
+===>  Faking installation for kulea-test-clash-0.1.0
+/usr/ports/pobj/kulea-test-clash-0.1.0/bin/install -d -m 755 /usr/ports/pobj/kulea-test-clash-0.1.0/fake-amd64/usr/local/share/examples/kulea-test-clash
+/usr/ports/pobj/kulea-test-clash-0.1.0/bin/install -c -m 644 /usr/ports/pobj/kulea-test-clash-0.1.0/kulea-test-clash-0.1.0/existing /usr/ports/pobj/kulea-test-clash-0.1.0/kulea-test-clash-0.1.0/new  /usr/ports/pobj/kulea-test-clash-0.1.0/fake-amd64/usr/local/share/examples/kulea-test-clash/
+/usr/ports/pobj/kulea-test-clash-0.1.0/bin/install -c -m 644 /usr/ports/pobj/kulea-test-clash-0.1.0/kulea-test-clash-0.1.0/owned /usr/ports/pobj/kulea-test-clash-0.1.0/fake-amd64/usr/local/man/man1/bzip2.1
+===>  Building package for kulea-test-clash-0.1.0
+Create /usr/ports/packages/amd64/no-arch/kulea-test-clash-0.1.0.tgz
+Creating package kulea-test-clash-0.1.0
+reading plist...
+checking dependencies
+checksumming
+
+archiving
+/usr/ports/pobj/kulea-test-clash-0.1.0/fake-amd64/usr/local/man/man1/bzip2.1: Cannot find NAME section
+/usr/ports/pobj/kulea-test-clash-0.1.0/fake-amd64/usr/local/man/man1/bzip2.1: No one-line description, using filename "bzip2"
+Link to /usr/ports/packages/amd64/all/kulea-test-clash-0.1.0.tgz
+Link to /usr/ports/packages/amd64/ftp/kulea-test-clash-0.1.0.tgz

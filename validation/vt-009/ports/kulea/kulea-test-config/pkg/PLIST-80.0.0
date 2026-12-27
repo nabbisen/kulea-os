@@ -1,0 +1,9 @@
+share/examples/kulea-test-config/
+share/examples/kulea-test-config/kuleatest-80-media.pub
+@sample ${SYSCONFDIR}/signify/kuleatest-80-media.pub
+share/examples/kulea-test-config/kuleatest-80-pkg.pub
+@sample ${SYSCONFDIR}/signify/kuleatest-80-pkg.pub
+share/examples/kulea-test-config/kuleatest-81-media.pub
+@sample ${SYSCONFDIR}/signify/kuleatest-81-media.pub
+share/examples/kulea-test-config/kuleatest-81-pkg.pub
+@sample ${SYSCONFDIR}/signify/kuleatest-81-pkg.pub

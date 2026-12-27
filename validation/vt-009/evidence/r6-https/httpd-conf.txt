@@ -1,0 +1,7 @@
+server "localhost" {
+	listen on 127.0.0.1 tls port 443
+	root "/htdocs"
+	directory auto index
+	tls certificate "/etc/ssl/localhost.crt"
+	tls key "/etc/ssl/private/localhost.key"
+}

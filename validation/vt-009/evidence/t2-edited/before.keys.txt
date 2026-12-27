@@ -1,0 +1,7 @@
+kuleatest-80-pkg.pub -rw-r--r-- root:wheel 105 inode 104236, different from the file placed before, different from the copy of the package
+kuleatest-80-media.pub -rw-r--r-- root:wheel 95 inode 104232, equal to the file placed before, equal to the copy of the package
+kuleatest-81-pkg.pub -rw-r--r-- root:wheel 95 inode 104234, equal to the file placed before, equal to the copy of the package
+kuleatest-81-media.pub -rw-r--r-- root:wheel 95 inode 104235, equal to the file placed before, equal to the copy of the package
+kuleatest-82-pkg.pub absent
+kuleatest-82-media.pub absent
+files in /etc/signify: 40

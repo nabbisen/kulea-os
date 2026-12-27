@@ -1,0 +1,2 @@
+file:/home/tester/signed/80-pkg/d1/kulea-test-daemon-0.1.0.tgz: signify: can't open /etc/signify/kuleatest-80-pkg.pub for reading: No such file or directory
+Can't find /home/tester/signed/80-pkg/d1/kulea-test-daemon-0.1.0.tgz

@@ -1,0 +1,4 @@
+Can't find /home/kulea-ports/kulea/kulea-test-daemon under PORTSDIR_PATH=/usr/ports:/usr/ports/mystuff
+Fatal: can't figure out PKGPATH (in /home/kulea-ports/kulea/kulea-test-daemon)
+Fatal: one category in kulea should match PKGPATH=/home/kulea-ports/kulea/kulea-test-daemon (in /home/kulea-ports/kulea/kulea-test-daemon)
+*** Error 1 in /home/kulea-ports/kulea/kulea-test-daemon (/usr/ports/infrastructure/mk/bsd.port.mk:3913 '.BEGIN': @exit 1)

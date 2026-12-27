@@ -1,0 +1,6 @@
+104236 1798392244 135 /etc/rc.d/kulea_test_daemon
+234113 1798392244 5552 /usr/local/libexec/kulea/kulea-test-daemon
+30804 1798392244 594 /usr/local/man/man8/kulea-test-daemon.8
+344926 1798392244 79 /usr/local/share/examples/kulea-test-daemon/test-daemon.conf
+344927 1798392244 54 /usr/local/share/kulea/test-daemon.data
+stat: : No such file or directory

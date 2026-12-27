@@ -1,0 +1,7 @@
+===> Building from scratch kulea-test-daemon-0.1.0
+===>  Checking files for kulea-test-daemon-0.1.0
+`/usr/ports/distfiles/kulea-test-daemon-0.1.0.tar.gz' is up to date.
+>> (SHA256) all files: OK
+===>  Verifying specs:  c
+===>  found c.104.0
+===>  Extracting for kulea-test-daemon-0.1.0

@@ -1,0 +1,3 @@
+quirks-7.227 signed on 2026-10-06T16:25:39Z
+--- -kulea-test-daemon-0.1.0 -------------------
+You should also check /etc/kulea/test-daemon.conf (which was modified)

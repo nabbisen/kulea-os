@@ -1,0 +1,14 @@
+Information for inst:pkglocatedb-1.5
+
+Files:
+/usr/local/bin/pkg_locate
+/usr/local/bin/pkglocate
+/usr/local/man/man1/pkg_locate.1
+/usr/local/share/pkglocatedb
+
+
+Information for inst:pkglocatedb-1.5
+
+Size: 37188402
+
+-rw-r--r--  1 root  bin  37184986 Oct  5 22:48 /usr/local/share/pkglocatedb

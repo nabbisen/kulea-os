@@ -1,0 +1,3 @@
+kulea-test-config is a test package of the validation task VT-009 of
+kulea OS. It holds the public test keys of two release series and installs
+them into /etc/signify as sample files.

@@ -1,0 +1,1 @@
+rcctl enable kulea_test_daemon

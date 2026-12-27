@@ -1,0 +1,5 @@
+chroot=/usr/obj/build
+actions=copy_ports
+mkconf_lines=PROGRESS_METER=No
+mkconf_lines=SITE_OPENBSD=
+mkconf_lines=PORTSDIR_PATH=/usr/ports:/usr/ports/mystuff:/home/kulea-ports

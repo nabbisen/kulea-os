@@ -1,0 +1,1 @@
+Paths that differ between the measurements r3-own-ot-a (91537 objects) and r3-own-ot-b (91537 objects): 0

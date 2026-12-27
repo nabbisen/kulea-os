@@ -1,0 +1,16 @@
+kulea-test-daemon-0.1.0 /etc/rc.d/kulea_test_daemon
+kulea-test-daemon-0.1.0 /usr/local/libexec/kulea/kulea-test-daemon
+kulea-test-daemon-0.1.0 /usr/local/man/man8/kulea-test-daemon.8
+kulea-test-daemon-0.1.0 /usr/local/share/examples/kulea-test-daemon/test-daemon.conf
+kulea-test-daemon-0.1.0 /usr/local/share/kulea/test-daemon.data
+kulea-test-config-80.0.0 /usr/local/share/examples/kulea-test-config/kuleatest-80-media.pub
+kulea-test-config-80.0.0 /usr/local/share/examples/kulea-test-config/kuleatest-80-pkg.pub
+kulea-test-config-80.0.0 /usr/local/share/examples/kulea-test-config/kuleatest-81-media.pub
+kulea-test-config-80.0.0 /usr/local/share/examples/kulea-test-config/kuleatest-81-pkg.pub
+kulea-test-same-0.1.0 /usr/local/share/kulea/test-same/one
+kulea-test-same-0.1.0 /usr/local/share/kulea/test-same/three
+kulea-test-same-0.1.0 /usr/local/share/kulea/test-same/two
+kulea-test-clash-0.1.0 /usr/local/man/man1/bzip2.1
+kulea-test-clash-0.1.0 /usr/local/share/examples/kulea-test-clash/existing
+kulea-test-clash-0.1.0 /usr/local/share/examples/kulea-test-clash/new
+xfce4-xkb-99.0 /usr/local/share/examples/kulea-test-official-name/marker

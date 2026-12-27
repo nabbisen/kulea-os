@@ -1,0 +1,3 @@
+Fatal: one category in kulea should match PKGPATH=kulea-test-clash (in kulea-test-clash)
+Fatal: bogus PKGPATH=kulea-test-clash (no subdirectory) (in kulea-test-clash)
+*** Error 1 in /home/kulea-flat/kulea-test-clash (/usr/ports/infrastructure/mk/bsd.port.mk:3913 '.BEGIN': @exit 1)

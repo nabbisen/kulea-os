@@ -1,0 +1,30 @@
+===> Building from scratch kulea-test-same-0.1.0
+===>  Checking files for kulea-test-same-0.1.0
+>> Fetch http://10.0.2.100/vt-009/distfiles/kulea-test-same-0.1.0.tar.gz
+>> (SHA256) all files: OK
+===>  Extracting for kulea-test-same-0.1.0
+===>  Patching for kulea-test-same-0.1.0
+===>  Compiler link: clang -> /usr/bin/clang
+===>  Compiler link: clang++ -> /usr/bin/clang++
+===>  Compiler link: cc -> /usr/bin/cc
+===>  Compiler link: c++ -> /usr/bin/c++
+===>  Generating configure for kulea-test-same-0.1.0
+===>  Configuring for kulea-test-same-0.1.0
+===>  Building for kulea-test-same-0.1.0
+cc -O2 -pipe -o gen gen.c
+./gen 1 2000000 >one
+./gen 2 1600000 >two
+./gen 3 1400000 >three
+===>  Faking installation for kulea-test-same-0.1.0
+/usr/ports/pobj/kulea-test-same-0.1.0/bin/install -d -m 755 /usr/ports/pobj/kulea-test-same-0.1.0/fake-amd64/usr/local/share/kulea/test-same
+/usr/ports/pobj/kulea-test-same-0.1.0/bin/install -c -m 644 /usr/ports/pobj/kulea-test-same-0.1.0/kulea-test-same-0.1.0/one /usr/ports/pobj/kulea-test-same-0.1.0/kulea-test-same-0.1.0/two /usr/ports/pobj/kulea-test-same-0.1.0/kulea-test-same-0.1.0/three  /usr/ports/pobj/kulea-test-same-0.1.0/fake-amd64/usr/local/share/kulea/test-same/
+===>  Building package for kulea-test-same-0.1.0
+Create /usr/ports/packages/amd64/no-arch/kulea-test-same-0.1.0.tgz
+Creating package kulea-test-same-0.1.0
+reading plist...
+checking dependencies
+checksumming
+
+archiving
+Link to /usr/ports/packages/amd64/all/kulea-test-same-0.1.0.tgz
+Link to /usr/ports/packages/amd64/ftp/kulea-test-same-0.1.0.tgz

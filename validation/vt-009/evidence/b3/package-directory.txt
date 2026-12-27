@@ -1,0 +1,73 @@
+/usr/ports/packages:
+total 4
+drwxr-xr-x  7 _pbuild  _pbuild  512 Dec 27 15:54 amd64
+
+/usr/ports/packages/amd64:
+total 20
+drwxr-xr-x  2 _pbuild  _pbuild  512 Dec 27 15:54 all
+drwxr-xr-x  2 _pfetch  _pfetch  512 Dec 27 15:54 cache
+drwxr-xr-x  2 _pbuild  _pbuild  512 Dec 27 15:54 ftp
+drwxr-xr-x  2 _pbuild  _pbuild  512 Dec 27 15:54 no-arch
+drwxr-xr-x  2 _pbuild  _pbuild  512 Dec 27 15:54 tmp
+
+/usr/ports/packages/amd64/all:
+total 19680
+-rw-r--r--  3 _pbuild  _pbuild      726 Dec 27 15:54 kulea-test-clash-0.1.0.tgz
+-rw-r--r--  3 _pbuild  _pbuild      967 Dec 27 15:54 kulea-test-config-80.0.0.tgz
+-rw-r--r--  3 _pbuild  _pbuild      967 Dec 27 15:54 kulea-test-config-81.0.0.tgz
+-rw-r--r--  2 _pbuild  _pbuild     3473 Dec 27 15:54 kulea-test-daemon-0.1.0.tgz
+-rw-r--r--  2 _pbuild  _pbuild     3444 Dec 27 15:54 kulea-test-daemon-0.2.0.tgz
+-rw-r--r--  3 _pbuild  _pbuild  5001914 Dec 27 15:54 kulea-test-same-0.1.0.tgz
+-rw-r--r--  3 _pbuild  _pbuild  5001912 Dec 27 15:54 kulea-test-same-0.2.0.tgz
+-rw-r--r--  3 _pbuild  _pbuild      547 Dec 27 15:54 xfce4-xkb-99.0.tgz
+
+/usr/ports/packages/amd64/cache:
+total 0
+
+/usr/ports/packages/amd64/ftp:
+total 19680
+-rw-r--r--  3 _pbuild  _pbuild      726 Dec 27 15:54 kulea-test-clash-0.1.0.tgz
+-rw-r--r--  3 _pbuild  _pbuild      967 Dec 27 15:54 kulea-test-config-80.0.0.tgz
+-rw-r--r--  3 _pbuild  _pbuild      967 Dec 27 15:54 kulea-test-config-81.0.0.tgz
+-rw-r--r--  2 _pbuild  _pbuild     3473 Dec 27 15:54 kulea-test-daemon-0.1.0.tgz
+-rw-r--r--  2 _pbuild  _pbuild     3444 Dec 27 15:54 kulea-test-daemon-0.2.0.tgz
+-rw-r--r--  3 _pbuild  _pbuild  5001914 Dec 27 15:54 kulea-test-same-0.1.0.tgz
+-rw-r--r--  3 _pbuild  _pbuild  5001912 Dec 27 15:54 kulea-test-same-0.2.0.tgz
+-rw-r--r--  3 _pbuild  _pbuild      547 Dec 27 15:54 xfce4-xkb-99.0.tgz
+
+/usr/ports/packages/amd64/no-arch:
+total 19664
+-rw-r--r--  3 _pbuild  _pbuild      726 Dec 27 15:54 kulea-test-clash-0.1.0.tgz
+-rw-r--r--  3 _pbuild  _pbuild      967 Dec 27 15:54 kulea-test-config-80.0.0.tgz
+-rw-r--r--  3 _pbuild  _pbuild      967 Dec 27 15:54 kulea-test-config-81.0.0.tgz
+-rw-r--r--  3 _pbuild  _pbuild  5001914 Dec 27 15:54 kulea-test-same-0.1.0.tgz
+-rw-r--r--  3 _pbuild  _pbuild  5001912 Dec 27 15:54 kulea-test-same-0.2.0.tgz
+-rw-r--r--  3 _pbuild  _pbuild      547 Dec 27 15:54 xfce4-xkb-99.0.tgz
+
+/usr/ports/packages/amd64/tmp:
+total 0
+
+/usr/ports/plist:
+total 4
+drwxr-xr-x  3 _pbuild  _pbuild  512 Dec 27 15:54 amd64
+
+/usr/ports/plist/amd64:
+total 36
+drwxr-xr-x  2 _pbuild  _pbuild  512 Dec 27 15:54 history
+-rw-r--r--  1 _pbuild  _pbuild  289 Dec 27 15:54 kulea-test-clash-0.1.0
+-rw-r--r--  1 _pbuild  _pbuild  586 Dec 27 15:54 kulea-test-config-80.0.0
+-rw-r--r--  1 _pbuild  _pbuild  586 Dec 27 15:54 kulea-test-config-81.0.0
+-rw-r--r--  1 _pbuild  _pbuild  771 Dec 27 15:54 kulea-test-daemon-0.1.0
+-rw-r--r--  1 _pbuild  _pbuild  713 Dec 27 15:54 kulea-test-daemon-0.2.0
+-rw-r--r--  1 _pbuild  _pbuild  271 Dec 27 15:54 kulea-test-same-0.1.0
+-rw-r--r--  1 _pbuild  _pbuild  271 Dec 27 15:54 kulea-test-same-0.2.0
+-rw-r--r--  1 _pbuild  _pbuild  234 Dec 27 15:54 xfce4-xkb-99.0
+
+/usr/ports/plist/amd64/history:
+total 24
+-rw-r--r--  1 _pbuild  _pbuild  135 Dec 27 15:54 kulea.kulea-test-clash.lru
+-rw-r--r--  1 _pbuild  _pbuild  180 Dec 27 15:54 kulea.kulea-test-config.lru
+-rw-r--r--  1 _pbuild  _pbuild  225 Dec 27 15:54 kulea.kulea-test-daemon.lru
+-rw-r--r--  1 _pbuild  _pbuild  135 Dec 27 15:54 kulea.kulea-test-same.lru
+-rw-r--r--  1 _pbuild  _pbuild   45 Dec 27 15:54 kulea.official-name.lru
+-rw-r--r--  1 _pbuild  _pbuild   45 Dec 27 15:54 x11.xfce4.xfce4-xkb.lru

@@ -1,0 +1,37 @@
+===>  Cleaning for kulea-test-daemon-0.1.0
+doas -u _pbuild rm -f /usr/ports/packages/amd64/all/kulea-test-daemon-0.1.0.tgz /usr/ports/packages/amd64/ftp/kulea-test-daemon-0.1.0.tgz /usr/ports/pobj/kulea-test-daemon-0.1.0/fake-amd64/debug-pkg/Makefile
+doas -u _pfetch rm -f /usr/ports/packages/amd64/cache/kulea-test-daemon-0.1.0.tgz
+doas -u _pbuild rm -f  /usr/ports/update/amd64/kulea-test-daemon-0.1.0 
+doas -u _pbuild rm -f /usr/ports/plist/amd64/{debug-,}kulea-test-daemon-0.1.0
+===>  Cleaning for kulea-test-daemon-0.1.0
+doas -u _pbuild rm -f /usr/ports/packages/amd64/all/kulea-test-daemon-0.1.0.tgz /usr/ports/packages/amd64/ftp/kulea-test-daemon-0.1.0.tgz /usr/ports/pobj/kulea-test-daemon-0.1.0/fake-amd64/debug-pkg/Makefile
+doas -u _pfetch rm -f /usr/ports/packages/amd64/cache/kulea-test-daemon-0.1.0.tgz
+doas -u _pbuild rm -f  /usr/ports/update/amd64/kulea-test-daemon-0.1.0 
+doas -u _pbuild rm -f /usr/ports/plist/amd64/{debug-,}kulea-test-daemon-0.1.0
+===>  Cleaning for kulea-test-daemon-0.1.0
+doas -u _pbuild rm -f /usr/ports/packages/amd64/all/kulea-test-daemon-0.1.0.tgz /usr/ports/packages/amd64/ftp/kulea-test-daemon-0.1.0.tgz /usr/ports/pobj/kulea-test-daemon-0.1.0/fake-amd64/debug-pkg/Makefile
+doas -u _pfetch rm -f /usr/ports/packages/amd64/cache/kulea-test-daemon-0.1.0.tgz
+doas -u _pbuild rm -f  /usr/ports/update/amd64/kulea-test-daemon-0.1.0 
+doas -u _pbuild rm -f /usr/ports/plist/amd64/{debug-,}kulea-test-daemon-0.1.0
+Can't find /home/kulea-ports/kulea/kulea-test-daemon under PORTSDIR_PATH=/usr/ports:/usr/ports/mystuff
+Fatal: can't figure out PKGPATH (in /home/kulea-ports/kulea/kulea-test-daemon)
+Fatal: one category in kulea should match PKGPATH=/home/kulea-ports/kulea/kulea-test-daemon (in /home/kulea-ports/kulea/kulea-test-daemon)
+*** Error 1 in /home/kulea-ports/kulea/kulea-test-daemon (/usr/ports/infrastructure/mk/bsd.port.mk:3913 '.BEGIN': @exit 1)
+===>  Cleaning for kulea-test-daemon-0.1.0
+doas -u _pbuild rm -f /usr/ports/packages/amd64/all/kulea-test-daemon-0.1.0.tgz /usr/ports/packages/amd64/ftp/kulea-test-daemon-0.1.0.tgz /usr/ports/pobj/kulea-test-daemon-0.1.0/fake-amd64/debug-pkg/Makefile
+doas -u _pfetch rm -f /usr/ports/packages/amd64/cache/kulea-test-daemon-0.1.0.tgz
+doas -u _pbuild rm -f  /usr/ports/update/amd64/kulea-test-daemon-0.1.0 
+doas -u _pbuild rm -f /usr/ports/plist/amd64/{debug-,}kulea-test-daemon-0.1.0
+===>  Cleaning for kulea-test-daemon-0.1.0
+doas -u _pbuild rm -f /usr/ports/packages/amd64/all/kulea-test-daemon-0.1.0.tgz /usr/ports/packages/amd64/ftp/kulea-test-daemon-0.1.0.tgz /usr/ports/pobj/kulea-test-daemon-0.1.0/fake-amd64/debug-pkg/Makefile
+doas -u _pfetch rm -f /usr/ports/packages/amd64/cache/kulea-test-daemon-0.1.0.tgz
+doas -u _pbuild rm -f  /usr/ports/update/amd64/kulea-test-daemon-0.1.0 
+doas -u _pbuild rm -f /usr/ports/plist/amd64/{debug-,}kulea-test-daemon-0.1.0
+Fatal: one category in kulea should match PKGPATH=kulea-test-clash (in kulea-test-clash)
+Fatal: bogus PKGPATH=kulea-test-clash (no subdirectory) (in kulea-test-clash)
+*** Error 1 in /home/kulea-flat/kulea-test-clash (/usr/ports/infrastructure/mk/bsd.port.mk:3913 '.BEGIN': @exit 1)
+===>  Cleaning for kulea-test-daemon-0.1.0
+doas -u _pbuild rm -f /usr/ports/packages/amd64/all/kulea-test-daemon-0.1.0.tgz /usr/ports/packages/amd64/ftp/kulea-test-daemon-0.1.0.tgz /usr/ports/pobj/kulea-test-daemon-0.1.0/fake-amd64/debug-pkg/Makefile
+doas -u _pfetch rm -f /usr/ports/packages/amd64/cache/kulea-test-daemon-0.1.0.tgz
+doas -u _pbuild rm -f  /usr/ports/update/amd64/kulea-test-daemon-0.1.0 
+doas -u _pbuild rm -f /usr/ports/plist/amd64/{debug-,}kulea-test-daemon-0.1.0

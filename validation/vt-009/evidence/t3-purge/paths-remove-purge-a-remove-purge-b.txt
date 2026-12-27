@@ -1,0 +1,14 @@
+Paths that differ between the measurements remove-purge-a (91552 objects) and remove-purge-b (91540 objects): 13
+removed /etc/signify/kuleatest-80-media.pub
+removed /etc/signify/kuleatest-80-pkg.pub
+removed /etc/signify/kuleatest-81-media.pub
+removed /etc/signify/kuleatest-81-pkg.pub
+removed /usr/local/share/examples/kulea-test-config
+removed /usr/local/share/examples/kulea-test-config/kuleatest-80-media.pub
+removed /usr/local/share/examples/kulea-test-config/kuleatest-80-pkg.pub
+removed /usr/local/share/examples/kulea-test-config/kuleatest-81-media.pub
+removed /usr/local/share/examples/kulea-test-config/kuleatest-81-pkg.pub
+removed /var/db/pkg/kulea-test-config-80.0.0
+removed /var/db/pkg/kulea-test-config-80.0.0/+CONTENTS
+removed /var/db/pkg/kulea-test-config-80.0.0/+DESC
+changed /var/log/messages (size, sha256)

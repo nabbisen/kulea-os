@@ -1,0 +1,2 @@
+file:/home/tester/signed/80-media/d1/kulea-test-daemon-0.1.0.tgz: signify: incorrect keytype: kuleatest-80-media.pub is not pkg
+Can't find /home/tester/signed/80-media/d1/kulea-test-daemon-0.1.0.tgz

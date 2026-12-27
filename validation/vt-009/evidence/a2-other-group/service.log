@@ -1,0 +1,8 @@
+2026-12-27T17:22:24Z 404 GET /vt-009-mark/add-begin HTTP/1.1
+2026-12-27T17:22:24Z 200 GET /vt-009/test/8.0/amd64/ HTTP/1.1
+2026-12-27T17:22:24Z 200 GET /pub/OpenBSD/8.0/packages/amd64/ HTTP/1.1
+2026-12-27T17:22:24Z 200 GET /pub/OpenBSD/8.0/packages/amd64/quirks-7.227.tgz HTTP/1.1
+2026-12-27T17:22:24Z 200 GET /vt-009/test/8.0/amd64/kulea-test-daemon-0.1.0.tgz HTTP/1.1
+2026-12-27T17:22:24Z 200 GET /pub/OpenBSD/8.0/packages/amd64/json-c-0.19.tgz HTTP/1.1
+2026-12-27T17:22:24Z 200 GET /vt-009/test/8.0/amd64/kulea-test-daemon-0.1.0.tgz HTTP/1.1
+2026-12-27T17:22:24Z 404 GET /vt-009-mark/add-end HTTP/1.1

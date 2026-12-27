@@ -1,0 +1,15 @@
+-- account and group
+-- service script
+ls: /etc/rc.d/kulea_test_daemon: No such file or directory
+-- enabled services of kulea, and rc.conf.local
+none enabled
+2:pkg_scripts=messagebus kulea_test_daemon
+4:xenodm_flags=-config /etc/kulea/xenodm/xenodm-config
+-- files
+ls: /etc/kulea/test-daemon.conf: No such file or directory
+ls: /usr/local/libexec/kulea/kulea-test-daemon: No such file or directory
+ls: /usr/local/share/examples/kulea-test-daemon/test-daemon.conf: No such file or directory
+configuration differs from the sample, or one is absent
+-- process
+30689 60199    Sun Dec 27 17:30:58 2026     /usr/local/libexec/kulea/kulea-test
+text: inode 234113* size 5552

@@ -1,0 +1,15 @@
+in no official package: /etc/rc.d/kulea_test_daemon
+in no official package: /usr/local/libexec/kulea/kulea-test-daemon
+in no official package: /usr/local/man/man8/kulea-test-daemon.8
+in no official package: /usr/local/share/examples/kulea-test-daemon/test-daemon.conf
+in no official package: /usr/local/share/kulea/test-daemon.data
+in no official package: /usr/local/share/examples/kulea-test-config/kuleatest-80-media.pub
+in no official package: /usr/local/share/examples/kulea-test-config/kuleatest-80-pkg.pub
+in no official package: /usr/local/share/examples/kulea-test-config/kuleatest-81-media.pub
+in no official package: /usr/local/share/examples/kulea-test-config/kuleatest-81-pkg.pub
+in no official package: /usr/local/share/kulea/test-same/one
+in no official package: /usr/local/share/kulea/test-same/three
+in no official package: /usr/local/share/kulea/test-same/two
+in no official package: /usr/local/share/examples/kulea-test-clash/existing
+in no official package: /usr/local/share/examples/kulea-test-clash/new
+in no official package: /usr/local/share/examples/kulea-test-official-name/marker

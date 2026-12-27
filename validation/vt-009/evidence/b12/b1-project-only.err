@@ -1,0 +1,5 @@
+>> Broken dependency: x11/gnome/py-atspi non existent (DEPENDS was x11/gnome/py-atspi) in kulea/kulea-test-daemon
+*** Error 1 in . (/usr/ports/infrastructure/mk/bsd.port.mk:3545 'run-depends-args': @for i in x11/gnome/py-atspi devel/json-c; do echo "$i";...)
+*** Error 2 in . (/usr/ports/infrastructure/mk/bsd.port.mk:2245 '/usr/ports/packages/amd64/all/kulea-test-daemon-0.1.0.tgz': @trap "cd /usr/...)
+*** Error 2 in . (/usr/ports/infrastructure/mk/bsd.port.mk:2744 '_internal-package': @case X${_DEPENDS_CACHE} in  X) _DEPENDS_CACHE=$(doas -...)
+*** Error 2 in /home/kulea-ports/kulea/kulea-test-daemon (/usr/ports/infrastructure/mk/bsd.port.mk:2723 'package': @lock=kulea-test-daemon-0...)

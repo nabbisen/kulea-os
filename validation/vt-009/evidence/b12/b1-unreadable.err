@@ -1,0 +1,5 @@
+make: getcwd: Permission denied
+*** Error 2 in . (/usr/ports/infrastructure/mk/bsd.port.mk:2828 '/usr/ports/pobj/kulea-test-daemon-0.1.0/.extract_done': @cd /home/kulea-por...)
+*** Error 2 in . (/usr/ports/infrastructure/mk/bsd.port.mk:2237 '/usr/ports/packages/amd64/all/kulea-test-daemon-0.1.0.tgz': @cd /home/kulea...)
+*** Error 2 in . (/usr/ports/infrastructure/mk/bsd.port.mk:2744 '_internal-package': @case X${_DEPENDS_CACHE} in  X) _DEPENDS_CACHE=$(doas -...)
+*** Error 2 in /home/kulea-ports/kulea/kulea-test-daemon (/usr/ports/infrastructure/mk/bsd.port.mk:2723 'package': @lock=kulea-test-daemon-0...)

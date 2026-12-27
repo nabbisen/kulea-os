@@ -1,0 +1,43 @@
+Information for file:/home/tester/signed/80-pkg/d1/kulea-test-daemon-0.1.0.tgz
+
+Packing-list:
+@name kulea-test-daemon-0.1.0
+@version 18
+@comment pkgpath=kulea/kulea-test-daemon ftp=yes
+@arch amd64
++DESC
+@sha X2r0LwnARJ0zfOVUncc+UaGfkt+O/NBwZlqc+KuB7nY=
+@size 316
+@depend devel/json-c:json-c-*:json-c-0.19
+@depend x11/gnome/py-atspi:py3-atspi-*:py3-atspi-2.58.2
+@wantlib c.104.0
+@newgroup _kuleatest:!60199
+@newuser _kuleatest:!60199:_kuleatest:daemon:kulea test account:/var/empty:/sbin/nologin
+@cwd /usr/local
+@rcscript /etc/rc.d/kulea_test_daemon
+@sha Fo/5hyKRp4iWSFn8OUCqkSaRqP/NG8fIRsek2cIVKsI=
+@size 135
+@ts 1798386859
+libexec/kulea/
+@bin libexec/kulea/kulea-test-daemon
+@sha Qsoqc63oYzlouxvby0g3r0HrZIQlDSZI9yTaWf3vBk0=
+@size 5552
+@ts 1798386859
+@man man/man8/kulea-test-daemon.8
+@sha qTWnzrQHWTy87g0edlSYWZIalC3ihUAdL52JdbpoudE=
+@size 594
+@ts 1798386859
+@sample /etc/kulea/
+share/examples/kulea-test-daemon/
+share/examples/kulea-test-daemon/test-daemon.conf
+@sha ho2wCvwkOggjCzSlUy/nLFSmygjuNtRxzJp/hbIzzCg=
+@size 79
+@ts 1798386859
+@sample /etc/kulea/test-daemon.conf
+share/kulea/
+share/kulea/test-daemon.data
+@sha mMaizk6A+LCtTglVBiDta9WzWeMBrfUimsWAtjM2gKI=
+@size 54
+@ts 1798386859
+
+

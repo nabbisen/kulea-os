@@ -1,0 +1,5 @@
+64	GET /vt-009-mark/without-begin
+825206	GET /pub/OpenBSD/8.0/packages/amd64/
+11107	GET /pub/OpenBSD/8.0/packages/amd64/quirks-7.227.tgz
+64	GET /vt-009-mark/without-end
+sum: 836441 bytes in 4 connections

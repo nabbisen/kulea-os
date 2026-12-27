@@ -1,0 +1,27 @@
+Paths that differ between the measurements purge-changed-a (91578 objects) and purge-changed-b (91565 objects): 26
+changed /etc/group (size, sha256)
+removed /etc/kulea/test-daemon.conf
+changed /etc/master.passwd (size, sha256)
+changed /etc/passwd (size, sha256)
+changed /etc/pwd.db (sha256)
+removed /etc/rc.d/kulea_test_daemon
+changed /etc/spwd.db (sha256)
+removed /usr/local/libexec/kulea/kulea-test-daemon
+removed /usr/local/man/man8/kulea-test-daemon.8
+changed /usr/local/man/mandoc.db (size, sha256)
+removed /usr/local/share/examples/kulea-test-daemon
+removed /usr/local/share/examples/kulea-test-daemon/test-daemon.conf
+removed /usr/local/share/kulea/test-daemon.data
+removed /var/db/pkg/json-c-0.19/+REQUIRED_BY
+removed /var/db/pkg/kulea-test-daemon-0.1.0
+removed /var/db/pkg/kulea-test-daemon-0.1.0/+CONTENTS
+removed /var/db/pkg/kulea-test-daemon-0.1.0/+DESC
+removed /var/db/pkg/kulea-test-daemon-0.1.0/+REQUIRING
+removed /var/db/pkg/py3-atspi-2.58.2/+REQUIRED_BY
+changed /var/log/messages (size, sha256)
+changed content of /etc/group
+changed content of /etc/master.passwd
+changed content of /etc/passwd
+changed value pwd_mkdb.passwd
+changed value pwd_mkdb.pwd.db
+changed value pwd_mkdb.spwd.db

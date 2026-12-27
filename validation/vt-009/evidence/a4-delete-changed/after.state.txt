@@ -1,0 +1,22 @@
+-- account and group
+/etc/passwd:_kuleatest:*:60199:60199:kulea test account:/var/empty:/sbin/nologin
+/etc/group:_kuleatest:*:60199:
+login class: "daemon"
+-- service script
+ls: /etc/rc.d/kulea_test_daemon: No such file or directory
+-- enabled services of kulea, and rc.conf.local
+none enabled
+2:pkg_scripts=messagebus kulea_test_daemon
+4:xenodm_flags=-config /etc/kulea/xenodm/xenodm-config
+-- files
+ls: /usr/local/libexec/kulea/kulea-test-daemon: No such file or directory
+ls: /usr/local/share/examples/kulea-test-daemon/test-daemon.conf: No such file or directory
+-rw-r--r--  1 root  wheel  110 Dec 27 17:29 /etc/kulea/test-daemon.conf
+== /etc/kulea/test-daemon.conf
+# kulea-test-daemon: test configuration of VT-009, version 0.1.0
+message=0.1.0
+# changed by the administrator
+configuration differs from the sample, or one is absent
+-- process
+67418 _kuleate Sun Dec 27 17:29:17 2026     /usr/local/libexec/kulea/kulea-test
+text: inode 234113* size 5552

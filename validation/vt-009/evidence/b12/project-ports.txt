@@ -1,0 +1,70 @@
+/home/kulea-ports:
+total 4
+drwxr-xr-x  7 root  wheel  512 Jan  1  1970 kulea
+
+/home/kulea-ports/kulea:
+total 24
+-rw-r--r--  1 root  wheel  663 Jan  1  1970 Makefile.inc
+drwxr-xr-x  3 root  wheel  512 Jan  1  1970 kulea-test-clash
+drwxr-xr-x  3 root  wheel  512 Jan  1  1970 kulea-test-config
+drwxr-xr-x  3 root  wheel  512 Jan  1  1970 kulea-test-daemon
+drwxr-xr-x  3 root  wheel  512 Jan  1  1970 kulea-test-same
+drwxr-xr-x  3 root  wheel  512 Jan  1  1970 official-name
+
+/home/kulea-ports/kulea/kulea-test-clash:
+total 12
+-rw-r--r--  1 root  wheel  650 Jan  1  1970 Makefile
+-rw-r--r--  1 root  wheel  129 Jan  1  1970 distinfo-0.1.0
+drwxr-xr-x  2 root  wheel  512 Jan  1  1970 pkg
+
+/home/kulea-ports/kulea/kulea-test-clash/pkg:
+total 8
+-rw-r--r--  1 root  wheel  140 Jan  1  1970 DESCR
+-rw-r--r--  1 root  wheel  132 Jan  1  1970 PLIST
+
+/home/kulea-ports/kulea/kulea-test-config:
+total 8
+-rw-r--r--  1 root  wheel  671 Jan  1  1970 Makefile
+drwxr-xr-x  2 root  wheel  512 Jan  1  1970 pkg
+
+/home/kulea-ports/kulea/kulea-test-config/pkg:
+total 12
+-rw-r--r--  1 root  wheel  184 Jan  1  1970 DESCR
+-rw-r--r--  1 root  wheel  462 Jan  1  1970 PLIST-80.0.0
+-rw-r--r--  1 root  wheel  462 Jan  1  1970 PLIST-81.0.0
+
+/home/kulea-ports/kulea/kulea-test-daemon:
+total 16
+-rw-r--r--  1 root  wheel  1103 Jan  1  1970 Makefile
+-rw-r--r--  1 root  wheel   131 Jan  1  1970 distinfo-0.1.0
+-rw-r--r--  1 root  wheel   131 Jan  1  1970 distinfo-0.2.0
+drwxr-xr-x  2 root  wheel   512 Jan  1  1970 pkg
+
+/home/kulea-ports/kulea/kulea-test-daemon/pkg:
+total 12
+-rw-r--r--  1 root  wheel  210 Jan  1  1970 DESCR
+-rw-r--r--  1 root  wheel  440 Jan  1  1970 PLIST
+-rw-r--r--  1 root  wheel  138 Jan  1  1970 kulea_test_daemon.rc
+
+/home/kulea-ports/kulea/kulea-test-same:
+total 16
+-rw-r--r--  1 root  wheel  411 Jan  1  1970 Makefile
+-rw-r--r--  1 root  wheel  127 Jan  1  1970 distinfo-0.1.0
+-rw-r--r--  1 root  wheel  127 Jan  1  1970 distinfo-0.2.0
+drwxr-xr-x  2 root  wheel  512 Jan  1  1970 pkg
+
+/home/kulea-ports/kulea/kulea-test-same/pkg:
+total 8
+-rw-r--r--  1 root  wheel  140 Jan  1  1970 DESCR
+-rw-r--r--  1 root  wheel  116 Jan  1  1970 PLIST
+
+/home/kulea-ports/kulea/official-name:
+total 12
+-rw-r--r--  1 root  wheel  872 Jan  1  1970 Makefile
+-rw-r--r--  1 root  wheel  123 Jan  1  1970 distinfo-0.1.0
+drwxr-xr-x  2 root  wheel  512 Jan  1  1970 pkg
+
+/home/kulea-ports/kulea/official-name/pkg:
+total 8
+-rw-r--r--  1 root  wheel  128 Jan  1  1970 DESCR
+-rw-r--r--  1 root  wheel   88 Jan  1  1970 PLIST

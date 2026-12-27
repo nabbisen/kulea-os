@@ -1,0 +1,9 @@
+64	GET /vt-009-mark/add-begin
+43622	GET /pub/OpenBSD/8.0/packages-stable/amd64/
+11131	GET /pub/OpenBSD/8.0/packages-stable/amd64/quirks-7.228.tgz
+825206	GET /pub/OpenBSD/8.0/packages/amd64/
+526	GET /vt-009/test/8.0/amd64/
+3850	GET /vt-009/test/8.0/amd64/kulea-test-daemon-0.1.0.tgz
+64	GET /pub/OpenBSD/8.0/packages-stable/amd64/json-c-0.19p0.tgz
+64	GET /vt-009-mark/add-end
+sum: 884527 bytes in 8 connections

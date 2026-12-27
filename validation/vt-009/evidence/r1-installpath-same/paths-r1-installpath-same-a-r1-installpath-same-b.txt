@@ -1,0 +1,19 @@
+Paths that differ between the measurements r1-installpath-same-a (91537 objects) and r1-installpath-same-b (91544 objects): 18
+changed /usr/local/libdata/perl5/site_perl/OpenBSD/Quirks.pm (size, sha256)
+added   /usr/local/share/kulea/test-same
+added   /usr/local/share/kulea/test-same/one
+added   /usr/local/share/kulea/test-same/three
+added   /usr/local/share/kulea/test-same/two
+added   /var/db/pkg/kulea-test-same-0.1.0
+added   /var/db/pkg/kulea-test-same-0.1.0/+CONTENTS
+added   /var/db/pkg/kulea-test-same-0.1.0/+DESC
+removed /var/db/pkg/quirks-7.227
+removed /var/db/pkg/quirks-7.227/+CONTENTS
+removed /var/db/pkg/quirks-7.227/+DESC
+removed /var/db/pkg/quirks-7.227/+REQUIRING
+added   /var/db/pkg/quirks-7.228
+added   /var/db/pkg/quirks-7.228/+CONTENTS
+added   /var/db/pkg/quirks-7.228/+DESC
+added   /var/db/pkg/quirks-7.228/+REQUIRING
+changed /var/db/pkg/updatedb-0p0/+REQUIRED_BY (sha256)
+changed /var/log/messages (size, sha256)

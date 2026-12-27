@@ -1,0 +1,4 @@
+@name py3-atspi-2.58.2
+@url http://10.0.2.100/pub/OpenBSD/8.0/packages/amd64/py3-atspi-2.58.2.tgz
+@signer openbsd-80-pkg
+@digital-signature signify2:2026-10-06T16:25:15Z:external

@@ -1,0 +1,12 @@
+index.txt: 1000382 bytes
+package files in it: 13060
+== kulea-test-daemon
+no official name
+== kulea-test-config
+no official name
+== kulea-test-same
+no official name
+== kulea-test-clash
+no official name
+== xfce4-xkb
+xfce4-xkb-0.9.0p0.tgz

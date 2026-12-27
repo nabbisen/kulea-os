@@ -1,0 +1,14 @@
+2026-12-27T17:50:29Z 404 GET /vt-009-mark/setup-add-begin HTTP/1.1
+2026-12-27T17:50:29Z 200 GET /vt-009/test/8.0/amd64/ HTTP/1.1
+2026-12-27T17:50:29Z 200 GET /pub/OpenBSD/8.0/packages/amd64/ HTTP/1.1
+2026-12-27T17:50:29Z 200 GET /pub/OpenBSD/8.0/packages/amd64/quirks-7.227.tgz HTTP/1.1
+2026-12-27T17:50:29Z 200 GET /vt-009/test/8.0/amd64/kulea-test-config-80.0.0.tgz HTTP/1.1
+2026-12-27T17:50:29Z 404 GET /vt-009-mark/setup-add-end HTTP/1.1
+2026-12-27T17:50:52Z 404 GET /vt-009-mark/delete-begin HTTP/1.1
+2026-12-27T17:50:53Z 404 GET /vt-009-mark/delete-end HTTP/1.1
+2026-12-27T17:51:30Z 404 GET /vt-009-mark/try-80-begin HTTP/1.1
+2026-12-27T17:51:30Z 200 GET /vt-009/s80/8.0/amd64/ HTTP/1.1
+2026-12-27T17:51:30Z 200 GET /pub/OpenBSD/8.0/packages/amd64/ HTTP/1.1
+2026-12-27T17:51:30Z 200 GET /pub/OpenBSD/8.0/packages/amd64/quirks-7.227.tgz HTTP/1.1
+2026-12-27T17:51:30Z 200 GET /vt-009/s80/8.0/amd64/kulea-test-daemon-0.1.0.tgz HTTP/1.1
+2026-12-27T17:51:30Z 404 GET /vt-009-mark/try-80-end HTTP/1.1

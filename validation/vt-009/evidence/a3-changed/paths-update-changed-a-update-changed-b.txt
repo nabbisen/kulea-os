@@ -1,0 +1,14 @@
+Paths that differ between the measurements update-changed-a (91578 objects) and update-changed-b (91578 objects): 13
+changed /usr/local/share/examples/kulea-test-daemon/test-daemon.conf (sha256)
+changed /usr/local/share/kulea/test-daemon.data (sha256)
+changed /var/db/pkg/json-c-0.19/+REQUIRED_BY (sha256)
+removed /var/db/pkg/kulea-test-daemon-0.1.0
+removed /var/db/pkg/kulea-test-daemon-0.1.0/+CONTENTS
+removed /var/db/pkg/kulea-test-daemon-0.1.0/+DESC
+removed /var/db/pkg/kulea-test-daemon-0.1.0/+REQUIRING
+added   /var/db/pkg/kulea-test-daemon-0.2.0
+added   /var/db/pkg/kulea-test-daemon-0.2.0/+CONTENTS
+added   /var/db/pkg/kulea-test-daemon-0.2.0/+DESC
+added   /var/db/pkg/kulea-test-daemon-0.2.0/+REQUIRING
+changed /var/db/pkg/py3-atspi-2.58.2/+REQUIRED_BY (sha256)
+changed /var/log/messages (size, sha256)

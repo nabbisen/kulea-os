@@ -1,0 +1,25 @@
+===> Building from scratch xfce4-xkb-99.0
+===>  Checking files for xfce4-xkb-99.0
+>> Fetch http://10.0.2.100/vt-009/distfiles/official-name-0.1.0.tar.gz
+>> (SHA256) all files: OK
+===>  Extracting for xfce4-xkb-99.0
+===>  Patching for xfce4-xkb-99.0
+===>  Compiler link: clang -> /usr/bin/clang
+===>  Compiler link: clang++ -> /usr/bin/clang++
+===>  Compiler link: cc -> /usr/bin/cc
+===>  Compiler link: c++ -> /usr/bin/c++
+===>  Generating configure for xfce4-xkb-99.0
+===>  Configuring for xfce4-xkb-99.0
+===>  Faking installation for xfce4-xkb-99.0
+/usr/ports/pobj/xfce4-xkb-99.0/bin/install -d -m 755 /usr/ports/pobj/xfce4-xkb-99.0/fake-amd64/usr/local/share/examples/kulea-test-official-name
+/usr/ports/pobj/xfce4-xkb-99.0/bin/install -c -m 644 /usr/ports/pobj/xfce4-xkb-99.0/official-name-0.1.0/marker  /usr/ports/pobj/xfce4-xkb-99.0/fake-amd64/usr/local/share/examples/kulea-test-official-name/
+===>  Building package for xfce4-xkb-99.0
+Create /usr/ports/packages/amd64/no-arch/xfce4-xkb-99.0.tgz
+Creating package xfce4-xkb-99.0
+reading plist...
+checking dependencies
+checksumming
+
+archiving
+Link to /usr/ports/packages/amd64/all/xfce4-xkb-99.0.tgz
+Link to /usr/ports/packages/amd64/ftp/xfce4-xkb-99.0.tgz

@@ -1,0 +1,4 @@
+--- -kulea-test-daemon-0.1.0 -------------------
+Error deleting directory /usr/local/share/kulea: Directory not empty
+Error deleting directory /usr/local/libexec/kulea: Directory not empty
+Error deleting directory /etc/kulea: Directory not empty

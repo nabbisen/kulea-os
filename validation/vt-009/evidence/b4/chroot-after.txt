@@ -1,0 +1,9 @@
+installed packages in the chroot after the build:
+bzip2-1.0.8p0
+kulea-test-first-0.1.0
+quirks-7.227
+updatedb-0p0
+packages of the test ports:
+-rw-r--r--  2 _pbuild  _pbuild  3441 Dec 27 17:56 /usr/obj/build/usr/ports/packages/amd64/all/kulea-test-daemon-0.1.0.tgz
+-rw-r--r--  3 _pbuild  _pbuild   506 Dec 27 17:56 /usr/obj/build/usr/ports/packages/amd64/all/kulea-test-first-0.1.0.tgz
+-rw-r--r--  3 _pbuild  _pbuild   505 Dec 27 17:56 /usr/obj/build/usr/ports/packages/amd64/all/kulea-test-second-0.1.0.tgz

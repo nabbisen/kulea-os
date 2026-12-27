@@ -1,0 +1,6 @@
+/etc/kulea
+/usr/local/libexec/kulea
+/usr/local/share/kulea
+/var/db/pkg/kulea-test-config-81.0.0
+/etc/passwd:_kuleatest:*:60199:60199:kulea test account:/var/empty:/sbin/nologin
+/etc/group:_kuleatest:*:60199:

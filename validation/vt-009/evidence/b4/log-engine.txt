@@ -1,0 +1,775 @@
+72866@1798394166.76: +
+72866@1798394166.77: T: kulea/kulea-test-daemon 
+72866@1798394166.77: F: kulea/kulea-test-daemon:kulea-test-daemon-0.1.0.tar.gz 
+72866@1798394166.77: +
+72866@1798394166.77: J: kulea/kulea-test-daemon:kulea-test-daemon-0.1.0.tar.gz 
+72866@1798394166.79: T: kulea/kulea-test-second 
+72866@1798394166.79: +
+72866@1798394166.81: B: devel/json-c 
+72866@1798394166.81: F: devel/json-c:json-c-0.19.tar.gz 
+72866@1798394166.81: +
+72866@1798394166.81: I: devel/json-c # json-c-0.19
+72866@1798394166.82: J: devel/json-c:json-c-0.19.tar.gz 
+72866@1798394166.83: T: kulea/kulea-test-first 
+72866@1798394166.84: E: devel/json-c:json-c-0.19.tar.gz 
+72866@1798394166.84: B: kulea/kulea-test-daemon:kulea-test-daemon-0.1.0.tar.gz 
+72866@1798394166.84: +
+72866@1798394166.84: Q: kulea/kulea-test-daemon 
+72866@1798394166.84: J: kulea/kulea-test-daemon  localhost
+72866@1798394166.86: B: x11/gnome/py-atspi 
+72866@1798394166.86: F: x11/gnome/py-atspi:gnome/pyatspi-2.58.2.tar.xz 
+72866@1798394166.86: +
+72866@1798394166.86: J: x11/gnome/py-atspi:gnome/pyatspi-2.58.2.tar.xz 
+72866@1798394166.87: +
+72866@1798394166.90: B: archivers/bzip2 
+72866@1798394166.90: F: archivers/bzip2:bzip2-1.0.8.tar.gz 
+72866@1798394166.90: +
+72866@1798394166.90: I: archivers/bzip2 # bzip2-1.0.8p0
+72866@1798394166.90: Q: kulea/kulea-test-first 
+72866@1798394166.90: J: archivers/bzip2:bzip2-1.0.8.tar.gz 
+72866@1798394166.92: B: archivers/xz 
+72866@1798394166.92: F: archivers/xz:xz-5.8.4.tar.gz 
+72866@1798394166.92: E: archivers/bzip2:bzip2-1.0.8.tar.gz 
+72866@1798394166.93: +
+72866@1798394166.93: I: archivers/xz # xz-5.8.4
+72866@1798394166.93: J: archivers/xz:xz-5.8.4.tar.gz 
+72866@1798394166.96: T: devel/cmake/core 
+72866@1798394166.96: F: devel/cmake/core,-help:cmake-4.3.5.tar.gz 
+72866@1798394167.01: B: devel/gettext,-runtime 
+72866@1798394167.01: F: devel/gettext,-runtime:gettext-1.0.tar.xz 
+72866@1798394167.01: T: devel/gettext,-tools 
+72866@1798394167.01: T: devel/gettext,-textstyle 
+72866@1798394167.03: T: devel/meson 
+72866@1798394167.03: F: devel/meson:meson-1.12.1.tar.gz 
+72866@1798394167.05: T: devel/ninja 
+72866@1798394167.05: F: devel/ninja:ninja-1.11.1.tar.gz 
+72866@1798394167.08: B: devel/py-gobject3 
+72866@1798394167.08: F: devel/py-gobject3:pygobject-3.56.3.tar.gz 
+72866@1798394167.15: B: lang/python/3,-main 
+72866@1798394167.15: F: lang/python/3,-tests:Python-3.14.7.tgz 
+72866@1798394167.15: T: lang/python/3,-tkinter 
+72866@1798394167.15: B: lang/python/3 
+72866@1798394167.16: B: x11/gnome/at-spi2-core 
+72866@1798394167.17: F: x11/gnome/at-spi2-core:gnome/at-spi2-core-2.60.6.tar.xz 
+72866@1798394167.17: B: archivers/xz 
+72866@1798394167.17: T: devel/gettext,-tools 
+72866@1798394167.17: B: archivers/bzip2 
+72866@1798394167.17: F: archivers/bzip2:bzip2-1.0.8.tar.gz 
+72866@1798394167.17: T: devel/cmake/core,,-main 
+72866@1798394167.17: T: devel/meson 
+72866@1798394167.20: T: archivers/libarchive 
+72866@1798394167.20: F: archivers/libarchive:libarchive-3.8.9.tar.xz 
+72866@1798394167.22: B: archivers/zstd 
+72866@1798394167.22: F: archivers/zstd:zstd-1.5.7.tar.gz 
+72866@1798394167.23: B: converters/libiconv 
+72866@1798394167.23: F: converters/libiconv:libiconv-1.19.tar.gz 
+72866@1798394167.24: T: databases/gdbm 
+72866@1798394167.25: F: databases/gdbm:gdbm-1.26.tar.gz 
+72866@1798394167.26: B: databases/sqlite3 
+72866@1798394167.26: F: databases/sqlite3:sqlite-src-3530200.zip 
+72866@1798394167.28: T: devel/autoconf/2.72 
+72866@1798394167.28: F: devel/autoconf/2.72:autoconf-2.72.tar.gz 
+72866@1798394167.30: T: devel/dwz 
+72866@1798394167.30: F: devel/dwz:xxhash-0.8.3.h 
+72866@1798394167.30: F: devel/dwz:dwz-0.16.tar.gz 
+72866@1798394167.32: B: devel/glib2 
+72866@1798394167.32: F: devel/glib2:glib-2.88.3.tar.xz 
+72866@1798394167.34: B: devel/gobject-introspection 
+72866@1798394167.34: F: devel/gobject-introspection:gobject-introspection-1.86.0.tar.xz 
+72866@1798394167.35: T: devel/gpatch 
+72866@1798394167.35: F: devel/gpatch:patch-2.8.tar.xz 
+72866@1798394167.37: T: devel/jsoncpp 
+72866@1798394167.37: F: devel/jsoncpp:jsoncpp-1.9.8.tar.gz 
+72866@1798394167.38: B: devel/libffi 
+72866@1798394167.38: F: devel/libffi:libffi-3.8.0.tar.gz 
+72866@1798394167.40: T: devel/libuv 
+72866@1798394167.40: F: devel/libuv:libuv-v1.52.1.tar.gz 
+72866@1798394167.41: T: devel/metaauto 
+72866@1798394167.41: F: devel/metaauto:pkg-config-0.29.2.tar.gz 
+72866@1798394167.43: T: devel/py-build 
+72866@1798394167.43: F: devel/py-build:build-1.6.1.tar.gz 
+72866@1798394167.45: T: devel/py-installer 
+72866@1798394167.45: F: devel/py-installer:installer-1.0.1.tar.gz 
+72866@1798394167.47: B: devel/py-setuptools 
+72866@1798394167.47: F: devel/py-setuptools:setuptools-80.9.0.tar.gz 
+72866@1798394167.49: B: devel/py-wheel 
+72866@1798394167.49: F: devel/py-wheel:wheel-0.48.0.tar.gz 
+72866@1798394167.50: T: devel/re2c 
+72866@1798394167.50: F: devel/re2c:re2c-4.6.tar.xz 
+72866@1798394167.52: B: graphics/cairo 
+72866@1798394167.52: F: graphics/cairo:cairo-1.18.6.tar.xz 
+72866@1798394167.55: B: graphics/py-cairo 
+72866@1798394167.55: F: graphics/py-cairo:pycairo-1.29.1.tar.gz 
+72866@1798394167.56: T: lang/tcl/8.6 
+72866@1798394167.56: F: lang/tcl/8.6:tcl-core8.6.18-src.tar.gz 
+72866@1798394167.57: T: net/curl 
+72866@1798394167.57: F: net/curl:curl-8.22.0.tar.xz 
+72866@1798394167.59: T: security/rhash 
+72866@1798394167.59: F: security/rhash:RHash-1.4.6.tar.gz 
+72866@1798394167.61: B: textproc/libxml 
+72866@1798394167.61: F: textproc/libxml:libxml2-2.15.4.tar.xz 
+72866@1798394167.63: B: x11/dbus 
+72866@1798394167.63: F: x11/dbus:dbus-1.16.2.tar.xz 
+72866@1798394167.63: B: x11/dbus,-main 
+72866@1798394167.65: T: x11/tk/8.6 
+72866@1798394167.65: F: x11/tk/8.6:tk8.6.18-src.tar.gz 
+72866@1798394167.65: T: devel/py-installer 
+72866@1798394167.65: T: devel/dwz 
+72866@1798394167.65: T: devel/meson 
+72866@1798394167.65: T: lang/tcl/8.6 
+72866@1798394167.65: T: devel/py-build 
+72866@1798394167.65: T: devel/gettext,-tools 
+72866@1798394167.65: T: devel/metaauto 
+72866@1798394167.69: B: archivers/lz4 
+72866@1798394167.69: F: archivers/lz4:lz4-1.10.0.tar.gz 
+72866@1798394167.70: B: archivers/lzo2 
+72866@1798394167.70: F: archivers/lzo2:lzo-2.10.tar.gz 
+72866@1798394167.72: T: archivers/unzip 
+72866@1798394167.72: F: archivers/unzip:unzip60.tar.gz 
+72866@1798394167.73: T: converters/sqlite2mdoc 
+72866@1798394167.73: F: converters/sqlite2mdoc:sqlite2mdoc-1.0.1.tar.gz 
+72866@1798394167.75: T: devel/autoconf/2.71 
+72866@1798394167.75: F: devel/autoconf/2.71:autoconf-2.71.tar.gz 
+72866@1798394167.77: T: devel/automake/1.16 
+72866@1798394167.77: F: devel/automake/1.16:automake-1.16.5.tar.xz 
+72866@1798394167.79: T: devel/bison 
+72866@1798394167.79: F: devel/bison:bison-3.8.2.tar.xz 
+72866@1798394167.81: T: devel/glib2,bootstrap 
+72866@1798394167.82: T: devel/gmake 
+72866@1798394167.82: F: devel/gmake:make-4.4.1.tar.lz 
+72866@1798394167.84: T: devel/help2man 
+72866@1798394167.84: F: devel/help2man:help2man-1.49.3.tar.xz 
+72866@1798394167.86: T: devel/libtool,-ltdl 
+72866@1798394167.86: F: devel/libtool,-ltdl:libtool-2.4.2.tar.gz 
+72866@1798394167.86: T: devel/libtool 
+72866@1798394167.87: B: devel/pcre2 
+72866@1798394167.87: F: devel/pcre2:pcre2-10.48.tar.gz 
+72866@1798394167.89: T: devel/py-flit_core 
+72866@1798394167.89: F: devel/py-flit_core:flit_core-3.12.0.tar.gz 
+72866@1798394167.91: B: devel/py-more-itertools 
+72866@1798394167.91: F: devel/py-more-itertools:more_itertools-10.8.0.tar.gz 
+72866@1798394167.92: T: devel/py-pyproject_hooks 
+72866@1798394167.92: F: devel/py-pyproject_hooks:pyproject_hooks-1.3.3.tar.gz 
+72866@1798394167.94: B: graphics/png 
+72866@1798394167.94: F: graphics/png:libpng-1.6.59.tar.gz 
+72866@1798394167.95: T: net/ngtcp2 
+72866@1798394167.95: F: net/ngtcp2:ngtcp2-1.25.0.tar.gz 
+72866@1798394167.96: T: security/libb2 
+72866@1798394167.96: F: security/libb2:libb2-0.98.1.tar.gz 
+72866@1798394168.01: T: shells/bash 
+72866@1798394168.01: F: shells/bash:bash/bash53-010 
+72866@1798394168.01: F: shells/bash:bash/bash53-019 
+72866@1798394168.01: F: shells/bash:bash/bash53-008 
+72866@1798394168.01: F: shells/bash:bash/bash53-005 
+72866@1798394168.01: F: shells/bash:bash/bash53-001 
+72866@1798394168.01: F: shells/bash:bash/bash53-013 
+72866@1798394168.01: F: shells/bash:bash/bash53-018 
+72866@1798394168.01: F: shells/bash:bash/bash53-015 
+72866@1798394168.01: F: shells/bash:bash/bash53-002 
+72866@1798394168.01: F: shells/bash:bash/bash53-009 
+72866@1798394168.01: F: shells/bash:bash/bash53-011 
+72866@1798394168.01: F: shells/bash:bash/bash53-007 
+72866@1798394168.01: F: shells/bash:bash/bash53-016 
+72866@1798394168.01: F: shells/bash:bash/bash-5.3-0.tar.gz 
+72866@1798394168.01: F: shells/bash:bash/bash53-004 
+72866@1798394168.01: F: shells/bash:bash/bash53-003 
+72866@1798394168.01: F: shells/bash:bash/bash53-014 
+72866@1798394168.01: F: shells/bash:bash/bash53-017 
+72866@1798394168.01: F: shells/bash:bash/bash53-012 
+72866@1798394168.01: F: shells/bash:bash/bash53-006 
+72866@1798394168.01: F: shells/bash:bash/bash53-020 
+72866@1798394168.05: T: shells/bash-completion 
+72866@1798394168.05: F: shells/bash-completion:bash-completion-2.17.0.tar.gz 
+72866@1798394168.06: T: sysutils/ggrep 
+72866@1798394168.06: F: sysutils/ggrep:grep-3.11.tar.xz 
+72866@1798394168.08: B: sysutils/py-packaging 
+72866@1798394168.08: F: sysutils/py-packaging:packaging-26.3.tar.gz 
+72866@1798394168.09: T: textproc/docbook-xsl 
+72866@1798394168.09: F: textproc/docbook-xsl:docbook-xsl-1.79.1.tar.bz2 
+72866@1798394168.15: T: textproc/py-docutils 
+72866@1798394168.15: F: textproc/py-docutils:docutils-0.22.4.tar.gz 
+72866@1798394168.15: B: textproc/py-markdown 
+72866@1798394168.15: F: textproc/py-markdown:markdown-3.10.3.tar.gz 
+72866@1798394168.17: T: www/nghttp2 
+72866@1798394168.17: F: www/nghttp2:nghttp2-1.70.0.tar.gz 
+72866@1798394168.18: T: www/nghttp3 
+72866@1798394168.18: F: www/nghttp3:nghttp3-1.18.0.tar.gz 
+72866@1798394168.21: B: www/py-mako 
+72866@1798394168.21: F: www/py-mako:mako-1.3.12.tar.gz 
+72866@1798394168.21: T: devel/py-flit_core 
+72866@1798394168.21: T: devel/autoconf/2.71 
+72866@1798394168.21: T: devel/py-installer 
+72866@1798394168.21: T: devel/dwz 
+72866@1798394168.21: T: devel/libtool 
+72866@1798394168.21: T: shells/bash 
+72866@1798394168.21: T: archivers/unzip 
+72866@1798394168.21: T: devel/meson 
+72866@1798394168.21: T: devel/py-build 
+72866@1798394168.21: T: devel/gettext,-tools 
+72866@1798394168.21: T: devel/metaauto 
+72866@1798394168.21: T: devel/automake/1.16 
+72866@1798394168.21: T: devel/gmake 
+72866@1798394168.27: T: devel/autoconf/2.67 
+72866@1798394168.27: F: devel/autoconf/2.67:autoconf-2.67.tar.gz 
+72866@1798394168.31: T: devel/autoconf/2.69 
+72866@1798394168.31: F: devel/autoconf/2.69:autoconf-2.69.tar.gz 
+72866@1798394168.33: T: devel/m4 
+72866@1798394168.33: F: devel/m4:m4-1.4.21.tar.xz 
+72866@1798394168.36: T: textproc/docbook 
+72866@1798394168.36: F: textproc/docbook:docbook/sgml/4.0/docbk40.zip 
+72866@1798394168.36: F: textproc/docbook:docbook/examples.zip 
+72866@1798394168.36: F: textproc/docbook:docbook/sgml/3.1/docbk31.zip 
+72866@1798394168.36: F: textproc/docbook:docbook/xml/4.1.2/docbkx412.zip 
+72866@1798394168.36: F: textproc/docbook:docbook/xml/4.1/docbkx41.zip 
+72866@1798394168.36: F: textproc/docbook:docbook/xml/4.2/docbook-xml-4.2.zip 
+72866@1798394168.36: F: textproc/docbook:docbook/xml/4.3/docbook-xml-4.3.zip 
+72866@1798394168.36: F: textproc/docbook:docbook/sgml/3.0/docbk30.zip 
+72866@1798394168.36: F: textproc/docbook:docbook/sgml/2.4.1/docbk241.zip 
+72866@1798394168.36: F: textproc/docbook:docbook/xml/4.4/docbook-xml-4.4.zip 
+72866@1798394168.36: F: textproc/docbook:docbook/sgml/4.1/docbk41.zip 
+72866@1798394168.36: F: textproc/docbook:docbook/xml/4.5/docbook-xml-4.5.zip 
+72866@1798394168.37: T: textproc/libxslt 
+72866@1798394168.37: F: textproc/libxslt:libxslt-1.1.45.tar.xz 
+72866@1798394168.39: B: textproc/py-MarkupSafe 
+72866@1798394168.39: F: textproc/py-MarkupSafe:markupsafe-3.0.3.tar.gz 
+72866@1798394168.40: T: textproc/py-pygments 
+72866@1798394168.40: F: textproc/py-pygments:pygments-2.21.0.tar.gz 
+72866@1798394168.42: B: www/py-beaker 
+72866@1798394168.42: F: www/py-beaker:Beaker-1.13.0.tar.gz 
+72866@1798394168.42: T: devel/help2man 
+72866@1798394168.42: T: archivers/unzip 
+72866@1798394168.42: T: devel/py-installer 
+72866@1798394168.42: T: devel/dwz 
+72866@1798394168.42: T: devel/metaauto 
+72866@1798394168.42: T: devel/gmake 
+72866@1798394168.42: T: devel/py-build 
+72866@1798394168.47: T: devel/py-hatchling 
+72866@1798394168.47: F: devel/py-hatchling:hatchling-1.32.4.tar.gz 
+72866@1798394168.49: B: security/py-cryptodome 
+72866@1798394168.49: F: security/py-cryptodome:pycryptodome-3.23.0.tar.gz 
+72866@1798394168.50: T: textproc/docbook-dsssl 
+72866@1798394168.50: F: textproc/docbook-dsssl:docbook-dsssl-doc-1.79.tar.gz 
+72866@1798394168.50: F: textproc/docbook-dsssl:docbook-dsssl-1.79.tar.gz 
+72866@1798394168.52: T: textproc/intltool 
+72866@1798394168.52: F: textproc/intltool:intltool-0.51.0.tar.gz 
+72866@1798394168.53: T: textproc/iso8879 
+72866@1798394168.53: F: textproc/iso8879:ISOEnts.zip 
+72866@1798394168.53: T: archivers/unzip 
+72866@1798394168.53: T: devel/py-installer 
+72866@1798394168.53: T: devel/gettext,-tools 
+72866@1798394168.53: T: devel/gmake 
+72866@1798394168.53: T: devel/py-build 
+72866@1798394168.55: B: devel/gmp 
+72866@1798394168.55: F: devel/gmp:gmp-6.3.0.tar.xz 
+72866@1798394168.55: B: devel/gmp,-main 
+72866@1798394168.57: T: devel/py-editables 
+72866@1798394168.57: F: devel/py-editables:editables-0.6.tar.gz 
+72866@1798394168.58: T: devel/py-pathspec 
+72866@1798394168.58: F: devel/py-pathspec:pathspec-1.1.1.tar.gz 
+72866@1798394168.60: T: devel/py-pluggy 
+72866@1798394168.60: F: devel/py-pluggy:pluggy-1.6.0.tar.gz 
+72866@1798394168.61: T: devel/py-trove-classifiers 
+72866@1798394168.61: F: devel/py-trove-classifiers:trove_classifiers-2026.9.21.13.tar.gz 
+72866@1798394168.62: T: textproc/p5-XML-Parser 
+72866@1798394168.63: F: textproc/p5-XML-Parser:XML-Parser-2.59.tar.gz 
+72866@1798394168.64: T: textproc/py-tomlkit 
+72866@1798394168.64: F: textproc/py-tomlkit:tomlkit-0.15.1.tar.gz 
+72866@1798394168.64: T: devel/py-flit_core 
+72866@1798394168.64: T: devel/dwz 
+72866@1798394168.64: T: devel/py-installer 
+72866@1798394168.64: T: devel/py-build 
+72866@1798394168.66: T: devel/p5-File-ShareDir 
+72866@1798394168.66: F: devel/p5-File-ShareDir:File-ShareDir-1.118.tar.gz 
+72866@1798394168.67: T: devel/p5-File-ShareDir-Install 
+72866@1798394168.67: F: devel/p5-File-ShareDir-Install:File-ShareDir-Install-0.14.tar.gz 
+72866@1798394168.69: T: devel/py-calver 
+72866@1798394168.69: F: devel/py-calver:calver-2025.4.17.tar.gz 
+72866@1798394168.70: T: devel/py-poetry-core 
+72866@1798394168.70: F: devel/py-poetry-core:poetry_core-2.5.0.tar.gz 
+72866@1798394168.71: T: devel/py-setuptools_scm 
+72866@1798394168.71: F: devel/py-setuptools_scm:setuptools_scm-9.2.2.tar.gz 
+72866@1798394168.71: T: devel/py-installer 
+72866@1798394168.71: T: devel/py-build 
+72866@1798394168.73: T: devel/p5-Class-Inspector 
+72866@1798394168.73: F: devel/p5-Class-Inspector:Class-Inspector-1.36.tar.gz 
+72866@1798394168.73: +
+72866@1798394168.73: I: archivers/bzip2 # bzip2-1.0.8p0
+72866@1798394168.73: I: devel/libffi # libffi-3.8.0
+72866@1798394168.73: I: databases/sqlite3 # sqlite3-3.53.2
+72866@1798394168.73: I: devel/pcre2 # pcre2-10.48
+72866@1798394168.73: I: archivers/lzo2 # lzo2-2.10p2
+72866@1798394168.73: I: archivers/lz4 # lz4-1.10.0
+72866@1798394168.73: I: x11/dbus # dbus-1.16.2p1v0
+72866@1798394168.73: I: archivers/xz # xz-5.8.4
+72866@1798394168.73: I: converters/libiconv # libiconv-1.19
+72866@1798394168.73: I: devel/gmp,-main # gmp-6.3.0p0
+72866@1798394168.73: I: x11/dbus,-main # dbus-1.16.2p1v0
+72866@1798394168.73: I: devel/gmp # gmp-6.3.0p0
+72866@1798394168.73: I: graphics/png # png-1.6.59
+72866@1798394168.73: I: archivers/zstd # zstd-1.5.7p0
+72866@1798394168.73: I: devel/gettext,-runtime # gettext-runtime-1.0
+72866@1798394168.73: I: lang/python/3,-main # python-3.14.7p0
+72866@1798394168.73: I: textproc/libxml # libxml-2.15.4
+72866@1798394168.73: I: lang/python/3 # python-3.14.7p0
+72866@1798394168.73: I: sysutils/py-packaging # py3-packaging-26.3
+72866@1798394168.73: I: devel/py-wheel # py3-wheel-0.48.0
+72866@1798394168.73: I: devel/glib2 # glib2-2.88.3p1
+72866@1798394168.73: I: textproc/py-markdown # py3-markdown-3.10.3p0
+72866@1798394168.73: I: devel/py-more-itertools # py3-more-itertools-10.8.0p1
+72866@1798394168.73: I: x11/gnome/at-spi2-core # at-spi2-core-2.60.6
+72866@1798394168.73: I: security/py-cryptodome # py3-cryptodome-3.23.0
+72866@1798394168.73: I: devel/py-setuptools # py3-setuptools-80.9.0v0
+72866@1798394168.73: I: textproc/py-MarkupSafe # py3-MarkupSafe-3.0.3p1
+72866@1798394168.73: I: graphics/cairo # cairo-1.18.6
+72866@1798394168.73: I: graphics/py-cairo # py3-cairo-1.29.1
+72866@1798394168.73: I: www/py-beaker # py3-beaker-1.13.0p3
+72866@1798394168.73: I: www/py-mako # py3-mako-1.3.12p0
+72866@1798394168.74: +
+72866@1798394168.74: J: kulea/kulea-test-first  localhost
+72866@1798394169.69: B: kulea/kulea-test-first 
+72866@1798394169.69: +
+72866@1798394169.69: I: kulea/kulea-test-first # kulea-test-first-0.1.0
+72866@1798394169.69: Q: kulea/kulea-test-second 
+72866@1798394169.69: J: kulea/kulea-test-second  localhost
+72866@1798394170.59: B: kulea/kulea-test-second 
+72866@1798394170.59: +
+72866@1798394170.59: I: kulea/kulea-test-second # kulea-test-second-0.1.0
+72866@1798394170.78: +
+72866@1798394170.83: B: kulea/kulea-test-daemon 
+72866@1798394171.96: E: archivers/xz:xz-5.8.4.tar.gz 
+72866@1798394171.96: +
+72866@1798394171.96: J: devel/p5-Class-Inspector:Class-Inspector-1.36.tar.gz 
+72866@1798394171.97: E: devel/p5-Class-Inspector:Class-Inspector-1.36.tar.gz 
+72866@1798394171.97: +
+72866@1798394171.97: J: devel/p5-File-ShareDir:File-ShareDir-1.118.tar.gz 
+72866@1798394171.98: E: x11/gnome/py-atspi:gnome/pyatspi-2.58.2.tar.xz 
+72866@1798394171.98: J: devel/p5-File-ShareDir-Install:File-ShareDir-Install-0.14.tar.gz 
+72866@1798394171.98: E: devel/p5-File-ShareDir:File-ShareDir-1.118.tar.gz 
+72866@1798394171.98: J: devel/py-flit_core:flit_core-3.12.0.tar.gz 
+72866@1798394171.99: E: devel/p5-File-ShareDir-Install:File-ShareDir-Install-0.14.tar.gz 
+72866@1798394171.99: J: devel/help2man:help2man-1.49.3.tar.xz 
+72866@1798394172.00: E: devel/py-flit_core:flit_core-3.12.0.tar.gz 
+72866@1798394172.00: J: converters/sqlite2mdoc:sqlite2mdoc-1.0.1.tar.gz 
+72866@1798394177.01: E: converters/sqlite2mdoc:sqlite2mdoc-1.0.1.tar.gz 
+72866@1798394177.01: +
+72866@1798394177.01: J: devel/gpatch:patch-2.8.tar.xz 
+72866@1798394177.02: +
+72866@1798394178.76: +
+72866@1798394187.07: +
+72866@1798394187.08: E: devel/gpatch:patch-2.8.tar.xz 
+72866@1798394187.08: +
+72866@1798394187.08: J: databases/gdbm:gdbm-1.26.tar.gz 
+72866@1798394188.76: +
+72866@1798394192.01: +
+72866@1798394192.02: +
+72866@1798394201.08: +
+72866@1798394207.13: +
+72866@1798394207.14: +
+72866@1798394207.15: E: databases/gdbm:gdbm-1.26.tar.gz 
+72866@1798394207.15: J: archivers/unzip:unzip60.tar.gz 
+72866@1798394207.18: E: archivers/unzip:unzip60.tar.gz 
+72866@1798394207.18: J: devel/re2c:re2c-4.6.tar.xz 
+72866@1798394207.19: E: devel/re2c:re2c-4.6.tar.xz 
+72866@1798394207.19: J: devel/metaauto:pkg-config-0.29.2.tar.gz 
+72866@1798394214.26: +
+72866@1798394224.27: +
+72866@1798394232.06: E: devel/help2man:help2man-1.49.3.tar.xz 
+72866@1798394232.06: +
+72866@1798394232.06: J: devel/m4:m4-1.4.21.tar.xz 
+72866@1798394232.07: +
+72866@1798394234.28: +
+72866@1798394237.13: E: devel/m4:m4-1.4.21.tar.xz 
+72866@1798394237.13: +
+72866@1798394237.13: J: devel/pcre2:pcre2-10.48.tar.gz 
+72866@1798394237.14: E: devel/pcre2:pcre2-10.48.tar.gz 
+72866@1798394237.14: +
+72866@1798394237.14: J: lang/tcl/8.6:tcl-core8.6.18-src.tar.gz 
+72866@1798394237.15: E: lang/tcl/8.6:tcl-core8.6.18-src.tar.gz 
+72866@1798394237.15: J: textproc/docbook-xsl:docbook-xsl-1.79.1.tar.bz2 
+72866@1798394237.16: E: textproc/docbook-xsl:docbook-xsl-1.79.1.tar.bz2 
+72866@1798394237.16: J: devel/dwz:dwz-0.16.tar.gz 
+72866@1798394237.17: E: devel/dwz:dwz-0.16.tar.gz 
+72866@1798394237.17: J: textproc/docbook-dsssl:docbook-dsssl-doc-1.79.tar.gz 
+72866@1798394237.18: E: textproc/docbook-dsssl:docbook-dsssl-doc-1.79.tar.gz 
+72866@1798394237.18: J: devel/dwz:xxhash-0.8.3.h 
+72866@1798394244.29: +
+72866@1798394247.20: E: devel/dwz:xxhash-0.8.3.h 
+72866@1798394247.20: +
+72866@1798394247.20: J: textproc/docbook-dsssl:docbook-dsssl-1.79.tar.gz 
+72866@1798394247.21: E: devel/metaauto:pkg-config-0.29.2.tar.gz 
+72866@1798394247.21: +
+72866@1798394247.21: J: shells/bash:bash/bash53-005 
+72866@1798394247.22: E: textproc/docbook-dsssl:docbook-dsssl-1.79.tar.gz 
+72866@1798394247.22: J: shells/bash:bash/bash53-004 
+72866@1798394252.26: +
+72866@1798394252.27: +
+72866@1798394252.29: E: shells/bash:bash/bash53-004 
+72866@1798394252.29: J: shells/bash:bash/bash53-006 
+72866@1798394254.30: +
+72866@1798394262.32: +
+72866@1798394262.33: +
+72866@1798394262.35: E: shells/bash:bash/bash53-006 
+72866@1798394262.36: J: shells/bash:bash/bash53-007 
+72866@1798394264.31: +
+72866@1798394267.26: +
+72866@1798394267.27: +
+72866@1798394267.29: E: shells/bash:bash/bash53-005 
+72866@1798394267.29: J: shells/bash:bash/bash53-010 
+72866@1798394274.32: +
+72866@1798394282.37: +
+72866@1798394282.38: +
+72866@1798394284.33: +
+72866@1798394294.34: +
+72866@1798394304.36: +
+72866@1798394307.31: +
+72866@1798394307.32: +
+72866@1798394307.33: E: shells/bash:bash/bash53-010 
+72866@1798394307.34: J: shells/bash:bash/bash53-013 
+72866@1798394312.36: +
+72866@1798394312.37: +
+72866@1798394312.41: E: shells/bash:bash/bash53-013 
+72866@1798394312.41: J: shells/bash:bash/bash53-001 
+72866@1798394314.36: +
+72866@1798394322.42: E: shells/bash:bash/bash53-007 
+72866@1798394322.42: +
+72866@1798394322.42: J: shells/bash:bash/bash53-020 
+72866@1798394322.43: +
+72866@1798394324.38: +
+72866@1798394327.49: +
+72866@1798394327.50: +
+72866@1798394327.51: E: shells/bash:bash/bash53-001 
+72866@1798394327.51: J: shells/bash:bash/bash53-015 
+72866@1798394334.39: +
+72866@1798394337.55: +
+72866@1798394337.56: +
+72866@1798394337.57: E: shells/bash:bash/bash53-015 
+72866@1798394337.58: J: shells/bash:bash/bash53-014 
+72866@1798394342.48: +
+72866@1798394342.49: +
+72866@1798394342.50: E: shells/bash:bash/bash53-020 
+72866@1798394342.51: J: shells/bash:bash/bash53-017 
+72866@1798394344.40: +
+72866@1798394354.41: +
+72866@1798394357.61: +
+72866@1798394357.62: +
+72866@1798394357.64: E: shells/bash:bash/bash53-014 
+72866@1798394357.65: J: shells/bash:bash/bash53-011 
+72866@1798394364.43: +
+72866@1798394374.45: +
+72866@1798394382.54: +
+72866@1798394382.55: +
+72866@1798394382.58: E: shells/bash:bash/bash53-017 
+72866@1798394382.58: J: shells/bash:bash/bash53-012 
+72866@1798394384.47: +
+72866@1798394387.61: +
+72866@1798394387.62: +
+72866@1798394387.64: E: shells/bash:bash/bash53-012 
+72866@1798394387.65: J: shells/bash:bash/bash53-009 
+72866@1798394394.49: +
+72866@1798394397.68: +
+72866@1798394397.69: +
+72866@1798394402.75: +
+72866@1798394402.76: E: shells/bash:bash/bash53-011 
+72866@1798394402.76: +
+72866@1798394402.77: J: shells/bash:bash/bash53-002 
+72866@1798394404.51: +
+72866@1798394412.83: +
+72866@1798394412.84: +
+72866@1798394412.85: E: shells/bash:bash/bash53-002 
+72866@1798394412.85: J: shells/bash:bash/bash53-018 
+72866@1798394414.52: +
+72866@1798394417.74: +
+72866@1798394417.75: +
+72866@1798394417.75: E: shells/bash:bash/bash53-009 
+72866@1798394417.75: J: shells/bash:bash/bash53-003 
+72866@1798394424.53: +
+72866@1798394434.05: +
+72866@1798394434.06: +
+72866@1798394434.07: E: shells/bash:bash/bash53-018 
+72866@1798394434.07: J: shells/bash:bash/bash53-016 
+72866@1798394434.57: +
+72866@1798394444.72: +
+72866@1798394454.74: +
+72866@1798394457.81: +
+72866@1798394457.82: +
+72866@1798394457.85: E: shells/bash:bash/bash53-003 
+72866@1798394457.86: J: shells/bash:bash/bash53-019 
+72866@1798394462.98: +
+72866@1798394463.03: +
+72866@1798394463.08: E: shells/bash:bash/bash53-019 
+72866@1798394463.08: J: shells/bash:bash/bash53-008 
+72866@1798394464.79: +
+72866@1798394473.90: +
+72866@1798394473.91: +
+72866@1798394473.93: E: shells/bash:bash/bash53-008 
+72866@1798394473.93: J: devel/py-calver:calver-2025.4.17.tar.gz 
+72866@1798394473.94: E: devel/py-calver:calver-2025.4.17.tar.gz 
+72866@1798394473.94: J: devel/py-editables:editables-0.6.tar.gz 
+72866@1798394474.81: +
+72866@1798394479.75: +
+72866@1798394479.76: +
+72866@1798394479.78: E: shells/bash:bash/bash53-016 
+72866@1798394479.78: J: devel/py-trove-classifiers:trove_classifiers-2026.9.21.13.tar.gz 
+72866@1798394479.79: E: devel/py-trove-classifiers:trove_classifiers-2026.9.21.13.tar.gz 
+72866@1798394479.79: J: textproc/iso8879:ISOEnts.zip 
+72866@1798394479.80: E: textproc/iso8879:ISOEnts.zip 
+72866@1798394479.80: J: devel/py-pyproject_hooks:pyproject_hooks-1.3.3.tar.gz 
+72866@1798394485.60: +
+72866@1798394489.82: E: devel/py-pyproject_hooks:pyproject_hooks-1.3.3.tar.gz 
+72866@1798394489.82: +
+72866@1798394489.83: J: textproc/docbook:docbook/sgml/3.0/docbk30.zip 
+72866@1798394489.89: +
+72866@1798394489.90: E: textproc/docbook:docbook/sgml/3.0/docbk30.zip 
+72866@1798394489.90: J: textproc/docbook:docbook/sgml/2.4.1/docbk241.zip 
+72866@1798394489.95: E: textproc/docbook:docbook/sgml/2.4.1/docbk241.zip 
+72866@1798394489.96: J: textproc/docbook:docbook/sgml/4.0/docbk40.zip 
+72866@1798394493.96: E: devel/py-editables:editables-0.6.tar.gz 
+72866@1798394493.97: +
+72866@1798394493.97: J: textproc/docbook:docbook/sgml/3.1/docbk31.zip 
+72866@1798394494.03: +
+72866@1798394494.03: E: textproc/docbook:docbook/sgml/3.1/docbk31.zip 
+72866@1798394494.04: J: textproc/docbook:docbook/sgml/4.1/docbk41.zip 
+72866@1798394494.07: E: textproc/docbook:docbook/sgml/4.1/docbk41.zip 
+72866@1798394494.08: J: devel/py-hatchling:hatchling-1.32.4.tar.gz 
+72866@1798394494.09: E: devel/py-hatchling:hatchling-1.32.4.tar.gz 
+72866@1798394494.10: J: textproc/docbook:docbook/examples.zip 
+72866@1798394495.62: +
+72866@1798394505.63: +
+72866@1798394510.01: E: textproc/docbook:docbook/sgml/4.0/docbk40.zip 
+72866@1798394510.01: +
+72866@1798394510.01: J: devel/py-wheel:wheel-0.48.0.tar.gz 
+72866@1798394510.02: E: devel/py-wheel:wheel-0.48.0.tar.gz 
+72866@1798394510.02: +
+72866@1798394510.03: J: www/py-beaker:Beaker-1.13.0.tar.gz 
+72866@1798394510.03: E: www/py-beaker:Beaker-1.13.0.tar.gz 
+72866@1798394510.04: J: devel/py-pluggy:pluggy-1.6.0.tar.gz 
+72866@1798394510.04: E: devel/py-pluggy:pluggy-1.6.0.tar.gz 
+72866@1798394510.05: J: textproc/docbook:docbook/xml/4.1/docbkx41.zip 
+72866@1798394510.06: E: textproc/docbook:docbook/xml/4.1/docbkx41.zip 
+72866@1798394510.07: J: textproc/docbook:docbook/xml/4.1.2/docbkx412.zip 
+72866@1798394515.64: +
+72866@1798394525.66: +
+72866@1798394534.12: E: textproc/docbook:docbook/examples.zip 
+72866@1798394534.12: +
+72866@1798394534.12: J: textproc/docbook:docbook/xml/4.2/docbook-xml-4.2.zip 
+72866@1798394534.13: +
+72866@1798394534.14: E: textproc/docbook:docbook/xml/4.2/docbook-xml-4.2.zip 
+72866@1798394534.14: J: textproc/py-MarkupSafe:markupsafe-3.0.3.tar.gz 
+72866@1798394534.15: E: textproc/py-MarkupSafe:markupsafe-3.0.3.tar.gz 
+72866@1798394534.15: J: textproc/docbook:docbook/xml/4.3/docbook-xml-4.3.zip 
+72866@1798394534.16: E: textproc/docbook:docbook/xml/4.3/docbook-xml-4.3.zip 
+72866@1798394534.17: J: textproc/docbook:docbook/xml/4.4/docbook-xml-4.4.zip 
+72866@1798394535.67: +
+72866@1798394539.19: E: textproc/docbook:docbook/xml/4.4/docbook-xml-4.4.zip 
+72866@1798394539.19: +
+72866@1798394539.19: J: textproc/docbook:docbook/xml/4.5/docbook-xml-4.5.zip 
+72866@1798394539.21: +
+72866@1798394539.21: E: textproc/docbook:docbook/xml/4.5/docbook-xml-4.5.zip 
+72866@1798394539.21: J: devel/py-build:build-1.6.1.tar.gz 
+72866@1798394539.22: E: devel/py-build:build-1.6.1.tar.gz 
+72866@1798394539.22: J: devel/py-pathspec:pathspec-1.1.1.tar.gz 
+72866@1798394539.23: E: devel/py-pathspec:pathspec-1.1.1.tar.gz 
+72866@1798394539.23: J: devel/py-more-itertools:more_itertools-10.8.0.tar.gz 
+72866@1798394539.24: E: devel/py-more-itertools:more_itertools-10.8.0.tar.gz 
+72866@1798394539.24: J: textproc/intltool:intltool-0.51.0.tar.gz 
+72866@1798394545.69: +
+72866@1798394549.26: E: textproc/intltool:intltool-0.51.0.tar.gz 
+72866@1798394549.26: +
+72866@1798394549.26: J: textproc/py-tomlkit:tomlkit-0.15.1.tar.gz 
+72866@1798394549.27: E: textproc/py-tomlkit:tomlkit-0.15.1.tar.gz 
+72866@1798394549.27: +
+72866@1798394549.27: J: devel/py-setuptools_scm:setuptools_scm-9.2.2.tar.gz 
+72866@1798394549.28: E: devel/py-setuptools_scm:setuptools_scm-9.2.2.tar.gz 
+72866@1798394549.29: J: devel/jsoncpp:jsoncpp-1.9.8.tar.gz 
+72866@1798394549.29: E: devel/jsoncpp:jsoncpp-1.9.8.tar.gz 
+72866@1798394549.30: J: devel/ninja:ninja-1.11.1.tar.gz 
+72866@1798394549.30: E: devel/ninja:ninja-1.11.1.tar.gz 
+72866@1798394549.31: J: sysutils/py-packaging:packaging-26.3.tar.gz 
+72866@1798394549.31: E: sysutils/py-packaging:packaging-26.3.tar.gz 
+72866@1798394549.32: J: textproc/py-markdown:markdown-3.10.3.tar.gz 
+72866@1798394550.08: +
+72866@1798394555.09: E: textproc/docbook:docbook/xml/4.1.2/docbkx412.zip 
+72866@1798394555.09: +
+72866@1798394555.09: J: archivers/lz4:lz4-1.10.0.tar.gz 
+72866@1798394555.10: E: archivers/lz4:lz4-1.10.0.tar.gz 
+72866@1798394555.10: +
+72866@1798394555.11: J: www/py-mako:mako-1.3.12.tar.gz 
+72866@1798394555.11: E: www/py-mako:mako-1.3.12.tar.gz 
+72866@1798394555.12: J: devel/py-poetry-core:poetry_core-2.5.0.tar.gz 
+72866@1798394555.12: E: devel/py-poetry-core:poetry_core-2.5.0.tar.gz 
+72866@1798394555.13: J: security/rhash:RHash-1.4.6.tar.gz 
+72866@1798394555.13: E: security/rhash:RHash-1.4.6.tar.gz 
+72866@1798394555.14: J: textproc/p5-XML-Parser:XML-Parser-2.59.tar.gz 
+72866@1798394555.70: +
+72866@1798394565.16: E: textproc/p5-XML-Parser:XML-Parser-2.59.tar.gz 
+72866@1798394565.16: +
+72866@1798394565.16: J: devel/py-installer:installer-1.0.1.tar.gz 
+72866@1798394565.17: E: devel/py-installer:installer-1.0.1.tar.gz 
+72866@1798394565.18: +
+72866@1798394565.18: J: shells/bash-completion:bash-completion-2.17.0.tar.gz 
+72866@1798394565.19: E: shells/bash-completion:bash-completion-2.17.0.tar.gz 
+72866@1798394565.19: J: security/libb2:libb2-0.98.1.tar.gz 
+72866@1798394565.20: E: security/libb2:libb2-0.98.1.tar.gz 
+72866@1798394565.20: J: x11/gnome/at-spi2-core:gnome/at-spi2-core-2.60.6.tar.xz 
+72866@1798394565.71: +
+72866@1798394569.33: E: textproc/py-markdown:markdown-3.10.3.tar.gz 
+72866@1798394569.33: +
+72866@1798394569.33: J: archivers/lzo2:lzo-2.10.tar.gz 
+72866@1798394569.34: E: archivers/lzo2:lzo-2.10.tar.gz 
+72866@1798394569.35: +
+72866@1798394569.35: J: www/nghttp3:nghttp3-1.18.0.tar.gz 
+72866@1798394569.36: E: www/nghttp3:nghttp3-1.18.0.tar.gz 
+72866@1798394569.36: J: graphics/py-cairo:pycairo-1.29.1.tar.gz 
+72866@1798394569.37: E: graphics/py-cairo:pycairo-1.29.1.tar.gz 
+72866@1798394569.37: L: archivers/bzip2:bzip2-1.0.8.tar.gz 
+72866@1798394569.37: J: devel/gobject-introspection:gobject-introspection-1.86.0.tar.xz 
+72866@1798394575.72: +
+72866@1798394585.23: +
+72866@1798394585.24: +
+72866@1798394585.24: E: x11/gnome/at-spi2-core:gnome/at-spi2-core-2.60.6.tar.xz 
+72866@1798394585.25: J: x11/dbus:dbus-1.16.2.tar.xz 
+72866@1798394585.25: E: x11/dbus:dbus-1.16.2.tar.xz 
+72866@1798394585.26: J: net/ngtcp2:ngtcp2-1.25.0.tar.gz 
+72866@1798394585.27: E: net/ngtcp2:ngtcp2-1.25.0.tar.gz 
+72866@1798394585.27: J: devel/gmake:make-4.4.1.tar.lz 
+72866@1798394585.73: +
+72866@1798394595.74: +
+72866@1798394605.75: +
+72866@1798394609.41: +
+72866@1798394609.42: E: devel/gobject-introspection:gobject-introspection-1.86.0.tar.xz 
+72866@1798394609.42: +
+72866@1798394609.42: J: devel/py-setuptools:setuptools-80.9.0.tar.gz 
+72866@1798394609.43: E: devel/py-setuptools:setuptools-80.9.0.tar.gz 
+72866@1798394609.43: J: devel/libuv:libuv-v1.52.1.tar.gz 
+72866@1798394609.44: E: devel/libuv:libuv-v1.52.1.tar.gz 
+72866@1798394609.44: J: devel/py-gobject3:pygobject-3.56.3.tar.gz 
+72866@1798394614.47: +
+72866@1798394614.48: +
+72866@1798394614.48: E: devel/py-gobject3:pygobject-3.56.3.tar.gz 
+72866@1798394614.49: J: textproc/libxslt:libxslt-1.1.45.tar.xz 
+72866@1798394615.76: +
+72866@1798394624.52: +
+72866@1798394624.53: E: textproc/libxslt:libxslt-1.1.45.tar.xz 
+72866@1798394624.53: +
+72866@1798394624.53: J: devel/libffi:libffi-3.8.0.tar.gz 
+72866@1798394624.54: E: devel/libffi:libffi-3.8.0.tar.gz 
+72866@1798394624.54: J: graphics/png:libpng-1.6.59.tar.gz 
+72866@1798394624.55: E: graphics/png:libpng-1.6.59.tar.gz 
+72866@1798394624.56: J: devel/automake/1.16:automake-1.16.5.tar.xz 
+72866@1798394625.29: +
+72866@1798394625.77: +
+72866@1798394630.30: +
+72866@1798394630.31: +
+72866@1798394630.33: E: devel/gmake:make-4.4.1.tar.lz 
+72866@1798394630.33: J: sysutils/ggrep:grep-3.11.tar.xz 
+72866@1798394635.78: +
+72866@1798394640.35: +
+72866@1798394640.36: +
+72866@1798394640.38: E: sysutils/ggrep:grep-3.11.tar.xz 
+72866@1798394640.39: J: devel/autoconf/2.67:autoconf-2.67.tar.gz 
+72866@1798394644.59: +
+72866@1798394644.60: +
+72866@1798394644.61: E: devel/automake/1.16:automake-1.16.5.tar.xz 
+72866@1798394644.61: J: devel/autoconf/2.69:autoconf-2.69.tar.gz 
+72866@1798394645.79: +
+72866@1798394655.80: +
+72866@1798394660.40: +
+72866@1798394660.41: +
+72866@1798394665.81: +
+72866@1798394675.82: +
+72866@1798394684.64: +
+72866@1798394684.65: +
+72866@1798394684.67: E: devel/autoconf/2.69:autoconf-2.69.tar.gz 
+72866@1798394684.67: J: devel/autoconf/2.71:autoconf-2.71.tar.gz 
+72866@1798394685.83: +
+72866@1798394689.70: +
+72866@1798394689.71: +
+72866@1798394689.73: E: devel/autoconf/2.71:autoconf-2.71.tar.gz 
+72866@1798394689.74: J: devel/gmp:gmp-6.3.0.tar.xz 
+72866@1798394695.84: +
+72866@1798394699.76: +
+72866@1798394699.77: +
+72866@1798394700.45: E: devel/autoconf/2.67:autoconf-2.67.tar.gz 
+72866@1798394700.45: +
+72866@1798394700.45: J: devel/autoconf/2.72:autoconf-2.72.tar.gz 
+72866@1798394705.47: +
+72866@1798394705.48: +
+72866@1798394705.85: +
+72866@1798394715.52: E: devel/autoconf/2.72:autoconf-2.72.tar.gz 
+72866@1798394715.52: +
+72866@1798394715.53: J: textproc/py-docutils:docutils-0.22.4.tar.gz 
+72866@1798394715.54: E: textproc/py-docutils:docutils-0.22.4.tar.gz 
+72866@1798394715.54: +
+72866@1798394715.54: J: archivers/zstd:zstd-1.5.7.tar.gz 
+72866@1798394715.55: E: archivers/zstd:zstd-1.5.7.tar.gz 
+72866@1798394715.56: J: devel/libtool,-ltdl:libtool-2.4.2.tar.gz 
+72866@1798394715.86: +
+72866@1798394719.81: E: devel/gmp:gmp-6.3.0.tar.xz 
+72866@1798394719.81: +
+72866@1798394719.81: J: devel/bison:bison-3.8.2.tar.xz 
+72866@1798394719.83: +
+72866@1798394725.87: +
+72866@1798394735.62: +
+72866@1798394735.63: +
+72866@1798394735.66: E: devel/libtool,-ltdl:libtool-2.4.2.tar.gz 
+72866@1798394735.66: J: net/curl:curl-8.22.0.tar.xz 
+72866@1798394735.68: E: net/curl:curl-8.22.0.tar.xz 
+72866@1798394735.68: J: www/nghttp2:nghttp2-1.70.0.tar.gz 
+72866@1798394735.70: E: www/nghttp2:nghttp2-1.70.0.tar.gz 
+72866@1798394735.70: J: textproc/libxml:libxml2-2.15.4.tar.xz 
+72866@1798394735.89: +
+72866@1798394745.91: +
+72866@1798394755.92: +
+72866@1798394759.86: +
+72866@1798394759.87: E: devel/bison:bison-3.8.2.tar.xz 
+72866@1798394759.87: +
+72866@1798394759.87: J: x11/tk/8.6:tk8.6.18-src.tar.gz 
+72866@1798394759.88: E: x11/tk/8.6:tk8.6.18-src.tar.gz 
+72866@1798394759.89: J: security/py-cryptodome:pycryptodome-3.23.0.tar.gz 
+72866@1798394759.90: E: security/py-cryptodome:pycryptodome-3.23.0.tar.gz 
+72866@1798394759.90: J: textproc/py-pygments:pygments-2.21.0.tar.gz 
+72866@1798394759.91: E: textproc/py-pygments:pygments-2.21.0.tar.gz 
+72866@1798394759.91: J: devel/meson:meson-1.12.1.tar.gz 
+72866@1798394759.92: E: devel/meson:meson-1.12.1.tar.gz 
+72866@1798394759.93: J: devel/glib2:glib-2.88.3.tar.xz 
+72866@1798394759.94: +
+72866@1798394764.96: +
+72866@1798394764.97: +
+72866@1798394764.99: E: devel/glib2:glib-2.88.3.tar.xz 
+72866@1798394765.00: J: converters/libiconv:libiconv-1.19.tar.gz 
+72866@1798394765.94: +
+72866@1798394775.05: +
+72866@1798394775.06: +
+72866@1798394775.08: E: converters/libiconv:libiconv-1.19.tar.gz 
+72866@1798394775.08: J: archivers/libarchive:libarchive-3.8.9.tar.xz 
+72866@1798394775.09: E: archivers/libarchive:libarchive-3.8.9.tar.xz 
+72866@1798394775.10: J: devel/gettext,-runtime:gettext-1.0.tar.xz 
+72866@1798394775.73: +
+72866@1798394775.95: +
+72866@1798394780.75: +
+72866@1798394780.75: +
+72866@1798394780.76: E: textproc/libxml:libxml2-2.15.4.tar.xz 
+72866@1798394780.77: J: shells/bash:bash/bash-5.3-0.tar.gz 
+72866@1798394785.96: +
+72866@1798394790.81: +
+72866@1798394790.82: +
+72866@1798394790.85: E: shells/bash:bash/bash-5.3-0.tar.gz 
+72866@1798394790.85: J: devel/cmake/core,-help:cmake-4.3.5.tar.gz 
+72866@1798394790.86: E: devel/cmake/core,-help:cmake-4.3.5.tar.gz 
+72866@1798394790.87: J: databases/sqlite3:sqlite-src-3530200.zip 
+72866@1798394795.12: +
+72866@1798394795.12: +
+72866@1798394795.98: +
+72866@1798394805.99: +
+72866@1798394810.88: E: databases/sqlite3:sqlite-src-3530200.zip 
+72866@1798394810.89: +
+72866@1798394810.89: J: lang/python/3,-tests:Python-3.14.7.tgz 
+72866@1798394810.90: E: lang/python/3,-tests:Python-3.14.7.tgz 
+72866@1798394810.90: +
+72866@1798394810.91: J: graphics/cairo:cairo-1.18.6.tar.xz 
+72866@1798394810.92: E: graphics/cairo:cairo-1.18.6.tar.xz 
+72866@1798394816.01: +
+72866@1798394826.03: +
+72866@1798394835.16: E: devel/gettext,-runtime:gettext-1.0.tar.xz 
+72866@1798394835.16: +
+72866@1798394835.17: +

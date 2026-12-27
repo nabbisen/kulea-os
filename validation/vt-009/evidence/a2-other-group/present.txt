@@ -1,0 +1,4 @@
+/etc/kulea
+/usr/local/libexec/kulea
+/usr/local/share/kulea
+/etc/group:_kuleatest:*:60100:

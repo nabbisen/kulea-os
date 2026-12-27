@@ -1,0 +1,183 @@
+Paths that differ between the measurements r4-update-a (91577 objects) and r4-update-b (91426 objects): 182
+removed /usr/local/lib/xfce4/panel/plugins/libxkb.so
+added   /usr/local/share/examples/kulea-test-official-name
+added   /usr/local/share/examples/kulea-test-official-name/marker
+removed /usr/local/share/icons/hicolor/128x128/apps/org.xfce.panel.xkb.png
+removed /usr/local/share/icons/hicolor/16x16/apps/org.xfce.panel.xkb.png
+removed /usr/local/share/icons/hicolor/32x32/apps/org.xfce.panel.xkb.png
+changed /usr/local/share/icons/hicolor/icon-theme.cache (size, sha256)
+removed /usr/local/share/icons/hicolor/scalable/apps/org.xfce.panel.xkb.svg
+removed /usr/local/share/locale/ar/LC_MESSAGES/xfce4-xkb-plugin.mo
+removed /usr/local/share/locale/ast/LC_MESSAGES/xfce4-xkb-plugin.mo
+removed /usr/local/share/locale/be/LC_MESSAGES/xfce4-xkb-plugin.mo
+removed /usr/local/share/locale/bg/LC_MESSAGES/xfce4-xkb-plugin.mo
+removed /usr/local/share/locale/ca/LC_MESSAGES/xfce4-xkb-plugin.mo
+removed /usr/local/share/locale/cs/LC_MESSAGES/xfce4-xkb-plugin.mo
+removed /usr/local/share/locale/da/LC_MESSAGES/xfce4-xkb-plugin.mo
+removed /usr/local/share/locale/de/LC_MESSAGES/xfce4-xkb-plugin.mo
+removed /usr/local/share/locale/el/LC_MESSAGES/xfce4-xkb-plugin.mo
+removed /usr/local/share/locale/en_AU/LC_MESSAGES/xfce4-xkb-plugin.mo
+removed /usr/local/share/locale/en_CA/LC_MESSAGES/xfce4-xkb-plugin.mo
+removed /usr/local/share/locale/en_GB/LC_MESSAGES/xfce4-xkb-plugin.mo
+removed /usr/local/share/locale/es/LC_MESSAGES/xfce4-xkb-plugin.mo
+removed /usr/local/share/locale/et/LC_MESSAGES/xfce4-xkb-plugin.mo
+removed /usr/local/share/locale/eu/LC_MESSAGES/xfce4-xkb-plugin.mo
+removed /usr/local/share/locale/fi/LC_MESSAGES/xfce4-xkb-plugin.mo
+removed /usr/local/share/locale/fr/LC_MESSAGES/xfce4-xkb-plugin.mo
+removed /usr/local/share/locale/gl/LC_MESSAGES/xfce4-xkb-plugin.mo
+removed /usr/local/share/locale/he/LC_MESSAGES/xfce4-xkb-plugin.mo
+removed /usr/local/share/locale/hr/LC_MESSAGES/xfce4-xkb-plugin.mo
+removed /usr/local/share/locale/hu/LC_MESSAGES/xfce4-xkb-plugin.mo
+removed /usr/local/share/locale/hy_AM/LC_MESSAGES/xfce4-xkb-plugin.mo
+removed /usr/local/share/locale/hye/LC_MESSAGES/xfce4-xkb-plugin.mo
+removed /usr/local/share/locale/id/LC_MESSAGES/xfce4-xkb-plugin.mo
+removed /usr/local/share/locale/ie/LC_MESSAGES/xfce4-xkb-plugin.mo
+removed /usr/local/share/locale/is/LC_MESSAGES/xfce4-xkb-plugin.mo
+removed /usr/local/share/locale/it/LC_MESSAGES/xfce4-xkb-plugin.mo
+removed /usr/local/share/locale/ja/LC_MESSAGES/xfce4-xkb-plugin.mo
+removed /usr/local/share/locale/ka/LC_MESSAGES/xfce4-xkb-plugin.mo
+removed /usr/local/share/locale/kk/LC_MESSAGES/xfce4-xkb-plugin.mo
+removed /usr/local/share/locale/ko/LC_MESSAGES/xfce4-xkb-plugin.mo
+removed /usr/local/share/locale/lt/LC_MESSAGES/xfce4-xkb-plugin.mo
+removed /usr/local/share/locale/lv/LC_MESSAGES/xfce4-xkb-plugin.mo
+removed /usr/local/share/locale/ms/LC_MESSAGES/xfce4-xkb-plugin.mo
+removed /usr/local/share/locale/nb/LC_MESSAGES/xfce4-xkb-plugin.mo
+removed /usr/local/share/locale/nl/LC_MESSAGES/xfce4-xkb-plugin.mo
+removed /usr/local/share/locale/oc/LC_MESSAGES/xfce4-xkb-plugin.mo
+removed /usr/local/share/locale/pl/LC_MESSAGES/xfce4-xkb-plugin.mo
+removed /usr/local/share/locale/pt/LC_MESSAGES/xfce4-xkb-plugin.mo
+removed /usr/local/share/locale/pt_BR/LC_MESSAGES/xfce4-xkb-plugin.mo
+removed /usr/local/share/locale/ro/LC_MESSAGES/xfce4-xkb-plugin.mo
+removed /usr/local/share/locale/ru/LC_MESSAGES/xfce4-xkb-plugin.mo
+removed /usr/local/share/locale/sk/LC_MESSAGES/xfce4-xkb-plugin.mo
+removed /usr/local/share/locale/sl/LC_MESSAGES/xfce4-xkb-plugin.mo
+removed /usr/local/share/locale/sq/LC_MESSAGES/xfce4-xkb-plugin.mo
+removed /usr/local/share/locale/sr/LC_MESSAGES/xfce4-xkb-plugin.mo
+removed /usr/local/share/locale/sv/LC_MESSAGES/xfce4-xkb-plugin.mo
+removed /usr/local/share/locale/th/LC_MESSAGES/xfce4-xkb-plugin.mo
+removed /usr/local/share/locale/tr/LC_MESSAGES/xfce4-xkb-plugin.mo
+removed /usr/local/share/locale/ug/LC_MESSAGES/xfce4-xkb-plugin.mo
+removed /usr/local/share/locale/uk/LC_MESSAGES/xfce4-xkb-plugin.mo
+removed /usr/local/share/locale/ur/LC_MESSAGES/xfce4-xkb-plugin.mo
+removed /usr/local/share/locale/ur_PK/LC_MESSAGES/xfce4-xkb-plugin.mo
+removed /usr/local/share/locale/uz/LC_MESSAGES/xfce4-xkb-plugin.mo
+removed /usr/local/share/locale/uz@Latn/LC_MESSAGES/xfce4-xkb-plugin.mo
+removed /usr/local/share/locale/zh_CN/LC_MESSAGES/xfce4-xkb-plugin.mo
+removed /usr/local/share/locale/zh_TW/LC_MESSAGES/xfce4-xkb-plugin.mo
+removed /usr/local/share/xfce4/panel/plugins/xkb.desktop
+removed /usr/local/share/xfce4/xkb
+removed /usr/local/share/xfce4/xkb/flags
+removed /usr/local/share/xfce4/xkb/flags/ae.svg
+removed /usr/local/share/xfce4/xkb/flags/al.svg
+removed /usr/local/share/xfce4/xkb/flags/am.svg
+removed /usr/local/share/xfce4/xkb/flags/ar.svg
+removed /usr/local/share/xfce4/xkb/flags/at.svg
+removed /usr/local/share/xfce4/xkb/flags/az.svg
+removed /usr/local/share/xfce4/xkb/flags/ba.svg
+removed /usr/local/share/xfce4/xkb/flags/be.svg
+removed /usr/local/share/xfce4/xkb/flags/ben.svg
+removed /usr/local/share/xfce4/xkb/flags/bg.svg
+removed /usr/local/share/xfce4/xkb/flags/bh.svg
+removed /usr/local/share/xfce4/xkb/flags/br.svg
+removed /usr/local/share/xfce4/xkb/flags/by.svg
+removed /usr/local/share/xfce4/xkb/flags/ca.svg
+removed /usr/local/share/xfce4/xkb/flags/ch.svg
+removed /usr/local/share/xfce4/xkb/flags/cu.svg
+removed /usr/local/share/xfce4/xkb/flags/cz.svg
+removed /usr/local/share/xfce4/xkb/flags/de.svg
+removed /usr/local/share/xfce4/xkb/flags/dj.svg
+removed /usr/local/share/xfce4/xkb/flags/dk.svg
+removed /usr/local/share/xfce4/xkb/flags/dvorak.svg
+removed /usr/local/share/xfce4/xkb/flags/dz.svg
+removed /usr/local/share/xfce4/xkb/flags/ee.svg
+removed /usr/local/share/xfce4/xkb/flags/eg.svg
+removed /usr/local/share/xfce4/xkb/flags/el.svg
+removed /usr/local/share/xfce4/xkb/flags/epo.svg
+removed /usr/local/share/xfce4/xkb/flags/es.svg
+removed /usr/local/share/xfce4/xkb/flags/fi.svg
+removed /usr/local/share/xfce4/xkb/flags/fo.svg
+removed /usr/local/share/xfce4/xkb/flags/fr.svg
+removed /usr/local/share/xfce4/xkb/flags/gb.svg
+removed /usr/local/share/xfce4/xkb/flags/ge.svg
+removed /usr/local/share/xfce4/xkb/flags/gr.svg
+removed /usr/local/share/xfce4/xkb/flags/hr.svg
+removed /usr/local/share/xfce4/xkb/flags/hu.svg
+removed /usr/local/share/xfce4/xkb/flags/ie.svg
+removed /usr/local/share/xfce4/xkb/flags/il.svg
+removed /usr/local/share/xfce4/xkb/flags/in.svg
+removed /usr/local/share/xfce4/xkb/flags/iq.svg
+removed /usr/local/share/xfce4/xkb/flags/ir.svg
+removed /usr/local/share/xfce4/xkb/flags/is.svg
+removed /usr/local/share/xfce4/xkb/flags/it.svg
+removed /usr/local/share/xfce4/xkb/flags/jo.svg
+removed /usr/local/share/xfce4/xkb/flags/jp.svg
+removed /usr/local/share/xfce4/xkb/flags/kh.svg
+removed /usr/local/share/xfce4/xkb/flags/km.svg
+removed /usr/local/share/xfce4/xkb/flags/kp.svg
+removed /usr/local/share/xfce4/xkb/flags/kr.svg
+removed /usr/local/share/xfce4/xkb/flags/kw.svg
+removed /usr/local/share/xfce4/xkb/flags/kz.svg
+removed /usr/local/share/xfce4/xkb/flags/la.svg
+removed /usr/local/share/xfce4/xkb/flags/lb.svg
+removed /usr/local/share/xfce4/xkb/flags/lt.svg
+removed /usr/local/share/xfce4/xkb/flags/lv.svg
+removed /usr/local/share/xfce4/xkb/flags/ly.svg
+removed /usr/local/share/xfce4/xkb/flags/ma.svg
+removed /usr/local/share/xfce4/xkb/flags/me.svg
+removed /usr/local/share/xfce4/xkb/flags/mk.svg
+removed /usr/local/share/xfce4/xkb/flags/mm.svg
+removed /usr/local/share/xfce4/xkb/flags/mn.svg
+removed /usr/local/share/xfce4/xkb/flags/mt.svg
+removed /usr/local/share/xfce4/xkb/flags/mx.svg
+removed /usr/local/share/xfce4/xkb/flags/nl.svg
+removed /usr/local/share/xfce4/xkb/flags/no.svg
+removed /usr/local/share/xfce4/xkb/flags/om.svg
+removed /usr/local/share/xfce4/xkb/flags/pl.svg
+removed /usr/local/share/xfce4/xkb/flags/pt.svg
+removed /usr/local/share/xfce4/xkb/flags/qa.svg
+removed /usr/local/share/xfce4/xkb/flags/ro.svg
+removed /usr/local/share/xfce4/xkb/flags/rs.svg
+removed /usr/local/share/xfce4/xkb/flags/ru.svg
+removed /usr/local/share/xfce4/xkb/flags/sa.svg
+removed /usr/local/share/xfce4/xkb/flags/sd.svg
+removed /usr/local/share/xfce4/xkb/flags/se.svg
+removed /usr/local/share/xfce4/xkb/flags/si.svg
+removed /usr/local/share/xfce4/xkb/flags/sk.svg
+removed /usr/local/share/xfce4/xkb/flags/so.svg
+removed /usr/local/share/xfce4/xkb/flags/sr.svg
+removed /usr/local/share/xfce4/xkb/flags/sy.svg
+removed /usr/local/share/xfce4/xkb/flags/th.svg
+removed /usr/local/share/xfce4/xkb/flags/tn.svg
+removed /usr/local/share/xfce4/xkb/flags/tr.svg
+removed /usr/local/share/xfce4/xkb/flags/ua.svg
+removed /usr/local/share/xfce4/xkb/flags/us.svg
+removed /usr/local/share/xfce4/xkb/flags/uy.svg
+removed /usr/local/share/xfce4/xkb/flags/uz.svg
+removed /usr/local/share/xfce4/xkb/flags/vn.svg
+removed /usr/local/share/xfce4/xkb/flags/ye.svg
+changed /var/db/pkg/cairo-1.18.6/+REQUIRED_BY (size, sha256)
+changed /var/db/pkg/garcon-4.20.0p0/+REQUIRED_BY (size, sha256)
+changed /var/db/pkg/gdk-pixbuf-2.44.8/+REQUIRED_BY (size, sha256)
+changed /var/db/pkg/glib2-2.88.3p1/+REQUIRED_BY (size, sha256)
+changed /var/db/pkg/gtk+3-3.24.52/+REQUIRED_BY (size, sha256)
+changed /var/db/pkg/gtk4-update-icon-cache-4.22.5/+REQUIRED_BY (size, sha256)
+changed /var/db/pkg/kulea-test-daemon-0.1.0/+CONTENTS (size, sha256)
+changed /var/db/pkg/kulea-test-daemon-0.1.0/+REQUIRING (size, sha256)
+changed /var/db/pkg/libnotify-0.8.8p0/+REQUIRED_BY (size, sha256)
+changed /var/db/pkg/librsvg-2.63.2v0/+REQUIRED_BY (size, sha256)
+changed /var/db/pkg/libwnck3-43.3/+REQUIRED_BY (size, sha256)
+changed /var/db/pkg/libxfce4ui-4.20.2p0/+REQUIRED_BY (size, sha256)
+changed /var/db/pkg/libxfce4util-4.20.1/+REQUIRED_BY (size, sha256)
+changed /var/db/pkg/libxklavier-5.4p2/+REQUIRED_BY (size, sha256)
+changed /var/db/pkg/pango-1.58.2/+REQUIRED_BY (size, sha256)
+changed /var/db/pkg/xfce4-panel-4.20.8/+REQUIRED_BY (size, sha256)
+removed /var/db/pkg/xfce4-xkb-0.9.0p0
+removed /var/db/pkg/xfce4-xkb-0.9.0p0/+CONTENTS
+removed /var/db/pkg/xfce4-xkb-0.9.0p0/+DESC
+removed /var/db/pkg/xfce4-xkb-0.9.0p0/+REQUIRING
+added   /var/db/pkg/xfce4-xkb-99.0
+added   /var/db/pkg/xfce4-xkb-99.0/+CONTENTS
+added   /var/db/pkg/xfce4-xkb-99.0/+DESC
+added   /var/db/pkg/xfce4-xkb-99.0/+REQUIRED_BY
+changed /var/db/pkg/xfconf-4.20.0/+REQUIRED_BY (size, sha256)
+changed /var/log/messages (size, sha256)

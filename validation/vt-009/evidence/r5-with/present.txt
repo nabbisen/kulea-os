@@ -1,0 +1,6 @@
+/etc/kulea
+/usr/local/libexec/kulea
+/usr/local/share/kulea
+/var/db/pkg/.libs-jpeg-3.2.0v0
+/var/db/pkg/kulea-test-config-80.0.0
+/var/db/pkg/kulea-test-same-0.1.0

@@ -1,0 +1,12 @@
+@newgroup _kuleatest:!60199
+@newuser _kuleatest:!60199:_kuleatest:daemon:kulea test account:/var/empty:/sbin/nologin
+@rcscript ${RCDIR}/kulea_test_daemon
+libexec/kulea/
+@bin libexec/kulea/kulea-test-daemon
+@man man/man8/kulea-test-daemon.8
+@sample ${SYSCONFDIR}/kulea/
+share/examples/kulea-test-daemon/
+share/examples/kulea-test-daemon/test-daemon.conf
+@sample ${SYSCONFDIR}/kulea/test-daemon.conf
+share/kulea/
+share/kulea/test-daemon.data

@@ -1,0 +1,5 @@
+kulea-test-config-81.0.0
+@name kulea-test-config-81.0.0
+@url http://10.0.2.100/vt-009/updated/8.0/amd64/kulea-test-config-81.0.0.tgz
+@signer kuleatest-81-pkg
+@digital-signature signify2:2026-12-27T15:54:44Z:external

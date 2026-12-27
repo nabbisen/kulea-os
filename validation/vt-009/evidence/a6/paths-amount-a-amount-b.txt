@@ -1,0 +1,8 @@
+Paths that differ between the measurements amount-a (91584 objects) and amount-b (91584 objects): 7
+removed /var/db/pkg/kulea-test-same-0.1.0
+removed /var/db/pkg/kulea-test-same-0.1.0/+CONTENTS
+removed /var/db/pkg/kulea-test-same-0.1.0/+DESC
+added   /var/db/pkg/kulea-test-same-0.2.0
+added   /var/db/pkg/kulea-test-same-0.2.0/+CONTENTS
+added   /var/db/pkg/kulea-test-same-0.2.0/+DESC
+changed /var/log/messages (size, sha256)

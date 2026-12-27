@@ -1,0 +1,3 @@
+/etc/kulea
+/usr/local/libexec/kulea
+/usr/local/share/kulea

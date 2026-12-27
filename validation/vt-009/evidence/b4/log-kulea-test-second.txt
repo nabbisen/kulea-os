@@ -1,0 +1,58 @@
+>>> Building on localhost under kulea/kulea-test-second
+	BDEPENDS = [kulea/kulea-test-first]
+	FULLPKGNAME = kulea-test-second-0.1.0
+	sites =
+		SITES = http://10.0.2.100/vt-009/distfiles/
+(Junk lock obtained for localhost at 1798394169.69)
+>>> Running depends in kulea/kulea-test-second at 1798394169.70
+/usr/sbin/pkg_add -aI -Drepair kulea-test-first-0.1.0
+was: /usr/sbin/pkg_add -aI -Drepair kulea-test-first-0.1.0
+/usr/sbin/pkg_add -aI -Drepair kulea-test-first-0.1.0
+>>> Running show-prepare-results in kulea/kulea-test-second at 1798394169.82
+===> kulea/kulea-test-second
+===> Building from scratch kulea-test-second-0.1.0
+===> kulea-test-second-0.1.0 depends on: kulea-test-first-* -> kulea-test-first-0.1.0
+kulea-test-first-0.1.0
+(Junk lock released for localhost at 1798394169.93)
+>>> Running patch in kulea/kulea-test-second at 1798394169.93
+===> kulea/kulea-test-second
+===>  Checking files for kulea-test-second-0.1.0
+>> No DISTFILES nor PATCHFILES.
+===>  Extracting for kulea-test-second-0.1.0
+===>  Patching for kulea-test-second-0.1.0
+===>  Compiler link: clang -> /usr/bin/clang
+===>  Compiler link: clang++ -> /usr/bin/clang++
+===>  Compiler link: cc -> /usr/bin/cc
+===>  Compiler link: c++ -> /usr/bin/c++
+>>> Running configure in kulea/kulea-test-second at 1798394170.08
+===> kulea/kulea-test-second
+===>  Generating configure for kulea-test-second-0.1.0
+===>  Configuring for kulea-test-second-0.1.0
+>>> Running build in kulea/kulea-test-second at 1798394170.12
+===> kulea/kulea-test-second
+===>  Building for kulea-test-second-0.1.0
+kulea-test-second: the undeclared program is found
+bzip2, a block-sorting file compressor.  Version 1.0.8, 13-Jul-2019.
+>>> Running fake in kulea/kulea-test-second at 1798394170.21
+===> kulea/kulea-test-second
+===>  Faking installation for kulea-test-second-0.1.0
+/usr/ports/pobj/kulea-test-second-0.1.0/bin/install -d -m 755 /usr/ports/pobj/kulea-test-second-0.1.0/fake-amd64/usr/local/share/examples/kulea-test-second
+echo test >/usr/ports/pobj/kulea-test-second-0.1.0/fake-amd64/usr/local/share/examples/kulea-test-second/marker
+>>> Running package in kulea/kulea-test-second at 1798394170.29
+===> kulea/kulea-test-second
+`/usr/ports/pobj/kulea-test-second-0.1.0/fake-amd64/.fake_done' is up to date.
+===>  Building package for kulea-test-second-0.1.0
+Create /usr/ports/packages/amd64/no-arch/kulea-test-second-0.1.0.tgz
+Creating package kulea-test-second-0.1.0
+reading plist...
+checking dependencies
+checksumming
+
+archiving
+Link to /usr/ports/packages/amd64/all/kulea-test-second-0.1.0.tgz
+Link to /usr/ports/packages/amd64/ftp/kulea-test-second-0.1.0.tgz
+>>> Running clean in kulea/kulea-test-second at 1798394170.53
+===> kulea/kulea-test-second
+===>  Cleaning for kulea-test-second-0.1.0
+>>> Ended at 1798394170.59
+max_stuck=0.00/depends=0.12/show-prepare-results=0.12/patch=0.14/configure=0.05/build=0.08/fake=0.08/package=0.24/clean=0.06

@@ -1,0 +1,6 @@
+64	GET /vt-009-mark/name-begin
+43622	GET /pub/OpenBSD/8.0/packages-stable/amd64/
+11131	GET /pub/OpenBSD/8.0/packages-stable/amd64/quirks-7.228.tgz
+825206	GET /pub/OpenBSD/8.0/packages/amd64/
+64	GET /vt-009-mark/name-end
+sum: 880087 bytes in 5 connections

@@ -1,0 +1,4 @@
+/etc/kulea
+/usr/local/libexec/kulea
+/usr/local/share/kulea
+/etc/passwd:_kuleatest:*:60100:32766::/var/empty:/sbin/nologin

@@ -1,0 +1,6 @@
+64	GET /vt-009-mark/add-begin
+526	GET /vt-009/test/8.0/amd64/
+3850	GET /vt-009/test/8.0/amd64/kulea-test-daemon-0.1.0.tgz
+64	GET /vt-009/test/8.0/amd64/json-c-0.19.tgz
+64	GET /vt-009-mark/add-end
+sum: 4568 bytes in 5 connections

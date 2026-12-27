@@ -1,0 +1,2 @@
+/usr/local/man/man1/bzip2.1: bzip2-1.0.8p0
+bzip2-1.0.8p0       block-sorting file compressor, unencumbered

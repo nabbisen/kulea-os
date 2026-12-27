@@ -1,0 +1,31 @@
+===> Building from scratch kulea-test-daemon-0.1.0
+===>  Checking files for kulea-test-daemon-0.1.0
+>> Fetch http://10.0.2.100/vt-009/distfiles/kulea-test-daemon-0.1.0.tar.gz
+>> (SHA256) all files: OK
+===>  Verifying specs:  c
+===>  found c.104.0
+===>  Extracting for kulea-test-daemon-0.1.0
+===>  Patching for kulea-test-daemon-0.1.0
+===>  Compiler link: clang -> /usr/bin/clang
+===>  Compiler link: clang++ -> /usr/bin/clang++
+===>  Compiler link: cc -> /usr/bin/cc
+===>  Compiler link: c++ -> /usr/bin/c++
+===>  Generating configure for kulea-test-daemon-0.1.0
+===>  Configuring for kulea-test-daemon-0.1.0
+===>  Building for kulea-test-daemon-0.1.0
+cc -O2 -pipe -o kulea-test-daemon kulea-test-daemon.c
+===>  Faking installation for kulea-test-daemon-0.1.0
+/usr/ports/pobj/kulea-test-daemon-0.1.0/bin/install -d -m 755 /usr/ports/pobj/kulea-test-daemon-0.1.0/fake-amd64/usr/local/libexec/kulea
+/usr/ports/pobj/kulea-test-daemon-0.1.0/bin/install -c -s -m 755 /usr/ports/pobj/kulea-test-daemon-0.1.0/kulea-test-daemon-0.1.0/kulea-test-daemon /usr/ports/pobj/kulea-test-daemon-0.1.0/fake-amd64/usr/local/libexec/kulea/
+/usr/ports/pobj/kulea-test-daemon-0.1.0/bin/install -d -m 755 /usr/ports/pobj/kulea-test-daemon-0.1.0/fake-amd64/usr/local/share/kulea
+/usr/ports/pobj/kulea-test-daemon-0.1.0/bin/install -c -m 644 /usr/ports/pobj/kulea-test-daemon-0.1.0/kulea-test-daemon-0.1.0/test-daemon.data /usr/ports/pobj/kulea-test-daemon-0.1.0/fake-amd64/usr/local/share/kulea/
+/usr/ports/pobj/kulea-test-daemon-0.1.0/bin/install -d -m 755 /usr/ports/pobj/kulea-test-daemon-0.1.0/fake-amd64/usr/local/share/examples/kulea-test-daemon
+/usr/ports/pobj/kulea-test-daemon-0.1.0/bin/install -c -m 644 /usr/ports/pobj/kulea-test-daemon-0.1.0/kulea-test-daemon-0.1.0/test-daemon.conf  /usr/ports/pobj/kulea-test-daemon-0.1.0/fake-amd64/usr/local/share/examples/kulea-test-daemon/
+/usr/ports/pobj/kulea-test-daemon-0.1.0/bin/install -c -m 644 /usr/ports/pobj/kulea-test-daemon-0.1.0/kulea-test-daemon-0.1.0/kulea-test-daemon.8 /usr/ports/pobj/kulea-test-daemon-0.1.0/fake-amd64/usr/local/man/man8/
+Installing /home/kulea-ports/kulea/kulea-test-daemon/pkg/kulea_test_daemon.rc as /usr/ports/pobj/kulea-test-daemon-0.1.0/fake-amd64/etc/rc.d/kulea_test_daemon
+===>  Building package for kulea-test-daemon-0.1.0
+Create /usr/ports/packages/amd64/all/kulea-test-daemon-0.1.0.tgz
+Creating package kulea-test-daemon-0.1.0
+reading plist...
+checking dependencies
+checksumming

@@ -1,0 +1,6 @@
+--- -kulea-test-daemon-0.1.0 -------------------
+You should also remove /etc/kulea/test-daemon.conf (which was modified)
+Error deleting directory /usr/local/share/kulea: Directory not empty
+Error deleting directory /usr/local/libexec/kulea: Directory not empty
+You should also run /usr/sbin/userdel _kuleatest
+You should also run /usr/sbin/groupdel _kuleatest

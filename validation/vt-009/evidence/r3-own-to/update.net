@@ -1,0 +1,8 @@
+64	GET /vt-009-mark/update-begin
+249	GET /vt-009/own/8.0/amd64/
+825206	GET /pub/OpenBSD/8.0/packages/amd64/
+11107	GET /pub/OpenBSD/8.0/packages/amd64/quirks-7.227.tgz
+299300	GET /pub/OpenBSD/8.0/packages/amd64/updatedb-0p0.tgz
+954	GET /vt-009/own/8.0/amd64/xfce4-xkb-99.0.tgz
+64	GET /vt-009-mark/update-end
+sum: 1136944 bytes in 7 connections

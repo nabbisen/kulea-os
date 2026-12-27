@@ -1,0 +1,10 @@
+64	GET /vt-009-mark/update-begin
+825206	GET /pub/OpenBSD/8.0/packages/amd64/
+11107	GET /pub/OpenBSD/8.0/packages/amd64/quirks-7.227.tgz
+297840	GET /pub/OpenBSD/8.0/packages/amd64/updatedb-0p0.tgz
+318	GET /vt-009/r4/8.0/amd64/
+3881	GET /vt-009/r4/8.0/amd64/kulea-test-daemon-0.1.0.tgz
+957	GET /vt-009/r4/8.0/amd64/xfce4-xkb-99.0.tgz
+3881	GET /vt-009/r4/8.0/amd64/kulea-test-daemon-0.1.0.tgz
+64	GET /vt-009-mark/update-end
+sum: 1143318 bytes in 9 connections

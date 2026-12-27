@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Index of /repo/8.0/amd64/</title>
+<style><!--
+body {
+    background-color: white; 
+    color: black; 
+    font-family: sans-serif;
+    font-variant-emoji: text;
+}
+table {
+    border-collapse: collapse; 
+    border: 1px solid;
+}
+tr.sort th {
+    border-bottom: 1px solid; 
+    font-weight: normal;
+    text-decoration: underline;
+    cursor: pointer;
+}
+tr.sort th.sorted { font-weight: bold; }
+tr.sort th::after { content: "\a0\2195"; }
+tr.dir td:nth-child(2n+1) { 
+    font-weight: bold; 
+}
+td, th { padding: 2pt 2em; }
+td:first-child, th:first-child { padding-left: 5pt; }
+td:last-child, th:last-child { padding-right: 5pt; }
+td:nth-child(n+2) { text-align: end; }
+thead { text-align: left; }
+@media (prefers-color-scheme: dark) {
+    body { 
+	background-color: #1E1F21; 
+	color: #EEEFF1; 
+    }
+    a { color: #BAD7FF; }
+}
+--></style>
+</head>
+<body>
+<h1>Index of /repo/8.0/amd64/</h1>
+<table><thead>
+<tr class="sort"><th class="sorted">Name</th>
+    <th>Date</th><th>Size</th></tr>
+</thead><tbody>
+<tr class="dir"><td><a href="../">../</a></td>
+    <td data-o="1798391061">27-Dec-2026 17:04</td><td>-</td></tr>
+<tr><td><a href="kulea-test-daemon-0.1.0.tgz">kulea-test-daemon-0.1.0.tgz</a></td>
+    <td data-o="1798391061">27-Dec-2026 17:04</td><td title="3750">3.7K</td></tr>
+</tbody></table>
+<script>
+const cellVal = (e) => e.getAttribute('title') || e.getAttribute('data-o') || 
+    e.innerText || e.textContent;
+const rowValue = (tr, idx) => cellVal(tr.children[idx]);
+const compare = (idx, asc) => (a, b) => ((v1, v2) => 
+    v1 !== '' && v2 !== '' && !isNaN(v1) && !isNaN(v2) ? v1 - v2 : v1.toString().localeCompare(v2)
+    )(rowValue(asc ? a : b, idx), rowValue(asc ? b : a, idx));
+
+// set up the listener
+document.querySelectorAll('tr.sort th').forEach(th => th.addEventListener('click', (() => {
+    const table = th.closest('table');
+    // make the sorted column bold
+    table.querySelectorAll('tr.sort th').forEach(th2 => 
+    	th2.className = th2 == th ? 'sorted' : 'unsorted');
+    const body = table.querySelector('tbody');
+    Array.from(body.querySelectorAll('tr'))
+        .sort(compare(Array.from(th.parentNode.children).indexOf(th), this.asc = !this.asc))
+        .forEach(tr => body.appendChild(tr) );
+})))
+
+</script>
+</body>
+</html>

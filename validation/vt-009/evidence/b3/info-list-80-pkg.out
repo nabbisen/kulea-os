@@ -1,0 +1,14 @@
+Information for file:/home/tester/signed/80-pkg/d1/kulea-test-daemon-0.1.0.tgz
+
+Comment:
+test daemon of the validation task VT-009
+
+Description:
+kulea-test-daemon is a test package of the validation task VT-009 of
+kulea OS. It holds a daemon that does nothing, its service script, its
+account, a sample configuration file, a data file, and a manual page.
+
+Maintainer: The OpenBSD ports mailing-list <ports@openbsd.org>
+
+No digital signature
+

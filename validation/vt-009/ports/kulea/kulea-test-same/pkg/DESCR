@@ -1,0 +1,2 @@
+kulea-test-same is a test package of the validation task VT-009 of
+kulea OS. Its three data files do not change from one build to the next.

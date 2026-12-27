@@ -1,0 +1,4 @@
+@name kulea-test-daemon-0.1.0
+@url http://10.0.2.100/vt-009/ghost/8.0/amd64/kulea-test-daemon-0.1.0.tgz
+@signer kuleatest-80-pkg
+@digital-signature signify2:2026-12-27T15:54:43Z:external

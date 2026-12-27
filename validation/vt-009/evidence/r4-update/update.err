@@ -1,0 +1,8 @@
+Couldn't find kulea/official-name in first signature
+Error: kulea-test-daemon-0.1.0 exists in two non-comparable versions
+Someone forgot to bump a REVISION
+kulea-test-daemon-0.1.0,18,@json-c-0.19,@py3-atspi-2.58.2,c.104.0 vs. kulea-test-daemon-0.1.0,18,@json-c-0.19,@py3-atspi-2.58.2,@xfce4-xkb-99.0,c.104.0
+Couldn't find kulea/official-name in first signature
+Error: kulea-test-daemon-0.1.0 exists in two non-comparable versions
+Someone forgot to bump a REVISION
+kulea-test-daemon-0.1.0,18,@json-c-0.19,@py3-atspi-2.58.2,c.104.0 vs. kulea-test-daemon-0.1.0,18,@json-c-0.19,@py3-atspi-2.58.2,@xfce4-xkb-99.0,c.104.0

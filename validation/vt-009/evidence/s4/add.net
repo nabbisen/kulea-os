@@ -1,0 +1,5 @@
+64	GET /vt-009-mark/add-begin
+526	GET /vt-009/test/8.0/amd64/
+957	GET /vt-009/test/8.0/amd64/xfce4-xkb-99.0.tgz
+64	GET /vt-009-mark/add-end
+sum: 1611 bytes in 4 connections

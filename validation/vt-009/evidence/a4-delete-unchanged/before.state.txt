@@ -1,0 +1,26 @@
+-- account and group
+/etc/passwd:_kuleatest:*:60199:60199:kulea test account:/var/empty:/sbin/nologin
+/etc/group:_kuleatest:*:60199:
+login class: "daemon"
+-- service script
+-rwxr-xr-x  1 root  bin  135 Dec 27 15:54 /etc/rc.d/kulea_test_daemon
+SHA256 (/etc/rc.d/kulea_test_daemon) = 168ff9872291a788964859fc3940aa912691a8ffcd1bc7c846c7a4d9c2152ac2
+-- enabled services of kulea, and rc.conf.local
+kulea_test_daemon
+2:pkg_scripts=messagebus kulea_test_daemon
+4:xenodm_flags=-config /etc/kulea/xenodm/xenodm-config
+-- files
+-rw-r--r--  1 root  wheel    79 Dec 27 17:27 /etc/kulea/test-daemon.conf
+-rwxr-xr-x  1 root  bin    5552 Dec 27 15:54 /usr/local/libexec/kulea/kulea-test-daemon
+-rw-r--r--  1 root  bin      79 Dec 27 15:54 /usr/local/share/examples/kulea-test-daemon/test-daemon.conf
+== /etc/kulea/test-daemon.conf
+# kulea-test-daemon: test configuration of VT-009, version 0.1.0
+message=0.1.0
+== /usr/local/share/examples/kulea-test-daemon/test-daemon.conf
+# kulea-test-daemon: test configuration of VT-009, version 0.1.0
+message=0.1.0
+configuration equals the sample
+-- process
+82168 _kuleate Sun Dec 27 17:27:03 2026     /usr/local/libexec/kulea/kulea-test
+text: inode 234113 size 5552
+program file: inode 234113 size 5552
