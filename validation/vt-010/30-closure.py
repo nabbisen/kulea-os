@@ -213,23 +213,29 @@ def main():
                    for f in OPEN]
     totals = []
     for choice in itertools.product(*by_function):
-        names = sets["P"] + sets["I-ibus"] + browser_mail + [QUIRKS] + sets["K"]
+        names = sets["P"] + variants["both"] + browser_mail + [QUIRKS] + sets["K"]
         names += [n for k in choice for n in sets[k]]
         packs = [n for n in sets["L"] if split(n)[0].split("-i18n")[0]
                  in {split(x)[0] for x in names}]
         total = closure(names + packs)
         totals.append((held_size(total) + kulea, len(total) + 3, choice))
     totals.sort()
-    out += ["", "Row C-3 (input method: ibus; fcitx and both are given by row C-1)", "",
+    out += ["", "Row C-3 (both input methods, as the working set holds them; an image holds one,",
+            "so that each of the last two lines is the smaller sum of the working set)", "",
             "file sets of the release in the local copy",
             "file\tbytes"]
     out += [f"{n}\t{os.path.getsize(os.path.join(MIRROR, 'amd64', n))}" for n in SETS]
     out += [f"all\t{files}\t({files / MIB:.1f} MiB)", "",
             "case\tpackages\tpackage bytes\tMiB\tfile sets MiB\tremains of 7,000 MiB\t"
             "candidates"]
-    work = closure(sets["P"] + sets["I-ibus"] + applications + sets["K"] + [QUIRKS])
-    cases = [("the working set", (held_size(work) + kulea, len(work) + 3, ())),
-             ("smallest candidates", totals[0]), ("largest candidates", totals[-1])]
+    def working_sum(im):
+        work = closure(sets["P"] + variants[im] + applications + sets["K"] + [QUIRKS])
+        return held_size(work) + kulea, len(work) + 3, ()
+
+    cases = [("the working set", working_sum("both")),
+             ("smallest candidates", totals[0]), ("largest candidates", totals[-1]),
+             ("the working set with ibus only", working_sum("ibus")),
+             ("the working set with fcitx only", working_sum("fcitx"))]
     for label, (bytes_, count, choice) in cases:
         rest = LIMIT_MIB * MIB - files - bytes_
         chosen = " ".join(n for k in choice for n in sets[k]) or "the set A of names.txt"

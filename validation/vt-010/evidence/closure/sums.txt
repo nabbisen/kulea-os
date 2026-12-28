@@ -26,7 +26,8 @@ the three kulea test packages of K, to be added for the working set	3			5012187	
 A without the language packs, added to P (ibus)	58	717492516	684.3	717222605	684.0
 the language packs L, added to P with A (ibus)	3	7188204	6.9	7188204	6.9
 
-Row C-3 (input method: ibus; fcitx and both are given by row C-1)
+Row C-3 (both input methods, as the working set holds them; an image holds one,
+so that each of the last two lines is the smaller sum of the working set)
 
 file sets of the release in the local copy
 file	bytes
@@ -44,9 +45,11 @@ bsd.rd	4897648
 all	831980229	(793.4 MiB)
 
 case	packages	package bytes	MiB	file sets MiB	remains of 7,000 MiB	candidates
-the working set	331	1422014306	1356.1	793.4	4850.4	the set A of names.txt
-smallest candidates	319	1096230179	1045.4	793.4	5161.1	abiword-3.0.9pre20260702 gnumeric-1.12.62 zathura-0.5.14 zathura-pdf-poppler-0.3.4 parole-4.20.0 xarchiver-0.5.4.23p0 galculator-2.1.4p9
-largest candidates	437	2151095984	2051.4	793.4	4155.1	calligra-26.08.1p0 atril-1.28.6 vlc-3.0.24 engrampa-1.28.3p0 gnome-calculator-50.0p0
+the working set	337	1437200515	1370.6	793.4	4835.9	the set A of names.txt
+smallest candidates	325	1111416388	1059.9	793.4	5146.6	abiword-3.0.9pre20260702 gnumeric-1.12.62 zathura-0.5.14 zathura-pdf-poppler-0.3.4 parole-4.20.0 xarchiver-0.5.4.23p0 galculator-2.1.4p9
+largest candidates	444	2169668145	2069.2	793.4	4137.4	calligra-26.08.1p0 atril-1.28.6 vlc-3.0.24 engrampa-1.28.3p0 gnome-calculator-50.0p0
+the working set with ibus only	331	1422014306	1356.1	793.4	4850.4	the set A of names.txt
+the working set with fcitx only	334	1422597374	1356.7	793.4	4849.9	the set A of names.txt
 combinations computed: 648; zathura is counted with a plugin only
 
 Updated packages of names of the closure (both input methods)

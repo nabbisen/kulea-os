@@ -1,0 +1,84 @@
+partial package: partial-xz-5.8.5
+absent bin/lzcat
+absent bin/lzcmp
+absent bin/lzdiff
+absent bin/lzegrep
+absent bin/lzfgrep
+absent bin/lzgrep
+absent bin/lzless
+absent bin/lzma
+equal bin/lzmadec: 16248 bytes
+equal bin/lzmainfo: 17128 bytes
+absent bin/lzmore
+absent bin/unlzma
+absent bin/unxz
+equal bin/xz: 113968 bytes
+absent bin/xzcat
+absent bin/xzcmp
+equal bin/xzdec: 16192 bytes
+equal bin/xzdiff: 7863 bytes
+absent bin/xzegrep
+absent bin/xzfgrep
+equal bin/xzgrep: 10457 bytes
+equal bin/xzless: 2428 bytes
+equal bin/xzmore: 2262 bytes
+absent include/lzma.h
+equal include/lzma/base.h: 28945 bytes
+absent include/lzma/bcj.h
+absent include/lzma/block.h
+absent include/lzma/check.h
+equal include/lzma/container.h: 42314 bytes
+absent include/lzma/delta.h
+equal include/lzma/filter.h: 31909 bytes
+equal include/lzma/hardware.h: 2784 bytes
+absent include/lzma/index.h
+absent include/lzma/index_hash.h
+absent include/lzma/lzma12.h
+absent include/lzma/stream_flags.h
+equal include/lzma/version.h: 3872 bytes
+absent include/lzma/vli.h
+empty lib/liblzma.a: of 1621520 bytes
+absent lib/liblzma.la
+absent lib/liblzma.so.2.4
+absent lib/pkgconfig/liblzma.pc
+absent man/man1/lzcat.1
+absent man/man1/lzcmp.1
+absent man/man1/lzdiff.1
+absent man/man1/lzegrep.1
+absent man/man1/lzfgrep.1
+absent man/man1/lzgrep.1
+absent man/man1/lzless.1
+absent man/man1/lzma.1
+absent man/man1/lzmadec.1
+absent man/man1/lzmainfo.1
+absent man/man1/lzmore.1
+absent man/man1/unlzma.1
+absent man/man1/unxz.1
+absent man/man1/xz.1
+absent man/man1/xzcat.1
+absent man/man1/xzcmp.1
+absent man/man1/xzdec.1
+absent man/man1/xzdiff.1
+absent man/man1/xzegrep.1
+absent man/man1/xzfgrep.1
+absent man/man1/xzgrep.1
+absent man/man1/xzless.1
+absent man/man1/xzmore.1
+absent share/doc/xz/AUTHORS
+absent share/doc/xz/COPYING
+absent share/doc/xz/COPYING.0BSD
+absent share/doc/xz/COPYING.GPLv2
+absent share/doc/xz/NEWS
+absent share/doc/xz/README
+absent share/doc/xz/THANKS
+absent share/doc/xz/examples/00_README.txt
+absent share/doc/xz/examples/01_compress_easy.c
+absent share/doc/xz/examples/02_decompress.c
+absent share/doc/xz/examples/03_compress_custom.c
+absent share/doc/xz/examples/04_compress_easy_mt.c
+absent share/doc/xz/examples/11_file_info.c
+absent share/doc/xz/examples/Makefile
+absent share/doc/xz/faq.txt
+absent share/doc/xz/history.txt
+absent share/doc/xz/lzma-file-format.txt
+absent share/doc/xz/xz-file-format.txt

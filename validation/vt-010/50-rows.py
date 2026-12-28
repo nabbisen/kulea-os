@@ -36,6 +36,8 @@ CHANGED_URL = "http://10.0.2.100/vt-010/changed-official"
 CHANGED = os.path.join(rig.WORK, "served", "vt-010", "changed-official")
 CHANGED_FILES = {"quirks-7.228.tgz": "packages-stable", "updatedb-0p0.tgz": "packages",
                  "xz-5.8.5.tgz": "packages-stable"}
+# the unchanged file of the package that the medium "official" holds changed
+REFERENCE = os.path.join(rig.WORK, "served/pub/OpenBSD/8.0/packages-stable/amd64/xz-5.8.5.tgz")
 TESTS = "kulea-test-daemon kulea-test-same kulea-test-config"
 
 
@@ -79,14 +81,14 @@ def http_changed():
             f"request add '{add(f'{CHANGED_URL}/', 'xz')}'\n")
 
 
-def update():
+def update(how="net_inv"):
     """Row I-6: after the installation, with the service reachable."""
     return (install() + "link up || end_run 1\n"
             f"echo {SERVICE_URL} >/etc/installurl\n"
             "sleep 10\n"
             "off\n"                    # the medium is not needed for the update
             "measure update-a\n"
-            f"net_inv update '{UPDATE}'\n"
+            f"{how} update '{UPDATE}'\n"
             "measure update-b\n"
             "installed update-after\n"
             "on\n")
@@ -104,11 +106,11 @@ CASES = {
     "i3-set-changed": ("changed", install),
     "i3-set-unsigned": ("unsigned", install),
     "i3-set-key00": ("key00", install),
-    "i3-set-official": ("official", install),
+    "i3-set-official": ("official", lambda: install() + "compare install\n"),
     "i3-changed": ("changed", lambda: single("add", "kulea-test-daemon")),
     "i3-unsigned": ("unsigned", lambda: single("add", "kulea-test-daemon")),
     "i3-key00": ("key00", lambda: single("add", "kulea-test-daemon")),
-    "i3-official": ("official", lambda: single("add", "xz", OFFICIAL)),
+    "i3-official": ("official", lambda: single("add", "xz", OFFICIAL) + "compare add\n"),
     "i3-official-http": ("base", http_changed),
     "i4-same": ("base", lambda: direct("add", SAME)),
     "i4-same-console": ("base", lambda: direct("add", SAME, how="at_console")),
@@ -122,6 +124,7 @@ CASES = {
     "i5-release": ("release-xz", lambda: single("add", "xz", OFFICIAL)),
     "i5-release-console": ("release-xz", lambda: single("add", "xz", OFFICIAL, "at_console")),
     "i6": ("base", update),
+    "i6-console": ("base", lambda: update("console_inv")),
 }
 
 
@@ -166,11 +169,14 @@ def run(case):
     actions["console-*"] = common.console("root", common.ROOT_PASSWORD, None)
     if case == "i3-official-http":
         serve_changed()
+    extra = [("case.sh", steps().encode("ascii"))]
+    if "compare " in steps():
+        extra.append(("reference.tgz", common.read(REFERENCE)))
     guest7.check(GUEST)
     try:
         result = common.run_job(GUEST, case, "row", actions=actions, limit=5400,
                                 options=["snapshot", "second-disk"],
-                                extra=[("case.sh", steps().encode("ascii"))])
+                                extra=extra)
     finally:
         os.unlink(second)
     guest7.check(GUEST)

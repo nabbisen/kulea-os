@@ -53,18 +53,25 @@ mark() {
 watched() {
 	tcpdump -n -i vio0 -w "/mnt/$1.pcap" 'udp port 53 or tcp port 80 or tcp port 443' >/dev/null 2>"/mnt/$1.tcpdump" &
 	_tcpdump=$!
+	tcpdump -n -i lo0 -w "/mnt/$1.lo0" 'udp port 53' >/dev/null 2>"/mnt/$1.tcpdump-lo0" &
+	_tcpdump_lo0=$!
 	sleep 2
 	inv "$1" "$2"
 	_inv=$?
 	sleep 2
-	kill -INT "$_tcpdump" 2>/dev/null
-	wait "$_tcpdump" 2>/dev/null
+	kill -INT "$_tcpdump" "$_tcpdump_lo0" 2>/dev/null
+	wait "$_tcpdump" "$_tcpdump_lo0" 2>/dev/null
 	{
 		echo "packets for port 53, 80, or 443 on vio0: $(tcpdump -n -r "/mnt/$1.pcap" 2>/dev/null | wc -l | tr -d ' ')"
 		tcpdump -n -r "/mnt/$1.pcap" 2>/dev/null | head -5
+		# without a carrier the guest has no name server, and the resolver
+		# asks 127.0.0.1: these questions do not pass vio0
+		echo "packets for port 53 on lo0: $(tcpdump -n -r "/mnt/$1.lo0" 2>/dev/null | wc -l | tr -d ' ')"
+		tcpdump -n -r "/mnt/$1.lo0" 2>/dev/null |
+		    sed -n 's/.* \([A-Z]*?\) \([^ ]*\)\. *(.*/asked: \1 \2/p' | sort | uniq -c
 	} >"$O/$1-packets.txt"
 	cat "$O/$1-packets.txt"
-	rm -f "/mnt/$1.pcap"
+	rm -f "/mnt/$1.pcap" "/mnt/$1.lo0"
 	return "$_inv"
 }
 

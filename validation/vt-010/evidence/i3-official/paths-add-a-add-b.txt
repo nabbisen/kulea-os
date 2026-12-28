@@ -1,4 +1,4 @@
-Paths that differ between the measurements add-a (27919 objects) and add-b (27948 objects): 30
+Paths that differ between the measurements add-a (27922 objects) and add-b (27951 objects): 30
 added   /usr/local/bin/lzmadec
 added   /usr/local/bin/lzmainfo
 added   /usr/local/bin/xz

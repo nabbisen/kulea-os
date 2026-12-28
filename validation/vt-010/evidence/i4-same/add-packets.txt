@@ -1,1 +1,6 @@
 packets for port 53, 80, or 443 on vio0: 0
+packets for port 53 on lo0: 32
+   8 asked: A? cdn.openbsd.org
+   8 asked: A? cdn.openbsd.org.my.domain
+   8 asked: AAAA? cdn.openbsd.org
+   8 asked: AAAA? cdn.openbsd.org.my.domain
