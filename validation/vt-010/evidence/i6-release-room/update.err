@@ -1,0 +1,5 @@
+install-info: warning: no entries found for `/usr/local/info/speech-dispatcher-cs.info'; nothing deleted
+install-info: menu item `Speech Dispatcher cs' already exists, for file `speechd-cs'
+system(/usr/bin/install-info, --info-dir=/usr/local/info, --, /usr/local/info/speech-dispatcher-cs.info) failed: exit(1)
+
+(ibus write-cache:13954): IBUS-WARNING **: 17:20:37.288: Engines exec:/usr/local/libexec/ibus-engine-anthy --xml is failed: 

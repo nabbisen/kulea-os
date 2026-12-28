@@ -1,0 +1,9 @@
+quirks-7.228 signed on 2026-12-20T21:51:59Z
+harfbuzz-14.5.0->14.5.1 forward dependencies:
+| Dependency of harfbuzz-icu-14.5.0 on harfbuzz-=14.5.0 doesn't match
+Merging harfbuzz-icu-14.5.0->14.5.0 (ok)
+[harfbuzz-icu-14.5.0]harfbuzz-14.5.0->14.5.1 forward dependencies:
+| Dependency of harfbuzz-icu-14.5.0 on harfbuzz-=14.5.0 doesn't match
+Updating font cache: ok
+Couldn't find updates for harfbuzz-14.5.0 kulea-test-config-80.0.0 kulea-test-daemon-0.1.0 kulea-test-same-0.1.0
+Couldn't install harfbuzz-14.5.1

@@ -82,8 +82,11 @@ def http_changed():
 
 
 def update(how="net_inv"):
-    """Row I-6: after the installation, with the service reachable."""
-    return (install() + "link up || end_run 1\n"
+    """Row I-6: after the installation, with the service reachable. The
+    measurements around the installation are left out of the archive: with
+    them it exceeds the size that the rig takes; row I-1 holds them."""
+    return (install() + 'rm -f "$O/install-a.measure" "$O/install-b.measure"\n'
+            "link up || end_run 1\n"
             f"echo {SERVICE_URL} >/etc/installurl\n"
             "sleep 10\n"
             "off\n"                    # the medium is not needed for the update
@@ -92,6 +95,18 @@ def update(how="net_inv"):
             "measure update-b\n"
             "installed update-after\n"
             "on\n")
+
+
+def roomy():
+    """Row I-6 with space for an update: the /usr/local of the automatic
+    layout is full after the installation, so that in this run, which keeps
+    nothing, the partition of /home takes its place."""
+    return ("room=$(df /home | awk 'NR == 2 {print $1}')\n"
+            "opts=$(awk '$2 == \"/usr/local\" {print $4}' /etc/fstab)\n"
+            'cp -Rp /usr/local/. /home/ && umount /home && umount /usr/local &&\n'
+            '    mount -o "$opts" "$room" /usr/local || end_run 1\n'
+            '{ mount | grep " on /usr/local "; df -k /usr/local; } >"$O/room.txt"\n'
+            + update())
 
 
 DAEMON = "kulea-test-daemon-0.1.0.tgz"
@@ -103,6 +118,7 @@ CASES = {
     "i1-console": ("base", lambda: install("at_console")),
     "i2-libffi": ("no-libffi", install),
     "i2-quirks": ("no-quirks", install),
+    "i2-quirks-console": ("no-quirks", lambda: install("at_console")),
     "i2-updatedb": ("no-updatedb", lambda: single("add", "xz", OFFICIAL)),
     "i3-set-changed": ("changed", install),
     "i3-set-unsigned": ("unsigned", install),
@@ -125,6 +141,8 @@ CASES = {
     "i5-release": ("release-xz", lambda: single("add", "xz", OFFICIAL)),
     "i5-release-console": ("release-xz", lambda: single("add", "xz", OFFICIAL, "at_console")),
     "i6": ("base", update),
+    "i6-release": ("release", update),
+    "i6-release-room": ("release", roomy),
     "i6-console": ("base", lambda: update("console_inv")),
 }
 

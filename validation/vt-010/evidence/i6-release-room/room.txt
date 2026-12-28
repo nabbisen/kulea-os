@@ -1,0 +1,3 @@
+/dev/sd0l on /usr/local type ffs (local, nodev, wxallowed)
+Filesystem  1K-blocks      Used     Avail Capacity  Mounted on
+/dev/sd0l     9347374       162   8879844     1%    /usr/local

@@ -1,4 +1,4 @@
-Paths that differ between the measurements install-a (27920 objects) and install-b (126402 objects): 98496
+Paths that differ between the measurements install-a (27919 objects) and install-b (126401 objects): 98496
 
 The list is long: the paths outside /usr/local are listed, those below it are
 counted by directory. The full list stays in the work area.

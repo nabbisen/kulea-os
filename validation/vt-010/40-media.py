@@ -54,6 +54,24 @@ VARIANTS = {
 }
 
 
+def release_ops():
+    """Row I-6: every updated package of the medium replaced by the package of
+    the release, so that pkg_add -u finds a newer one for each. The pairs are
+    those that 30-closure.py listed."""
+    with open(os.path.join(HERE, "evidence", "closure", "sums.txt"), encoding="utf-8") as f:
+        section = f.read().split("Updated packages of names of the closure")[1].split("\n\n")[0]
+    ops = []
+    for line in section.splitlines():
+        if "\t" in line and not line.startswith("release name"):
+            release, updated = line.split("\t")
+            ops += [f"get official/{release}.tgz {OFFICIAL}/packages/amd64/{release}.tgz",
+                    f"drop official/{updated}.tgz"]
+    return ops
+
+
+VARIANTS["release"] = release_ops()
+
+
 def base_ops():
     ops = ["new"]
     with open(os.path.join(common.WORK, "medium-both.txt"), encoding="ascii") as f:

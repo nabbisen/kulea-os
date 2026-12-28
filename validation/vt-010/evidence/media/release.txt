@@ -1,0 +1,40 @@
+Medium release: its operations and what job-medium.sh found
+
+get official/brotli-1.2.0.tgz /pub/OpenBSD/8.0/packages/amd64/brotli-1.2.0.tgz
+drop official/brotli-1.2.1.tgz
+get official/cups-libs-2.4.19p0.tgz /pub/OpenBSD/8.0/packages/amd64/cups-libs-2.4.19p0.tgz
+drop official/cups-libs-2.4.21.tgz
+get official/curl-8.22.0.tgz /pub/OpenBSD/8.0/packages/amd64/curl-8.22.0.tgz
+drop official/curl-8.24.0.tgz
+get official/firefox-esr-153.4.0.tgz /pub/OpenBSD/8.0/packages/amd64/firefox-esr-153.4.0.tgz
+drop official/firefox-esr-153.9.0.tgz
+get official/fribidi-1.0.17.tgz /pub/OpenBSD/8.0/packages/amd64/fribidi-1.0.17.tgz
+drop official/fribidi-1.0.18.tgz
+get official/glib2-2.88.3p1.tgz /pub/OpenBSD/8.0/packages/amd64/glib2-2.88.3p1.tgz
+drop official/glib2-2.88.4.tgz
+get official/glib2-networking-2.80.1p0.tgz /pub/OpenBSD/8.0/packages/amd64/glib2-networking-2.80.1p0.tgz
+drop official/glib2-networking-2.90.1.tgz
+get official/jpeg-3.2.0v0.tgz /pub/OpenBSD/8.0/packages/amd64/jpeg-3.2.0v0.tgz
+drop official/jpeg-3.2.2v0.tgz
+get official/libarchive-3.8.9.tgz /pub/OpenBSD/8.0/packages/amd64/libarchive-3.8.9.tgz
+drop official/libarchive-3.8.11.tgz
+get official/libgsf-1.14.59.tgz /pub/OpenBSD/8.0/packages/amd64/libgsf-1.14.59.tgz
+drop official/libgsf-1.14.60.tgz
+get official/libunbound-1.26.1.tgz /pub/OpenBSD/8.0/packages/amd64/libunbound-1.26.1.tgz
+drop official/libunbound-1.26.3.tgz
+get official/nss-3.130.tgz /pub/OpenBSD/8.0/packages/amd64/nss-3.130.tgz
+drop official/nss-3.130p0.tgz
+get official/openjp2-2.5.4.tgz /pub/OpenBSD/8.0/packages/amd64/openjp2-2.5.4.tgz
+drop official/openjp2-2.5.4p0.tgz
+get official/polkit-127p0.tgz /pub/OpenBSD/8.0/packages/amd64/polkit-127p0.tgz
+drop official/polkit-128.tgz
+get official/python-3.14.7p0.tgz /pub/OpenBSD/8.0/packages/amd64/python-3.14.7p0.tgz
+drop official/python-3.14.11.tgz
+get official/quirks-7.227.tgz /pub/OpenBSD/8.0/packages/amd64/quirks-7.227.tgz
+drop official/quirks-7.228.tgz
+get official/xz-5.8.4.tgz /pub/OpenBSD/8.0/packages/amd64/xz-5.8.4.tgz
+drop official/xz-5.8.5.tgz
+get official/zstd-1.5.7p0.tgz /pub/OpenBSD/8.0/packages/amd64/zstd-1.5.7p0.tgz
+drop official/zstd-1.5.7p1.tgz
+
+dependency lines matched against the medium: 919

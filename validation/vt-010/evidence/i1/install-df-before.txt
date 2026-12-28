@@ -7,6 +7,6 @@ Filesystem  1K-blocks      Used     Avail Capacity  Mounted on
 /dev/sd0h     4894334       146   4649472     1%    /usr/local
 /dev/sd0k     9157934         2   8700036     1%    /usr/obj
 /dev/sd0j     2546894         2   2419548     1%    /usr/src
-/dev/sd0e     3438766      8286   3258542     1%    /var
-mfs:65773      506407         5    481082     1%    /mnt
+/dev/sd0e     3438766      8284   3258544     1%    /var
+mfs:59108      506407         5    481082     1%    /mnt
 /dev/sd1a     4057438   1409654   2444914    37%    /mnt/medium

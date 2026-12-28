@@ -1,0 +1,5 @@
+computed (row C-1, with the three test packages): 337
+installed: 337
+computed and installed: 337
+computed and not installed:
+installed and not computed:
