@@ -9,6 +9,7 @@
 | Decision owner | Project owner |
 | Evidence class | Verified |
 | Decision gate | G1 |
+| Result of VT-009 | 2026-12-27, on OpenBSD 8.0 in guests of the test rig, with a signed test repository (record of VT-009). Section 8, item 1: established. The first repository of the path that has a name supplies it (rows R-1, R-3). A `kulea-*` package takes its official dependencies from the official repository (R-2). A name that both contain follows the order of the path for a request by name; a dependency on a higher version takes the package from the second repository and replaces the official one without a message (R-3, R-4). A package signed with the key of the following series is accepted (S-1). `-D SIGNER` restricts nothing (S-3). A listing with links to the files suffices (R-6). A file that exists stops the installation with status 1 (R-7). `pkg_add(1)` ends with status 0 when a name is not found (R-5). The report of section 7, item 6, is a decision of the project owner |
 
 ## 1. Context
 

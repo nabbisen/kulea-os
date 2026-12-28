@@ -3,9 +3,9 @@
 | Field | Value |
 |---|---|
 | Document ID | KOS-SEC-06 |
-| Version | 1.0.0 |
+| Version | 1.0.1 |
 | Status | Approved by the project owner on 2026-12-08 |
-| Date | 2026-12-08 |
+| Date | 2026-12-28 |
 
 ## 1. Purpose
 
@@ -55,7 +55,19 @@ The trust anchors are the public keys in `/etc/signify`.
 3. The keys are files of the default configuration package (KC-12), installed into `/etc/signify` through the sample mechanism of the package tools. A key file that is identical to the copy in the package is removed when a later version of the package no longer contains it, and a key file that already exists is left as it is ([S-MAN-PKG-CREATE], [S-SRC-PKG-SAMPLE]). A release upgrade therefore removes the keys of the previous series and adds the keys of the series after the next.
 4. At installation, the site set of the installation image places the four keys in the new system before the first kulea package is installed, so that `pkg_add(1)` verifies every kulea package, including the default configuration package itself ([KOS-ARC-05](../architecture/install-boot-storage.md), sections 2.1 and 3.5). The default configuration package finds the keys in place and takes over their maintenance.
 
-The delivery through the sample mechanism and the change of keys at a release upgrade are established by VT-009.
+VT-009 observed the delivery and the change of the keys with test keys (record of VT-009, rows T-1 to T-3):
+
+- The package creates a key file that is absent. It leaves one that exists, equal or different, and prints nothing in either case.
+- The update to the package of the next series removes the unchanged key files of the previous series and adds those of the series after the next. A package signed with the key of the previous series is refused afterwards.
+- A key file of the previous series that was changed, even in its comment line only, is kept. A package signed with that key is still accepted.
+- The removal of the package removes all four key files and prints nothing, although files of the same content had been placed before the package was installed, as the site set places them. A package signed with a key of the project is refused afterwards.
+
+Two rules follow from these results.
+
+5. **Comparison.** After every package operation the helper compares the key files of the project in `/etc/signify` with the copies that the installed default configuration package holds: the files whose names begin with `kulea-` are exactly the key files of that package, each equal to its copy. A difference is reported as a failed verification, like a signer that is not expected (KOS-ARC-06, section 3.2, rule 5).
+6. **Protection from removal.** The package of the Privileged Helper declares the default configuration package as a dependency, because the helper reads from it which key is expected. `pkg_delete(1)` then refuses to remove the default configuration package while the helper is installed (record of VT-009, row A-5, for a dependency). The default configuration package depends on no other kulea package, so that no cycle arises.
+
+Not decided with this version: how the key files are put back when they are missing or changed, since the kulea package repository cannot supply them to a system that refuses its packages; and what removes a changed key file of a series that has ended. Both are decided with the design of the release upgrade, which VT-008 rehearses.
 
 ### 3.2 Keys of the project
 
@@ -75,7 +87,7 @@ Each release series has two key pairs. A key is used for one series only ([ADR-0
 
 `pkg_add(1)` verifies a package by starting `signify(1)` with the key type `pkg` and without naming a key. `signify(1)` then takes the key name from the signature and accepts any key file of that type in `/etc/signify` ([S-SRC-PKG-PATH], [S-SRC-SIGNIFY], [S-MAN-SIGNIFY]). Three facts follow.
 
-1. Every package key in `/etc/signify` is trusted for every repository and for every package name. `pkg_add(1)` has no setting that binds a key to a repository. The manual page describes a definition `-D SIGNER` for a list of trusted signers, and no code of the examined tree reads it ([S-SRC-PKG-PATH]). VT-009 records the behavior on the baseline release.
+1. Every package key in `/etc/signify` is trusted for every repository and for every package name. `pkg_add(1)` has no setting that binds a key to a repository. The manual page describes a definition `-D SIGNER` for a list of trusted signers, and no code of the examined tree reads it ([S-SRC-PKG-PATH]). VT-009 confirmed on the baseline release that the definition restricts nothing (record of VT-009, row S-3).
 2. The kulea package key therefore has the authority of the OpenBSD package key on every system of its series. A person who holds the private key and can place a file in a repository that a system uses, or on the network path to it, can install software as root on that system.
 3. The other tools are not widened by the keys of the project. `syspatch(8)`, `fw_update(8)`, and `dbupdate(8)` name the key of OpenBSD that they accept, and `sysupgrade(8)` accepts a checksum list only when its key name has the form `openbsd-NN-base.pub` ([S-SRC-SYSPATCH], [S-SRC-FW-UPDATE], [S-SRC-DBUPDATE], [S-SRC-SYSUPGRADE]). One path of `sysupgrade(8)` verifies a bundle of keys from `ftp.openbsd.org` with any key of the directory. The tool takes this path only when the base key of the target release is missing, which is not the case in an upgrade to the following release ([S-SRC-SYSUPGRADE], [S-MAN-SYSUPGRADE]).
 
@@ -270,7 +282,7 @@ A release build has four inputs, each identified in the build record (KOS-OPS-01
 2. **Checksums.** The ports framework compares every source archive with the checksum recorded in the port before it uses the archive ([S-MAN-PORTS7]).
 3. **No network.** The build runs with outbound network access blocked (NFR-MNT-003). The cargo module configures the build tool for offline operation and replaces the crate registry with the directory of vendored archives ([S-PORTS-CARGO-MODULE], [S-MAN-CARGO-MODULE]).
 4. **Privilege separation.** The ports framework builds as a dedicated unprivileged account and retrieves as another when its privilege separation is enabled ([S-MAN-PORTS7]). Build scripts and procedural macros of dependencies therefore run without root privilege and without network access.
-5. **Clean environment.** Release builds run in a build chroot that is prepared with the ports infrastructure, and are driven by its bulk build tool, which removes packages that are no longer needed between builds ([S-PORTS-INFRA]). The use of these tools for the project's ports is established with the test repository of VT-009.
+5. **Clean environment.** Release builds run in a build chroot that is prepared with the ports infrastructure, and are driven by its bulk build tool, which removes packages that are no longer needed between builds ([S-PORTS-INFRA]). VT-009 built a test port with official dependencies in this way. In that run a package that was installed for one port was still present when a later port was built, and the later port found a program that it does not declare (record of VT-009, row B-4). That a port sees its declared dependencies only is therefore not established. Which setting of the tool or which preparation of the chroot achieves it was not examined.
 6. **No signing.** The ports framework contains no signing step ([S-PORTS-INFRA]). The build produces unsigned packages and a list of their checksums. Signing takes place in the session of section 4.5.
 
 ### 7.3 Reproducibility

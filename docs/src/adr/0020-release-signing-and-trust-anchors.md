@@ -9,6 +9,7 @@
 | Decision owner | Project owner |
 | Evidence class | Validation pending |
 | Decision gate | G2 |
+| Result of VT-009 | 2026-12-27, on OpenBSD 8.0 in guests of the test rig, with test keys (record of VT-009). Section 8, item 2: shown in every part (rows S-1, S-2). Section 8, item 3: shown for the delivery and for the change of the series (T-1, T-2), with three limits. A key file that exists and differs is kept without a message. A changed key file of the previous series is kept and stays trusted. The removal of the package removes all four key files (T-3). The rules that follow are in KOS-SEC-06, section 3.1; how the keys are put back is not decided |
 
 ## 1. Context
 

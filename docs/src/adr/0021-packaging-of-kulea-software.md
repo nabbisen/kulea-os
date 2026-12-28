@@ -9,6 +9,7 @@
 | Decision owner | Project owner |
 | Evidence class | Validation pending |
 | Decision gate | G1 |
+| Result of VT-009 | 2026-12-27, on OpenBSD 8.0 in guests of the test rig, with test ports (record of VT-009). Section 8, item 1: the port builds from a project ports directory that `PORTSDIR_PATH` names beside the ports tree; packaging fails without the line of the account registry and with another identifier (rows B-1, B-2). `pkg_add(1)` refuses the package when the account or the group exists with another identifier. When the identifier belongs to another account, it installs the package without the account and ends with status 0 (A-2). Section 8, item 2: shown (A-1, A-3, A-4). An update keeps a changed sample file and replaces an unchanged one. Neither an update nor a removal stops or restarts the daemon. A removal with `-c` removes the account and a changed configuration file. Section 7, item 5: the update of a package of 5.0 MB whose content had not changed retrieved 0.9 million bytes and wrote no file (A-6). The bulk build did not keep a port from a package that it does not declare (B-4) |
 
 ## 1. Context
 

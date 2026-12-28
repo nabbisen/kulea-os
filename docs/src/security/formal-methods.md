@@ -3,9 +3,9 @@
 | Field | Value |
 |---|---|
 | Document ID | KOS-SEC-04 |
-| Version | 1.0.2 |
+| Version | 1.0.3 |
 | Status | Approved by the project owner on 2026-12-08 |
-| Date | 2026-12-27 |
+| Date | 2026-12-28 |
 
 ## 1. Purpose
 
@@ -773,15 +773,15 @@ The following facts of the baseline release shape the workflow.
 | I1, I9 | T | An altered artifact of each class in a test mirror and a test repository |
 | I4, I5 | T, R | A descriptor signed with the package key, a descriptor of another series, a descriptor with a lower sequence number, and an altered descriptor. Property-based tests of the acceptance function. |
 | I6 | I, T | Inspection of the invocation table of the helper. A test that records the argument vector and the environment of every started tool. |
-| I7 | T | A package under an official name signed with a key of the project (VT-009) |
+| I7 | T | A package under an official name signed with a key of the project. VT-009 installed such a package with a test key, by name and as a dependency: `pkg_add(1)` accepted it without a message, and the installed packing list names its signer (rows S-4 and R-4) |
 | I8 | T | The list of key files before and after the upgrade rehearsal |
 | Handling of private keys | I | The records of the signing sessions (KOS-SEC-06, section 4.6) |
 
 **Model configuration and assumptions.** The minimum configuration has three release series, the four key types of OpenBSD and the two key types of the project for each series that the model needs, one artifact of each class, intact and altered, one `Rollover`, one `Replace`, and the adversary configurations of the table.
 
 - A1. Each tool verifies as KOS-ARC-06, section 3.1, states.
-- A2. `pkg_add(1)` accepts a package that is signed with any package key in `/etc/signify`, for every repository and every name ([S-SRC-SIGNIFY], [S-SRC-PKG-PATH]). Observed by VT-009.
-- A3. The package tools deliver and remove the key files of the project as KOS-SEC-06, section 3.1, specifies. Established by VT-009.
+- A2. `pkg_add(1)` accepts a package that is signed with any package key in `/etc/signify`, for every repository and every name ([S-SRC-SIGNIFY], [S-SRC-PKG-PATH]). Observed by VT-009 (rows S-1 to S-4).
+- A3. The package tools deliver and remove the key files of the project as KOS-SEC-06, section 3.1, specifies. VT-009 established it for key files that were not changed (rows T-1 and T-2). It does not hold in two cases: a changed key file of the previous series is kept and stays trusted, so that I8 then rests on the comparison of KOS-SEC-06, section 3.1, item 5; and the removal of the package removes every key of the project (row T-3).
 - A4. A signature that verifies was made with the private key of the named public key. The cryptographic primitives of `signify(1)` are outside every result of this strategy.
 
 ### 6.9 WF-08 Privileged operation request

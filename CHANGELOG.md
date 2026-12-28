@@ -8,6 +8,22 @@ The versions 0.2.0 to 0.8.0 were published under the numbers 1.0.0 to 1.0.6 of t
 
 ## Versions
 
+### 0.17.0 (2026-12-28)
+
+Changes after validation task VT-009, which built test packages from a project ports directory, signed them with test keys, offered them as a second package repository, and recorded what `pkg_add(1)` and `pkg_delete(1)` do with them (`validation/vt-009/record.md`). They are made under RFC 005 with the approval of the project owner. No requirement is changed. ADR-0005, ADR-0020, and ADR-0021 stay Proposed: their gates decide them.
+
+The result in one sentence: the package tools build, sign, verify, and deliver as the design expects, and four things that the design relied on do not hold by the tools alone: the order of the package path does not protect an installed official package against a dependency, an exit status of 0 does not tell that a package or its account was installed, the public keys of the project are removed with their package and a changed old key stays trusted, and a bulk build does not keep a port from packages that it does not declare.
+
+- KOS-ARC-06 (1.0.4): the signer check reads every installed package (section 3.2, rule 5); the read-back includes the accounts (3.2, rule 6); a daemon of an updated package is not restarted (4.5); what a repository must offer (6.2); the observed behavior with two repositories, and what the order of the path does not protect (6.3); the refusal of a file that exists, and the sources of the comparison at build time (6.4).
+- KOS-SEC-06 (1.0.1): what the package tools did with the key files, a comparison of the key files after every package operation, and the protection of the key package from removal (section 3.1); `-D SIGNER` (3.3); the separation of the dependencies in a bulk build is not established (7.2).
+- KOS-OPS-01 (1.0.3), section 5.2: the settings of a build from a project ports directory, and what the bulk build tool did not do.
+- KOS-SEC-04 (1.0.3), section 6.8: the assumptions A2 and A3 and the test of I7 with the results.
+- KOS-SEC-05 (1.0.5), section 6.4: the result of the first run of WF-07.
+- ADR-0005, ADR-0020, ADR-0021: the headers record the results of their verification requirements.
+- `ROADMAP.md`: the position of the project, and the open questions of design.
+
+Not decided with this version: how a replaced official package is put back, how the keys of the project are put back when they are missing or changed, what removes a changed key of a series that has ended, how a daemon of the project is restarted after an update, and which setting separates the dependencies of the ports in a bulk build.
+
 ### 0.16.0 (2026-12-27)
 
 Changes after the second part of validation task VT-007, which removed the power at fixed points of an update, an installation, and a removal of packages and of an installation of firmware, and then applied the repair that the design names (`validation/vt-007/record.md`, sections 12 to 19). They are made under RFC 005 with the approval of the project owner. No requirement and no decision is changed. ADR-0032 stays Proposed: gate G1 decides it.

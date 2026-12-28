@@ -3,9 +3,9 @@
 | Field | Value |
 |---|---|
 | Document ID | KOS-OPS-01 |
-| Version | 1.0.2 |
+| Version | 1.0.3 |
 | Status | Approved by the project owner on 2026-12-08 |
-| Date | 2026-12-14 |
+| Date | 2026-12-28 |
 
 ## 1. Purpose
 
@@ -187,11 +187,13 @@ The packages into which the components are divided, and their names, are decided
 ### 5.2 Build of the packages
 
 1. The framework verifies the checksums of the distribution files, builds each port as the build account, runs the tests of the port, installs the result into a staging directory, and creates the package from it with `pkg_create(1)` ([S-MAN-PORTS7]). VT-032 observed these steps for a test port on OpenBSD 8.0 (record of VT-032).
-2. Release builds use the bulk build tool and the build chroot of the ports infrastructure, so that a port sees its declared dependencies only (KOS-SEC-06, section 7.2). Dependencies are taken from official packages. The framework has a setting that makes it retrieve missing dependency packages from the package path before it builds them ([S-MAN-PORTS7]). VT-032 built and packaged a test port without dependencies with these tools on OpenBSD 8.0 and established the following for their configuration (record of VT-032). The rest of the configuration is established with VT-009.
+2. Release builds use the bulk build tool and the build chroot of the ports infrastructure, so that a port sees its declared dependencies only (KOS-SEC-06, section 7.2). Dependencies are taken from official packages. The framework has a setting that makes it retrieve missing dependency packages from the package path before it builds them ([S-MAN-PORTS7]). VT-032 built and packaged a test port without dependencies with these tools on OpenBSD 8.0 and established the following for their configuration (record of VT-032). VT-009 built a test port with dependencies, from a project ports directory, with the same tools (record of VT-009, rows B-1 to B-4).
    - The build directory needs a file system of its own that permits device files, has the option `wxallowed`, and can be reached by the accounts `_dpb`, `_pbuild`, and `_pfetch`. The automatic layout of the baseline release has no such file system.
    - The bulk build tool ends with status 0 also when a port fails. The release procedure therefore reads its report and its logs, and checks that every package exists.
-   - That a port sees its declared dependencies only is not yet shown.
-3. The framework writes the packages and a list of their checksums to its package directory ([S-PORTS-INFRA]). The packages are unsigned. The ports framework contains no signing step ([S-PORTS-INFRA]), and signing takes place in a signing session (section 7). The framework installs the packages that it has built with the setting `TRUSTED_PKG_PATH`, which waives the signature check of `pkg_add(1)`. A test that installs a package as a user does therefore uses the signed package of the signing session (record of VT-032).
+   - That a port sees its declared dependencies only did not hold in the run of VT-009: a package that an earlier build of the run had installed was still present, and a later port found a program that it does not declare (row B-4). Which setting achieves the separation was not examined.
+   - The bulk build tool turns off the setting by which the framework retrieves missing dependency packages. The official packages of the dependencies are therefore verified and placed in the package directory of the chroot before the build (row B-4).
+   - The project ports directory is named in `PORTSDIR_PATH` beside the ports tree and holds its ports under a category directory (row B-1). The account registry of the ports tree needs one line for each account of the project; without it, or with another identifier, packaging fails (row B-2).
+3. The framework writes the packages and a list of their checksums to its package directory ([S-PORTS-INFRA]). The packages are unsigned. The ports framework contains no signing step ([S-PORTS-INFRA]), and signing takes place in a signing session (section 7). The framework installs the packages that it has built with the setting `TRUSTED_PKG_PATH`, which waives the signature check of `pkg_add(1)`. A test that installs a package as a user does therefore uses the signed package of the signing session (record of VT-032). In VT-009 the package directory held package files and links only after `make package`, and no list of checksums; `pkg_sign(1)` signed the packages as an unprivileged user (record of VT-009, row B-3).
 
 ### 5.3 Checks on the built packages
 

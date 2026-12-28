@@ -3,9 +3,9 @@
 | Field | Value |
 |---|---|
 | Document ID | KOS-SEC-05 |
-| Version | 1.0.4 |
+| Version | 1.0.5 |
 | Status | Approved by the project owner on 2026-12-08 |
-| Date | 2026-12-27 |
+| Date | 2026-12-28 |
 
 ## 1. Purpose
 
@@ -249,7 +249,7 @@ VT-032 established the procedure that ends a guest at a chosen step and starts i
 | WF-04 Package installation and removal | The journal records, the run of the tool, the signer check | The repair that the software view offers | The consistency check of [KOS-ARC-06](../architecture/packages-updates.md), section 10.2 | VT-007, second part: the run does not pass for an installation. After a loss of power during one, the repair and a new run did not complete the installation, and files stayed that were neither the old nor the new ones and that the check does not see (rows XK-6 and XR-2). After one during a removal a new run completed it, with two generated files that differ (row XK-7). The points at a quarter, a half, and three quarters of a step were not run, and no test home directory was in place |
 | WF-05 Routine update | Every step from base patches to firmware | The repair and a new run | The same check. Every approved item is installed after the new run. | VT-007, second part: the run does not pass for the package steps and the firmware step. It passes where the tool had replaced nothing yet, and after `sync(8)` (rows XK-1 to XK-9, XF-1 to XF-3, XR-3). The rows of VT-007 on a loss of power during `syspatch(8)` are run; their results are withheld for now ([KOS-OPS-05](../operations/maintenance-support.md), section 5.6). The same limits as for WF-04 |
 | WF-06 Release upgrade | The steps U2 to U9, without and with disk encryption | KOS-ARC-06, section 5.6 | The running release is the target release, and the check of step U9 passes. | VT-006, VT-008 |
-| WF-07 Trust anchor management | The package operation that replaces the key files, within the runs of WF-05 and WF-06 | The recovery of that workflow | The key files are those of KOS-SEC-06, section 3.1, for the series, and an altered artifact is rejected. | VT-009 |
+| WF-07 Trust anchor management | The package operation that replaces the key files, within the runs of WF-05 and WF-06 | The recovery of that workflow | The key files are those of KOS-SEC-06, section 3.1, for the series, and an altered artifact is rejected. | VT-009, with test keys: the package operations replace unchanged key files as specified, and an altered, an unsigned, and a wrongly signed package are rejected (rows S-2, T-1, T-2). A changed key file of the previous series stays trusted, and the removal of the package removes the keys (rows T-2, T-3). No run interrupted the replacement, and the recovery is not designed yet (KOS-SEC-06, section 3.1) |
 | WF-08 Privileged operation request | An authentication in progress, and one operation of each class in execution | A restart | No authorization period is active, no pending request was performed, and the next class B request requires authentication. | VT-012, for a restart while a request waits for its password and for a restart during an active period. Not yet run: a restart while a password is checked, and during an operation in execution (record of VT-012, section 9) |
 | WF-09 Backup and restore | Every stage of a run, by removal of the storage and by loss of power | Removal of stale locks and a new run | The earlier completed backup restores completely and equals the reference data set. The interrupted run is not presented as complete. | VT-040 |
 | WF-10 Configuration change | Every step of the write sequence of [KOS-ARC-08](../architecture/configuration.md), section 4.2, for every file of its section 4.1 | A restart | The file holds the complete previous or the complete new content, the system applies it, and no temporary file remains after the helper has started. | No validation task at present. Its addition is proposed. |

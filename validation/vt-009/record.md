@@ -7,7 +7,7 @@
 | Date | 2026-12-27. The clock of the guest reads UTC. |
 | Baseline release | OpenBSD 8.0, amd64, no base patch |
 | Carried out by | The developer role |
-| State | Complete. Every row has a result. Not yet reviewed |
+| State | Complete. Every row has a result. Reviewed and accepted on 2026-12-28; the decisions are in section 11 |
 | Result | Partly confirmed |
 
 ## 1. Question
@@ -28,7 +28,7 @@ The words of a result are those of RFC 003, section 5.2.
 | B-4 | Shown for the build with official packages; Shown not to hold for the separation of the dependencies | `dpb(1)` builds the daemon in the chroot; a later build of the run finds a program of a package that it does not declare |
 | S-1 | Shown | Packages signed with `kuleatest-80-pkg` and `-81-pkg` are accepted; the installed packing list records signer, date, and address |
 | S-2 | Shown | All five are refused with status 1, and no path differs |
-| S-3 | Shown not to hold | `-D SIGNER` restricts nothing: both packages are accepted, and nothing is said about the definition |
+| S-3 | Shown not to hold: the restriction that the manual page describes | `-D SIGNER` restricts nothing: both packages are accepted, and nothing is said about the definition |
 | S-4 | Shown | A package under an official name, signed with a test key, is accepted; a request by its name replaces the official package and prints nothing |
 | R-1 | Shown | `installpath` asks `packages-stable` and then `packages`; a repository written with `%v` and `%a` is asked at that path |
 | R-2 | Shown | With official and test, each package comes from the repository that has it; with test alone a missing dependency ends with status 1 and nothing is installed |
@@ -255,6 +255,7 @@ The build directory and the settings are those of VT-032 (`/usr/obj` mounted aga
 
 ## 8. Limits
 
+- The result of each case is of one run (RFC 003, section 5.7). Row B-3 was run eight times, and row R-1 has two runs (differences 4 and 7).
 - Every key, package, and repository is a test one. The rows do not show what a key of the project or its custody does.
 - The repositories are directories of the service of the rig, of `httpd(8)` in the guest, or over its loopback address. No repository on a network of its own was examined.
 - One official name and one account identifier were used. The daemon does nothing; a daemon that holds files or sockets was not examined.
@@ -308,4 +309,18 @@ For the architecture role; no document is changed by this task.
 
 ## 11. Decisions
 
-Taken by the architecture role at its review; none yet.
+Taken by the architecture role at its review on 2026-12-28, and entered in the documents with version 0.17.0 of the project.
+
+| Proposed consequence | Decision |
+|---|---|
+| 1 | Taken. KOS-ARC-06, section 6.3, states it, and the signer check of section 3.2, rule 5, reads every installed package |
+| 2, 8 | Taken: KOS-ARC-06, section 3.2, rule 6. The read-back includes the accounts and groups |
+| 3 | Recorded in KOS-ARC-06, KOS-SEC-06, and ADR-0005. Whether it is reported to OpenBSD is a decision of the project owner |
+| 4 | Recorded in KOS-ARC-06, section 6.3. How a replaced official package is put back was not examined and is open |
+| 5, 6 | Taken: KOS-ARC-06, sections 6.2 and 6.4 |
+| 7 | Recorded: KOS-OPS-01, section 5.2, and the header of ADR-0021 |
+| 9 | Recorded in KOS-ARC-06, section 4.5. How the helper restarts a daemon of the project is not decided with this version |
+| 10 | Recorded: KOS-ARC-06, section 3.2, rule 6 |
+| 11, 12 | Taken as a comparison of the key files after every package operation (KOS-SEC-06, section 3.1, item 5). What removes a changed key file of a series that has ended is not decided with this version |
+| 13 | Taken in part: the package of the helper requires the key package (KOS-SEC-06, section 3.1, item 6). How the keys are put back is not decided with this version |
+| 14, 15 | Recorded: KOS-OPS-01, section 5.2, and KOS-SEC-06, section 7.2. Which setting separates the dependencies was not examined and is open |
