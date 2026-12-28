@@ -1,0 +1,5 @@
+Medium no-quirks: its operations and what job-medium.sh found
+
+drop official/quirks-7.228.tgz
+
+dependency lines matched against the medium: 918

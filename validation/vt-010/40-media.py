@@ -25,6 +25,7 @@ import common  # noqa: E402
 import rig  # noqa: E402
 
 MEDIA = os.path.join(common.WORK, "media")
+EVIDENCE = os.path.join(HERE, "evidence", "media")
 SIZE = "4G"
 OFFICIAL = "/pub/OpenBSD/8.0"
 KULEA = "/vt-009/{}/8.0/amd64/{}"
@@ -41,6 +42,10 @@ VARIANTS = {
     # row I-2: one package that another needs is missing
     "no-libffi": ["drop official/libffi-3.8.0.tgz"],
     "no-quirks": ["drop official/quirks-7.228.tgz"],
+    # row I-1: the updated harfbuzz with the harfbuzz-icu of the release, as
+    # the rule "updated where the local copy holds one" gave it first
+    "mixture": [f"get official/harfbuzz-14.5.1.tgz {OFFICIAL}/packages-stable/amd64/harfbuzz-14.5.1.tgz",
+                "drop official/harfbuzz-14.5.0.tgz"],
     "no-updatedb": ["drop official/updatedb-0p0.tgz"],     # what quirks needs
     # row I-5: two versions of one name, and the release package alone
     "two-xz": [f"get official/xz-5.8.4.tgz {OFFICIAL}/packages/amd64/xz-5.8.4.tgz"],
@@ -86,6 +91,17 @@ def make(name):
     result = common.run_job("vt010-m", f"medium-{name}", "medium", options=["second-disk"],
                             extra=[("ops.txt", ("\n".join(ops) + "\n").encode("ascii"))])
     good = result is not None and result.status == 0 and not result.problems
+    if good:
+        checked = common.read(os.path.join(result.run, "o", "depends.txt")).decode("ascii")
+        os.makedirs(EVIDENCE, exist_ok=True)
+        with open(os.path.join(EVIDENCE, name + ".txt"), "w", encoding="ascii") as f:
+            f.write(f"Medium {name}: its operations and what job-medium.sh found\n\n"
+                    + "".join(f"{x}\n" for x in (ops if name != "base" else
+                                                 [f"new, and {len(ops) - 1} files"]))
+                    + "\n" + checked)
+        if name == "base" and "not met:" in checked:
+            print("base: a dependency is not met on the medium")
+            good = False
     for path in (builder + ".qcow2", builder + ".vars.fd", builder + "-second.qcow2"):
         os.unlink(path)
     if not good:

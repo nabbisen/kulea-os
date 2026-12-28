@@ -86,7 +86,7 @@ gtk-layer-shell-0.10.1	87664	gtk-layer-shell-0.10.1	87664	P A
 gtk4-update-icon-cache-4.22.5	17647	gtk4-update-icon-cache-4.22.5	17647	P I-ibus I-fcitx A L
 gtksourceview4-4.8.4p2	1370511	gtksourceview4-4.8.4p2	1370511	P
 gvfs-1.60.3	1980047	gvfs-1.60.3	1980047	P A
-harfbuzz-14.5.0	2337268	harfbuzz-14.5.1	2338179	P I-ibus I-fcitx A L
+harfbuzz-14.5.0	2337268	harfbuzz-14.5.0	2337268	P I-ibus I-fcitx A L
 harfbuzz-icu-14.5.0	6508	harfbuzz-icu-14.5.0	6508	P A L
 hicolor-icon-theme-0.18	9534	hicolor-icon-theme-0.18	9534	P I-ibus I-fcitx A L
 highway-1.4.0p0	2525018	highway-1.4.0p0	2525018	P A

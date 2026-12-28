@@ -1,0 +1,7 @@
+Medium mixture: its operations and what job-medium.sh found
+
+get official/harfbuzz-14.5.1.tgz /pub/OpenBSD/8.0/packages-stable/amd64/harfbuzz-14.5.1.tgz
+drop official/harfbuzz-14.5.0.tgz
+
+not met: harfbuzz-icu-14.5.0 asks harfbuzz-=14.5.0 (default harfbuzz-14.5.0)
+dependency lines matched against the medium: 919

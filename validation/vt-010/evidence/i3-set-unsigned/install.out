@@ -1,0 +1,37 @@
+quirks-7.228 signed on 2026-12-20T21:51:59Z
+Updating font cache: ok
+The following new rcscripts were installed: /etc/rc.d/messagebus /etc/rc.d/saslauthd /etc/rc.d/toadd
+See rcctl(8) for details.
+New and changed readme(s):
+	/usr/local/share/doc/pkg-readmes/consolekit2
+	/usr/local/share/doc/pkg-readmes/dbus
+	/usr/local/share/doc/pkg-readmes/fcitx
+	/usr/local/share/doc/pkg-readmes/ffmpeg
+	/usr/local/share/doc/pkg-readmes/firefox-esr
+	/usr/local/share/doc/pkg-readmes/glib2
+	/usr/local/share/doc/pkg-readmes/gnupg
+	/usr/local/share/doc/pkg-readmes/gtk+3
+	/usr/local/share/doc/pkg-readmes/gtk+4
+	/usr/local/share/doc/pkg-readmes/ibus
+	/usr/local/share/doc/pkg-readmes/libgtop2
+	/usr/local/share/doc/pkg-readmes/sdl2
+	/usr/local/share/doc/pkg-readmes/thunderbird
+	/usr/local/share/doc/pkg-readmes/upower
+	/usr/local/share/doc/pkg-readmes/vte3-common
+	/usr/local/share/doc/pkg-readmes/xdg-utils
+	/usr/local/share/doc/pkg-readmes/xfce
+--- +firefox-esr-i18n-ja-153.4.0 -------------------
+To configure Firefox ESR for your language, go to add-ons language management
+(Tools->Add-ons->Languages), click 'activate' on your installed language, then
+go to the language section in the preferences, select your installed locale in
+the dropdown menu, then restart Firefox.
+--- +hunspell-1.7.3 -------------------
+Install mozilla dictionaries for extra hunspell languages.
+e.g.
+    # pkg_add mozilla-dicts-ca
+--- +thunderbird-i18n-ja-153.4.0 -------------------
+To configure Thunderbird for your language, allow thunderbird to
+activate the installed language at first start, open the configuration
+editor (Preferences->Advanced->Config Editor) and set the
+"general.useragent.locale" key to the language you want to use.
+Couldn't install kulea-test-daemon-0.1.0

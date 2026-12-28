@@ -98,6 +98,7 @@ DAEMON = "kulea-test-daemon-0.1.0.tgz"
 SAME = "kulea-test-same-0.1.0.tgz"
 # case: (medium, the steps, console: the key of a text console or None)
 CASES = {
+    "i1-mixture": ("mixture", install),
     "i1": ("base", install),
     "i1-console": ("base", lambda: install("at_console")),
     "i2-libffi": ("no-libffi", install),

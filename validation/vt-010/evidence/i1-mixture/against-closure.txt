@@ -1,0 +1,15 @@
+computed (row C-1, with the three test packages): 337
+installed: 329
+computed and installed: 328
+computed and not installed:
+atril-1.28.6
+harfbuzz-14.5.0
+harfbuzz-icu-14.5.0
+libreoffice-26.8.0.3v0
+libreoffice-i18n-ja-26.8.0.3v0
+orca-50.2
+webkitgtk41-2.54.0p0
+webkitgtk60-2.54.0p0
+yelp-49.2
+installed and not computed:
+harfbuzz-14.5.1

@@ -1,0 +1,6 @@
+Medium no-updatedb: its operations and what job-medium.sh found
+
+drop official/updatedb-0p0.tgz
+
+not met: quirks-7.228 asks updatedb-* (default updatedb-0p0)
+dependency lines matched against the medium: 919

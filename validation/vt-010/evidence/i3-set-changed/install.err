@@ -1,0 +1,4 @@
+useradd: Warning: home directory `/var/run/pulse' doesn't exist, and -m was not specified
+
+(ibus write-cache:67386): IBUS-WARNING **: 16:18:18.121: Engines exec:/usr/local/libexec/ibus-engine-anthy --xml is failed: 
+pkg_add: Ustar [file:/mnt/medium/kulea/kulea-test-daemon-0.1.0.tgz][?]: Error while reading header

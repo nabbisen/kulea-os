@@ -1,0 +1,4 @@
+useradd: Warning: home directory `/var/run/pulse' doesn't exist, and -m was not specified
+file:/mnt/medium/kulea/kulea-test-daemon-0.1.0.tgz: unsigned package
+
+(ibus write-cache:18796): IBUS-WARNING **: 16:24:22.436: Engines exec:/usr/local/libexec/ibus-engine-anthy --xml is failed: 

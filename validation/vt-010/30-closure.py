@@ -54,6 +54,10 @@ KULEA_FILES = ["kulea-test-daemon-0.1.0.tgz", "kulea-test-same-0.1.0.tgz",
                "kulea-test-config-80.0.0.tgz"]
 SETS = ["base80.tgz", "comp80.tgz", "game80.tgz", "man80.tgz", "xbase80.tgz", "xfont80.tgz",
         "xserv80.tgz", "xshare80.tgz", "bsd", "bsd.mp", "bsd.rd"]
+# held updated packages that the medium does not take, with the reason
+NOT_TAKEN = {"harfbuzz-14.5.1": "harfbuzz-icu of the release asks for harfbuzz-14.5.0 exactly, "
+                                "and the harfbuzz-icu-14.5.1 of the mirror no longer agrees with "
+                                "the signed list of the local copy"}
 QUIRKS = "quirks-7.227"                 # pkg_add installs it with every request
 OPEN = ["office", "pdf", "media", "archive", "calc"]
 
@@ -140,7 +144,7 @@ def main():
 
     held = {}
     for entry in sorted(os.listdir(STABLE)):
-        if entry.endswith(".tgz"):
+        if entry.endswith(".tgz") and entry[:-4] not in NOT_TAKEN:
             stem, _, flavor = split(entry[:-4])
             held[(stem, flavor)] = (entry[:-4], os.path.getsize(os.path.join(STABLE, entry)))
 
@@ -256,8 +260,10 @@ def main():
     out += ["", "Updated packages of names of the closure (both input methods)",
             "release name\tupdated package that the medium holds"]
     out += [f"{n}\t{medium(n)[0]}" for n in sorted(everything) if medium(n)[0] != n]
+    out += ["", "Updated packages that the local copy holds and the medium does not take"]
+    out += [f"{n}\t{why}" for n, why in NOT_TAKEN.items()]
     out += ["", "Names with an updated package in the listing of packages-stable that the",
-            "local copy does not hold (the package of the release is taken)",
+            "medium does not hold (the package of the release is taken)",
             "release name\tupdated packages listed"]
     for n in sorted(everything):
         stem, _, flavor = split(n)
@@ -282,8 +288,10 @@ def main():
     out += ["", "Check against the packing lists",
             f"release packages of the closure of all names whose packing list was read and agrees "
             f"with the database: {len(read['release'])}",
-            "files of each medium whose dependencies are all on that medium: "
-            + ", ".join(f"{k} {v}" for k, v in checked.items())]
+            "files of each medium whose dependencies are all on that medium by stem and flavor: "
+            + ", ".join(f"{k} {v}" for k, v in checked.items()),
+            "the versions that the dependencies ask for are matched in job-medium.sh, "
+            "evidence/media/base.txt"]
 
     directory = os.path.join(HERE, "evidence", "closure")
     os.makedirs(directory, exist_ok=True)

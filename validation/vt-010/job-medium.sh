@@ -7,6 +7,11 @@
 #   drop DIR/FILE     the file is removed
 #   flip DIR/FILE     one byte in the middle of the file is changed
 # Names and sizes are written out; no checksum of a package is.
+#
+# Then every line @depend of every file on the medium is matched against the
+# names of the files, with OpenBSD::PkgSpec, which pkg_add(1) uses: a medium
+# that holds a name in another version than a package asks for is not closed.
+# Lines of libraries (@wantlib) are not matched.
 DIR=$1
 DEVICE=$2
 . "$DIR/job-lib.sh"
@@ -45,6 +50,29 @@ for d in /mnt/medium/*; do
 done >"$O/medium.txt"
 grep 'files$' "$O/medium.txt"
 df -k /mnt/medium
+for f in /mnt/medium/*/*.tgz; do
+	n=${f##*/}
+	pkg_info -f "$f" 2>/dev/null | sed -n "s/^@depend /${n%.tgz} /p"
+done >/tmp/depends.txt
+ls /mnt/medium/* | sed -n 's/\.tgz$//p' >/tmp/names.txt
+cat >/tmp/check.pl <<'PL'
+use v5.36;
+use OpenBSD::PkgSpec;
+open(my $n, '<', $ARGV[0]) or die; chomp(my @names = <$n>);
+open(my $d, '<', $ARGV[1]) or die;
+my $count = 0;
+while (my $line = <$d>) {
+	chomp $line;
+	my ($file, $depend) = split / /, $line, 2;
+	my (undef, $spec, $default) = split /:/, $depend;
+	$count++;
+	my @m = OpenBSD::PkgSpec->new($spec)->match_ref(\@names);
+	print "not met: $file asks $spec (default $default)\n" unless @m;
+}
+print "dependency lines matched against the medium: $count\n";
+PL
+perl /tmp/check.pl /tmp/names.txt /tmp/depends.txt >"$O/depends.txt" 2>&1 || status=1
+cat "$O/depends.txt"
 umount /mnt/medium
 sync
 end_run $status

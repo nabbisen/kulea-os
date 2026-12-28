@@ -1,0 +1,4 @@
+useradd: Warning: home directory `/var/run/pulse' doesn't exist, and -m was not specified
+file:/mnt/medium/kulea/kulea-test-daemon-0.1.0.tgz: signify: can't open /etc/signify/kuleatest-00-pkg.pub for reading: No such file or directory
+
+(ibus write-cache:180): IBUS-WARNING **: 16:30:07.818: Engines exec:/usr/local/libexec/ibus-engine-anthy --xml is failed: 

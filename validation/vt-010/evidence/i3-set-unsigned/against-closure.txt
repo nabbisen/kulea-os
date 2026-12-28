@@ -1,0 +1,6 @@
+computed (row C-1, with the three test packages): 337
+installed: 336
+computed and installed: 336
+computed and not installed:
+kulea-test-daemon-0.1.0
+installed and not computed:

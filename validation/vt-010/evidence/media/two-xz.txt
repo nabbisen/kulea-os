@@ -1,0 +1,5 @@
+Medium two-xz: its operations and what job-medium.sh found
+
+get official/xz-5.8.4.tgz /pub/OpenBSD/8.0/packages/amd64/xz-5.8.4.tgz
+
+dependency lines matched against the medium: 919

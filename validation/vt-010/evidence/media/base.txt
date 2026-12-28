@@ -1,0 +1,5 @@
+Medium base: its operations and what job-medium.sh found
+
+new, and 337 files
+
+dependency lines matched against the medium: 919

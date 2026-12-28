@@ -1,0 +1,12 @@
+Can't install harfbuzz-icu-14.5.0: can't resolve harfbuzz-14.5.0
+Can't install webkitgtk60-2.54.0p0: can't resolve harfbuzz-icu-14.5.0
+Can't install yelp-49.2: can't resolve webkitgtk60-2.54.0p0
+Can't install orca-50.2: can't resolve yelp-49.2
+useradd: Warning: home directory `/var/run/pulse' doesn't exist, and -m was not specified
+Can't install libreoffice-26.8.0.3v0: can't resolve harfbuzz-icu-14.5.0
+Can't install webkitgtk41-2.54.0p0: can't resolve harfbuzz-icu-14.5.0
+Can't install atril-1.28.6: can't resolve yelp-49.2,webkitgtk41-2.54.0p0
+Can't install libreoffice-26.8.0.3v0: can't resolve harfbuzz-icu-14.5.0
+Can't install libreoffice-i18n-ja-26.8.0.3v0: can't resolve libreoffice-26.8.0.3v0
+
+(ibus write-cache:45799): IBUS-WARNING **: 14:11:02.120: Engines exec:/usr/local/libexec/ibus-engine-anthy --xml is failed: 

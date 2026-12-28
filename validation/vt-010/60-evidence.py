@@ -52,6 +52,7 @@ def last_good(case):
 
 
 LONG = 20000
+BELOW_LOCAL = re.compile(rb"^(added|removed|changed)\s+/usr/local/[^\n]*\n", re.M)
 
 
 def shorten(case, directory):
@@ -82,8 +83,11 @@ def shorten(case, directory):
         out += ["", f"Below /usr/local: {sum(below.values())}"]
         out += [f"{action}\t{count}\t{directory_}" for (action, directory_), count
                 in sorted(below.items())]
+        text = "\n".join(out) + "\n"
+        if Forbidden().search(text.encode("utf-8")):
+            rig.fail(f"{case}: the summary of {name} holds a line that may not be published")
         with open(path, "w", encoding="utf-8") as f:
-            f.write("\n".join(out) + "\n")
+            f.write(text)
 
 
 def against_closure(directory):
@@ -116,6 +120,11 @@ class Forbidden:
     host = e7.FORBIDDEN
 
     def search(self, data):
+        # A long list of paths is checked as it is written: shorten() counts
+        # the paths below /usr/local by directory and checks what it wrote.
+        # A file of a package may carry a name that a pattern matches.
+        if data.startswith(b"Paths that differ") and data.count(b"\n") > LONG:
+            data = BELOW_LOCAL.sub(b"", data)
         return self.host.search(data) or KEY_TEXT.search(data)
 
 

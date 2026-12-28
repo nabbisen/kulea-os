@@ -6,22 +6,22 @@ before the names of a request, with what it needs. 1 MiB is 1048576 bytes.
 
 Row C-1
 set	packages	bytes by index.txt	MiB	bytes as the medium holds them	MiB
-P (no input method)	263	669696012	638.7	670455914	639.4
-P with A and L (no input method)	324	1394376732	1329.8	1394866723	1330.2
-of P with A and L, not named (no input method)	304	786975367	750.5	787736350	751.2
-P, A, L, and what K needs (no input method)	324	1394376732	1329.8	1394866723	1330.2
-P (ibus)	267	691831408	659.8	692591310	660.5
-P with A and L (ibus)	328	1416512128	1350.9	1417002119	1351.4
-of P with A and L, not named (ibus)	305	794507622	757.7	795268605	758.4
-P, A, L, and what K needs (ibus)	328	1416512128	1350.9	1417002119	1351.4
-P (fcitx)	272	695925214	663.7	696685116	664.4
-P with A and L (fcitx)	331	1417095196	1351.4	1417585187	1351.9
-of P with A and L, not named (fcitx)	308	798971592	762.0	799732575	762.7
-P, A, L, and what K needs (fcitx)	331	1417095196	1351.4	1417585187	1351.9
-P (both)	275	710528355	677.6	711288257	678.3
-P with A and L (both)	334	1431698337	1365.4	1432188328	1365.8
-of P with A and L, not named (both)	308	798971592	762.0	799732575	762.7
-P, A, L, and what K needs (both)	334	1431698337	1365.4	1432188328	1365.8
+P (no input method)	263	669696012	638.7	670455003	639.4
+P with A and L (no input method)	324	1394376732	1329.8	1394865812	1330.2
+of P with A and L, not named (no input method)	304	786975367	750.5	787735439	751.2
+P, A, L, and what K needs (no input method)	324	1394376732	1329.8	1394865812	1330.2
+P (ibus)	267	691831408	659.8	692590399	660.5
+P with A and L (ibus)	328	1416512128	1350.9	1417001208	1351.4
+of P with A and L, not named (ibus)	305	794507622	757.7	795267694	758.4
+P, A, L, and what K needs (ibus)	328	1416512128	1350.9	1417001208	1351.4
+P (fcitx)	272	695925214	663.7	696684205	664.4
+P with A and L (fcitx)	331	1417095196	1351.4	1417584276	1351.9
+of P with A and L, not named (fcitx)	308	798971592	762.0	799731664	762.7
+P, A, L, and what K needs (fcitx)	331	1417095196	1351.4	1417584276	1351.9
+P (both)	275	710528355	677.6	711287346	678.3
+P with A and L (both)	334	1431698337	1365.4	1432187417	1365.8
+of P with A and L, not named (both)	308	798971592	762.0	799731664	762.7
+P, A, L, and what K needs (both)	334	1431698337	1365.4	1432187417	1365.8
 the three kulea test packages of K, to be added for the working set	3			5012187	4.780
 A without the language packs, added to P (ibus)	58	717492516	684.3	717222605	684.0
 the language packs L, added to P with A (ibus)	3	7188204	6.9	7188204	6.9
@@ -45,11 +45,11 @@ bsd.rd	4897648
 all	831980229	(793.4 MiB)
 
 case	packages	package bytes	MiB	file sets MiB	remains of 7,000 MiB	candidates
-the working set	337	1437200515	1370.6	793.4	4835.9	the set A of names.txt
-smallest candidates	325	1111416388	1059.9	793.4	5146.6	abiword-3.0.9pre20260702 gnumeric-1.12.62 zathura-0.5.14 zathura-pdf-poppler-0.3.4 parole-4.20.0 xarchiver-0.5.4.23p0 galculator-2.1.4p9
-largest candidates	444	2169668145	2069.2	793.4	4137.4	calligra-26.08.1p0 atril-1.28.6 vlc-3.0.24 engrampa-1.28.3p0 gnome-calculator-50.0p0
-the working set with ibus only	331	1422014306	1356.1	793.4	4850.4	the set A of names.txt
-the working set with fcitx only	334	1422597374	1356.7	793.4	4849.9	the set A of names.txt
+the working set	337	1437199604	1370.6	793.4	4835.9	the set A of names.txt
+smallest candidates	325	1111415477	1059.9	793.4	5146.6	abiword-3.0.9pre20260702 gnumeric-1.12.62 zathura-0.5.14 zathura-pdf-poppler-0.3.4 parole-4.20.0 xarchiver-0.5.4.23p0 galculator-2.1.4p9
+largest candidates	444	2169667234	2069.2	793.4	4137.4	calligra-26.08.1p0 atril-1.28.6 vlc-3.0.24 engrampa-1.28.3p0 gnome-calculator-50.0p0
+the working set with ibus only	331	1422013395	1356.1	793.4	4850.4	the set A of names.txt
+the working set with fcitx only	334	1422596463	1356.7	793.4	4849.9	the set A of names.txt
 combinations computed: 648; zathura is counted with a plugin only
 
 Updated packages of names of the closure (both input methods)
@@ -61,7 +61,6 @@ firefox-esr-153.4.0	firefox-esr-153.9.0
 fribidi-1.0.17	fribidi-1.0.18
 glib2-2.88.3p1	glib2-2.88.4
 glib2-networking-2.80.1p0	glib2-networking-2.90.1
-harfbuzz-14.5.0	harfbuzz-14.5.1
 jpeg-3.2.0v0	jpeg-3.2.2v0
 libarchive-3.8.9	libarchive-3.8.11
 libgsf-1.14.59	libgsf-1.14.60
@@ -74,10 +73,14 @@ quirks-7.227	quirks-7.228
 xz-5.8.4	xz-5.8.5
 zstd-1.5.7p0	zstd-1.5.7p1
 
+Updated packages that the local copy holds and the medium does not take
+harfbuzz-14.5.1	harfbuzz-icu of the release asks for harfbuzz-14.5.0 exactly, and the harfbuzz-icu-14.5.1 of the mirror no longer agrees with the signed list of the local copy
+
 Names with an updated package in the listing of packages-stable that the
-local copy does not hold (the package of the release is taken)
+medium does not hold (the package of the release is taken)
 release name	updated packages listed
 ghostscript-10.08.0	ghostscript-10.08.1
+harfbuzz-14.5.0	harfbuzz-14.5.1
 harfbuzz-icu-14.5.0	harfbuzz-icu-14.5.1
 json-c-0.19	json-c-0.19p0
 libjxl-0.12.0	libjxl-0.13.0
@@ -92,4 +95,5 @@ webkitgtk60-2.54.0p0	webkitgtk60-2.54.5
 
 Check against the packing lists
 release packages of the closure of all names whose packing list was read and agrees with the database: 354
-files of each medium whose dependencies are all on that medium: ibus 328, fcitx 331, both 334
+files of each medium whose dependencies are all on that medium by stem and flavor: ibus 328, fcitx 331, both 334
+the versions that the dependencies ask for are matched in job-medium.sh, evidence/media/base.txt

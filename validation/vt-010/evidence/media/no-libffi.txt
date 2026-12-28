@@ -1,0 +1,11 @@
+Medium no-libffi: its operations and what job-medium.sh found
+
+drop official/libffi-3.8.0.tgz
+
+not met: firefox-esr-153.9.0 asks libffi-* (default libffi-3.8.0)
+not met: glib2-2.88.4 asks libffi-* (default libffi-3.8.0)
+not met: p11-kit-0.26.5 asks libffi-* (default libffi-3.8.0)
+not met: python-3.14.11 asks libffi-* (default libffi-3.8.0)
+not met: thunderbird-153.4.0 asks libffi-* (default libffi-3.8.0)
+not met: wayland-1.26.0 asks libffi-* (default libffi-3.8.0)
+dependency lines matched against the medium: 919

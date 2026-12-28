@@ -1,0 +1,12 @@
+libiconv-1.19
+libsamplerate-0.2.2p0
+libvpx-1.16.0p1v0
+libxml-2.15.4
+partial-xz-5.8.5
+quirks-7.228
+sdl2-2.32.10p1
+svt-av1-4.0.1
+updatedb-0p0
+x264-20250909
+x265-4.3
+xvidcore-1.3.7

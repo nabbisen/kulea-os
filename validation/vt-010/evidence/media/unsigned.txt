@@ -1,0 +1,5 @@
+Medium unsigned: its operations and what job-medium.sh found
+
+get kulea/kulea-test-daemon-0.1.0.tgz /vt-009/unsigned/8.0/amd64/kulea-test-daemon-0.1.0.tgz
+
+dependency lines matched against the medium: 917
