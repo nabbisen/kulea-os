@@ -1,4 +1,8 @@
-0|22358
-1|21489
-2|44563
-3|16736
+0|17957
+1|16973
+2|34783
+3|13959
+without a row in the view Depends, type 0|740
+without a row in the view Depends, type 1|357
+without a row in the view Depends, type 2|406
+without a row in the view Depends, type 3|194

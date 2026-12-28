@@ -3,8 +3,8 @@ input method. "needed by" names each part whose closure holds the package.
 
 release name	bytes by index.txt	file on the medium	bytes	needed by
 7zip-26.03	3146071	7zip-26.03	3146071	A
-adwaita-icon-theme-50.0	2011158	adwaita-icon-theme-50.0	2011158	P I-ibus A L
-adwaita-icon-theme-legacy-46.2p0	2213818	adwaita-icon-theme-legacy-46.2p0	2213818	P I-ibus A L
+adwaita-icon-theme-50.0	2011158	adwaita-icon-theme-50.0	2011158	P I-ibus I-fcitx A L
+adwaita-icon-theme-legacy-46.2p0	2213818	adwaita-icon-theme-legacy-46.2p0	2213818	P I-ibus I-fcitx A L
 anthy-9100hp3	7532255	anthy-9100hp3	7532255	I-ibus I-fcitx
 aom-3.14.1p0	6537837	aom-3.14.1p0	6537837	P A L
 appstream-1.2.0	6159664	appstream-1.2.0	6159664	P A
@@ -12,7 +12,7 @@ aspell-0.60.8.2	3583272	aspell-0.60.8.2	3583272	P I-fcitx A
 at-spi2-core-2.60.6	934744	at-spi2-core-2.60.6	934744	P I-ibus I-fcitx A L K
 atril-1.28.6	5023822	atril-1.28.6	5023822	A
 avahi-glib-0.9rc5p0	129895	avahi-glib-0.9rc5p0	129895	P A
-avahi-libs-0.9rc5p0	1270051	avahi-libs-0.9rc5p0	1270051	P A
+avahi-libs-0.9rc5p0	1270051	avahi-libs-0.9rc5p0	1270051	P I-ibus I-fcitx A L
 bash-5.3.20	3436068	bash-5.3.20	3436068	I-fcitx
 boost-1.91.0p1v0	39278202	boost-1.91.0p1v0	39278202	P A L
 botan2-2.19.5p2	42469852	botan2-2.19.5p2	42469852	A L
@@ -20,18 +20,18 @@ brotli-1.2.0	452280	brotli-1.2.1	451888	P A
 bzip2-1.0.8p0	212933	bzip2-1.0.8p0	212933	P I-ibus I-fcitx A L K
 cairo-1.18.6	791009	cairo-1.18.6	791009	P I-ibus I-fcitx A L K
 caja-1.29.1	6361205	caja-1.29.1	6361205	A
-cdparanoia-3.a9.8p5	138189	cdparanoia-3.a9.8p5	138189	P I-ibus A L
+cdparanoia-3.a9.8p5	138189	cdparanoia-3.a9.8p5	138189	P I-ibus I-fcitx A L
 cgif-0.3.2	13030	cgif-0.3.2	13030	P A
 clucene-core-2.3.3.4p5	1288386	clucene-core-2.3.3.4p5	1288386	A L
 consolekit2-1.2.7p0	318340	consolekit2-1.2.7p0	318340	P
-cups-libs-2.4.19p0	1578799	cups-libs-2.4.21	1587739	P I-ibus A L
+cups-libs-2.4.19p0	1578799	cups-libs-2.4.21	1587739	P I-ibus I-fcitx A L
 curl-8.22.0	4978147	curl-8.24.0	5137106	P A L
 cyrus-sasl-2.1.28p3	485834	cyrus-sasl-2.1.28p3	485834	A L
-dav1d-1.5.4	1890121	dav1d-1.5.4	1890121	P I-ibus A L
+dav1d-1.5.4	1890121	dav1d-1.5.4	1890121	P I-ibus I-fcitx A L
 dbus-1.16.2p1v0	625423	dbus-1.16.2p1v0	625423	P I-ibus I-fcitx A L K
 dbus-daemon-launch-helper-1.16.2	28899	dbus-daemon-launch-helper-1.16.2	28899	P A
 dbus-glib-0.114v0	287194	dbus-glib-0.114v0	287194	P
-dconf-0.40.0p2	149521	dconf-0.40.0p2	149521	P I-ibus A L
+dconf-0.40.0p2	149521	dconf-0.40.0p2	149521	P I-ibus I-fcitx A L
 desktop-file-utils-0.28p0	75607	desktop-file-utils-0.28p0	75607	P I-ibus I-fcitx A L
 djvulibre-3.5.28p5	2387734	djvulibre-3.5.28p5	2387734	A
 dotconf-1.3p0	46197	dotconf-1.3p0	46197	P
@@ -49,13 +49,14 @@ ffmpeg-9.0.2v1	85784879	ffmpeg-9.0.2v1	85784879	P A L
 ffmpegthumbnailer-2.2.2p0	103512	ffmpegthumbnailer-2.2.2p0	103512	P
 firefox-esr-153.4.0	117883315	firefox-esr-153.9.0	117612299	A L
 firefox-esr-i18n-ja-153.4.0	480023	firefox-esr-i18n-ja-153.4.0	480023	L
-flac-1.5.0	1877628	flac-1.5.0	1877628	P I-ibus A
+flac-1.5.0	1877628	flac-1.5.0	1877628	P I-ibus I-fcitx A
 fribidi-1.0.17	60062	fribidi-1.0.18	59685	P I-ibus I-fcitx A L
 galculator-2.1.4p9	224632	galculator-2.1.4p9	224632	A
 garcon-4.20.0p0	251303	garcon-4.20.0p0	251303	P
 gcr4-4.4.1	3226869	gcr4-4.4.1	3226869	P A
 gdk-pixbuf-2.44.8	815652	gdk-pixbuf-2.44.8	815652	P I-ibus I-fcitx A L
 geoclue2-2.8.2p0	243177	geoclue2-2.8.2p0	243177	P A
+gettext-runtime-1.0	846003	gettext-runtime-1.0	846003	P I-ibus I-fcitx A L K
 ghostscript-10.08.0	33685929	ghostscript-10.08.0	33685929	A
 ghostscript-fonts-8.11p3	3775256	ghostscript-fonts-8.11p3	3775256	A
 giflib-6.1.3p0	172450	giflib-6.1.3p0	172450	P A L
@@ -64,7 +65,7 @@ glfw-3.4p2	171454	glfw-3.4p2	171454	P I-ibus I-fcitx A L
 glib2-2.88.3p1	7449489	glib2-2.88.4	7485011	P I-ibus I-fcitx A L K
 glib2-networking-2.80.1p0	196032	glib2-networking-2.90.1	214932	P A
 glslang-16.5.0	3374962	glslang-16.5.0	3374962	A
-gmp-6.3.0p0	1481738	gmp-6.3.0p0	1481738	P I-ibus A L K
+gmp-6.3.0p0	1481738	gmp-6.3.0p0	1481738	P I-ibus I-fcitx A L K
 gnupg-2.5.24p0v0	5677094	gnupg-2.5.24p0v0	5677094	P A
 gnutls-3.8.13p1	9116078	gnutls-3.8.13p1	9116078	P A
 gobject-introspection-1.86.0	636809	gobject-introspection-1.86.0	636809	P I-ibus K
@@ -74,13 +75,13 @@ greybird-3.23.4p0	433319	greybird-3.23.4p0	433319	P
 gsettings-desktop-schemas-50.1	1902153	gsettings-desktop-schemas-50.1	1902153	P A
 gsm-1.0.24	114646	gsm-1.0.24	114646	P A L
 gspell-1.14.5	141983	gspell-1.14.5	141983	P
-gst-plugins-bad-1.28.7	4308427	gst-plugins-bad-1.28.7	4308427	P I-ibus A
-gst-plugins-base-1.28.7p0	3991138	gst-plugins-base-1.28.7p0	3991138	P I-ibus A L
+gst-plugins-bad-1.28.7	4308427	gst-plugins-bad-1.28.7	4308427	P I-ibus I-fcitx A
+gst-plugins-base-1.28.7p0	3991138	gst-plugins-base-1.28.7p0	3991138	P I-ibus I-fcitx A L
 gst-plugins-good-1.28.7	3277965	gst-plugins-good-1.28.7	3277965	P A
-gstreamer1-1.28.7	2950417	gstreamer1-1.28.7	2950417	P I-ibus A L
+gstreamer1-1.28.7	2950417	gstreamer1-1.28.7	2950417	P I-ibus I-fcitx A L
 gtar-1.35p1	1309921	gtar-1.35p1	1309921	A
-gtk+3-3.24.52	18246100	gtk+3-3.24.52	18246100	P I-ibus A L
-gtk+4-4.22.5	18033925	gtk+4-4.22.5	18033925	P I-ibus A
+gtk+3-3.24.52	18246100	gtk+3-3.24.52	18246100	P I-ibus I-fcitx A L
+gtk+4-4.22.5	18033925	gtk+4-4.22.5	18033925	P I-ibus I-fcitx A
 gtk-layer-shell-0.10.1	87664	gtk-layer-shell-0.10.1	87664	P A
 gtk4-update-icon-cache-4.22.5	17647	gtk4-update-icon-cache-4.22.5	17647	P I-ibus I-fcitx A L
 gtksourceview4-4.8.4p2	1370511	gtksourceview4-4.8.4p2	1370511	P
@@ -96,23 +97,23 @@ ibus-anthy-1.5.17	1492980	ibus-anthy-1.5.17	1492980	I-ibus
 ibus-gtk4-1.5.34	21771	ibus-gtk4-1.5.34	21771	I-ibus
 icu4c-78.3v0	35421013	icu4c-78.3v0	35421013	P A L
 ijs-0.35p3	66831	ijs-0.35p3	66831	A
-iso-codes-4.20.1	8259688	iso-codes-4.20.1	8259688	P I-ibus A L
+iso-codes-4.20.1	8259688	iso-codes-4.20.1	8259688	P I-ibus I-fcitx A L
 jbig2dec-0.19p0	144352	jbig2dec-0.19p0	144352	A
 jpeg-3.2.0v0	4999377	jpeg-3.2.2v0	5004028	P I-ibus I-fcitx A L
 json-c-0.19	124786	json-c-0.19	124786	I-fcitx A L K
-json-glib-1.10.8p0	1536780	json-glib-1.10.8p0	1536780	P I-ibus A
-lame-3.101	780304	lame-3.101	780304	P I-ibus A L
-lcms2-2.18pl20260420	1078023	lcms2-2.18pl20260420	1078023	P I-ibus A L
+json-glib-1.10.8p0	1536780	json-glib-1.10.8p0	1536780	P I-ibus I-fcitx A
+lame-3.101	780304	lame-3.101	780304	P I-ibus I-fcitx A L
+lcms2-2.18pl20260420	1078023	lcms2-2.18pl20260420	1078023	P I-ibus I-fcitx A L
 lerc-4.2.0	226229	lerc-4.2.0	226229	P I-ibus I-fcitx A L
 libadwaita-1.9.4v0	1284893	libadwaita-1.9.4v0	1284893	P A
 libao-1.2.0p2	69120	libao-1.2.0p2	69120	P
 libarchive-3.8.9	3311593	libarchive-3.8.11	3323835	P A
-libass-0.17.5	308195	libass-0.17.5	308195	P I-ibus A L
+libass-0.17.5	308195	libass-0.17.5	308195	P I-ibus I-fcitx A L
 libassuan-3.0.2p0	156038	libassuan-3.0.2p0	156038	P A
 libavif-1.4.0p0	644249	libavif-1.4.0p0	644249	P A
 libb2-0.98.1v0	30123	libb2-0.98.1v0	30123	P A
 libbluray-1.3.4p1	385126	libbluray-1.3.4p1	385126	A
-libbs2b-3.1.0p6	28403	libbs2b-3.1.0p6	28403	P I-ibus A
+libbs2b-3.1.0p6	28403	libbs2b-3.1.0p6	28403	P I-ibus I-fcitx A
 libcddb-1.3.2p2	102353	libcddb-1.3.2p2	102353	A
 libcdio-2.2.0	548714	libcdio-2.2.0	548714	A
 libcdio-paranoia-2.0.2	135002	libcdio-paranoia-2.0.2	135002	A
@@ -121,7 +122,7 @@ libdisplay-info-0.3.0	150025	libdisplay-info-0.3.0	150025	P A
 libdvdcss-1.4.3	94192	libdvdcss-1.4.3	94192	A
 libdvdnav-6.1.1v0	132379	libdvdnav-6.1.1v0	132379	A
 libdvdread-6.1.3	195892	libdvdread-6.1.3	195892	A
-libevent-2.1.13	910673	libevent-2.1.13	910673	P A
+libevent-2.1.13	910673	libevent-2.1.13	910673	P I-ibus I-fcitx A L
 libexif-0.6.26	1386666	libexif-0.6.26	1386666	P A
 libffi-3.8.0	135328	libffi-3.8.0	135328	P I-ibus I-fcitx A L K
 libfyaml-0.9.6p0	1056258	libfyaml-0.9.6p0	1056258	P A
@@ -139,7 +140,7 @@ libksba-1.8.1	326990	libksba-1.8.1	326990	P A
 libltdl-2.4.2p3	231031	libltdl-2.4.2p3	231031	P A L
 libmagic-5.48	967922	libmagic-5.48	967922	P
 libnotify-0.8.8p0	1238050	libnotify-0.8.8p0	1238050	P I-ibus A
-libogg-1.3.6p0	260538	libogg-1.3.6p0	260538	P I-ibus A L
+libogg-1.3.6p0	260538	libogg-1.3.6p0	260538	P I-ibus I-fcitx A L
 libpaper-2.3.0	38314	libpaper-2.3.0	38314	A
 libplacebo-7.351.0v0	3338989	libplacebo-7.351.0v0	3338989	A
 libproxy-0.5.12	1197563	libproxy-0.5.12	1197563	P A
@@ -147,19 +148,19 @@ libpsl-0.21.1p1	131807	libpsl-0.21.1p1	131807	P A
 libreoffice-26.8.0.3v0	257828040	libreoffice-26.8.0.3v0	257828040	A L
 libreoffice-i18n-ja-26.8.0.3v0	6210349	libreoffice-i18n-ja-26.8.0.3v0	6210349	L
 librevenge-0.0.6	765949	librevenge-0.0.6	765949	A L
-librsvg-2.63.2v0	6897692	librsvg-2.63.2v0	6897692	P I-ibus A L
+librsvg-2.63.2v0	6897692	librsvg-2.63.2v0	6897692	P I-ibus I-fcitx A L
 libsamplerate-0.2.2p0	2754230	libsamplerate-0.2.2p0	2754230	P A L
 libsecret-0.21.8.2	1600494	libsecret-0.21.8.2	1600494	P A
 libshout-2.4.5	147692	libshout-2.4.5	147692	P A
-libsndfile-1.2.2p0	418373	libsndfile-1.2.2p0	418373	P I-ibus A
+libsndfile-1.2.2p0	418373	libsndfile-1.2.2p0	418373	P I-ibus I-fcitx A
 libsoup3-3.6.6	2137153	libsoup3-3.6.6	2137153	P A
 libspectre-0.2.12p2	143354	libspectre-0.2.12p2	143354	A
 libstemmer-2.2.0	406850	libstemmer-2.2.0	406850	P A
 libtasn1-4.21.0	244262	libtasn1-4.21.0	244262	P A
-libtheora-1.2.0v0	710426	libtheora-1.2.0v0	710426	P I-ibus A L
+libtheora-1.2.0v0	710426	libtheora-1.2.0v0	710426	P I-ibus I-fcitx A L
 libudfread-1.1.2	36849	libudfread-1.1.2	36849	A
 libunbound-1.26.1	3174756	libunbound-1.26.3	3179060	P A
-libunibreak-7.0	108731	libunibreak-7.0	108731	P I-ibus A L
+libunibreak-7.0	108731	libunibreak-7.0	108731	P I-ibus I-fcitx A L
 libunistring-0.9.7	1570262	libunistring-0.9.7	1570262	P A
 libusb1-1.0.30	230958	libusb1-1.0.30	230958	P A
 libuv-1.52.1p0	564607	libuv-1.52.1p0	564607	I-fcitx
@@ -167,7 +168,7 @@ libv4l-1.24.1	162296	libv4l-1.24.1	162296	P A L
 libvidstab-1.1.0	63954	libvidstab-1.1.0	63954	P A L
 libvips-8.18.6	4092672	libvips-8.18.6	4092672	P A
 libvoikko-4.3.3	454916	libvoikko-4.3.3	454916	P I-fcitx A
-libvorbis-1.3.7	1026166	libvorbis-1.3.7	1026166	P I-ibus A L
+libvorbis-1.3.7	1026166	libvorbis-1.3.7	1026166	P I-ibus I-fcitx A L
 libvpx-1.16.0p1v0	3117846	libvpx-1.16.0p1v0	3117846	P A L
 libwebp-1.6.0p2	687573	libwebp-1.6.0p2	687573	P A L
 libwnck3-43.3	599306	libwnck3-43.3	599306	P
@@ -190,9 +191,9 @@ mate-desktop-1.28.2p1	1781120	mate-desktop-1.28.2p1	1781120	A
 mousepad-0.7.0	851360	mousepad-0.7.0	851360	P
 mozilla-dicts-en-GB-1.3p1	250727	mozilla-dicts-en-GB-1.3p1	250727	P I-fcitx A L
 mpfr-4.2.2	1360807	mpfr-4.2.2	1360807	A L
-mpg123-1.33.7	1234761	mpg123-1.33.7	1234761	P I-ibus A L
+mpg123-1.33.7	1234761	mpg123-1.33.7	1234761	P I-ibus I-fcitx A L
 mpv-0.41.0p1	2707375	mpv-0.41.0p1	2707375	A
-nettle-4.0p0	1486027	nettle-4.0p0	1486027	P I-ibus A
+nettle-4.0p0	1486027	nettle-4.0p0	1486027	P I-ibus I-fcitx A
 nghttp2-1.70.0	516462	nghttp2-1.70.0	516462	P A L
 nghttp3-1.18.0	438754	nghttp3-1.18.0	438754	P A L
 ngtcp2-1.25.0	1025872	ngtcp2-1.25.0	1025872	P A L
@@ -203,8 +204,8 @@ nss-3.130	3051425	nss-3.130p0	3052530	A L
 opencore-amr-0.1.6	450008	opencore-amr-0.1.6	450008	P A
 openjp2-2.5.4	1091664	openjp2-2.5.4p0	1093054	P A L
 openldap-client-2.6.15v0	1601363	openldap-client-2.6.15v0	1601363	A L
-opus-1.6.1	9406933	opus-1.6.1	9406933	P I-ibus A L
-orc-0.4.44	1170817	orc-0.4.44	1170817	P I-ibus A L
+opus-1.6.1	9406933	opus-1.6.1	9406933	P I-ibus I-fcitx A L
+orc-0.4.44	1170817	orc-0.4.44	1170817	P I-ibus I-fcitx A L
 orca-50.2	6021844	orca-50.2	6021844	P
 p11-kit-0.26.5	1611982	p11-kit-0.26.5	1611982	P A
 p5-Class-Inspector-1.36p0	9635	p5-Class-Inspector-1.36p0	9635	P
@@ -275,7 +276,7 @@ sdl2-2.32.10p1	4693244	sdl2-2.32.10p1	4693244	P A L
 shaderc-2025.5p0	2279590	shaderc-2025.5p0	2279590	A
 shared-mime-info-2.5.1	1531056	shared-mime-info-2.5.1	1531056	P I-ibus I-fcitx A L
 simdutf-9.2.1	563624	simdutf-9.2.1	563624	P
-soundtouch-2.3.3	85395	soundtouch-2.3.3	85395	P I-ibus A
+soundtouch-2.3.3	85395	soundtouch-2.3.3	85395	P I-ibus I-fcitx A
 speech-dispatcher-0.12.1p0	5776305	speech-dispatcher-0.12.1p0	5776305	P
 speex-1.2.1	738564	speex-1.2.1	738564	P A L
 speexdsp-1.2.1	660459	speexdsp-1.2.1	660459	P A L
@@ -295,11 +296,12 @@ toad-1.15	9810	toad-1.15	9810	P
 tumbler-4.20.2	266128	tumbler-4.20.2	266128	P
 twolame-0.4.0p0	192809	twolame-0.4.0p0	192809	P A
 unzip-6.0p18	176171	unzip-6.0p18	176171	A
+updatedb-0p0	982970	updatedb-0p0	982970	P
 upower-1.91.3	148324	upower-1.91.3	148324	P
 vte3-0.84.1	704372	vte3-0.84.1	704372	P
 vte3-common-0.84.1	73967	vte3-common-0.84.1	73967	P
-vulkan-headers-1.4.357.0	3371910	vulkan-headers-1.4.357.0	3371910	P I-ibus A
-vulkan-loader-1.4.357.0	228122	vulkan-loader-1.4.357.0	228122	P I-ibus A
+vulkan-headers-1.4.357.0	3371910	vulkan-headers-1.4.357.0	3371910	P I-ibus I-fcitx A
+vulkan-loader-1.4.357.0	228122	vulkan-loader-1.4.357.0	228122	P I-ibus I-fcitx A
 wavpack-5.9.0	739594	wavpack-5.9.0	739594	P A
 wayland-1.26.0	250743	wayland-1.26.0	250743	P I-ibus I-fcitx A L
 webkitgtk41-2.54.0p0	61273165	webkitgtk41-2.54.0p0	61273165	A

@@ -3,11 +3,15 @@
 their size.
 
 usage: python3 -I -B validation/vt-010/30-closure.py RUNDIR
+       python3 -I -B validation/vt-010/30-closure.py --run
 
 RUNDIR is the run of job-closure.sh, which holds o/edges.txt (the run and
 library dependencies of the closure of all names, from the official package
-sqlports) and o/roots.txt (the names that the database knows). The names and
-their sets are in names.txt.
+sqlports), o/roots.txt (the names that the database knows), and o/plists.txt
+(what the packing lists of the packages that the service holds depend on). The
+names and their sets are in names.txt. Nothing is written when a name is not a
+root of the walk, when a release package and its packing list disagree, or when
+a file of a medium depends on a package of which the medium holds no file.
 
 A size is that of the package file as index.txt of the package directory of
 the release states it (not signed). Where the local copy holds an updated
@@ -15,13 +19,15 @@ package of a name (packages-stable), the file that the medium holds is that
 one, and its size is that of the file. The dependencies are those of the
 release for every name.
 
+With --run, job-closure.sh is run first, in vt010-s from its recorded state.
+
 Written below evidence/closure/:
   c1.tsv    the working set: each package, its size in index.txt, the file
             that the medium holds and its size, and the sets that need it
   c2.tsv    for each candidate of each open function: the packages that it
             adds to the closure of P with firefox-esr and thunderbird
   sums.txt  the sums of the rows C-1 and C-3
-  edges.txt, roots.txt, types.txt, tools.txt   the files of the run
+  edges.txt, roots.txt, types.txt, tools.txt, plists.txt   the files of the run
 The list of the package files of the medium is written to the state of the
 task in the work area (medium-ibus.txt, medium-fcitx.txt, medium-both.txt).
 """
@@ -84,6 +90,13 @@ def main():
     if len(sys.argv) != 2:
         rig.fail("usage: 30-closure.py RUNDIR")
     run = sys.argv[1]
+    if run == "--run":
+        with open(os.path.join(HERE, "names.txt"), "rb") as f:
+            result = common.run_job("vt010-s", "closure", "closure", limit=5400,
+                                    extra=[("names.txt", f.read())])
+        if result is None or result.status != 0 or result.problems:
+            rig.fail("the run of job-closure.sh did not end well")
+        run = result.run
     sets, _ = read_names()
     release = index_sizes(common.INDEX)
 
@@ -93,9 +106,28 @@ def main():
             a, b = line.split("|")[:2]
             needs.setdefault(a, set()).add(b)
     with open(os.path.join(run, "o", "roots.txt"), encoding="utf-8") as f:
-        unknown = [line.split("|")[0] for line in f if not line.rstrip("\n").split("|")[1]]
+        roots = dict(line.rstrip("\n").split("|") for line in f)
+    unknown = [n for n, paths in roots.items() if not paths]
     if unknown:
         rig.fail(f"names that the database does not know: {unknown}")
+    missing = {n for names in sets.values() for n in names} - set(roots)
+    if missing or sets["Q"] != [QUIRKS]:
+        rig.fail(f"names that are not roots of the walk: {sorted(missing)}")
+
+    read, listed = {"release": set(), "updated": set()}, {"release": {}, "updated": {}}
+    with open(os.path.join(run, "o", "plists.txt"), encoding="utf-8") as f:
+        for line in f:
+            kind, name, value = line.rstrip("\n").split("|")
+            if value == "+":
+                read[kind].add(name)
+            elif value != "-":
+                listed[kind].setdefault(name, set()).add(value)
+    differing = [f"{n}: database {sorted(needs.get(n, set()))}, packing list "
+                 f"{sorted(listed['release'].get(n, set()))}"
+                 for n in sorted(read["release"])
+                 if needs.get(n, set()) != listed["release"].get(n, set())]
+    if differing:
+        rig.fail("the database and the packing lists differ:\n" + "\n".join(differing))
 
     def closure(names):
         seen, todo = set(), list(names)
@@ -133,7 +165,8 @@ def main():
     out = ["VT-010, rows C-1 and C-3. Every sum is of the working set of names.txt or of a",
            "part of it; no sum is the size of a default application set. P: profile; A:",
            "applications; L: their Japanese language packs; K: what the kulea test packages",
-           f"need from the release. Every closure holds {QUIRKS}. 1 MiB is {MIB} bytes.",
+           f"need from the release. Every closure holds {QUIRKS}, which pkg_add(1) installs",
+           f"before the names of a request, with what it needs. 1 MiB is {MIB} bytes.",
            "", "Row C-1", head]
 
     variants = {"ibus": sets["I-ibus"], "fcitx": sets["I-fcitx"],
@@ -225,9 +258,30 @@ def main():
         if (stem, flavor) in newer and (stem, flavor) not in held:
             out.append(f"{n}\t{' '.join(sorted(newer[(stem, flavor)]))}")
 
+    # every file of a medium: each package that its packing list names has a
+    # file of the same stem and flavor on that medium
+    checked = {}
+    for label, im in variants.items():
+        chosen = closure(sets["P"] + im + applications + sets["K"] + [QUIRKS])
+        stems = {(split(n)[0], split(n)[2]) for n in chosen}
+        for n in chosen:
+            file = medium(n)[0]
+            kind = "release" if file == n else "updated"
+            if file not in read[kind]:
+                rig.fail(f"{label}: no packing list of {file} was read")
+            for need in listed[kind].get(file, ()):
+                if (split(need)[0], split(need)[2]) not in stems:
+                    rig.fail(f"{label}: {file} needs {need}, which the medium does not hold")
+        checked[label] = len(chosen)
+    out += ["", "Check against the packing lists",
+            f"release packages of the closure of all names whose packing list was read and agrees "
+            f"with the database: {len(read['release'])}",
+            "files of each medium whose dependencies are all on that medium: "
+            + ", ".join(f"{k} {v}" for k, v in checked.items())]
+
     directory = os.path.join(HERE, "evidence", "closure")
     os.makedirs(directory, exist_ok=True)
-    for name in ("edges.txt", "roots.txt", "types.txt", "tools.txt"):   # as the guest wrote them
+    for name in ("edges.txt", "roots.txt", "types.txt", "tools.txt", "plists.txt"):   # as the guest wrote them
         shutil.copyfile(os.path.join(run, "o", name), os.path.join(directory, name))
     with open(os.path.join(directory, "sums.txt"), "w", encoding="utf-8") as f:
         f.write("\n".join(out) + "\n")

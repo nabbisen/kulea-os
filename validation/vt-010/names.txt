@@ -7,7 +7,9 @@
 # between which no document and no earlier task decides; A applications; L the
 # Japanese language packs of the applications of A; K what the kulea test
 # packages need from the release; C-FUNCTION-N the N-th candidate of an open
-# function of ADR-0030, section 4 (row C-2, computation only).
+# function of ADR-0030, section 4 (row C-2, computation only). Q: what
+# pkg_add(1) installs before the names of a request.
+Q|quirks-7.227|no document: pkg_add(1) installs it before the names of a request
 P|xfce-4.20.0p0|KOS-ARC-04 3.2, lines "Window manager" to "Terminal, text editor, image viewer": meta-package
 P|xfce4-power-manager-4.20.1|KOS-ARC-04 3.2, line "Battery indicator, display brightness, display power management"
 P|xfce4-xkb-0.9.0p0|KOS-ARC-04 3.2, line "Keyboard layout indicator"

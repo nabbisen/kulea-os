@@ -42,6 +42,7 @@ appstream-1.2.0|libvips-8.18.6|0|STEM->=8.18.6:graphics/libvips
 appstream-1.2.0|libxml-2.15.4|0|textproc/libxml
 appstream-1.2.0|libxmlb-0.3.29|0|textproc/libxmlb
 appstream-1.2.0|pango-1.58.2|0|devel/pango
+aspell-0.60.8.2|gettext-runtime-1.0|0|devel/gettext,-runtime
 at-spi2-core-2.60.6|dbus-1.16.2p1v0|0|x11/dbus
 at-spi2-core-2.60.6|glib2-2.88.3p1|0|devel/glib2
 at-spi2-core-2.60.6|libxml-2.15.4|1|textproc/libxml
@@ -63,9 +64,12 @@ atril-1.28.6|texlive_synctex-2026|0|print/texlive/base,-synctex
 atril-1.28.6|webkitgtk41-2.54.0p0|0|www/webkitgtk4
 atril-1.28.6|yelp-49.2|1|x11/gnome/yelp
 avahi-glib-0.9rc5p0|avahi-libs-0.9rc5p0|0|net/avahi,,-libs
+avahi-glib-0.9rc5p0|avahi-libs-0.9rc5p0|0|net/avahi,no_gui,bootstrap,-libs
 avahi-glib-0.9rc5p0|glib2-2.88.3p1|0|devel/glib2
 avahi-libs-0.9rc5p0|dbus-1.16.2p1v0|0|x11/dbus
+avahi-libs-0.9rc5p0|gettext-runtime-1.0|0|devel/gettext,-runtime
 avahi-libs-0.9rc5p0|libevent-2.1.13|0|devel/libevent2
+bash-5.3.20|gettext-runtime-1.0|0|devel/gettext,-runtime
 boost-1.91.0p1v0|bzip2-1.0.8p0|0|archivers/bzip2
 boost-1.91.0p1v0|icu4c-78.3v0|0|textproc/icu4c
 boost-1.91.0p1v0|libiconv-1.19|0|converters/libiconv
@@ -85,6 +89,7 @@ caja-1.29.1|libnotify-0.8.8p0|0|devel/libnotify
 caja-1.29.1|mate-desktop-1.28.2p1|0|x11/mate/desktop
 caja-1.29.1|shared-mime-info-2.5.1|1|misc/shared-mime-info
 calligra-26.08.1p0|desktop-file-utils-0.28p0|1|devel/desktop-file-utils
+calligra-26.08.1p0|gettext-runtime-1.0|1|devel/gettext,-runtime
 calligra-26.08.1p0|gsl-2.7.1|0|devel/gsl
 calligra-26.08.1p0|gtk4-update-icon-cache-4.22.5|1|x11/gtk+4,-guic
 calligra-26.08.1p0|imath-3.2.3p0|0|math/imath
@@ -132,9 +137,11 @@ calligra-26.08.1p0|qtkeychain-qt6-0.15.0|0|security/qtkeychain,qt6
 calligra-26.08.1p0|shared-mime-info-2.5.1|1|misc/shared-mime-info
 consolekit2-1.2.7p0|dbus-daemon-launch-helper-1.16.2|1|x11/dbus,-suid
 consolekit2-1.2.7p0|polkit-127p0|0|sysutils/polkit
+cups-libs-2.4.19p0|avahi-libs-0.9rc5p0|0|net/avahi,no_gui,bootstrap,-libs
 curl-8.22.0|nghttp2-1.70.0|0|www/nghttp2
 curl-8.22.0|nghttp3-1.18.0|0|www/nghttp3
 curl-8.22.0|ngtcp2-1.25.0|0|net/ngtcp2
+dbus-daemon-launch-helper-1.16.2|dbus-1.16.2p1v0|0|x11/dbus,-main
 dbus-glib-0.114v0|dbus-1.16.2p1v0|0|x11/dbus
 dbus-glib-0.114v0|glib2-2.88.3p1|0|devel/glib2
 dconf-0.40.0p2|glib2-2.88.3p1|0|devel/glib2
@@ -148,6 +155,7 @@ docbook-4.5p5|iso8879-1986p1|1|textproc/iso8879
 docbook-4.5p5|libxml-2.15.4|1|STEM->=2.6.16p6:textproc/libxml
 docbook-xsl-1.79.1p0|docbook-4.5p5|1|textproc/docbook
 docbook-xsl-1.79.1p0|libxslt-1.1.45|1|textproc/libxslt
+e2fsprogs-1.47.3|gettext-runtime-1.0|0|devel/gettext,-runtime
 ebook-tools-0.2.2p0|libxml-2.15.4|0|textproc/libxml
 ebook-tools-0.2.2p0|libzip-1.11.4|0|archivers/libzip
 editorconfig-core-c-0.12.5p0|pcre2-10.48|0|devel/pcre2
@@ -170,6 +178,7 @@ engrampa-1.28.3p0|zip-3.0p3|1|archivers/zip
 espeak-1.52.0|pcaudiolib-1.3|0|audio/pcaudiolib
 exiv2-0.28.9v0|brotli-1.2.0|0|archivers/brotli
 exiv2-0.28.9v0|curl-8.22.0|0|net/curl
+exiv2-0.28.9v0|gettext-runtime-1.0|0|devel/gettext,-runtime
 exiv2-0.28.9v0|libinih-58|0|textproc/libinih
 exo-4.20.0p0|desktop-file-utils-0.28p0|1|devel/desktop-file-utils
 exo-4.20.0p0|libxfce4ui-4.20.2p0|0|STEM->=4.15.1:x11/xfce4/libxfce4ui
@@ -181,6 +190,7 @@ fcitx-5.1.11p1|e2fsprogs-1.47.3|0|sysutils/e2fsprogs
 fcitx-5.1.11p1|enchant2-2.8.21|0|textproc/enchant2
 fcitx-5.1.11p1|gdk-pixbuf-2.44.8|0|graphics/gdk-pixbuf2
 fcitx-5.1.11p1|gtk4-update-icon-cache-4.22.5|1|x11/gtk+4,-guic
+fcitx-5.1.11p1|harfbuzz-14.5.0|0|devel/harfbuzz,-main
 fcitx-5.1.11p1|json-c-0.19|0|devel/json-c
 fcitx-5.1.11p1|libuv-1.52.1p0|0|devel/libuv
 fcitx-5.1.11p1|libxkbcommon-1.13.2|0|x11/xkbcommon
@@ -197,6 +207,9 @@ fcitx-gtk-5.1.3p1|desktop-file-utils-0.28p0|1|devel/desktop-file-utils
 fcitx-gtk-5.1.3p1|fcitx-5.1.11p1|1|inputmethods/fcitx
 fcitx-gtk-5.1.3p1|gdk-pixbuf-2.44.8|0|graphics/gdk-pixbuf2
 fcitx-gtk-5.1.3p1|graphene-1.10.8p1|0|graphics/graphene
+fcitx-gtk-5.1.3p1|gtk+3-3.24.52|0|x11/gtk+3,-main
+fcitx-gtk-5.1.3p1|gtk+4-4.22.5|0|x11/gtk+4,-main
+fcitx-gtk-5.1.3p1|harfbuzz-14.5.0|0|devel/harfbuzz,-main
 fcitx-gtk-5.1.3p1|libxkbcommon-1.13.2|0|x11/xkbcommon
 fcitx-gtk-5.1.3p1|pango-1.58.2|0|devel/pango
 fcitx-gtk-5.1.3p1|shared-mime-info-2.5.1|1|misc/shared-mime-info
@@ -259,11 +272,13 @@ firefox-esr-i18n-ja-153.4.0|firefox-esr-153.4.0|1|firefox-esr->=153.4.0:www/fire
 flac-1.5.0|libiconv-1.19|0|converters/libiconv
 flac-1.5.0|libogg-1.3.6p0|0|audio/libogg
 galculator-2.1.4p9|desktop-file-utils-0.28p0|1|devel/desktop-file-utils
+galculator-2.1.4p9|gettext-runtime-1.0|0|devel/gettext,-runtime
 galculator-2.1.4p9|gtk+3-3.24.52|0|x11/gtk+3
 galculator-2.1.4p9|gtk4-update-icon-cache-4.22.5|1|x11/gtk+4,-guic
 garcon-4.20.0p0|gtk4-update-icon-cache-4.22.5|1|x11/gtk+4,-guic
 garcon-4.20.0p0|libxfce4ui-4.20.2p0|0|STEM->=4.15.7:x11/xfce4/libxfce4ui
 garcon-4.20.0p0|libxfce4util-4.20.1|0|STEM->=4.15.6:x11/xfce4/libxfce4util
+gcpio-2.15p0|gettext-runtime-1.0|0|devel/gettext,-runtime
 gcr4-4.4.1|dconf-0.40.0p2|1|devel/dconf
 gcr4-4.4.1|glib2-2.88.3p1|1|devel/glib2
 gcr4-4.4.1|gnupg-2.5.24p0v0|1|security/gnupg
@@ -295,6 +310,7 @@ girara-0.4.5|json-glib-1.10.8p0|0|devel/json-glib
 glfw-3.4p2|epoll-shim-0.0.20240608|0|devel/epoll-shim
 glfw-3.4p2|libxkbcommon-1.13.2|0|x11/xkbcommon
 glfw-3.4p2|wayland-1.26.0|0|wayland/wayland
+glib2-2.88.3p1|gettext-runtime-1.0|0|devel/gettext,-runtime
 glib2-2.88.3p1|libffi-3.8.0|0|devel/libffi
 glib2-2.88.3p1|pcre2-10.48|0|devel/pcre2
 glib2-2.88.3p1|py3-packaging-26.3|1|sysutils/py-packaging
@@ -325,6 +341,7 @@ gnumeric-1.12.62|python-3.14.7p0|0|lang/python/3
 gnumeric-1.12.62|python-3.14.7p0|1|lang/python/3
 gnumeric-1.12.62|yelp-49.2|1|x11/gnome/yelp
 gnupg-2.5.24p0v0|bzip2-1.0.8p0|0|archivers/bzip2
+gnupg-2.5.24p0v0|gettext-runtime-1.0|0|devel/gettext,-runtime
 gnupg-2.5.24p0v0|gnutls-3.8.13p1|0|security/gnutls
 gnupg-2.5.24p0v0|libassuan-3.0.2p0|0|STEM->=3.0.0:security/libassuan
 gnupg-2.5.24p0v0|libgcrypt-1.12.4|0|STEM->=1.12.0:security/libgcrypt
@@ -334,6 +351,7 @@ gnupg-2.5.24p0v0|npth-1.8|0|STEM->=1.5:devel/npth
 gnupg-2.5.24p0v0|pinentry-1.3.3|1|security/pinentry
 gnupg-2.5.24p0v0|sqlite3-3.53.2|0|databases/sqlite3
 gnutls-3.8.13p1|brotli-1.2.0|0|archivers/brotli
+gnutls-3.8.13p1|gettext-runtime-1.0|0|devel/gettext,-runtime
 gnutls-3.8.13p1|libidn2-2.3.0p0|0|devel/libidn2
 gnutls-3.8.13p1|libtasn1-4.21.0|0|security/libtasn1
 gnutls-3.8.13p1|libunbound-1.26.1|0|net/libunbound
@@ -396,6 +414,7 @@ gst-plugins-good-1.28.7|twolame-0.4.0p0|0|audio/twolame
 gst-plugins-good-1.28.7|wavpack-5.9.0|0|audio/wavpack
 gstreamer1-1.28.7|glib2-2.88.3p1|0|devel/glib2
 gtar-1.35p1|bzip2-1.0.8p0|1|archivers/bzip2
+gtar-1.35p1|gettext-runtime-1.0|0|devel/gettext,-runtime
 gtar-1.35p1|xz-5.8.4|1|archivers/xz
 gtk+3-3.24.52|adwaita-icon-theme-50.0|1|x11/gnome/adwaita-icon-theme
 gtk+3-3.24.52|at-spi2-core-2.60.6|0|x11/gnome/at-spi2-core
@@ -409,6 +428,7 @@ gtk+3-3.24.52|libxkbcommon-1.13.2|0|x11/xkbcommon
 gtk+3-3.24.52|pango-1.58.2|0|devel/pango
 gtk+3-3.24.52|wayland-1.26.0|0|wayland/wayland
 gtk+3-cups-3.24.52|cups-libs-2.4.19p0|0|print/cups,-libs
+gtk+3-cups-3.24.52|gtk+3-3.24.52|0|STEM-=3.24.52:x11/gtk+3,-main
 gtk+4-4.22.5|adwaita-icon-theme-50.0|1|x11/gnome/adwaita-icon-theme
 gtk+4-4.22.5|cups-libs-2.4.19p0|0|print/cups,-libs
 gtk+4-4.22.5|dconf-0.40.0p2|1|devel/dconf
@@ -442,6 +462,7 @@ harfbuzz-14.5.0|cairo-1.18.6|0|graphics/cairo
 harfbuzz-14.5.0|glew-2.3.1|0|graphics/glew
 harfbuzz-14.5.0|glfw-3.4p2|0|graphics/glfw
 harfbuzz-14.5.0|graphite2-1.3.15|0|graphics/graphite2
+harfbuzz-icu-14.5.0|harfbuzz-14.5.0|0|STEM-=14.5.0:devel/harfbuzz,-main
 harfbuzz-icu-14.5.0|icu4c-78.3v0|0|textproc/icu4c
 hunspell-1.7.3|libiconv-1.19|0|converters/libiconv
 hunspell-1.7.3|mozilla-dicts-en-GB-1.3p1|1|textproc/mozilla-dicts/en-GB
@@ -463,6 +484,7 @@ ibus-anthy-1.5.17|gtk4-update-icon-cache-4.22.5|1|x11/gtk+4,-guic
 ibus-anthy-1.5.17|ibus-1.5.34|1|inputmethods/ibus
 ibus-anthy-1.5.17|python-3.14.7p0|1|lang/python/3
 ibus-gtk4-1.5.34|gtk+4-4.22.5|0|x11/gtk+4
+ibus-gtk4-1.5.34|ibus-1.5.34|0|inputmethods/ibus,-main
 imath-3.2.3p0|boost-1.91.0p1v0|0|devel/boost
 imath-3.2.3p0|python-3.14.7p0|1|lang/python/3
 jbig2dec-0.19p0|png-1.6.59|0|graphics/png
@@ -584,6 +606,7 @@ kf6-kguiaddons-6.30.0|libxkbcommon-1.13.2|0|x11/xkbcommon
 kf6-kguiaddons-6.30.0|qt6-qtbase-6.11.2p1|0|x11/qt6/qtbase
 kf6-kguiaddons-6.30.0|qt6-qtdeclarative-6.11.2|0|x11/qt6/qtdeclarative
 kf6-kguiaddons-6.30.0|wayland-1.26.0|0|wayland/wayland
+kf6-ki18n-6.30.0|gettext-runtime-1.0|0|devel/gettext,-runtime
 kf6-ki18n-6.30.0|iso-codes-4.20.1|1|devel/iso-codes
 kf6-ki18n-6.30.0|python-3.14.7p0|1|lang/python/3
 kf6-ki18n-6.30.0|qt6-qtbase-6.11.2p1|0|x11/qt6/qtbase
@@ -707,6 +730,7 @@ kf6-ktextwidgets-6.30.0|qt6-qtbase-6.11.2p1|0|x11/qt6/qtbase
 kf6-ktextwidgets-6.30.0|qt6-qtmultimedia-6.11.2p0|0|x11/qt6/qtmultimedia
 kf6-ktextwidgets-6.30.0|qt6-qtspeech-6.11.2|0|x11/qt6/qtspeech
 kf6-kwallet-6.30.0|desktop-file-utils-0.28p0|1|devel/desktop-file-utils
+kf6-kwallet-6.30.0|gettext-runtime-1.0|0|devel/gettext,-runtime
 kf6-kwallet-6.30.0|glib2-2.88.3p1|0|devel/glib2
 kf6-kwallet-6.30.0|kf6-kcolorscheme-6.30.0|0|STEM->=6.30:devel/kf6/kcolorscheme
 kf6-kwallet-6.30.0|kf6-kconfig-6.30.0|0|STEM->=6.30:devel/kf6/kconfig
@@ -819,8 +843,10 @@ libdbusmenu-16.04.0p5|gtk+3-3.24.52|0|x11/gtk+3
 libdbusmenu-16.04.0p5|json-glib-1.10.8p0|0|devel/json-glib
 libdvdnav-6.1.1v0|libdvdread-6.1.3|0|STEM->=6.1.2:devel/libdvdread
 libdvdread-6.1.3|libdvdcss-1.4.3|0|STEM->=1.4.3:converters/libdvdcss
+libexif-0.6.26|gettext-runtime-1.0|0|devel/gettext,-runtime
 libgcrypt-1.12.4|libgpg-error-1.61|0|security/libgpg-error
 libgee-0.20.8|glib2-2.88.3p1|0|devel/glib2
+libgpg-error-1.61|gettext-runtime-1.0|0|devel/gettext,-runtime
 libgsf-1.14.59|bzip2-1.0.8p0|0|archivers/bzip2
 libgsf-1.14.59|gdk-pixbuf-2.44.8|0|graphics/gdk-pixbuf2
 libgsf-1.14.59|libxml-2.15.4|0|textproc/libxml
@@ -838,6 +864,7 @@ libheif-1.22.0p0|openh264-2.6.0|0|multimedia/openh264
 libheif-1.22.0p0|png-1.6.59|0|graphics/png
 libheif-1.22.0p0|x264-20250909|0|multimedia/x264
 libheif-1.22.0p0|x265-4.3|0|multimedia/x265
+libidn-1.44|gettext-runtime-1.0|0|devel/gettext,-runtime
 libidn2-2.3.0p0|libunistring-0.9.7|0|converters/libunistring
 libjxl-0.12.0|brotli-1.2.0|0|archivers/brotli
 libjxl-0.12.0|gdk-pixbuf-2.44.8|0|graphics/gdk-pixbuf2
@@ -846,6 +873,7 @@ libjxl-0.12.0|highway-1.4.0p0|0|STEM->=1.0.7:devel/highway
 libjxl-0.12.0|lcms2-2.18pl20260420|0|STEM->=2.13:graphics/lcms2
 libjxl-0.12.0|png-1.6.59|0|graphics/png
 libjxl-0.12.0|shared-mime-info-2.5.1|1|misc/shared-mime-info
+libksba-1.8.1|gettext-runtime-1.0|0|devel/gettext,-runtime
 libksba-1.8.1|libgpg-error-1.61|0|STEM->=1.28:security/libgpg-error
 libmatroska-1.7.2|libebml-1.4.7|0|textproc/libebml
 libmpc-1.2.1|gmp-6.3.0p0|0|devel/gmp,no_cxx,bootstrap
@@ -859,6 +887,7 @@ libproxy-0.5.12|duktape-2.7.0p1|0|lang/duktape
 libproxy-0.5.12|glib2-2.88.3p1|0|devel/glib2
 libproxy-0.5.12|gsettings-desktop-schemas-50.1|1|devel/gsettings-desktop-schemas
 libproxy-0.5.12|python-3.14.7p0|1|lang/python/3
+libpsl-0.21.1p1|gettext-runtime-1.0|0|devel/gettext,-runtime
 libpsl-0.21.1p1|libidn2-2.3.0p0|0|devel/libidn2
 libpsl-0.21.1p1|libunistring-0.9.7|0|converters/libunistring
 libqrencode-4.1.1|png-1.6.59|0|graphics/png
@@ -918,6 +947,7 @@ libsoup3-3.6.6|glib2-networking-2.80.1p0|1|net/glib2-networking
 libsoup3-3.6.6|libpsl-0.21.1p1|0|net/libpsl
 libsoup3-3.6.6|nghttp2-1.70.0|0|www/nghttp2
 libsoup3-3.6.6|sqlite3-3.53.2|0|databases/sqlite3
+libspectre-0.2.12p2|gettext-runtime-1.0|0|devel/gettext,-runtime
 libspectre-0.2.12p2|ghostscript-10.08.0|0|print/ghostscript/gnu
 libspelling-0.4.10|enchant2-2.8.21|0|textproc/enchant2
 libspelling-0.4.10|gtksourceview5-5.20.0|0|x11/gtksourceview5
@@ -926,6 +956,7 @@ libtheora-1.2.0v0|libogg-1.3.6p0|0|audio/libogg
 libunistring-0.9.7|libiconv-1.19|0|converters/libiconv
 libv4l-1.24.1|jpeg-3.2.0v0|0|STEM->=1.5.0v0:graphics/jpeg
 libvips-8.18.6|cgif-0.3.2|0|graphics/cgif
+libvips-8.18.6|gettext-runtime-1.0|0|devel/gettext,-runtime
 libvips-8.18.6|glib2-2.88.3p1|0|devel/glib2
 libvips-8.18.6|jpeg-3.2.0v0|0|graphics/jpeg
 libvips-8.18.6|libimagequant-2.18.0|0|graphics/libimagequant
@@ -1089,6 +1120,7 @@ orca-50.2|py3-psutil-7.2.2p0|1|sysutils/py-psutil
 orca-50.2|py3-setproctitle-1.3.7|1|devel/py-setproctitle
 orca-50.2|python-3.14.7p0|1|lang/python/3
 orca-50.2|yelp-49.2|1|x11/gnome/yelp
+p11-kit-0.26.5|gettext-runtime-1.0|0|devel/gettext,-runtime
 p11-kit-0.26.5|libffi-3.8.0|0|devel/libffi
 p11-kit-0.26.5|libtasn1-4.21.0|0|security/libtasn1
 p5-File-Listing-6.16|p5-HTTP-Date-6.08|1|www/p5-HTTP-Date
@@ -1179,6 +1211,7 @@ polkit-qt6-0.201.1|polkit-127p0|0|sysutils/polkit
 polkit-qt6-0.201.1|qt6-qtbase-6.11.2p1|0|x11/qt6/qtbase
 poppler-26.09.0|boost-1.91.0p1v0|1|devel/boost
 poppler-26.09.0|cairo-1.18.6|0|graphics/cairo
+poppler-26.09.0|gettext-runtime-1.0|0|devel/gettext,-runtime
 poppler-26.09.0|glib2-2.88.3p1|0|devel/glib2
 poppler-26.09.0|harfbuzz-14.5.0|0|devel/harfbuzz
 poppler-26.09.0|lcms2-2.18pl20260420|0|graphics/lcms2
@@ -1235,6 +1268,7 @@ py3-wheel-0.48.0|py3-packaging-26.3|1|sysutils/py-packaging
 py3-wheel-0.48.0|python-3.14.7p0|1|lang/python/3
 py3-xdg-0.28p5|python-3.14.7p0|1|lang/python/3
 python-3.14.7p0|bzip2-1.0.8p0|0|archivers/bzip2
+python-3.14.7p0|gettext-runtime-1.0|0|devel/gettext,-runtime
 python-3.14.7p0|libffi-3.8.0|0|devel/libffi
 python-3.14.7p0|sqlite3-3.53.2|0|databases/sqlite3
 python-3.14.7p0|xz-5.8.4|0|archivers/xz
@@ -1257,6 +1291,7 @@ qt6-qtbase-6.11.2p1|cups-libs-2.4.19p0|0|print/cups,-libs
 qt6-qtbase-6.11.2p1|dbus-1.16.2p1v0|0|x11/dbus
 qt6-qtbase-6.11.2p1|double-conversion-3.3.0|0|math/double-conversion
 qt6-qtbase-6.11.2p1|gdk-pixbuf-2.44.8|0|graphics/gdk-pixbuf2
+qt6-qtbase-6.11.2p1|gettext-runtime-1.0|0|devel/gettext,-runtime
 qt6-qtbase-6.11.2p1|gtk+3-3.24.52|0|x11/gtk+3
 qt6-qtbase-6.11.2p1|harfbuzz-14.5.0|0|devel/harfbuzz
 qt6-qtbase-6.11.2p1|icu4c-78.3v0|0|textproc/icu4c
@@ -1319,6 +1354,7 @@ qt6-qtwebchannel-6.11.2|qt6-qtdeclarative-6.11.2|0|x11/qt6/qtdeclarative
 qt6-qtwebchannel-6.11.2|qt6-qtwebsockets-6.11.2|1|x11/qt6/qtwebsockets
 qt6-qtwebengine-6.11.2p0|dbus-1.16.2p1v0|0|x11/dbus
 qt6-qtwebengine-6.11.2p0|epoll-shim-0.0.20240608|0|devel/epoll-shim
+qt6-qtwebengine-6.11.2p0|gtk+3-3.24.52|1|x11/gtk+3,-main
 qt6-qtwebengine-6.11.2p0|gtk+3-cups-3.24.52|1|x11/gtk+3,-cups
 qt6-qtwebengine-6.11.2p0|gtk4-update-icon-cache-4.22.5|1|x11/gtk+4,-guic
 qt6-qtwebengine-6.11.2p0|harfbuzz-14.5.0|0|devel/harfbuzz
@@ -1348,8 +1384,27 @@ qt6-qtwebengine-6.11.2p0|snappy-1.1.10p3|0|archivers/snappy
 qt6-qtwebengine-6.11.2p0|tiff-4.7.2|0|graphics/tiff
 qt6-qtwebsockets-6.11.2|qt6-qtbase-6.11.2p1|0|x11/qt6/qtbase
 qt6-qtwebsockets-6.11.2|qt6-qtdeclarative-6.11.2|0|x11/qt6/qtdeclarative
+qtbase-5.15.19pl0p0|at-spi2-core-2.60.6|0|x11/gnome/at-spi2-core
+qtbase-5.15.19pl0p0|at-spi2-core-2.60.6|1|x11/gnome/at-spi2-core
+qtbase-5.15.19pl0p0|cairo-1.18.6|0|graphics/cairo
+qtbase-5.15.19pl0p0|cups-libs-2.4.19p0|0|print/cups,-libs
+qtbase-5.15.19pl0p0|dbus-1.16.2p1v0|0|x11/dbus
+qtbase-5.15.19pl0p0|double-conversion-3.3.0|0|math/double-conversion
+qtbase-5.15.19pl0p0|gdk-pixbuf-2.44.8|0|graphics/gdk-pixbuf2
+qtbase-5.15.19pl0p0|gettext-runtime-1.0|0|devel/gettext,-runtime
+qtbase-5.15.19pl0p0|gtk+3-3.24.52|0|x11/gtk+3
+qtbase-5.15.19pl0p0|harfbuzz-14.5.0|0|devel/harfbuzz
+qtbase-5.15.19pl0p0|icu4c-78.3v0|0|textproc/icu4c
+qtbase-5.15.19pl0p0|libxkbcommon-1.13.2|0|STEM->=1.0.1:x11/xkbcommon
+qtbase-5.15.19pl0p0|pango-1.58.2|0|devel/pango
+qtbase-5.15.19pl0p0|pcre2-10.48|0|devel/pcre2
+qtbase-5.15.19pl0p0|sqlite3-3.53.2|0|databases/sqlite3
+qtbase-5.15.19pl0p0|zstd-1.5.7p0|0|archivers/zstd
 qtkeychain-qt6-0.15.0|libsecret-0.21.8.2|0|x11/gnome/libsecret
 qtkeychain-qt6-0.15.0|qt6-qtbase-6.11.2p1|0|x11/qt6/qtbase
+qtsvg-5.15.19pl0|qtbase-5.15.19pl0p0|0|x11/qt5/qtbase,-main
+qtx11extras-5.15.19pl0|qtbase-5.15.19pl0p0|0|x11/qt5/qtbase,-main
+quirks-7.227|updatedb-0p0|1|databases/updatedb
 raptor-2.0.16p3|curl-8.22.0|0|net/curl
 raptor-2.0.16p3|icu4c-78.3v0|0|textproc/icu4c
 raptor-2.0.16p3|libxslt-1.1.45|0|textproc/libxslt
@@ -1443,6 +1498,7 @@ vlc-3.0.24|dbus-1.16.2p1v0|0|x11/dbus
 vlc-3.0.24|desktop-file-utils-0.28p0|1|devel/desktop-file-utils
 vlc-3.0.24|ffmpeg-9.0.2v1|0|graphics/ffmpeg
 vlc-3.0.24|fribidi-1.0.17|0|devel/fribidi
+vlc-3.0.24|gettext-runtime-1.0|0|devel/gettext,-runtime
 vlc-3.0.24|gnutls-3.8.13p1|0|security/gnutls
 vlc-3.0.24|gtk+3-3.24.52|0|x11/gtk+3
 vlc-3.0.24|gtk4-update-icon-cache-4.22.5|1|x11/gtk+4,-guic
@@ -1470,6 +1526,8 @@ vlc-3.0.24|lua-5.2.4p3|0|lang/lua/5.2
 vlc-3.0.24|opus-1.6.1|0|audio/opus
 vlc-3.0.24|png-1.6.59|0|graphics/png
 vlc-3.0.24|protobuf-7.36.2|0|devel/protobuf
+vlc-3.0.24|qtbase-5.15.19pl0p0|0|x11/qt5/qtbase,-main
+vlc-3.0.24|qtsvg-5.15.19pl0|0|x11/qt5/qtsvg,-main
 vlc-3.0.24|qtx11extras-5.15.19pl0|0|x11/qt5/qtx11extras
 vlc-3.0.24|sdl-1.2.15p12|0|devel/sdl
 vlc-3.0.24|sdl-image-1.2.12p5|0|devel/sdl-image
@@ -1525,6 +1583,7 @@ wv-1.2.9p3|libgsf-1.14.59|0|devel/libgsf
 wv-1.2.9p3|libwmf-0.2.8.4p8|0|graphics/libwmf
 xarchiver-0.5.4.23p0|7zip-26.03|1|archivers/7zip
 xarchiver-0.5.4.23p0|desktop-file-utils-0.28p0|1|devel/desktop-file-utils
+xarchiver-0.5.4.23p0|gettext-runtime-1.0|0|devel/gettext,-runtime
 xarchiver-0.5.4.23p0|gtar-1.35p1|1|archivers/gtar
 xarchiver-0.5.4.23p0|gtk+3-3.24.52|0|x11/gtk+3
 xarchiver-0.5.4.23p0|gtk4-update-icon-cache-4.22.5|1|x11/gtk+4,-guic

@@ -27,6 +27,7 @@ orca-50.2|x11/gnome/orca
 papers-50.3|x11/gnome/papers x11/gnome/papers,-main
 parole-4.20.0|x11/xfce4/parole
 py3-atspi-2.58.2|x11/gnome/py-atspi
+quirks-7.227|devel/quirks
 speech-dispatcher-0.12.1p0|audio/speech-dispatcher
 thunderbird-153.4.0|mail/mozilla-thunderbird
 thunderbird-i18n-ja-153.4.0|mail/thunderbird-i18n/ja
