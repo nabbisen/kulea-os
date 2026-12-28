@@ -1,0 +1,6 @@
+quirks-7.228 signed on 2026-12-20T21:51:59Z
+The following new rcscripts were installed: /etc/rc.d/kulea_test_daemon /etc/rc.d/messagebus
+See rcctl(8) for details.
+New and changed readme(s):
+	/usr/local/share/doc/pkg-readmes/dbus
+	/usr/local/share/doc/pkg-readmes/glib2

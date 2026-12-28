@@ -1,0 +1,10 @@
+Paths that differ between the measurements add-a (27919 objects) and add-b (27927 objects): 9
+added   /usr/local/share/kulea
+added   /usr/local/share/kulea/test-same
+added   /usr/local/share/kulea/test-same/one
+added   /usr/local/share/kulea/test-same/three
+added   /usr/local/share/kulea/test-same/two
+added   /var/db/pkg/kulea-test-same-0.1.0
+added   /var/db/pkg/kulea-test-same-0.1.0/+CONTENTS
+added   /var/db/pkg/kulea-test-same-0.1.0/+DESC
+changed /var/log/messages (size, sha256)

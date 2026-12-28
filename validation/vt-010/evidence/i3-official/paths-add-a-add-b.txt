@@ -1,0 +1,31 @@
+Paths that differ between the measurements add-a (27919 objects) and add-b (27948 objects): 30
+added   /usr/local/bin/lzmadec
+added   /usr/local/bin/lzmainfo
+added   /usr/local/bin/xz
+added   /usr/local/bin/xzdec
+added   /usr/local/bin/xzdiff
+added   /usr/local/bin/xzgrep
+added   /usr/local/bin/xzless
+added   /usr/local/bin/xzmore
+added   /usr/local/include/lzma
+added   /usr/local/include/lzma/base.h
+added   /usr/local/include/lzma/container.h
+added   /usr/local/include/lzma/filter.h
+added   /usr/local/include/lzma/hardware.h
+added   /usr/local/include/lzma/version.h
+added   /usr/local/lib/liblzma.a
+added   /usr/local/libdata/perl5/site_perl/OpenBSD
+added   /usr/local/libdata/perl5/site_perl/OpenBSD/Quirks
+added   /usr/local/libdata/perl5/site_perl/OpenBSD/Quirks.pm
+added   /usr/local/share/update.db
+added   /var/db/pkg/partial-xz-5.8.5
+added   /var/db/pkg/partial-xz-5.8.5/+CONTENTS
+added   /var/db/pkg/quirks-7.228
+added   /var/db/pkg/quirks-7.228/+CONTENTS
+added   /var/db/pkg/quirks-7.228/+DESC
+added   /var/db/pkg/quirks-7.228/+REQUIRING
+added   /var/db/pkg/updatedb-0p0
+added   /var/db/pkg/updatedb-0p0/+CONTENTS
+added   /var/db/pkg/updatedb-0p0/+DESC
+added   /var/db/pkg/updatedb-0p0/+REQUIRED_BY
+changed /var/log/messages (size, sha256)

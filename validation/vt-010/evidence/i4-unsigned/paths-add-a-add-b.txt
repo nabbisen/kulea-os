@@ -1,0 +1,14 @@
+Paths that differ between the measurements add-a (27919 objects) and add-b (27931 objects): 13
+added   /usr/local/libdata/perl5/site_perl/OpenBSD
+added   /usr/local/libdata/perl5/site_perl/OpenBSD/Quirks
+added   /usr/local/libdata/perl5/site_perl/OpenBSD/Quirks.pm
+added   /usr/local/share/update.db
+added   /var/db/pkg/quirks-7.228
+added   /var/db/pkg/quirks-7.228/+CONTENTS
+added   /var/db/pkg/quirks-7.228/+DESC
+added   /var/db/pkg/quirks-7.228/+REQUIRING
+added   /var/db/pkg/updatedb-0p0
+added   /var/db/pkg/updatedb-0p0/+CONTENTS
+added   /var/db/pkg/updatedb-0p0/+DESC
+added   /var/db/pkg/updatedb-0p0/+REQUIRED_BY
+changed /var/log/messages (size, sha256)

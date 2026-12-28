@@ -1,0 +1,3 @@
+/dev/sd1a on /mnt/medium type ffs (local, read-only)
+kulea: 3 files
+official: 335 files
