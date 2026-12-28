@@ -10,3 +10,4 @@ The Handoffs are carried out in the order of the RFC, section 5.1. A Handoff is 
 | [H-005-02](./H-005-02-loss-of-power-and-repair.md) | A loss of power during a routine update, and the repair (VT-007, second part) |
 | [H-005-03](./H-005-03-package-repository.md) | The kulea package repository (VT-009) |
 | [H-005-04](./H-005-04-offline-packages.md) | Installation of packages without a network (VT-010) |
+| [H-005-05](./H-005-05-release-upgrade-rehearsal.md) | The release upgrade rehearsal (VT-008) |
