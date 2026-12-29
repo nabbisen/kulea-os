@@ -3,15 +3,15 @@
 | Field | Value |
 |---|---|
 | Document ID | KOS-PMG-04 |
-| Version | 1.0.4 |
+| Version | 1.0.5 |
 | Status | Approved by the project owner on 2026-12-08 |
-| Date | 2026-12-23 |
+| Date | 2026-12-29 |
 
 ## 1. Purpose
 
 This document lists the work that follows the documentation baseline: the validation tasks that obtain evidence still missing (section 3) and the implementation backlog in priority order (section 4). The order of phases and their gates are defined in [KOS-PMG-01](roadmap.md).
 
-No item of this backlog has been started. Implementation items start only after the decisions on which they depend are Accepted ([KOS-PMG-02](decisions.md), section 6).
+The state of the work is not kept in this document. `ROADMAP.md` at the top of the repository states which validation tasks are complete, the directory `validation/` holds their records, and the directory `rfcs/` holds the work in progress. Implementation items start only after the decisions on which they depend are Accepted ([KOS-PMG-02](decisions.md), section 6).
 
 ## 2. Rules
 

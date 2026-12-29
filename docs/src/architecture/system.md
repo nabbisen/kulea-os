@@ -3,9 +3,9 @@
 | Field | Value |
 |---|---|
 | Document ID | KOS-ARC-01 |
-| Version | 1.0.0 |
+| Version | 1.0.1 |
 | Status | Approved by the project owner on 2026-12-08 |
-| Date | 2026-12-08 |
+| Date | 2026-12-29 |
 
 ## 1. Purpose
 
@@ -43,7 +43,7 @@ The architecture distinguishes nine layers. Layers L1 to L7 exist on an installe
 
 | Layer | Content | Provided by | Role of the project | Specified in |
 |---|---|---|---|---|
-| L1 OpenBSD kernel and base userland | Kernel, base userland, Xenocara, boot loaders, installer program, `syspatch(8)`, `sysupgrade(8)`, `pkg_add(1)`, `fw_update(8)` | OpenBSD | Selects the release and installs it unmodified. | [KOS-ARC-02](openbsd-integration.md) |
+| L1 OpenBSD kernel and base userland | Kernel, base userland, Xenocara, boot loaders, installer program, `syspatch(8)`, `dbupdate(8)`, `sysupgrade(8)`, `pkg_add(1)`, `fw_update(8)` | OpenBSD | Selects the release and installs it unmodified. | [KOS-ARC-02](openbsd-integration.md) |
 | L2 Distribution-owned system configuration | Default values for services, packet filter, login classes, system controls, display manager, session defaults, trust anchors | kulea OS (KC-12) | Authors the defaults. Stores them in the files that OpenBSD documents. | [KOS-ARC-08](configuration.md) |
 | L3 System services | Daemons of the base system that the default configuration enables, daemons of packages that the desktop profile requires, and the Privileged Helper | OpenBSD, with one kulea OS daemon (KC-08) | Selects the default service set. Authors one daemon. | [KOS-ARC-07](network-services.md), [KOS-SEC-03](../security/privilege-trust.md) |
 | L4 Installation and recovery | Installation media, Installer, installation back end, standard installer path, recovery procedures | OpenBSD installer program, with kulea OS front end (KC-01, KC-02) | Authors the front end and the media. Uses the OpenBSD installation script unmodified. | [KOS-ARC-05](install-boot-storage.md) |
@@ -93,7 +93,7 @@ Each component is described by its responsibility, its interfaces, its position 
 ### 5.3 Update Manager (KC-04)
 
 - **Responsibility:** Presents one workflow for base patches, package updates, firmware updates, and release upgrades (UC-07). Shows what is available, obtains administrator approval, reports results, and records history.
-- **Interfaces:** Requests the check, update, and upgrade operations from the Privileged Helper, which runs `syspatch(8)`, `pkg_add(1)`, `fw_update(8)`, and `sysupgrade(8)`. Reads the release descriptor (KC-16).
+- **Interfaces:** Requests the check, update, and upgrade operations from the Privileged Helper, which runs `syspatch(8)`, `dbupdate(8)`, `pkg_add(1)`, `fw_update(8)`, and `sysupgrade(8)`. Reads the release descriptor (KC-16).
 - **Trust boundary:** Runs as the session user. It never handles package files or signatures itself. Verification is performed by the OpenBSD tools under the Privileged Helper (NFR-SEC-004).
 - **Dependencies:** ADR-0004, ADR-0005, ADR-0032. KC-08, KC-09, KC-16.
 - **Lifecycle:** Started by the user or from a notification of the Session Agent.
@@ -119,7 +119,7 @@ Each component is described by its responsibility, its interfaces, its position 
 - **Responsibility:** Collects the hardware and system information of UC-11 into a report that the user reviews, redacts, and saves (FR-TRB-001 to FR-TRB-004).
 - **Interfaces:** Reads the system message buffer, system controls, and package and patch lists. Provides a graphical interface and a command-line interface for use without a graphical session.
 - **Trust boundary:** Runs as the invoking user. It transmits nothing (NFR-PRV-004).
-- **Dependencies:** KC-10, KC-11. KC-08 for the two items that need privilege (operation OP-07, KOS-ARC-08, section 7.2).
+- **Dependencies:** KC-10, KC-11. KC-08 for the one item that needs privilege, the state of disk encryption (operation OP-07, KOS-ARC-08, section 7.2).
 - **Lifecycle:** Started by the user.
 
 ### 5.7 Privileged Helper (KC-08)
@@ -132,7 +132,7 @@ Each component is described by its responsibility, its interfaces, its position 
 
 ### 5.8 Session Agent (KC-09)
 
-- **Responsibility:** One background process per graphical session that shows the status items of the project's components in the desktop panel (network state, available updates, backup age), raises their notifications, and triggers the scheduled update check. If ADR-0009 is accepted with the power variant that does not use the session services of the desktop environment, the component also contains the session action command, which a session menu entry starts for suspend and hibernation (KOS-ARC-04, section 7).
+- **Responsibility:** One background process per graphical session that shows the status items of the project's components in the desktop panel (network state, available updates, backup age), raises their notifications, and triggers the scheduled update check. If variant A of the session power design is chosen at gate G1 (KOS-ARC-04, section 5.1), the component also contains the session action command, which a session menu entry starts for suspend and hibernation (KOS-ARC-04, section 7).
 - **Interfaces:** The status item and notification interfaces of the desktop profile. Event sources of the base system. Requests the update check from the Privileged Helper.
 - **Trust boundary:** Runs as the session user.
 - **Dependencies:** ADR-0009, ADR-0032. KC-08.
@@ -224,13 +224,13 @@ The distribution layer is shared by all profiles. The components of section 5 de
 | Graphical toolkit display connection (X11 or Wayland) | All graphical components | Xenocara X server |
 | Status item and notification interfaces | Session Agent | Xfce panel and notification service |
 | Session start hook | Session Agent, Setup Assistant | Autostart entries of the session |
-| Screen lock: the lock command, the lock request receiver, and the lock configuration command (KOS-ARC-04, section 9) | Every suspend path, through the hook scripts of `apmd(8)`. Session actions. Settings. | Xfce screen locker, with `xidle(1)` of the base system as lock request receiver |
+| Screen lock: the lock command, the lock request receiver, and the lock configuration command (KOS-ARC-04, section 9) | Every suspend path of the default configuration, through the hook scripts of `apmd(8)`. Session actions. Settings. | Xfce screen locker, with `xidle(1)` of the base system as lock request receiver |
 | Session record | Privileged Helper, hook scripts of `apmd(8)` | Session record programs that the display manager runs (KOS-SEC-03, section 6.2) |
 | Accessibility interface (AT-SPI) | All graphical components | Accessibility service started by the session |
 | Input method interface of the toolkit | All graphical components | Input method framework started by the session |
 | Text scaling, theme, and animation settings | All graphical components | Toolkit settings supplied by the session |
 
-A profile that does not provide one of these interfaces is not offered. The feasibility of this separation rests on two verified facts: every component the project authors uses one toolkit that operates on X11 and on Wayland, and the functions that the components need from a session are standard desktop interfaces and not interfaces of one desktop environment ([S-GTK-A11Y], [S-PORTS-XFCE], [S-PORTS-NIRI]). The run-time behavior of each interface in each profile is established by the validation tasks of ADR-0009 and ADR-0010.
+A profile that does not provide one of these interfaces is not offered. The feasibility of this separation rests on two verified facts: every component the project authors uses one toolkit that operates on X11 and on Wayland, and the functions that the components need from a session are standard desktop interfaces and not interfaces of one desktop environment ([S-GTK-A11Y], [S-PORTS-XFCE], [S-PORTS-NIRI]). For the Xfce profile, VT-012 (the session record), VT-013, VT-015, and VT-017 observed these interfaces in guests of the test rig, with the exceptions that KOS-ARC-04, section 10, states. For a niri profile, the validation task of ADR-0010 establishes them.
 
 ## 9. Run-time views
 

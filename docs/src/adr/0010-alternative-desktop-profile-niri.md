@@ -71,7 +71,7 @@ Doing nothing corresponds to alternative C.
 3. The virtual reference machine has no accelerated graphics, which the upstream project requires (fact 6). VT-016 records the behavior there. Until then no automated test of the continuous integration covers the profile.
 4. Magnification and an on-screen keyboard are not available (fact 10).
 
-The same release would carry the validation of the Xfce profile, which is itself pending (VT-013, VT-015).
+The same release would carry the validation of the Xfce profile, of which the choice of the session variant and the items for hardware qualification are open (VT-013, VT-015).
 
 **Alternative B.** The first release is not affected, apart from one obligation: the profile interface contract is written so that a second profile can implement it. Each gap of alternative A becomes a condition that can be tested. Two of them depend on changes outside the project: the device assignment at login in a future OpenBSD release, and a login path for both session types.
 

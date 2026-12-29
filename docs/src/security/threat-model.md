@@ -3,9 +3,9 @@
 | Field | Value |
 |---|---|
 | Document ID | KOS-SEC-01 |
-| Version | 1.0.0 |
+| Version | 1.0.1 |
 | Status | Approved by the project owner on 2026-12-08 |
-| Date | 2026-12-08 |
+| Date | 2026-12-29 |
 
 ## 1. Purpose
 
@@ -116,7 +116,7 @@ Each record has the following fields. **Description** states the threat. **Asset
 - **Asset:** AST-2, AST-4
 - **Adversary:** ADV-4
 - **Controls:** None prevents the observation. SCN-15, SCN-16, and SCN-19 reduce the ways by which hostile software comes to run in a session.
-- **Residual risk:** Any X11 client of a session can observe the keyboard input and the window contents of that session. Hostile software in the session of an administrator obtains the administrator password the next time it is typed and, with it, root privilege through the Privileged Helper or through `doas(1)`. The separation between session software and administration therefore holds only while no hostile software runs in a session in which an administrator password is typed. The sign-in screen is not affected in the same way: it is displayed before any session program runs, and the display manager grabs the keyboard ([S-MAN-XENODM]).
+- **Residual risk:** Any X11 client of a session can observe the keyboard input and the window contents of that session. Hostile software in the session of an administrator obtains the administrator password the next time it is typed and, with it, root privilege through the Privileged Helper or through `doas(1)`. The separation between session software and administration therefore holds only while no hostile software runs in a session in which an administrator password is typed. The sign-in screen is not affected in the same way: it is displayed before any session program runs, and the display manager grabs the keyboard ([S-MAN-XENODM]). VT-017 shows a second way to a password: with GTK 4.22.5, a program of the session obtains the content of a hidden password field through the accessibility interface, and so does a program that starts while the password still stands in the field (KOS-ARC-04, section 10, limitation 15).
 
 **Guidance:** A person who administers a computer that others use performs administrative work in their own session, and not by typing their password in the session of another account. The Privileged Helper does not accept the password of one account in the session of another for this reason (KOS-SEC-03, section 4.1).
 
@@ -130,7 +130,7 @@ Each record has the following fields. **Description** states the threat. **Asset
 
 #### T-05 Local privilege escalation through privileged software that the project did not write
 
-- **Description:** A program that runs with the authority of an account exploits a defect in the kernel, in a set-user-ID program, or in a privileged service and obtains root privilege. OpenBSD published 31 errata for release 8.0 between October 20 and December 3, 2026. One of them corrects a kernel defect that its text describes as a local root exploit, and five concern X.Org components or the console ([S-OB-80-ERRATA]). The default installation also contains privileged software from packages, which is present as a dependency of the desktop environment: two set-user-ID root programs of the polkit package, the set-user-ID launch helper of the message bus, and system services that act for session programs (KOS-SEC-03, section 2.3).
+- **Description:** A program that runs with the authority of an account exploits a defect in the kernel, in a set-user-ID program, or in a privileged service and obtains root privilege. OpenBSD published 31 errata for release 8.0 between October 20 and December 3, 2026. One of them corrects a kernel defect that its text describes as a local root exploit, and five concern X.Org components or the console ([S-OB-80-ERRATA]). The default installation also contains privileged software from packages, which is present as a dependency of the desktop environment: two set-user-ID root programs of the polkit package, the set-user-ID launch helper of the message bus, two set-group-ID programs that VT-015 found in its guest, and system services that act for session programs (KOS-SEC-03, section 2.3).
 - **Asset:** AST-3, AST-4, AST-1
 - **Adversary:** ADV-4, ADV-5
 - **Controls:** SCN-16, SCN-19, SCN-26
@@ -196,7 +196,7 @@ Each record has the following fields. **Description** states the threat. **Asset
 - **Asset:** AST-3
 - **Adversary:** ADV-8, ADV-4 with root privilege, or the administrator by error
 - **Controls:** SCN-10, SCN-11
-- **Residual risk:** No operation of the Privileged Helper changes the trust anchors, so the kulea OS tools cannot be used to add one. An administrator can add a key with the tools of the base system, and no component reports its presence afterwards.
+- **Residual risk:** No operation of the Privileged Helper changes the trust anchors, so the kulea OS tools cannot be used to add one. An administrator can add a key with the tools of the base system. The comparison of the key files reports a key file whose name begins with `kulea-` (KOS-SEC-06, section 3.1, rule 5). No component reports a key under another name.
 
 ### 5.5 Release signing
 
@@ -250,7 +250,7 @@ Each record has the following fields. **Description** states the threat. **Asset
 - **Asset:** AST-5, AST-1
 - **Adversary:** None. The cause is a failure.
 - **Controls:** SCN-25, SCN-28
-- **Residual risk:** Data written since the last backup is lost with the disk. A user without a backup has no remedy. A filesystem check that needs manual work is performed at a text console with the documented procedure ([KOS-ARC-05](../architecture/install-boot-storage.md), section 7).
+- **Residual risk:** Data written since the last backup is lost with the disk. A user without a backup has no remedy. A filesystem check that needs manual work is performed at a text console with the documented procedure ([KOS-ARC-05](../architecture/install-boot-storage.md), section 7). VT-007 shows that after a loss of power during an update of packages the system can stop at this check and wait for a person, that files of packages can be neither the old nor the new ones, and that the repair does not restore them (KOS-ARC-06, section 10.5).
 
 #### T-19 Secrets stored on the disk
 
@@ -292,7 +292,7 @@ Each record has the following fields. **Description** states the threat. **Asset
 - **Asset:** AST-1, AST-2
 - **Adversary:** ADV-6, ADV-7
 - **Controls:** SCN-08
-- **Residual risk:** Disk encryption protects only a powered-off computer. This includes a hibernated computer, whose memory image is on the encrypted volume and whose resume requires the passphrase ([S-SRC-SOFTRAID]). A suspended computer is protected by the screen lock alone.
+- **Residual risk:** Disk encryption protects only a powered-off computer. This includes a hibernated computer, whose memory image is on the encrypted volume and whose resume requires the passphrase ([S-SRC-SOFTRAID]). A suspended computer is protected by the screen lock alone, and a session whose lock request receiver did not act is not locked (KOS-ARC-04, section 10, limitation 6).
 
 **Guidance:** A user who leaves a computer where others have access to it shuts it down or hibernates it.
 
@@ -324,11 +324,11 @@ Each record has the following fields. **Description** states the threat. **Asset
 
 #### T-27 Disclosure through outbound connections
 
-- **Description:** Connections that the system opens without a user action reveal its network address, the time, and details of the system to their destinations and to observers of the path. The time daemon of the base system contacts the servers named in its default configuration, which are `pool.ntp.org` and `time.cloudflare.com`, and obtains time constraints over HTTPS from `9.9.9.9`, `2620:fe::fe`, and `www.google.com` ([S-SRC-NTPD-CONF]). The update check contacts the configured mirror, the firmware host of OpenBSD over plain HTTP, and the kulea package repository (KOS-ARC-06, section 4.3). The installation script of the baseline release schedules a firmware download and a patch check for the first start, and on the standard installer path with a configured network it contacts the mirror list host of OpenBSD (ADR-0027, section 1).
+- **Description:** Connections that the system opens without a user action reveal its network address, the time, and details of the system to their destinations and to observers of the path. The time daemon of the base system contacts the servers named in its default configuration, which are `pool.ntp.org` and `time.cloudflare.com`, and obtains time constraints over HTTPS from `9.9.9.9`, `2620:fe::fe`, and `www.google.com` ([S-SRC-NTPD-CONF]). The update check contacts the configured mirror, `ftp.openbsd.org` for the system databases, the firmware host of OpenBSD over plain HTTP when a device of the computer asks for firmware, and the kulea package repository (KOS-ARC-06, section 4.3). The installation script of the baseline release schedules a firmware download and a patch check for the first start, and on the standard installer path with a configured network it contacts the mirror list host of OpenBSD (ADR-0027, section 1).
 - **Asset:** AST-6
 - **Adversary:** ADV-1, ADV-2
 - **Controls:** SCN-24
-- **Residual risk:** The operators of these hosts and observers of the network learn that a system with this address runs this release, and which packages it updates. The firmware request is readable on the path. The repository server of the project receives the addresses of the systems that check it. The design contains no means of hiding the network address.
+- **Residual risk:** The operators of these hosts and observers of the network learn that a system with this address runs this release. The operator of the mirror learns in addition, at every check, the names of its installed packages for which OpenBSD publishes updated packages (VT-007); an observer of the network reads them where the mirror is used without TLS. The firmware request is readable on the path. The repository server of the project receives the addresses of the systems that check it. The design contains no means of hiding the network address.
 
 ### 5.10 Browser and document security
 
@@ -338,7 +338,7 @@ Each record has the following fields. **Description** states the threat. **Asset
 - **Asset:** AST-1, AST-2, AST-6
 - **Adversary:** ADV-3, ADV-1
 - **Controls:** SCN-15, SCN-16, SCN-17, SCN-19
-- **Residual risk:** A compromised browser process is limited to the files that its confinement lists. These include the browser profile, with its cookies and saved passwords, and the download directory. It keeps its network access and its connection to the display server, through which it observes the session (T-03). Corrections for the browser depend on the updated packages of OpenBSD, which are published for amd64 only (KOS-ARC-06, section 8).
+- **Residual risk:** A compromised browser process is limited to the files that its confinement lists. These include the browser profile, with its cookies and saved passwords, and the download directory. It keeps its network access and its connection to the display server, through which it observes the session (T-03). Corrections for the browser depend on the updated packages of OpenBSD, which are published for amd64 and i386, and not for arm64 (KOS-ARC-06, section 2.2).
 
 #### T-29 Hostile document, media file, or mail
 
@@ -460,7 +460,7 @@ Each record has the following fields. **Description** states the threat. **Asset
 - **Asset:** AST-3, AST-6, AST-4
 - **Adversary:** None. The cause is a decision or an error of the administrator.
 - **Controls:** SCN-11, SCN-20, SCN-21
-- **Residual risk:** The setting persists until someone changes it. The Security overview shows disk encryption, updates, the firewall, remote login, and recording. Automatic sign-in and the idle lock are not among the items that FR-SEC-001 lists for it.
+- **Residual risk:** The setting persists until someone changes it. The Security overview shows each of these states when a user opens it (FR-SEC-001). Nothing reminds a user of them.
 
 #### T-43 Changes made outside the kulea OS tools
 
@@ -514,7 +514,7 @@ Each record has the following fields. **Description** states the threat. **Asset
 
 ### 5.17 Residual risks published with every release
 
-The following residual risks are stated in the release notes and in the user guide of every release, in the wording of KOS-SEC-02, section 8.3 (FR-DOC-004).
+The following residual risks are stated in the release notes and in the user guide of every release, in the wording of KOS-SEC-02, section 8.3, where that section has a wording for the risk (FR-DOC-004).
 
 | Residual risk | Threat |
 |---|---|

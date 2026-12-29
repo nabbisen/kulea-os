@@ -3,9 +3,9 @@
 | Field | Value |
 |---|---|
 | Document ID | KOS-FND-01 |
-| Version | 1.0.0 |
+| Version | 1.0.1 |
 | Status | Approved by the project owner on 2026-12-08 |
-| Date | 2026-12-08 |
+| Date | 2026-12-29 |
 
 ## 1. Purpose
 
@@ -94,7 +94,7 @@ The project does not collect usage data from installed systems (ADR-0027). Adopt
 
 ## 10. Implementation status
 
-No kulea OS software has been released. This documentation set is a proposed specification baseline. Statements in the present tense describe the specified system ([KOS-REF-03](../reference/conventions.md), section 6).
+No kulea OS software has been released. This documentation set is the specification baseline, which the project owner approved on 2026-12-08. Statements in the present tense describe the specified system ([KOS-REF-03](../reference/conventions.md), section 6).
 
 ## 11. Document map
 

@@ -9,6 +9,7 @@
 | Decision owner | Project owner |
 | Evidence class | Policy |
 | Decision gate | G1 |
+| Result of VT-027 and VT-044 | 2026-12-10 and 2026-12-11, on a standard installation of OpenBSD 8.0 (records of VT-027 and VT-044). Section 8, item 4: the base conformance test exists and consists of the comparison of VT-027 and the judgment of VT-044 (KOS-ARC-02, section 3.2). It has not been run on a kulea OS system, so the item is not shown yet. |
 
 ## 1. Context
 
@@ -125,7 +126,7 @@ The rules of the scheme are:
 1. The release build MUST fail when the version in the tag, the release file, the image name, and the release notes are not identical, when the series identifier in the release descriptor differs from the `MAJOR.MINOR` of the version, or when the baseline release in the release descriptor differs from the release of the file sets on the image.
 2. The release build MUST fail when the version of the build is already present in the list of signed versions of the release records.
 3. The parser of versions and series identifiers MUST accept exactly the grammar of section 6, rule 1, and MUST order series by MAJOR and then MINOR as integers. Property-based tests MUST cover the ordering, including values of 10 and above.
-4. The base conformance test (VT-027) MUST show that the kernel version string and the files of the base system on an installed kulea OS system are those of the baseline release.
+4. The base conformance test (VT-027 and VT-044) MUST show that the kernel version string and the files of the base system on an installed kulea OS system are those of the baseline release.
 5. An inspection for each release MUST confirm that every place listed in section 6, rule 7, shows the baseline release with the version.
 
 No validation task is required before this decision.

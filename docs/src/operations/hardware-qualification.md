@@ -3,9 +3,9 @@
 | Field | Value |
 |---|---|
 | Document ID | KOS-OPS-03 |
-| Version | 1.0.1 |
+| Version | 1.0.2 |
 | Status | Approved by the project owner on 2026-12-08 |
-| Date | 2026-12-12 |
+| Date | 2026-12-29 |
 
 ## 1. Purpose
 
@@ -18,7 +18,7 @@ Four rules govern the procedure.
 3. Actions are performed through the workflows of the product where the function under qualification is a function of the product. The resulting state is read with tools of the base system, so that an item does not depend on the component that it qualifies.
 4. A record that supports a release is produced on the artifacts of that release. Runs on OpenBSD development snapshots, on development previews, and on earlier release candidates prepare a qualification. They are not records ([KOS-PMG-05](../project/release-readiness.md), section 3).
 
-No machine has been qualified at the date of this document, and the reference machine models are not selected (VT-034). The procedure is a specification. It has not been executed. Tool names and options were verified in the sources of the base system and in the manual pages named in section 4.1. The behavior of the tools on the baseline release is confirmed by the first qualification run (VT-034), and the facts taken from the development source tree are confirmed against the release by VT-039.
+No machine has been qualified at the date of this document, and the reference machine models are not selected (VT-034). The procedure is a specification. It has not been executed. Tool names and options were verified in the sources of the base system and in the manual pages named in section 4.1. The behavior of the tools on the baseline release is confirmed by the first qualification run (VT-034), and VT-039 checked the facts taken from the development source tree against the release ([KOS-REF-02](../reference/sources.md)).
 
 ## 2. Roles
 
@@ -216,7 +216,7 @@ The number of online processors is the number of processors on which the schedul
 - **Method:** D, T
 - **Evidence:** The saved outputs.
 
-`xrandr` marks preferred modes with "+" and the current mode with "*" ([S-MAN-XRANDR]). `glxinfo` reports the renderer of the graphics library, and its option `-B` limits the output to the basic information ([S-MAN-GLXINFO]). The renderer names that identify the software rasterizers of the graphics library of the baseline release are added to this item by VT-039, which examines the Xenocara sources.
+`xrandr` marks preferred modes with "+" and the current mode with "*" ([S-MAN-XRANDR]). `glxinfo` reports the renderer of the graphics library, and its option `-B` limits the output to the basic information ([S-MAN-GLXINFO]). The graphics library of OpenBSD 8.0 builds two software rasterizers, whose renderer strings are `softpipe` and `llvmpipe (LLVM <version>, <n> bits)` (record of VT-039, section 6.4). In VT-032 the virtual reference machine reported `llvmpipe` (record of VT-032).
 
 ### Q-DISP Display outputs and backlight
 

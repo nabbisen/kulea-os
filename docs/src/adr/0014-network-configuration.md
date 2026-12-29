@@ -14,7 +14,7 @@
 
 A person who uses a portable computer connects it to wired and wireless networks without opening a terminal (UC-04). OpenBSD configures networks with files, a small set of daemons, and `ifconfig(8)`, and its package collection contains no graphical tool for the task. This ADR decides which software holds the network configuration of an installed kulea OS system, which software changes it, and what the graphical interface is built on.
 
-The following facts were verified in the manual pages, the source tree, and the ports tree of the baseline release. The trees that were read are newer than the 8.0 release, and VT-039 repeats the facts against the release.
+The following facts were verified in the manual pages, the source tree, and the ports tree of the baseline release. The trees that were read are newer than the 8.0 release. VT-039 checked the facts that were read from the manual pages and the trees against the release, and [KOS-REF-02](../reference/sources.md) states the result for each of these sources. Fact 8 was corrected with version 0.6.0.
 
 1. **Interface configuration.** Each interface is configured from a file `/etc/hostname.<interface>`, whose lines `netstart(8)` applies with `ifconfig(8)` at startup and on request ([S-MAN-HOSTNAME-IF], [S-SRC-NETSTART-FILES]).
 2. **Address configuration.** `dhcpleased(8)` configures IPv4 by DHCP and `slaacd(8)` configures IPv6 by stateless autoconfiguration on interfaces on which automatic configuration is turned on. Both monitor interface state and act when a link comes up. `resolvd(8)` writes the name servers that they learn to `/etc/resolv.conf` and keeps lines of the user ([S-MAN-DHCPLEASED], [S-MAN-SLAACD], [S-MAN-RESOLVD]). All three are enabled by default ([S-SRC-RC-CONF]).

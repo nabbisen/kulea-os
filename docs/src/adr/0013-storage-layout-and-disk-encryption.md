@@ -9,7 +9,7 @@
 | Decision owner | Project owner |
 | Evidence class | Validation pending |
 | Decision gate | G2 |
-| Result of VT-010 | 2026-12-29, on OpenBSD 8.0 in a guest of the test rig (record of VT-010, rows I-1 and I-6). Section 6, rule 3, on `/usr/local`: a working set of 337 packages took 4.46 GiB. The automatic layout of the baseline release on a disk of 40 GB gave `/usr/local` 4.67 GiB, so that the installation ended in the space reserved for `root` and an update was refused for lack of space. The template of VT-004 therefore does not take the size of the automatic layout for this partition |
+| Result of VT-010 | 2026-12-28, on OpenBSD 8.0 in a guest of the test rig (record of VT-010, rows I-1 and I-6). Section 6, rule 4, on `/usr/local`: a working set of 337 packages took 4.46 GiB. The automatic layout of the baseline release on a disk of 40 GB gave `/usr/local` 4.67 GiB, so that the installation ended in the space reserved for `root` and an update was refused for lack of space. The template of VT-004 therefore does not take the size of the automatic layout for this partition. |
 
 ## 1. Context
 

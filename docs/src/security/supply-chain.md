@@ -3,9 +3,9 @@
 | Field | Value |
 |---|---|
 | Document ID | KOS-SEC-06 |
-| Version | 1.0.1 |
+| Version | 1.0.2 |
 | Status | Approved by the project owner on 2026-12-08 |
-| Date | 2026-12-28 |
+| Date | 2026-12-29 |
 
 ## 1. Purpose
 
@@ -15,7 +15,7 @@ It serves NFR-SEC-004, NFR-SEC-013, NFR-SEC-017, NFR-MNT-003, NFR-MNT-004, and N
 
 The update and upgrade mechanics are specified in [KOS-ARC-06](../architecture/packages-updates.md). The threat scenarios that this document answers are those of trust boundary TB-3 in [KOS-SEC-01](threat-model.md) and [KOS-SEC-03](privilege-trust.md), section 3.
 
-Statements about OpenBSD tools are taken from their manual pages and sources in a development tree later than the 8.0 release and are re-verified by VT-039. No key of the project exists at the date of this document, and no part of the procedure has been performed. The procedure is rehearsed with test keys in VT-025 ([KOS-PMG-04](../project/backlog.md)).
+Statements about OpenBSD tools are taken from their manual pages and sources in a development tree later than the 8.0 release; VT-039 checked them against the release, and [KOS-REF-02](../reference/sources.md) states the result for each source. Where a validation task has observed a tool, the text names the record of the task. No key of the project exists at the date of this document, and no part of the procedure has been performed. The procedure is rehearsed with test keys in VT-025 ([KOS-PMG-04](../project/backlog.md)).
 
 ## 2. Artifact chain
 
@@ -94,8 +94,8 @@ Each release series has two key pairs. A key is used for one series only ([ADR-0
 The consequences for the design are:
 
 1. **Key protection.** The private package key is protected as a credential that gives root access to every installed system of the series. This is the reason for the offline procedure of section 4 and for the limit of one series per key.
-2. **Name scoping.** The Privileged Helper requests names that begin with `kulea-` with a package path in which the official repositories come first, and every other name with the official repositories only (KOS-ARC-06, section 6.3). The kulea package repository is therefore not consulted for an official name.
-3. **Signer check.** After each package operation the helper compares the recorded signer of every installed or updated package with the key expected for its name and reports a mismatch (KOS-ARC-06, section 3.2). The check detects a package under an official name that was signed with a key of the project, and a package that was signed with the key of an earlier OpenBSD release.
+2. **Name scoping.** The Privileged Helper requests names that begin with `kulea-` with a package path in which the official repositories come first, and every other name with the official repositories only (KOS-ARC-06, section 6.3). For a name that is requested, the kulea package repository is therefore not consulted when the name is official. This does not hold for a dependency: when a package of a test repository in the second place of the path required a higher version under an official name, `pkg_add(1)` took it from that repository and replaced the official package without a message (record of VT-009, row R-4). The signer check of item 3 reports it.
+3. **Signer check.** After each package operation the helper compares the recorded signer of every installed package with the key expected for its name and reports a mismatch (KOS-ARC-06, section 3.2). The check detects a package under an official name that was signed with a key of the project, and a package that was signed with the key of an earlier OpenBSD release.
 4. **Scope of the repository.** The repository contains only packages named `kulea-*` ([ADR-0005](../adr/0005-kulea-package-repository-scope.md)). A package of the project under another name is therefore always an error or an attack, and the package conformance test treats it as a failure (NFR-CMP-004).
 
 Controls 2 to 4 reduce the effect of mistakes and make misuse visible. They do not limit a holder of the private key (section 11).
@@ -196,7 +196,7 @@ Every installation image is published with the file `SHA256`, which contains its
 3. **Without `signify`.** A person who has no implementation of `signify` compares the SHA-256 checksum of the image with the checksum on the download page. This comparison detects a damaged download. Against a deliberate replacement it is as strong as the HTTPS connection to the project site and the integrity of that site.
 4. **Instructions.** The download page and the user guide give the commands for each case, state what each case does and does not show, and present the verification as a step that precedes the writing of the image.
 
-The instructions are tried on OpenBSD and on one other operating system by a person who did not take part in the release (KOS-PMG-05, criterion RRC-22). The choice of the operating systems that the instructions name is made after a trial with a test image, which is proposed as an addition to VT-025.
+The instructions are tried on OpenBSD and on one other operating system by a person who did not take part in the release (KOS-PMG-05, criterion RRC-22). The choice of the operating systems that the instructions name is made after a trial with a test image, which is part of VT-025.
 
 ### 5.2 Verification during installation
 
@@ -281,13 +281,13 @@ A release build has four inputs, each identified in the build record (KOS-OPS-01
 1. **Build host.** A build host is a dedicated installation of the baseline release, installed from verified file sets, on which the official packages were installed with `pkg_add(1)`. It holds no private key and no credential for publication.
 2. **Checksums.** The ports framework compares every source archive with the checksum recorded in the port before it uses the archive ([S-MAN-PORTS7]).
 3. **No network.** The build runs with outbound network access blocked (NFR-MNT-003). The cargo module configures the build tool for offline operation and replaces the crate registry with the directory of vendored archives ([S-PORTS-CARGO-MODULE], [S-MAN-CARGO-MODULE]).
-4. **Privilege separation.** The ports framework builds as a dedicated unprivileged account and retrieves as another when its privilege separation is enabled ([S-MAN-PORTS7]). Build scripts and procedural macros of dependencies therefore run without root privilege and without network access.
+4. **Privilege separation.** The ports framework builds as a dedicated unprivileged account and retrieves as another when its privilege separation is enabled ([S-MAN-PORTS7]). Build scripts and procedural macros of dependencies therefore run without root privilege. The privilege separation alone does not cut them off from the network: the packet filter rule of the baseline release for the build account covers its TCP and UDP sockets only, and VT-032 sent data of that account to another host through set-user-ID programs and the local mail service. A host that builds therefore uses the rule set and the mount option of KOS-OPS-02, section 6.2, rule 4.
 5. **Clean environment.** Release builds run in a build chroot that is prepared with the ports infrastructure, and are driven by its bulk build tool, which removes packages that are no longer needed between builds ([S-PORTS-INFRA]). VT-009 built a test port with official dependencies in this way. In that run a package that was installed for one port was still present when a later port was built, and the later port found a program that it does not declare (record of VT-009, row B-4). That a port sees its declared dependencies only is therefore not established. Which setting of the tool or which preparation of the chroot achieves it was not examined.
-6. **No signing.** The ports framework contains no signing step ([S-PORTS-INFRA]). The build produces unsigned packages and a list of their checksums. Signing takes place in the session of section 4.5.
+6. **No signing.** The ports framework contains no signing step ([S-PORTS-INFRA]). The build produces unsigned packages. The framework writes no list of their checksums (record of VT-009, row B-3); the release build computes the checksums for the build record (KOS-OPS-01, section 4.4), and the signing session compares the checksums that it computes with that record (section 4.5, step 3). Signing takes place in that session.
 
 ### 7.3 Reproducibility
 
-Identical output from two builds is an objective with priority P2 (NFR-MNT-008). It is not established: no kulea package has been built. VT-011 compares two builds of a test package on separately installed hosts and records the cause of every difference.
+Identical output from two builds is an objective with priority P2 (NFR-MNT-008). It is not established: no two builds of a package have been compared. VT-011 compares two builds of a test package on separately installed hosts and records the cause of every difference.
 
 Until two builds agree, a release is built once, and the signing session compares the artifacts with the record of that one build. This detects a change after the build. It does not detect a build host that produced a wrong package. When VT-011 shows that builds agree, release builds are made on two separately installed hosts and signed only when their checksums are equal.
 
@@ -309,7 +309,7 @@ The media builder assembles an image from file sets that it verified against the
 | Action | Effect | Countermeasure |
 |---|---|---|
 | Modify a package or the descriptor | Rejected by signature verification | `signify(1)` under `pkg_add(1)`, and for the descriptor under the descriptor process of the helper |
-| Serve an older signed package | Not installed. `pkg_add(1)` does not replace a package with an older version unless that is requested, and the helper never requests it ([S-MAN-PKG-ADD]). | Tool behavior |
+| Serve an older signed package | An installed package is not replaced: `pkg_add(1)` does not replace a package with an older version unless that is requested, and the helper never requests it ([S-MAN-PKG-ADD]). For a name that is not installed yet, the older version is installed, without a message (KOS-ARC-06, section 6.2; record of VT-009, row R-6). | Tool behavior |
 | Serve an older signed descriptor | Rejected when the system has accepted a newer one. | Sequence number of the descriptor (KOS-ARC-06, section 7.3) |
 | Withhold updates, or serve a state that was current earlier | The system learns of no update. | The review date of the descriptor, after which the Update Manager states that the maintenance status is not known. For the official packages, the signature date of the `quirks` package that `pkg_add(1)` displays ([S-MAN-PACKAGES7]). |
 | Observe requests | Learns which systems ask for which files. | HTTPS between system and server. Retention limit for logs. |
@@ -343,7 +343,7 @@ The key volume of the following series is stored unused and has its own passphra
 1. Signing with the affected key stops.
 2. The key volume of the following series is taken into use under the two-person procedure.
 3. A new build of the affected series is published. All its kulea packages are signed with the package key of the following series. Its default configuration package no longer contains the affected public key, records the replacement as the package key of the series, and adds the public keys of a newly generated pair for the series after the next.
-4. Installed systems receive this build as a routine update. `pkg_add(1)` accepts it, because the signing key is a trust anchor. The update removes the affected key from `/etc/signify`.
+4. Installed systems receive this build as a routine update. `pkg_add(1)` accepts it, because the signing key is a trust anchor. The update removes the affected key from `/etc/signify` when the key file is unchanged. A changed key file stays, and the comparison of section 3.1, rule 5, reports it.
 5. The advisory states the period of exposure, the command that removes the key by hand, and the way to list the recorded signer of every installed package, so that an administrator can look for packages that were signed with the affected key.
 6. New installation images of the series are published, so that new installations do not trust the affected key.
 

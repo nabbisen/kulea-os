@@ -3,15 +3,15 @@
 | Field | Value |
 |---|---|
 | Document ID | KOS-SEC-04 |
-| Version | 1.0.3 |
+| Version | 1.0.4 |
 | Status | Approved by the project owner on 2026-12-08 |
-| Date | 2026-12-28 |
+| Date | 2026-12-29 |
 
 ## 1. Purpose
 
 This document defines how kulea OS uses formal specification, model checking, bounded verification, and randomized testing, and how the results are reported. It fixes the vocabulary for verification claims, defines the assurance levels AL0 to AL5, lists the workflows that are specified as state machines, specifies each of them, evaluates the tools, and states the evidence that a release requires. The decision that it elaborates is ADR-0018. The tests, the suites, and the environments are defined in [KOS-SEC-05](verification-testing.md).
 
-**Status of the content.** This document is a specification. No model, harness, or test that it describes has been written, and no property that it states has been checked by a tool. The state machines, invariants, and recovery properties of section 6 state what the models and tests have to contain and what they have to show. Statements about tools rest on the documentation of the tools. No tool was executed in preparing this document.
+**Status of the content.** This document is a specification. No model, harness, or test that it describes has been written, and no property that it states has been checked by a tool. The state machines, invariants, and recovery properties of section 6 state what the models and tests have to contain and what they have to show. Statements about the verification tools of section 7 rest on the documentation of the tools, and none of them was executed in preparing this document. Where a validation task has observed a tool of the baseline release, the assumptions of section 6 name its record.
 
 ## 2. Approach
 
@@ -70,7 +70,7 @@ The following statements illustrate the form. The letters stand for values that 
 | Permitted | Not permitted |
 |---|---|
 | "The request parser was verified within bounds: all inputs of at most N octets, no assumption on the content, tool version V, Linux verification lane, source revision R." | "The request parser is formally verified." |
-| "The routine update model was model-checked for configuration C with TLC version V: invariants I1 to I10 and property L1 hold in S distinct states." | "The update process is proven to survive power loss." |
+| "The routine update model was model-checked for configuration C with TLC version V: invariants I1 to I12 and properties L1 and L2 hold in S distinct states." | "The update process is proven to survive power loss." |
 | "The release descriptor parser was fuzzed for N executions in the Linux verification lane without a failure." | "The parser has no defects." |
 | "Installation was tested in the virtual reference machine and demonstrated on the models listed in the qualified hardware list." | "Installation works on all computers." |
 
@@ -123,7 +123,7 @@ A workflow is specified formally when it changes persistent system state with pr
 | WF-02 | Disk passphrase change | 2. Full-disk encryption management | KC-05, KC-08 | OP-36 | FR-SEC-002 | The passphrase protection of the volume keys |
 | WF-03 | Boot and recovery | 3. Boot and recovery procedures | KC-03, KC-12, KC-17, and the start sequence of the baseline release | None | NFR-REL-003, FR-DSK-010, FR-BKP-008 | None |
 | WF-04 | Package installation and removal | 4. Package installation and update mechanisms | KC-04, KC-08 | OP-11, OP-12 | FR-SWM-002 to FR-SWM-006 | The set of installed packages |
-| WF-05 | Routine update | 4. Package installation and update mechanisms | KC-04, KC-08, KC-09 | OP-01, OP-10, OP-38 | FR-UPD-003 to FR-UPD-007, FR-UPD-017 | Base patches, packages, and firmware of the installed release |
+| WF-05 | Routine update | 4. Package installation and update mechanisms | KC-04, KC-08, KC-09 | OP-01, OP-10, OP-38 | FR-UPD-003 to FR-UPD-007, FR-UPD-017 | Base patches, system databases, packages, and firmware of the installed release |
 | WF-06 | Release upgrade | 4. Package installation and update mechanisms | KC-04, KC-08, KC-12 | OP-37 | FR-UPD-008 to FR-UPD-015 | The base system and all packages |
 | WF-07 | Trust anchor management and signature verification, including key rollover | 5. Cryptographic verification and trust management | KC-04, KC-08, KC-12, KC-16 | Every operation that installs software | NFR-SEC-004, FR-UPD-004, FR-SWM-004 | The trust anchors in `/etc/signify` |
 | WF-08 | Privileged operation request | 6. Privileged operations | KC-08 and every requesting component | The whole catalog | NFR-SEC-011, NFR-SEC-012, FR-ACC-003 | The state that the requested operation names |
@@ -303,7 +303,7 @@ The mechanism is that of the baseline release. `bioctl -P` changes the passphras
 | `bioctl(8)` fails for another reason. | Exit status | `ToolRejects` | Stated by A2 |
 | Power is lost during the change. | None | `PowerLoss` | Stated by A3 |
 
-**Recovery guarantee.** A request that is refused or rejected leaves the volume unchanged. An interruption before `Change` leaves the volume unchanged. After an interruption during `Change`, the design requires that the volume accept the old or the new passphrase at the next start, which is invariant I8. The mechanism is the metadata update of `softraid(4)`, which the project does not author. Whether I8 holds under loss of power is established by VT-005, whose scope is proposed to include the interruption of the change. A negative result is submitted to the project owner with two alternatives: to offer the operation with a stated risk and the advice to make a backup first, or to withdraw it from the release, in which case FR-SEC-002 is not met.
+**Recovery guarantee.** A request that is refused or rejected leaves the volume unchanged. An interruption before `Change` leaves the volume unchanged. After an interruption during `Change`, the design requires that the volume accept the old or the new passphrase at the next start, which is invariant I8. The mechanism is the metadata update of `softraid(4)`, which the project does not author. Whether I8 holds under loss of power is established by VT-005, whose scope includes the interruption of the change ([KOS-PMG-04](../project/backlog.md)). A negative result is submitted to the project owner with two alternatives: to offer the operation with a stated risk and the advice to make a backup first, or to withdraw it from the release, in which case FR-SEC-002 is not met.
 
 **Verification methods.**
 
@@ -320,7 +320,7 @@ The mechanism is that of the baseline release. `bioctl -P` changes the passphras
 
 - A1. A wrong current passphrase is rejected without a change of the metadata ([S-SRC-SOFTRAID-CRYPTO]). Observed by VT-005.
 - A2. A failure of the tool before the kernel request leaves the metadata unchanged ([S-SRC-BIOCTL]). Observed by VT-005.
-- A3. After loss of power during the change, the metadata accept the old or the new passphrase. The model is checked under this assumption. I8 is therefore not a result of model checking. It is established by the fault-injection test alone, first in the proposed extension of VT-005.
+- A3. After loss of power during the change, the metadata accept the old or the new passphrase. The model is checked under this assumption. I8 is therefore not a result of model checking. It is established by the fault-injection test alone, first in VT-005.
 - A4. The running system is not affected by the change, because the volume keys in use do not change ([S-SRC-SOFTRAID-CRYPTO]).
 
 ### 6.4 WF-03 Boot and recovery
@@ -450,7 +450,7 @@ The following facts of the baseline release shape the workflow.
 | `OpenJournal` | Authorized | No interrupted operation is recorded. | Journaled. The helper appends the start record. |
 | `RunTool` | Journaled | None | Running. The helper starts the tool with the validated names, the package path of the request, and an environment that it constructs. |
 | `ToolEnds` | Running | The tool has ended. | SignerCheck for an installation. ReadBack for a removal. |
-| `CheckSigners` | SignerCheck | None | ReadBack. The helper compares the signer of every package that the run installed with the key expected for its name. |
+| `CheckSigners` | SignerCheck | None | ReadBack. The helper compares the signer of every installed package, and not only of those that the run installed, with the key expected for its name (KOS-ARC-06, section 3.2, rule 5). |
 | `ReadBack` | ReadBack | The consistency check passes. | Reported. `result` is computed from the database. The helper appends the end record. |
 | `ConsistencyFails` | ReadBack | The consistency check fails. | RepairNeeded. `journal` stays open. |
 | `Detect` | Idle | `journal` is open, or a package is Partial. | RepairNeeded |
@@ -490,7 +490,7 @@ The following facts of the baseline release shape the workflow.
 | The tool reports success and the database differs from the request. | Helper | Reported, Failed | As read back |
 | Power is lost or the tool is terminated. | Journal, `partial-` entries | RepairNeeded | Stated by A4 |
 
-**Recovery guarantee.** A refused request changes nothing. A run that fails without interruption leaves a package database that passes the consistency check, and the result names every item that was not installed or removed. After an interruption, the open journal record and the entries that `pkg_add(1)` marks as partial identify the operation. The repair removes invalid package information with `pkg_check(8)`, which OpenBSD documents as the tool "to recover after a catastrophic system failure in the middle of" a package operation ([S-MAN-PKG-CHECK]), and installs again what the database no longer contains. The workflow does not make a package operation atomic: between an interruption and the repair, an application whose package was being replaced can be unusable. Home directories are outside the stated target and are not written by the workflow.
+**Recovery guarantee.** A refused request changes nothing. A run that fails without interruption leaves a package database that passes the consistency check, and the result names every item that was not installed or removed. After an interruption, the open journal record and the entries that `pkg_add(1)` marks as partial identify the operation. The repair removes invalid package information with `pkg_check(8)`, which OpenBSD documents as the tool "to recover after a catastrophic system failure in the middle of" a package operation ([S-MAN-PKG-CHECK]), and installs again what the database no longer contains. The workflow does not make a package operation atomic: between an interruption and the repair, an application whose package was being replaced can be unusable. Home directories are outside the stated target and are not written by the workflow. After a loss of power the guarantee is not established: assumptions A3 and A4 below state what VT-007 found.
 
 **Verification methods.**
 
@@ -508,7 +508,7 @@ The following facts of the baseline release shape the workflow.
 
 **Model configuration and assumptions.** The minimum configuration has three packages, of which one is a kulea package and one is required by the two others, two repositories, one package with a failing signature, one package with an unexpected signer, two requests, and at most two `PowerLoss` transitions.
 
-- A1. `pkg_add(1)` verifies the signature of a package before it decompresses and unpacks it, and rejects unsigned packages by default ([S-MAN-PKG-ADD]).
+- A1. `pkg_add(1)` verifies the signature of a package before it decompresses and unpacks it, and rejects unsigned packages by default ([S-MAN-PKG-ADD]). VT-007 and VT-010 show a limit: a package with changed content can be unpacked in part before it is refused. `pkg_add(1)` then reports a premature end of the archive and not a signature, and leaves an entry `partial-` with files (KOS-ARC-06, section 4.6; KOS-ARC-05, section 3.5).
 - A2. `pkg_delete(1)` does not delete a package that other installed packages require ([S-MAN-PKG-DELETE]).
 - A3. After an interruption, `pkg_check(8)` leaves a package database that passes its own checks ([S-MAN-PKG-CHECK]). VT-007 shows that this does not hold in general: on the state that a loss of power during an update had left, the database did not pass the check after the repair. On the state after an interrupted installation it did (record of VT-007, row XR-2).
 - A4. An interruption leaves each package of the running operation absent, installed, or recorded as partial. VT-007 shows that this does not hold after a loss of power: packages stayed listed as installed with files that were neither the old nor the new ones, and none was recorded as partial (record of VT-007, rows XK-4 to XK-7). Under `PowerLoss` the model therefore does not describe the system, and the recovery guarantee of this workflow is not established (KOS-ARC-06, section 10.5).
@@ -583,7 +583,7 @@ The following facts of the baseline release shape the workflow.
 | A tool reports success and the read-back shows a pending item. | Helper | The item is reported as not installed. | As read back |
 | Power is lost during a step. | Journal | RepairNeeded at the next start | Stated by A2 |
 
-**Recovery guarantee.** A failure in one step affects the items of that step only. Items that were installed stay installed, and each installed patch or package is complete as far as the tools of the baseline release provide. After an interruption, the open journal record leads to the repair, and a new run installs what is missing, because every step is repeatable. A base patch whose installation fails is reverted by `syspatch(8)`. The workflow does not revert a package update or a firmware update: OP-38 reverts the most recent base patch only.
+**Recovery guarantee.** A failure in one step affects the items of that step only. Items that were installed stay installed, and each installed patch or package is complete as far as the tools of the baseline release provide. After an interruption, the open journal record leads to the repair, and a new run installs what is missing, because every step is repeatable. After a loss of power this is not established (assumption A2 below). A base patch whose installation fails is reverted by `syspatch(8)`. The workflow does not revert a package update or a firmware update: OP-38 reverts the most recent base patch only.
 
 **Verification methods.**
 
@@ -603,7 +603,7 @@ The following facts of the baseline release shape the workflow.
 
 - A1. Each tool verifies its artifacts before it installs them (KOS-ARC-06, section 3.1).
 - A2. An interruption of a step leaves each item of that step not installed, installed, or partial. VT-007 shows that this does not hold for `pkg_add(1)` and `fw_update(8)` after a loss of power, except where the tool had replaced nothing yet and after `sync(8)` (record of VT-007, rows XK-1 to XK-9 and XF-1 to XF-3). The rows of VT-007 on a loss of power during `syspatch(8)` are run; their results are withheld for now ([KOS-OPS-05](../operations/maintenance-support.md), section 5.6). Under `PowerLoss` the model therefore does not describe the system, and the recovery guarantee of this workflow is not established (KOS-ARC-06, section 10.5).
-- A3. Each tool installs only what is missing, so that a repeated step converges ([S-MAN-SYSPATCH], [S-MAN-PKG-ADD], [S-MAN-FW-UPDATE]). VT-007 shows it for each of the four tools: a second run installs nothing, and a run after the cause of a failure is removed installs the rest (record of VT-007, rows P-2, P-3, B-2, B-3, K-2, K-3, and F-2).
+- A3. Each tool installs only what is missing, so that a repeated step converges ([S-MAN-SYSPATCH], [S-MAN-PKG-ADD], [S-MAN-FW-UPDATE]). VT-007 shows it for each of the four tools where no power was lost (for a loss of power see A2): a second run installs nothing (record of VT-007, rows P-2, B-2, K-2, and F-2), and for `syspatch(8)`, `dbupdate(8)`, and `pkg_add(1)` a run after the cause of a failure is removed installs the rest (rows P-3, B-3, and K-3).
 - A4. The check modes of the tools install nothing, so that no item changes its state by a check. VT-007 shows that `syspatch -c`, the dry run of `pkg_add(1)`, and `fw_update -n` change no path, and that `dbupdate -n` creates the directory `/var/dbupdate` and a file in it (record of VT-007, row M-2).
 
 ### 6.7 WF-06 Release upgrade
@@ -759,10 +759,10 @@ The following facts of the baseline release shape the workflow.
 | A package is signed with a trust anchor that is not the key expected for its name. | The signer check | The package is installed, and the mismatch is reported and logged. `pkg_add(1)` accepts every package key of `/etc/signify` for every repository and name ([S-SRC-SIGNIFY], [S-SRC-PKG-PATH]). |
 | An older descriptor, or a descriptor of another series, is presented. | The acceptance rules | Rejected. No upgrade offer is created. |
 | No newer descriptor can be obtained. | The review date of the last descriptor | The Update Manager states that the maintenance status is not known. |
-| An update that changes key files is interrupted. | WF-04, WF-05 | A key file is complete, absent, or unreadable. In the last two cases the artifacts signed with that key are rejected until the repair has completed the update. |
+| An update that changes key files is interrupted. | WF-04, WF-05 | The design requires that a key file is complete, absent, or unreadable, so that in the last two cases the artifacts signed with that key are rejected. This is not established, and how the update is then completed is not decided (KOS-SEC-06, section 3.1). |
 | A private key is disclosed. | Outside the workflow | The response of KOS-SEC-06, section 9. `signify(1)` has no mechanism to revoke a key and no expiry of keys ([S-MAN-SIGNIFY]). |
 
-**Recovery guarantee.** A failed verification leaves the system unchanged for the artifact concerned. An interrupted change of the key files fails closed: a missing or unreadable key causes rejection, and the repair of the package operation completes the change. The workflow cannot recover from the disclosure of a private key by its own means. The public key stays a trust anchor on every system that does not install the update that removes it, and I10 does not hold for such a system.
+**Recovery guarantee.** A failed verification leaves the system unchanged for the artifact concerned. An interrupted change of the key files is required to fail closed: a missing or unreadable key causes rejection. This is not established. No run interrupted the replacement, VT-007 found files after a loss of power that were neither the old nor the new ones, and how the key files are put back on a system that refuses the packages of the project is not decided (KOS-SEC-06, section 3.1). The workflow cannot recover from the disclosure of a private key by its own means. The public key stays a trust anchor on every system that does not install the update that removes it, and I10 does not hold for such a system.
 
 **Verification methods.**
 
@@ -773,7 +773,7 @@ The following facts of the baseline release shape the workflow.
 | I1, I9 | T | An altered artifact of each class in a test mirror and a test repository |
 | I4, I5 | T, R | A descriptor signed with the package key, a descriptor of another series, a descriptor with a lower sequence number, and an altered descriptor. Property-based tests of the acceptance function. |
 | I6 | I, T | Inspection of the invocation table of the helper. A test that records the argument vector and the environment of every started tool. |
-| I7 | T | A package under an official name signed with a key of the project. VT-009 installed such a package with a test key, by name and as a dependency: `pkg_add(1)` accepted it without a message, and the installed packing list names its signer (rows S-4 and R-4) |
+| I7 | T | A package under an official name signed with a key of the project. VT-009 installed such a package with a test key, by name and as a dependency: `pkg_add(1)` accepted it without a message, and the installed packing list names its signer (rows S-4 and R-4). |
 | I8 | T | The list of key files before and after the upgrade rehearsal |
 | Handling of private keys | I | The records of the signing sessions (KOS-SEC-06, section 4.6) |
 
@@ -843,7 +843,7 @@ The following facts of the baseline release shape the workflow.
 | I8 | At most one operation other than OP-07 is in execution. The rules of an operation are evaluated against the state of the system in the same step that sets `busy`. | KOS-SEC-03, section 5.9 |
 | I9 | `administrators` is never empty. OP-30 and OP-31 are refused when their target is the last administrator. | FR-ACC-003 |
 | I10 | The response `ok` is sent only when the state read back equals the requested state. | NFR-REL-006 |
-| I11 | Every request that reaches the executor has exactly one log record, and no record contains a secret. | FR-SEC-008 |
+| I11 | Every request that reaches the executor has exactly one log record, and no record contains a secret. VT-012 showed that a single record at the end is lost when the helper ends during the request, and KOS-SEC-03, section 5.8, now requires a record at the acceptance and another with the result. The invariant and the transitions of the table do not state this yet. | FR-SEC-008 |
 | I12 | After `Violation`, no request of that connection is performed. | NFR-SEC-012 |
 | I13 | A pending request has at most three authentication attempts. After 5 consecutive failures of an account, authentication for that account is refused for 5 minutes. The account is not locked. | KOS-SEC-03, section 5.5 |
 | I14 | A pending request of a closed connection is never performed. An operation in execution reaches `Complete` when its connection closes. | KOS-SEC-03, section 5.9 |
@@ -851,7 +851,7 @@ The following facts of the baseline release shape the workflow.
 | L1 | Every request receives a response, or its connection is closed. | KOS-SEC-03, section 5.2 |
 | L2 | After a restart of the helper or of the system, no period is active and no request is pending. | KOS-SEC-03, section 5.9 |
 
-**Preconditions and postconditions.** The precondition of an execution is the guard of `Validate`. After `Complete` with `ok`, the state that the operation names has been read back from the system. After every other response, the response names the reason, and for `failed` and `failed-verification` it carries the state read back.
+**Preconditions and postconditions.** The precondition of an execution is the guard of `Validate`. After `Complete` with `ok`, the state that the operation names has been read back from the system. After every other response, the response names the reason, and for `failed` and `failed-verification` it carries the state read back. For OP-05 the state read back is the exit status of the tool: `ok` then says that the request was passed on, not that the computer slept (KOS-SEC-03, section 5.9).
 
 **Failure conditions.**
 
@@ -890,9 +890,9 @@ The following facts of the baseline release shape the workflow.
 **Model configuration and assumptions.** The minimum configuration has two administrators and one standard account, two connections, one change of the session, one operation of class A with a limit, one of class B, one of class C, the operations OP-05, OP-07, OP-30, and OP-31, both outcomes of every authentication, time abstracted to the events "limit elapsed", "period ended", and "refusal of authentication ended", one restart of the helper, and one `PowerLoss`.
 
 - A1. `getpeereid(3)` returns the user ID of the peer of a local socket ([S-MAN-GETPEEREID]).
-- A2. BSD Authentication accepts the password of the named account only ([S-MAN-BSDAUTH]). Its use from a daemon without a terminal is established by VT-012.
-- A3. The session record is written and removed as KOS-SEC-03, section 6.2, specifies. Established by VT-012.
-- A4. A request parser influences the executor only through typed messages. This rests on the separation of the processes and on `pledge(2)` ([S-MAN-PLEDGE]) and is observed by VT-012.
+- A2. BSD Authentication accepts the password of the named account only ([S-MAN-BSDAUTH]). VT-012 shows its use from a daemon without a terminal, for the password of the requester only (record of VT-012, row D-3).
+- A3. The session record is written and removed as KOS-SEC-03, section 6.2, specifies. VT-012 shows it (rows R-1 to R-6), with two limits: the setup program does not run when an account is signed in automatically, and after an abnormal end of `xenodm(1)` the record stays until the session is signed out (KOS-SEC-03, sections 6.2 and 6.3).
+- A4. A request parser influences the executor only through typed messages. This rests on the separation of the processes and on `pledge(2)` ([S-MAN-PLEDGE]). VT-012 shows for its prototype that the kernel ends a parser that opens a file, makes a socket, or forks (row D-5).
 
 ### 6.10 WF-09 Backup and restore
 
@@ -1071,7 +1071,7 @@ The mechanism rests on three documented properties of the baseline release. `ren
 **Model configuration and assumptions.** The minimum configuration has one file, two changes, recognized and custom content, a base tool with and without a checking mode, success and failure of the write, of the activation, of the read-back, and of the rollback, one start of the helper between two changes, and at most two `PowerLoss` transitions.
 
 - A1. `rename(2)` replaces a file so that an instance of the target exists at every time ([S-MAN-RENAME]).
-- A2. A file that was synchronized with `fsync(2)` and a completed `rename(2)` survive a loss of power on a filesystem with the default mount options ([S-MAN-RENAME], [S-MAN-MOUNT]). Observed by the fault-injection test of this workflow. No validation task covers it at present, and its addition is proposed.
+- A2. A file that was synchronized with `fsync(2)` and a completed `rename(2)` survive a loss of power on a filesystem with the default mount options ([S-MAN-RENAME], [S-MAN-MOUNT]). Observed by the fault-injection test of this workflow, first in VT-006 ([KOS-PMG-04](../project/backlog.md)).
 - A3. At a start of the system, the base system applies each managed configuration file.
 - A4. The executor and the display of Settings decide recognition with the same function (KOS-ARC-08, section 5.2).
 

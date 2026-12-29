@@ -10,7 +10,7 @@
 | Evidence class | Validation pending |
 | Decision gate | G2 |
 | Result of VT-015 | 2026-12-15, on OpenBSD 8.0 in a guest of the test rig (record of VT-015). Section 8, item 6: shown. Firefox ESR and the three candidate players mpv, VLC, and Parole play through `sndio(7)` with no sound server. |
-| Result of VT-010 | 2026-12-29, by computation from the package index of OpenBSD 8.0 for amd64 (record of VT-010, row C-2). Section 7, item 6: the 18 candidates of the five open functions add between 0.2 and 958.3 MiB of package files to the profile with the browser and the email client. The office suite decides most of it: about 100 MiB (`abiword` with `gnumeric`), about 275 MiB (`libreoffice`), and 958 MiB (`calligra`). `zathura` shows no PDF without one of its two plugin packages. `xfce4-screenshooter` is not held by the meta-package `xfce`; by section 6, rule 9, it is a name of the package set |
+| Result of VT-010 | 2026-12-28, by computation from the package index of OpenBSD 8.0 for amd64 (record of VT-010, row C-2). Section 7, item 6: the 18 candidates of the five open functions add between 0.2 and 958.3 MiB of package files to the profile with the browser and the email client. The office suite decides most of it: about 100 MiB (`abiword` with `gnumeric`), about 275 MiB (`libreoffice`), and 958 MiB (`calligra`). `zathura` shows no PDF without one of its two plugin packages. `xfce4-screenshooter` is not held by the meta-package `xfce`, so the package set names it (section 6, rule 9). |
 
 ## 1. Context
 

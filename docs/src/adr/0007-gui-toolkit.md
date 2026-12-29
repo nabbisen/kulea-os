@@ -161,7 +161,7 @@ The following requirements apply after the decision.
 10. The baseline conformance suite MUST repeat items 2 to 6 for every baseline release with one component (NFR-MNT-002).
 11. A graphical component MUST NOT contain `unsafe` code (NFR-SEC-015).
 
-VT-017 decides. Items 2, 3, and 4 are each necessary: a failure of one of them that configuration does not resolve leads to the validation of alternative F under section 6, item 5. VT-018 (accessibility stack) and VT-019 (Japanese localization stack) provide the services that items 2 and 3 use and are scheduled before or together with VT-017.
+VT-017 decides. Items 2, 3, and 4 are each necessary: a failure of one of them that configuration does not resolve leads to the validation of alternative F under section 6, item 5. VT-018 (accessibility stack) and VT-019 (Japanese localization stack) examine the services that items 2 and 3 use. VT-017 was carried out before them.
 
 ## 9. Supporting references
 

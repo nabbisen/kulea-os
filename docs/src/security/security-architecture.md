@@ -3,9 +3,9 @@
 | Field | Value |
 |---|---|
 | Document ID | KOS-SEC-02 |
-| Version | 1.0.2 |
+| Version | 1.0.3 |
 | Status | Approved by the project owner on 2026-12-08 |
-| Date | 2026-12-23 |
+| Date | 2026-12-29 |
 
 ## 1. Purpose
 
@@ -13,7 +13,7 @@ This document specifies the security architecture of kulea OS: the design requir
 
 The threats that the controls address are listed in [KOS-SEC-01](threat-model.md). The privilege model, the trust boundaries TB-1 to TB-8, and the Privileged Helper are specified in [KOS-SEC-03](privilege-trust.md). The supply chain is specified in [KOS-SEC-06](supply-chain.md).
 
-The document describes a specified design. No control described here has been implemented or tested. Where a control depends on behavior of the baseline release that has not been observed, the validation task that establishes it is named ([KOS-PMG-04](../project/backlog.md)).
+The document describes a specified design. No control described here has been implemented or tested. Where a control depends on behavior of the baseline release, the text names the validation task that establishes it ([KOS-PMG-04](../project/backlog.md)), and states the result where the task is complete.
 
 No control of this document, and no combination of them, makes the system secure in an absolute sense. Each control is stated with what it protects against, what it assumes, and what it does not cover. The residual risks that remain are stated in KOS-SEC-01, section 5.
 
@@ -23,7 +23,7 @@ The four design requirements below apply to every component and every default of
 
 ### 2.1 Least privilege
 
-1. Code of the project runs with root privilege only in the executor of the Privileged Helper, in the installation back end, in the two display manager programs that maintain the session record, and in the package and first-start scripts of the default configuration (NFR-SEC-005, [KOS-SEC-03](privilege-trust.md), section 8).
+1. Code of the project runs with root privilege only in the places that [KOS-SEC-03](privilege-trust.md), section 8, lists: the executor of the Privileged Helper, the installation back end and the site script, the scripts of the default configuration package and the commands of kulea packages, the programs that the display manager runs as root, and the hook scripts of the project (NFR-SEC-005).
 2. Input that crosses a trust boundary is parsed by a process without root privilege (KOS-SEC-03, section 5.1).
 3. Every program of the project that runs with privilege or in the background restricts itself with `pledge(2)` and `unveil(2)` before it reads its first input, and every graphical program of the project restricts its view of the filesystem (NFR-SEC-006).
 4. An account receives the administrator role only by an explicit decision. Operations are requested with the lowest class that their effect permits (KOS-SEC-03, section 4.1).
@@ -77,7 +77,7 @@ Each control is specified in the document named in the table. Section 3.2 states
 | SCN-14 | Rules for secrets | NFR-SEC-007, FR-INS-018, FR-NET-008 | Section 6 |
 | SCN-15 | Confinement shipped by packaged applications is preserved | FR-APP-004, FR-APP-005, NFR-SEC-010 | Section 5 |
 | SCN-16 | Platform protections preserved | NFR-SEC-010, NFR-CMP-001 | Section 4. [KOS-ARC-02](../architecture/openbsd-integration.md), section 6 |
-| SCN-17 | Audio and video recording disabled by default | NFR-PRV-003, FR-SEC-004 | KOS-ARC-07, section 2 |
+| SCN-17 | Audio and video recording disabled by default | NFR-PRV-003, FR-SEC-004 | [ADR-0016](../adr/0016-audio-and-capture-defaults.md), section 6 |
 | SCN-18 | Removable storage mounted without device files and set-user-ID execution | FR-FIL-003 | ADR-0031 |
 | SCN-19 | Timely updates | FR-UPD-001, FR-UPD-002, FR-UPD-016, NFR-SEC-014 | KOS-ARC-06, sections 4 and 8 |
 | SCN-20 | Confirmation of destructive and protection-reducing changes, Security overview | NFR-USA-003, FR-SEC-001, FR-SEC-007 | [KOS-ARC-01](../architecture/system.md), section 7 |
@@ -129,10 +129,10 @@ Each control is specified in the document named in the table. Section 3.2 states
 
 #### SCN-06 Scope of the kulea package repository
 
-- **Control:** The kulea package repository contains only packages that the project authors, with names that begin with `kulea-`. The helper requests such names only from that repository and all other names only from the OpenBSD repositories, and compares the signer recorded for each installed package with the signer expected for its name (KOS-ARC-06, sections 3.2 and 6.3).
-- **Protects against:** Replacement of an official package through an error in the publication of the kulea repository. Undetected installation, through the kulea OS tools, of a package whose signer does not match its name (T-11).
-- **Assumes:** The behavior of `pkg_add(1)` with two repositories, established by VT-009.
-- **Does not cover:** A holder of the kulea package key who also controls a repository or the network path. `pkg_add(1)` accepts a package signed with that key under any name, and the signer check reports the mismatch after installation and does not prevent it (T-39).
+- **Control:** The kulea package repository contains only packages that the project authors, with names that begin with `kulea-`. The helper requests such names with a package path of the OpenBSD repositories followed by that repository, and all other names from the OpenBSD repositories only, and compares the signer recorded for each installed package with the signer expected for its name (KOS-ARC-06, sections 3.2 and 6.3).
+- **Protects against:** An answer of the kulea repository to a request for an official name. Undetected installation, through the kulea OS tools, of a package whose signer does not match its name (T-11).
+- **Assumes:** The behavior of `pkg_add(1)` with two repositories that VT-009 observed (KOS-ARC-06, section 6.3).
+- **Does not cover:** A holder of the kulea package key who also controls a repository or the network path. `pkg_add(1)` accepts a package signed with that key under any name, and the signer check reports the mismatch after installation and does not prevent it (T-39). A package under an official name in the kulea repository that a kulea package requires in a higher version: `pkg_add(1)` replaces the installed official package without a message, and the signer check reports it afterwards (VT-009).
 
 #### SCN-07 Disk encryption preselected, swap encryption kept
 
@@ -145,8 +145,8 @@ Each control is specified in the document named in the table. Section 3.2 states
 
 - **Control:** The session locks after 10 minutes without input by default and before the computer suspends or hibernates. Unlocking requires the password of the session user.
 - **Protects against:** Use of an unattended session by a person at the keyboard (T-08, T-37).
-- **Assumes:** The lock takes effect on every suspend path, established by VT-013. The screen locker has no defect that lets input through.
-- **Does not cover:** The time before the idle period ends. A session whose user turned the idle lock off (DA-09). Access to memory or storage that does not pass through the keyboard and screen (T-23). The text consoles, which are separate sign-ins.
+- **Assumes:** `apmd(8)` runs, and the lock request receiver and the screen locker of the session act. VT-013 shows the lock before the suspend on the paths through `apmd(8)` in a guest of the test rig; the lid, the battery level, and the firmware of a computer are examined in hardware qualification (KOS-ARC-04, sections 5.1 and 5.2). The screen locker has no defect that lets input through.
+- **Does not cover:** The time before the idle period ends. A session whose user turned the idle lock off (DA-09). Access to memory or storage that does not pass through the keyboard and screen (T-23). The text consoles, which are separate sign-ins. A session whose lock request receiver does not act: it stays unlocked across the suspend (VT-013). A suspend by the power button, which the default configuration does not offer. A session started from an own `.xsession` file (KOS-ARC-04, section 10).
 
 #### SCN-09 Account separation
 
@@ -166,14 +166,14 @@ Each control is specified in the document named in the table. Section 3.2 states
 
 - **Control:** Graphical components reach root privilege only through the operations of the catalog. Each operation has a class that fixes who may request it and with which authentication (KOS-SEC-03, section 4).
 - **Protects against:** Use of privileged function by accounts other than the local session user. Arbitrary commands with root privilege on behalf of a session program (T-01). Privileged effects other than those the catalog specifies (T-09).
-- **Assumes:** The determination of the local session user is correct, established by VT-012. The helper is implemented as specified.
+- **Assumes:** The determination of the local session user is correct. VT-012 shows the mechanism on the baseline release, with the limits of KOS-SEC-03, section 6.3. The helper is implemented as specified.
 - **Does not cover:** Class A operations requested by any software in the session of the local session user: they need no authentication (T-01). Operations that an authenticated administrator requests in error. Requests by a process of the same account outside the console session (KOS-SEC-03, section 6.3).
 
 #### SCN-12 Privilege separation and self-restriction of project programs
 
 - **Control:** The helper parses client input in an unprivileged, pledged process and executes in a separate root process that is itself pledged and unveiled. Background and graphical components of the project restrict themselves (KOS-SEC-03, sections 5.1 and 5.6).
 - **Protects against:** Escalation to root through a memory or logic defect in the parsing of requests (T-02). Unlimited file access by a compromised component of the project.
-- **Assumes:** The kernel enforces `pledge(2)` and `unveil(2)` as documented. The promise and path sets recorded by VT-012 and VT-017 are the ones in the released programs.
+- **Assumes:** The kernel enforces `pledge(2)` and `unveil(2)` as documented. The promise and path sets recorded in the specification of each program are the ones in the released program (NFR-SEC-006). VT-012 and VT-017 recorded the sets of two prototypes.
 - **Does not cover:** Defects in the executor after validation. The tools that the executor starts: they run as root without the restrictions of the executor (section 4.2). Programs that the project did not write.
 
 #### SCN-13 Validation at the privilege boundary
@@ -220,21 +220,21 @@ Each control is specified in the document named in the table. Section 3.2 states
 
 #### SCN-19 Timely updates
 
-- **Control:** The system checks for updates once per day while a user is signed in and a network is available, notifies the administrator, installs base patches, packages, and firmware in one workflow, and states when maintenance of the installed release has ended. The project tests each base patch of OpenBSD within the period stated in KOS-OPS-05, section 3.
+- **Control:** The system checks for updates once per day while a user is signed in and a network is available, notifies the administrator, installs base patches, system databases, packages, and firmware in one workflow, and states when maintenance of the installed release has ended. The project tests each base patch of OpenBSD within the period stated in KOS-OPS-05, section 3.
 - **Protects against:** Continued exposure to defects for which a correction is published (T-05, T-25, T-28, T-29, T-45).
-- **Assumes:** An administrator installs the updates. OpenBSD publishes corrections: base patches for the two most recent releases, and updated packages for the most recent release on amd64 only ([S-OB-80-ERRATA], KOS-ARC-06, section 2.2).
+- **Assumes:** An administrator installs the updates. OpenBSD publishes corrections: base patches for the two most recent releases, and updated packages for the most recent release on amd64 and i386, and not on arm64 ([S-OB-80-ERRATA], KOS-ARC-06, section 2.2).
 - **Does not cover:** Defects that are not yet known or not yet corrected. Package updates on arm64, for which OpenBSD publishes no updated packages during a release (KOS-ARC-06, section 11). A system at the sign-in screen, which performs no check. Suppression of updates by a party that controls the network path, within the limits of T-40.
 
 #### SCN-20 Confirmation of destructive and protection-reducing changes, Security overview
 
-- **Control:** Each action of the list in KOS-ARC-01, section 7, requires a distinct confirmation that states its effect. The Security overview shows the state of disk encryption, updates, the firewall, remote login, and audio and video recording, read from the system when it is opened.
+- **Control:** Each action of the list in KOS-ARC-01, section 7, requires a distinct confirmation that states its effect. The Security overview shows the state of disk encryption, updates and the scheduled update check, the firewall, remote login, audio and video recording, automatic sign-in, and the idle screen lock of the signed-in user, read from the system when it is opened (FR-SEC-001).
 - **Protects against:** Loss of data or protection through an unintended action (T-42, T-46). Unnoticed deviation from the default state, when the user opens the overview (T-43).
 - **Assumes:** The user reads the confirmation.
 - **Does not cover:** A deliberate decision of an administrator. Changes that the overview does not show. Changes made with other tools between two openings of the overview.
 
 #### SCN-21 Record of privileged operations
 
-- **Control:** The helper records every request with time, account, operation, authorization, and result in the system log, without secrets (section 7).
+- **Control:** The helper records every request with time, account, operation, authorization, and result in the system log, without secrets: one record at its acceptance and one with its result (section 7).
 - **Protects against:** Unattributed administrative changes through the kulea OS tools. It supports the investigation of T-01, T-08, and T-09 and does not prevent them.
 - **Assumes:** The log has not been altered.
 - **Does not cover:** Changes made as root outside the helper, except the use of `doas(1)`, which the base system logs. Alteration of the log by root. Transfer of the log to another system, which the default configuration does not perform.
@@ -258,7 +258,7 @@ Each control is specified in the document named in the table. Section 3.2 states
 - **Control:** No component of the project collects usage data or creates an installation identifier, every connection that the default configuration opens without a user action is documented, and reports are created locally and reviewed by the user before they leave the computer (ADR-0027). A data reporting function of the default browser or of the default email client is turned off where the application provides a system-wide configuration file for it, and is documented otherwise (ADR-0027, section 6, rule 9).
 - **Protects against:** Disclosure of data about the user to the project or to third parties through the distribution layer (T-27).
 - **Assumes:** The connection list is complete, established by VT-026.
-- **Does not cover:** What the documented connections reveal to their destinations and to observers of the network: address, time, release, and the names of updated packages. The connections of applications other than the two named in the control. Identifiers that the base system, packages, and the hardware provide without an action of the project (ADR-0027, section 1). The network to which the computer is connected.
+- **Does not cover:** What the documented connections reveal to their destinations and to observers of the network: address, time, release, and, at every check, the names of the installed packages for which OpenBSD publishes updated packages (KOS-ARC-06, section 4.3). The connections of applications other than the two named in the control. Identifiers that the base system, packages, and the hardware provide without an action of the project (ADR-0027, section 1). The network to which the computer is connected.
 
 #### SCN-25 Encrypted backup and documented recovery
 
@@ -283,10 +283,10 @@ Each control is specified in the document named in the table. Section 3.2 states
 
 #### SCN-28 Specified workflows with defined failure outcomes
 
-- **Control:** Installation, disk passphrase change, package operations, updates, upgrades, trust anchor changes, privileged requests, backup, and configuration changes are specified as state machines with invariants and with a defined state after every interruption (WF-01 to WF-10). Configuration files are replaced atomically and restored when the new content cannot be applied.
+- **Control:** Installation, disk passphrase change, the start of the system, package operations, updates, upgrades, trust anchor changes, privileged requests, backup, and configuration changes are specified as state machines with invariants and with a defined state after every interruption (WF-01 to WF-10). Configuration files are replaced atomically and restored when the new content cannot be applied.
 - **Protects against:** A system that does not start, or that is left in an unknown state, after an interrupted operation (T-18, T-34).
-- **Assumes:** The tools of the base system behave under interruption as VT-006, VT-007, and VT-008 record.
-- **Does not cover:** Properties of the base system that the workflows cannot change: the filesystem has no journal, and package operations are not transactional (KOS-ARC-06, section 11). Hardware failure.
+- **Assumes:** The tools of the base system behave under interruption as the workflows assume. VT-007 shows that the package tools do not behave so after a loss of power while packages are replaced (KOS-ARC-06, section 10.5); VT-006 and VT-008 record the behavior for installation and upgrade.
+- **Does not cover:** Properties of the base system that the workflows cannot change: the filesystem has no journal, and package operations are not transactional (KOS-ARC-06, section 11). A loss of power while packages are replaced, or within a second after the tool has ended: the system can need a manual filesystem check to start, and neither a new run nor the repair restores the packages. What the product does then is not decided (KOS-ARC-06, section 10.5). Hardware failure.
 
 ## 4. OpenBSD mechanisms used and their limits
 
@@ -372,7 +372,7 @@ For the office suite, the document viewer, the media player, and the other appli
 
 ### 5.5 Components of the project
 
-The graphical components of the project restrict their own view of the filesystem with `unveil(2)`, and the non-graphical components also restrict their system calls with `pledge(2)` (NFR-SEC-006). VT-017 recorded the sets of a prototype with GTK 4, which ran under both calls ([KOS-ARC-03](../architecture/languages-toolchain.md), section 8). These restrictions limit the consequences of a defect in a component. They are not a boundary between the component and the rest of the session.
+The graphical components of the project restrict their own view of the filesystem with `unveil(2)`, and the non-graphical components also restrict their system calls with `pledge(2)` (NFR-SEC-006). VT-017 recorded the sets of a prototype with GTK 4, which ran under both calls ([KOS-ARC-03](../architecture/languages-toolchain.md), section 8). A program under `pledge(2)` is ended at the first character that is typed into a password field of the toolkit, unless it holds the promise `error`; what a graphical component that takes a password does is decided at gate G1 (KOS-ARC-04, section 10, limitation 16). These restrictions limit the consequences of a defect in a component. They are not a boundary between the component and the rest of the session.
 
 ### 5.6 What the design does not provide
 
@@ -409,7 +409,7 @@ The column "Only permitted destinations" is the list against which the acceptanc
 | Disk passphrase, current and new, at a change | Settings | Secret fields of the request for OP-36 to the helper, then to `bioctl -s -P` on standard input ([S-SRC-BIOCTL]). The sequence is established by VT-005. | None. |
 | Account password, to authorize a class B or class C operation | Authentication dialog of the requesting component | Authentication message to the helper, then to `auth_userokay(3)`, which overwrites the value before it returns ([S-MAN-BSDAUTH]). | None. |
 | Account password, at sign-in, at the screen locker, and at `doas(1)` | Programs of the base system and the packaged screen locker | Inside those programs and BSD Authentication. No kulea OS component takes part. | None. |
-| New password of an account (OP-13, OP-14) | Settings | Secret field of the request to the helper, then to `passwd(1)` on standard input. The method is established by VT-012 ([KOS-SEC-03](privilege-trust.md), section 4.5). | The password database, as a hash. |
+| New password of an account (OP-13, OP-14) | Settings | Secret field of the request to the helper, then to `passwd(1)` on standard input. VT-012 shows the method; `passwd(1)` ends with status 0 also when it changed nothing, so the result is the read-back ([KOS-SEC-03](privilege-trust.md), section 4.5). | The password database, as a hash. |
 | Current and new password of the own account | Settings | To `passwd(1)`, started as the session user, on standard input. | The password database, as a hash. |
 | Wi-Fi passphrase | Settings or Setup Assistant | The component derives the 256-bit key from the passphrase and the network name and discards the passphrase. The key travels as 64 hexadecimal digits in the request for OP-03 to the helper, which writes it to the interface configuration file. The graphical Installer configures no network and handles no network key (KOS-ARC-05, section 2.2). | The passphrase: none. The key: the file `/etc/hostname.<interface>`, owner root, group `wheel`, mode 0600, in clear text. While `netstart(8)` applies the file, the key is in the argument list of `ifconfig(8)`, as on every OpenBSD system. A wireless network that a user configures at the installer of the baseline release on the standard installer path is stored by that installer with the passphrase as typed ([S-SRC-INSTALL-SUB]), and the site script sets the mode of that file to 0600 (KOS-ARC-05, section 3.5). |
 | Backup repository passphrase | Backup | To the backup engine through its password command interface, over a pipe (ADR-0029). | None. The repository holds its master key in a file protected by a key derived from the passphrase ([S-RESTIC-DESIGN]). The passphrase is asked for at every run. |
@@ -420,7 +420,7 @@ The column "Only permitted destinations" is the list against which the acceptanc
 
 The following exposures are properties of the specified design. They are published with the limitations of each release (FR-DOC-004).
 
-1. **Observation in the session.** A password typed into a dialog of an X11 session can be observed by any other program connected to the same display (section 4.3, T-03).
+1. **Observation in the session.** A password typed into a dialog of an X11 session can be observed by any other program connected to the same display (section 4.3, T-03). With GTK 4.22.5, a program of the session obtains the content of a hidden password field through the accessibility interface, and so does a program that starts while the password still stands in the field (KOS-ARC-04, section 10, limitation 15).
 2. **Wi-Fi keys at rest.** Wireless keys are stored in clear text in a file that root can read. Disk encryption protects the file on a powered-off computer. A person who obtains root privilege reads all stored keys (T-19).
 3. **Wi-Fi keys in the process table.** While the network start script applies an interface configuration, the key is visible in the argument list of `ifconfig(8)` to every local account for the duration of that command ([S-SRC-NETSTART], [S-SRC-KERN-SYSCTL]). This is the behavior of the baseline release and is not changed.
 4. **Disk passphrase during installation.** The passphrase exists as plain text in the memory-backed response file until the installation environment is shut down. A person with access to the running installation environment reads it.
@@ -435,7 +435,7 @@ Components of the project write their records through `syslog(3)` and create no 
 
 | Record | Written by | Location | Readable by | Content |
 |---|---|---|---|---|
-| Privileged operations | Executor of the Privileged Helper, facility `authpriv` | `/var/log/secure` ([S-SRC-SYSLOG-CONF]) | Root | One record for each request: operation, account, class, authorization, result, and the parameters listed in [KOS-SEC-03](privilege-trust.md), section 4.3. |
+| Privileged operations | Executor of the Privileged Helper, facility `authpriv` | `/var/log/secure` ([S-SRC-SYSLOG-CONF]) | Root | Two records for each request, one at its acceptance and one with its result, each with a sequence number: operation, account, class, authorization, result, and the parameters listed in [KOS-SEC-03](privilege-trust.md), section 4.3. |
 | Use of `doas(1)` | `doas(1)` of the base system, facility `authpriv` ([S-SRC-DOAS]) | `/var/log/secure` | Root | Account, command, and result, as the base system writes them. |
 | Authentication messages of the base system | Programs of the base system, facility `auth` | `/var/log/authlog` ([S-SRC-SYSLOG-CONF]) | Root and the group `wheel` | As the base system writes them. |
 | Update history | Executor of the Privileged Helper | State directory of the helper ([KOS-ARC-06](../architecture/packages-updates.md), section 10.3) | Every local account | Time, operation, authorizing account, items with versions, and result. |

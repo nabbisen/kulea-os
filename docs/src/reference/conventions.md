@@ -3,9 +3,9 @@
 | Field | Value |
 |---|---|
 | Document ID | KOS-REF-03 |
-| Version | 1.0.2 |
+| Version | 1.0.3 |
 | Status | Approved by the project owner on 2026-12-08 |
-| Date | 2026-12-19 |
+| Date | 2026-12-29 |
 
 ## 1. Purpose
 
@@ -35,7 +35,7 @@ Documents use a three-part version, `MAJOR.MINOR.PATCH`.
 
 - `0.y.z` identifies a proposed baseline that the project owner has not yet approved.
 - `1.0.0` identifies the first approved baseline of a document.
-- A change to a requirement statement, a decision, or a specified interface increments MINOR. An editorial correction increments PATCH. The project owner decides MAJOR increments.
+- A change to a requirement statement, a decision, or a specified interface increments MINOR. Every other change increments PATCH: an editorial correction, the result of a validation task, and a rule or a section that is added to a design description without changing a requirement, a decision, or a specified interface. The project owner decides MAJOR increments.
 
 The version of a document is not the version of the project. The project has one version, which identifies a published state of the documents, of the validation records and, later, of the software. `ROADMAP.md` at the top of the repository defines it, together with [ADR-0026](../adr/0026-versioning-and-release-identification.md) for releases. `CHANGELOG.md` lists the versions of the project with the documents that each changed.
 
@@ -140,6 +140,7 @@ The vocabulary that may be used to report the result of each method is fixed in 
 3. A claim that depends on a software release names the release.
 4. Primary sources are preferred: official documentation, release notes, manual pages, source code, and package metadata of the project concerned.
 5. A claim for which no source has been verified is not stated as a fact. It is recorded as a validation task.
+6. A fact that a validation task observed on the baseline release is cited as "record of VT-NNN", with the section or the row of the record where one applies. The records are in the directory `validation/` of the repository. Such a sentence names the task, is written in the past tense, and states what was observed in the runs of the record, not what holds in general.
 
 ## 8. Editorial policy
 
@@ -185,7 +186,7 @@ Documents are cited by identifier and section number, for example "KOS-ARC-06, s
 
 1. A change to an Approved document is proposed through the project's RFC process or, for an architectural decision, through a new ADR that supersedes the earlier one.
 2. A change that affects scope, a major requirement, compatibility, a security boundary, or release timing requires project-owner approval.
-3. Each change updates the document version and the change history kept in the project's release records.
+3. Each change updates the document version and the change history in `CHANGELOG.md` (section 2.2).
 
 ## 12. Consistency checks and generated files
 

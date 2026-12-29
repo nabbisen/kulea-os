@@ -10,6 +10,7 @@
 | Evidence class | Validation pending |
 | Decision gate | G1 |
 | Result of VT-015 | 2026-12-15, on OpenBSD 8.0 in a guest of the test rig (record of VT-015). Section 8, item 1: shown for the browser and for three candidate players, with no sound server. Item 2: volume and mute from the panel are shown; the mixer presents no device control; playback reaches the USB audio device, and the selection of another device was not exercised. Item 3: the volume keys change the level with the USB audio device; the mute key had no effect, which is not determined; the internal device is not observable in the rig. Item 6: with recording off the browser receives silence and no error (fact 6); capture with recording on, and the camera, are not observable in the rig. No result contradicts a fact of section 1. |
+| Result of VT-039 | 2026-12-09 (record of VT-039, section 6.4). Section 8, item 5: recorded. The video device nodes of OpenBSD 8.0 belong to root with the mode 600, and a console session receives no additional group; section 6, rule 6, states what follows. Fact 10 on the sound servers in the packages was corrected with version 0.3.0. |
 
 ## 1. Context
 
@@ -95,7 +96,7 @@ Doing nothing corresponds to alternative E.
 | DP-3 Fewer parts | No sound server is added to the session. |
 | DP-5 Safe defaults, explicit changes | Recording is off after installation. Turning it on is a confirmed action with the password of an administrator. |
 | DP-7 Transparent configuration | The state is held in the system controls and in `/etc/sysctl.conf`, where the tools of OpenBSD read and change it. |
-| DP-10 Evidence before claims | Device selection in the mixer and camera operation in the browser are not described as supported before VT-015. |
+| DP-10 Evidence before claims | Device selection in the mixer is not described as supported: the mixer presents no device control (VT-015). Camera operation in the browser is not described as supported before it is observed on a computer. |
 | DP-12 Privacy by default | A newly installed system records neither sound nor video. |
 
 ## 5. Maintenance implications

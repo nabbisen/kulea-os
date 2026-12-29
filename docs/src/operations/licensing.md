@@ -3,9 +3,9 @@
 | Field | Value |
 |---|---|
 | Document ID | KOS-OPS-06 |
-| Version | 1.0.1 |
+| Version | 1.0.2 |
 | Status | Approved by the project owner on 2026-12-08 |
-| Date | 2026-12-16 |
+| Date | 2026-12-29 |
 
 ## 1. Purpose
 
@@ -168,7 +168,7 @@ OpenBSD states that all of its parts have copyright terms that permit free redis
 
 4. Every official package records the path of its port in its packing list ([S-SRC-PKG-ADD]). The license statement of a port is the comment that precedes its distribution permission in the ports tree, which the ports manual asks port authors to write ([S-MAN-PORTS7]). It is a summary by the port maintainer. The inventory names it as such, and the license texts inside the package and its source remain the authoritative terms.
 5. Each distinct license statement is assigned once to a license class: permissive, copyleft with a source obligation, font license, or individually reviewed. The assignment table is kept with the Media builder. A statement that is not in the table stops the release build until it is reviewed.
-6. An automated comparison of the image contents and the inventory runs in the release build. A file on the image without an entry, or an entry without a file, fails the build. This comparison is the verification of NFR-LIC-002.
+6. An automated comparison of the inventory, which is generated from the image, with the inputs of the assembly runs in the assembly of the image (KOS-OPS-01, section 6.6, check 8). A file on the image without an entry, or an entry without a file, stops the assembly. This comparison is the verification of NFR-LIC-002.
 7. The inventory is published with the release as part of the release records.
 
 ### 5.3 Notices

@@ -3,15 +3,15 @@
 | Field | Value |
 |---|---|
 | Document ID | KOS-PMG-01 |
-| Version | 1.0.1 |
+| Version | 1.0.2 |
 | Status | Approved by the project owner on 2026-12-08 |
-| Date | 2026-12-15 |
+| Date | 2026-12-29 |
 
 ## 1. Purpose
 
-This document proposes the order of work from the documentation baseline to the first general release and into maintenance. It defines the phases, the evidence that ends each phase, and the milestones. The items of work are listed in [KOS-PMG-04](backlog.md). The decisions that each gate requires are listed in [KOS-PMG-02](decisions.md), section 5.
+This document sets the order of work from the documentation baseline to the first general release and into maintenance. It defines the phases, the evidence that ends each phase, and the milestones. The items of work are listed in [KOS-PMG-04](backlog.md). The decisions that each gate requires are listed in [KOS-PMG-02](decisions.md), section 5.
 
-The roadmap is a proposal. The project owner decides the roadmap, the milestones, the content of each release, and the timing of major versions (RC-2).
+The project owner decides the roadmap, the milestones, the content of each release, and the timing of major versions (RC-2), and approved this document with the documentation baseline. The schedule and the position of the project are kept in `ROADMAP.md` at the top of the repository.
 
 ## 2. Planning rules
 
@@ -65,6 +65,8 @@ The roadmap is a proposal. The project owner decides the roadmap, the milestones
 | VT-013 | ConsoleKit2 and polkit are added for session power actions. | Larger default package set. Entries in the threat model. |
 | VT-018 | The screen reader requirement AX-006 is not met in the first general release and the conformance statement records it. | Stated limitation. |
 | VT-019 | Japanese is offered later than the first general release, or with a stated limitation. | Decision of the project owner under LN-009. |
+
+VT-012, VT-017, and VT-013 are complete. VT-012 and VT-017 did not give the negative result of the table; the headers of ADR-0008 and ADR-0007 record what they showed and what they did not. VT-013 examined the session with and without ConsoleKit2 and polkit; the choice between the two is made at gate G1 (header of ADR-0009).
 
 **Not part of this phase.** Product code, packages intended for users, release infrastructure.
 

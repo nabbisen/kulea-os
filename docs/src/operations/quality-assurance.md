@@ -3,15 +3,15 @@
 | Field | Value |
 |---|---|
 | Document ID | KOS-OPS-04 |
-| Version | 1.0.1 |
+| Version | 1.0.2 |
 | Status | Approved by the project owner on 2026-12-08 |
-| Date | 2026-12-26 |
+| Date | 2026-12-29 |
 
 ## 1. Purpose
 
 This document defines how the project keeps the quality of kulea OS measurable: the quality objectives, the process from specification to test, the reviews, the handling of defects and their effect on a release, the performance indicators and how each is measured, the usability walkthroughs, the accessibility evaluation, the localization checks, and the release candidate cycle.
 
-The document specifies activities and their records. It reports no result. No kulea OS component exists and no measurement, walkthrough, or evaluation has been performed at the date of this document.
+The document specifies activities and their records. No kulea OS component exists, and no measurement of an indicator, walkthrough, or evaluation of the product has been performed. Section 6.3 states one figure that VT-007 measured for tools of the baseline release in the test rig.
 
 The methods of verification and the test classes are defined in [KOS-SEC-05](../security/verification-testing.md). The acceptance items are defined in [KOS-REQ-05](../requirements/acceptance.md). The criteria for a release are defined in [KOS-PMG-05](../project/release-readiness.md). This document does not repeat them.
 
@@ -224,7 +224,7 @@ Rules:
 1. **Text freeze.** From the text freeze, which precedes the first release candidate, a change of a source message requires the approval of the architecture role, because it removes the review state of every translation of that message.
 2. **Languages at the candidate.** A language that fails the completeness or the review check when a candidate is built is not part of that candidate. The release notes state the languages that the release offers and the languages in which the user guide is provided (LN-011).
 3. **Messages of the base system.** Messages of the tools of the baseline release are in English. The checks apply to the messages of kulea OS components, which present their own translated text and keep the original message in the detailed log ([KOS-REQ-04](../requirements/accessibility-localization.md), section 6).
-4. **Machine comparison and captures.** The checks of this section read the texts and the layout from the widget tree or through the accessibility interface and compare them by machine, at the level that [KOS-SEC-05](../security/verification-testing.md), section 2.3, assigns to the property and in every offered language. The result of the comparison is the evidence. Captures of the screen are taken only for the worst case that KOS-SEC-05, section 2.5, defines, which is the largest text size, the language with the longest labels, and the narrowest window, and only where a person has to judge the result.
+4. **Machine comparison and captures.** The checks of this section read the texts and the layout from the widget tree or through the accessibility interface and compare them by machine, at the level that [KOS-SEC-05](../security/verification-testing.md), section 2.3, assigns to the property and in every offered language. The result of the comparison is the evidence. Captures of the screen are taken only for the worst case that KOS-SEC-05, section 2.5, defines, which is the largest text size, the language with the longest labels, and the narrowest window, and only where a person has to judge the result. A check through the accessibility interface does not establish that a window is drawn; a run that states that a screen can be used includes the check of its picture (KOS-SEC-05, section 2.4).
 
 ## 10. Release candidate cycle
 

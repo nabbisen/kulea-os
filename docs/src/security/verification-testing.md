@@ -3,15 +3,15 @@
 | Field | Value |
 |---|---|
 | Document ID | KOS-SEC-05 |
-| Version | 1.0.5 |
+| Version | 1.0.6 |
 | Status | Approved by the project owner on 2026-12-08 |
-| Date | 2026-12-28 |
+| Date | 2026-12-29 |
 
 ## 1. Purpose
 
 This document specifies how kulea OS components and releases are verified by testing, inspection, and demonstration: the levels and environments, the classes of tests, the verification that each component requires, the conformance suites, the fault-injection method, the adequacy criteria, the classification of defects, and the records.
 
-It is one of four documents that share this subject, and it refers to the others instead of repeating them.
+It is one of six documents that share this subject, and it refers to the others instead of repeating them.
 
 | Subject | Document |
 |---|---|
@@ -21,7 +21,7 @@ It is one of four documents that share this subject, and it refers to the others
 | Reviews, severity of defects, release candidate cycle | [KOS-OPS-04](../operations/quality-assurance.md) |
 | Hardware qualification | [KOS-OPS-03](../operations/hardware-qualification.md) |
 
-**Status of the content.** No test, no suite, no harness, and no test rig described here exists. Nothing was executed on OpenBSD. The document states what the verification of a release requires. Where the means of a test depend on a result that does not exist yet, the document names the validation task that establishes it.
+**Status of the content.** No test and no suite of the product exists, because no component exists. The test rig exists (VT-032), and validation tasks have run parts of what this document specifies on OpenBSD 8.0; the sections name their records. The document states what the verification of a release requires. Where the means of a test depend on a result that does not exist yet, the document names the validation task that establishes it.
 
 ## 2. Verification levels and environments
 
@@ -51,7 +51,7 @@ The four lanes, their hosts, and their jobs are defined in KOS-OPS-02, section 2
 | QEMU guests of the VM graphical lane | Installation images and packages as built, unmodified | Installation tests, the automated acceptance suite, level 3 tests, accessibility tree tests, conformance suites on an installed system, fault injection, the upgrade rehearsal | E-VM, E-NET, E-OBSD |
 | Reference machines of the hardware lane | The release candidate on hardware | Hardware qualification, demonstrations, the acceptance items that name hardware, performance indicators | E-REF, E-NET |
 
-1. Graphical tests do not run in `vmd(8)` guests, which have a serial console and no display ([S-MAN-VMD], [S-OB-FAQ-VMM]). The configuration of the QEMU guests is the virtual reference machine of KOS-OPS-03, section 3.1, and the host of the rig is selected by VT-032.
+1. Graphical tests do not run in `vmd(8)` guests, which have a serial console and no display ([S-MAN-VMD], [S-OB-FAQ-VMM]). The configuration of the QEMU guests is the virtual reference machine of KOS-OPS-03, section 3.1, and the host of the rig is Linux with KVM, on which VT-032 did all of its work; it examined no other (KOS-OPS-02, section 2.4).
 2. The software in a guest is the artifact under test without modification (KOS-OPS-02, section 2.4). A test that replaces a part of a component, for example a tool by a stub, runs in the OpenBSD native lane on a test build and is not a test of the release artifacts.
 3. A result is valid for the source revision, the baseline release, and the environment in which it was produced. It is not transferred to another environment.
 
@@ -72,7 +72,7 @@ Rules:
 3. **Level 3 is narrow.** Level 3 covers what the two lower levels cannot hold. A check that level 2 can perform is moved there.
 4. **A defect found at level 3 becomes an automated check.** When a defect was found only at level 3, the correction adds a check at the lowest level that can detect the defect.
 5. **Separation in the code.** The state and the decisions of a graphical program reside in the core library or in a module without toolkit types ([KOS-ARC-03](../architecture/languages-toolchain.md), section 9), so that level 1 needs no toolkit.
-6. **Status of level 2.** VT-017 examined the means for the toolkit that ADR-0007 recommends, on the baseline release. The program runs on the X server without a screen of the base system (`Xvfb`), and a module that is compiled only for tests reads the widget tree and the render nodes. In this way the role of a control, text that is cut off, overlap, controls beyond the window, the size of a target, and the contrast of a text or a control against the window are read. The name that a program gives a control, and the contrast against a neighboring control, are not read in this way. The names are read through the accessibility interface, which works on that display without a desktop when the test starts the buses (record of VT-017, sections 4.6 and 4.10). Level 2 is established for these properties, for one program in a guest. VT-032 records its operation in the pipeline; until then its checks run in a guest.
+6. **Status of level 2.** VT-017 examined the means for the toolkit that ADR-0007 recommends, on the baseline release. The program runs on the X server without a screen of the base system (`Xvfb`), and a module that is compiled only for tests reads the widget tree and the render nodes. In this way the role of a control, text that is cut off, overlap, controls beyond the window, the size of a target, and the contrast of a text or a control against the window are read. The name that a program gives a control, and the contrast against a neighboring control, are not read in this way. The names are read through the accessibility interface, which works on that display without a desktop when the test starts the buses (record of VT-017, sections 4.6 and 4.10). Level 2 is established for these properties, for one program in a guest. Its operation in a lane of the pipeline is recorded when the lanes are set up (BL-020); until then its checks run in a guest.
 
 ### 2.4 Rules for a run of a graphical test
 
@@ -151,7 +151,7 @@ Rules:
 
 1. A case that lacks a field that a rule needs fails the review of the suite.
 2. The parts are subsets. The complete automated suite runs once a day and for every release candidate (KOS-OPS-02, section 3.3; KOS-OPS-04, section 10.2), and no part replaces it.
-3. The limit of the part for every commit is a value of this specification. It is reviewed when VT-032 has measured the duration of the cases on the rig.
+3. The limit of the part for every commit is a value of this specification. It is reviewed when the duration of the cases has been measured on the rig. VT-032 measured none, because the suite does not exist yet.
 
 ## 4. Required verification per component
 
@@ -189,15 +189,15 @@ A conformance suite compares an installed system or a set of artifacts with a st
 | Suite | Requirement | Compares | With | Environment | First run |
 |---|---|---|---|---|---|
 | Baseline conformance suite | NFR-MNT-002 | The behavior of the baseline release | Each platform constraint of [KOS-FND-04](../foundation/principles.md), section 3, and each upstream interface of [KOS-ARC-02](../architecture/openbsd-integration.md), section 7 | OpenBSD native, QEMU guests | VT-039 for the constraints, VT-031 for the toolchain |
-| Base conformance test | NFR-CMP-001 | Every file that the official file sets install, on an installed kulea OS system | The content of the sets, with the exceptions of the requirement | QEMU guests | VT-027 |
-| Package conformance test | NFR-CMP-004 | The names and packing lists of all kulea packages. The signer of every installed package. | The package index of the baseline release. The package key expected for the name of the package. | OpenBSD native at every build. QEMU guests. | VT-009 |
-| Protection inventory test | NFR-SEC-010 | The protections that the requirement lists, on an installed kulea OS system | The same values on a reference installation of the baseline release (E-OBSD) | QEMU guests | VT-027 |
+| Base conformance test | NFR-CMP-001 | Every file that the official file sets install, and every object that no file set holds, on an installed kulea OS system | The content of the sets, with the exceptions of the requirement | QEMU guests | VT-027 and VT-044, on a standard installation of OpenBSD 8.0 |
+| Package conformance test | NFR-CMP-004 | The names and packing lists of all kulea packages. The signer of every installed package. | The names in the package index of the baseline release, and the paths in the database of the official package `pkglocatedb` (KOS-ARC-06, section 6.4). The package key expected for the name of the package. | OpenBSD native at every build. QEMU guests. | VT-009 (rows R-7 and R-8) |
+| Protection inventory test | NFR-SEC-010 | The protections that the requirement lists, on an installed kulea OS system | The same values on a reference installation of the baseline release (E-OBSD) | QEMU guests | Not run. VT-027 examined the base conformance test only |
 | Socket inventory conformance suite | NFR-SEC-001 | The sockets on which a process of the installed system accepts connections or datagrams, and the result of a scan from a second host | The inventory of [KOS-ARC-07](../architecture/network-services.md), section 3 | QEMU guests with the test network | VT-026 |
 
 ### 5.1 Content
 
 1. **Baseline conformance suite.** One test for each platform constraint and one for each upstream interface. An upstream interface test executes the tool of the baseline release and compares the form of its output, its exit status, or its file format with what the kulea OS component expects, which includes the output formats that the helper interprets (KOS-ARC-06, section 10.4). The suite contains the toolchain checks: the compiler version, the settings that the ports cargo module applies, and the other constraints of KOS-ARC-03, section 3.4. It contains the binding conformance tests of the platform library, which compare each declaration of an OpenBSD interface that the library uses with the headers of the release. It also observes the assumptions of the workflow specifications that concern documented behavior of the baseline release (KOS-SEC-04, section 9).
-2. **Base conformance test.** The files that the baseline release changes by its own mechanisms after installation are excluded by the requirement. The list of these files, and the means of the comparison, are established by VT-027. Every other difference is an entry of the deviation register or a failure.
+2. **Base conformance test.** The files that the baseline release changes by its own mechanisms after installation are excluded by the requirement. VT-027 established the list of these files and the means of the comparison, and VT-044 the judgment of the objects that no file set holds (KOS-ARC-02, section 3.2). Every other difference is an entry of the deviation register or a failure.
 3. **Package conformance test.** At every build, the test fails when a kulea package has the name of an official package or installs a file at a path that an official package installs. On an installed system, it fails when a package whose name does not begin with `kulea-` carries a signer other than the package key of OpenBSD for the release, and when `pkg_check(8)` reports an error ([S-MAN-PKG-CHECK]).
 4. **Protection inventory test.** The test reads each protection of NFR-SEC-010 on both systems and fails on a value that is weaker on the kulea OS system. The reference installation uses the same disk layout choice, so that mount options are comparable. For kernel relinking the test also requires that the relinking of the last start succeeded on the kulea OS system, on the standard variant and on the minimum resources variant of the virtual reference machine. Two systems on which the relinking fails would otherwise compare as equal: on a disk whose `/usr` filesystem cannot hold the kernel objects, the relinking of the baseline release fails at the installation and at every start, and the display shows only the word `failed` (record of VT-032).
 5. **Socket inventory conformance suite.** The suite lists the listening sockets of the default configuration after installation, after first start, and after every setting of Settings that the inventory names, and it scans the guest from a second host of the test network. It includes the ruleset test: the behavior of the default packet filter ruleset that ADR-0015 specifies, observed from the second host.
@@ -244,7 +244,7 @@ VT-032 established the procedure that ends a guest at a chosen step and starts i
 | Workflow | Steps with injection points | Recovery procedure | Consistency check | First run |
 |---|---|---|---|---|
 | WF-01 Installation | Every state from the summary to the release of the disk, and the phases of the installation script | A new installation from the media | Before the confirmation, the image of every disk is unchanged. Afterward, the new installation completes and passes its read-back. A disk that was not selected is unchanged in every run. | VT-006, BL-057 |
-| WF-02 Disk passphrase change | The change of the passphrase | A start with the previous or with the new passphrase | The volume opens with exactly one of the two, and the system starts. | VT-005, with the extension that KOS-SEC-04, section 6.3, proposes |
+| WF-02 Disk passphrase change | The change of the passphrase | A start with the previous or with the new passphrase | The volume opens with exactly one of the two, and the system starts. | VT-005 |
 | WF-03 Boot and recovery | Every stage of a start, including the first start after installation and after an upgrade | A restart | The system reaches the sign-in screen, and the work scheduled for the first start is complete. | VT-006 |
 | WF-04 Package installation and removal | The journal records, the run of the tool, the signer check | The repair that the software view offers | The consistency check of [KOS-ARC-06](../architecture/packages-updates.md), section 10.2 | VT-007, second part: the run does not pass for an installation. After a loss of power during one, the repair and a new run did not complete the installation, and files stayed that were neither the old nor the new ones and that the check does not see (rows XK-6 and XR-2). After one during a removal a new run completed it, with two generated files that differ (row XK-7). The points at a quarter, a half, and three quarters of a step were not run, and no test home directory was in place |
 | WF-05 Routine update | Every step from base patches to firmware | The repair and a new run | The same check. Every approved item is installed after the new run. | VT-007, second part: the run does not pass for the package steps and the firmware step. It passes where the tool had replaced nothing yet, and after `sync(8)` (rows XK-1 to XK-9, XF-1 to XF-3, XR-3). The rows of VT-007 on a loss of power during `syspatch(8)` are run; their results are withheld for now ([KOS-OPS-05](../operations/maintenance-support.md), section 5.6). The same limits as for WF-04 |
@@ -252,7 +252,7 @@ VT-032 established the procedure that ends a guest at a chosen step and starts i
 | WF-07 Trust anchor management | The package operation that replaces the key files, within the runs of WF-05 and WF-06 | The recovery of that workflow | The key files are those of KOS-SEC-06, section 3.1, for the series, and an altered artifact is rejected. | VT-009, with test keys: the package operations replace unchanged key files as specified, and an altered, an unsigned, and a wrongly signed package are rejected (rows S-2, T-1, T-2). A changed key file of the previous series stays trusted, and the removal of the package removes the keys (rows T-2, T-3). No run interrupted the replacement, and the recovery is not designed yet (KOS-SEC-06, section 3.1) |
 | WF-08 Privileged operation request | An authentication in progress, and one operation of each class in execution | A restart | No authorization period is active, no pending request was performed, and the next class B request requires authentication. | VT-012, for a restart while a request waits for its password and for a restart during an active period. Not yet run: a restart while a password is checked, and during an operation in execution (record of VT-012, section 9) |
 | WF-09 Backup and restore | Every stage of a run, by removal of the storage and by loss of power | Removal of stale locks and a new run | The earlier completed backup restores completely and equals the reference data set. The interrupted run is not presented as complete. | VT-040 |
-| WF-10 Configuration change | Every step of the write sequence of [KOS-ARC-08](../architecture/configuration.md), section 4.2, for every file of its section 4.1 | A restart | The file holds the complete previous or the complete new content, the system applies it, and no temporary file remains after the helper has started. | No validation task at present. Its addition is proposed. |
+| WF-10 Configuration change | Every step of the write sequence of [KOS-ARC-08](../architecture/configuration.md), section 4.2, for every file of its section 4.1 | A restart | The file holds the complete previous or the complete new content, the system applies it, and no temporary file remains after the helper has started. | VT-006 |
 
 ### 6.5 Limits
 
@@ -281,7 +281,7 @@ The criteria state when the tests of a component are sufficient for its assuranc
 Rules:
 
 1. **Tests that restate the implementation are not counted.** A test whose expected value was computed by the code under test, or copied from its output without a source in the specification, counts toward no criterion.
-2. **Mutation testing measures the tests.** The documentation of the mutation tool states that coverage measurements "really tell you what code is _reached_ by a test, and not whether the test really _checks_ anything" ([S-CARGO-MUTANTS]). The tool has no port, and its operation on OpenBSD was not examined. The lane in which it runs is fixed with the pilot of VT-030, whose scope is proposed to include it.
+2. **Mutation testing measures the tests.** The documentation of the mutation tool states that coverage measurements "really tell you what code is _reached_ by a test, and not whether the test really _checks_ anything" ([S-CARGO-MUTANTS]). The tool has no port, and its operation on OpenBSD was not examined. The lane in which it runs is fixed with the pilot of VT-030, which evaluates such a tool.
 3. **Line coverage is a diagnostic.** Coverage is measured in the Linux verification lane for the platform-independent crates, because coverage instrumentation with the packaged compiler was not examined. A function of a parser, a validator, or a workflow that no test executes is a finding. No release criterion names a percentage.
 4. **Adequacy is reviewed.** The adequacy review of a release candidate examines the tables of this section and the reviews of surviving mutants (KOS-OPS-04, section 4).
 

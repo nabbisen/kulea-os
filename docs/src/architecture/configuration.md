@@ -3,9 +3,9 @@
 | Field | Value |
 |---|---|
 | Document ID | KOS-ARC-08 |
-| Version | 1.0.2 |
+| Version | 1.0.3 |
 | Status | Approved by the project owner on 2026-12-08 |
-| Date | 2026-12-23 |
+| Date | 2026-12-29 |
 
 ## 1. Purpose
 
@@ -225,7 +225,7 @@ The record of delivered defaults is the file `/var/db/kulea/defaults/applied`. I
 | DEV-05 trust anchors in `/etc/signify` | The site set at installation. Sample files of the package of KC-12 afterward ([KOS-SEC-06](../security/supply-chain.md), section 3). | Not handled by the script | Not handled by the script. The package tools add the keys of the following series and remove unchanged keys that the package no longer contains. |
 | DEV-06 hook scripts in `/etc/apm` | Sample files of the package of the Session Agent (KOS-ARC-04, section 5.2) | Not handled by the script. `check` reports an existing hook of another origin. | Not handled by the script |
 | DEV-07 scripts in `/etc/hotplug` | As [ADR-0031](../adr/0031-removable-media-handling.md) selects: sample files of the official package of the automounter, or sample files of a kulea package | Not handled by the script | Not handled by the script |
-| DEV-08 root password | The response file of the graphical installation path. The apply script on the standard installer path, under the condition of KOS-ARC-05, section 3.5, step 5. | Disabled when an administrator account exists | Never changed |
+| DEV-08 root password | The response file of the graphical installation path. The apply script on the standard installer path, under the condition of KOS-ARC-05, section 3.5, step 6. | Disabled when an administrator account exists | Never changed |
 | DEV-09 `/etc/sysmerge.ignore` | Written by the apply script | Created with the line `/etc/pf.conf` when the file is absent. An existing file is left, and `check` reports the missing line. | Never changed |
 | Interface files `/etc/hostname.<interface>` | Written by the apply script (KOS-ARC-07, section 4.2) | Created with automatic configuration for each Ethernet and wireless interface that is present and has no file. The step is repeated once at the first start of the installed system for interfaces that the installing kernel did not attach. | Never changed |
 | `/etc/kulea/xenodm/`, start entries, service scripts | Sample files and service scripts of the packages | Not handled by the script | Not handled by the script |
@@ -250,7 +250,7 @@ The apply script disables `sshd` and replaces the ruleset whatever the installat
 6. **Other files.** The files of the base system that an administrator edited, and that the upgrade could not merge, are taken from the report of `sysmerge -b` by the completion script and listed by the Update Manager with the documented procedure (KOS-ARC-06, section 5.5, FR-UPD-014). A file that the apply script recognizes as a default of the project is not listed.
 7. **Settings are kept.** `/etc/rc.conf.local` belongs to no file set, and neither `syspatch(8)` nor `sysmerge(8)` replaces it (KOS-ARC-02, section 6.3). The disabled state of `sshd` therefore persists through updates and upgrades (NFR-SEC-003).
 
-The behavior described in items 3 and 5 was read in a revision of the script that is later than the 8.0 release. VT-039 repeats the reading against the release, and VT-008 observes the behavior of every entry in the upgrade rehearsal, with the exclusion entry and without it.
+The behavior described in items 3 and 5 was read in a revision of the script that is later than the 8.0 release. VT-039 compared it with the release: the script differs, and the claims hold ([KOS-REF-02](../reference/sources.md)). VT-008 observes the behavior of every entry in the upgrade rehearsal, with the exclusion entry and without it.
 
 ### 6.7 Failure
 
@@ -272,7 +272,7 @@ Each item is read from the system when it is displayed (FR-SEC-001, rule 2 of se
 | Network | The sources of KOS-ARC-07, section 4.3 | None |
 | Release | The release file `/usr/local/share/kulea/release`, the kernel version from `sysctl(8)`, and the list of installed base patches | None |
 
-The security overview of Settings is composed of the first five rows. The date and result of the last update are read from the update history, and Backup shows the date and result of its last run from the record in the configuration directory of the user (FR-TRB-003).
+The security overview of Settings is composed of the first five rows. FR-SEC-001 also names the scheduled update check, automatic sign-in, and the idle screen lock of the signed-in user; their sources are not in this table yet. The date and result of the last update are read from the update history, and Backup shows the date and result of its last run from the record in the configuration directory of the user (FR-TRB-003).
 
 ### 7.2 Hardware Report
 
@@ -353,6 +353,7 @@ An administrator removes kulea OS from an installed system by removing every pac
 | `/var/run/kulea/` | Empty after the next start |
 | `/var/db/kulea/` | Kept: update history, saved files, record of delivered defaults. An administrator removes the directory. |
 | Entries of the deviation register that are not package files: `/etc/pf.conf`, `/etc/sysmerge.ignore`, the settings in `/etc/rc.conf.local`, `/etc/doas.conf`, `/etc/login.conf.d/kulea`, the disabled root password | Kept. The acceptance criterion of NFR-CMP-005 excepts the entries of the register. |
+| The running Privileged Helper | Runs on until it is stopped or the system is started again: `pkg_delete(1)` does not stop a daemon (record of VT-009, row A-4). The removal procedure of the administrator guide states how it is stopped before the removal. |
 | The service account `_kuleahelper` and its group | Kept. `pkg_delete(1)` removes the accounts and groups of a package only with its clean-up option `-c` ([S-MAN-PKG-DELETE]). The removal procedure of the administrator guide names the option and, for a removal without it, the commands that remove the account and the group. |
 | Accounts of users, home directories, network files, and every other file of system state | Unchanged |
 | Official packages, among them the desktop environment | Unchanged |
@@ -381,7 +382,7 @@ The removal test installs kulea OS, records the list and the checksums of all fi
 3. **Defaults reach only unchanged files.** A correction of a default by the project does not reach a system whose administrator changed the file. The Update Manager lists the file.
 4. **The record of delivered defaults is a file of the project.** A system whose record was deleted is treated as one on which no default was applied: the mode `update` changes nothing until an administrator runs the mode `install`.
 5. **Redaction is not complete by construction** (section 7.3).
-6. **Report content depends on message formats.** The attachment lines, the "not configured" lines, and the firmware messages are formats of the kernel that the manual does not describe as stable. They are entries of the upstream interface inventory (KOS-ARC-02, section 7) with a conformance test.
+6. **Report content depends on message formats.** The attachment lines, the "not configured" lines, and the firmware messages are formats of the kernel that the manual does not describe as stable. They are entered in the upstream interface inventory (KOS-ARC-02, section 7) with a conformance test before the component is released, as section 7.5 of that document requires.
 7. **Removal keeps the entries of the deviation register** and ends the lock before suspend (section 9).
 8. **Applications that do not follow the base directory specification** do not read the defaults directories of section 8.1. Their defaults are those of their packages.
 9. **An interrupted change is not rolled back.** The previous content of a managed file is held in memory during the write sequence of section 4.2. After a loss of power between the replacement and the read-back, the file holds the new content, which passed its check, and the read-back and the rollback of that sequence do not take place. The model of the sequence is workflow WF-10 ([KOS-SEC-04](../security/formal-methods.md), section 6.11).

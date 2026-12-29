@@ -3,9 +3,9 @@
 | Field | Value |
 |---|---|
 | Document ID | KOS-REQ-02 |
-| Version | 1.0.0 |
+| Version | 1.0.1 |
 | Status | Approved by the project owner on 2026-12-08 |
-| Date | 2026-12-08 |
+| Date | 2026-12-29 |
 
 ## 1. Purpose and structure
 
@@ -281,7 +281,7 @@ A security requirement states a property of the product. It does not state that 
 
 - **Statement:** A kulea OS component MUST compute the free space that an operation requires on each affected filesystem and MUST NOT start the operation when the required space is not available.
 - **Priority:** P1
-- **Rationale:** The storage layout uses separate filesystems of fixed size (KOS-ARC-05). An operation that fills a filesystem part-way through leaves a state that is harder to recover than a refusal. `sysupgrade(8)` itself refuses to run when `/usr` is more than 90 % full ([S-SRC-SYSUPGRADE]).
+- **Rationale:** The storage layout uses separate filesystems of fixed size (KOS-ARC-05). An operation that fills a filesystem part-way through leaves a state that is harder to recover than a refusal. `sysupgrade(8)` itself refuses to run when `/usr` is 90 % full or more ([S-SRC-SYSUPGRADE]).
 - **Dependencies:** ADR-0013, FR-UPD-009
 - **Acceptance criterion:** For package installation, routine update, release upgrade, and backup, a test on filesystems with less free space than the computed requirement shows that the operation is refused before any change, with a message that names the filesystem and the missing amount.
 - **Verification:** T

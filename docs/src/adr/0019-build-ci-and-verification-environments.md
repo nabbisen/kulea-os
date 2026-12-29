@@ -9,7 +9,7 @@
 | Decision owner | Project owner |
 | Evidence class | Validation pending |
 | Decision gate | G1 |
-| Result of VT-032 | 2026-12-12, on OpenBSD 8.0 (record of VT-032). Section 8, item 1: shown for one test port without dependencies, through the ports framework with separate fetch and build accounts, and with the bulk build tool. The packet filter rule of the release blocks only the TCP and UDP sockets of the build account; a rule set that blocks every packet stopped every way out that was tried (KOS-OPS-02, section 6.2). Item 2: not established. An addition of 2026-12-14 observed a `vmd(8)` guest inside a guest of the rig: it was installed without manual input, operated by a program, cut off from the network, and it built the test port. Build times were not measured, and no physical OpenBSD host was used (record of VT-032, section 6.24). Item 3: shown on a Linux host with KVM acceleration and QEMU 11.1.4, on a display without acceleration. Item 4: shown, with a raw disk image. The host operating system of the rig (section 6, rule 6) is Linux with KVM; no other was examined. |
+| Result of VT-032 | 2026-12-12, on OpenBSD 8.0 (record of VT-032). Section 8, item 1: shown for one test port without dependencies, through the ports framework with separate fetch and build accounts. The bulk build tool built the port only after the mode of `/usr/obj` had been changed for the one run (KOS-OPS-01, section 5.2). The packet filter rule of the release blocks only the TCP and UDP sockets of the build account; a rule set that blocks every packet stopped every way out that was tried (KOS-OPS-02, section 6.2). Item 2: not established. An addition of 2026-12-14 observed a `vmd(8)` guest inside a guest of the rig: it was installed without manual input, operated by a program, cut off from the network, and it built the test port. Build times were not measured, and no physical OpenBSD host was used (record of VT-032, section 6.24). Item 3: shown on a Linux host with KVM acceleration and QEMU 11.1.4, on a display without acceleration. Item 4: shown, with a raw disk image. The host operating system of the rig (section 6, rule 6) is Linux with KVM; no other was examined. |
 
 ## 1. Context
 
@@ -90,7 +90,7 @@ The security evaluation concerns two boundaries. The first is the trust boundary
 
 ## 5. Maintenance implications
 
-1. Build and test hosts for the baseline release are installed for each release series. During the period in which two series are maintained, hosts for both exist ([KOS-OPS-01](../operations/build-release.md), section 3).
+1. Build and test hosts for the baseline release are installed for each release series ([KOS-OPS-01](../operations/build-release.md), section 4.2). During the period in which two series are maintained, hosts for both exist.
 2. The Linux lane holds pinned toolchains: the stable Rust release that equals the compiler of the baseline, and the nightly compilers that the verification tools require. The pins are reviewed for each baseline (KOS-ARC-03, section 10) and when a tool is updated.
 3. The QEMU rig holds the configuration of the virtual reference machine ([KOS-OPS-03](../operations/hardware-qualification.md), section 3) and the automation that installs and operates a guest. It is the part of the test infrastructure that the project authors itself.
 4. Continuous integration for OpenBSD runs on hosts that the project operates. Their operation and security are defined in [KOS-OPS-02](../operations/ci.md), section 6.

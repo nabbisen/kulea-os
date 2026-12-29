@@ -11,6 +11,7 @@
 | Decision gate | G0 |
 | Decision date | 2026-12-08 |
 | Conditions | None. VT-026 verifies the decided approach after the decision (section 8). |
+| Result of VT-039 | 2026-12-09 (record of VT-039). Section 8, item 10: the sources of facts 1 to 7 that are manual pages, files of the source tree, or files of the ports tree were checked against OpenBSD 8.0, and [KOS-REF-02](../reference/sources.md) states the result for each of them. A claim of three of these sources did not hold for the release: the key management values of `ifconfig(8)`, the range of the identifiers of the base system, and the versions of the browsers. Facts 1 to 7 use none of them. |
 
 ## 1. Context
 

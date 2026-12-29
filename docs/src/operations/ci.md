@@ -3,9 +3,9 @@
 | Field | Value |
 |---|---|
 | Document ID | KOS-OPS-02 |
-| Version | 1.0.3 |
+| Version | 1.0.4 |
 | Status | Approved by the project owner on 2026-12-08 |
-| Date | 2026-12-19 |
+| Date | 2026-12-29 |
 
 ## 1. Purpose
 
@@ -32,7 +32,7 @@ The four lanes and the statements that a result of each lane supports are decide
 
 ### 2.2 OpenBSD native lane
 
-1. The lane builds with the ports directory and the ports framework that the release build uses (KOS-OPS-01, section 5), with the same privilege separation and with the network of the host closed as section 6.2, rule 4, states. A pipeline build and a release build therefore differ in the host and in the signature, not in the method. VT-032 showed the method on OpenBSD 8.0 for one port without dependencies (record of VT-032).
+1. The lane builds with the ports directory and the ports framework that the release build uses (KOS-OPS-01, section 5), with the same privilege separation and with the network of the host closed as section 6.2, rule 4, states. A pipeline build and a release build therefore differ in the host and in the signature, not in the method. VT-032 showed the method on OpenBSD 8.0 for one port without dependencies (record of VT-032), and VT-009 built a port with dependencies from a project ports directory with the same framework and accounts (record of VT-009, rows B-1 to B-4).
 2. The tools of the lane are those of the baseline release: the compiler, Clippy, and rustfmt of the official Rust packages, the shell and `make(1)` of the base system, and the advisory tool `cargo-audit`, which is an official package ([S-PORTS-VERIFICATION]). The result of this lane is the authoritative result of the static checks (KOS-ARC-03, section 6.3).
 3. The model checker of the workflow models needs a Java runtime, which the lane takes from the official packages. That the checker runs on the baseline release is established by VT-028 ([S-TLA-TOOLS]).
 4. The lane has no display. A job that needs a graphical session belongs to the VM graphical lane.
@@ -216,7 +216,7 @@ The infrastructure is the boundary between the reviewed sources and the publishe
 4. **Isolated job environments.** A job runs without a credential other than the one that reports its result, without access to another host of the project, and with outgoing network traffic blocked during builds and tests. The environment is restored to its recorded state after each job. For a host that builds, the following applies (record of VT-032).
    - The packet filter rule that the baseline release installs for the build account is not sufficient. It covers the TCP and UDP sockets of that account and nothing else. As the build account, VT-032 sent packets to another host with `ping(8)` and `traceroute(8)` over IPv4 and IPv6, and handed a mail to the local mail service, which tried to deliver it to another host.
    - The host uses a rule set that blocks every packet in both directions and passes only the connections of the fetch account to the location of the distribution files. With such a rule set every attempt failed, and the build passed.
-   - The file system of the build directory is mounted `nosuid`. In such a directory the four programs did not receive their rights.
+   - The file system of the build directory is mounted `nosuid`. In such a directory `ping`, `ping6`, `traceroute`, and `traceroute6` kept their set-user-ID bit and did not receive its rights.
    - The host runs no service that sends data of a local account to another host. The build account reaches the services of the host over the loopback interface, which the rule set does not filter. This rule was not tested.
    - What a host in operation has to pass in addition (address assignment, name service, time, and the retrieval of dependency packages) is specified with the host. Each connection that is passed is listed in its installation record.
 5. **Outgoing connections only.** Job hosts and build hosts accept no connection from outside the project network. Administrative access uses personal accounts of named persons.

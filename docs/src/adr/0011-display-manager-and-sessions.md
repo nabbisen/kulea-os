@@ -11,6 +11,8 @@
 | Decision gate | G1 |
 | Result of VT-014 | 2026-12-20, on OpenBSD 8.0 in a guest of the test rig (record of VT-014). Section 8, item 6: shown, also for the fallback session. The session receives the limits and the file creation mask of the class, and of its environment only the variables that the configuration of the display manager exports. |
 | Result of VT-015 | 2026-12-15, on OpenBSD 8.0 in a guest of the test rig (record of VT-015). Section 8, items 1 to 3: shown. The default files under `/etc/X11/xenodm` keep the checksums of the file set. Item 1 on a Tier 1 reference machine is not observable in the rig. No result contradicts a fact of section 1. |
+| Result of VT-039 | 2026-12-09 (record of VT-039). Section 8, item 9: the sources of section 1 that were read from the manual pages and the trees were checked against OpenBSD 8.0, and [KOS-REF-02](../reference/sources.md) states the result for each of them. Fact 14, the evaluation of alternative D, and the paragraph on session selection (section 4) were reworded with version 0.3.0: one packaged greeter is described as listing X11 and Wayland sessions, and no port documents the configuration. The statement of section 4 on a device access interface for console sessions describes the development tree and is marked so. |
+| Result of VT-012 | 2026-12-23, on OpenBSD 8.0 in guests of the test rig (record of VT-012, rows R-1 to R-4). The session record of KOS-SEC-03, section 6.2, exists for the time of the session only, with the programs of the release unchanged. Section 6, rule 9, and section 7, item 6: with automatic sign-in a sign-out signs the named account in again and no sign-in window appears, so that no other account signs in at the display. After an abnormal end of the display manager no sign-in window appears after the sign-out (KOS-ARC-04, section 10, limitations 20 and 21). Both are questions for gate G1. |
 
 ## 1. Context
 
@@ -166,7 +168,7 @@ Acceptance at gate G1 follows the results of VT-015 and VT-019.
 3. The text of the sign-in screen is English in the first general release, and the release notes state this (LN-013).
 4. The sign-in screen has no speech output and is not exposed to assistive technology. AX-021 is not met, and the accessibility conformance statement says so (AX-016). ADR-0024 states how a user who relies on a screen reader reaches the session.
 5. The sign-in screen offers no list of sessions. A second profile on Wayland requires a revision of this ADR, which is condition 3 of the niri profile (KOS-ARC-04, section 8.3).
-6. One user is signed in at the display at a time. Changing the user means signing out.
+6. One user is signed in at the display at a time. Changing the user means signing out. While automatic sign-in is turned on, a sign-out signs the named account in again (header, result of VT-012).
 7. A user who maintains a `.xsession` file keeps the documented OpenBSD behavior. A session started in that way is outside the profile (KOS-ARC-04, section 4.4).
 8. An administrator who prefers the default configuration of OpenBSD removes the service flags. The default files are in place and unmodified.
 

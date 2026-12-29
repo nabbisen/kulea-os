@@ -3,9 +3,9 @@
 | Field | Value |
 |---|---|
 | Document ID | KOS-ARC-07 |
-| Version | 1.0.2 |
+| Version | 1.0.3 |
 | Status | Approved by the project owner on 2026-12-08 |
-| Date | 2026-12-15 |
+| Date | 2026-12-29 |
 
 ## 1. Purpose
 
@@ -13,7 +13,7 @@ This document specifies the system services that run on an installed kulea OS sy
 
 It serves the requirements FR-NET-001 to FR-NET-012, FR-SEC-005, FR-SEC-006, NFR-SEC-001 to NFR-SEC-003, NFR-PRV-002, and NFR-PRV-006 of [KOS-REQ-01](../requirements/functional.md) and [KOS-REQ-02](../requirements/non-functional.md). It elaborates layer L3 of [KOS-ARC-01](system.md) and follows the recommendations of the Proposed decisions [ADR-0014](../adr/0014-network-configuration.md) and [ADR-0015](../adr/0015-default-services-and-firewall.md).
 
-The document describes a specified design. No part of it is implemented ([KOS-REF-03](../reference/conventions.md), section 6). Statements about OpenBSD are taken from the manual pages and the source code that the references name. No statement in this document reports an observation on a running system. Where the design depends on run-time behavior, the text names the validation task of [KOS-PMG-04](../project/backlog.md) that establishes it. The source tree that was read is newer than the 8.0 release, and VT-039 repeats every source-derived fact against the release.
+The document describes a specified design. No part of it is implemented ([KOS-REF-03](../reference/conventions.md), section 6). Statements about OpenBSD are taken from the manual pages and the source code that the references name. The source tree that was read is newer than the 8.0 release; VT-039 checked every source-derived fact against the release, and [KOS-REF-02](../reference/sources.md) states the result for each source. Where a validation task has observed a behavior in a guest of the test rig, the text names the record of the task. Where the design depends on run-time behavior that is not observed yet, the text names the validation task of [KOS-PMG-04](../project/backlog.md) that establishes it.
 
 Two tables of this document are test references:
 
@@ -72,7 +72,7 @@ The baseline lists `spamlogd(8)` with empty flags. The startup framework turns i
 
 ### 2.4 Services of the base system that stay disabled
 
-The following services are disabled in the baseline release and remain disabled in kulea OS ([S-SRC-RC-CONF]). The list is that of the source tree named in section 1. VT-039 confirms it for the release.
+The following services are disabled in the baseline release and remain disabled in kulea OS ([S-SRC-RC-CONF]). The list is that of the source tree named in section 1. VT-039 found the file identical in the release ([KOS-REF-02](../reference/sources.md)).
 
 | Group | Services |
 |---|---|
@@ -129,7 +129,7 @@ This table is the reference of NFR-SEC-001.
 | S5 | `ntpd(8)`, process of the user `_ntp` | UDP, connected | A port chosen by the kernel. One socket for each time server in use. | Time queries to port 123 of the server ([S-SRC-NTPD]) | Datagrams from the connected server only ([S-MAN-CONNECT2]). |
 | S6 | `ntpd(8)`, constraint process | TCP client, for the duration of one request | A port chosen by the kernel | TLS connection to port 443 of a constraint host ([S-SRC-NTPD], [S-MAN-NTPD]) | Replies on the connection only. |
 | S7 | Every process that resolves a host name | UDP or TCP client, for the duration of one query | A port chosen by the kernel | Queries to port 53 of the name servers in `/etc/resolv.conf` (section 7) | Replies only. |
-| S8 | `syspatch(8)`, `pkg_add(1)`, and `fw_update(8)`, started by the Privileged Helper for the update check | TCP client, for the duration of the check | A port chosen by the kernel | HTTPS requests to the mirror and to the kulea package repository ([KOS-ARC-06](packages-updates.md), section 4) | Replies on the connection only. |
+| S8 | `syspatch(8)`, `dbupdate(8)`, `pkg_add(1)`, and `fw_update(8)`, started by the Privileged Helper for the update check | TCP client, for the duration of the check | A port chosen by the kernel | HTTPS requests to the mirror, to `ftp.openbsd.org`, and to the kulea package repository, and an HTTP request to `firmware.openbsd.org` when a device of the computer asks for firmware ([KOS-ARC-06](packages-updates.md), section 4.3) | Replies on the connection only. |
 
 Properties of the table:
 
@@ -158,7 +158,7 @@ Local sockets (`unix(4)`) are reachable only by processes of the same computer. 
 | X server | The local connection socket of the display | The session of the signed-in user. |
 | Session message bus and session programs | Local sockets of the session | The session user. |
 
-The X server is started by `xenodm(1)`. The resource `listenTcp` of the display manager, which makes the X server listen for TCP connections, is false by default, and the configuration file of the profile does not set it ([S-MAN-XENODM], [S-MAN-XORG]). The display manager of the base system contains no implementation of the remote display protocol XDMCP and creates no network socket of its own ([S-XENOCARA-XENODM-BUILD]).
+The X server is started by `xenodm(1)`. The resource `listenTcp` of the display manager, which makes the X server listen for TCP connections, is false by default, and the configuration file of the display manager that the project delivers does not set it (KOS-ARC-04, section 4.2; [S-MAN-XENODM], [S-MAN-XORG]). The display manager of the base system contains no implementation of the remote display protocol XDMCP and creates no network socket of its own ([S-XENOCARA-XENODM-BUILD]).
 
 ### 3.4 Routing sockets and packet capture descriptors
 
@@ -179,10 +179,10 @@ The user guide lists these connections with the same content (NFR-PRV-002). The 
 |---|---|---|---|---|
 | DHCP servers of the connected network | IPv4 address configuration | The hardware address of the interface as client identifier, and the computer name. Both are defaults of the DHCP client of the baseline release ([S-MAN-DHCPLEASED-CONF]). | When a link comes up, and at lease renewal | The automatic configuration of the interface (section 4). `/etc/dhcpleased.conf` for the content of the request. |
 | Routers and neighbors on the local link | IPv6 address configuration and neighbor discovery | Router solicitations, neighbor solicitations and advertisements, multicast listener reports | When a link comes up, and periodically | The automatic configuration of the interface |
-| The name servers supplied by the network or entered by the user | Name resolution for the entries below | The host names of the time servers, the constraint host, the mirror, and the kulea package repository | Before each of the connections below | `/etc/resolv.conf`, maintained by `resolvd(8)` (section 7) |
+| The name servers supplied by the network or entered by the user | Name resolution for the entries below | The host names of the time servers, the constraint host, the mirror, `ftp.openbsd.org`, `firmware.openbsd.org`, and the kulea package repository | Before each of the connections below | `/etc/resolv.conf`, maintained by `resolvd(8)` (section 7) |
 | The servers to which `pool.ntp.org` resolves, and `time.cloudflare.com`, UDP port 123 | Time synchronization | Time protocol requests | From startup, at intervals that the daemon chooses | The service `ntpd` and `/etc/ntpd.conf` |
 | `9.9.9.9`, `2620:fe::fe`, and `www.google.com`, TCP port 443 | Time constraint: the date of an HTTPS response bounds the time accepted from the time servers ([S-MAN-NTPD]) | A TLS handshake and one HTTPS request | At startup of the daemon, and again at times that VT-026 records | The service `ntpd` and `/etc/ntpd.conf` |
-| The mirror of `/etc/installurl` and the kulea package repository, TCP port 443 | Check for updates (operation OP-01) | Specified in KOS-ARC-06, section 4.3 | Once per day when a network is available, and on request | The update check setting of the Update Manager ([ADR-0032](../adr/0032-update-check-and-installation-defaults.md)) |
+| The mirror of `/etc/installurl`, `ftp.openbsd.org`, and the kulea package repository, TCP port 443; `firmware.openbsd.org`, TCP port 80, when a device of the computer asks for firmware | Check for updates (operation OP-01) | Specified in KOS-ARC-06, section 4.3 | Once per day when a network is available, and on request | The switch for the scheduled check in Settings (FR-UPD-002, [ADR-0032](../adr/0032-update-check-and-installation-defaults.md)) |
 | `firmware.openbsd.org`, TCP port 80, and the mirror of `/etc/installurl` | Firmware detection and a check for base patches, which the installation script of the baseline release schedules for the first start ([S-SRC-INSTALL-SUB], [S-SRC-FW-UPDATE], [S-SRC-SYSPATCH]) | Requests for the firmware list and the patch list of the release | Once, at the first start after an installation and after a release upgrade, when a network is available | None. The commands are part of the baseline release ([KOS-ARC-05](install-boot-storage.md), section 8.1). |
 
 1. The destinations of the time service are those of the unmodified `/etc/ntpd.conf` of the baseline release ([S-SRC-NTPD-CONF]). The project selects none of them and operates none of them.
@@ -194,7 +194,7 @@ The user guide lists these connections with the same content (NFR-PRV-002). The 
 
 ### 4.1 Model
 
-Network interfaces are configured by the files and daemons of the base system and by nothing else (ADR-0014, AR-10). kulea OS adds a presentation in Settings and in the Session Agent, and four operations of the Privileged Helper that edit the files of the base system. There is no network management daemon of the project, and no component keeps a copy of the network configuration (AR-3).
+Network interfaces are configured by the files and daemons of the base system and by nothing else (ADR-0014, AR-10). kulea OS adds a presentation in Settings and in the Session Agent, and four operations of the Privileged Helper, three of which edit the files of the base system (section 4.4). There is no network management daemon of the project, and no component keeps a copy of the network configuration (AR-3).
 
 | Function | Mechanism of the base system | State is held in | Changed by |
 |---|---|---|---|

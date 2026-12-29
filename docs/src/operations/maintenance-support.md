@@ -3,9 +3,9 @@
 | Field | Value |
 |---|---|
 | Document ID | KOS-OPS-05 |
-| Version | 1.0.1 |
+| Version | 1.0.2 |
 | Status | Approved by the project owner on 2026-12-08 |
-| Date | 2026-12-23 |
+| Date | 2026-12-29 |
 
 ## 1. Purpose
 
@@ -21,9 +21,9 @@ The division of work follows the distribution model (ADR-0001). The table states
 
 The project operates no service that receives data from installed systems (RC-5). Every procedure of this document works from published sources and from the project's own test systems.
 
-No procedure of this document is in operation. The procedures start with backlog item BL-092, and criterion RRC-38 of the release readiness review requires that they operate for a release series before its first general release ([KOS-PMG-05](../project/release-readiness.md), section 4).
+Of the procedures of this document, only that of section 5.6 is in operation. The others start with backlog item BL-092, and criterion RRC-38 of the release readiness review requires that they operate for a release series before its first general release ([KOS-PMG-05](../project/release-readiness.md), section 4).
 
-The document sets the following periods. They are proposed values, and the project owner confirms them with the approval of this document.
+The document sets the following periods. They are proposed values. The project owner approved this document with them, and their confirmation before the first general release is matter 6 of KOS-PMG-02, section 7.
 
 | Period | Value | Section |
 |---|---|---|
@@ -281,7 +281,7 @@ The project examines software that it does not maintain: the base system, packag
 4. What is withheld is not described outside the working copies of the project. This includes a query to a search service.
 5. What is withheld is kept, and is published afterwards in the place of the shortened material.
 
-The first case is the record of VT-017 (2026-12-23).
+The first case is the record of VT-017 (2026-12-23), and the second is the record of VT-007 (2026-12-27).
 
 ## 6. Problem reports
 

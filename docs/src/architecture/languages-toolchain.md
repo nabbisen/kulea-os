@@ -3,15 +3,15 @@
 | Field | Value |
 |---|---|
 | Document ID | KOS-ARC-03 |
-| Version | 1.0.2 |
+| Version | 1.0.3 |
 | Status | Approved by the project owner on 2026-12-08 |
-| Date | 2026-12-23 |
+| Date | 2026-12-29 |
 
 ## 1. Purpose
 
 This document defines the programming languages in which kulea OS components are written, the toolchain with which they are built, the rules that follow from the way Rust is provided on OpenBSD, the static checks that every change passes, the dependency policy, and the layout of the source repository. It elaborates the recommendations of ADR-0006 (programming language policy), ADR-0007 (GUI toolkit), and ADR-0019 (build, CI, and verification environments), which are Proposed decisions listed in [KOS-PMG-02](../project/decisions.md).
 
-No source code of the project exists. The document specifies the rules under which the code is to be written ([KOS-REF-03](../reference/conventions.md), section 6). Facts about Rust, Cargo, and the OpenBSD ports infrastructure are taken from the cited sources. Nothing was built or executed on OpenBSD in preparing this document. Where the effect of a toolchain property has to be observed, the observation is assigned to validation task VT-031 ([KOS-PMG-04](../project/backlog.md)).
+No product code of the project exists. The document specifies the rules under which the code is to be written ([KOS-REF-03](../reference/conventions.md), section 6). Facts about Rust, Cargo, and the OpenBSD ports infrastructure are taken from the cited sources. Two prototypes in Rust were built as packages and run on OpenBSD 8.0 (VT-012 and VT-017). They are no product code, and the text names their records where it rests on them. Where the effect of a toolchain property is not observed yet, the observation is assigned to validation task VT-031 ([KOS-PMG-04](../project/backlog.md)).
 
 ## 2. Language policy
 
@@ -111,7 +111,7 @@ The rules CR-1 to CR-12 apply to all Rust code of the project. The static checks
 | CR-11 | Build scripts of project crates access no network and run only tools that are part of the baseline release. | TC-4, NFR-MNT-003 |
 | CR-12 | Every crate declares the edition and the `rust-version` of the workspace. A language or library feature that is newer than the baseline compiler is not used. | TC-3 |
 
-The panic hook of CR-3 uses a documented property of the standard library: "The panic hook is invoked when a thread panics, but before the panic runtime is invoked. As such, the hook will run with both the aborting and unwinding runtimes." ([S-RUST-STD]). The termination of a helper process at a panic in a package built through the cargo module is a test of the Privileged Helper prototype (VT-012). VT-012 shows it for both process roles: the hook records the event and ends the process (record of VT-012, section 6.2).
+The panic hook of CR-3 uses a documented property of the standard library: "The panic hook is invoked when a thread panics, but before the panic runtime is invoked. As such, the hook will run with both the aborting and unwinding runtimes." ([S-RUST-STD]). VT-012 tested the termination of a helper process at a panic in a package built through the cargo module, and shows it for both process roles of its prototype: the hook records the event and ends the process (record of VT-012, section 6.2).
 
 ## 4. C, shell, make, and Python
 
@@ -271,7 +271,7 @@ Every graphical component of the inventory uses one toolkit (KOS-ARC-01, section
 2. The binding crates contain `unsafe` code that wraps the C interfaces of GTK. This code is third-party code under dependency review. The rule that `unsafe` code of the project exists only in the platform library (CR-4) is unaffected: graphical programs of the project contain no `unsafe` code and use the safe interface of the bindings.
 3. Interface text is held in message catalogs (LN-002, ADR-0025). The packaged programs that use these bindings obtain translated text through the gettext library by way of a binding crate ([S-PORTS-GTK-RS-APPS]). The components use the same mechanism.
 4. The logic of a graphical program is separated from its presentation: state and decisions are in the core library or in a module without toolkit types, so that they are tested without a display ([KOS-SEC-05](../security/verification-testing.md), section 3).
-5. Programs built on the toolkit run under `pledge(2)` and `unveil(2)` (NFR-SEC-006). VT-017 recorded the sets of one prototype with GTK 4.22.5 (record of VT-017, sections 4.9 to 4.16). They are the sets of that program and not a rule for every component:
+5. Programs built on the toolkit restrict their filesystem view with `unveil(2)` (NFR-SEC-006). Whether a graphical component also runs under `pledge(2)` is decided at gate G1 ([KOS-ARC-04](desktop.md), section 10). VT-017 recorded the sets of both calls for one prototype with GTK 4.22.5 (record of VT-017, sections 4.9 to 4.16). They are the sets of that program and not a rule for every component:
    1. The paths are those of the display and its authority file, of the accessibility bus, of the fonts and their configuration and cache, of the themes, of the libraries of the X11 tree, of the input method modules and sockets, and the data directory of the program.
    2. `pledge(2)` is called twice: before the toolkit starts, with `stdio rpath wpath cpath unix prot_exec flock proc`, and once the window is shown, with `stdio rpath wpath cpath`.
    3. The program sets the Cairo renderer. The renderer that the toolkit selects on a display without acceleration makes a call that no promise allows, and shows nothing on that display.

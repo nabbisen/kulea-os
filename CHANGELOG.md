@@ -8,6 +8,38 @@ The versions 0.2.0 to 0.8.0 were published under the numbers 1.0.0 to 1.0.6 of t
 
 ## Versions
 
+### 0.19.0 (2026-12-29)
+
+Corrections after an audit of the documents against the records of the twelve finished validation tasks, made on the request of the project owner and with the owner's approval. The audit looked for statements that are old, wrong, misleading, or untidy. No requirement, no acceptance criterion, and no decision is changed. No validation task was run for this version. The changes are corrections in the sense of convention 3 of `rfcs/README.md` and are made under no RFC.
+
+What was corrected, by kind:
+
+- **Statements on the state of the work.** Fifteen documents named validation tasks in their first section as still to establish what the tasks have since established, or named VT-039 as still to come. They now say where the results are. The same holds for single sentences on VT-007, VT-009, VT-010, VT-012, VT-013, VT-015, VT-017, VT-027, VT-032, VT-039, and VT-044 in the documents listed below.
+- **Statements that a recorded result contradicts or narrows.** They are worded as the records state the result, with the record named. Examples: the signer check reads every installed package and not only the packages of the request; the first repository wins for a request by name and not for a dependency on a higher version; the ports framework wrote no list of checksums; a changed package can be unpacked in part before it is refused.
+- **Places in which `dbupdate(8)` and its host were missing** from lists of the update tools and of the network connections.
+- **Wrong references and counts**, and paragraphs that had grown by additions. One count concerns the design: the Hardware Report obtains one item through the Privileged Helper, as KOS-ARC-08, section 7.2, specifies, and not two.
+- **Headers of decision records.** The headers of ADR-0009, ADR-0011, ADR-0012, ADR-0016, ADR-0017, ADR-0024, ADR-0026, ADR-0027, and ADR-0031 record results of finished tasks that they did not record. Rows of the headers of ADR-0001, ADR-0008, ADR-0009, ADR-0012, ADR-0013, ADR-0019, and ADR-0030 are corrected in a reference, a date, or a sentence. The text of an Accepted ADR is not changed.
+- **Text of Proposed decision records.** ADR-0005, ADR-0007, ADR-0008, ADR-0010, ADR-0011, ADR-0014, ADR-0015, ADR-0016, ADR-0017, ADR-0019, ADR-0021, ADR-0024, ADR-0026, ADR-0031, and ADR-0032: sentences that named a finished task as to come, that a header of the same ADR contradicts, or that held a wrong reference or count. In section 6 of ADR-0008 and of ADR-0031 the place of the choice of the session variant is named as gate G1, where the text named VT-013, which examined both variants and chose none. The table of the network requests in ADR-0032 is again the table of KOS-ARC-06, section 4.3. No recommendation is changed, and each status stays Proposed.
+
+The documents:
+
+- KOS-ARC-01 (1.0.1), KOS-ARC-02 (1.0.5), KOS-ARC-03 (1.0.3), KOS-ARC-04 (1.0.10), KOS-ARC-05 (1.0.6), KOS-ARC-06 (1.0.6), KOS-ARC-07 (1.0.3), KOS-ARC-08 (1.0.3).
+- KOS-SEC-01 (1.0.1), KOS-SEC-02 (1.0.3), KOS-SEC-03 (1.0.7), KOS-SEC-04 (1.0.4), KOS-SEC-05 (1.0.6), KOS-SEC-06 (1.0.2).
+- KOS-OPS-01 (1.0.5), KOS-OPS-02 (1.0.4), KOS-OPS-03 (1.0.2), KOS-OPS-04 (1.0.2), KOS-OPS-05 (1.0.2), KOS-OPS-06 (1.0.2).
+- KOS-REQ-02 (1.0.1), KOS-REQ-03 (1.0.3), KOS-REQ-05 (1.0.2): a rationale, one table row, and two sentences on the test environment. No statement and no criterion.
+- KOS-FND-01 (1.0.1), KOS-PMG-01 (1.0.2), KOS-PMG-03 (1.0.3), KOS-PMG-04 (1.0.5): the documentation baseline is approved and no proposal; the risks and dependencies that named finished tasks.
+- KOS-PMG-02 (1.0.1): what the evidence class "Validation pending" means for an ADR whose tasks are complete, and a note on the conditions. Section 7 lists five matters without a decision record that arose from the validation tasks. Four of them were stated as open in the documents before; the fifth, on the standard installer path, is noted with this version (KOS-ARC-05, section 10.3).
+- KOS-REF-01 (1.0.1): the entries "Routine update" and "Signer check"; a new entry "Validation record".
+- KOS-REF-03 (1.0.3): three rules are written as the project applies them. Section 2.2: the result of a validation task, and a rule added to a design description, raise PATCH of a document, when no requirement, decision, or specified interface changes. Section 7, item 6: how a record of a validation task is cited. Section 11, item 3: the change history is `CHANGELOG.md`.
+- `ROADMAP.md`: this version, and the next; the open questions of design are named in KOS-PMG-02, section 7.
+- `docs/src/index.md`: the status table is shortened.
+- `rfcs/README.md`: the theme of RFC 005 is no longer listed as work without an RFC.
+- `validation/README.md` and `validation/vt-015/record.md`: two cells of the index, and the state of the record, whose sections 6.7 and 6.8 were reviewed on 2026-12-19, with a note after its decisions.
+
+Notes that this version adds where a result leaves the design open, without deciding it: the table of the mechanisms and the base conformance test have no rule for `dbupdate(8)` yet (KOS-ARC-02, section 3.2); the checksum list of the project content of an image has no place in the signing sessions yet (KOS-OPS-01, section 7.1); the sources of three states of the security overview are not in the table yet (KOS-ARC-08, section 7.1); what follows for the standard installer path from the space of `/usr/local` is not decided (KOS-ARC-05, section 10.3).
+
+Not changed with this version: the text of requirements and of acceptance criteria that a result puts in question. They need a decision of the project owner or an RFC.
+
 ### 0.18.0 (2026-12-29)
 
 Changes after validation task VT-010, which computed the packages that a default installation needs, with their number and size, and installed them without a network from directories of a medium (`validation/vt-010/record.md`). They are made under RFC 005 with the approval of the project owner. No requirement is changed. ADR-0012, ADR-0013, and ADR-0030 stay Proposed: gate G2 decides them.

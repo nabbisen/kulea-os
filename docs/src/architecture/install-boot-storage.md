@@ -3,7 +3,7 @@
 | Field | Value |
 |---|---|
 | Document ID | KOS-ARC-05 |
-| Version | 1.0.5 |
+| Version | 1.0.6 |
 | Status | Approved by the project owner on 2026-12-08 |
 | Date | 2026-12-29 |
 
@@ -11,7 +11,7 @@
 
 This document specifies layer L4 of [KOS-ARC-01](system.md): the installation media, the installation workflow, the storage layout, disk encryption, the start of an installed system and its recovery, the first start with the Setup Assistant, and the architecture of backup and restore. It covers the components Installer (KC-01), installation back end (KC-02), Setup Assistant (KC-03), and Backup (KC-06).
 
-The design follows ADR-0023, which is Accepted, and the recommendations of ADR-0012, ADR-0013, and ADR-0029, which are Proposed. It is the specified design and has no implementation ([KOS-REF-03](../reference/conventions.md), section 6). Nothing described here has been executed on OpenBSD. Statements about OpenBSD are taken from its sources and manual and carry a source identifier. They describe the 8.0-current source tree and are checked against the release branch by VT-039. Where the design depends on behavior that has to be observed, the validation task that establishes it is named ([KOS-PMG-04](../project/backlog.md), section 3).
+The design follows ADR-0023, which is Accepted, and the recommendations of ADR-0012, ADR-0013, and ADR-0029, which are Proposed. It is the specified design and has no implementation ([KOS-REF-03](../reference/conventions.md), section 6). Statements about OpenBSD are taken from its sources and manual and carry a source identifier. They were read in the 8.0-current source tree; VT-039 checked them against the 8.0 release, and [KOS-REF-02](../reference/sources.md) states the result for each source. Where a validation task has observed a behavior on the release, the text names the record of the task. Where the design depends on behavior that is not observed yet, the validation task that establishes it is named ([KOS-PMG-04](../project/backlog.md), section 3).
 
 ADR-0012 states the outcome when validation task VT-001 or VT-002 does not confirm the graphical installation path: the standard installer path of section 10 is then the installation path of the first general release, and sections 2.2 and 3.1 to 3.4 are deferred.
 
@@ -64,7 +64,7 @@ The environment is not an installed kulea OS system. NFR-CMP-001 does not apply 
 
 The boot loader configuration of the amd64 media starts the kernel of the installation environment by default. The standard installer path is started by entering the name of the installation kernel, `bsd.rd`, at the prompt of the boot loader, which waits 5 seconds for a command ([S-MAN-BOOT8]). This is the documented boot selection of FR-INS-020. The user guide and the first screen of the Installer state it.
 
-The arm64 media start the installation kernel directly, as the installation image of the baseline release does ([S-SRC-IMG-ARM64]). arm64 has no installation environment and no graphical Installer (ADR-0003, section 10).
+The arm64 media start the installation kernel directly, as the installation image of the baseline release does ([S-SRC-IMG-ARM64]). arm64 has no installation environment and no graphical Installer (ADR-0003, section 6).
 
 ## 3. Installation workflow
 
@@ -190,7 +190,9 @@ VT-010 installed a working set of 337 packages as step 2 does, on an installed s
 3. `pkg_add(1)` reported the changed package as an archive that it could not read, and did not name the signature. Whether the Installer can say more than that the package could not be verified or read is open (FR-INS-013).
 4. Without `PKG_PATH`, a request for a package file asked the address of `/etc/installurl` for the dependencies and did not look beside the file. With `PKG_PATH` of the two directories, the guest asked for no address.
 
-Before it runs the site script, the installation script calls `fw_update(8)` once itself, without a source directory ([S-SRC-INSTALL-SUB]). Without a network this call installs nothing. Its duration and the package installation from the site script under each of the two kernels are established by VT-001 and VT-003. VT-007 shows that `fw_update(8)` ends with status 1 when the signed list fails its verification, and with status 0 when a firmware package fails its checksum or cannot be retrieved; in both cases it says so in its output (record of VT-007, row F-3). After a loss of power within one second after the tool had ended, the entry of the firmware in the package database was damaged; a new run wrote the files, printed that it could not register the firmware, and ended with status 0 (row XF-3).
+Before it runs the site script, the installation script calls `fw_update(8)` once itself, without a source directory ([S-SRC-INSTALL-SUB]). Without a network this call installs nothing. Its duration and the package installation from the site script under each of the two kernels are established by VT-001 and VT-003.
+
+For step 3, VT-007 shows that `fw_update(8)` ends with status 1 when the signed list fails its verification, and with status 0 when a firmware package fails its checksum or cannot be retrieved; in both cases it says so in its output (record of VT-007, row F-3). After a loss of power within one second after the tool had ended, the entry of the firmware in the package database was damaged; a new run wrote the files, printed that it could not register the firmware, and ended with status 0 (row XF-3). The exit status alone therefore does not tell the script that an archive failed its verification.
 
 ## 4. Storage layout
 
@@ -217,7 +219,7 @@ The following partitions are created in the OpenBSD partition of the disk or, wi
 
 The options follow from the rule of the installation script: every filesystem except `/` is mounted `nodev`, every filesystem except those that hold system programs is mounted `nosuid`, and the filesystem on which `/usr/local` resides is mounted `wxallowed` ([S-SRC-INSTALL-SUB]). kulea OS changes none of them (NFR-SEC-010). The options are entry UI-06 of the upstream interface inventory.
 
-The EFI system partition is outside this table. It is created and filled by the installation script and `installboot(8)` and is not mounted on the running system. The installation script creates the directories `/usr/src` and `/usr/obj` on the `/usr` filesystem in every installation ([S-SRC-INSTALL-SUB]). They stay empty.
+The EFI system partition is outside this table. It is created and filled by the installation script and `installboot(8)` and is not mounted on the running system. The installation script creates the directories `/usr/src`, `/usr/obj`, and `/usr/xobj` on the `/usr` filesystem in every installation ([S-SRC-INSTALL-SUB]). They stay empty.
 
 ### 4.3 Sizing rules
 
@@ -353,8 +355,8 @@ In single-user mode the start script is not run, and a root shell is started on 
 
 | Case | Behavior of the system | Recovery | Effect on user data |
 |---|---|---|---|
-| Unclean shutdown | The start script checks the filesystems before it mounts them. The fast file system of the baseline release has no journal ([S-SRC-RC], [S-SRC-KERNCONF]). | None needed when the check repairs the filesystems. | None, apart from files being written at the moment of the interruption. |
-| Automatic filesystem check fails | The start script prints "Automatic file system check failed; help!" and stops, and the system enters single-user mode ([S-SRC-RC], [S-MAN-INIT]). | The documented console procedure: run the check manually on the named filesystem and continue. Otherwise reinstall and restore from backup. | Depends on the damage. |
+| Unclean shutdown | The start script checks the filesystems before it mounts them. The fast file system of the baseline release has no journal ([S-SRC-RC], [S-SRC-KERNCONF]). | None needed when the check repairs the filesystems. | None for data that had reached the disk. Files written shortly before the interruption can be lost or damaged (records of VT-032 and VT-007). |
+| Automatic filesystem check fails | The start script prints "Automatic file system check failed; help!" and stops, and the system enters single-user mode ([S-SRC-RC], [S-MAN-INIT]). In a guest of the test rig, VT-007 observed this case in every repetition in which the power was removed while the packages of an update were replaced (rows XK-2 and XK-3), and in one repetition of three with the filesystems mounted `sync` (row XS-1; KOS-ARC-06, section 10.5). | The documented console procedure: run the check manually on the named filesystem and continue. Otherwise reinstall and restore from backup. | Depends on the damage. |
 | Forgotten account password of the only administrator | Sign-in fails. | Single-user mode, with the disk passphrase first when the disk is encrypted. The documented procedure sets a new password (ADR-0028). | None. |
 | Forgotten disk passphrase | The volume cannot be opened. | None. Reinstall and restore from backup (UC-10, flow A2). | All data on the disk is lost. |
 | Session does not start | The sign-in screen returns. | The fallback session (FR-DSK-010), or sign-in on a text console and administration with `doas(1)`. The sign-in screen does not depend on a daemon of the project (NFR-REL-003). | None. |
@@ -392,7 +394,7 @@ At the first start, the start script runs `rc.firsttime` once, after the network
 
 The first-start script performs three steps: a second firmware detection under the installed kernel with `fw_update -p` against the firmware copy on the disk, the creation of interface files for network interfaces that have none (KOS-ARC-07, section 4.2), and the removal of the firmware copy. The second firmware detection exists because the detection during installation uses the kernel messages of the installing kernel, and the installation kernel of the standard installer path attaches fewer devices than the standard kernel ([S-SRC-RAMDISK-AMD64], [S-SRC-FW-UPDATE]).
 
-The start script runs `rc.firsttime` once and does not repeat a run that was interrupted ([S-SRC-RC]). The first-start script therefore schedules its own next run before its first change and removes that schedule after its last step, and each of its steps produces the same result when it runs again (NFR-REL-004). This is invariant I4 of workflow WF-03.
+The start script runs `rc.firsttime` once and does not repeat a run that was interrupted ([S-SRC-RC]). The first-start script therefore schedules its own next run before its first change and removes that schedule after its last step, and each of its steps produces the same result when it runs again (NFR-REL-004). This is invariant I4 of workflow WF-03. VT-007 shows a limit for the firmware step: after a loss of power within one second after `fw_update(8)` had ended, a new run wrote the files and left a damaged entry in the package database (section 3.5).
 
 The site script has created interface files with automatic configuration. When a network cable is attached at the first start, the system therefore has a connection before `rc.firsttime` runs, and the commands of item 1 contact the firmware host of OpenBSD and the configured mirror. Without a connection they end without result. These connections are entries of the connection list that ADR-0027 requires (NFR-PRV-002), and the duration of the first start with and without a network is measured by VT-003.
 
@@ -409,7 +411,7 @@ The Setup Assistant (KC-03) is a graphical program that runs as the session user
 | 5 Privacy and security | Presents the state of automatic update checks, audio recording, and video recording as read from the system, and names the Settings panel for each. | Reading only | FR-FBS-005 |
 | 6 Completion | Points to the built-in documentation and to Backup, and states that a backup is the only protection against the loss of the disk passphrase. States that the Setup Assistant can be started again from Settings. | None | FR-FBS-006 |
 
-Every step can be skipped, and a system on which every step was skipped is fully usable (FR-FBS-007). The Setup Assistant performs no privileged action itself (AR-4), stores no state of the system (AR-3), and repeats no question of the Installer. A step that was interrupted is repeated from its start and produces the same result (NFR-REL-004).
+Every step can be skipped, and a system on which every step was skipped is fully usable (FR-FBS-007). The Setup Assistant performs no privileged action itself (AR-4), stores no state of the system (AR-3), and repeats no question of the Installer. A step that was interrupted is repeated from its start and produces the same result (NFR-REL-004). For steps 3 and 4, which install firmware and updates, this does not hold after a loss of power while the firmware package is installed or packages are replaced, or within one second after the tool has ended (KOS-ARC-06, section 10.5).
 
 ## 9. Backup and restore architecture
 
@@ -498,7 +500,7 @@ A user who departs from the documented answers and configures a network at the i
 |---|---|---|
 | Language and accessibility | Supported languages, keyboard operation, enlarged text, high contrast, speech where available | English text console without assistive functions (KOS-REQ-04, section 6). The language of the system is chosen in the Setup Assistant. |
 | Storage layout | Template of section 4 | Automatic layout of the baseline release, which includes filesystems for `/usr/src` and `/usr/obj`, because the template interface exists only in unattended mode ([S-SRC-INSTALL-SUB]). FR-INS-021 applies to the graphical Installer. |
-| Minimum disk size | Published value of section 4.4 | A separate value, because the automatic layout reserves space for the two additional filesystems. It is measured with the automatic layout in VT-004, and it is not smaller than the size at which kernel relinking succeeds with that layout (record of VT-032). |
+| Minimum disk size | Published value of section 4.4 | A separate value, because the automatic layout reserves space for the two additional filesystems. It is measured with the automatic layout in VT-004, and it is not smaller than the size at which kernel relinking succeeds with that layout (record of VT-032). On a disk of 40 GB, `/usr/local` of that layout did not hold the working set of VT-010 with room for an update (section 4.3). What follows for this path is not decided. |
 | Hibernation | Swap sized by the rule of section 4.3 | Swap sized by the automatic layout. Whether the system is prepared for hibernation follows from the condition of section 4.3. |
 | Disk encryption | Preselected, passphrase only | Offered by the installer with the default "no". The documented answer selects it. A key disk is offered by the installer and is outside the documented answers. |
 | Passphrase | Held in the response file in memory. Character set checked. | Typed at the prompt of the installer, never stored. No check of the character set. |

@@ -3,7 +3,7 @@
 | Field | Value |
 |---|---|
 | Document ID | KOS-OPS-01 |
-| Version | 1.0.4 |
+| Version | 1.0.5 |
 | Status | Approved by the project owner on 2026-12-08 |
 | Date | 2026-12-29 |
 
@@ -13,18 +13,18 @@ This document specifies how a kulea OS release is built, assembled, signed, and 
 
 Related subjects are specified elsewhere and are referenced, not repeated: the key procedure and the integrity of the build in [KOS-SEC-06](../security/supply-chain.md), the pipeline in [KOS-OPS-02](ci.md), the release candidate cycle in [KOS-OPS-04](quality-assurance.md), section 10, the criteria for a release in [KOS-PMG-05](../project/release-readiness.md), maintenance after a release in [KOS-OPS-05](maintenance-support.md), and the licensing obligations of a release in [KOS-OPS-06](licensing.md).
 
-No release infrastructure exists. No kulea package has been built, no image has been assembled, and no key has been generated. The document describes the specified procedure. The parts that depend on behavior of the baseline release that the project has not yet observed name the validation task that establishes it.
+No release infrastructure exists. No package of the product has been built, no image has been assembled, and no key of a release series has been generated; validation tasks built test packages and signed them with test keys. The document describes the specified procedure. The table names, for each part, the validation task that establishes the behavior of the baseline release on which it depends, and the state of the task. The sections state the results of the tasks that are complete.
 
-| Part of the procedure | Established by |
-|---|---|
-| Build hosts, isolation, and build through the ports framework | VT-032, VT-031 |
-| kulea package repository and the behavior of the package tools with it | VT-009 |
-| Image assembly without building OpenBSD | VT-033, with VT-002 for the installation environment |
-| Offline package set of the image | VT-010 |
-| Key procedure and signing sessions | VT-025 |
-| Upgrade rehearsal | VT-008 |
-| Source archive of an image | VT-037 |
-| Comparison of two builds | VT-011 |
+| Part of the procedure | Validation task | State |
+|---|---|---|
+| Build hosts, isolation, and build through the ports framework | VT-032, VT-031 | VT-032 is complete (sections 4.2 and 5.2). VT-031 is open |
+| kulea package repository and the behavior of the package tools with it | VT-009 | Complete (section 5.2; KOS-ARC-06, section 6) |
+| Image assembly without building OpenBSD | VT-033, with VT-002 for the installation environment | Open |
+| Offline package set of the image | VT-010 | Complete, with a working set that is no decision (section 6.4) |
+| Key procedure and signing sessions | VT-025 | Open |
+| Upgrade rehearsal | VT-008 | Open |
+| Source archive of an image | VT-037 | Open |
+| Comparison of two builds | VT-011 | Open |
 
 ## 2. Release types
 
@@ -187,20 +187,20 @@ The packages into which the components are divided, and their names, are decided
 ### 5.2 Build of the packages
 
 1. The framework verifies the checksums of the distribution files, builds each port as the build account, runs the tests of the port, installs the result into a staging directory, and creates the package from it with `pkg_create(1)` ([S-MAN-PORTS7]). VT-032 observed these steps for a test port on OpenBSD 8.0 (record of VT-032).
-2. Release builds use the bulk build tool and the build chroot of the ports infrastructure, so that a port sees its declared dependencies only (KOS-SEC-06, section 7.2). Dependencies are taken from official packages. The framework has a setting that makes it retrieve missing dependency packages from the package path before it builds them ([S-MAN-PORTS7]). VT-032 built and packaged a test port without dependencies with these tools on OpenBSD 8.0 and established the following for their configuration (record of VT-032). VT-009 built a test port with dependencies, from a project ports directory, with the same tools (record of VT-009, rows B-1 to B-4).
+2. Release builds use the bulk build tool and the build chroot of the ports infrastructure. The intent is that a port sees its declared dependencies only (KOS-SEC-06, section 7.2); the third point of the list below states that this is not established. Dependencies are taken from official packages. The framework has a setting that makes it retrieve missing dependency packages from the package path before it builds them ([S-MAN-PORTS7]). VT-032 built and packaged a test port without dependencies with these tools on OpenBSD 8.0 (record of VT-032), and VT-009 built a test port with dependencies, from a project ports directory (record of VT-009, rows B-1 to B-4). The two tasks established the following for the configuration of the tools.
    - The build directory needs a file system of its own that permits device files, has the option `wxallowed`, and can be reached by the accounts `_dpb`, `_pbuild`, and `_pfetch`. The automatic layout of the baseline release has no such file system.
    - The bulk build tool ends with status 0 also when a port fails. The release procedure therefore reads its report and its logs, and checks that every package exists.
    - That a port sees its declared dependencies only did not hold in the run of VT-009: a package that an earlier build of the run had installed was still present, and a later port found a program that it does not declare (row B-4). Which setting achieves the separation was not examined.
    - The bulk build tool turns off the setting by which the framework retrieves missing dependency packages. The official packages of the dependencies are therefore verified and placed in the package directory of the chroot before the build (row B-4).
    - The project ports directory is named in `PORTSDIR_PATH` beside the ports tree and holds its ports under a category directory (row B-1). The account registry of the ports tree needs one line for each account of the project; without it, or with another identifier, packaging fails (row B-2).
-3. The framework writes the packages and a list of their checksums to its package directory ([S-PORTS-INFRA]). The packages are unsigned. The ports framework contains no signing step ([S-PORTS-INFRA]), and signing takes place in a signing session (section 7). The framework installs the packages that it has built with the setting `TRUSTED_PKG_PATH`, which waives the signature check of `pkg_add(1)`. A test that installs a package as a user does therefore uses the signed package of the signing session (record of VT-032). In VT-009 the package directory held package files and links only after `make package`, and no list of checksums; `pkg_sign(1)` signed the packages as an unprivileged user (record of VT-009, row B-3).
+3. The framework writes the packages to its package directory ([S-PORTS-INFRA]). In VT-009 it wrote no list of their checksums (row B-3); the release build computes the checksums for the build record (section 4.4). The packages are unsigned. The ports framework contains no signing step ([S-PORTS-INFRA]), and signing takes place in a signing session (section 7). The framework installs the packages that it has built with the setting `TRUSTED_PKG_PATH`, which waives the signature check of `pkg_add(1)`. A test that installs a package as a user does therefore uses the signed package of the signing session (record of VT-032). In VT-009 the package directory held package files and links only after `make package`; `pkg_sign(1)` signed the packages as an unprivileged user (record of VT-009, row B-3).
 
 ### 5.3 Checks on the built packages
 
 | Check | Fails when | Requirement |
 |---|---|---|
 | Port structure | `portcheck(1)` reports a problem (KOS-ARC-03, section 6.2), or the library dependency check of the framework reports a library that the port does not declare ([S-MAN-PORTS7]). Every package build sets `CHECK_LIB_DEPENDS=Yes`, with which the build of the package ends with an error on such a library. The target `port-lib-depends-check` reports the library and ends with status 0 (record of VT-032). | NFR-MNT-005 |
-| Package conformance | A package name does not begin with `kulea-`, or a name or a path of a packing list occurs in the package index of the baseline release. | NFR-CMP-004 |
+| Package conformance | A package name does not begin with `kulea-`, or a name of a packing list occurs in the package index of the baseline release, or a path of a packing list occurs in the database of the official package `pkglocatedb` (KOS-ARC-06, section 6.4). | NFR-CMP-004 |
 | Version | A package version differs from the version of the build. | ADR-0026 |
 | Component inventory | A file of a packing list belongs to no entry of the component inventory. | NFR-MNT-001 |
 | Dependency list | The crate list of a port differs from the lock file, or a crate is absent from the reviewed list. | NFR-MNT-004 |
@@ -299,6 +299,8 @@ The project signs what it has built or assembled, with the keys and under the tw
 
 The checksum list of an image names the image file and the files that are published with it: the inventory, the manifest of the source archive, the release notes, and the notice document. One signature therefore covers the image and its accompanying records.
 
+KOS-SEC-06, section 4.5, and KOS-ARC-05, section 2.1, name a fourth signed artifact: the checksum list of the project content on an image, signed with the media key. Its place in the assembly steps and in the signing sessions is not specified in this document yet.
+
 ### 7.2 Signing sessions of a release
 
 | Session | Content | Precedes |
@@ -347,7 +349,7 @@ These controls do not prevent a person who controls the path between a system an
 | Candidate location | The artifacts of the current release candidate, in the same arrangement, at an address that no general release is configured to use | Project test systems and testers |
 | Preview location | Development previews | Contributors |
 
-All locations serve static files over HTTPS. No location holds a private key. The integrity of every artifact rests on its signature and not on the server, so a location can be served by hosts that the project does not operate (KOS-SEC-06, section 8.1).
+All locations serve static files over HTTPS. The server of the kulea package repository also returns a directory listing, from which `pkg_add(1)` takes the list of packages (KOS-ARC-06, section 6.2). No location holds a private key. The integrity of every artifact rests on its signature and not on the server, so a location can be served by hosts that the project does not operate (KOS-SEC-06, section 8.1).
 
 ### 8.2 Publication of a candidate
 
@@ -359,7 +361,7 @@ Publication starts when the release readiness record contains the approval of th
 
 1. Copy the artifacts of the approved candidate to their locations without any change. The checksum of every copied file equals the checksum in the ceremony record.
 2. Publish the package set as a unit. The complete set is uploaded under a new directory name, and the directory that the package path names is switched to it in one step, so that a system never sees a part of a build (KOS-SEC-06, section 8.3).
-3. From a host that took no part in the build, download the published files and verify them as in section 8.2.
+3. From a host that took no part in the build, download the published files and verify them as in section 8.2. The host also retrieves the directory listing of the package repository and checks that every file that it names is present: in VT-009 `pkg_add(1)` passed over a listed file that was missing and installed an older one without a message (KOS-ARC-06, section 6.2).
 4. Publish the descriptors. In step U the first descriptor of the new series is published with the package set, and the descriptor of the current series that names the new series is published last. Its availability is the publication of the upgrade path (section 3.3).
 5. Publish the release notes, the list of versions with the new status, and, for an image, the download page with the verification instructions, the inventory, and the source archive.
 6. Announce the release on the project site, with the advisories that it closes.
@@ -501,7 +503,7 @@ The version numbers of the general releases of a series are not always consecuti
 | Dependency list of a version | For each third-party crate compiled into a component: name, version, license, checksum, and the reference to its review (NFR-MNT-004) | Release build, from the lock file. It equals the reviewed list of KOS-SEC-06, section 6.3. |
 | Software inventory of an image | For each file set, official package, firmware package, and kulea package on the image: name, version, license, license class, origin, and SHA-256 checksum (NFR-LIC-002) | Media builder, from the content of the image (KOS-OPS-06, section 5.2) |
 
-No inventory is written by hand. The release build compares the software inventory with the inputs of the assembly (section 6.6, check 8).
+No inventory is written by hand. The Media builder compares the software inventory with the inputs of the assembly (section 6.6, check 8).
 
 ### 10.4 Notice document
 
@@ -513,7 +515,7 @@ The release records (DLV-6) of a version are the build record, the assembly reco
 
 ## 11. Reproducibility
 
-NFR-MNT-008 states the objective, with priority P2: two builds of a kulea package from the same source revision in the documented build environment produce packages with identical contents. The objective is not established. No kulea package has been built.
+NFR-MNT-008 states the objective, with priority P2: two builds of a kulea package from the same source revision in the documented build environment produce packages with identical contents. The objective is not established. No two builds of a package have been compared.
 
 1. **What is compared.** The comparison covers unsigned packages: their packing lists and the checksums of their files. Signed packages are not compared, because the package tools record the date of signing in a signed package ([S-SRC-PKG-ADD]).
 2. **Known obstacles.** The properties of the toolchain that bear on identical output are recorded in KOS-ARC-03, sections 3.3 and 3.4: the Cargo option that removes build paths from compiled output is not available in the stable toolchain, and the cargo module of the ports tree runs the build without the option that enforces the lock file. The second is covered by the dependency list check of section 5.3.

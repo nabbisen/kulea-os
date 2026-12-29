@@ -3,9 +3,9 @@
 | Field | Value |
 |---|---|
 | Document ID | KOS-REQ-03 |
-| Version | 1.0.2 |
+| Version | 1.0.3 |
 | Status | Approved by the project owner on 2026-12-08 |
-| Date | 2026-12-12 |
+| Date | 2026-12-29 |
 
 ## 1. Purpose
 
@@ -69,7 +69,7 @@ The table states the highest tier for which each proposed platform is eligible a
 |---|---|---|---|
 | amd64 computers with UEFI firmware and Intel or AMD integrated or discrete graphics | Tier 1 | Kernel mode setting drivers for Intel and AMD graphics are part of the kernel. OpenBSD provides base patches and updated binary packages for amd64. | [S-SRC-GENERIC-AMD64], [S-MAN-SYSPATCH], [S-MIR-STABLE-80] |
 | amd64 computers whose only graphics device is an NVIDIA device | Tier 3 | The kernel has no driver for NVIDIA graphics devices, so the display has no kernel mode setting. The X sets contain the X driver `nv` for NVIDIA devices. Whether the X server uses it or the firmware frame buffer on such a computer, and with what acceleration, has not been observed (record of VT-039, section 10). | [S-SRC-TREE], [S-MAN-EFIFB] |
-| amd64 virtual machines | Tier 2 | The requirements for wireless networking, suspend, and battery do not apply to a virtual machine. `vmd(8)` guests have no graphical console (PC-14), so qualification uses hypervisors that provide one. | [S-OB-FAQ-VMM] |
+| amd64 virtual machines | Tier 2 | The requirements for wireless networking, suspend, hibernation, and battery do not apply to a virtual machine. `vmd(8)` guests have no graphical console (PC-14), so qualification uses hypervisors that provide one. | [S-OB-FAQ-VMM] |
 | arm64 Apple Silicon computers (M1 and M2 families listed by OpenBSD) | Tier 3 | OpenBSD does not provide updated binary packages for arm64 (PC-4). The graphics driver provides kernel mode setting without a driver for the graphics processor. A UEFI environment installed by a separate installer is a prerequisite (PC-15). The source tree contains no driver for the internal camera or the fingerprint sensor. The wireless driver's manual states that its firmware is outdated and contains known vulnerabilities. | [S-MIR-STABLE-80], [S-MAN-APLDRM], [S-SRC-TREE], [S-OB-ARM64], [S-MAN-BWFM] |
 | arm64 Raspberry Pi 4 Model B, Raspberry Pi 400, Compute Module 4 | Tier 3 | OpenBSD does not provide updated binary packages for arm64 (PC-4). The kernel configuration contains no graphics driver for these boards other than the firmware frame buffer, and no driver for onboard or HDMI audio. The onboard wireless adapter uses the driver whose manual states that its firmware is outdated and contains known vulnerabilities. | [S-MIR-STABLE-80], [S-SRC-GENERIC-ARM64], [S-MAN-SIMPLEFB], [S-MAN-BWFM] |
 | arm64 Raspberry Pi 5 | Unsupported | The release notes of OpenBSD 7.8 announce support for this board "with console on serial port". The release notes of OpenBSD 7.9 and 8.0 do not mention the board. | [S-OB-78], [S-OB-79], [S-OB-80] |

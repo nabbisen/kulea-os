@@ -3,9 +3,9 @@
 | Field | Value |
 |---|---|
 | Document ID | KOS-PMG-02 |
-| Version | 1.0.0 |
+| Version | 1.0.1 |
 | Status | Approved by the project owner on 2026-12-08 |
-| Date | 2026-12-08 |
+| Date | 2026-12-29 |
 
 ## 1. Purpose
 
@@ -60,7 +60,7 @@ Each ADR states the kind of basis on which its recommendation rests.
 | Class | Meaning |
 |---|---|
 | Verified | The facts that determine the recommendation were verified in primary sources. No outstanding validation is expected to change the recommendation. |
-| Validation pending | The facts were verified in primary sources, and the recommendation also depends on behavior that has not yet been observed on the baseline release. The named validation tasks are required before or as a condition of acceptance. |
+| Validation pending | The facts were verified in primary sources, and the recommendation also depends on behavior that had not been observed on the baseline release when the ADR was written. The named validation tasks are required before or as a condition of acceptance. The class of an ADR is reviewed when it is decided or when its condition is met. The header of the ADR records the results of the tasks that are complete. |
 | Policy | The choice lies within the discretion of the project owner. Evidence informs the choice and does not determine it. |
 
 ### 5.2 Decision gates
@@ -138,6 +138,8 @@ The column Validation names the validation tasks whose results decide the ADR. S
 
 The column Selected approach of section 5.3 states the recommendation of an ADR with the status Proposed and the decision of an ADR with the status Accepted.
 
+The column Conditions repeats the conditions as they were set on the date of the decision. Of the validation tasks that it names, VT-027, VT-007, VT-015, and VT-013 are complete, and the header of each ADR records their results.
+
 | ADR | Decision | Date | Conditions |
 |---|---|---|---|
 | [ADR-0001](../adr/0001-distribution-model.md) | Accepted | 2026-12-08 | None. VT-027 verifies the decided approach after the decision (section 8). |
@@ -161,7 +163,7 @@ Development of the distribution layer (Phase 2) starts only when the ADRs with g
 
 ## 7. Matters without a decision record
 
-The documents identify the following matters that need a decision and have no ADR at the date of this document. Each is decided by the project owner in the form of section 3, as a new ADR or as a revision of the ADR named.
+The documents identify the following matters that need a decision and have no ADR at the date of this document. The matters 8 to 12 arose from the validation tasks of Phase 1. Each is decided by the project owner in the form of section 3, as a new ADR or as a revision of the ADR named.
 
 | No. | Matter | Where it arises | Needed by |
 |---|---|---|---|
@@ -172,3 +174,8 @@ The documents identify the following matters that need a decision and have no AD
 | 5 | Whether an email client stays in the default application set. The one candidate with updated stable packages is built without the sandbox of the application (KOS-SEC-02, section 5.3). | ADR-0030, FR-APP-001 | G2 |
 | 6 | The periods and thresholds that the operations documents propose: descriptor review and renewal, retention of an ended series, the threshold for a missing application update, the periods for vulnerability reports, the retention of request logs. | KOS-OPS-01, KOS-OPS-05 | Before the first general release |
 | 7 | The contribution terms: inbound license and sign-off. | KOS-OPS-06, section 9, ADR-0022 | Before the first external contribution |
+| 8 | What the product does after a loss of power while packages are replaced. | KOS-ARC-06, section 10.5 | G1 |
+| 9 | How the public keys of the project are put back when they are missing or changed. | KOS-SEC-06, section 3.1 | G1 |
+| 10 | How a daemon of the project is restarted after an update. | KOS-ARC-06, section 4.5 | G1 |
+| 11 | Whether the Installer can tell a changed package from a damaged one (FR-INS-013). | KOS-ARC-05, section 3.5 | G2 |
+| 12 | What follows for the standard installer path from the space that the automatic layout of the baseline release gives `/usr/local`. | KOS-ARC-05, section 10.3; header of ADR-0012 | G2 |

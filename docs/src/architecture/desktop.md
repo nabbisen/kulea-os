@@ -3,9 +3,9 @@
 | Field | Value |
 |---|---|
 | Document ID | KOS-ARC-04 |
-| Version | 1.0.9 |
+| Version | 1.0.10 |
 | Status | Approved by the project owner on 2026-12-08 |
-| Date | 2026-12-26 |
+| Date | 2026-12-29 |
 
 ## 1. Purpose
 
@@ -13,7 +13,7 @@ This document specifies layer L6 of the system architecture ([KOS-ARC-01](system
 
 The content is the specified design. It follows the recommendations of ADR-0009, ADR-0010, ADR-0011, ADR-0016, ADR-0024, ADR-0025, ADR-0030, and ADR-0031, of which ADR-0009 is Accepted and the others have the status Proposed ([KOS-PMG-02](../project/decisions.md)). It has no implementation.
 
-The evidence for this document is the content of the OpenBSD 8.0 package indexes, the OpenBSD ports and source trees, the Xenocara sources, and the documentation and repositories of the upstream projects. No candidate was installed or run for this document. A statement about run-time behavior on OpenBSD is therefore written as a design statement, and the validation task that establishes the behavior is named ([KOS-PMG-04](../project/backlog.md), section 3). Facts taken from the development trees are re-verified against the 8.0 release in VT-039.
+The evidence for this document is the content of the OpenBSD 8.0 package indexes, the OpenBSD ports and source trees, the Xenocara sources, and the documentation and repositories of the upstream projects. VT-039 checked the facts taken from the development trees against the 8.0 release ([KOS-REF-02](../reference/sources.md)). No candidate was installed or run for the evaluation of section 2. The Xfce profile was run in guests of the test rig by validation tasks; a statement that rests on one of them names the record of the task and holds for that guest. Every other statement about run-time behavior on OpenBSD is a design statement, and the validation task that establishes the behavior is named ([KOS-PMG-04](../project/backlog.md), section 3).
 
 ## 2. Candidate evaluation
 
@@ -33,7 +33,7 @@ The evaluation follows these rules.
 
 | Candidate | Kind | Latest upstream release | Package in OpenBSD 8.0 | Display path on OpenBSD |
 |---|---|---|---|---|
-| Xfce | Desktop environment | 4.20, released 2024-12-15. Pre-releases of 4.22 are scheduled for 2026-12-15 and 2027-01-15. No date is set for 4.22 ([S-XFCE-RELEASES]). | `xfce-4.20.0p0` | X11, with every component. The port describes Wayland support as initial and names two other compositors for it ([S-PORTS-XFCE]). |
+| Xfce | Desktop environment | 4.20, released 2024-12-15. The roadmap of 4.22, as read on 2026-12-05, schedules the first pre-release for 2026-12-15 and sets no date for 4.22 ([S-XFCE-RELEASES]). | `xfce-4.20.0p0` | X11, with every component. The port describes Wayland support as initial and names two other compositors for it ([S-PORTS-XFCE]). |
 | niri | Wayland compositor | 26.04, released 2026-04-25. One release in the 12 months before 2026-12-05 ([S-NIRI-REPO]). | `niri-26.04` | Wayland only. |
 | MATE | Desktop environment | 1.28, released 2024-02-27. Development tags of 1.29 in November 2026 ([S-MATE-SITE]). | `mate-1.28` | X11. |
 | LXQt | Desktop environment | 2.5.0, released 2026-11-05 ([S-LXQT-RELEASES]). | `lxqt-2.4.0p0`. The ports tree of 2026-12-05 contains 2.5.0 and a Wayland session package ([S-PORTS-LXQT]). | X11. Wayland with one of four packaged compositors. |
@@ -108,7 +108,7 @@ The browser, the email client, and the office suite of the default application s
 | LXQt | As for Xfce, with the Qt 6 libraries as an additional stack beside the GTK stack of the kulea OS components. | Upstream releases twice a year. The release notes of 2.5.0 record that a KDE library on which the monitor settings depend ended its X11 support ([S-LXQT-RELEASES]). |
 | GNOME | Not determined: the packaged version cannot follow upstream. | Upstream releases from 50 on contain no X11 back end, and the upstream session manager relies on the systemd service manager from 49 on ([S-GNOME-RELEASES]). The port keeps the session manager at a pre-release of 49 and the display manager at 48 ([S-PORTS-GNOME]). |
 | KDE Plasma | Not determined: the packaged series is the last with an X11 session. | Upstream 6.8 starts Wayland sessions only, and upstream supports the X11 session of the earlier series "into early 2027" ([S-KDE-ANNOUNCE]). |
-| Cinnamon | The creation and maintenance of at least ten ports. ADR-0004 and ADR-0005 exclude this work. | No porting work for OpenBSD was found in the archive of the OpenBSD ports mailing list ([S-MARC-PORTS]). |
+| Cinnamon | The creation and maintenance of the ports of the desktop: no port of Cinnamon exists, and none of the twelve components that were searched is a port (section 2.3). ADR-0004 and ADR-0005 exclude this work. | No porting work for OpenBSD was found in the archive of the OpenBSD ports mailing list ([S-MARC-PORTS]). |
 | COSMIC | The creation and maintenance of ports for about 30 component repositories. ADR-0004 and ADR-0005 exclude this work. | Upstream published ten feature releases between 2026-07-14 and 2026-12-01 ([S-COSMIC-REPO]). No porting work for OpenBSD was found ([S-MARC-PORTS]). |
 
 ### 2.8 Constraints taken from the evaluation
@@ -139,7 +139,7 @@ The following conclusions are the project's own and are the basis of ADR-0009 an
 
 ### 3.1 Form of the profile
 
-The Xfce profile is delivered as a desktop profile package (KC-13): a kulea package that contains the session start file of section 4.4, the defaults of section 3.3, and the commands of section 9, and whose dependencies name the official packages of section 3.2, except those for which the table of that section states another origin. The official packages are installed unmodified from the OpenBSD package repository (ADR-0004). The resolution of dependencies across the two repositories is specified in [KOS-ARC-06](packages-updates.md), section 6, and validated in VT-009.
+The Xfce profile is delivered as a desktop profile package (KC-13): a kulea package that contains the session start file of section 4.4, the defaults of section 3.3, and the commands of section 9, and whose dependencies name the official packages of section 3.2, except those for which the table of that section states another origin. The official packages are installed unmodified from the OpenBSD package repository (ADR-0004). The resolution of dependencies across the two repositories is specified in [KOS-ARC-06](packages-updates.md), section 6, which states what VT-009 observed.
 
 The profile depends on the base meta-package `xfce` and on individually named additional packages. It does not depend on the meta-package `xfce-extras`, which adds six applications, three file manager plugins, and 23 panel plugins ([S-PORTS-XFCE]). The profile names the packages among them that a requirement calls for (DP-3).
 
@@ -230,7 +230,7 @@ The session record programs write and remove the record from which the Privilege
 
 The consequences for the design are:
 
-1. The login class `kulea` of ADR-0028 governs the resource limits of the graphical session. VT-014 shows this for a class supplied in `/etc/login.conf.d`: in a session that `xenodm(1)` starts, in the fallback session, and in a program that a start entry of the session runs (record of VT-014, section 6). The class sets limits only. An environment for the session comes from the session start file of the profile.
+1. The login class `kulea` of ADR-0028 governs the resource limits of the graphical session. VT-014 shows this for a class supplied in `/etc/login.conf.d`: in a session that `xenodm(1)` starts, in the fallback session, and in a program that a start entry of the session runs (record of VT-014, section 6). The class sets no environment: the environment of the session comes from the session start file of the profile.
 2. The default configuration file of the display manager exports the run-time directory variable that the user context sets ([S-XENOCARA-XENODM]). The kulea file keeps the entry.
 3. Direct sign-in of the root account is refused by the widget resource and, independently, by the disabled root password (ADR-0028).
 
@@ -322,7 +322,7 @@ Three statements bound this design.
 
 1. Suspend at the critical level keeps the session in memory and reduces consumption. Unsaved work is lost if the battery is exhausted before external power is connected. Hibernation does not have this limit, which is the reason for selecting it where the installation is prepared for it. Hibernation is qualified per model (HW-009), and the qualified hardware list states the models for which it is not qualified.
 2. The levels and the action are system settings. The first general release provides no graphical control for them. An administrator changes them with the service flags of `apmd(8)`, as the OpenBSD documentation describes, and the user guide states the procedure.
-3. VT-013 examined the idle suspend setting of the power manager: it suspends through ConsoleKit2 in variant B and suspends nothing in variant A. The action at the critical level is not observable in the test rig, which has no battery, and stays for hardware qualification. VT-015 covers the indicator, the notification, and brightness.
+3. VT-013 examined the idle suspend setting of the power manager: it suspends through ConsoleKit2 in variant B and suspends nothing in variant A. The action at the critical level, the indicator of the battery, the notification at the low level, and the brightness control are not observable in the test rig, which has no battery and no backlight, and stay for hardware qualification (record of VT-015, rows V-2 and V-5). VT-015 observed that the power manager and the UPower daemon run and that the UPower daemon reports no battery; the popup of the indicator was not opened (row V-4).
 
 ### 5.2 Screen lock
 
@@ -387,7 +387,7 @@ Speech reaches the audio device through the audio output library of the speech s
 
 ### 5.8 Network status and other services
 
-1. The network status item and the list of wireless networks are provided by the Session Agent and by Settings (section 7, KOS-ARC-07), because no packaged tool provides them (section 2.5).
+1. The network status item and the list of wireless networks are provided by the Session Agent and by Settings (section 7, KOS-ARC-07), because no candidate brings them (section 2.5).
 2. Display arrangement and resolution are set with the display settings of Xfce (FR-DSK-006).
 3. Printing to printers is not part of the profile in the first general release (FR-DSK-013).
 
@@ -430,7 +430,7 @@ Rules:
 4. The agent uses the profile only through the interfaces of section 9 (AR-7).
 5. The agent keeps no copy of system state. It reads state when an event arrives and when a status item is opened (AR-3).
 
-The session action command is a second program of the component. It is started by a session menu entry, sends one request for operation OP-05 to the Privileged Helper, reports a refusal to the user, and ends. It is not a background process. It is part of the product only if ADR-0009 is accepted with variant A of section 5.1, and it extends the responsibility that KOS-ARC-01, section 5.8, states for the component.
+The session action command is a second program of the component. It is started by a session menu entry, sends one request for operation OP-05 to the Privileged Helper, reports a refusal to the user, and ends. It is not a background process. It is part of the product only if variant A of section 5.1 is chosen at gate G1, and it extends the responsibility that KOS-ARC-01, section 5.8, states for the component.
 
 ## 8. niri profile
 
@@ -474,7 +474,7 @@ The niri profile is offered only when all of the following conditions are met. A
 
 ## 9. Profile interface contract
 
-The distribution layer depends on a desktop profile only through the interfaces of KOS-ARC-01, section 8. The table states how each interface is provided and which validation task establishes its behavior.
+The distribution layer depends on a desktop profile only through the interfaces of KOS-ARC-01, section 8. The table states how each interface is provided and which validation task establishes its behavior. VT-013, VT-015, and VT-017 are complete, and sections 3, 5, and 10 state what they observed for the Xfce profile.
 
 | Interface | Used by | Xfce profile | niri profile | Established by |
 |---|---|---|---|---|
@@ -506,7 +506,7 @@ The following limitations belong to the specified design. They are published in 
 6. **Dependencies of the lock before suspend.** The lock before suspend requires `apmd(8)`, the lock request receiver, the screen locker, and the session message bus to be running. `apmd(8)` is part of the default service set. A session started from an own `.xsession` file, and a system on which an administrator has turned `apmd(8)` off, do not have this lock. If the lock is not confirmed within five seconds, the computer suspends, the event is logged, and the lock is requested again on resume (section 5.2). A session whose lock request receiver does not act stays unlocked.
 7. **Battery settings.** The critical battery level and its action have no graphical control in the first general release (section 5.1).
 8. **Integration verified in part.** VT-015 observed the sign-in, the start of the session, the defaults of the profile, the panel, the screen lock on request, and audio output in a guest of the test rig (record of VT-015). VT-013 observed the power actions, the lock before suspend and on resume, and the log of notifications in guests of the rig, with additions of the rig that a computer does not have (record of VT-013, section 3). The lid, the battery, the backlight, and the behavior of the firmware and the display of a computer at a suspend are not observed. Accessibility and input are the subject of VT-018 and VT-019. No service is described as supported before its evidence exists (DP-10).
-9. **Resource figures.** The only memory and processor figures for the profile are those of one guest of the test rig (record of VT-015, section 6.6). They are no budget. The budgets of NFR-PRF-004 are set from the measurements of VT-015 and VT-041.
+9. **Resource figures.** The only memory and processor figures for the profile are those of one guest of the test rig (record of VT-015, section 6.6). They are no budget. The budgets of NFR-PRF-004 are approved on the measurements of the development previews on the reference machines (VT-041).
 10. **Devices that present themselves as media devices.** The virtual filesystem layer of the file manager is built without its back ends for media transfer devices and cameras ([S-PORTS-GNOME]). Access to telephones and cameras that use these protocols is not provided by the profile.
 11. **Graphics requirement of the alternative profile.** The niri profile does not operate on a display without kernel mode setting and hardware acceleration ([S-NIRI-WIKI]).
 12. **Wayland.** The default profile is an X11 session. The Wayland compositor of the Xfce project has preview releases and no OpenBSD port ([S-XFCE-WAYLAND-ROADMAP], [S-PORTS-TREE]). A change of the display path of the default profile is a new decision that replaces ADR-0009.
@@ -517,7 +517,7 @@ The following limitations belong to the specified design. They are published in 
 17. **A component that the kernel ends for a refused call shows nothing.** A program under `pledge(2)` that makes a call outside its promises is ended. Started from the desktop, it disappears without a message and without a line in a log. It leaves a core file in the home directory, readable by its owner only, which in VT-017 held the text that had been typed into the program (record of VT-017, sections 4.10 and 4.13). Whether a refusal is reported, and whether a component may leave a core file, are open questions for gate G1.
 18. **Keyboard focus and contrast of GTK 4 programs under the theme of the session.** With the theme of the profile, the keyboard focus on a button and on a check box of a GTK 4 program changes no pixel, the border of the check box has a contrast of 1.77 to 1, and the check box is 23 pixels high (AX-004, AX-012). With the high-contrast theme the focus is drawn when the theme is set before the program starts (record of VT-017, sections 4.14 and 6). The theme of the profile for GTK 4 programs is chosen at gate G1.
 19. **Text size changed while a program runs.** A GTK 4 program that starts at 200 % keeps its layout. After a change to 200 % while it ran, the lower part of its window was below the display of the guest (record of VT-017, section 4.14).
-20. **Automatic sign-in leaves no sign-in window.** When automatic sign-in is turned on, it takes effect at the next sign-out: the account that is named is signed in, whoever signed out. A sign-out of that account signs it in again at once. No sign-in window appears, and no other account can sign in at the display until an administrator turns automatic sign-in off. The setup program of the profile does not run for such a sign-in, so nothing that a session needs depends on it alone (record of VT-012, section 6.6). Whether the product offers automatic sign-in in this form is an open question for gate G1.
+20. **Automatic sign-in leaves no sign-in window.** When automatic sign-in is turned on, it takes effect at the next sign-out: the account that is named is signed in, whoever signed out. A sign-out of that account signs it in again at once. No sign-in window appears, and no other account can sign in at the display until an administrator turns automatic sign-in off. The setup script of the display manager (section 4.2) does not run for such a sign-in, so nothing that a session needs depends on it alone (record of VT-012, section 6.6). Whether the product offers automatic sign-in in this form is an open question for gate G1.
 21. **No sign-in window after an abnormal end of the display manager.** If the main process of the display manager ends during a session, the session goes on. The display manager cannot be started again while the X server of the ended one runs, and after the sign-out no sign-in window appears (record of VT-012, section 6.6). A restart of the computer ends that X server; that the sign-in window then appears was not tried. What the product does in this state is an open question for gate G1.
 
 <!-- source-links -->

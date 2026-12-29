@@ -80,9 +80,9 @@ The following facts bear on the choice.
 
 | Destination | Transport | Requested | Visible to the server |
 |---|---|---|---|
-| Mirror of `/etc/installurl` | HTTPS for the default mirror | The signed patch list, parts of the patches that are not installed, the package directory listings, the `quirks` package, and data of packages for which a newer version exists | Network address, time, release, architecture, and the patches and packages concerned |
-| `firmware.openbsd.org` | HTTP | The signed firmware list | Network address, time, and release. The request is readable on the network path. |
-| `ftp.openbsd.org` | HTTPS | The signed list of the system databases | Network address, time, and release |
+| Mirror of `/etc/installurl` | HTTPS for the default mirror | The signed patch list, a part of each patch archive that is not installed, the signed patch file of each such patch, the package directory listings, the `quirks` package, and the beginning of the archive of each installed package that `packages-stable` holds, also when no newer version exists. With updates available the requests name further installed packages (record of VT-007, section 6.5) | Network address, time, release, architecture, the patches concerned, and the names of the installed packages that `packages-stable` holds, at every check |
+| `firmware.openbsd.org` | HTTP | The signed firmware list, when a device of the computer asks for firmware. Without such a device `fw_update -n` sends no request (record of VT-007, row F-1) | Network address, time, and release. The request is readable on the network path. |
+| `ftp.openbsd.org` | HTTPS | The signed list of the system databases, and the archive when the list has changed. While an update is available and not installed, every check retrieves the archive again (record of VT-007, row B-2) | Network address, time, and release |
 | kulea package repository | HTTPS | The directory listing, data of kulea packages for which a newer version exists, and the release descriptor | Network address, time, release, architecture, and the kulea packages concerned |
 
 The requests to the hosts of OpenBSD are those that the same tools issue on any OpenBSD installation. The request to the kulea package repository shows that the system runs kulea OS. The repository is a static file service that receives nothing but these requests, and the retention of its logs is limited ([KOS-OPS-01](../operations/build-release.md)). The table is specified in KOS-ARC-06, section 4.3, and is the content of the documented connection list for the update check (NFR-PRV-002).
@@ -131,7 +131,7 @@ The approach is alternative A. Its rules are:
 2. A fix is installed only when an administrator acts. A system whose administrator does not respond stays without the fix, and the first general release does not prevent this. The status item and the security overview keep the state visible.
 3. On a computer whose daily users have standard accounts, the notice reaches them as a status item, and the installation waits until an administrator signs in to their own account (KOS-SEC-03, section 4.1).
 4. A system on which nobody is signed in performs no check. The first sign-in after 24 hours starts one.
-5. Every kulea OS system with a session contacts the mirror, two further hosts of OpenBSD, and the kulea package repository once per day. The operators of these servers, and for the firmware list an observer of the network path, can see what section 4 lists.
+5. Every kulea OS system with a session contacts the mirror, `ftp.openbsd.org`, and the kulea package repository once per day, and `firmware.openbsd.org` when a device of the computer asks for firmware. The operators of these servers, and for the firmware list an observer of the network path, can see what section 4 lists.
 6. With the switch off, the system opens no connection to the update sources by itself and learns of updates only when a user starts a check.
 7. The catalog of the Privileged Helper contains no operation that changes the system without an administrator.
 8. The weekly interval of the initial drafts is not adopted.

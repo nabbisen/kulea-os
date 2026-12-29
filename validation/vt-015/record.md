@@ -7,7 +7,7 @@
 | Date | 2026-12-14 and 2026-12-15 (prototype, runs and record; the addition of the review ran on 2026-12-14 and 2026-12-15). The clock of the guest reads 2026-12-14 UTC. |
 | Baseline release | OpenBSD 8.0, amd64, as released. No patch is applied. |
 | Carried out by | The developer role |
-| State | Complete, with the addition of the review of 2026-12-14 (section 6.6). Reviewed and accepted on 2026-12-15; the decisions are in section 10. Sections 6.7 and 6.8 (rows N-1 and N-2 of H-003-03) are added after that review and are not yet reviewed |
+| State | Complete, with the addition of the review of 2026-12-14 (section 6.6). Reviewed and accepted on 2026-12-15; the decisions are in section 10. Sections 6.7 and 6.8 (rows N-1 and N-2 of H-003-03) were added after that review; they were reviewed and accepted with the record of VT-013 on 2026-12-19. |
 | Result | Partly confirmed. Of the 37 rows of H-003-02, 28 are Shown, 1 is Shown not to hold (V-3, the log of notifications), and 5 are Not observable in the rig (S-3, V-2, V-5, A-6, A-8). Three rows have two parts with different results: V-1 and A-5 (Shown, and Not determined) and A-7 (Shown, and Not observable in the rig). No result contradicts a fact of section 1 of ADR-0009, ADR-0011 or ADR-0016. |
 
 ## 1. Question
@@ -509,6 +509,8 @@ Decided by the architecture role and approved by the project owner with document
 | 13 (the name of the session start file) | Not fixed now. The name is assigned when the profile package is specified. |
 | 14 (A-5 b, the mute key) | No change. It stays a check on hardware (HW-006). The header of ADR-0016 records it as not determined. |
 | 15 (R-1, R-2) | KOS-ARC-04, sections 2.4 and 10: the figures are named as those of one guest of the rig, and no budget. |
+
+Afterwards: the setting of consequence 1 was found and is a default of the profile (sections 6.7 and 6.8; record of VT-013, section 11, with version 0.10.0 of the project). For the session menu (consequences 2 and 3), a default of the profile adds Restart and removes Switch User; the layout of variant A is decided with the choice of the session variant at gate G1 (record of VT-013, section 11).
 
 Two statements of the review, which the rows above do not carry:
 

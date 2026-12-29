@@ -3,9 +3,9 @@
 | Field | Value |
 |---|---|
 | Document ID | KOS-REQ-05 |
-| Version | 1.0.1 |
+| Version | 1.0.2 |
 | Status | Approved by the project owner on 2026-12-08 |
-| Date | 2026-12-12 |
+| Date | 2026-12-29 |
 
 ## 1. Purpose
 
@@ -1966,9 +1966,9 @@ The items of this section verify the requirements of [KOS-REQ-02](non-functional
 
 ### 5.10 Accessibility
 
-The items AT-AX-01 to AT-AX-21 verify the requirements AX-001 to AX-021 in this order. "Every screen" means every screen that the specification of a kulea OS component lists, and the items AT-AX-01 to AT-AX-05 include the screens of the Installer (AX-014). The results of these items are the input of the accessibility evaluation of [KOS-OPS-04](../operations/quality-assurance.md), section 8. The way in which the virtual reference machine provides a display of 1366 by 768 pixels is established by VT-032.
+The items AT-AX-01 to AT-AX-21 verify the requirements AX-001 to AX-021 in this order. "Every screen" means every screen that the specification of a kulea OS component lists, and the items AT-AX-01 to AT-AX-05 include the screens of the Installer (AX-014). The results of these items are the input of the accessibility evaluation of [KOS-OPS-04](../operations/quality-assurance.md), section 8. The virtual reference machine has a display of 1360 by 768 pixels, as section 3.1 states for the environment E-VM (record of VT-032).
 
-The items of this section and of section 5.11 apply the levels of KOS-SEC-05, section 2.3. A property of the layout, of the text, or of the exposure to assistive technology is checked by machine, on the widget tree or through the accessibility interface, for every screen and for every combination of text size, language, theme, and window size that the requirement names. The result of the machine check is the evidence. A capture of the screen is taken only where a person has to judge a property or where the subject is not exposed to assistive technology, and then only for the worst case that KOS-SEC-05, section 2.5, defines: the largest text size, the language with the longest labels, and the narrowest window. Until VT-017 and VT-032 have established the examination of the widget tree without a display, the machine checks run on the rendered interface in the virtual reference machine, as KOS-SEC-05, section 2.3, provides. Where the criterion of a requirement names a review or a measurement of screen captures, the machine check of every screen together with the review of the worst-case captures evaluates the criterion.
+The items of this section and of section 5.11 apply the levels of KOS-SEC-05, section 2.3. A property of the layout, of the text, or of the exposure to assistive technology is checked by machine, on the widget tree or through the accessibility interface, for every screen and for every combination of text size, language, theme, and window size that the requirement names. The result of the machine check is the evidence. A capture of the screen is taken only where a person has to judge a property or where the subject is not exposed to assistive technology, and then only for the worst case that KOS-SEC-05, section 2.5, defines: the largest text size, the language with the longest labels, and the narrowest window. VT-017 established the examination of the widget tree without a display for one program in a guest. Until the lanes of the pipeline are set up, the machine checks run in the virtual reference machine, as KOS-SEC-05, section 2.3, provides. Where the criterion of a requirement names a review or a measurement of screen captures, the machine check of every screen together with the review of the worst-case captures evaluates the criterion.
 
 #### AT-AX-01 Keyboard operation
 

@@ -9,12 +9,14 @@
 | Decision owner | Project owner |
 | Evidence class | Validation pending |
 | Decision gate | G1 |
+| Result of VT-039 | 2026-12-09, with an addition of 2026-12-12 (record of VT-039). The sources of section 1 that are manual pages, files of the source tree, or files of the ports tree were checked against OpenBSD 8.0, and [KOS-REF-02](../reference/sources.md) states the result for each of them. Fact 8 and the table of section 4.5 were corrected with version 0.3.0: the amd64 and i386 kernels of OpenBSD 8.0 contain read-only NTFS code. |
+| Result of VT-013 | 2026-12-16, on OpenBSD 8.0 in guests of the test rig (record of VT-013). The task examined both session variants of fact 9 for the power actions and the lock. It did not choose between them: the choice is a decision of gate G1 under ADR-0009, section 6, rule 5, together with this ADR. The task attached no removable storage. |
 
 ## 1. Context
 
 A person attaches a USB drive or a memory card, uses its files in the file manager, and removes it without losing data (UC-09). On OpenBSD this workflow has no ready-made graphical path. This ADR selects the software that mounts and unmounts removable storage on kulea OS, the mount options, and the filesystem types that the product states as supported.
 
-The following facts were verified in the manual pages, the source tree, the ports tree, and the source archive of the packaged automounter. The trees that were read are newer than the 8.0 release, and VT-039 repeats the facts against the release.
+The following facts were verified in the manual pages, the source tree, the ports tree, and the source archive of the packaged automounter. The trees that were read are newer than the 8.0 release. VT-039 checked the facts that were read from the manual pages and the trees against the release, and [KOS-REF-02](../reference/sources.md) states the result for each of these sources. The source archive of the automounter is not among them. The corrections that followed were made with version 0.3.0.
 
 1. **Mounting requires root.** The manual pages of `mount(8)` and of the system controls describe no setting that lets an account without privilege mount a filesystem ([S-MAN-MOUNT], [S-MAN-SYSCTL2]).
 2. **Device events.** `hotplugd(8)` is disabled by default. When enabled, it runs `/etc/hotplug/attach` and `/etc/hotplug/detach` as root with the device class and the device name as arguments. The event device has one reader at a time and is readable by root only ([S-MAN-HOTPLUGD], [S-SRC-HOTPLUGD], [S-SRC-HOTPLUG], [S-SRC-MAKEDEV-NODES], [S-SRC-RC-CONF]).
@@ -33,7 +35,7 @@ The following facts were verified in the manual pages, the source tree, the port
 6. **Unmounting from the file manager.** The GLib library of the ports tree is patched so that an unmount request of an application runs `pkexec /sbin/umount` for the mount point ([S-PORTS-GLIB2]). The rule of fact 5.6 authorizes that command.
 7. **Behavior of `hotplug-diskmount`.** An administrator writes the hook script with a fixed login name. The tool mounts partitions below `/vol` for that account ([S-PORTS-TOAD]). Unmounting remains a root operation (fact 1).
 8. **Filesystems of the base system.** FAT is mounted read-write, and the files appear with the owner, group, and permission mask of the mount point ([S-MAN-MOUNT-MSDOS]). The ext2 code mounts read-write only filesystems whose features are limited to a small set, mounts filesystems with extents and related ext4 features read-only, and refuses filesystems with any other incompatible feature ([S-SRC-EXT2FS]). The NTFS code is read-only. In OpenBSD 8.0 the GENERIC kernels of amd64 and i386 are built with it, and the kernel of arm64 is not. The development tree removed the option after the release ([S-MAN-MOUNT-NTFS]). The base system has no exFAT code. The packages `ntfs-3g` and `exfat-fuse` provide both through FUSE ([S-PORTS-FUSE]).
-9. **Session design.** KOS-ARC-04, section 5.1, describes two variants of the session: variant A without session tracking, and variant B with ConsoleKit2 and polkit. VT-013 decides between them. The packages of ConsoleKit2, polkit, and D-Bus are installed in both variants as dependencies of the desktop environment, and the system message bus is enabled in both.
+9. **Session design.** KOS-ARC-04, section 5.1, describes two variants of the session: variant A without session tracking, and variant B with ConsoleKit2 and polkit. VT-013 examined both, and the choice between them is made at gate G1. The packages of ConsoleKit2, polkit, and D-Bus are installed in both variants as dependencies of the desktop environment, and the system message bus is enabled in both.
 
 The original drafts contain no proposal for removable storage.
 
@@ -77,7 +79,7 @@ The original drafts contain no proposal for removable storage.
 ### 4.2 Alternative A
 
 1. **Reuse.** The alternative adds no code of the project. The tool, its hook scripts, and the patched library are maintained in the ports tree, and the packages that the tool depends on are installed in any case (fact 9).
-2. **Coupling to the session decision.** The tool acts only for a session that ConsoleKit reports as active, and the file manager unmounts only through polkit. Both hold in variant B of the session design and not in variant A. Alternative A is therefore available only if VT-013 leads to variant B. This coupling is the main finding of the evaluation.
+2. **Coupling to the session decision.** The tool acts only for a session that ConsoleKit reports as active, and the file manager unmounts only through polkit. Both hold in variant B of the session design and not in variant A. Alternative A is therefore available only if variant B is chosen. This coupling is the main finding of the evaluation.
 3. **Hook scripts.** The scripts of DEV-07 are sample files of the official package. kulea OS installs no file at these paths (NFR-CMP-004) and cannot add an action of its own to them. Notifications are those of the tool, sent through the session bus.
 4. **Filesystem check as root.** For a filesystem that is not clean, the tool runs `fsck -y` as root on a device that a person attached (fact 5.5). The check programs parse and rewrite on-disk structures from an untrusted device (TB-5), and the repair changes the device without a question to the user.
 5. **Mounting while the screen is locked.** The tool mounts whenever a session is active. A device attached to a locked computer is mounted, which presents its on-disk structures to the filesystem code of the kernel without an action of the signed-in user.
@@ -158,7 +160,7 @@ These properties are required of whichever alternative is selected.
 
 1. Alternative A is the proposed approach: the `toad` package in the default package set, `hotplugd` enabled (DEV-02), the hook scripts of the package in place (DEV-07), and the polling daemon of the package not enabled.
 2. The approach is conditional. It is adopted only if all of the following hold at the decision gate:
-   1. VT-013 selects the session variant with ConsoleKit registration and polkit, for reasons of its own.
+   1. Gate G1 selects the session variant with ConsoleKit registration and polkit, for reasons of its own.
    2. VT-021 shows attach, use, and detach of FAT storage for the local session user without administrator authentication, with `nodev` and `nosuid` in effect.
    3. VT-021 shows that removal is indicated as safe only after the unmount.
    4. The project owner accepts the two properties of section 4.2 that the project cannot configure: the automatic filesystem check as root, and mounting while the screen is locked.

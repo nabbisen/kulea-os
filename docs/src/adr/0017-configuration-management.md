@@ -9,12 +9,13 @@
 | Decision owner | Project owner |
 | Evidence class | Verified |
 | Decision gate | G1 |
+| Result of VT-027 and VT-044 | 2026-12-10 and 2026-12-11, on a standard installation of OpenBSD 8.0 (records of VT-027 and VT-044). Section 8: the base conformance test exists. Every file that differs from the file sets has a rule, and every object that no file set contains is assigned to a mechanism of the release or to an installed base patch, after the first start and after all base patches, except `/etc/installurl`, a registered deviation of the test system (KOS-ARC-02, section 3.2). The test has not been run on a kulea OS system. |
 
 ## 1. Context
 
 kulea OS sets defaults that differ from those of the baseline release, and its graphical tools change system settings for people who do not edit files. Both raise the same question: where the configuration of an installed system is stored, and what happens to it when OpenBSD, the project, or an administrator changes it. This ADR selects the model. [KOS-ARC-08](../architecture/configuration.md) elaborates it.
 
-The following facts were verified in the manual pages and the source tree of the baseline release. The tree that was read is newer than the 8.0 release, and VT-039 repeats the facts against the release.
+The following facts were verified in the manual pages and the source tree of the baseline release. The tree that was read is newer than the 8.0 release. VT-039 checked the facts that were read from the manual pages and the trees against the release, and [KOS-REF-02](../reference/sources.md) states the result for each of these sources. No fact of this section needed a correction.
 
 1. **Configuration is text files.** The base system is configured by files in `/etc` that its manual pages document. It has no configuration database and no generator for these files. `rcctl(8)` edits the service settings in `/etc/rc.conf.local` ([S-MAN-RCCTL], [S-MAN-RC-CONF]).
 2. **Some settings have a separate local file.** `/etc/rc.conf.local` overrides the defaults of `/etc/rc.conf` and belongs to no file set ([S-MAN-RC-CONF]). A class file in `/etc/login.conf.d` takes precedence over the same class in `/etc/login.conf` ([S-MAN-LOGIN-CONF]). `xenodm(1)` reads the configuration file that its option names ([S-MAN-XENODM]). The baseline release installs no `/etc/doas.conf` and no `/etc/sysctl.conf` and ships examples of both ([S-SRC-ETC], [S-SRC-ETC-DIST]).
@@ -121,7 +122,7 @@ The behavior for each entry of the register is specified in KOS-ARC-02, section 
 1. **Each baseline adoption** compares the reference file of each entry of the register with that of the previous release, derives the default ruleset again when the reference ruleset changed, and repeats the verifying tests (KOS-ARC-02, section 5, step 6).
 2. **Each change of a default** adds the previous content to the list of earlier defaults in the default configuration package. The list grows by one entry for each published change and is never shortened within the supported upgrade paths.
 3. **Each managed file** needs recognition code in the platform library, a conformance test for the file format, and a row in KOS-ARC-08, section 4. The number of managed files is the main driver of maintenance cost. A file is added only with a requirement.
-4. **Dependencies on behavior that the manual does not describe:** the form of the report of `sysmerge -b`, and the handling of the sample mechanism during an update. Both are entries of the upstream interface inventory (KOS-ARC-02, section 7).
+4. **Dependencies on behavior that the manual does not describe:** the form of the report of `sysmerge -b`, and the handling of the sample mechanism during an update. The first is entry UI-17 of the upstream interface inventory (KOS-ARC-02, section 7). The second has no entry there yet.
 5. Alternative B would add a schema and its migration to every release. Alternative D would add a set build to every base patch.
 
 ## 6. Selected approach

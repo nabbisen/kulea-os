@@ -3,9 +3,9 @@
 | Field | Value |
 |---|---|
 | Document ID | KOS-REF-01 |
-| Version | 1.0.0 |
+| Version | 1.0.1 |
 | Status | Approved by the project owner on 2026-12-08 |
-| Date | 2026-12-08 |
+| Date | 2026-12-29 |
 
 ## 1. Purpose
 
@@ -80,11 +80,11 @@ This document is the authority for the terms used in the kulea OS documentation 
 | Release series | All kulea OS releases that share the MAJOR and MINOR version. A release series is built on one baseline release (ADR-0026). The series of development previews have the MAJOR number 0 and are separate from the series of general releases. |
 | Release upgrade | The change of an installed system from one baseline release to the next, performed with `sysupgrade(8)`. |
 | Response file | The file of answers that the OpenBSD installer reads in unattended mode (`autoinstall(8)`). |
-| Routine update | The installation of base patches, package updates, and firmware updates within one baseline release. |
+| Routine update | The installation of base patches, updates of the system databases, package updates, and firmware updates within one baseline release. |
 | Session | The period between sign-in and sign-out of one user at the graphical sign-in screen, and the processes that belong to it. |
 | Session record | The record of the current local session, written and removed by programs that the display manager runs as root. The Privileged Helper reads it to identify the local session user (KOS-SEC-03, section 6.2). |
 | Sign-in screen | The screen of the display manager at which a user starts a session. |
-| Signer check | The comparison, after a package operation, of the key that signed each installed or updated package with the key expected for its name (KOS-ARC-06, section 3.2). |
+| Signer check | The comparison, after a package operation, of the key that signed every installed package with the key expected for its name (KOS-ARC-06, section 3.2). |
 | Signing session | A session of the two-person procedure in which artifacts are signed with a private key of the project on offline equipment (KOS-SEC-06, section 4). |
 | Site script | The script `install.site` of the site set, which the installation script of OpenBSD runs at the end of an installation and which makes the installed system a kulea OS installation (KOS-ARC-05, section 3.5). |
 | Site set | A file set that a site adds to an OpenBSD installation through the `install.site(5)` mechanism. |
@@ -98,6 +98,7 @@ This document is the authority for the terms used in the kulea OS documentation 
 | Updated stable packages | The binary packages that OpenBSD rebuilds for the current release when a port receives a security or reliability fix. |
 | Upstream | The project that develops a piece of software that kulea OS distributes: OpenBSD for the base system and the packages, and the respective projects for the packaged software. |
 | Upstream interface inventory | The list of OpenBSD interfaces on which kulea OS components depend and that OpenBSD does not document as stable, each with its conformance test (KOS-ARC-02, section 7). |
+| Validation record | The record of a validation task, the file `validation/vt-NNN/record.md` of the repository: what was observed, how it is repeated, and what follows from it. The rows of a record have names of the record's own, such as "row B-4". They are not identifiers of this documentation set. |
 | Validation task | A task, identified as `VT-NNN`, that obtains evidence needed for a decision or a claim (KOS-PMG-04). |
 | Virtual reference machine | The QEMU virtual machine with UEFI firmware whose configuration is fixed in KOS-OPS-03 and on which the automated tests run (KOS-REQ-03, section 6). |
 | Workflow | A sequence of steps by which a user or a component completes one task. Workflows that change the system are specified as state machines (KOS-SEC-04). |
