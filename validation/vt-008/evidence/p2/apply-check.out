@@ -1,0 +1,20 @@
+kulea-apply check: DEV-01: /etc/pf.conf: present
+kulea-apply check: DEV-02/sshd: sshd is disabled
+kulea-apply check: DEV-02/apmd: apmd is enabled
+kulea-apply check: DEV-02/messagebus: messagebus is enabled
+kulea-apply check: DEV-02/xenodm: xenodm is enabled
+kulea-apply check: DEV-02/helper: kulea_test_daemon is enabled
+kulea-apply check: DEV-02/xenodm-flags: xenodm flags: -config /etc/kulea/xenodm/xenodm-config
+kulea-apply check: DEV-03: /etc/login.conf.d/kulea: present
+kulea-apply check: DEV-04: /etc/doas.conf: present
+kulea-apply check: DEV-05: kuleatest-79-pkg.pub is in /etc/signify
+kulea-apply check: DEV-05: kuleatest-80-pkg.pub is in /etc/signify
+kulea-apply check: DEV-06: /etc/apm/suspend: the hook of the package
+kulea-apply check: DEV-06: /etc/apm/hibernate: the hook of the package
+kulea-apply check: DEV-06: /etc/apm/resume: the hook of the package
+kulea-apply check: DEV-07: /etc/hotplug/attach: the hook of the package
+kulea-apply check: DEV-07: /etc/hotplug/detach: the hook of the package
+kulea-apply check: DEV-08: the root password is disabled
+kulea-apply check: DEV-09: /etc/sysmerge.ignore names /etc/pf.conf
+kulea-apply check: IFACE: /etc/hostname.vio0 exists
+kulea-apply check: all: done

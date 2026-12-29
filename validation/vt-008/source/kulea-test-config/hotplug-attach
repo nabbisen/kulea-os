@@ -1,0 +1,3 @@
+#!/bin/sh
+# test script of VT-008 (DEV-07): it only writes a line.
+logger -t kulea-test-hook "attach $1 $2"

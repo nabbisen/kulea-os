@@ -1,0 +1,3 @@
+kulea-test-config is a test package of the validation task VT-008 of
+kulea OS. It holds the apply script and the completion script as prototypes,
+test default files, and the public test keys of two release series.

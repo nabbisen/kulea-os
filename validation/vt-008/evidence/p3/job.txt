@@ -1,0 +1,10 @@
+--- conditions
+2026-12-29T03:19:23Z
+OpenBSD rig.my.domain 8.0 GENERIC.MP#84
+controlling terminal of the job: ??      
+/etc/installurl: http://10.0.2.100/pub/OpenBSD
+8.0 479bf4f96743322aa7aa914ca0fcaa993347da9fc7bb210c87a8cd7272a3cbaf #	$OpenBSD: pf.conf,v 1.55 2017/12/03 20:40:04 sthen Exp $
+RIGFILE out 9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa job-status
+RIGFILE out add82e0e66b5fb8b0ef15eded18f4d864d92284244455f64de625d6959d24200 run.tgz
+archive of the results written to /dev/rsd1c
+=== job end 0

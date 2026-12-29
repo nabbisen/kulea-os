@@ -1,0 +1,10 @@
+#	$OpenBSD: pf.conf,v 1.55 2017/12/03 20:40:04 sthen Exp $
+# kulea OS test ruleset of VT-008, series 80. Test content: it is not the
+# ruleset of the product.
+set skip on lo
+block return
+pass out
+block return in on ! lo0 proto tcp to port 6000:6010
+block return out log proto {tcp udp} user _pbuild
+# series 80: the default of the project changed in this series
+block in proto udp to port 9

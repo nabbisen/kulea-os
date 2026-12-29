@@ -1,0 +1,20 @@
+=== state: before mode install
+-rw------- root wheel 479bf4f96743322aa7aa914ca0fcaa993347da9fc7bb210c87a8cd7272a3cbaf /etc/pf.conf
+-rw-r--r-- root wheel ff3e93e7b55da6f22b40ce2c647feeba9b2db9de9cb6bc08a939fef1679e61c4 /etc/rc.conf.local
+absent /etc/login.conf.d/kulea
+absent /etc/doas.conf
+absent /etc/sysmerge.ignore
+-rw-r----- root wheel d1ca985937141da23f910ba4074e1796204a6f03db7852aad27d94a1ed8b4248 /etc/hostname.vio0
+-rwxr-xr-x root wheel 2a7183ff2bb67b231ce4b0fd8d62608fb1a217534857ee40d7fef66da6cf7df7 /etc/apm/suspend
+-rwxr-xr-x root wheel 3b2320a73d5dcb86671a83be480ba81dc715017aba15ba70f00896204c6d971e /etc/apm/hibernate
+-rwxr-xr-x root wheel c1ab4e304a3cb630cc62163d717e294b1cae161c3d379b8424575b4b51324479 /etc/apm/resume
+-rwxr-xr-x root wheel 0c156f1b11c4ac9b63d6e3257a8b42dd956fb97872182db95d47087c3d6428d5 /etc/hotplug/attach
+-rwxr-xr-x root wheel af606ed5a37e8ff97b3378b0b39faf3bc414903b541276c3d5dc67b4d06eb5d1 /etc/hotplug/detach
+key: kuleatest-79-pkg.pub
+key: kuleatest-80-pkg.pub
+password field of root: another value (not copied)
+wheel:*:0:root,tester
+services on: check_quotas cron dhcpleased library_aslr ntpd pf pflogd resolvd slaacd smtpd sndiod syslogd 
+/etc/rc.conf.local: sshd_flags=NO
+/etc/hostname.vio0: inet autoconf
+/etc/hostname.vio0: inet6 autoconf

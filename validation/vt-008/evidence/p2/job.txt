@@ -1,0 +1,151 @@
+--- conditions
+2026-12-29T03:23:41Z
+OpenBSD rig.my.domain 7.9 GENERIC.MP#43
+controlling terminal of the job: ??      
+/etc/installurl: http://10.0.2.100/pub/OpenBSD
+=== the interfaces that the kernel attached
+lo0
+vio0
+	media: Ethernet autoselect
+enc0
+pflog0
+=== the test packages of the series 79
+--- pkg-add-79: PKG_PATH=installpath:http://10.0.2.100/vt-008/series79/ pkg_add -I kulea-test-config kulea-test-daemon
+exit status 0 after 0.6 s
+standard output:
+quirks-7.194 signed on 2026-10-08T09:58:52Z
+The following new rcscripts were installed: /etc/rc.d/kulea_test_daemon
+See rcctl(8) for details.
+standard error:
+requests with the bytes received:
+50410	GET /pub/OpenBSD/7.9/packages-stable/amd64/
+14400	GET /pub/OpenBSD/7.9/packages-stable/amd64/quirks-7.194.tgz
+825830	GET /pub/OpenBSD/7.9/packages/amd64/
+280	GET /vt-008/series79/
+9701	GET /vt-008/series79/kulea-test-config-79.0.0.tgz
+3862	GET /vt-008/series79/kulea-test-daemon-0.1.0.tgz
+119204	GET /pub/OpenBSD/7.9/packages/amd64/json-c-0.18.tgz
+3862	GET /vt-008/series79/kulea-test-daemon-0.1.0.tgz
+sum: 1027549 bytes in 8 connections
+0 packets dropped by kernel
+@name kulea-test-config-79.0.0
+@name kulea-test-daemon-0.1.0
+packages by signer:
+ 252 
+installed packages: 252
+with a line @signer: 0
+with a line @digital-signature: 252
+@name quirks-7.194
+@digital-signature signify2:2026-10-08T09:58:52Z:external
+=== state: before mode install
+-rw------- root wheel 479bf4f96743322aa7aa914ca0fcaa993347da9fc7bb210c87a8cd7272a3cbaf /etc/pf.conf
+-rw-r--r-- root wheel ff3e93e7b55da6f22b40ce2c647feeba9b2db9de9cb6bc08a939fef1679e61c4 /etc/rc.conf.local
+absent /etc/login.conf.d/kulea
+absent /etc/doas.conf
+absent /etc/sysmerge.ignore
+-rw-r----- root wheel d1ca985937141da23f910ba4074e1796204a6f03db7852aad27d94a1ed8b4248 /etc/hostname.vio0
+-rwxr-xr-x root wheel 2a7183ff2bb67b231ce4b0fd8d62608fb1a217534857ee40d7fef66da6cf7df7 /etc/apm/suspend
+-rwxr-xr-x root wheel 3b2320a73d5dcb86671a83be480ba81dc715017aba15ba70f00896204c6d971e /etc/apm/hibernate
+-rwxr-xr-x root wheel c1ab4e304a3cb630cc62163d717e294b1cae161c3d379b8424575b4b51324479 /etc/apm/resume
+-rwxr-xr-x root wheel 0c156f1b11c4ac9b63d6e3257a8b42dd956fb97872182db95d47087c3d6428d5 /etc/hotplug/attach
+-rwxr-xr-x root wheel af606ed5a37e8ff97b3378b0b39faf3bc414903b541276c3d5dc67b4d06eb5d1 /etc/hotplug/detach
+key: kuleatest-79-pkg.pub
+key: kuleatest-80-pkg.pub
+password field of root: another value (not copied)
+wheel:*:0:root,tester
+services on: check_quotas cron dhcpleased library_aslr ntpd pf pflogd resolvd slaacd smtpd sndiod syslogd 
+/etc/rc.conf.local: sshd_flags=NO
+/etc/hostname.vio0: inet autoconf
+/etc/hostname.vio0: inet6 autoconf
+--- apply-install: /usr/local/libexec/kulea/kulea-apply install
+exit status 0 after 0.2 s
+standard output:
+kulea-apply install: DEV-01: replaced the ruleset of the release in /etc/pf.conf
+kulea-apply install: DEV-02/sshd: sshd set off
+kulea-apply install: DEV-02/apmd: apmd set on
+kulea-apply install: DEV-02/messagebus: messagebus set on
+kulea-apply install: DEV-02/xenodm: xenodm set on
+kulea-apply install: DEV-02/helper: kulea_test_daemon set on
+kulea-apply install: DEV-02/xenodm-flags: set to -config /etc/kulea/xenodm/xenodm-config
+kulea-apply install: DEV-03: installed /etc/login.conf.d/kulea
+kulea-apply install: DEV-04: installed /etc/doas.conf
+kulea-apply install: DEV-08: root password disabled; administrator accounts: tester 
+kulea-apply install: DEV-09: created /etc/sysmerge.ignore
+kulea-apply install: IFACE: /etc/hostname.vio0 exists; content kept, mode 640
+kulea-apply install: all: done
+standard error:
+=== state: after mode install
+-rw------- root wheel 1092fd4b9e133d66e3169157b0bb8694119394e8d270dfc2e69299a7fdf4e58e /etc/pf.conf
+-rw-r--r-- root wheel 01116e301551ef25f5593ca3e8e4a7e69567151a56971f259a9e70a950c6d235 /etc/rc.conf.local
+-rw-r--r-- root wheel 208286a3962df7932ac59a064f9527caebca33d6809f9a841fc6d2fc6e21a5be /etc/login.conf.d/kulea
+-rw-r----- root wheel f7dff6ac70e2fb8080082a733be21bad9d433c0677971e74fb245aab31410024 /etc/doas.conf
+-rw-r--r-- root wheel 28038b45c6e373b7d2ebe6ce58d576e30a4b5b86414d31f0c1e9c32bcd15d9f7 /etc/sysmerge.ignore
+-rw-r----- root wheel d1ca985937141da23f910ba4074e1796204a6f03db7852aad27d94a1ed8b4248 /etc/hostname.vio0
+-rwxr-xr-x root wheel 2a7183ff2bb67b231ce4b0fd8d62608fb1a217534857ee40d7fef66da6cf7df7 /etc/apm/suspend
+-rwxr-xr-x root wheel 3b2320a73d5dcb86671a83be480ba81dc715017aba15ba70f00896204c6d971e /etc/apm/hibernate
+-rwxr-xr-x root wheel c1ab4e304a3cb630cc62163d717e294b1cae161c3d379b8424575b4b51324479 /etc/apm/resume
+-rwxr-xr-x root wheel 0c156f1b11c4ac9b63d6e3257a8b42dd956fb97872182db95d47087c3d6428d5 /etc/hotplug/attach
+-rwxr-xr-x root wheel af606ed5a37e8ff97b3378b0b39faf3bc414903b541276c3d5dc67b4d06eb5d1 /etc/hotplug/detach
+key: kuleatest-79-pkg.pub
+key: kuleatest-80-pkg.pub
+password field of root: 13 asterisks
+wheel:*:0:root,tester
+services on: apmd check_quotas cron dhcpleased kulea_test_daemon library_aslr messagebus ntpd pf pflogd resolvd slaacd smtpd sndiod syslogd xenodm 
+/etc/rc.conf.local: apmd_flags=
+/etc/rc.conf.local: pkg_scripts=messagebus kulea_test_daemon
+/etc/rc.conf.local: sshd_flags=NO
+/etc/rc.conf.local: xenodm_flags=-config /etc/kulea/xenodm/xenodm-config
+/etc/hostname.vio0: inet autoconf
+/etc/hostname.vio0: inet6 autoconf
+--- apply-check: /usr/local/libexec/kulea/kulea-apply check
+exit status 0 after 1.2 s
+standard output:
+kulea-apply check: DEV-01: /etc/pf.conf: present
+kulea-apply check: DEV-02/sshd: sshd is disabled
+kulea-apply check: DEV-02/apmd: apmd is enabled
+kulea-apply check: DEV-02/messagebus: messagebus is enabled
+kulea-apply check: DEV-02/xenodm: xenodm is enabled
+kulea-apply check: DEV-02/helper: kulea_test_daemon is enabled
+kulea-apply check: DEV-02/xenodm-flags: xenodm flags: -config /etc/kulea/xenodm/xenodm-config
+kulea-apply check: DEV-03: /etc/login.conf.d/kulea: present
+kulea-apply check: DEV-04: /etc/doas.conf: present
+kulea-apply check: DEV-05: kuleatest-79-pkg.pub is in /etc/signify
+kulea-apply check: DEV-05: kuleatest-80-pkg.pub is in /etc/signify
+kulea-apply check: DEV-06: /etc/apm/suspend: the hook of the package
+kulea-apply check: DEV-06: /etc/apm/hibernate: the hook of the package
+kulea-apply check: DEV-06: /etc/apm/resume: the hook of the package
+kulea-apply check: DEV-07: /etc/hotplug/attach: the hook of the package
+kulea-apply check: DEV-07: /etc/hotplug/detach: the hook of the package
+kulea-apply check: DEV-08: the root password is disabled
+kulea-apply check: DEV-09: /etc/sysmerge.ignore names /etc/pf.conf
+kulea-apply check: IFACE: /etc/hostname.vio0 exists
+kulea-apply check: all: done
+standard error:
+DEV-01 79.0.0
+DEV-02/sshd 79.0.0
+DEV-02/apmd 79.0.0
+DEV-02/messagebus 79.0.0
+DEV-02/xenodm 79.0.0
+DEV-02/helper 79.0.0
+DEV-02/xenodm-flags 79.0.0
+DEV-03 79.0.0
+DEV-04 79.0.0
+DEV-08 79.0.0
+DEV-09 79.0.0
+=== P-3: the reference ruleset of the etc set of this release
+7.9 479bf4f96743322aa7aa914ca0fcaa993347da9fc7bb210c87a8cd7272a3cbaf #	$OpenBSD: pf.conf,v 1.55 2017/12/03 20:40:04 sthen Exp $
+Filesystem  1K-blocks      Used     Avail Capacity  Mounted on
+/dev/sd0a     1009422    134478    824474    15%    /
+/dev/sd0l     9347374        18   8879988     1%    /home
+/dev/sd0d     2189102        54   2079594     1%    /tmp
+/dev/sd0f     4071582   1563586   2304418    41%    /usr
+/dev/sd0g     1009422    277708    681244    29%    /usr/X11R6
+/dev/sd0h     4894334   2550054   2099564    55%    /usr/local
+/dev/sd0k     9157934         2   8700036     1%    /usr/obj
+/dev/sd0j     2546894         2   2419548     1%    /usr/src
+/dev/sd0e     3438766    114262   3152566     4%    /var
+mfs:39298      506407        37    481050     1%    /mnt
+RIGFILE out 9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa job-status
+RIGFILE out 4f22a04244e9df90010dbd2e3a2fa6208263be7d6c547be2b91f08cef2072307 run.tgz
+archive of the results written to /dev/rsd1c
+=== job end 0

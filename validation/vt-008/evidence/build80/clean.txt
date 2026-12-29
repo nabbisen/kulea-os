@@ -1,0 +1,21 @@
+===>  Cleaning for kulea-test-config-79.0.0
+doas -u _pbuild rm -f /usr/ports/packages/amd64/all//kulea-test-config-79.0.0.tgz /usr/ports/packages/amd64/no-arch/kulea-test-config-79.0.0.tgz /usr/ports/packages/amd64/ftp/kulea-test-config-79.0.0.tgz /usr/ports/pobj/kulea-test-config-79.0.0/fake-amd64/debug-pkg/Makefile
+doas -u _pfetch rm -f /usr/ports/packages/amd64/cache/kulea-test-config-79.0.0.tgz
+doas -u _pbuild rm -f  /usr/ports/update/amd64/kulea-test-config-79.0.0 
+===>  Cleaning for kulea-test-config-79.0.0
+doas -u _pbuild rm -f /usr/ports/plist/amd64/{debug-,}kulea-test-config-79.0.0
+===>  Cleaning for kulea-test-config-79.0.0
+===>  Cleaning for kulea-test-config-80.0.0
+doas -u _pbuild rm -f /usr/ports/packages/amd64/all//kulea-test-config-80.0.0.tgz /usr/ports/packages/amd64/no-arch/kulea-test-config-80.0.0.tgz /usr/ports/packages/amd64/ftp/kulea-test-config-80.0.0.tgz /usr/ports/pobj/kulea-test-config-80.0.0/fake-amd64/debug-pkg/Makefile
+doas -u _pfetch rm -f /usr/ports/packages/amd64/cache/kulea-test-config-80.0.0.tgz
+doas -u _pbuild rm -f  /usr/ports/update/amd64/kulea-test-config-80.0.0 
+===>  Cleaning for kulea-test-config-80.0.0
+doas -u _pbuild rm -f /usr/ports/plist/amd64/{debug-,}kulea-test-config-80.0.0
+===>  Cleaning for kulea-test-config-80.0.0
+===>  Cleaning for kulea-test-daemon-0.2.0
+doas -u _pbuild rm -f /usr/ports/packages/amd64/all/kulea-test-daemon-0.2.0.tgz /usr/ports/packages/amd64/ftp/kulea-test-daemon-0.2.0.tgz /usr/ports/pobj/kulea-test-daemon-0.2.0/fake-amd64/debug-pkg/Makefile
+doas -u _pfetch rm -f /usr/ports/packages/amd64/cache/kulea-test-daemon-0.2.0.tgz
+doas -u _pbuild rm -f  /usr/ports/update/amd64/kulea-test-daemon-0.2.0 
+===>  Cleaning for kulea-test-daemon-0.2.0
+doas -u _pbuild rm -f /usr/ports/plist/amd64/{debug-,}kulea-test-daemon-0.2.0
+===>  Cleaning for kulea-test-daemon-0.2.0

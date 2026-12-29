@@ -24,13 +24,15 @@ with "encrypt" the two lines below. No step needs manual input.
 
 Waits, each with its end: the prompt of the installer 300 s; the question for
 the response file 120 s; an unchanged display during the installation 300 s;
-the passphrase prompt 180 s; the first start 1200 s; the check after it 180 s.
+the passphrase prompt 180 s; the first start 1200 s; the output of each
+command after it 90 s, with the command typed at most three times.
 """
 
 import os
 import shutil
 import subprocess
 import sys
+import time
 
 sys.dont_write_bytecode = True
 HERE = os.path.dirname(os.path.abspath(__file__))
@@ -43,7 +45,6 @@ DISK_SIZE = "40G"                        # as 40-install.py of VT-032
 STALLED = 300
 ROOT_PASSWORD = "rig-root-password"      # test account, as in install.conf
 PASSPHRASE = "rig-disk-passphrase"       # test data, stated in the record
-DONE = "VT008-FIRST-START-RECORDED"
 VERSIONS = {"79": "7.9", "80": "8.0"}
 
 
@@ -113,6 +114,25 @@ def passphrase(guest, what):
     guest.type(PASSPHRASE + "\n", show="(passphrase of the disk)")
 
 
+def record(guest, title, command):
+    """The output of a command on the serial port. A pause of the guard that
+    falls between the press and the release of a key can double a character,
+    and the shell then waits for more input: the line is abandoned with
+    Control-C and typed again, at most three times."""
+    for attempt in (1, 2, 3):
+        offset = rig.serial_offset(guest)
+        rig.to_serial(guest, title, command)
+        try:
+            rig.wait_serial_match(guest, offset, r"^=== end$", 90)
+            return
+        except rig.RigError:
+            if attempt == 3:
+                raise
+            guest.log(f"no output of {title!r}: the line is typed again")
+            guest.command("send-key", keys=[{"type": "qcode", "data": k} for k in ("ctrl", "c")])
+            time.sleep(3)
+
+
 def install(guest, url, encrypt):
     guest.wait_still(12, 300, "prompt of the installer")
     guest.capture("1-installer-prompt.png")
@@ -143,13 +163,11 @@ def install(guest, url, encrypt):
     guest.log(f"first start took {ready - restarted:.0f} s")
 
     rig.sign_in(guest, "root", ROOT_PASSWORD)
-    rig.to_serial(guest, "release", "sysctl -n kern.osrelease")
-    rig.to_serial(guest, "disks", "sysctl -n hw.disknames; df -k; swapctl -l")
-    rig.to_serial(guest, "softraid", "bioctl softraid0")
-    rig.to_serial(guest, "disklabel sd0", "disklabel -p m sd0")
-    rig.to_serial(guest, "disklabel root", "disklabel -p m $(df / | sed -n 's|^/dev/\\(sd[0-9]\\)a .*|\\1|p')")
-    guest.type(f"echo {DONE} >{rig.SERIAL}\n")
-    rig.wait_for_serial(guest, DONE, 180)
+    record(guest, "release", "sysctl -n kern.osrelease")
+    record(guest, "disks", "sysctl -n hw.disknames; df -k; swapctl -l")
+    record(guest, "softraid", "bioctl softraid0")
+    record(guest, "disklabel sd0", "disklabel -p m sd0")
+    record(guest, "disklabel root", "disklabel -p m $(df / | sed -n 's|^/dev/\\(sd[0-9]\\)a .*|\\1|p')")
     guest.power_down()
 
 

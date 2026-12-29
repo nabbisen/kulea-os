@@ -1,0 +1,472 @@
+--- conditions
+2026-12-29T03:14:23Z
+OpenBSD rig.my.domain 7.9 GENERIC.MP#449
+controlling terminal of the job: ??      
+/etc/installurl: https://cdn.openbsd.org/pub/OpenBSD
+kern.osrelease=7.9
+=== the routes of the guest
+Routing tables
+
+Internet:
+Destination        Gateway            Flags   Refs      Use   Mtu  Prio Iface
+224/4              127.0.0.1          URS        0        0 32768     8 lo0  
+10.0.2/24          10.0.2.15          UCn        1        0     -     4 vio0 
+10.0.2.15          52:54:00:12:34:56  UHLl       0        1     -     1 vio0 
+10.0.2.100         52:55:0a:00:02:64  UHLc       1        4     -     3 vio0 
+10.0.2.255         10.0.2.15          UHb        0        0     -     1 vio0 
+127/8              127.0.0.1          UGRS       0        0 32768     8 lo0  
+127.0.0.1          127.0.0.1          UHhl       3      209 32768     1 lo0  
+=== K-3: /etc/signify of the installed release
+total 144
+-rw-r--r--  1 root  wheel   99 May  6  2026 openbsd-72-base.pub
+-rw-r--r--  1 root  wheel  108 May  6  2026 openbsd-72-fw.pub
+-rw-r--r--  1 root  wheel  108 May  6  2026 openbsd-72-pkg.pub
+-rw-r--r--  1 root  wheel  108 May  6  2026 openbsd-72-syspatch.pub
+-rw-r--r--  1 root  wheel   99 May  6  2026 openbsd-73-base.pub
+-rw-r--r--  1 root  wheel  108 May  6  2026 openbsd-73-fw.pub
+-rw-r--r--  1 root  wheel  108 May  6  2026 openbsd-73-pkg.pub
+-rw-r--r--  1 root  wheel  108 May  6  2026 openbsd-73-syspatch.pub
+-rw-r--r--  1 root  wheel   99 May  6  2026 openbsd-74-base.pub
+-rw-r--r--  1 root  wheel  108 May  6  2026 openbsd-74-fw.pub
+-rw-r--r--  1 root  wheel  108 May  6  2026 openbsd-74-pkg.pub
+-rw-r--r--  1 root  wheel  108 May  6  2026 openbsd-74-syspatch.pub
+-rw-r--r--  1 root  wheel  104 May  6  2026 openbsd-75-base.pub
+-rw-r--r--  1 root  wheel  108 May  6  2026 openbsd-75-fw.pub
+-rw-r--r--  1 root  wheel  108 May  6  2026 openbsd-75-pkg.pub
+-rw-r--r--  1 root  wheel  108 May  6  2026 openbsd-75-syspatch.pub
+-rw-r--r--  1 root  wheel  104 May  6  2026 openbsd-76-base.pub
+-rw-r--r--  1 root  wheel  108 May  6  2026 openbsd-76-fw.pub
+-rw-r--r--  1 root  wheel  108 May  6  2026 openbsd-76-pkg.pub
+-rw-r--r--  1 root  wheel  108 May  6  2026 openbsd-76-syspatch.pub
+-rw-r--r--  1 root  wheel  104 May  6  2026 openbsd-77-base.pub
+-rw-r--r--  1 root  wheel  108 May  6  2026 openbsd-77-fw.pub
+-rw-r--r--  1 root  wheel  108 May  6  2026 openbsd-77-pkg.pub
+-rw-r--r--  1 root  wheel  108 May  6  2026 openbsd-77-syspatch.pub
+-rw-r--r--  1 root  wheel  104 May  6  2026 openbsd-78-base.pub
+-rw-r--r--  1 root  wheel  108 May  6  2026 openbsd-78-fw.pub
+-rw-r--r--  1 root  wheel  108 May  6  2026 openbsd-78-pkg.pub
+-rw-r--r--  1 root  wheel  108 May  6  2026 openbsd-78-syspatch.pub
+-rw-r--r--  1 root  wheel  104 May  6  2026 openbsd-79-base.pub
+-rw-r--r--  1 root  wheel  108 May  6  2026 openbsd-79-fw.pub
+-rw-r--r--  1 root  wheel  108 May  6  2026 openbsd-79-pkg.pub
+-rw-r--r--  1 root  wheel  108 May  6  2026 openbsd-79-syspatch.pub
+-rw-r--r--  1 root  wheel  104 May  6  2026 openbsd-80-base.pub
+-rw-r--r--  1 root  wheel  108 May  6  2026 openbsd-80-fw.pub
+-rw-r--r--  1 root  wheel  108 May  6  2026 openbsd-80-pkg.pub
+-rw-r--r--  1 root  wheel  108 May  6  2026 openbsd-80-syspatch.pub
+SHA256 (openbsd-79-base.pub) = (not copied)
+SHA256 (openbsd-79-fw.pub) = (not copied)
+SHA256 (openbsd-79-pkg.pub) = (not copied)
+SHA256 (openbsd-79-syspatch.pub) = (not copied)
+SHA256 (openbsd-80-base.pub) = (not copied)
+SHA256 (openbsd-80-fw.pub) = (not copied)
+SHA256 (openbsd-80-pkg.pub) = (not copied)
+SHA256 (openbsd-80-syspatch.pub) = (not copied)
+=== base patches
+--- syspatch-check-1: syspatch -c
+exit status 0 after 2.6 s
+standard output:
+001_xserver
+002_smtpd
+003_vmd
+004_elf
+005_sysv
+006_nfs
+007_ipsec
+008_npppd
+009_iked
+010_ifioctl
+011_nipledge
+012_kernproc
+013_ttyioctl
+014_expat
+015_smtpd
+016_nfs
+017_wscons
+018_shmat
+019_expat
+020_xserver
+021_ldapd
+022_nsd
+023_unbound
+024_libressl
+025_procargs
+026_sysvipc
+027_iked
+028_wgbind
+029_sysvsem
+030_uidrange
+031_isakmpd
+032_xserver
+033_expat
+034_wsdisplay
+035_ppp
+036_isakmpd
+037_nsd
+038_aesgmac
+039_video
+040_dbupdate
+041_isakmpd
+042_xlibs
+043_pffq
+044_unveil
+045_xserver
+046_zlib
+047_syszlib
+048_libressl
+049_kbind
+050_libcasr
+051_tcpsack
+052_tcpsyn
+053_nd6dad
+054_wscons
+055_xfontlibs
+056_pty
+057_kqueue
+058_vnode
+059_mxcsr
+060_wsdelete
+standard error:
+requests with the bytes received:
+8129	GET /pub/OpenBSD/syspatch/7.9/amd64/SHA256.sig
+4589106	GET /pub/OpenBSD/syspatch/7.9/amd64/syspatch79-001_xserver.tgz
+320886	GET /pub/OpenBSD/syspatch/7.9/amd64/syspatch79-002_smtpd.tgz
+117123	GET /pub/OpenBSD/syspatch/7.9/amd64/syspatch79-003_vmd.tgz
+174922	GET /pub/OpenBSD/syspatch/7.9/amd64/syspatch79-004_elf.tgz
+386745	GET /pub/OpenBSD/syspatch/7.9/amd64/syspatch79-005_sysv.tgz
+306600	GET /pub/OpenBSD/syspatch/7.9/amd64/syspatch79-006_nfs.tgz
+182654	GET /pub/OpenBSD/syspatch/7.9/amd64/syspatch79-007_ipsec.tgz
+131397	GET /pub/OpenBSD/syspatch/7.9/amd64/syspatch79-008_npppd.tgz
+221596	GET /pub/OpenBSD/syspatch/7.9/amd64/syspatch79-009_iked.tgz
+169992	GET /pub/OpenBSD/syspatch/7.9/amd64/syspatch79-010_ifioctl.tgz
+93615	GET /pub/OpenBSD/syspatch/7.9/amd64/syspatch79-011_nipledge.tgz
+17098	GET /pub/OpenBSD/syspatch/7.9/amd64/syspatch79-012_kernproc.tgz
+119894	GET /pub/OpenBSD/syspatch/7.9/amd64/syspatch79-013_ttyioctl.tgz
+753594	GET /pub/OpenBSD/syspatch/7.9/amd64/syspatch79-014_expat.tgz
+321664	GET /pub/OpenBSD/syspatch/7.9/amd64/syspatch79-015_smtpd.tgz
+83838	GET /pub/OpenBSD/syspatch/7.9/amd64/syspatch79-016_nfs.tgz
+89303	GET /pub/OpenBSD/syspatch/7.9/amd64/syspatch79-017_wscons.tgz
+49675	GET /pub/OpenBSD/syspatch/7.9/amd64/syspatch79-018_shmat.tgz
+715483	GET /pub/OpenBSD/syspatch/7.9/amd64/syspatch79-019_expat.tgz
+4874229	GET /pub/OpenBSD/syspatch/7.9/amd64/syspatch79-020_xserver.tgz
+83269	GET /pub/OpenBSD/syspatch/7.9/amd64/syspatch79-021_ldapd.tgz
+2345210	GET /pub/OpenBSD/syspatch/7.9/amd64/syspatch79-022_nsd.tgz
+3723604	GET /pub/OpenBSD/syspatch/7.9/amd64/syspatch79-023_unbound.tgz
+16829637	GET /pub/OpenBSD/syspatch/7.9/amd64/syspatch79-024_libressl.tgz
+202983	GET /pub/OpenBSD/syspatch/7.9/amd64/syspatch79-025_procargs.tgz
+265785	GET /pub/OpenBSD/syspatch/7.9/amd64/syspatch79-026_sysvipc.tgz
+223988	GET /pub/OpenBSD/syspatch/7.9/amd64/syspatch79-027_iked.tgz
+152117	GET /pub/OpenBSD/syspatch/7.9/amd64/syspatch79-028_wgbind.tgz
+66188	GET /pub/OpenBSD/syspatch/7.9/amd64/syspatch79-029_sysvsem.tgz
+9649806	GET /pub/OpenBSD/syspatch/7.9/amd64/syspatch79-030_uidrange.tgz
+211029	GET /pub/OpenBSD/syspatch/7.9/amd64/syspatch79-031_isakmpd.tgz
+4698743	GET /pub/OpenBSD/syspatch/7.9/amd64/syspatch79-032_xserver.tgz
+723818	GET /pub/OpenBSD/syspatch/7.9/amd64/syspatch79-033_expat.tgz
+134323	GET /pub/OpenBSD/syspatch/7.9/amd64/syspatch79-034_wsdisplay.tgz
+38212	GET /pub/OpenBSD/syspatch/7.9/amd64/syspatch79-035_ppp.tgz
+179978	GET /pub/OpenBSD/syspatch/7.9/amd64/syspatch79-036_isakmpd.tgz
+2212259	GET /pub/OpenBSD/syspatch/7.9/amd64/syspatch79-037_nsd.tgz
+47361	GET /pub/OpenBSD/syspatch/7.9/amd64/syspatch79-038_aesgmac.tgz
+303954	GET /pub/OpenBSD/syspatch/7.9/amd64/syspatch79-039_video.tgz
+196851	GET /pub/OpenBSD/syspatch/7.9/amd64/syspatch79-040_dbupdate.tgz
+197814	GET /pub/OpenBSD/syspatch/7.9/amd64/syspatch79-041_isakmpd.tgz
+2046782	GET /pub/OpenBSD/syspatch/7.9/amd64/syspatch79-042_xlibs.tgz
+59702	GET /pub/OpenBSD/syspatch/7.9/amd64/syspatch79-043_pffq.tgz
+76460	GET /pub/OpenBSD/syspatch/7.9/amd64/syspatch79-044_unveil.tgz
+4566659	GET /pub/OpenBSD/syspatch/7.9/amd64/syspatch79-045_xserver.tgz
+445742	GET /pub/OpenBSD/syspatch/7.9/amd64/syspatch79-046_zlib.tgz
+138912	GET /pub/OpenBSD/syspatch/7.9/amd64/syspatch79-047_syszlib.tgz
+2597712	GET /pub/OpenBSD/syspatch/7.9/amd64/syspatch79-048_libressl.tgz
+77157	GET /pub/OpenBSD/syspatch/7.9/amd64/syspatch79-049_kbind.tgz
+10953210	GET /pub/OpenBSD/syspatch/7.9/amd64/syspatch79-050_libcasr.tgz
+85835	GET /pub/OpenBSD/syspatch/7.9/amd64/syspatch79-051_tcpsack.tgz
+174446	GET /pub/OpenBSD/syspatch/7.9/amd64/syspatch79-052_tcpsyn.tgz
+65307	GET /pub/OpenBSD/syspatch/7.9/amd64/syspatch79-053_nd6dad.tgz
+72650	GET /pub/OpenBSD/syspatch/7.9/amd64/syspatch79-054_wscons.tgz
+275907	GET /pub/OpenBSD/syspatch/7.9/amd64/syspatch79-055_xfontlibs.tgz
+91751	GET /pub/OpenBSD/syspatch/7.9/amd64/syspatch79-056_pty.tgz
+143575	GET /pub/OpenBSD/syspatch/7.9/amd64/syspatch79-057_kqueue.tgz
+256765	GET /pub/OpenBSD/syspatch/7.9/amd64/syspatch79-058_vnode.tgz
+43846	GET /pub/OpenBSD/syspatch/7.9/amd64/syspatch79-059_mxcsr.tgz
+1707 packets dropped by kernel
+--- syspatch-1: syspatch
+exit status 0 after 27.3 s
+standard output:
+Get/Verify syspatch79-001_xserver.tgz
+Installing patch 001_xserver
+Get/Verify syspatch79-002_smtpd.tgz
+Installing patch 002_smtpd
+Get/Verify syspatch79-003_vmd.tgz
+Installing patch 003_vmd
+Get/Verify syspatch79-004_elf.tgz
+Installing patch 004_elf
+Get/Verify syspatch79-005_sysv.tgz
+Installing patch 005_sysv
+Get/Verify syspatch79-006_nfs.tgz
+Installing patch 006_nfs
+Get/Verify syspatch79-007_ipsec.tgz
+Installing patch 007_ipsec
+Get/Verify syspatch79-008_npppd.tgz
+Installing patch 008_npppd
+Get/Verify syspatch79-009_iked.tgz
+Installing patch 009_iked
+Get/Verify syspatch79-010_ifioctl.tgz
+Installing patch 010_ifioctl
+Get/Verify syspatch79-011_nipledge.tgz
+Installing patch 011_nipledge
+Get/Verify syspatch79-012_kernproc.tgz
+Installing patch 012_kernproc
+Get/Verify syspatch79-013_ttyioctl.tgz
+Installing patch 013_ttyioctl
+Get/Verify syspatch79-014_expat.tgz
+Installing patch 014_expat
+Get/Verify syspatch79-015_smtpd.tgz
+Installing patch 015_smtpd
+Get/Verify syspatch79-016_nfs.tgz
+Installing patch 016_nfs
+Get/Verify syspatch79-017_wscons.tgz
+Installing patch 017_wscons
+Get/Verify syspatch79-018_shmat.tgz
+Installing patch 018_shmat
+Get/Verify syspatch79-019_expat.tgz
+Installing patch 019_expat
+Get/Verify syspatch79-020_xserver.tgz
+Installing patch 020_xserver
+Get/Verify syspatch79-021_ldapd.tgz
+Installing patch 021_ldapd
+Get/Verify syspatch79-022_nsd.tgz
+Installing patch 022_nsd
+Get/Verify syspatch79-023_unbound.tgz
+Installing patch 023_unbound
+Get/Verify syspatch79-024_libressl.tgz
+Installing patch 024_libressl
+Get/Verify syspatch79-025_procargs.tgz
+Installing patch 025_procargs
+Get/Verify syspatch79-026_sysvipc.tgz
+Installing patch 026_sysvipc
+Get/Verify syspatch79-027_iked.tgz
+Installing patch 027_iked
+Get/Verify syspatch79-028_wgbind.tgz
+Installing patch 028_wgbind
+Get/Verify syspatch79-029_sysvsem.tgz
+Installing patch 029_sysvsem
+Get/Verify syspatch79-030_uidrange.tgz
+Installing patch 030_uidrange
+standard error:
+requests with the bytes received:
+8129	GET /pub/OpenBSD/syspatch/7.9/amd64/SHA256.sig
+4589106	GET /pub/OpenBSD/syspatch/7.9/amd64/syspatch79-001_xserver.tgz
+320886	GET /pub/OpenBSD/syspatch/7.9/amd64/syspatch79-002_smtpd.tgz
+117123	GET /pub/OpenBSD/syspatch/7.9/amd64/syspatch79-003_vmd.tgz
+174922	GET /pub/OpenBSD/syspatch/7.9/amd64/syspatch79-004_elf.tgz
+386745	GET /pub/OpenBSD/syspatch/7.9/amd64/syspatch79-005_sysv.tgz
+676097	GET /pub/OpenBSD/syspatch/7.9/amd64/syspatch79-006_nfs.tgz
+182654	GET /pub/OpenBSD/syspatch/7.9/amd64/syspatch79-007_ipsec.tgz
+131397	GET /pub/OpenBSD/syspatch/7.9/amd64/syspatch79-008_npppd.tgz
+221596	GET /pub/OpenBSD/syspatch/7.9/amd64/syspatch79-009_iked.tgz
+169992	GET /pub/OpenBSD/syspatch/7.9/amd64/syspatch79-010_ifioctl.tgz
+93615	GET /pub/OpenBSD/syspatch/7.9/amd64/syspatch79-011_nipledge.tgz
+17098	GET /pub/OpenBSD/syspatch/7.9/amd64/syspatch79-012_kernproc.tgz
+119894	GET /pub/OpenBSD/syspatch/7.9/amd64/syspatch79-013_ttyioctl.tgz
+753594	GET /pub/OpenBSD/syspatch/7.9/amd64/syspatch79-014_expat.tgz
+321664	GET /pub/OpenBSD/syspatch/7.9/amd64/syspatch79-015_smtpd.tgz
+83838	GET /pub/OpenBSD/syspatch/7.9/amd64/syspatch79-016_nfs.tgz
+89303	GET /pub/OpenBSD/syspatch/7.9/amd64/syspatch79-017_wscons.tgz
+49675	GET /pub/OpenBSD/syspatch/7.9/amd64/syspatch79-018_shmat.tgz
+715483	GET /pub/OpenBSD/syspatch/7.9/amd64/syspatch79-019_expat.tgz
+4874229	GET /pub/OpenBSD/syspatch/7.9/amd64/syspatch79-020_xserver.tgz
+83269	GET /pub/OpenBSD/syspatch/7.9/amd64/syspatch79-021_ldapd.tgz
+2345210	GET /pub/OpenBSD/syspatch/7.9/amd64/syspatch79-022_nsd.tgz
+3723604	GET /pub/OpenBSD/syspatch/7.9/amd64/syspatch79-023_unbound.tgz
+16829637	GET /pub/OpenBSD/syspatch/7.9/amd64/syspatch79-024_libressl.tgz
+202983	GET /pub/OpenBSD/syspatch/7.9/amd64/syspatch79-025_procargs.tgz
+265785	GET /pub/OpenBSD/syspatch/7.9/amd64/syspatch79-026_sysvipc.tgz
+223988	GET /pub/OpenBSD/syspatch/7.9/amd64/syspatch79-027_iked.tgz
+152117	GET /pub/OpenBSD/syspatch/7.9/amd64/syspatch79-028_wgbind.tgz
+66188	GET /pub/OpenBSD/syspatch/7.9/amd64/syspatch79-029_sysvsem.tgz
+9649806	GET /pub/OpenBSD/syspatch/7.9/amd64/syspatch79-030_uidrange.tgz
+211029	GET /pub/OpenBSD/syspatch/7.9/amd64/syspatch79-031_isakmpd.tgz
+4698743	GET /pub/OpenBSD/syspatch/7.9/amd64/syspatch79-032_xserver.tgz
+723818	GET /pub/OpenBSD/syspatch/7.9/amd64/syspatch79-033_expat.tgz
+134323	GET /pub/OpenBSD/syspatch/7.9/amd64/syspatch79-034_wsdisplay.tgz
+38212	GET /pub/OpenBSD/syspatch/7.9/amd64/syspatch79-035_ppp.tgz
+179978	GET /pub/OpenBSD/syspatch/7.9/amd64/syspatch79-036_isakmpd.tgz
+2212259	GET /pub/OpenBSD/syspatch/7.9/amd64/syspatch79-037_nsd.tgz
+47361	GET /pub/OpenBSD/syspatch/7.9/amd64/syspatch79-038_aesgmac.tgz
+303954	GET /pub/OpenBSD/syspatch/7.9/amd64/syspatch79-039_video.tgz
+196851	GET /pub/OpenBSD/syspatch/7.9/amd64/syspatch79-040_dbupdate.tgz
+197814	GET /pub/OpenBSD/syspatch/7.9/amd64/syspatch79-041_isakmpd.tgz
+2046782	GET /pub/OpenBSD/syspatch/7.9/amd64/syspatch79-042_xlibs.tgz
+59702	GET /pub/OpenBSD/syspatch/7.9/amd64/syspatch79-043_pffq.tgz
+76460	GET /pub/OpenBSD/syspatch/7.9/amd64/syspatch79-044_unveil.tgz
+4566659	GET /pub/OpenBSD/syspatch/7.9/amd64/syspatch79-045_xserver.tgz
+445742	GET /pub/OpenBSD/syspatch/7.9/amd64/syspatch79-046_zlib.tgz
+138912	GET /pub/OpenBSD/syspatch/7.9/amd64/syspatch79-047_syszlib.tgz
+2597712	GET /pub/OpenBSD/syspatch/7.9/amd64/syspatch79-048_libressl.tgz
+77157	GET /pub/OpenBSD/syspatch/7.9/amd64/syspatch79-049_kbind.tgz
+10953210	GET /pub/OpenBSD/syspatch/7.9/amd64/syspatch79-050_libcasr.tgz
+85835	GET /pub/OpenBSD/syspatch/7.9/amd64/syspatch79-051_tcpsack.tgz
+174446	GET /pub/OpenBSD/syspatch/7.9/amd64/syspatch79-052_tcpsyn.tgz
+65307	GET /pub/OpenBSD/syspatch/7.9/amd64/syspatch79-053_nd6dad.tgz
+72650	GET /pub/OpenBSD/syspatch/7.9/amd64/syspatch79-054_wscons.tgz
+275907	GET /pub/OpenBSD/syspatch/7.9/amd64/syspatch79-055_xfontlibs.tgz
+91751	GET /pub/OpenBSD/syspatch/7.9/amd64/syspatch79-056_pty.tgz
+143575	GET /pub/OpenBSD/syspatch/7.9/amd64/syspatch79-057_kqueue.tgz
+256765	GET /pub/OpenBSD/syspatch/7.9/amd64/syspatch79-058_vnode.tgz
+43846	GET /pub/OpenBSD/syspatch/7.9/amd64/syspatch79-059_mxcsr.tgz
+23991 packets dropped by kernel
+--- syspatch-check-2: syspatch -c
+exit status 0 after 0.2 s
+standard output:
+standard error:
+requests with the bytes received:
+8129	GET /pub/OpenBSD/syspatch/7.9/amd64/SHA256.sig
+sum: 8129 bytes in 1 connections
+0 packets dropped by kernel
+relinking of the kernel: ended (waited 0 s)
+patches installed: 77
+=== the packages of the profile
+--- pkg-add-profile: pkg_add -I xfce mousepad py3-atspi firefox-esr mpv vlc parole xfce4-power-manager xfce4-xkb
+exit status 0 after 58.4 s
+standard output:
+quirks-7.194 signed on 2026-10-08T09:58:52Z
+Updating font cache: ok
+The following new rcscripts were installed: /etc/rc.d/messagebus
+See rcctl(8) for details.
+New and changed readme(s):
+	/usr/local/share/doc/pkg-readmes/consolekit2
+	/usr/local/share/doc/pkg-readmes/dbus
+	/usr/local/share/doc/pkg-readmes/deno
+	/usr/local/share/doc/pkg-readmes/ffmpeg
+	/usr/local/share/doc/pkg-readmes/firefox-esr
+	/usr/local/share/doc/pkg-readmes/glib2
+	/usr/local/share/doc/pkg-readmes/gnupg
+	/usr/local/share/doc/pkg-readmes/gtk+3
+	/usr/local/share/doc/pkg-readmes/gtk+4
+	/usr/local/share/doc/pkg-readmes/libgtop2
+	/usr/local/share/doc/pkg-readmes/py3-yt_dlp_ejs
+	/usr/local/share/doc/pkg-readmes/sdl2
+	/usr/local/share/doc/pkg-readmes/upower
+	/usr/local/share/doc/pkg-readmes/vte3-common
+	/usr/local/share/doc/pkg-readmes/xfce
+--- +hunspell-1.7.2 -------------------
+Install mozilla dictionaries for extra hunspell languages.
+e.g.
+    # pkg_add mozilla-dicts-ca
+standard error:
+requests with the bytes received:
+50410	GET /pub/OpenBSD/7.9/packages-stable/amd64/
+14400	GET /pub/OpenBSD/7.9/packages-stable/amd64/quirks-7.194.tgz
+825830	GET /pub/OpenBSD/7.9/packages/amd64/
+970377	GET /pub/OpenBSD/7.9/packages/amd64/updatedb-0p0.tgz
+14400	GET /pub/OpenBSD/7.9/packages-stable/amd64/quirks-7.194.tgz
+2862	GET /pub/OpenBSD/7.9/packages/amd64/xfce-4.20.0p0.tgz
+332880	GET /pub/OpenBSD/7.9/packages/amd64/xfce4-notifyd-0.9.7p0.tgz
+296380	GET /pub/OpenBSD/7.9/packages/amd64/libnotify-0.8.8p0.tgz
+308060	GET /pub/OpenBSD/7.9/packages/amd64/gdk-pixbuf-2.44.6.tgz
+753267	GET /pub/OpenBSD/7.9/packages-stable/amd64/png-1.6.59.tgz
+296380	GET /pub/OpenBSD/7.9/packages/amd64/tiff-4.7.1p2.tgz
+824748	GET /pub/OpenBSD/7.9/packages-stable/amd64/xz-5.8.4.tgz
+303680	GET /pub/OpenBSD/7.9/packages/amd64/zstd-1.5.7p0.tgz
+602741	GET /pub/OpenBSD/7.9/packages/amd64/lz4-1.10.0.tgz
+2554904	GET /pub/OpenBSD/7.9/packages/amd64/zstd-1.5.7p0.tgz
+4282345	GET /pub/OpenBSD/7.9/packages/amd64/jpeg-3.1.4.1v0.tgz
+221650	GET /pub/OpenBSD/7.9/packages/amd64/lerc-4.1.0.tgz
+1669152	GET /pub/OpenBSD/7.9/packages/amd64/tiff-4.7.1p2.tgz
+294920	GET /pub/OpenBSD/7.9/packages/amd64/shared-mime-info-2.4p1.tgz
+299300	GET /pub/OpenBSD/7.9/packages/amd64/glib2-2.86.5.tgz
+107731	GET /pub/OpenBSD/7.9/packages/amd64/libffi-3.5.2p0.tgz
+297840	GET /pub/OpenBSD/7.9/packages/amd64/gettext-runtime-1.0.tgz
+1787402	GET /pub/OpenBSD/7.9/packages/amd64/libiconv-1.19.tgz
+850339	GET /pub/OpenBSD/7.9/packages/amd64/gettext-runtime-1.0.tgz
+237874	GET /pub/OpenBSD/7.9/packages/amd64/py3-packaging-26.0.tgz
+475960	GET /pub/OpenBSD/7.9/packages-stable/amd64/python-3.13.16.tgz
+30684	GET /pub/OpenBSD/7.9/packages/amd64/libb2-0.98.1v0.tgz
+207946	GET /pub/OpenBSD/7.9/packages/amd64/bzip2-1.0.8p0.tgz
+8000896	GET /pub/OpenBSD/7.9/packages/amd64/sqlite3-3.51.3.tgz
+39109731	GET /pub/OpenBSD/7.9/packages-stable/amd64/python-3.13.16.tgz
+237874	GET /pub/OpenBSD/7.9/packages/amd64/py3-packaging-26.0.tgz
+1528853	GET /pub/OpenBSD/7.9/packages-stable/amd64/pcre2-10.48.tgz
+7375812	GET /pub/OpenBSD/7.9/packages/amd64/glib2-2.86.5.tgz
+795291	GET /pub/OpenBSD/7.9/packages/amd64/libxml-2.15.3.tgz
+1185179	GET /pub/OpenBSD/7.9/packages/amd64/shared-mime-info-2.4p1.tgz
+811611	GET /pub/OpenBSD/7.9/packages/amd64/gdk-pixbuf-2.44.6.tgz
+1238883	GET /pub/OpenBSD/7.9/packages/amd64/libnotify-0.8.8p0.tgz
+75979	GET /pub/OpenBSD/7.9/packages/amd64/desktop-file-utils-0.28p0.tgz
+17985	GET /pub/OpenBSD/7.9/packages/amd64/gtk4-update-icon-cache-4.22.3.tgz
+9635	GET /pub/OpenBSD/7.9/packages/amd64/hicolor-icon-theme-0.18.tgz
+17985	GET /pub/OpenBSD/7.9/packages/amd64/gtk4-update-icon-cache-4.22.3.tgz
+338720	GET /pub/OpenBSD/7.9/packages/amd64/xfce4-panel-4.20.7.tgz
+258888	GET /pub/OpenBSD/7.9/packages/amd64/libxfce4windowing-4.20.5.tgz
+329960	GET /pub/OpenBSD/7.9/packages/amd64/libwnck3-43.3.tgz
+46685	GET /pub/OpenBSD/7.9/packages/amd64/startup-notification-0.12p9.tgz
+335800	GET /pub/OpenBSD/7.9/packages/amd64/gtk+3-3.24.52.tgz
+294920	GET /pub/OpenBSD/7.9/packages/amd64/adwaita-icon-theme-49.0.tgz
+2213923	GET /pub/OpenBSD/7.9/packages/amd64/adwaita-icon-theme-legacy-46.2p0.tgz
+334340	GET /pub/OpenBSD/7.9/packages/amd64/librsvg-2.62.1v0.tgz
+296380	GET /pub/OpenBSD/7.9/packages/amd64/pango-1.57.1.tgz
+57999	GET /pub/OpenBSD/7.9/packages/amd64/fribidi-1.0.16p0.tgz
+329960	GET /pub/OpenBSD/7.9/packages/amd64/harfbuzz-14.1.0.tgz
+1088116	GET /pub/OpenBSD/7.9/packages/amd64/glew-2.3.1.tgz
+171570	GET /pub/OpenBSD/7.9/packages/amd64/glfw-3.4p2.tgz
+32011	GET /pub/OpenBSD/7.9/packages/amd64/epoll-shim-0.0.20240608.tgz
+244003	GET /pub/OpenBSD/7.9/packages/amd64/wayland-1.24.0p2.tgz
+453658	GET /pub/OpenBSD/7.9/packages/amd64/libxkbcommon-1.13.1.tgz
+171570	GET /pub/OpenBSD/7.9/packages/amd64/glfw-3.4p2.tgz
+119390	GET /pub/OpenBSD/7.9/packages/amd64/graphite2-1.3.14.tgz
+346020	GET /pub/OpenBSD/7.9/packages/amd64/cairo-1.18.4.tgz
+478 packets dropped by kernel
+=== the files of the profile
+etc
+usr
+etc/kulea
+etc/kulea/xenodm
+etc/kulea/xenodm/Xresources
+etc/kulea/xenodm/Xsession
+etc/kulea/xenodm/Xsetup_0
+etc/kulea/xenodm/xenodm-config
+usr/local
+usr/local/bin
+usr/local/libexec
+usr/local/share
+usr/local/bin/kulea-session-action
+usr/local/libexec/kulea
+usr/local/libexec/kulea/xfce-session
+usr/local/share/applications
+usr/local/share/kulea
+usr/local/share/applications/kulea-session-hibernate.desktop
+usr/local/share/applications/kulea-session-suspend.desktop
+usr/local/share/kulea/xdg
+usr/local/share/kulea/xdg/autostart
+usr/local/share/kulea/xdg/xfce4
+usr/local/share/kulea/xdg/mimeapps.list
+usr/local/share/kulea/xdg/autostart/kulea-xidle.desktop
+usr/local/share/kulea/xdg/xfce4/panel
+usr/local/share/kulea/xdg/xfce4/xfconf
+usr/local/share/kulea/xdg/xfce4/helpers.rc
+usr/local/share/kulea/xdg/xfce4/panel/default.xml
+usr/local/share/kulea/xdg/xfce4/xfconf/xfce-perchannel-xml
+usr/local/share/kulea/xdg/xfce4/xfconf/xfce-perchannel-xml/xfce4-desktop.xml
+usr/local/share/kulea/xdg/xfce4/xfconf/xfce-perchannel-xml/xfce4-keyboard-shortcuts.xml
+usr/local/share/kulea/xdg/xfce4/xfconf/xfce-perchannel-xml/xfce4-notifyd.xml
+usr/local/share/kulea/xdg/xfce4/xfconf/xfce-perchannel-xml/xfce4-screensaver.xml
+usr/local/share/kulea/xdg/xfce4/xfconf/xfce-perchannel-xml/xfce4-session.xml
+usr/local/share/kulea/xdg/xfce4/xfconf/xfce-perchannel-xml/xfwm4.xml
+usr/local/share/kulea/xdg/xfce4/xfconf/xfce-perchannel-xml/xsettings.xml
+=== K-3, after the patches
+unchanged
+Filesystem  1K-blocks      Used     Avail Capacity  Mounted on
+/dev/sd0a     1009422    134836    824116    15%    /
+/dev/sd0l     9347374        18   8879988     1%    /home
+/dev/sd0d     2189102        86   2079562     1%    /tmp
+/dev/sd0f     4071582   1578120   2289884    41%    /usr
+/dev/sd0g     1009422    277708    681244    29%    /usr/X11R6
+/dev/sd0h     4894334   2549564   2100054    55%    /usr/local
+/dev/sd0k     9157934         2   8700036     1%    /usr/obj
+/dev/sd0j     2546894         2   2419548     1%    /usr/src
+/dev/sd0e     3438766    114116   3152712     4%    /var
+mfs:23707      506407        85    481002     1%    /mnt
+RIGFILE out 9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa job-status
+RIGFILE out 667f87cad70d686cb3996fdba7ddc051a9bda9f20f5a5e855b0ff6b72da96f3b run.tgz
+archive of the results written to /dev/rsd1c
+=== job end 0

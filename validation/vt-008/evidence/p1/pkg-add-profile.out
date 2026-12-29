@@ -1,0 +1,24 @@
+quirks-7.194 signed on 2026-10-08T09:58:52Z
+Updating font cache: ok
+The following new rcscripts were installed: /etc/rc.d/messagebus
+See rcctl(8) for details.
+New and changed readme(s):
+	/usr/local/share/doc/pkg-readmes/consolekit2
+	/usr/local/share/doc/pkg-readmes/dbus
+	/usr/local/share/doc/pkg-readmes/deno
+	/usr/local/share/doc/pkg-readmes/ffmpeg
+	/usr/local/share/doc/pkg-readmes/firefox-esr
+	/usr/local/share/doc/pkg-readmes/glib2
+	/usr/local/share/doc/pkg-readmes/gnupg
+	/usr/local/share/doc/pkg-readmes/gtk+3
+	/usr/local/share/doc/pkg-readmes/gtk+4
+	/usr/local/share/doc/pkg-readmes/libgtop2
+	/usr/local/share/doc/pkg-readmes/py3-yt_dlp_ejs
+	/usr/local/share/doc/pkg-readmes/sdl2
+	/usr/local/share/doc/pkg-readmes/upower
+	/usr/local/share/doc/pkg-readmes/vte3-common
+	/usr/local/share/doc/pkg-readmes/xfce
+--- +hunspell-1.7.2 -------------------
+Install mozilla dictionaries for extra hunspell languages.
+e.g.
+    # pkg_add mozilla-dicts-ca

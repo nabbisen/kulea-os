@@ -1,0 +1,107 @@
+--- conditions
+2026-12-29T03:08:57Z
+OpenBSD rig.my.domain 7.9 GENERIC.MP#449
+controlling terminal of the job: ??      
+/etc/installurl: https://cdn.openbsd.org/pub/OpenBSD
+--- pkg-add-depends: pkg_add -I py3-atspi json-c
+exit status 0 after 6.6 s
+standard output:
+quirks-7.194 signed on 2026-10-08T09:58:52Z
+The following new rcscripts were installed: /etc/rc.d/messagebus
+See rcctl(8) for details.
+New and changed readme(s):
+	/usr/local/share/doc/pkg-readmes/dbus
+	/usr/local/share/doc/pkg-readmes/glib2
+standard error:
+requests with the bytes received:
+50410	GET /pub/OpenBSD/7.9/packages-stable/amd64/
+14400	GET /pub/OpenBSD/7.9/packages-stable/amd64/quirks-7.194.tgz
+825830	GET /pub/OpenBSD/7.9/packages/amd64/
+970377	GET /pub/OpenBSD/7.9/packages/amd64/updatedb-0p0.tgz
+14400	GET /pub/OpenBSD/7.9/packages-stable/amd64/quirks-7.194.tgz
+102524	GET /pub/OpenBSD/7.9/packages/amd64/py3-atspi-2.58.2.tgz
+300760	GET /pub/OpenBSD/7.9/packages/amd64/py3-gobject3-3.56.2.tgz
+331420	GET /pub/OpenBSD/7.9/packages-stable/amd64/python-3.13.16.tgz
+207946	GET /pub/OpenBSD/7.9/packages/amd64/bzip2-1.0.8p0.tgz
+824748	GET /pub/OpenBSD/7.9/packages-stable/amd64/xz-5.8.4.tgz
+8000896	GET /pub/OpenBSD/7.9/packages/amd64/sqlite3-3.51.3.tgz
+331420	GET /pub/OpenBSD/7.9/packages/amd64/gettext-runtime-1.0.tgz
+1787402	GET /pub/OpenBSD/7.9/packages/amd64/libiconv-1.19.tgz
+850339	GET /pub/OpenBSD/7.9/packages/amd64/gettext-runtime-1.0.tgz
+107731	GET /pub/OpenBSD/7.9/packages/amd64/libffi-3.5.2p0.tgz
+30684	GET /pub/OpenBSD/7.9/packages/amd64/libb2-0.98.1v0.tgz
+39109731	GET /pub/OpenBSD/7.9/packages-stable/amd64/python-3.13.16.tgz
+332880	GET /pub/OpenBSD/7.9/packages/amd64/glib2-2.86.5.tgz
+237874	GET /pub/OpenBSD/7.9/packages/amd64/py3-packaging-26.0.tgz
+1528853	GET /pub/OpenBSD/7.9/packages-stable/amd64/pcre2-10.48.tgz
+7375812	GET /pub/OpenBSD/7.9/packages/amd64/glib2-2.86.5.tgz
+331420	GET /pub/OpenBSD/7.9/packages/amd64/cairo-1.18.4.tgz
+229667	GET /pub/OpenBSD/7.9/packages/amd64/lzo2-2.10p2.tgz
+753267	GET /pub/OpenBSD/7.9/packages-stable/amd64/png-1.6.59.tgz
+786427	GET /pub/OpenBSD/7.9/packages/amd64/cairo-1.18.4.tgz
+294920	GET /pub/OpenBSD/7.9/packages/amd64/gobject-introspection-1.86.0.tgz
+296575	GET /pub/OpenBSD/7.9/packages/amd64/py3-markdown-3.10.2p0.tgz
+332880	GET /pub/OpenBSD/7.9/packages/amd64/py3-setuptools-80.9.0v0.tgz
+260452	GET /pub/OpenBSD/7.9/packages/amd64/py3-more-itertools-10.8.0p0.tgz
+86573	GET /pub/OpenBSD/7.9/packages/amd64/py3-wheel-0.46.3p0.tgz
+1925093	GET /pub/OpenBSD/7.9/packages/amd64/py3-setuptools-80.9.0v0.tgz
+278392	GET /pub/OpenBSD/7.9/packages/amd64/py3-mako-1.3.10p0.tgz
+170608	GET /pub/OpenBSD/7.9/packages/amd64/py3-beaker-1.13.0p2.tgz
+309520	GET /pub/OpenBSD/7.9/packages/amd64/py3-cryptodome-3.23.0.tgz
+1480066	GET /pub/OpenBSD/7.9/packages/amd64/gmp-6.3.0p0.tgz
+2748926	GET /pub/OpenBSD/7.9/packages/amd64/py3-cryptodome-3.23.0.tgz
+170608	GET /pub/OpenBSD/7.9/packages/amd64/py3-beaker-1.13.0p2.tgz
+21962	GET /pub/OpenBSD/7.9/packages/amd64/py3-MarkupSafe-3.0.3p0.tgz
+278392	GET /pub/OpenBSD/7.9/packages/amd64/py3-mako-1.3.10p0.tgz
+638513	GET /pub/OpenBSD/7.9/packages/amd64/gobject-introspection-1.86.0.tgz
+123638	GET /pub/OpenBSD/7.9/packages/amd64/py3-cairo-1.29.0.tgz
+408896	GET /pub/OpenBSD/7.9/packages/amd64/py3-gobject3-3.56.2.tgz
+299300	GET /pub/OpenBSD/7.9/packages/amd64/at-spi2-core-2.58.5.tgz
+627489	GET /pub/OpenBSD/7.9/packages/amd64/dbus-1.16.2p1v0.tgz
+795291	GET /pub/OpenBSD/7.9/packages/amd64/libxml-2.15.3.tgz
+919499	GET /pub/OpenBSD/7.9/packages/amd64/at-spi2-core-2.58.5.tgz
+102524	GET /pub/OpenBSD/7.9/packages/amd64/py3-atspi-2.58.2.tgz
+119204	GET /pub/OpenBSD/7.9/packages/amd64/json-c-0.18.tgz
+sum: 78126539 bytes in 48 connections
+0 packets dropped by kernel
+Signature Verified
+ports.tar.gz: OK
+--- build: cd /home/kulea-ports/kulea/kulea-test-daemon && make KULEA_VERSION=0.1.0 package
+exit status 0 after 2.8 s
+standard output:
+===> Building from scratch kulea-test-daemon-0.1.0
+===>  Checking files for kulea-test-daemon-0.1.0
+>> Fetch http://10.0.2.100/vt-008/distfiles/kulea-test-daemon-0.1.0.tar.gz
+kulea-test-daemon-0.1.... 100% |************************|   834       00:00    
+>> (SHA256) all files: OK
+===>  Verifying specs:  c
+===>  found c.103.0
+===>  Extracting for kulea-test-daemon-0.1.0
+===>  Patching for kulea-test-daemon-0.1.0
+===>  Compiler link: clang -> /usr/bin/clang
+===>  Compiler link: clang++ -> /usr/bin/clang++
+===>  Compiler link: cc -> /usr/bin/cc
+===>  Compiler link: c++ -> /usr/bin/c++
+===>  Generating configure for kulea-test-daemon-0.1.0
+===>  Configuring for kulea-test-daemon-0.1.0
+===>  Building for kulea-test-daemon-0.1.0
+cc -O2 -pipe -o kulea-test-daemon kulea-test-daemon.c
+===>  Faking installation for kulea-test-daemon-0.1.0
+/usr/ports/pobj/kulea-test-daemon-0.1.0/bin/install -d -m 755 /usr/ports/pobj/kulea-test-daemon-0.1.0/fake-amd64/usr/local/libexec/kulea
+/usr/ports/pobj/kulea-test-daemon-0.1.0/bin/install -c -s -m 755 /usr/ports/pobj/kulea-test-daemon-0.1.0/kulea-test-daemon-0.1.0/kulea-test-daemon /usr/ports/pobj/kulea-test-daemon-0.1.0/fake-amd64/usr/local/libexec/kulea/
+/usr/ports/pobj/kulea-test-daemon-0.1.0/bin/install -d -m 755 /usr/ports/pobj/kulea-test-daemon-0.1.0/fake-amd64/usr/local/share/kulea
+/usr/ports/pobj/kulea-test-daemon-0.1.0/bin/install -c -m 644 /usr/ports/pobj/kulea-test-daemon-0.1.0/kulea-test-daemon-0.1.0/test-daemon.data /usr/ports/pobj/kulea-test-daemon-0.1.0/fake-amd64/usr/local/share/kulea/
+/usr/ports/pobj/kulea-test-daemon-0.1.0/bin/install -d -m 755 /usr/ports/pobj/kulea-test-daemon-0.1.0/fake-amd64/usr/local/share/examples/kulea-test-daemon
+/usr/ports/pobj/kulea-test-daemon-0.1.0/bin/install -c -m 644 /usr/ports/pobj/kulea-test-daemon-0.1.0/kulea-test-daemon-0.1.0/test-daemon.conf  /usr/ports/pobj/kulea-test-daemon-0.1.0/fake-amd64/usr/local/share/examples/kulea-test-daemon/
+/usr/ports/pobj/kulea-test-daemon-0.1.0/bin/install -c -m 644 /usr/ports/pobj/kulea-test-daemon-0.1.0/kulea-test-daemon-0.1.0/kulea-test-daemon.8 /usr/ports/pobj/kulea-test-daemon-0.1.0/fake-amd64/usr/local/man/man8/
+Installing /home/kulea-ports/kulea/kulea-test-daemon/pkg/kulea_test_daemon.rc as /usr/ports/pobj/kulea-test-daemon-0.1.0/fake-amd64/etc/rc.d/kulea_test_daemon
+===>  Building package for kulea-test-daemon-0.1.0
+Create /usr/ports/packages/amd64/all/kulea-test-daemon-0.1.0.tgz
+Creating package kulea-test-daemon-0.1.0
+Link to /usr/ports/packages/amd64/ftp/kulea-test-daemon-0.1.0.tgz
+standard error:
+-rw-r--r--  2 root  wheel  3454 Dec 29 03:09 /usr/ports/packages/amd64/all/kulea-test-daemon-0.1.0.tgz
+file:/usr/ports/packages/amd64/all/kulea-test-daemon-0.1.0.tgz: unsigned package
+Can't find /usr/ports/packages/amd64/all/kulea-test-daemon-0.1.0.tgz
+archive of the results written to /dev/rsd1c
+=== job end 0

@@ -1,0 +1,13 @@
+kulea-apply install: DEV-01: replaced the ruleset of the release in /etc/pf.conf
+kulea-apply install: DEV-02/sshd: sshd set off
+kulea-apply install: DEV-02/apmd: apmd set on
+kulea-apply install: DEV-02/messagebus: messagebus set on
+kulea-apply install: DEV-02/xenodm: xenodm set on
+kulea-apply install: DEV-02/helper: kulea_test_daemon set on
+kulea-apply install: DEV-02/xenodm-flags: set to -config /etc/kulea/xenodm/xenodm-config
+kulea-apply install: DEV-03: installed /etc/login.conf.d/kulea
+kulea-apply install: DEV-04: installed /etc/doas.conf
+kulea-apply install: DEV-08: root password disabled; administrator accounts: tester 
+kulea-apply install: DEV-09: created /etc/sysmerge.ignore
+kulea-apply install: IFACE: /etc/hostname.vio0 exists; content kept, mode 640
+kulea-apply install: all: done

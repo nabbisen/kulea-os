@@ -1,0 +1,10 @@
+--- conditions
+2026-12-29T03:08:12Z
+OpenBSD rig.my.domain 8.0 GENERIC.MP#84
+controlling terminal of the job: ??      
+/etc/installurl: http://10.0.2.100/pub/OpenBSD
+drwx------  2 tester  tester  512 Dec 29 03:08 /home/tester/keys
+kuleatest-79-pkg.pub       kuleatest-80-pkg.pub       kuleatest-81-pkg.pub
+kuleatest-79-pkg.sec       kuleatest-80-pkg.sec       kuleatest-81-pkg.sec
+archive of the results written to /dev/rsd1c
+=== job end 0

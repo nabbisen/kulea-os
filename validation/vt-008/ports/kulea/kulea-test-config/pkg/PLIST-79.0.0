@@ -1,0 +1,33 @@
+libexec/kulea/
+libexec/kulea/kulea-apply
+libexec/kulea/kulea-upgrade
+share/kulea/
+share/kulea/defaults/
+share/kulea/defaults/doas.conf
+share/kulea/defaults/doas.conf.earlier
+share/kulea/defaults/login.conf.d-kulea
+share/kulea/defaults/login.conf.d-kulea.earlier
+share/kulea/defaults/pf.conf
+share/kulea/defaults/pf.conf.earlier
+share/kulea/release
+share/kulea/repository-next
+share/kulea/version
+share/examples/kulea-test-config/
+@sample ${SYSCONFDIR}/apm/
+@mode 755
+share/examples/kulea-test-config/apm-hibernate
+@sample ${SYSCONFDIR}/apm/hibernate
+share/examples/kulea-test-config/apm-resume
+@sample ${SYSCONFDIR}/apm/resume
+share/examples/kulea-test-config/apm-suspend
+@sample ${SYSCONFDIR}/apm/suspend
+share/examples/kulea-test-config/hotplug-attach
+@sample ${SYSCONFDIR}/hotplug/attach
+share/examples/kulea-test-config/hotplug-detach
+@sample ${SYSCONFDIR}/hotplug/detach
+@mode
+share/examples/kulea-test-config/kuleatest-79-pkg.pub
+@sample ${SYSCONFDIR}/signify/kuleatest-79-pkg.pub
+share/examples/kulea-test-config/kuleatest-80-pkg.pub
+@sample ${SYSCONFDIR}/signify/kuleatest-80-pkg.pub
+@exec-update %D/libexec/kulea/kulea-apply update

@@ -1,0 +1,9 @@
+# The login class kulea with the limits of KOS-SEC-03, section 2.2 (VT-008).
+kulea:\
+	:datasize-cur=1536M:\
+	:datasize-max=1536M:\
+	:maxproc-cur=192:\
+	:maxproc-max=384:\
+	:openfiles-cur=512:\
+	:openfiles-max=1024:\
+	:tc=default:

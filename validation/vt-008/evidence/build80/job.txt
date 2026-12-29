@@ -1,0 +1,151 @@
+--- conditions
+2026-12-29T03:22:42Z
+OpenBSD rig.my.domain 8.0 GENERIC.MP#84
+controlling terminal of the job: ??      
+/etc/installurl: http://10.0.2.100/pub/OpenBSD
+=== the distribution files of kulea-test-config
+/mnt/cfg/kulea-test-config-79.0.0:
+apm-hibernate              hotplug-detach             release
+apm-resume                 kulea-apply                repository-next
+apm-suspend                kulea-upgrade              version
+defaults                   kuleatest-79-pkg.pub
+hotplug-attach             kuleatest-80-pkg.pub
+
+/mnt/cfg/kulea-test-config-79.0.0/defaults:
+doas.conf                  login.conf.d-kulea         pf.conf
+doas.conf.earlier          login.conf.d-kulea.earlier pf.conf.earlier
+/mnt/cfg/kulea-test-config-80.0.0:
+apm-hibernate              hotplug-detach             release
+apm-resume                 kulea-apply                repository-next
+apm-suspend                kulea-upgrade              version
+defaults                   kuleatest-80-pkg.pub
+hotplug-attach             kuleatest-81-pkg.pub
+
+/mnt/cfg/kulea-test-config-80.0.0/defaults:
+doas.conf                  login.conf.d-kulea         pf.conf
+doas.conf.earlier          login.conf.d-kulea.earlier pf.conf.earlier
+--- build-kulea-test-config-79.0.0: su tester -c 'cd /home/kulea-ports/kulea/kulea-test-config && make KULEA_VERSION=79.0.0 package'
+exit status 0 after 0.5 s
+standard output:
+===> Building from scratch kulea-test-config-79.0.0
+===>  Checking files for kulea-test-config-79.0.0
+`/usr/ports/distfiles/kulea-test-config-79.0.0.tar.gz' is up to date.
+>> (SHA256) all files: OK
+===>  Extracting for kulea-test-config-79.0.0
+===>  Patching for kulea-test-config-79.0.0
+===>  Compiler link: clang -> /usr/bin/clang
+===>  Compiler link: clang++ -> /usr/bin/clang++
+===>  Compiler link: cc -> /usr/bin/cc
+===>  Compiler link: c++ -> /usr/bin/c++
+===>  Generating configure for kulea-test-config-79.0.0
+===>  Configuring for kulea-test-config-79.0.0
+===>  Faking installation for kulea-test-config-79.0.0
+/usr/ports/pobj/kulea-test-config-79.0.0/bin/install -d -m 755 /usr/ports/pobj/kulea-test-config-79.0.0/fake-amd64/usr/local/libexec/kulea /usr/ports/pobj/kulea-test-config-79.0.0/fake-amd64/usr/local/share/kulea/defaults /usr/ports/pobj/kulea-test-config-79.0.0/fake-amd64/usr/local/share/examples/kulea-test-config
+/usr/ports/pobj/kulea-test-config-79.0.0/bin/install -c -m 755 /usr/ports/pobj/kulea-test-config-79.0.0/kulea-test-config-79.0.0/kulea-apply /usr/ports/pobj/kulea-test-config-79.0.0/kulea-test-config-79.0.0/kulea-upgrade  /usr/ports/pobj/kulea-test-config-79.0.0/fake-amd64/usr/local/libexec/kulea/
+/usr/ports/pobj/kulea-test-config-79.0.0/bin/install -c -m 644 /usr/ports/pobj/kulea-test-config-79.0.0/kulea-test-config-79.0.0/release /usr/ports/pobj/kulea-test-config-79.0.0/kulea-test-config-79.0.0/version  /usr/ports/pobj/kulea-test-config-79.0.0/kulea-test-config-79.0.0/repository-next /usr/ports/pobj/kulea-test-config-79.0.0/fake-amd64/usr/local/share/kulea/
+/usr/ports/pobj/kulea-test-config-79.0.0/bin/install -c -m 644 /usr/ports/pobj/kulea-test-config-79.0.0/kulea-test-config-79.0.0/defaults/* /usr/ports/pobj/kulea-test-config-79.0.0/fake-amd64/usr/local/share/kulea/defaults/
+/usr/ports/pobj/kulea-test-config-79.0.0/bin/install -c -m 644 /usr/ports/pobj/kulea-test-config-79.0.0/kulea-test-config-79.0.0/*.pub /usr/ports/pobj/kulea-test-config-79.0.0/fake-amd64/usr/local/share/examples/kulea-test-config/
+/usr/ports/pobj/kulea-test-config-79.0.0/bin/install -c -m 755 /usr/ports/pobj/kulea-test-config-79.0.0/kulea-test-config-79.0.0/apm-* /usr/ports/pobj/kulea-test-config-79.0.0/kulea-test-config-79.0.0/hotplug-* /usr/ports/pobj/kulea-test-config-79.0.0/fake-amd64/usr/local/share/examples/kulea-test-config/
+===>  Building package for kulea-test-config-79.0.0
+Create /usr/ports/packages/amd64/no-arch/kulea-test-config-79.0.0.tgz
+Creating package kulea-test-config-79.0.0
+reading plist...
+checking dependencies
+checksumming
+
+archiving
+Link to /usr/ports/packages/amd64/all/kulea-test-config-79.0.0.tgz
+Link to /usr/ports/packages/amd64/ftp/kulea-test-config-79.0.0.tgz
+standard error:
+-rw-r--r--  3 _pbuild  _pbuild  9293 Dec 29 03:22 /usr/ports/packages/amd64/all/kulea-test-config-79.0.0.tgz
+--- build-kulea-test-config-80.0.0: su tester -c 'cd /home/kulea-ports/kulea/kulea-test-config && make KULEA_VERSION=80.0.0 package'
+exit status 0 after 0.6 s
+standard output:
+===> Building from scratch kulea-test-config-80.0.0
+===>  Checking files for kulea-test-config-80.0.0
+`/usr/ports/distfiles/kulea-test-config-80.0.0.tar.gz' is up to date.
+>> (SHA256) all files: OK
+===>  Extracting for kulea-test-config-80.0.0
+===>  Patching for kulea-test-config-80.0.0
+===>  Compiler link: clang -> /usr/bin/clang
+===>  Compiler link: clang++ -> /usr/bin/clang++
+===>  Compiler link: cc -> /usr/bin/cc
+===>  Compiler link: c++ -> /usr/bin/c++
+===>  Generating configure for kulea-test-config-80.0.0
+===>  Configuring for kulea-test-config-80.0.0
+===>  Faking installation for kulea-test-config-80.0.0
+/usr/ports/pobj/kulea-test-config-80.0.0/bin/install -d -m 755 /usr/ports/pobj/kulea-test-config-80.0.0/fake-amd64/usr/local/libexec/kulea /usr/ports/pobj/kulea-test-config-80.0.0/fake-amd64/usr/local/share/kulea/defaults /usr/ports/pobj/kulea-test-config-80.0.0/fake-amd64/usr/local/share/examples/kulea-test-config
+/usr/ports/pobj/kulea-test-config-80.0.0/bin/install -c -m 755 /usr/ports/pobj/kulea-test-config-80.0.0/kulea-test-config-80.0.0/kulea-apply /usr/ports/pobj/kulea-test-config-80.0.0/kulea-test-config-80.0.0/kulea-upgrade  /usr/ports/pobj/kulea-test-config-80.0.0/fake-amd64/usr/local/libexec/kulea/
+/usr/ports/pobj/kulea-test-config-80.0.0/bin/install -c -m 644 /usr/ports/pobj/kulea-test-config-80.0.0/kulea-test-config-80.0.0/release /usr/ports/pobj/kulea-test-config-80.0.0/kulea-test-config-80.0.0/version  /usr/ports/pobj/kulea-test-config-80.0.0/kulea-test-config-80.0.0/repository-next /usr/ports/pobj/kulea-test-config-80.0.0/fake-amd64/usr/local/share/kulea/
+/usr/ports/pobj/kulea-test-config-80.0.0/bin/install -c -m 644 /usr/ports/pobj/kulea-test-config-80.0.0/kulea-test-config-80.0.0/defaults/* /usr/ports/pobj/kulea-test-config-80.0.0/fake-amd64/usr/local/share/kulea/defaults/
+/usr/ports/pobj/kulea-test-config-80.0.0/bin/install -c -m 644 /usr/ports/pobj/kulea-test-config-80.0.0/kulea-test-config-80.0.0/*.pub /usr/ports/pobj/kulea-test-config-80.0.0/fake-amd64/usr/local/share/examples/kulea-test-config/
+/usr/ports/pobj/kulea-test-config-80.0.0/bin/install -c -m 755 /usr/ports/pobj/kulea-test-config-80.0.0/kulea-test-config-80.0.0/apm-* /usr/ports/pobj/kulea-test-config-80.0.0/kulea-test-config-80.0.0/hotplug-* /usr/ports/pobj/kulea-test-config-80.0.0/fake-amd64/usr/local/share/examples/kulea-test-config/
+===>  Building package for kulea-test-config-80.0.0
+Create /usr/ports/packages/amd64/no-arch/kulea-test-config-80.0.0.tgz
+Creating package kulea-test-config-80.0.0
+reading plist...
+checking dependencies
+checksumming
+
+archiving
+Link to /usr/ports/packages/amd64/all/kulea-test-config-80.0.0.tgz
+Link to /usr/ports/packages/amd64/ftp/kulea-test-config-80.0.0.tgz
+standard error:
+-rw-r--r--  3 _pbuild  _pbuild  9116 Dec 29 03:22 /usr/ports/packages/amd64/all/kulea-test-config-80.0.0.tgz
+--- build-kulea-test-daemon-0.2.0: su tester -c 'cd /home/kulea-ports/kulea/kulea-test-daemon && make KULEA_VERSION=0.2.0 package'
+exit status 0 after 3.8 s
+standard output:
+===> Building from scratch kulea-test-daemon-0.2.0
+===>  Checking files for kulea-test-daemon-0.2.0
+`/usr/ports/distfiles/kulea-test-daemon-0.2.0.tar.gz' is up to date.
+>> (SHA256) all files: OK
+===>  Verifying specs:  c
+===>  found c.104.0
+===>  Extracting for kulea-test-daemon-0.2.0
+===>  Patching for kulea-test-daemon-0.2.0
+===>  Compiler link: clang -> /usr/bin/clang
+===>  Compiler link: clang++ -> /usr/bin/clang++
+===>  Compiler link: cc -> /usr/bin/cc
+===>  Compiler link: c++ -> /usr/bin/c++
+===>  Generating configure for kulea-test-daemon-0.2.0
+===>  Configuring for kulea-test-daemon-0.2.0
+===>  Building for kulea-test-daemon-0.2.0
+cc -O2 -pipe -o kulea-test-daemon kulea-test-daemon.c
+===>  Faking installation for kulea-test-daemon-0.2.0
+/usr/ports/pobj/kulea-test-daemon-0.2.0/bin/install -d -m 755 /usr/ports/pobj/kulea-test-daemon-0.2.0/fake-amd64/usr/local/libexec/kulea
+/usr/ports/pobj/kulea-test-daemon-0.2.0/bin/install -c -s -m 755 /usr/ports/pobj/kulea-test-daemon-0.2.0/kulea-test-daemon-0.2.0/kulea-test-daemon /usr/ports/pobj/kulea-test-daemon-0.2.0/fake-amd64/usr/local/libexec/kulea/
+/usr/ports/pobj/kulea-test-daemon-0.2.0/bin/install -d -m 755 /usr/ports/pobj/kulea-test-daemon-0.2.0/fake-amd64/usr/local/share/kulea
+/usr/ports/pobj/kulea-test-daemon-0.2.0/bin/install -c -m 644 /usr/ports/pobj/kulea-test-daemon-0.2.0/kulea-test-daemon-0.2.0/test-daemon.data /usr/ports/pobj/kulea-test-daemon-0.2.0/fake-amd64/usr/local/share/kulea/
+/usr/ports/pobj/kulea-test-daemon-0.2.0/bin/install -d -m 755 /usr/ports/pobj/kulea-test-daemon-0.2.0/fake-amd64/usr/local/share/examples/kulea-test-daemon
+/usr/ports/pobj/kulea-test-daemon-0.2.0/bin/install -c -m 644 /usr/ports/pobj/kulea-test-daemon-0.2.0/kulea-test-daemon-0.2.0/test-daemon.conf  /usr/ports/pobj/kulea-test-daemon-0.2.0/fake-amd64/usr/local/share/examples/kulea-test-daemon/
+/usr/ports/pobj/kulea-test-daemon-0.2.0/bin/install -c -m 644 /usr/ports/pobj/kulea-test-daemon-0.2.0/kulea-test-daemon-0.2.0/kulea-test-daemon.8 /usr/ports/pobj/kulea-test-daemon-0.2.0/fake-amd64/usr/local/man/man8/
+Installing /home/kulea-ports/kulea/kulea-test-daemon/pkg/kulea_test_daemon.rc as /usr/ports/pobj/kulea-test-daemon-0.2.0/fake-amd64/etc/rc.d/kulea_test_daemon
+===>  Building package for kulea-test-daemon-0.2.0
+Create /usr/ports/packages/amd64/all/kulea-test-daemon-0.2.0.tgz
+Creating package kulea-test-daemon-0.2.0
+reading plist...
+checking dependencies
+checksumming
+
+archiving
+Link to /usr/ports/packages/amd64/ftp/kulea-test-daemon-0.2.0.tgz
+standard error:
+-rw-r--r--  2 _pbuild  _pbuild  3444 Dec 29 03:22 /usr/ports/packages/amd64/all/kulea-test-daemon-0.2.0.tgz
+=== signing
+--- sign-79-pkg-kulea-test-config-79.0.0: su tester -c 'pkg_sign -v -s signify2 -s /home/tester/keys/kuleatest-79-pkg.sec -o /home/tester/signed/79-pkg -S /home/tester/unsigned/79-pkg'
+exit status 0 after 0.1 s
+standard output:
+standard error:
+--- sign-80-pkg-kulea-test-config-80.0.0: su tester -c 'pkg_sign -v -s signify2 -s /home/tester/keys/kuleatest-80-pkg.sec -o /home/tester/signed/80-pkg -S /home/tester/unsigned/80-pkg'
+exit status 0 after 0.1 s
+standard output:
+standard error:
+--- sign-80-pkg-kulea-test-daemon-0.2.0: su tester -c 'pkg_sign -v -s signify2 -s /home/tester/keys/kuleatest-80-pkg.sec -o /home/tester/signed/80-pkg -S /home/tester/unsigned/80-pkg'
+exit status 0 after 0.1 s
+standard output:
+standard error:
+-rw-r--r--  1 root  wheel  9601 Dec 29 03:22 /mnt/o/s79-pkg-kulea-test-config-79.0.0.tgz
+-rw-r--r--  1 root  wheel  9424 Dec 29 03:22 /mnt/o/s80-pkg-kulea-test-config-80.0.0.tgz
+-rw-r--r--  1 root  wheel  3752 Dec 29 03:22 /mnt/o/s80-pkg-kulea-test-daemon-0.2.0.tgz
+archive of the results written to /dev/rsd1c
+=== job end 0

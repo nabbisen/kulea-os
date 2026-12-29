@@ -1,0 +1,259 @@
+#!/bin/sh
+# kulea-upgrade: the completion script of a release upgrade, the steps U6 to
+# U9 of KOS-ARC-06, sections 5.3, 5.4, and 5.6.
+# PROTOTYPE of VT-008: a file of evidence, not of a product.
+#
+# usage: kulea-upgrade
+#
+# It is started by /etc/rc.firsttime, or by hand with the same effect. It
+# reads the state file and does the steps that are left. It uses programs of
+# the base system only.
+#
+# The state file /var/db/kulea/helper/upgrade holds "target RELEASE",
+# "repository URL", and "step NAME", where NAME is the last completed step:
+# armed, official-done,
+# kulea-done, config-done, complete; or not-upgraded. "pending NAME" says why
+# the script stopped.
+#
+# Choices where the documents leave a matter open (record, findings):
+#   - the run is scheduled by a line in /etc/rc.firsttime that the script
+#     keeps there until its last step;
+#   - the wait for a default route is 60 s;
+#   - TEST SETTING of VT-008: the guests of the rig have no default route and
+#     are given none (H-005-05, section 9). When the file
+#     /etc/kulea-vt008-netcheck exists, the script waits for a route to the
+#     address that it names, in place of the default route;
+#   - the repository of the target series is named by a file of the package
+#     of the series before, since no release descriptor exists; it is copied
+#     to the state file at the first run, because step U7 replaces that file;
+#   - a step of the packages is done when every package of the group carries
+#     the signer of the target, or has the signer of the release before, or no
+#     signer record (pkg_add(1) of 7.9 records none), and either no package of
+#     its stem is in the path of the target or the same name is (pkg_add finds
+#     nothing to update); quirks must carry the signer of the target;
+#   - step U9 passes a package without the signer of the target only when it
+#     is in that list (section 5.4, item 6, passes no such package whose name
+#     the target release still has);
+#   - the consistency check is "pkg_check -n"; its output is kept, and the
+#     step fails when it names a checksum or a file that is missing.
+
+PATH=/bin:/sbin:/usr/bin:/usr/sbin:/usr/X11R6/bin
+export PATH
+umask 022
+
+SELF=/usr/local/libexec/kulea/kulea-upgrade
+APPLY=/usr/local/libexec/kulea/kulea-apply
+SHARE=/usr/local/share/kulea
+S=/var/db/kulea/helper
+STATE=$S/upgrade
+NETWAIT=60
+
+say() { echo "kulea-upgrade: $*"; }
+
+field() { sed -n "s/^$1 //p" $STATE; }
+
+# set_state STEP [PENDING]: the state file is replaced in one step.
+set_state() {
+	{
+		echo "target $target"
+		echo "repository $repository"
+		echo "step $1"
+		[ -z "${2:-}" ] || echo "pending $2"
+	} >$STATE.new && mv -f $STATE.new $STATE
+	sync
+	say "state: step $1${2:+, pending $2}"
+}
+
+schedule() {
+	grep -qxF "$SELF" /etc/rc.firsttime 2>/dev/null || echo "$SELF" >>/etc/rc.firsttime
+	sync
+}
+
+unschedule() {
+	[ -f /etc/rc.firsttime ] || return 0
+	grep -vxF "$SELF" /etc/rc.firsttime >/etc/rc.firsttime.kulea
+	if [ -s /etc/rc.firsttime.kulea ]; then
+		cat /etc/rc.firsttime.kulea >/etc/rc.firsttime
+	else
+		rm -f /etc/rc.firsttime
+	fi
+	rm -f /etc/rc.firsttime.kulea
+	sync
+}
+
+# stop PENDING MESSAGE: the step stays; the script is scheduled for the next
+# start, and the system start goes on.
+stop() {
+	set_state "$step" "$1"
+	say "$2; scheduled for the next start"
+	exit 1
+}
+
+# signers: "NAME SIGNER" for each installed package.
+signers() {
+	for _f in /var/db/pkg/*/+CONTENTS; do
+		_n=${_f%/+CONTENTS}
+		_n=${_n##*/}
+		echo "$_n $(sed -n 's/^@signer //p' $_f | sed -n 1p)"
+	done
+}
+
+# left_behind SIGNER_BEFORE SIGNER_TARGET: the packages that do not carry the
+# signer of the target and could (see the head of this file).
+left_behind() {
+	signers | while read -r _n _s; do
+		[ "$_s" = "$2" ] && continue
+		case $_n in
+		kulea-*) [ "$2" = "openbsd-$rel-pkg" ] && continue ;;
+		*) [ "$2" != "openbsd-$rel-pkg" ] && continue ;;
+		esac
+		if [ -n "$_s" ] && [ "$_s" != "$1" ]; then
+			echo "$_n signer $_s"
+			continue
+		fi
+		_stem=$(echo "$_n" | sed 's/-[0-9][^-]*\(-[a-z][a-z0-9_]*\)*$//')
+		_found=$(PKG_PATH=$KPATH pkg_info -Q "$_stem" 2>/dev/null |
+		    sed 's/ (installed)$//' | grep -E "^$_stem-[0-9]")
+		if echo "$_found" | grep -qxF "$_n"; then
+			echo "same name, not updated: $_n" >>$S/upgrade-unchanged
+		elif [ -z "$_found" ]; then
+			echo "no version in the target: $_n" >>$S/upgrade-unchanged
+		else
+			echo "$_n signer $_s, newer: $(echo "$_found" | tr '\n' ' ')"
+		fi
+	done
+}
+
+official_names() { signers | awk '$1 !~ /^kulea-/ { print $1 }'; }
+kulea_names() { signers | awk '$1 ~ /^kulea-/ { print $1 }'; }
+
+packages_step() {
+	# $1 the group, $2 the signer before, $3 the signer of the target
+	: >>$S/upgrade-unchanged
+	if [ "$1" = official ]; then
+		say "U6: updating the official packages"
+		KPATH=installpath
+		# shellcheck disable=SC2046
+		pkg_add -u -I -x $(official_names)
+	else
+		say "U7: updating the kulea packages"
+		KPATH=installpath:$repository
+		# shellcheck disable=SC2046
+		PKG_PATH=$KPATH pkg_add -u -I -x $(kulea_names)
+	fi
+	say "pkg_add ended with status $?; reading back"
+	if [ "$1" = official ]; then
+		_q=$(signers | sed -n 's/^quirks-[0-9][^ ]* //p')
+		[ "$_q" = "$3" ] || stop "$1-packages" "quirks is not of the target (signer $_q)"
+		KPATH=installpath
+	fi
+	_left=$(left_behind "$2" "$3")
+	if [ -n "$_left" ]; then
+		echo "$_left"
+		stop "$1-packages" "packages are left behind"
+	fi
+}
+
+[ -f $STATE ] || exit 0
+target=$(field target)
+step=$(field step)
+repository=$(field repository)
+[ -n "$repository" ] || repository=$(cat $SHARE/repository-next)
+case $step in
+complete | not-upgraded)
+	unschedule
+	exit 0 ;;
+armed | official-done | kulea-done | config-done) ;;
+*)
+	say "unknown step in the state file: $step"
+	exit 1 ;;
+esac
+
+running=$(uname -r)
+rel=$(echo "$target" | tr -d .)
+if [ "$running" != "$target" ]; then
+	if [ "$step" = armed ]; then
+		set_state not-upgraded
+		unschedule
+		say "the upgrade to $target did not take place; nothing was changed"
+		exit 0
+	fi
+	say "running release $running is not the target $target"
+	exit 1
+fi
+before=$(echo "$running" | awk -F. '{ n = $1 * 10 + $2 - 1; printf "%d", n }')
+
+# The next run is scheduled before the first change (invariant I11).
+schedule
+say "running release $running, last completed step: $step"
+
+to=default
+[ -f /etc/kulea-vt008-netcheck ] && to=$(cat /etc/kulea-vt008-netcheck)
+_w=0
+until route -n get "$to" >/dev/null 2>&1; do
+	if [ $_w -ge $NETWAIT ]; then
+		stop network "no route to $to after $NETWAIT s"
+	fi
+	sleep 1
+	_w=$((_w + 1))
+done
+say "route to $to after $_w s"
+
+while :; do
+	case $step in
+	armed)
+		rm -f $S/upgrade-unchanged
+		packages_step official openbsd-$before-pkg openbsd-$rel-pkg
+		step=official-done
+		set_state $step ;;
+	official-done)
+		packages_step kulea kuleatest-$before-pkg kuleatest-$rel-pkg
+		step=kulea-done
+		set_state $step
+		say "starting the script of the target series"
+		exec $SELF ;;
+	kulea-done)
+		say "U8: applying the defaults of the target series"
+		$APPLY update >$S/upgrade-apply 2>&1 ||
+		    { cat $S/upgrade-apply; stop configuration "kulea-apply failed"; }
+		cat $S/upgrade-apply
+		say "U8: sysmerge -b"
+		sysmerge -b >$S/upgrade-sysmerge 2>&1 ||
+		    say "sysmerge ended with status $?"
+		cat $S/upgrade-sysmerge
+		{
+			sed -n 's/^---- \(\/[^ ]*\) unhandled, re-run.*$/\1/p' $S/upgrade-sysmerge
+			sed -n 's/^REPORT DEV-01 \([^ ]*\) .*$/\1/p' $S/upgrade-apply
+		} | sort -u >$S/upgrade-unmerged
+		say "files that were not merged: $(tr '\n' ' ' <$S/upgrade-unmerged)"
+		step=config-done
+		set_state $step ;;
+	config-done)
+		say "U9: checking the result"
+		signers >$S/upgrade-signers
+		_bad=$(awk -v o=openbsd-$rel-pkg -v k=kuleatest-$rel-pkg '
+		    $1 ~ /^kulea-/ { if ($2 != k) print; next }
+		    { if ($2 != o) print }' $S/upgrade-signers)
+		say "packages without the signer of the target series: $(echo "$_bad" | grep -c .)"
+		echo "$_bad"
+		while read -r _line; do say "$_line"; done <$S/upgrade-unchanged
+		_unexplained=$(echo "$_bad" | while read -r _n _s; do
+			[ -z "$_n" ] || grep -q ": $_n\$" $S/upgrade-unchanged || echo "$_n"
+		done)
+		pkg_check -n -x >$S/upgrade-check 2>&1
+		say "pkg_check -n ended with status $?"
+		cat $S/upgrade-check
+		if grep -Eq 'checksum for .* does not match|missing' $S/upgrade-check; then
+			stop check "the consistency check found a difference"
+		fi
+		if [ -n "$_unexplained" ]; then
+			echo "$_unexplained"
+			stop check "packages without the signer of the target that no list explains"
+		fi
+		step=complete
+		set_state $step
+		unschedule
+		say "complete"
+		exit 0 ;;
+	esac
+done

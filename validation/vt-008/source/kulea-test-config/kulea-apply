@@ -1,0 +1,344 @@
+#!/bin/sh
+# kulea-apply: the apply script of KOS-ARC-08, sections 6.3 and 6.4.
+# PROTOTYPE of VT-008: a file of evidence, not of a product.
+#
+# usage: kulea-apply install | update | check
+#
+# It runs as root, uses programs of the base system only, and takes no input.
+# The service rules of rule 3 of section 6.3 are left out.
+#
+# Choices where the documents leave a matter open (record, findings):
+#   - the ruleset "of the baseline release" is the /etc/pf.conf of
+#     /var/sysmerge/etc.tgz, the reference copy that the release keeps;
+#   - the mode update applies no entry that is not in the record (rule 6);
+#     "an entry that is new in this version" cannot be told apart from one
+#     that was never applied, and none is new between the series 79 and 80;
+#   - "the default changed in this version" is: the present content is not the
+#     last content of the list of earlier defaults;
+#   - a ruleset that the script replaces is checked with pfctl -nf and is not
+#     loaded: it takes effect at the next start;
+#   - the service of the Privileged Helper does not exist; the test daemon
+#     (kulea_test_daemon) stands in its place. hotplugd is not enabled
+#     (ADR-0031 has selected nothing). apmd gets no flags: no battery;
+#   - an administrator account is an account of the group wheel, other than
+#     root, whose password field does not begin with "*";
+#   - the hook scripts of DEV-06 and DEV-07 are sample files of this test
+#     package, since the packages that would deliver them do not exist.
+
+PATH=/bin:/sbin:/usr/bin:/usr/sbin
+export PATH
+umask 022
+
+SHARE=/usr/local/share/kulea
+D=$SHARE/defaults
+EXAMPLES=/usr/local/share/examples/kulea-test-config
+REC=/var/db/kulea/defaults/applied
+VERSION=$(cat $SHARE/version)
+mode=$1
+
+say() { echo "kulea-apply $mode: $1: $2"; }
+fail() {
+	echo "kulea-apply $mode: $1: FAILED: $2" >&2
+	exit 1
+}
+
+case $mode in
+install | update | check) ;;
+*)
+	echo "usage: kulea-apply install | update | check" >&2
+	exit 2
+	;;
+esac
+[ "$(id -u)" = 0 ] || fail all "not root"
+
+recorded() { [ -f $REC ] && grep -q "^$1 " $REC; }
+
+record() {
+	mkdir -p ${REC%/*} || fail "$1" "no directory for the record"
+	{
+		[ -f $REC ] && grep -v "^$1 " $REC
+		echo "$1 $VERSION"
+	} >$REC.new
+	chmod 644 $REC.new && mv -f $REC.new $REC || fail "$1" "the record was not written"
+}
+
+# put SOURCE TARGET MODE: the file is replaced in one step (section 4.2).
+put() {
+	_tmp=$(mktemp "${2%/*}/.kulea-XXXXXXXXXX") || return 1
+	cat "$1" >"$_tmp" && chown root:wheel "$_tmp" && chmod "$3" "$_tmp" &&
+	    mv -f "$_tmp" "$2"
+}
+
+# state_of TARGET NAME: whether TARGET holds the present default NAME, an
+# earlier one, other content, or does not exist.
+state_of() {
+	[ -f "$1" ] || { echo absent; return; }
+	_s=$(sha256 -q "$1")
+	if [ "$_s" = "$(sha256 -q $D/$2)" ]; then
+		echo present
+	elif grep -qx "$_s" $D/$2.earlier 2>/dev/null; then
+		echo earlier
+	else
+		echo other
+	fi
+}
+
+# changed NAME: whether the default NAME differs from that of the version
+# before.
+changed() {
+	_last=$(sed -n '$p' $D/$1.earlier 2>/dev/null)
+	[ -n "$_last" ] && [ "$_last" != "$(sha256 -q $D/$1)" ]
+}
+
+check_file() { say "$1" "$2: $(state_of "$2" "$3")"; }
+
+# file_entry ID NAME TARGET MODE: a default that is installed when absent.
+file_entry() {
+	case $mode in
+	install)
+		case $(state_of $3 $2) in
+		absent)
+			mkdir -p ${3%/*}
+			put $D/$2 $3 $4 || fail $1 "$3 was not installed"
+			record $1
+			say $1 "installed $3" ;;
+		present)
+			record $1
+			say $1 "$3 holds the present default" ;;
+		*) say $1 "$3 exists with other content; left, not recorded" ;;
+		esac ;;
+	update)
+		recorded $1 || { say $1 "not in the record; not applied"; return; }
+		case $(state_of $3 $2) in
+		present) say $1 "$3 holds the present default; left" ;;
+		earlier)
+			put $D/$2 $3 $4 || fail $1 "$3 was not replaced"
+			record $1
+			say $1 "replaced the earlier default in $3" ;;
+		absent) say $1 "$3 was removed; left" ;;
+		*)
+			if changed $2; then
+				echo "REPORT $1 $3 $D/$2"
+			fi
+			say $1 "$3 holds other content; left" ;;
+		esac ;;
+	check) check_file $1 $3 $2 ;;
+	esac
+}
+
+# DEV-01
+pf_entry() {
+	T=/etc/pf.conf
+	case $mode in
+	install)
+		if [ "$(state_of $T pf.conf)" = present ]; then
+			record DEV-01
+			say DEV-01 "$T holds the present default"
+			return
+		fi
+		_ref=$(mktemp -d /tmp/kulea-ref.XXXXXXXXXX) || fail DEV-01 "no directory"
+		(cd $_ref && tar -xzpf /var/sysmerge/etc.tgz ./etc/pf.conf) ||
+		    fail DEV-01 "no reference ruleset"
+		if cmp -s $T $_ref/etc/pf.conf; then
+			pfctl -nf $D/pf.conf || fail DEV-01 "the default ruleset does not load"
+			put $D/pf.conf $T 600 || fail DEV-01 "$T was not replaced"
+			record DEV-01
+			say DEV-01 "replaced the ruleset of the release in $T"
+		else
+			say DEV-01 "$T is not the ruleset of the release; left, not recorded"
+		fi
+		rm -rf "${_ref:?}" ;;
+	update)
+		recorded DEV-01 || { say DEV-01 "not in the record; not applied"; return; }
+		case $(state_of $T pf.conf) in
+		present) say DEV-01 "$T holds the present default; left" ;;
+		earlier)
+			pfctl -nf $D/pf.conf || fail DEV-01 "the default ruleset does not load"
+			put $D/pf.conf $T 600 || fail DEV-01 "$T was not replaced"
+			record DEV-01
+			say DEV-01 "replaced the earlier default in $T" ;;
+		*)
+			if changed pf.conf; then
+				echo "REPORT DEV-01 $T $D/pf.conf"
+			fi
+			say DEV-01 "$T holds other content; left" ;;
+		esac ;;
+	check) check_file DEV-01 $T pf.conf ;;
+	esac
+}
+
+enabled() { rcctl ls on | grep -qx "$1"; }
+
+# service ID NAME on|off: a service setting, written once (rule 5).
+service() {
+	case $mode in
+	check)
+		if enabled $2; then say $1 "$2 is enabled"; else say $1 "$2 is disabled"; fi ;;
+	*)
+		if recorded $1; then
+			say $1 "$2 is in the record; not changed"
+			return
+		fi
+		if [ $3 = on ]; then
+			rcctl enable $2 || fail $1 "$2 was not enabled"
+		else
+			rcctl disable $2 || fail $1 "$2 was not disabled"
+		fi
+		record $1
+		say $1 "$2 set $3" ;;
+	esac
+}
+
+# DEV-02
+FLAGS="-config /etc/kulea/xenodm/xenodm-config"
+services_entry() {
+	service DEV-02/sshd sshd off
+	service DEV-02/apmd apmd on
+	service DEV-02/messagebus messagebus on
+	service DEV-02/xenodm xenodm on
+	service DEV-02/helper kulea_test_daemon on
+	case $mode in
+	check) say DEV-02/xenodm-flags "xenodm flags: $(rcctl get xenodm flags)" ;;
+	*)
+		if recorded DEV-02/xenodm-flags; then
+			say DEV-02/xenodm-flags "in the record; not changed"
+		else
+			rcctl set xenodm flags "$FLAGS" || fail DEV-02/xenodm-flags "not set"
+			record DEV-02/xenodm-flags
+			say DEV-02/xenodm-flags "set to $FLAGS"
+		fi ;;
+	esac
+}
+
+# DEV-05, DEV-06, DEV-07: not handled by the script; check reports.
+keys_check() {
+	_series=$(cat $SHARE/release)
+	for _n in $_series $((_series + 1)); do
+		if [ -f /etc/signify/kuleatest-$_n-pkg.pub ]; then
+			say DEV-05 "kuleatest-$_n-pkg.pub is in /etc/signify"
+		else
+			say DEV-05 "kuleatest-$_n-pkg.pub is ABSENT"
+		fi
+	done
+}
+
+hooks_check() {
+	_id=$1
+	_dir=$2
+	_prefix=$3
+	shift 3
+	for _h in "$@"; do
+		if [ ! -f $_dir/$_h ]; then
+			say $_id "$_dir/$_h: absent"
+		elif cmp -s $_dir/$_h $EXAMPLES/$_prefix-$_h; then
+			say $_id "$_dir/$_h: the hook of the package"
+		else
+			say $_id "$_dir/$_h: a hook of another origin"
+		fi
+	done
+}
+
+# DEV-08. The password field is compared and is never printed.
+root_disabled() { grep -q '^root:\*\*\*\*\*\*\*\*\*\*\*\*\*:' /etc/master.passwd; }
+
+administrators() {
+	for _u in $(sed -n 's/^wheel:[^:]*:[0-9]*://p' /etc/group | tr ',' ' '); do
+		[ "$_u" = root ] && continue
+		_f=$(grep "^$_u:" /etc/master.passwd | cut -d: -f2)
+		case $_f in
+		'' | \**) ;;
+		*) echo "$_u" ;;
+		esac
+	done
+}
+
+root_entry() {
+	case $mode in
+	install)
+		_admins=$(administrators | tr '\n' ' ')
+		if [ -z "$_admins" ]; then
+			say DEV-08 "no administrator account; the root password is left as it is"
+			return
+		fi
+		usermod -p '*************' root || fail DEV-08 "the root password was not disabled"
+		root_disabled || fail DEV-08 "the field of root does not hold the value"
+		record DEV-08
+		say DEV-08 "root password disabled; administrator accounts: $_admins" ;;
+	update) say DEV-08 "never changed" ;;
+	check)
+		if root_disabled; then
+			say DEV-08 "the root password is disabled"
+		else
+			say DEV-08 "the root password is not disabled"
+		fi ;;
+	esac
+}
+
+# DEV-09
+ignore_entry() {
+	F=/etc/sysmerge.ignore
+	case $mode in
+	install)
+		if [ -f $F ]; then
+			say DEV-09 "$F exists; left"
+		else
+			echo /etc/pf.conf >$F && chmod 644 $F || fail DEV-09 "$F was not written"
+			record DEV-09
+			say DEV-09 "created $F"
+		fi ;;
+	update) say DEV-09 "never changed" ;;
+	check)
+		if grep -qx /etc/pf.conf $F 2>/dev/null; then
+			say DEV-09 "$F names /etc/pf.conf"
+		else
+			say DEV-09 "the line /etc/pf.conf is MISSING in $F"
+		fi ;;
+	esac
+}
+
+# Interface files (KOS-ARC-07, section 4.2): for each Ethernet and wireless
+# interface that the kernel has attached.
+interfaces() {
+	ifconfig -a | awk '
+	    /^[a-z]+[0-9]+: / { i = $1; sub(":", "", i) }
+	    /^\tmedia: (Ethernet|IEEE802\.11)/ { print i }' | sort -u
+}
+
+interface_entry() {
+	for _i in $(interfaces); do
+		_f=/etc/hostname.$_i
+		case $mode in
+		install)
+			if [ -f $_f ]; then
+				chmod 640 $_f
+				say IFACE "$_f exists; content kept, mode 640"
+			else
+				printf 'inet autoconf\ninet6 autoconf\n' >$_f &&
+				    chown root:wheel $_f && chmod 640 $_f ||
+				    fail IFACE "$_f was not written"
+				say IFACE "created $_f"
+			fi ;;
+		update) say IFACE "$_f: never changed" ;;
+		check)
+			if [ -f $_f ]; then
+				say IFACE "$_f exists"
+			else
+				say IFACE "$_f is ABSENT"
+			fi ;;
+		esac
+	done
+}
+
+pf_entry
+services_entry
+file_entry DEV-03 login.conf.d-kulea /etc/login.conf.d/kulea 644
+file_entry DEV-04 doas.conf /etc/doas.conf 640
+if [ $mode = check ]; then
+	keys_check
+	hooks_check DEV-06 /etc/apm apm suspend hibernate resume
+	hooks_check DEV-07 /etc/hotplug hotplug attach detach
+fi
+root_entry
+ignore_entry
+interface_entry
+say all "done"

@@ -1,0 +1,12 @@
+--- conditions
+2026-12-29T03:10:56Z
+OpenBSD rig.my.domain 8.0 GENERIC.MP#84
+controlling terminal of the job: ??      
+/etc/installurl: http://10.0.2.100/pub/OpenBSD
+--- sign-79-kulea-test-daemon-0.1.0: su tester -c 'pkg_sign -v -s signify2 -s /home/tester/keys/kuleatest-79-pkg.sec -o /home/tester/signed79 -S /home/tester/unsigned79'
+exit status 0 after 0.5 s
+standard output:
+standard error:
+-rw-r--r--  1 root  wheel  3762 Dec 29 03:10 /mnt/o/s79-pkg-kulea-test-daemon-0.1.0.tgz
+archive of the results written to /dev/rsd1c
+=== job end 0

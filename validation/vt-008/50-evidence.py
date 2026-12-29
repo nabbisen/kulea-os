@@ -11,6 +11,10 @@ to evidence/NAME/:
                removed, with the functions of validation/vt-007/50-evidence.py;
   the files that the job returned (command lines, outputs, statuses, times,
   requests, texts);
+  paths-A-B.txt for two measurements A.measure and B.measure that the job
+               made (NAME-a, NAME-b): every path that differs, with the
+               function of validation/vt-007/50-evidence.py; the measurements
+               themselves stay in the work area;
   service.log  the requests that the service of the rig received, without the
                requests of the rig itself (/rig/).
 
@@ -19,6 +23,10 @@ written when a file holds a line of a property of the host or of its
 processor, or a string of the form of a public key or of a signature of
 signify(1), a certificate, or a private key (H-005-05, section 10): the
 program names the file and stops.
+
+For a NAME that begins with "keys", "build", or "sign", every line with a
+checksum is left out, because the archives of these runs hold public keys or
+signed packages (H-005-03, section 10, item 7).
 """
 
 import importlib.util
@@ -57,10 +65,25 @@ def main():
         for entry in sorted(os.listdir(source)):
             if entry.endswith(e7.COPIED):
                 files[entry] = e7.shown(common.read(os.path.join(source, entry)))
+        labels = sorted(n[:-len(".measure")] for n in os.listdir(source) if n.endswith(".measure"))
+        groups = {}
+        for label in labels:
+            groups.setdefault(label.rsplit("-", 1)[0], []).append(label)
+        for group in groups.values():
+            for a, b in zip(group, group[1:]):
+                count_a, count_b, lines = e7.differences(os.path.join(source, a + ".measure"),
+                                                         os.path.join(source, b + ".measure"))
+                text = (f"Paths that differ between the measurements {a} ({count_a} objects) and"
+                        f" {b} ({count_b} objects): {len(lines)}\n") + "".join(x + "\n" for x in lines)
+                files[f"paths-{a}-{b}.txt"] = text.encode("ascii")
     log = os.path.join(run, "http.log")
     if os.path.exists(log):
         files["service.log"] = b"".join(x for x in common.read(log).splitlines(True)
                                         if b" /rig/" not in x)
+    if name.startswith(("keys", "build", "sign")):
+        files = {entry: b"".join(x for x in data.splitlines(True)
+                                 if not x.startswith((b"SHA256 (", b"RIGFILE ")))
+                 for entry, data in files.items()}
     for entry, data in files.items():
         for pattern in (e7.FORBIDDEN, KEY_TEXT):
             if pattern.search(data):

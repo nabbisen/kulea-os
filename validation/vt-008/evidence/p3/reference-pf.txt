@@ -1,0 +1,1 @@
+8.0 479bf4f96743322aa7aa914ca0fcaa993347da9fc7bb210c87a8cd7272a3cbaf #	$OpenBSD: pf.conf,v 1.55 2017/12/03 20:40:04 sthen Exp $

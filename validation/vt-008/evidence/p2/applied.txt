@@ -1,0 +1,11 @@
+DEV-01 79.0.0
+DEV-02/sshd 79.0.0
+DEV-02/apmd 79.0.0
+DEV-02/messagebus 79.0.0
+DEV-02/xenodm 79.0.0
+DEV-02/helper 79.0.0
+DEV-02/xenodm-flags 79.0.0
+DEV-03 79.0.0
+DEV-04 79.0.0
+DEV-08 79.0.0
+DEV-09 79.0.0

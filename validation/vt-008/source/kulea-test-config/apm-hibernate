@@ -1,0 +1,3 @@
+#!/bin/sh
+# test hook of VT-008 (DEV-06): it only writes a line.
+logger -t kulea-test-hook "hibernate"

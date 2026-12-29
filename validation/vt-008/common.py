@@ -10,6 +10,7 @@ reads as data and stores below the directory of the run, in o/.
 """
 
 import importlib.util
+import io
 import os
 import sys
 import tarfile
@@ -41,6 +42,31 @@ common7 = load("common007", os.path.join(TOP, "vt-007", "common.py"))
 def read(path):
     with open(path, "rb") as f:
         return f.read()
+
+
+def archive(top, only=None):
+    """A tar archive of the files below TOP (with ONLY: below these entries of
+    it), owned by root, with their modes."""
+    buffer = io.BytesIO()
+    with tarfile.open(fileobj=buffer, mode="w", format=tarfile.USTAR_FORMAT) as tar:
+        for directory, subdirs, names in os.walk(top):
+            if only and directory == top:
+                subdirs[:] = [d for d in subdirs if d in only]
+                names = [n for n in names if n in only]
+            subdirs.sort()
+            for name in subdirs + sorted(names):
+                path = os.path.join(directory, name)
+                info = tarfile.TarInfo(os.path.relpath(path, top))
+                info.uname = info.gname = "root"
+                info.mode = os.stat(path).st_mode & 0o755
+                if os.path.isdir(path):
+                    info.type = tarfile.DIRTYPE
+                    tar.addfile(info)
+                else:
+                    data = read(path)
+                    info.size = len(data)
+                    tar.addfile(info, io.BytesIO(data))
+    return buffer.getvalue()
 
 
 def job_files(job, extra=()):
