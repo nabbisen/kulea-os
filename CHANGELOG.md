@@ -8,6 +8,22 @@ The versions 0.2.0 to 0.8.0 were published under the numbers 1.0.0 to 1.0.6 of t
 
 ## Versions
 
+### 0.18.0 (2026-12-29)
+
+Changes after validation task VT-010, which computed the packages that a default installation needs, with their number and size, and installed them without a network from directories of a medium (`validation/vt-010/record.md`). They are made under RFC 005 with the approval of the project owner. No requirement is changed. ADR-0012, ADR-0013, and ADR-0030 stay Proposed: gate G2 decides them.
+
+The default application set is not decided, so the task measured a working set: 337 packages, 1,370.6 MiB of package files, 4.46 GiB installed. No figure of this version is the size of the default application set.
+
+The result in one sentence: the set installs from the medium in one run with every signature verified, and three things have to be done by the project because the package tool does not do them: the set is closed by versions and holds what `quirks` needs, the installation is judged by reading back the installed packages and not by the exit status, and `/usr/local` is given more space than the automatic layout of the baseline release gives it.
+
+- KOS-ARC-05 (1.0.5): the size of the package set against the limit of the image (section 2.1); the site script names the directories in `PKG_PATH` and compares the installed packages with the set, and what a changed package leaves (3.5); the space of `/usr/local` (4.3).
+- KOS-OPS-01 (1.0.4), section 6.4: the closure by versions, the signed list and the files taken together, `quirks`, and the test of the closure by an installation.
+- KOS-ARC-06 (1.0.5): two more cases in which the exit status does not tell the result (section 3.2, rule 6); packages installed from a medium are updated from a repository (6.2).
+- ADR-0012, ADR-0013, ADR-0030: the headers record the results.
+- `ROADMAP.md`: the position of the project.
+
+Not decided with this version: whether the Installer can tell a changed package from a damaged one (FR-INS-013), and the sizes of the partitions, which VT-004 derives.
+
 ### 0.17.0 (2026-12-28)
 
 Changes after validation task VT-009, which built test packages from a project ports directory, signed them with test keys, offered them as a second package repository, and recorded what `pkg_add(1)` and `pkg_delete(1)` do with them (`validation/vt-009/record.md`). They are made under RFC 005 with the approval of the project owner. No requirement is changed. ADR-0005, ADR-0020, and ADR-0021 stay Proposed: their gates decide them.

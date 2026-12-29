@@ -3,9 +3,9 @@
 | Field | Value |
 |---|---|
 | Document ID | KOS-ARC-05 |
-| Version | 1.0.4 |
+| Version | 1.0.5 |
 | Status | Approved by the project owner on 2026-12-08 |
-| Date | 2026-12-27 |
+| Date | 2026-12-29 |
 
 ## 1. Purpose
 
@@ -37,7 +37,9 @@ The official installation image of OpenBSD carries the file sets without the sig
 
 The firmware archives are kept in a directory of their own and not at the top level of the content filesystem. The installation script installs firmware archives that it finds at that top level by naming the files to `fw_update(8)`, and `fw_update(8)` does not verify files named as arguments. With a source directory given by the option `-p`, it verifies the signed checksum list of the directory and each archive ([S-SRC-INSTALL-SUB], [S-SRC-FW-UPDATE]).
 
-The checksum list of the project content covers every file of the content filesystem that is not covered by a signature of OpenBSD. The sizes of the partitions and the assembly procedure of the image are established by VT-033. The size of the package set is established by VT-010.
+The checksum list of the project content covers every file of the content filesystem that is not covered by a signature of OpenBSD. The sizes of the partitions and the assembly procedure of the image are established by VT-033.
+
+VT-010 measured the package set with a working set, because the default application set is decided at gate G2 (record of VT-010, rows C-1 to C-3). The working set holds the packages of the profile, one candidate for each open function of ADR-0030, both candidate frameworks of the input method, and three test packages. It is 337 package files of 1,370.6 MiB. With the smallest candidates of the open functions the sum is 1,059.9 MiB, and with the largest 2,069.2 MiB. The file sets of the release are 793.4 MiB. Between 4,137 and 5,147 MiB of the limit therefore remain for the installation environment, the firmware, the kulea packages, and the filesystems of the image, which VT-002 and VT-033 measure. These are sums of package files in the versions that the local copy of the test rig held; an image holds the versions of its acquisition.
 
 ### 2.2 Installation environment
 
@@ -172,7 +174,7 @@ The back end runs the script in a way that leaves the script and its programs un
 | Step | Activity | Failure outcome |
 |---|---|---|
 | 1 | Mount the content filesystem of the media read-only at a temporary directory. The filesystem is identified by the disklabel identifier that the media builder (KC-17) recorded in the script. The installation script has unmounted it before this point ([S-SRC-INSTALL-SUB]). | Error |
-| 2 | Install the default package set with `pkg_add(1)` from the package directories of the media. `pkg_add(1)` verifies each package against the package keys in `/etc/signify`: the OpenBSD key of the base system and the kulea key that the site set installed (FR-INS-013). | Error. The package is named. |
+| 2 | Install the default package set with `pkg_add(1)` from the package directories of the media, which the script names in `PKG_PATH`. `pkg_add(1)` verifies each package against the package keys in `/etc/signify`: the OpenBSD key of the base system and the kulea key that the site set installed (FR-INS-013). Then compare the installed packages and their signers with the package set of the media. | Error. The packages of the set that are not installed are named. |
 | 3 | Install firmware for the detected devices with `fw_update -p` from the firmware directory of the media (FR-INS-014), and copy the firmware directory to the installed system for the first start (section 8.1). | Error when the verification of the directory or of an archive fails. A device without matching firmware on the media is not an error. |
 | 4 | Apply the default configuration through the script of the default configuration package (KC-12): the entries of the deviation register (KOS-ARC-02, section 6), including the disabling of `sshd(8)`, whatever the installer was answered. | Error |
 | 5 | Create the interface files that [KOS-ARC-07](network-services.md), section 4.2, specifies, for each Ethernet and wireless interface that the installing kernel has attached. A file that the installer wrote keeps its content and receives the specified mode. | Error |
@@ -181,7 +183,14 @@ The back end runs the script in a way that leaves the script and its programs un
 
 On an error the site script ends with a non-zero status. The installation script then stops with the message that the site script failed and does not create its completion marker ([S-SRC-INSTALL-SUB]). In the graphical path this is failure F2. In the standard installer path the user sees the message of the installer.
 
-Before it runs the site script, the installation script calls `fw_update(8)` once itself, without a source directory ([S-SRC-INSTALL-SUB]). Without a network this call installs nothing. Its duration, package installation from the site script under each of the two kernels, and the way in which `fw_update(8)` reports a failed verification are established by VT-001, VT-003, VT-007, and VT-010. VT-007 shows that `fw_update(8)` ends with status 1 when the signed list fails its verification, and with status 0 when a firmware package fails its checksum or cannot be retrieved; in both cases it says so in its output (record of VT-007, row F-3). After a loss of power within one second after the tool had ended, the entry of the firmware in the package database was damaged; a new run wrote the files, printed that it could not register the firmware, and ended with status 0 (row XF-3).
+VT-010 installed a working set of 337 packages as step 2 does, on an installed system without a network and in one run of `pkg_add(1)`: the two directories of a medium named in `PKG_PATH`, no listing file, every signature verified, and the installed packages exactly the set that was computed before (record of VT-010, row I-1). The run from the site script in the installation environment is established by VT-001 and VT-003. Four results shape step 2 (rows I-2 to I-4).
+
+1. The result of the step is the comparison, and not the exit status or the output of `pkg_add(1)`. With the package `quirks` missing from the medium, the run ended with status 0 and printed nothing about it. After a package with changed content, the run ended at that package and did not name the packages that it had not installed.
+2. A package with changed content was never installed as a whole. Of a changed official package the run left an entry `partial-` in the package database, with files that equal those of the unchanged package and one empty file. The script treats such an entry as an error of the step.
+3. `pkg_add(1)` reported the changed package as an archive that it could not read, and did not name the signature. Whether the Installer can say more than that the package could not be verified or read is open (FR-INS-013).
+4. Without `PKG_PATH`, a request for a package file asked the address of `/etc/installurl` for the dependencies and did not look beside the file. With `PKG_PATH` of the two directories, the guest asked for no address.
+
+Before it runs the site script, the installation script calls `fw_update(8)` once itself, without a source directory ([S-SRC-INSTALL-SUB]). Without a network this call installs nothing. Its duration and the package installation from the site script under each of the two kernels are established by VT-001 and VT-003. VT-007 shows that `fw_update(8)` ends with status 1 when the signed list fails its verification, and with status 0 when a firmware package fails its checksum or cannot be retrieved; in both cases it says so in its output (record of VT-007, row F-3). After a loss of power within one second after the tool had ended, the entry of the firmware in the package database was damaged; a new run wrote the files, printed that it could not register the firmware, and ended with status 0 (row XF-3).
 
 ## 4. Storage layout
 
@@ -219,7 +228,7 @@ The template has one line per partition with a minimum size, a maximum size, and
 | `/` | Holds the kernels of the file sets, the relinked kernel, and the upgrade kernel during a release upgrade, with margin. |
 | `/usr` | After installation, after all base patches of the maintenance period, and after one release upgrade, its use stays below 90 %. `sysupgrade(8)` stops at 90 % ([S-SRC-SYSUPGRADE]). The partition holds the extracted kernel objects that kernel relinking needs (NFR-SEC-010). On a disk of 16 GB, the automatic layout of the baseline release gave `/usr` too little space for them, and the relinking failed at the installation and at every start (record of VT-032). |
 | `/usr/X11R6` | Holds the X sets with margin for one release upgrade. |
-| `/usr/local` | Holds the default package set and one generation of package updates, with a share of the remaining space for software that the user adds. |
+| `/usr/local` | Holds the default package set and one generation of package updates, with a share of the remaining space for software that the user adds. In VT-010 a working set of 337 packages took 4.46 GiB of `/usr/local`. The automatic layout of the baseline release on a disk of 40 GB gave this filesystem 4.67 GiB: the installation ended in the space that the filesystem reserves for `root`, and `pkg_add -u` then refused an update for lack of space (record of VT-010, rows I-1 and I-6). The template therefore does not take the size of the automatic layout for this partition. |
 | `/var` | Holds the package database, logs, and one patch archive per installed base patch over the maintenance period ([S-SRC-SYSPATCH]). |
 | `/tmp` | Holds the temporary files of the default session with the reference workload. |
 | swap | On a computer with a battery: not smaller than the installed memory, so that hibernation has space for its image. On other computers: the range of the template. A template has no adjustment for installed memory ([S-SRC-DISKLABEL]), so the back end computes the swap line. |

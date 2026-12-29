@@ -7,7 +7,7 @@
 | Date | 2026-12-28. The clock of the guest reads UTC. |
 | Baseline release | OpenBSD 8.0, amd64, no base patch |
 | Carried out by | The developer role |
-| State | Complete. Every row has a result |
+| State | Complete. Every row has a result. Reviewed and accepted on 2026-12-29; the decisions are in section 11 |
 | Result | Partly confirmed |
 
 ## 1. Question
@@ -32,20 +32,20 @@ The words of a result are those of RFC 003, section 5.2.
 | I-1 | installation | Shown | 337 packages, status 0, from two directories named in `PKG_PATH`, no listing file |
 | I-1 | duration | Shown | 72.4 s, in a run whose timed installation no pause of the heat guard touched |
 | I-2 | a package of the release removed (`libffi`) | Shown | Status 1, the missing file is named, the 142 packages not installed are listed, the other 195 are installed |
-| I-2 | `quirks` removed | Shown not to hold for a missing file that is named | **Status 0 and nothing printed**; 335 packages installed, `quirks` and `updatedb` are not |
+| I-2 | `quirks` removed | Shown not to hold: that a missing package of the set is reported | **Status 0 and nothing printed**; 335 packages installed, `quirks` and `updatedb` are not |
 | I-3 | one byte changed, single request | Shown | Refused, status 1, "Error while reading header" |
 | I-3 | not signed, single request | Shown | Refused, status 1, "unsigned package" |
 | I-3 | signed with `kuleatest-00-pkg`, single request | Shown | Refused, status 1, the public key is not on the system |
-| I-3 | official package changed, single request | Shown not to hold for a refusal that leaves nothing | Status 1; `partial-xz-5.8.5` is left, no file of it differs in content |
+| I-3 | official package changed, single request | Shown not to hold: that a refused package leaves nothing installed | Status 1; `partial-xz-5.8.5` is left, no file of it differs in content |
 | I-3 | not signed, signed with `kuleatest-00-pkg`: as a part of the run of I-1 | Shown | Refused, status 1, the package is named; the other 336 are installed |
 | I-3 | one byte changed, as a part of the run of I-1 | Shown | Refused, status 1; **the run ends there**: the two packages requested after it are not installed and no line names them |
-| I-3 | official package changed, as a part of the run of I-1 | Shown not to hold for a refusal that leaves the run whole | Status 1; **the run ends at `xz`**: 12 of 337 packages, `partial-xz-5.8.5` among them; no line names the 325 that are missing |
+| I-3 | official package changed, as a part of the run of I-1 | Shown not to hold: that the rest of the set is installed or named | Status 1; **the run ends at `xz`**: 12 of 337 packages, `partial-xz-5.8.5` among them; no line names the 325 that are missing |
 | I-4 | signed file | Shown | Installed; without `PKG_PATH`, dependencies are not looked for beside the file |
 | I-4 | unsigned file, changed file | Shown | Refused, status 1 |
 | I-5 | both versions in the directory | Shown | The updated package is installed; nothing is printed about the choice |
 | I-5 | the release directory alone | Shown | The package of the release is installed |
 | I-6 | after I-1 | Shown | Nothing is changed, status 1; the local copy holds no newer package that can be taken |
-| I-6 | medium of release packages, the disk as it is | Shown not to hold for an update of what the medium installed | Refused, `/usr/local` is not large enough; no path differs |
+| I-6 | medium of release packages, the disk as it is | Shown not to hold: that the installed set can be updated on this disk | Refused, `/usr/local` is not large enough; no path differs |
 | I-6 | the same with `/usr/local` on a larger partition | Shown | The 18 packages with a newer version are updated from the service, as VT-007 saw |
 
 ### 2.1 Three sums of row C-3
@@ -268,3 +268,18 @@ For the architecture role; no document is changed by this task.
 | I-4 | `i4-same`, `i4-daemon`, `i4-daemon-path`, `i4-unsigned`, `i4-changed`, and `*-console` | the same |
 | I-5 | `i5-two`, `i5-release`, and `*-console` | the same |
 | I-6 | `i6`, `i6-release`, `i6-release-room` | the same |
+
+## 11. Decisions
+
+Taken by the architecture role at its review on 2026-12-29, and entered in the documents with version 0.18.0 of the project.
+
+| Proposed consequence | Decision |
+|---|---|
+| 1, 7 | Taken: KOS-ARC-05, section 2.1, and the header of ADR-0012 |
+| 2, 12 | Taken: KOS-ARC-05, section 3.5, and KOS-ARC-06, section 3.2, rule 6. Whether the Installer can tell a changed package from a damaged one is not decided with this version |
+| 3 | Recorded: KOS-ARC-05, section 4.3, and the header of ADR-0013. The template of the partitions is derived by VT-004, not by VT-033 |
+| 4, 5, 6 | Taken: KOS-OPS-01, section 6.4 |
+| 8, 9 | Recorded in the header of ADR-0030. The set is decided at gate G2 |
+| 10 | Recorded in the header of ADR-0030, with another conclusion: by ADR-0030, section 6, rule 9, the screenshot tool is installed as a package of its own, and the profile package does not depend on it |
+| 11 | Recorded for the site script: KOS-ARC-05, section 3.5. The Privileged Helper installs by name and not by file |
+| 13 | Taken: KOS-ARC-06, section 6.2, item 6 |

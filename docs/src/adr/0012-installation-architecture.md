@@ -9,6 +9,7 @@
 | Decision owner | Project owner |
 | Evidence class | Validation pending |
 | Decision gate | G2 |
+| Result of VT-010 | 2026-12-29, on OpenBSD 8.0 in a guest of the test rig, with a working set of packages (record of VT-010). Section 7, item 3: the working set is 1,370.6 MiB of package files, between 1,059.9 and 2,069.2 MiB with other candidates of the open functions of ADR-0030, and the file sets of the release are 793.4 MiB. Between 4,137 and 5,147 MiB of the 7,000 MiB of NFR-PRF-003 remain for the installation environment and the rest of the image, which this task did not measure |
 
 ## 1. Context
 

@@ -15,11 +15,11 @@ A target window is a plan and no commitment. A phase ends when its evidence exis
 
 ## 1. Where the project is
 
-As of 2026-12-28: **Phase 1, feasibility validation.** No software has been released.
+As of 2026-12-29: **Phase 1, feasibility validation.** No software has been released.
 
 | Measure | State |
 |---|---|
-| Validation tasks of priority A, which gate G1 needs | 11 of 31 complete (VT-032, VT-039, VT-027, VT-044, VT-015, VT-013, VT-014, VT-017, VT-012, VT-007, VT-009). Of VT-007 the results of five rows are withheld for now (KOS-OPS-05, section 5.6) |
+| Validation tasks of priority A, which gate G1 needs | 12 of 31 complete (VT-032, VT-039, VT-027, VT-044, VT-015, VT-013, VT-014, VT-017, VT-012, VT-007, VT-009, VT-010). Of VT-007 the results of five rows are withheld for now (KOS-OPS-05, section 5.6) |
 | RFCs | 001 to 004 done. RFC 005, for the third theme of section 4, is accepted and in work |
 | Decisions | 8 accepted at gate G0; 24 proposed, of which gate G1 decides most |
 
@@ -49,7 +49,8 @@ The release unit of the present phase is one reviewed unit of work whose result 
 | 0.15.0 | Results of the first part of VT-007 entered in the documents | 2026-12-26 |
 | 0.16.0 | Results of the second part of VT-007 entered in the documents | 2026-12-27 |
 | 0.17.0 | Results of VT-009 entered in the documents | 2026-12-28 |
-| 0.18.0 | The next version: further results of the tasks of RFC 005 | — |
+| 0.18.0 | Results of VT-010 entered in the documents | 2026-12-29 |
+| 0.19.0 | The next version: the results of VT-008, the last task of RFC 005 | — |
 
 The versions 0.2.0 to 0.8.0 were first published under the numbers 1.0.0 to 1.0.6. [`CHANGELOG.md`](CHANGELOG.md) names both numbers for each.
 
@@ -75,7 +76,7 @@ The order is that of KOS-PMG-04, section 4.2. One theme is one RFC.
 |---|---|---|---|
 | Environment, release facts, base conformance | VT-032, VT-039, VT-027, VT-044 | Done (RFC 001, RFC 002) | — |
 | Desktop profile, session, toolkit, privilege | VT-015, VT-013, VT-014, VT-017, VT-012 | Done (RFC 003) | — |
-| Updates, release upgrade, package repository, offline packages | VT-007, VT-008, VT-009, VT-010 | In work (RFC 005). VT-007 and VT-009 are recorded. They leave questions of design open: what the product does after a loss of power while packages are replaced (KOS-ARC-06, section 10.5); how the public keys of the project are put back when they are missing or changed (KOS-SEC-06, section 3.1); and how a daemon of the project is restarted after an update (KOS-ARC-06, section 4.5). They are decided when VT-008 has shown the same steps in the release upgrade, and before gate G1 | January 2027 |
+| Updates, release upgrade, package repository, offline packages | VT-007, VT-008, VT-009, VT-010 | In work (RFC 005). VT-007, VT-009, and VT-010 are recorded; VT-008 is the last. They leave questions of design open: what the product does after a loss of power while packages are replaced (KOS-ARC-06, section 10.5); how the public keys of the project are put back when they are missing or changed (KOS-SEC-06, section 3.1); and how a daemon of the project is restarted after an update (KOS-ARC-06, section 4.5). They are decided when VT-008 has shown the same steps in the release upgrade, and before gate G1 | January 2027 |
 | Installation and storage | VT-001, VT-002, VT-003, VT-033, VT-004, VT-005 | Planned | January to February 2027 |
 | Network, firewall, removable media, backup | VT-023, VT-024, VT-021, VT-040 | Planned | February 2027 |
 | Accessibility, localization, applications | VT-018, VT-019, VT-020 | Planned | February 2027 |

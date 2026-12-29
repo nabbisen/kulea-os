@@ -3,9 +3,9 @@
 | Field | Value |
 |---|---|
 | Document ID | KOS-OPS-01 |
-| Version | 1.0.3 |
+| Version | 1.0.4 |
 | Status | Approved by the project owner on 2026-12-08 |
-| Date | 2026-12-28 |
+| Date | 2026-12-29 |
 
 ## 1. Purpose
 
@@ -246,7 +246,13 @@ The public keys of OpenBSD that these verifications use are those in `/etc/signi
 
 The media specification names packages without versions. `pkg_add(1)` selects the versions in the acquisition stage under the package path of the baseline release, so that the image carries, for each name, the updated stable package where OpenBSD has published one and the release package otherwise. `pkg_add(1)` copies every package that it retrieves into a cache directory when one is set, also in the mode that installs nothing ([S-MAN-PKG-ADD]). The builder records the date of the acquisition and the listing of both directories.
 
-The package set of the image is closed: the default installation succeeds from the image alone, without a network (FR-INS-013). VT-010 establishes the closure, its size, and the installation from a local directory.
+The package set of the image is closed: the default installation succeeds from the image alone, without a network (FR-INS-013). VT-010 established the following with a working set of packages (record of VT-010). The size of the set is stated in [KOS-ARC-05](../architecture/install-boot-storage.md), section 2.1.
+
+1. The closure is a matter of versions and not of names. A set that held the updated package of one name beside the release package of another name, which requires the first in its own version, was installed only in part (row I-1, case `i1-mixture`). The versions are therefore selected by `pkg_add(1)` in one acquisition, as stated above, and the builder checks every dependency of the set with the version matching of `pkg_add(1)`.
+2. The signed list and the files of the updated packages are taken in the same acquisition. Within days, files of that directory were replaced under the same name or removed, and they no longer matched a signed list that had been taken earlier (rows I-1 and I-6).
+3. The set holds the package `quirks` and the package that it needs. No name of the profile or of the application set gives them, and `pkg_add(1)` installs both before the names of a request (row I-2).
+4. The builder installs the set from its directories on a system without a network and compares the installed packages with the set. This installation is the test of the closure. The exit status of `pkg_add(1)` is not: without `quirks` it was 0 (rows I-1 and I-2).
+5. A closure that is computed beforehand from the database of the official package `sqlports` reads the table of the dependencies. A view of that database loses the dependencies that name a port by a path other than its canonical one (row C-1).
 
 ### 6.5 Assembly steps
 
