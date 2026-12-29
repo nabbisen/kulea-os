@@ -1,0 +1,356 @@
+--- conditions
+2026-12-29T03:43:48Z
+OpenBSD rig.my.domain 8.0 GENERIC.MP#84
+controlling terminal of the job: ??      
+/etc/installurl: http://10.0.2.100/pub/OpenBSD
+release: 8.0
+=== the test daemon
+ kulea_test_daemonrcctl check: status 0
+USER     COMMAND
+_kuleate /usr/local/libexec/kulea/kulea-test-daemon
+=== a program of the desktop
+--- u7-program: su tester -c 'mousepad --version'
+exit status 0 after 0.1 s
+standard output:
+Mousepad 0.7.0
+
+Copyright (C) 2005-2026
+	The Mousepad developers. All rights reserved.
+
+Please report bugs to <https://gitlab.xfce.org/apps/mousepad/-/issues>.
+standard error:
+=== the session that xenodm starts
+xenodm runs
+RIGSIGNAL test sign-in
+RIGSIGNAL signed-in tester
+ack of the host: sign-in (after 19 s): 1
+xfce4-session of tester runs after 0 s
+COMMAND
+xfce4-session
+/usr/local/bin/dbus-launch --sh-syntax --exit-with-x11
+/usr/local/bin/dbus-daemon --syslog --fork --print-pid 5 --print-address 7 --se
+/usr/local/libexec/at-spi-bus-launcher
+/usr/local/bin/dbus-daemon --config-file=/usr/local/share/defaults/at-spi2/acce
+/usr/local/lib/xfce4/xfconf/xfconfd
+/usr/local/libexec/at-spi2-registryd
+/usr/bin/ssh-agent -s
+/usr/local/bin/gpg-agent --sh --daemon
+xfwm4
+/usr/local/libexec/gvfsd
+xfsettingsd
+/usr/local/libexec/dconf-service
+xfce4-panel
+Thunar --daemon (thunar)
+xfdesktop
+/usr/local/lib/xfce4/panel/wrapper-2.0 /usr/local/lib/xfce4/panel/plugins/libsy
+/usr/local/lib/xfce4/panel/wrapper-2.0 /usr/local/lib/xfce4/panel/plugins/libno
+/usr/local/lib/xfce4/panel/wrapper-2.0 /usr/local/lib/xfce4/panel/plugins/libmi
+/usr/local/lib/xfce4/panel/wrapper-2.0 /usr/local/lib/xfce4/panel/plugins/libxk
+/usr/local/lib/xfce4/panel/wrapper-2.0 /usr/local/lib/xfce4/panel/plugins/libxf
+/usr/local/lib/xfce4/panel/wrapper-2.0 /usr/local/lib/xfce4/panel/plugins/libac
+/usr/X11R6/bin/xidle
+/usr/local/lib/xfce4/notifyd/xfce4-notifyd
+xfce4-screensaver
+xfce4-power-manager
+/usr/local/lib/tumbler-1/tumblerd
+/usr/local/libexec/gvfsd-metadata
+/usr/local/libexec/gvfsd-trash --spawner :1.9 /org/gtk/gvfs/exec_spaw/0
+RIGSIGNAL test capture-session
+gpg-agent[13603]: gpg-agent (GnuPG) 2.5.18 started
+** Message: 03:44:05.492: Failed to fetch _NET_CURRENT_DESKTOP; assuming 0
+
+(xfwm4:80856): xfwm4-WARNING **: 03:44:05.785: Another compositing manager is running on screen 0
+
+(xfsettingsd:22391): xfsettingsd-WARNING **: 03:44:05.970: Stored Xfconf properties disable all outputs, aborting.
+Xlib:  extension "DPMS" missing on display ":0.0".
+
+(xfce4-power-manager:57136): xfce4-power-manager-WARNING **: 03:44:06.559: Display is not DPMS capable
+
+** (xfpm-power-backlight-helper:65710): WARNING **: 03:44:06.746: failed to find any devices: Error opening directory “/sys/class/backlight”: No such file or directory
+
+** (xfdesktop:57923): CRITICAL **: 03:44:06.758: xfdesktop_regular_file_icon_new: assertion 'G_IS_FILE_INFO(file_info)' failed
+
+(xfdesktop:57923): GLib-GObject-CRITICAL **: 03:44:06.758: g_object_unref: assertion 'G_IS_OBJECT (object)' failed
+
+** (xfpm-power-backlight-helper:94955): WARNING **: 03:44:06.804: failed to find any devices: Error opening directory “/sys/class/backlight”: No such file or directory
+
+(wrapper-2.0:85967): xfce4-power-manager-plugin-WARNING **: 03:44:06.918: Xfce4-power-manager: The panel plugin is present, so the tray icon gets disabled.
+gst-plugin-scanner:/usr/lib/libLLVM.so.10.0: undefined symbol 'getexecpath'
+=== the package tools
+--- u7-pkg_info: pkg_info -q
+exit status 0 after 0.0 s
+standard output:
+abseil-cpp-20260107.1
+adwaita-icon-theme-49.0
+adwaita-icon-theme-legacy-46.2p0
+aom-3.13.3
+aspell-0.60.8.2
+at-spi2-core-2.58.5
+avahi-glib-0.9rc4
+avahi-libs-0.9rc4
+boost-1.89.0p1v0
+brotli-1.2.0
+bzip2-1.0.8p0
+cairo-1.18.4
+cdparanoia-3.a9.8p5
+consolekit2-1.2.6p6
+cups-libs-2.4.19
+curl-8.22.0
+dav1d-1.5.3
+dbus-1.16.2p1v0
+dbus-daemon-launch-helper-1.16.2
+dbus-glib-0.114v0
+dconf-0.40.0p2
+deno-2.6.6
+desktop-file-utils-0.28p0
+double-conversion-3.3.0
+duktape-2.7.0p1
+enchant2-2.8.16
+epoll-shim-0.0.20240608
+exo-4.20.0p0
+ffmpeg-8.0.3v1
+ffmpegthumbnailer-2.2.2p0
+firefox-esr-140.17.0
+flac-1.5.0
+fribidi-1.0.16p0
+garcon-4.20.0p0
+gcr4-4.4.0.1
+gdk-pixbuf-2.44.6
+gettext-runtime-1.0
+giflib-5.2.2p0
+glew-2.3.1
+glfw-3.4p2
+glib2-2.86.5
+glib2-networking-2.80.1p0
+glslang-16.2.0
+gmp-6.3.0p0
+gnupg-2.5.18
+gnutls-3.8.13
+gobject-introspection-1.86.0
+graphene-1.10.8p1
+graphite2-1.3.14
+greybird-3.23.4p0
+gsettings-desktop-schemas-49.1
+gsm-1.0.24
+gspell-1.14.3
+gst-libav-1.28.2
+gst-plugins-bad-1.28.2
+gst-plugins-base-1.28.2
+gst-plugins-good-1.28.2
+gstreamer1-1.28.2
+gtest-1.15.2
+gtk+3-3.24.52
+standard error:
+--- u7-dry: pkg_add -n -u
+exit status 1 after 19.3 s
+standard output:
+quirks-7.228:updatedb-0p0->0p0: ok
+quirks-7.228 signed on 2026-12-20T21:51:59Z
+quirks-7.194->7.228: ok
+abseil-cpp-20260817.0:gtest-1.15.2->1.18.0: ok
+abseil-cpp-20260107.1->20260817.0: ok
+adwaita-icon-theme-50.0:xz-5.8.4->5.8.5: ok
+adwaita-icon-theme-50.0:zstd-1.5.7p0->1.5.7p1: ok
+adwaita-icon-theme-50.0:libffi-3.5.2p0->3.8.0: ok
+adwaita-icon-theme-50.0:sqlite3-3.51.3->3.53.2: ok
+python-3.13.16->3.14.11 forward dependencies:
+| Dependency of py3-yt_dlp_ejs-0.8.0 on python->=3.13,<3.14 doesn't match
+| Dependency of py3-idna-3.11 on python->=3.13,<3.14 doesn't match
+| Dependency of py3-cryptodome-3.23.0 on python->=3.13,<3.14 doesn't match
+| Dependency of xfce4-screensaver-4.20.2p0 on python->=3.13,<3.14 doesn't match
+| Dependency of py3-mutagen-1.47.0p2 on python->=3.13,<3.14 doesn't match
+| Dependency of py3-brotli-1.2.0 on python->=3.13,<3.14 doesn't match
+| Dependency of py3-packaging-26.0 on python->=3.13,<3.14 doesn't match
+| Dependency of py3-urllib3-1.26.20p0 on python->=3.13,<3.14 doesn't match
+| Dependency of libvoikko-4.3.3 on python->=3.13,<3.14 doesn't match
+| Dependency of py3-cryptodomex-3.23.0 on python->=3.13,<3.14 doesn't match
+| Dependency of py3-markdown-3.10.2p0 on python->=3.13,<3.14 doesn't match
+| Dependency of py3-beaker-1.13.0p2 on python->=3.13,<3.14 doesn't match
+| Dependency of py3-more-itertools-10.8.0p0 on python->=3.13,<3.14 doesn't match
+| Dependency of py3-atspi-2.58.2 on python->=3.13,<3.14 doesn't match
+| Dependency of libproxy-0.5.12 on python->=3.13,<3.14 doesn't match
+| Dependency of py3-setuptools-80.9.0v0 on python->=3.13,<3.14 doesn't match
+| Dependency of yt-dlp-2026.08.19 on python->=3.13,<3.14 doesn't match
+| Dependency of py3-wheel-0.46.3p0 on python->=3.13,<3.14 doesn't match
+| Dependency of py3-cairo-1.29.0 on python->=3.13,<3.14 doesn't match
+| Dependency of py3-certifi-2026.1.4 on python->=3.13,<3.14 doesn't match
+| Dependency of py3-mako-1.3.10p0 on python->=3.13,<3.14 doesn't match
+| Dependency of glslang-16.2.0 on python->=3.13,<3.14 doesn't match
+| Dependency of py3-charset-normalizer-3.4.7 on python->=3.13,<3.14 doesn't match
+| Dependency of gobject-introspection-1.86.0 on python->=3.13,<3.14 doesn't match
+| Dependency of py3-MarkupSafe-3.0.3p0 on python->=3.13,<3.14 doesn't match
+| Dependency of simdutf-8.2.0 on python->=3.13,<3.14 doesn't match
+| Dependency of py3-gobject3-3.56.2 on python->=3.13,<3.14 doesn't match
+| Dependency of py3-requests-2.33.1 on python->=3.13,<3.14 doesn't match
+| Dependency of glib2-2.86.5 on python->=3.13,<3.14 doesn't match
+Merging py3-yt_dlp_ejs-0.8.0->0.9.0 (ok)
+Merging py3-idna-3.11->3.19 (ok)
+Merging py3-cryptodome-3.23.0->3.23.0 (ok)
+Merging xfce4-screensaver-4.20.2p0->4.20.2p0 (ok)
+Merging py3-mutagen-1.47.0p2->1.48.1 (ok)
+Merging py3-brotli-1.2.0->1.2.1 (ok)
+Merging py3-packaging-26.0->26.3 (ok)
+Merging py3-urllib3-1.26.20p0->1.26.20p0 (ok)
+Merging libvoikko-4.3.3->4.3.3 (ok)
+Merging py3-cryptodomex-3.23.0->3.23.0 (ok)
+Merging py3-markdown-3.10.2p0->3.10.3p0 (ok)
+Merging py3-beaker-1.13.0p2->1.13.0p3 (ok)
+Merging py3-more-itertools-10.8.0p0->10.8.0p1 (ok)
+Merging py3-atspi-2.58.2->2.58.2 (ok)
+Merging libproxy-0.5.12->0.5.12 (ok)
+Merging py3-setuptools-80.9.0v0->80.9.0v0 (ok)
+Merging yt-dlp-2026.08.19->2026.12.06 (ok)
+Merging py3-wheel-0.46.3p0->0.48.0 (ok)
+Merging py3-cairo-1.29.0->1.29.1 (ok)
+Merging py3-certifi-2026.1.4->2026.7.22 (ok)
+Merging py3-mako-1.3.10p0->1.3.12p0 (ok)
+standard error:
+Can't install avahi-glib-0.9rc5p0 because of libraries
+|library glib-2.0.4201.16 not found
+|library gobject-2.0.4200.23 not found
+Can't install polkit-128 because of libraries
+|library gio-2.0.4200.23 not found
+Can't install consolekit2-1.2.7p0 because of libraries
+|library gmodule-2.0.4200.23 not found
+Can't install enchant2-2.8.21 because of libraries
+Can't install exo-4.20.0p0 because of libraries
+|library atk-1.0.21810.5 not found
+|library atk-bridge-2.0.0.5 not found
+|library atspi.1.5 not found
+|library cairo.13.6 not found
+|library gthread-2.0.4200.23 not found
+|library harfbuzz.19.2 not found
+|library pango-1.0.3801.8 not found
+Can't install ffmpegthumbnailer-2.2.2p0 because of libraries
+|library avcodec.28.0 not found
+|library avfilter.14.0 not found
+|library avformat.25.0 not found
+|library avutil.18.0 not found
+Can't install firefox-esr-153.9.0 because of libraries
+Can't install libsecret-0.21.8.2 because of libraries
+Can't install pinentry-1.3.3 because of libraries
+Can't install glib2-networking-2.90.1 because of libraries
+Can't install libsoup3-3.6.6 because of libraries
+Can't install gst-plugins-bad-1.28.7 because of libraries
+|library ass.3.3 not found
+Can't install gst-libav+gst-plugins-bad+gst-plugins-base+gst-plugins-good-1.28.2->gst-libav-1.28.7+gst-plugins-bad-1.28.7+gst-plugins-base-1.28.7p0+gst-plugins-good-1.28.7: can't resolve gstreamer1-1.28.7
+Can't install gtk+4-4.22.5 because of libraries
+|library harfbuzz-subset.19.2 not found
+Can't install gcr4-4.4.1 because of libraries
+Can't install gspell-1.14.5 because of libraries
+Can't install gtk-layer-shell-0.10.1 because of libraries
+Can't install gtksourceview4-4.8.4p2 because of libraries
+Can't install gvfs-1.60.3 because of libraries
+Can't install libdbusmenu-16.04.0p5 because of libraries
+Can't install libgsf-1.14.60 because of libraries
+Can't install libnotify-0.8.8p0 because of libraries
+Can't install libxfce4windowing-4.20.7 because of libraries
+requests with the bytes received:
+43622	GET /pub/OpenBSD/8.0/packages-stable/amd64/
+11131	GET /pub/OpenBSD/8.0/packages-stable/amd64/quirks-7.228.tgz
+825206	GET /pub/OpenBSD/8.0/packages/amd64/
+983072	GET /pub/OpenBSD/8.0/packages/amd64/updatedb-0p0.tgz
+11131	GET /pub/OpenBSD/8.0/packages-stable/amd64/quirks-7.228.tgz
+309520	GET /pub/OpenBSD/8.0/packages/amd64/abseil-cpp-20260817.0.tgz
+527425	GET /pub/OpenBSD/8.0/packages/amd64/gtest-1.18.0.tgz
+2087838	GET /pub/OpenBSD/8.0/packages/amd64/abseil-cpp-20260817.0.tgz
+296380	GET /pub/OpenBSD/8.0/packages/amd64/adwaita-icon-theme-50.0.tgz
+17748	GET /pub/OpenBSD/8.0/packages/amd64/gtk4-update-icon-cache-4.22.5.tgz
+343100	GET /pub/OpenBSD/8.0/packages/amd64/gdk-pixbuf-2.44.8.tgz
+308060	GET /pub/OpenBSD/8.0/packages-stable/amd64/glib2-2.88.4.tgz
+465740	GET /pub/OpenBSD/8.0/packages-stable/amd64/python-3.14.11.tgz
+829436	GET /pub/OpenBSD/8.0/packages-stable/amd64/xz-5.8.5.tgz
+2576487	GET /pub/OpenBSD/8.0/packages-stable/amd64/zstd-1.5.7p1.tgz
+135430	GET /pub/OpenBSD/8.0/packages/amd64/libffi-3.8.0.tgz
+8160544	GET /pub/OpenBSD/8.0/packages/amd64/sqlite3-3.53.2.tgz
+50755	GET /pub/OpenBSD/8.0/packages-stable/amd64/py3-yt_dlp_ejs-0.9.0.tgz
+190170	GET /pub/OpenBSD/8.0/packages/amd64/py3-idna-3.19.tgz
+299300	GET /pub/OpenBSD/8.0/packages/amd64/py3-mutagen-1.48.1.tgz
+294920	GET /pub/OpenBSD/8.0/packages-stable/amd64/py3-brotli-1.2.1.tgz
+297840	GET /pub/OpenBSD/8.0/packages/amd64/py3-packaging-26.3.tgz
+296380	GET /pub/OpenBSD/8.0/packages/amd64/py3-markdown-3.10.3p0.tgz
+173244	GET /pub/OpenBSD/8.0/packages/amd64/py3-beaker-1.13.0p3.tgz
+266604	GET /pub/OpenBSD/8.0/packages/amd64/py3-more-itertools-10.8.0p1.tgz
+464280	GET /pub/OpenBSD/8.0/packages-stable/amd64/yt-dlp-2026.12.06.tgz
+92561	GET /pub/OpenBSD/8.0/packages/amd64/py3-wheel-0.48.0.tgz
+123662	GET /pub/OpenBSD/8.0/packages/amd64/py3-cairo-1.29.1.tgz
+8946	GET /pub/OpenBSD/8.0/packages/amd64/py3-certifi-2026.7.22.tgz
+282741	GET /pub/OpenBSD/8.0/packages/amd64/py3-mako-1.3.12p0.tgz
+308060	GET /pub/OpenBSD/8.0/packages/amd64/glslang-16.5.0.tgz
+294920	GET /pub/OpenBSD/8.0/packages/amd64/py3-charset-normalizer-3.4.9.tgz
+23355	GET /pub/OpenBSD/8.0/packages/amd64/py3-MarkupSafe-3.0.3p1.tgz
+338720	GET /pub/OpenBSD/8.0/packages/amd64/simdutf-9.2.1.tgz
+338720	GET /pub/OpenBSD/8.0/packages/amd64/py3-gobject3-3.56.3.tgz
+263681	GET /pub/OpenBSD/8.0/packages/amd64/py3-requests-2.34.2.tgz
+296380	GET /pub/OpenBSD/8.0/packages/amd64/cairo-1.18.6.tgz
+344560	GET /pub/OpenBSD/8.0/packages/amd64/gsettings-desktop-schemas-50.1.tgz
+296380	GET /pub/OpenBSD/8.0/packages/amd64/ffmpeg-9.0.2v1.tgz
+59786	GET /pub/OpenBSD/8.0/packages-stable/amd64/fribidi-1.0.18.tgz
+1890224	GET /pub/OpenBSD/8.0/packages/amd64/dav1d-1.5.4.tgz
+6537940	GET /pub/OpenBSD/8.0/packages/amd64/aom-3.14.1p0.tgz
+2669540	GET /pub/OpenBSD/8.0/packages/amd64/x265-4.3.tgz
+331420	GET /pub/OpenBSD/8.0/packages-stable/amd64/harfbuzz-14.5.1.tgz
+119137	GET /pub/OpenBSD/8.0/packages/amd64/graphite2-1.3.15.tgz
+250845	GET /pub/OpenBSD/8.0/packages/amd64/wayland-1.26.0.tgz
+797145	GET /pub/OpenBSD/8.0/packages/amd64/libxml-2.15.4.tgz
+250845	GET /pub/OpenBSD/8.0/packages/amd64/wayland-1.26.0.tgz
+467592	GET /pub/OpenBSD/8.0/packages/amd64/libxkbcommon-1.13.2.tgz
+341640	GET /pub/OpenBSD/8.0/packages-stable/amd64/curl-8.24.0.tgz
+516564	GET /pub/OpenBSD/8.0/packages/amd64/nghttp2-1.70.0.tgz
+438856	GET /pub/OpenBSD/8.0/packages/amd64/nghttp3-1.18.0.tgz
+1025975	GET /pub/OpenBSD/8.0/packages/amd64/ngtcp2-1.25.0.tgz
+5137209	GET /pub/OpenBSD/8.0/packages-stable/amd64/curl-8.24.0.tgz
+365000	GET /pub/OpenBSD/8.0/packages-stable/amd64/deno-2.9.8.tgz
+25695	GET /pub/OpenBSD/8.0/packages/amd64/libudev-openbsd-20260922.tgz
+65734676	GET /pub/OpenBSD/8.0/packages-stable/amd64/deno-2.9.8.tgz
+294920	GET /pub/OpenBSD/8.0/packages/amd64/at-spi2-core-2.60.6.tgz
+4663467	GET /pub/OpenBSD/8.0/packages/amd64/sdl2-2.32.10p1.tgz
+294920	GET /pub/OpenBSD/8.0/packages/amd64/lame-3.101.tgz
+156 packets dropped by kernel
+=== the keys of /etc/signify
+kuleatest-79-pkg.pub
+kuleatest-80-pkg.pub
+openbsd-72-base.pub
+openbsd-72-fw.pub
+openbsd-72-pkg.pub
+openbsd-72-syspatch.pub
+openbsd-73-base.pub
+openbsd-73-fw.pub
+openbsd-73-pkg.pub
+openbsd-73-syspatch.pub
+openbsd-74-base.pub
+openbsd-74-fw.pub
+openbsd-74-pkg.pub
+openbsd-74-syspatch.pub
+openbsd-75-base.pub
+openbsd-75-fw.pub
+openbsd-75-pkg.pub
+openbsd-75-syspatch.pub
+openbsd-76-base.pub
+openbsd-76-fw.pub
+openbsd-76-pkg.pub
+openbsd-76-syspatch.pub
+openbsd-77-base.pub
+openbsd-77-fw.pub
+openbsd-77-pkg.pub
+openbsd-77-syspatch.pub
+openbsd-78-base.pub
+openbsd-78-fw.pub
+openbsd-78-pkg.pub
+openbsd-78-syspatch.pub
+openbsd-79-base.pub
+openbsd-79-fw.pub
+openbsd-79-pkg.pub
+openbsd-79-syspatch.pub
+openbsd-80-base.pub
+openbsd-80-fw.pub
+openbsd-80-pkg.pub
+openbsd-80-syspatch.pub
+openbsd-81-base.pub
+openbsd-81-fw.pub
+openbsd-81-pkg.pub
+openbsd-81-syspatch.pub
+RIGFILE out 9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa job-status
+RIGFILE out 36ab67929239fba076d7613b550bcf0fee3e2e09a8641a7f9a361161078ee9a7 run.tgz
+archive of the results written to /dev/rsd1c
+=== job end 0

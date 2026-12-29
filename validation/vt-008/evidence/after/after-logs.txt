@@ -1,0 +1,11 @@
+-rw-r--r--  1 root  wheel  9767 Dec 29 03:47 /var/log/Xorg.0.log
+-rw-r--r--  1 root  wheel  9951 Dec 29 03:38 /var/log/Xorg.0.log.old
+-rw-r--r--  1 root  wheel   783 Dec 29 03:47 /var/log/xenodm.log
+
+/var/sysmerge:
+total 596
+drwxr-xr-x  4 root  wheel     512 Dec 29 03:36 backups
+-rw-r--r--  1 root  wheel  249821 Oct  7 04:39 etc.tgz
+-rw-r--r--  1 root  wheel    7409 Dec 29 03:36 etcsum
+-rw-r--r--  1 root  wheel    8717 Oct  7 05:51 xetc.tgz
+-rw-r--r--  1 root  wheel    4336 Dec 29 03:36 xetcsum

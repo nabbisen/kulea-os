@@ -1,0 +1,5 @@
+Paths that differ between the measurements u3r-a (94596 objects) and u3r-b (94597 objects): 4
+changed /bsd (size, sha256)
+added   /home/_sysupgrade
+added   /home/_sysupgrade/SHA256.sig
+removed /tmp/.ctf.HLil5BndKq

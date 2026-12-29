@@ -1,0 +1,20 @@
+gpg-agent[13603]: gpg-agent (GnuPG) 2.5.18 started
+** Message: 03:44:05.492: Failed to fetch _NET_CURRENT_DESKTOP; assuming 0
+
+(xfwm4:80856): xfwm4-WARNING **: 03:44:05.785: Another compositing manager is running on screen 0
+
+(xfsettingsd:22391): xfsettingsd-WARNING **: 03:44:05.970: Stored Xfconf properties disable all outputs, aborting.
+Xlib:  extension "DPMS" missing on display ":0.0".
+
+(xfce4-power-manager:57136): xfce4-power-manager-WARNING **: 03:44:06.559: Display is not DPMS capable
+
+** (xfpm-power-backlight-helper:65710): WARNING **: 03:44:06.746: failed to find any devices: Error opening directory “/sys/class/backlight”: No such file or directory
+
+** (xfdesktop:57923): CRITICAL **: 03:44:06.758: xfdesktop_regular_file_icon_new: assertion 'G_IS_FILE_INFO(file_info)' failed
+
+(xfdesktop:57923): GLib-GObject-CRITICAL **: 03:44:06.758: g_object_unref: assertion 'G_IS_OBJECT (object)' failed
+
+** (xfpm-power-backlight-helper:94955): WARNING **: 03:44:06.804: failed to find any devices: Error opening directory “/sys/class/backlight”: No such file or directory
+
+(wrapper-2.0:85967): xfce4-power-manager-plugin-WARNING **: 03:44:06.918: Xfce4-power-manager: The panel plugin is present, so the tray icon gets disabled.
+gst-plugin-scanner:/usr/lib/libLLVM.so.10.0: undefined symbol 'getexecpath'

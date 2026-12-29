@@ -1,0 +1,7 @@
+ls: /auto_upgrade.conf: No such file or directory
+ls: /bsd.upgrade: No such file or directory
+ls: /etc/rc.firsttime: No such file or directory
+drwxr-xr-x  2 root  wheel  512 Dec 29 03:27 /home/_sysupgrade
+total 8
+-rw-r--r--  1 root  wheel    54 Dec 29 03:27 BUILDINFO
+-rw-r--r--  1 root  wheel  1992 Dec 29 03:27 SHA256

@@ -3,6 +3,9 @@
 #
 # usage: sh validation/vt-008/20-inputs.sh list
 #        sh validation/vt-008/20-inputs.sh add FILE.tgz...
+#        sh validation/vt-008/20-inputs.sh add80 FILE...
+#        sh validation/vt-008/20-inputs.sh stable80 FILE.tgz...
+#        sh validation/vt-008/20-inputs.sh record80 NAME.tgz...
 #        sh validation/vt-008/20-inputs.sh fetch
 #        sh validation/vt-008/20-inputs.sh accept RUNDIR
 #
@@ -14,6 +17,22 @@
 #         asks for (a dependency read from the packing list of a verified
 #         package, or a package that a guest asked for). The directory of
 #         updated packages is looked at first.
+#   add80 adds a file of the release directory of OpenBSD 8.0 that
+#         sysupgrade(8) asks for and that the local copy does not hold: it
+#         enters the copy when its checksum agrees with the signed list that
+#         the copy holds (signify -C with the key of 8.0 of the release
+#         sources). sysupgrade verifies it again in the guest. Evidence:
+#         evidence/inputs-80.txt.
+#   stable80 adds an updated package of 8.0 that the mirror has built again
+#         since the signed list of the local copy was retrieved (VT-007), so
+#         that it does not agree with that list any more. It is checked
+#         against the list that the mirror serves now, whose signature is
+#         verified with the package key of 8.0. It is kept in the work area
+#         of this task, not in the local copy, whose list stays as it is, and
+#         is linked into the offered directory.
+#   record80 writes one line of evidence/inputs-80.txt for each file of the
+#         package directory of the release that
+#         "validation/vt-032/22-packages.sh missing" added for this task.
 #   fetch retrieves the files of both lists that the local copy does not have
 #         into a staging directory of the
 #         work area and offers them to the build guest for the verification
@@ -100,6 +119,80 @@ plain() {
 }
 
 # listed: "PATH SIZE" for each file of the list.
+# head80: the head of evidence/inputs-80.txt, written once.
+head80() {
+	[ -f "$EVID/inputs-80.txt" ] && return 0
+	{
+		echo "Files of OpenBSD 8.0 that VT-008 added to the local copy"
+		echo "Source: $TOPURL/8.0, over HTTPS"
+		echo "Verification: signify -C on the host against a signed list of the"
+		echo "directory; the tool of OpenBSD verifies each file again in the guest"
+		echo
+		printf 'file\tsize in bytes\tSHA-256\n'
+	} >"$EVID/inputs-80.txt"
+}
+
+line80() {	# SHOWN_NAME FILE
+	printf '%s\t%s\t%s\n' "$1" "$(wc -c <"$2" | tr -d ' ')" \
+	    "$(sha256sum "$2" | cut -d ' ' -f 1)" >>"$EVID/inputs-80.txt"
+}
+
+cmd_stable80() {
+	rel=8.0/packages-stable/amd64
+	dir=$WORK/vt-008/stable80
+	stage=$WORK/vt-008/incoming80
+	key=$(cd "$KEYDIR" && pwd)/openbsd-80-pkg.pub
+	rm -rf "$stage"
+	mkdir -p "$stage" "$dir" "$WORK/served/pub/OpenBSD/$rel"
+	fetch "$TOPURL/$rel/SHA256.sig" "$stage/SHA256.sig"
+	signify -V -q -e -p "$key" -x "$stage/SHA256.sig" -m "$stage/SHA256.list" ||
+		die "the signature of the list of updated packages is not valid"
+	head80
+	for name in "$@"; do
+		case $name in *[!A-Za-z0-9._+-]* | .* | '') die "not a file name: $name" ;; esac
+		case $name in *.tgz) ;; *) die "not a package: $name" ;; esac
+		[ -f "$dir/$name" ] && { echo "added already: $name"; continue; }
+		fetch "$TOPURL/$rel/$name" "$stage/$name"
+		(cd "$stage" && signify -C -q -p "$key" -x SHA256.sig "$name") ||
+			die "the file does not match the signed list; it stays in $stage"
+		mv "$stage/$name" "$dir/$name"
+		ln -f "$dir/$name" "$WORK/served/pub/OpenBSD/$rel/$name"
+		line80 "$rel/$name (built again since the list of the local copy)" "$dir/$name"
+		echo "added: $rel/$name"
+	done
+	rm -rf "$stage"
+}
+
+cmd_record80() {
+	head80
+	for name in "$@"; do
+		f=$WORK/mirror/pub/OpenBSD/8.0/packages/amd64/$name
+		[ -f "$f" ] || die "not in the local copy: $name"
+		line80 "8.0/packages/amd64/$name" "$f"
+	done
+}
+
+cmd_add80() {
+	dir=$WORK/mirror/pub/OpenBSD/8.0/amd64
+	stage=$WORK/vt-008/incoming80
+	key=$(cd "$KEYDIR" && pwd)/openbsd-80-base.pub
+	head80
+	for name in "$@"; do
+		case $name in *[!A-Za-z0-9._-]* | .* | '') die "not a file name: $name" ;; esac
+		[ -f "$dir/$name" ] && { echo "in the local copy already: $name"; continue; }
+		rm -rf "$stage"
+		mkdir -p "$stage"
+		cp "$dir/SHA256.sig" "$stage/SHA256.sig"
+		fetch "$TOPURL/8.0/amd64/$name" "$stage/$name"
+		(cd "$stage" && signify -C -q -p "$key" -x SHA256.sig "$name") ||
+			die "the file does not match the signed list; it stays in $stage"
+		mv "$stage/$name" "$dir/$name"
+		rm -rf "$stage"
+		line80 "8.0/amd64/$name" "$dir/$name"
+		echo "added: 8.0/amd64/$name"
+	done
+}
+
 listed() {
 	cat "$EVID/inputs-list.txt" "$EVID/inputs-list-added.txt" 2>/dev/null |
 	    awk -F '\t' 'NF == 3 && $3 ~ /^[0-9]+$/ { print $2, $3 }'
@@ -205,7 +298,10 @@ cmd_accept() {
 case ${1:-} in
 list) cmd_list ;;
 add) shift; [ $# -gt 0 ] || die "usage: 20-inputs.sh add FILE.tgz..."; cmd_add "$@" ;;
+add80) shift; [ $# -gt 0 ] || die "usage: 20-inputs.sh add80 FILE..."; cmd_add80 "$@" ;;
+stable80) shift; [ $# -gt 0 ] || die "usage: 20-inputs.sh stable80 FILE.tgz..."; cmd_stable80 "$@" ;;
+record80) shift; [ $# -gt 0 ] || die "usage: 20-inputs.sh record80 NAME.tgz..."; cmd_record80 "$@" ;;
 fetch) cmd_fetch ;;
 accept) [ $# -eq 2 ] || die "usage: 20-inputs.sh accept RUNDIR"; cmd_accept "$2" ;;
-*) die "usage: 20-inputs.sh list | add FILE.tgz... | fetch | accept RUNDIR" ;;
+*) die "usage: 20-inputs.sh list | add FILE.tgz... | add80 FILE... | stable80 FILE.tgz... | record80 NAME.tgz... | fetch | accept RUNDIR" ;;
 esac

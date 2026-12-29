@@ -1,0 +1,22 @@
+Paths that differ between the measurements u2-a (94596 objects) and u2-b (94613 objects): 21
+added   /auto_upgrade.conf
+changed /bsd (size, sha256)
+added   /bsd.upgrade
+added   /etc/rc.firsttime
+added   /home/_sysupgrade
+added   /home/_sysupgrade/BUILDINFO
+added   /home/_sysupgrade/INSTALL.amd64
+added   /home/_sysupgrade/SHA256
+added   /home/_sysupgrade/base80.tgz
+added   /home/_sysupgrade/bsd
+added   /home/_sysupgrade/bsd.mp
+added   /home/_sysupgrade/bsd.rd
+added   /home/_sysupgrade/comp80.tgz
+added   /home/_sysupgrade/game80.tgz
+added   /home/_sysupgrade/man80.tgz
+added   /home/_sysupgrade/xbase80.tgz
+added   /home/_sysupgrade/xfont80.tgz
+added   /home/_sysupgrade/xserv80.tgz
+added   /home/_sysupgrade/xshare80.tgz
+removed /tmp/.ctf.WK6fH0Tg7l
+changed /var/log/messages (size, sha256)

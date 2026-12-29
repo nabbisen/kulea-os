@@ -1,0 +1,2 @@
+  | rm -f /home/_sysupgrade/{BUILDINFO,SHA256,INSTALL.amd64,base80.tgz,bsd,bsd.mp,bsd.rd,comp80.tgz,game80.tgz,man80.tgz,xbase80.tgz,xfont80.tgz,xserv80.tgz,xshare80.tgz}
+  | /usr/local/libexec/kulea/kulea-upgrade

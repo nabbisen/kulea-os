@@ -1,0 +1,2 @@
+-rw-r--r--  1 root  wheel      141 Dec 29 03:30 /auto_upgrade.conf
+-rwx------  1 root  wheel  4897648 Dec 29 03:30 /bsd.upgrade

@@ -1,0 +1,1 @@
+/etc/rc.firsttime does not exist

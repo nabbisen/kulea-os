@@ -1,0 +1,25 @@
+Files of OpenBSD 8.0 that VT-008 added to the local copy
+Source: https://cdn.openbsd.org/pub/OpenBSD/8.0, over HTTPS
+Verification: signify -C on the host against a signed list of the
+directory; the tool of OpenBSD verifies each file again in the guest
+
+file	size in bytes	SHA-256
+8.0/amd64/INSTALL.amd64	44889	a854cea2899795a145ba799b0d3d84963972cdc9d0fa7e452ce7ed0b3d232e11
+8.0/packages-stable/amd64/deno-2.9.8.tgz (built again since the list of the local copy)	65734572	f1b30d54bdb4787f83bb576f770825b7546f28919492f86f53e8244b5008d9f8
+8.0/packages-stable/amd64/json-c-0.19p0.tgz (built again since the list of the local copy)	124952	11bbf1f0ae2161e262392ab8a3e349b97d88c5853bec264551ce8eb70bfdb542
+8.0/packages-stable/amd64/py3-brotli-1.2.1.tgz (built again since the list of the local copy)	432333	4e04d61cea842df62e9ce6329296c71a73ebcf65627b9c4cd57a56334bd089d7
+8.0/packages-stable/amd64/py3-yt_dlp_ejs-0.9.0.tgz (built again since the list of the local copy)	50654	f9435169bcf4af8194308e58200466a8761bca4910fac9fbbce92b94fd420cac
+8.0/packages-stable/amd64/yt-dlp-2026.12.06.tgz (built again since the list of the local copy)	9827002	4b6e2449d7ac5c73e29fd0a089441aaad1ac85858a80760733864150b8a3036c
+8.0/packages/amd64/deno-2.9.7.tgz	64866658	0168229e25a1f3c4482a3ce9f4f849c231b23e9ccf566700e6266f466891266f
+8.0/packages/amd64/libnettle-3.10.2p0.tgz	445659	d880b13977b9859c40f9266f0c95e328c771b1e52cf0fa930af673789e8d3680
+8.0/packages/amd64/libudev-openbsd-20260922.tgz	25594	8786af79f00cc25d12ef3bba363d51dd9774f54dda15d9e127a2b8849bc26530
+8.0/packages/amd64/libusb1-1.0.30-debug.tgz	228401	84f29cae6bff0ab2312450354c636f1ba0ff6687c5c21effdaf93695a1a5d4cb
+8.0/packages/amd64/lua-5.3.6p1.tgz	529093	99b03d494921573ceba815082426ea4effe9d45132940851398a6173d656dbf5
+8.0/packages/amd64/lua-5.4.8p2.tgz	635299	164d605a415ab7712a420ff15078ff4b5beec175cffad4a9a2d56b1bfc46990f
+8.0/packages/amd64/lua-5.5.1.tgz	672468	18e8243f8abf5921891ed0e9b7391c9dc316dcda1dc7930a514c3edbea18e291
+8.0/packages/amd64/py3-certifi-2026.7.22.tgz	8846	4d7d9d4ae05bae0b4c1fd0dbdfb6ca5e5a0cf924d824e3091a5c1a733f7a2739
+8.0/packages/amd64/py3-charset-normalizer-3.4.9.tgz	347539	37938b00713024c0eb6f7f14833771860549d3ecca73e4016ff36714f2bc30a3
+8.0/packages/amd64/py3-idna-3.19.tgz	190068	c77236ed2ae70914e3a2ff925d52c62b544e76e8b378930f46cbba626534ce51
+8.0/packages/amd64/py3-mutagen-1.48.1.tgz	674670	214b2a9ef80bb6139fe3ef360bb9db8dee00cebcaa39a346c9d6c51e3044b81d
+8.0/packages/amd64/py3-requests-2.34.2.tgz	263579	a2a6a754186ab8d9b8a93fadd85fd30bf963c32a185572c9474afe21e6b96b02
+8.0/packages/amd64/yt-dlp-2026.08.19.tgz	10124897	3303cddf5314591a5a3b253671c5aa52363cbbbe33cf16cc10a78de2bb2775ff

@@ -1,0 +1,2 @@
+    56.4s  restart 1 of the machine
+   234.0s  the display is unchanged since 83 s; restarts: 1

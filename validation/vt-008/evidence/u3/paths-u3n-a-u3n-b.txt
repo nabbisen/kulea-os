@@ -1,0 +1,4 @@
+Paths that differ between the measurements u3n-a (94597 objects) and u3n-b (94598 objects): 3
+added   /home/_sysupgrade/BUILDINFO
+added   /home/_sysupgrade/SHA256
+removed /home/_sysupgrade/SHA256.sig

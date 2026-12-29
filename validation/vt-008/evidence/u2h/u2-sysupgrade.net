@@ -1,0 +1,15 @@
+2244	GET /pub/OpenBSD/8.0/amd64/SHA256.sig
+152	GET /pub/OpenBSD/8.0/amd64/BUILDINFO
+44990	GET /pub/OpenBSD/8.0/amd64/INSTALL.amd64
+556114974	GET /pub/OpenBSD/8.0/amd64/base80.tgz
+33274595	GET /pub/OpenBSD/8.0/amd64/bsd
+33437700	GET /pub/OpenBSD/8.0/amd64/bsd.mp
+4897751	GET /pub/OpenBSD/8.0/amd64/bsd.rd
+103842532	GET /pub/OpenBSD/8.0/amd64/comp80.tgz
+2809507	GET /pub/OpenBSD/8.0/amd64/game80.tgz
+8619391	GET /pub/OpenBSD/8.0/amd64/man80.tgz
+48710190	GET /pub/OpenBSD/8.0/amd64/xbase80.tgz
+23571638	GET /pub/OpenBSD/8.0/amd64/xfont80.tgz
+12021610	GET /pub/OpenBSD/8.0/amd64/xserv80.tgz
+4677847	GET /pub/OpenBSD/8.0/amd64/xshare80.tgz
+sum: 832025121 bytes in 14 connections

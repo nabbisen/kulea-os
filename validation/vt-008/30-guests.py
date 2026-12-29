@@ -50,6 +50,8 @@ def extras(job_name):
     if job_name == "p2":
         key = "kuleatest-79-pkg.pub"       # public test key, from the work area
         return [(key, common.read(os.path.join(common.WORK, "keys", key)))]
+    if job_name == "u2h":
+        return [("job-u2.sh", common.read(os.path.join(HERE, "job-u2.sh")))]
     return []
 
 

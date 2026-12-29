@@ -1,0 +1,14 @@
+Dec 29 03:02:18 rig /bsd: rebooting...
+Dec 29 03:02:25 rig savecore: no core dump
+Dec 29 03:04:56 rig savecore: no core dump
+Dec 29 03:14:19 rig savecore: no core dump
+Dec 29 03:23:37 rig savecore: no core dump
+Dec 29 03:23:44 rig pkg_add: Added kulea-test-config-79.0.0
+Dec 29 03:23:44 rig groupadd[62128]: new group added: name=_kuleatest, gid=60199
+Dec 29 03:23:44 rig useradd[17690]: new user added: name=_kuleatest, uid=60199, gid=60199, home=/var/empty, shell=/sbin/nologin
+Dec 29 03:23:44 rig pkg_add: Added kulea-test-daemon-0.1.0
+Dec 29 03:33:00 rig savecore: no core dump
+Dec 29 03:33:36 rig sysupgrade: installed new /bsd.upgrade. Old kernel version: OpenBSD 7.9 (GENERIC.MP) #43: Wed Dec 23 01:30:13 CST 2026     root@syspatch-79-amd64.openbsd.org:/usr/src/sys/arch/amd64/compile/GENERIC.MP
+Dec 29 03:36:00 rig /bsd: rebooting...
+Dec 29 03:36:06 rig savecore: no core dump
+Dec 29 03:47:30 rig savecore: no core dump

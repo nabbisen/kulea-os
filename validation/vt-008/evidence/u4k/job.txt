@@ -1,0 +1,55 @@
+--- conditions
+2026-12-29T03:30:05Z
+OpenBSD rig.my.domain 7.9 GENERIC.MP#43
+controlling terminal of the job: ??      
+/etc/installurl: http://10.0.2.100/pub/OpenBSD
+ls: /etc/rc.firsttime: No such file or directory
+--- u4k-sysupgrade: sysupgrade -n -k -R 8.0
+exit status 0 after 6.7 s
+standard output:
+Fetching from http://10.0.2.100/pub/OpenBSD/8.0/amd64/
+SHA256.sig   100% |*************************************|  2144       00:00    
+Signature Verified
+BUILDINFO    100% |*************************************|    54       00:00    
+Verifying old sets.
+INSTALL.amd64 100% |************************************| 44889       00:00    
+base80.tgz   100% |*************************************|   530 MB    00:03    
+bsd          100% |*************************************| 32494 KB    00:00    
+bsd.mp       100% |*************************************| 32653 KB    00:00    
+bsd.rd       100% |*************************************|  4782 KB    00:00    
+comp80.tgz   100% |*************************************|    99 MB    00:00    
+game80.tgz   100% |*************************************|  2743 KB    00:00    
+man80.tgz    100% |*************************************|  8417 KB    00:00    
+xbase80.tgz  100% |*************************************| 47568 KB    00:00    
+xfont80.tgz  100% |*************************************| 23022 KB    00:00    
+xserv80.tgz  100% |*************************************| 11739 KB    00:00    
+xshare80.tgz 100% |*************************************|  4568 KB    00:00    
+Verifying sets.
+Fetching updated firmware.
+fw_update: add none; update none
+Will upgrade on next reboot
+standard error:
+requests with the bytes received:
+2244	GET /pub/OpenBSD/8.0/amd64/SHA256.sig
+152	GET /pub/OpenBSD/8.0/amd64/BUILDINFO
+44990	GET /pub/OpenBSD/8.0/amd64/INSTALL.amd64
+556114973	GET /pub/OpenBSD/8.0/amd64/base80.tgz
+33274596	GET /pub/OpenBSD/8.0/amd64/bsd
+33437700	GET /pub/OpenBSD/8.0/amd64/bsd.mp
+3771593	GET /pub/OpenBSD/8.0/amd64/bsd.rd
+103842533	GET /pub/OpenBSD/8.0/amd64/comp80.tgz
+2809507	GET /pub/OpenBSD/8.0/amd64/game80.tgz
+8619390	GET /pub/OpenBSD/8.0/amd64/man80.tgz
+48710190	GET /pub/OpenBSD/8.0/amd64/xbase80.tgz
+23575278	GET /pub/OpenBSD/8.0/amd64/xfont80.tgz
+12021609	GET /pub/OpenBSD/8.0/amd64/xserv80.tgz
+4677847	GET /pub/OpenBSD/8.0/amd64/xshare80.tgz
+sum: 830902602 bytes in 14 connections
+295293 packets dropped by kernel
+/etc/rc.firsttime does not exist
+-rw-r--r--  1 root  wheel      141 Dec 29 03:30 /auto_upgrade.conf
+-rwx------  1 root  wheel  4897648 Dec 29 03:30 /bsd.upgrade
+RIGFILE out 9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa job-status
+RIGFILE out 8bebaf10de1bbb7773bbbb7d238cda8205f1d8d92e25f35b7526438d024255fd run.tgz
+archive of the results written to /dev/rsd1c
+=== job end 0

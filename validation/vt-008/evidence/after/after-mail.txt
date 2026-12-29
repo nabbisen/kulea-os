@@ -1,0 +1,136 @@
+From root@rig.my.domain Tue Dec 29 03:36:07 2026
+Return-Path: <root@rig.my.domain>
+Delivered-To: root@rig.my.domain
+Received: from localhost (rig.my.domain [local])
+	by rig.my.domain (OpenSMTPD) with ESMTPA id b4a0dcf2
+	for <root@rig.my.domain>;
+	Tue, 29 Dec 2026 03:36:07 +0000 (UTC)
+From: Charlie Root <root@rig.my.domain>
+Date: Tue, 29 Dec 2026 03:36:07 +0000 (UTC)
+To: root@rig.my.domain
+Subject: rig.my.domain upgrade response file
+Message-ID: <d274be3ab5640963@rig.my.domain>
+
+Which disk is the root disk = sd0
+Force checking of clean non-root filesystems = no
+Location of sets = disk
+Is the disk partition already mounted = yes
+Pathname to the sets = /home/_sysupgrade/
+Set name(s) = done
+Directory does not contain SHA256.sig. Continue without verification = yes
+Location of sets = done
+
+From root@rig.my.domain Tue Dec 29 03:36:07 2026
+Return-Path: <root@rig.my.domain>
+Delivered-To: root@rig.my.domain
+Received: from localhost (rig.my.domain [local])
+	by rig.my.domain (OpenSMTPD) with ESMTPA id b8f9ab41
+	for <root@rig.my.domain>;
+	Tue, 29 Dec 2026 03:36:07 +0000 (UTC)
+From: Charlie Root <root@rig.my.domain>
+Date: Tue, 29 Dec 2026 03:36:07 +0000 (UTC)
+To: root@rig.my.domain
+Subject: rig.my.domain rc.firsttime output
+Message-ID: <d274be3fa78faf2a@rig.my.domain>
+
+fw_update: add none; update none
+Checking for available binary patches...
+Run syspatch(8) to install:
+001_ppp		002_nsd		003_aesgmac	004_video	005_dbupdate
+006_isakmpd	007_xlibs	008_pffq	009_unveil	010_xserver
+011_zlib	012_syszlib	013_libressl	014_kbind	015_libcasr
+016_tcpsack	017_tcpsyn	018_nd6dad	019_wscons	020_xfontlibs
+021_pty		022_kqueue	023_vnode	024_swpgonly	025_mxcsr
+026_wsdelete	027_sppp	028_tcpqlen	029_tcpfinwait	030_uvmiomin
+
+From root@rig.my.domain Tue Dec 29 03:36:07 2026
+Return-Path: <root@rig.my.domain>
+Delivered-To: root@rig.my.domain
+Received: from localhost (rig.my.domain [local])
+	by rig.my.domain (OpenSMTPD) with ESMTPA id 37106b47
+	for <root@rig.my.domain>;
+	Tue, 29 Dec 2026 03:36:07 +0000 (UTC)
+From: Charlie Root <root@rig.my.domain>
+Date: Tue, 29 Dec 2026 03:36:07 +0000 (UTC)
+To: root@rig.my.domain
+Subject: rig.my.domain upgrade log
+Message-ID: <d274be3b4fbd05ab@rig.my.domain>
+
+Choose your keyboard layout ('?' or 'L' for list) [default] default
+Available disks are: sd0.
+Which disk is the root disk? ('?' for details) [sd0] sd0
+Checking root filesystem (fsck -fp /dev/sd0a)... OK.
+Mounting root filesystem (mount -o ro /dev/sd0a /mnt)... OK.
+Force checking of clean non-root filesystems? [no] no
+fsck -p 4559e5ab4ee14d06.l... OK.
+fsck -p 4559e5ab4ee14d06.d... OK.
+fsck -p 4559e5ab4ee14d06.f... OK.
+fsck -p 4559e5ab4ee14d06.g... OK.
+fsck -p 4559e5ab4ee14d06.h... OK.
+fsck -p 4559e5ab4ee14d06.k... OK.
+fsck -p 4559e5ab4ee14d06.j... OK.
+fsck -p 4559e5ab4ee14d06.e... OK.
+/dev/sd0a (4559e5ab4ee14d06.a) on /mnt type ffs (rw, local)
+/dev/sd0l (4559e5ab4ee14d06.l) on /mnt/home type ffs (rw, local, nodev, nosuid)
+/dev/sd0d (4559e5ab4ee14d06.d) on /mnt/tmp type ffs (rw, local, nodev, nosuid)
+/dev/sd0f (4559e5ab4ee14d06.f) on /mnt/usr type ffs (rw, local, nodev)
+/dev/sd0g (4559e5ab4ee14d06.g) on /mnt/usr/X11R6 type ffs (rw, local, nodev)
+/dev/sd0h (4559e5ab4ee14d06.h) on /mnt/usr/local type ffs (rw, local, nodev, wxallowed)
+/dev/sd0k (4559e5ab4ee14d06.k) on /mnt/usr/obj type ffs (rw, local, nodev, nosuid)
+/dev/sd0j (4559e5ab4ee14d06.j) on /mnt/usr/src type ffs (rw, local, nodev, nosuid)
+/dev/sd0e (4559e5ab4ee14d06.e) on /mnt/var type ffs (rw, local, nodev, nosuid)
+
+Let's upgrade the sets!
+Location of sets? (disk http nfs or 'done') [http] disk
+Is the disk partition already mounted? [yes] yes
+Pathname to the sets? (or 'done') [8.0/amd64] /home/_sysupgrade/
+
+Select sets by entering a set name, a file name pattern or 'all'. De-select
+sets by prepending a '-', e.g.: '-game*'. Selected sets are labelled '[X]'.
+    [X] bsd          [X] bsd.rd       [X] comp80.tgz   [X] game80.tgz   [X] xshare80.tgz [X] xserv80.tgz
+    [X] bsd.mp       [X] base80.tgz   [X] man80.tgz    [X] xbase80.tgz  [X] xfont80.tgz
+Set name(s)? (or 'abort' or 'done') [done] done
+Directory does not contain SHA256.sig. Continue without verification? [no] yes
+Installing bsd          100% |**************************| 32494 KB    00:00    
+Installing bsd.mp       100% |**************************| 32653 KB    00:00    
+Installing bsd.rd       100% |**************************|  4782 KB    00:00    
+Installing base80.tgz   100% |**************************|   530 MB    00:08    
+Installing comp80.tgz   100% |**************************|    99 MB    00:04    
+Installing man80.tgz    100% |**************************|  8417 KB    00:01    
+Installing game80.tgz   100% |**************************|  2743 KB    00:00    
+Installing xbase80.tgz  100% |**************************| 47568 KB    00:01    
+Installing xshare80.tgz 100% |**************************|  4568 KB    00:01    
+Installing xfont80.tgz  100% |**************************| 23022 KB    00:00    
+Installing xserv80.tgz  100% |**************************| 11739 KB    00:00    
+Installing BUILDINFO    100% |**************************|    54       00:00    
+Location of sets? (disk http nfs or 'done') [done] done
+Making all device nodes... done.
+Multiprocessor machine; using bsd.mp instead of bsd.
+fw_update: add none; update none
+Relinking to create unique kernel... done.
+
+CONGRATULATIONS! Your OpenBSD upgrade has been successfully completed!
+
+
+From root@rig.my.domain Tue Dec 29 03:36:08 2026
+Return-Path: <root@rig.my.domain>
+Delivered-To: root@rig.my.domain
+Received: from localhost (rig.my.domain [local])
+	by rig.my.domain (OpenSMTPD) with ESMTPA id 1790510d
+	for <root@rig.my.domain>;
+	Tue, 29 Dec 2026 03:36:07 +0000 (UTC)
+From: Charlie Root <root@rig.my.domain>
+Date: Tue, 29 Dec 2026 03:36:07 +0000 (UTC)
+To: root@rig.my.domain
+Subject: rig.my.domain rc.sysmerge output
+Message-ID: <d274be427925f69e@rig.my.domain>
+
+===> Adding the _rtrd group
+===> Adding the _rtrd user
+===> Updating /etc/changelist
+===> Updating /etc/login.conf
+===> Updating /etc/ssh/sshd_config
+===> Updating /var/nsd/etc/nsd.conf
+===> Updating /etc/mail/aliases
+---- /etc/ssl/cert.pem unhandled, re-run sysmerge to merge the new version
+
