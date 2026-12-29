@@ -1,0 +1,2 @@
+Filesystem  1K-blocks      Used     Avail Capacity  Mounted on
+/dev/sd0l     9347374        18   8879988     1%    /home
