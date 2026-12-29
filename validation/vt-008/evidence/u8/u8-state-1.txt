@@ -1,0 +1,16 @@
+05:50:13
+  | target 8.0
+  | repository http://10.0.2.100/vt-008/series80/
+  | step armed
+lines of the script in /etc/rc.firsttime: 0
+Filesystem  1K-blocks      Used     Avail Capacity  Mounted on
+/dev/sd0a     1009422    101196    857756    11%    /
+/dev/sd0l     9347374        20   8879986     1%    /home
+/dev/sd0d     2189102        48   2079600     1%    /tmp
+/dev/sd0f     4071582   1937550   1930454    51%    /usr
+/dev/sd0g     1009422    277592    681360    29%    /usr/X11R6
+/dev/sd0h     4894334   2550054   2099564    55%    /usr/local
+/dev/sd0k     9157934         2   8700036     1%    /usr/obj
+/dev/sd0j     2546894         2   2419548     1%    /usr/src
+/dev/sd0e     3438766     18534   3248294     1%    /var
+mfs:97574      506407        13    481074     1%    /mnt

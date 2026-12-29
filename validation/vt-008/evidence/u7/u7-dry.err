@@ -20,15 +20,15 @@ Can't install ffmpegthumbnailer-2.2.2p0 because of libraries
 |library avformat.25.0 not found
 |library avutil.18.0 not found
 Can't install firefox-esr-153.9.0 because of libraries
-Can't install libsecret-0.21.8.2 because of libraries
-Can't install pinentry-1.3.3 because of libraries
 Can't install glib2-networking-2.90.1 because of libraries
 Can't install libsoup3-3.6.6 because of libraries
-Can't install gst-plugins-bad-1.28.7 because of libraries
+Can't install gst-libav-1.28.7 because of libraries
 |library ass.3.3 not found
 Can't install gst-libav+gst-plugins-bad+gst-plugins-base+gst-plugins-good-1.28.2->gst-libav-1.28.7+gst-plugins-bad-1.28.7+gst-plugins-base-1.28.7p0+gst-plugins-good-1.28.7: can't resolve gstreamer1-1.28.7
 Can't install gtk+4-4.22.5 because of libraries
 |library harfbuzz-subset.19.2 not found
+Can't install libsecret-0.21.8.2 because of libraries
+Can't install pinentry-1.3.3 because of libraries
 Can't install gcr4-4.4.1 because of libraries
 Can't install gspell-1.14.5 because of libraries
 Can't install gtk-layer-shell-0.10.1 because of libraries
@@ -66,9 +66,9 @@ Can't install xfce4-settings-4.20.5 because of libraries
 Can't install xfce4-taskmanager-1.6.0 because of libraries
 Can't install xfce4-terminal-1.2.0 because of libraries
 Can't install xfdesktop-4.20.2 because of libraries
-Can't install xfwm4-4.20.0p2 because of libraries
 Can't install xfce4-appfinder-4.20.0p0 because of libraries
 Can't install xfce4-mixer-4.20.0p0 because of libraries
 Can't install xfce4-notifyd-0.9.7p0 because of libraries
+Can't install xfwm4-4.20.0p2 because of libraries
 Can't install xfce4-power-manager-4.20.1 because of libraries
 Can't install xfce4-xkb-0.9.0p0 because of libraries

@@ -1,0 +1,12 @@
+=== before the update
+installed: kulea-test-daemon-0.1.0
+process 28304, started Tue Dec 29 05:50:09 2026    
+file number of the program it runs: 341645
+file number of the installed program: 341645
+=== after the update
+installed: kulea-test-daemon-0.2.0
+process 28304, started Tue Dec 29 05:50:09 2026    
+file number of the program it runs: 341645*
+file number of the installed program: 341572
+USER     COMMAND
+_kuleate /usr/local/libexec/kulea/kulea-test-daemon

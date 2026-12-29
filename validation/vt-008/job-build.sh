@@ -35,6 +35,14 @@ grep -q _kuleatest /usr/ports/infrastructure/db/user.list ||
 # configuration package of an earlier run of this job are removed.
 rm -f /usr/ports/plist/*/kulea-test-config-*
 
+# The scripts of the package are read by the shell of the guest before they
+# are packed: a shell of the host accepts words that ksh(1) does not.
+echo "=== the shell reads the scripts of the package"
+for f in /mnt/src/kulea-apply /mnt/src/kulea-upgrade /mnt/src/apm-* /mnt/src/hotplug-*; do
+	sh -n "$f" || { echo "parse error: $f"; end_run 1; }
+	echo "read: ${f##*/}"
+done
+
 echo "=== the distribution files of kulea-test-config"
 install -d -o _pfetch -g _pfetch -m 755 /usr/ports/distfiles
 for s in 79 80; do

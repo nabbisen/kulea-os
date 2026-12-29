@@ -1,8 +1,16 @@
 --- conditions
-2026-12-29T03:22:42Z
+2026-12-29T05:36:13Z
 OpenBSD rig.my.domain 8.0 GENERIC.MP#84
 controlling terminal of the job: ??      
 /etc/installurl: http://10.0.2.100/pub/OpenBSD
+=== the shell reads the scripts of the package
+read: kulea-apply
+read: kulea-upgrade
+read: apm-hibernate
+read: apm-resume
+read: apm-suspend
+read: hotplug-attach
+read: hotplug-detach
 === the distribution files of kulea-test-config
 /mnt/cfg/kulea-test-config-79.0.0:
 apm-hibernate              hotplug-detach             release
@@ -25,7 +33,7 @@ hotplug-attach             kuleatest-81-pkg.pub
 doas.conf                  login.conf.d-kulea         pf.conf
 doas.conf.earlier          login.conf.d-kulea.earlier pf.conf.earlier
 --- build-kulea-test-config-79.0.0: su tester -c 'cd /home/kulea-ports/kulea/kulea-test-config && make KULEA_VERSION=79.0.0 package'
-exit status 0 after 0.5 s
+exit status 0 after 0.8 s
 standard output:
 ===> Building from scratch kulea-test-config-79.0.0
 ===>  Checking files for kulea-test-config-79.0.0
@@ -57,9 +65,9 @@ archiving
 Link to /usr/ports/packages/amd64/all/kulea-test-config-79.0.0.tgz
 Link to /usr/ports/packages/amd64/ftp/kulea-test-config-79.0.0.tgz
 standard error:
--rw-r--r--  3 _pbuild  _pbuild  9293 Dec 29 03:22 /usr/ports/packages/amd64/all/kulea-test-config-79.0.0.tgz
+-rw-r--r--  3 _pbuild  _pbuild  9438 Dec 29 05:36 /usr/ports/packages/amd64/all/kulea-test-config-79.0.0.tgz
 --- build-kulea-test-config-80.0.0: su tester -c 'cd /home/kulea-ports/kulea/kulea-test-config && make KULEA_VERSION=80.0.0 package'
-exit status 0 after 0.6 s
+exit status 0 after 0.5 s
 standard output:
 ===> Building from scratch kulea-test-config-80.0.0
 ===>  Checking files for kulea-test-config-80.0.0
@@ -91,9 +99,9 @@ archiving
 Link to /usr/ports/packages/amd64/all/kulea-test-config-80.0.0.tgz
 Link to /usr/ports/packages/amd64/ftp/kulea-test-config-80.0.0.tgz
 standard error:
--rw-r--r--  3 _pbuild  _pbuild  9116 Dec 29 03:22 /usr/ports/packages/amd64/all/kulea-test-config-80.0.0.tgz
+-rw-r--r--  3 _pbuild  _pbuild  9257 Dec 29 05:36 /usr/ports/packages/amd64/all/kulea-test-config-80.0.0.tgz
 --- build-kulea-test-daemon-0.2.0: su tester -c 'cd /home/kulea-ports/kulea/kulea-test-daemon && make KULEA_VERSION=0.2.0 package'
-exit status 0 after 3.8 s
+exit status 0 after 3.7 s
 standard output:
 ===> Building from scratch kulea-test-daemon-0.2.0
 ===>  Checking files for kulea-test-daemon-0.2.0
@@ -130,7 +138,7 @@ checksumming
 archiving
 Link to /usr/ports/packages/amd64/ftp/kulea-test-daemon-0.2.0.tgz
 standard error:
--rw-r--r--  2 _pbuild  _pbuild  3444 Dec 29 03:22 /usr/ports/packages/amd64/all/kulea-test-daemon-0.2.0.tgz
+-rw-r--r--  2 _pbuild  _pbuild  3447 Dec 29 05:36 /usr/ports/packages/amd64/all/kulea-test-daemon-0.2.0.tgz
 === signing
 --- sign-79-pkg-kulea-test-config-79.0.0: su tester -c 'pkg_sign -v -s signify2 -s /home/tester/keys/kuleatest-79-pkg.sec -o /home/tester/signed/79-pkg -S /home/tester/unsigned/79-pkg'
 exit status 0 after 0.1 s
@@ -144,8 +152,8 @@ standard error:
 exit status 0 after 0.1 s
 standard output:
 standard error:
--rw-r--r--  1 root  wheel  9601 Dec 29 03:22 /mnt/o/s79-pkg-kulea-test-config-79.0.0.tgz
--rw-r--r--  1 root  wheel  9424 Dec 29 03:22 /mnt/o/s80-pkg-kulea-test-config-80.0.0.tgz
--rw-r--r--  1 root  wheel  3752 Dec 29 03:22 /mnt/o/s80-pkg-kulea-test-daemon-0.2.0.tgz
+-rw-r--r--  1 root  wheel  9746 Dec 29 05:36 /mnt/o/s79-pkg-kulea-test-config-79.0.0.tgz
+-rw-r--r--  1 root  wheel  9565 Dec 29 05:36 /mnt/o/s80-pkg-kulea-test-config-80.0.0.tgz
+-rw-r--r--  1 root  wheel  3755 Dec 29 05:36 /mnt/o/s80-pkg-kulea-test-daemon-0.2.0.tgz
 archive of the results written to /dev/rsd1c
 === job end 0

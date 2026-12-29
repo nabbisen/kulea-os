@@ -30,7 +30,10 @@ Can a kulea OS system of the release before the baseline release, with the devia
 | U-4 | the start of the completion script appended | Shown | Appended after the one line of `sysupgrade`; with `-k` the file does not exist |
 | U-5 | the restart into the upgrade environment | Shown | It ran `/bsd.upgrade` without input, installed the sets, and restarted by itself; nothing was asked |
 | U-6 | the order at the first start of 8.0 | Shown | `sysmerge -b`, then the network daemons, then `rc.firsttime`; the mails of all four went to the first account |
-| U-7 | the new base system with the completion held back | Shown, a finding | The session of the desktop starts and the test daemon runs on 7.9 packages; a dry update of the packages fails |
+| U-7 | the new base system with the completion held back | Shown, a finding | The session of the desktop starts and the test daemon runs on 7.9 packages; a dry update of the packages fails, the real one does not (U-8) |
+| U-8 | step U6, the official packages | Shown, a finding | With every file of the path present: status 0; 245 replaced, 1 added, 5 kept, none without a version in 8.0. **With one file missing, 113 of 251 stayed at 7.9** |
+| U-9 | step U7, the kulea packages | Shown, a finding | 80.0.0 and 0.2.0 installed, signed by the key of the series 80. The running test daemon **stays the old program** until it is restarted |
+| U-10 | steps U8 and U9 | Shown, findings | Complete; the next run was scheduled before the first change and removed at the end. 5 packages carry no signer and pass only by a rule of the prototype |
 
 ### 2.1 Inputs of OpenBSD 7.9 (rows K-1, K-2)
 
@@ -117,7 +120,52 @@ The guests of these rows are copies of the state before the restart, in the vari
 
 **The system with the packages of 7.9 (U-7, [`u7`](./evidence/u7/)).** The running release is 8.0. The test daemon runs. `xenodm` shows the sign-in screen, and after sign-in `xfce4-session` of the account and the programs of the session run; the panel appears. The session log holds warnings, among them `gst-plugin-scanner: /usr/lib/libLLVM.so.10.0: undefined symbol 'getexecpath'`; it is not compared with a session on 7.9. `mousepad --version` of 7.9 runs. `pkg_info` lists 252 packages. `/etc/signify` holds the keys of 72 to 81 of OpenBSD and the test keys of 79 and 80.
 
-**A dry run of the update fails.** `pkg_add -n -u` ended with status 1 after 19 s: `Can't install … because of libraries` for 47 packages or sets, then `Couldn't install` with the whole set of the desktop, `glib2-2.88.4` among it. This is a dry run; row U-8 shows whether the real run fails too.
+**A dry run of the update fails.** `pkg_add -n -u` ended with status 1 after 19 s: `Can't install … because of libraries` for 47 packages or sets, then `Couldn't install` with the whole set of the desktop, `glib2-2.88.4` among it. **The real run of row U-8 does not fail**, and the dry run, repeated with the local copy completed (section 2.7), failed as before, with no file of the path missing. A dry run does not predict the update here.
 
 **The local copy was not complete for the upgrade.** The first dry run asked for 18 files of 8.0 that the local copy lacked: 13 packages of the release, which were added from the signed list of the release, and 5 updated packages that **the mirror had built again** since the list of the local copy was retrieved, so that they did not agree with it. These 5 were verified against the list that the mirror serves now, whose signature was verified with the package key of 8.0 ([`inputs-80.txt`](./evidence/inputs-80.txt)). The figures above are of the run after the additions.
 
+### 2.7 The completion (rows U-8 to U-10)
+
+The guest of these rows is a copy of the state after the restart with the completion held back (section 2.6). The completion script was started once, by hand in the place of `/etc/rc.firsttime`: as root, in the login class `daemon`, without a terminal. A watcher beside it kept the state file, the lines of `/etc/rc.firsttime`, and the space of every file system, at each change of the state and once a second ([`job-u8.sh`](./job-u8.sh), [`u8`](./evidence/u8/)). Step U8 and U9 are run by the script of the series 80, which step U7 installed. The run ended with status 0 and the state `complete`.
+
+**Duration (rig figures).** 73 s for the whole script (three passing runs: 73 to 79 s). In the run of the evidence: U6 about 55 s; U7 and U8 together about 3 s; U9, mostly `pkg_check`, about 17 s. The durations of the steps come from the times of the state changes and are accurate to a few seconds.
+
+**Requests.** 401 requests, 723,058,752 bytes ([`u8/u8-run.net`](./evidence/u8/u8-run.net)): step U6 from the path of the release 397 requests and 723,041,097 bytes; step U7 from the repository of the series 80 4 requests and 17,655 bytes.
+
+**Space**, in KiB. The largest value is the largest of the samples, taken once a second.
+
+| File system | Before | After | Largest |
+|---|---|---|---|
+| `/usr/local` | 2,550,054 | 3,018,672 | 3,150,862 (600,808 over the value before) |
+| `/var` | 18,534 | 18,874 | 18,894 |
+| `/home` | 20 | 20 | 20 |
+| `/usr` | 1,937,550 | 1,694,734 | 1,937,550 |
+| `/` | 101,196 | 133,884 | 133,886 |
+
+The changes of `/usr` and `/` happened in the first seconds of the run, before the first write to `/usr/local`. They are not attributed to the script; what made them was not looked into.
+
+**The official packages (U-8).** 252 packages were installed before (250 official, 2 of kulea) and 253 afterwards. Of the 250 official ones, 134 were replaced under a new version, 111 were replaced under the same name, and 5 were not replaced: `hicolor-icon-theme-0.18`, `mozilla-dicts-en-GB-1.3p1`, `p5-MIME-Base32-1.303p0`, `p5-Regexp-IPv6-0.03p0`, `poppler-data-0.4.12`. 1 package was added (`nettle`). **No package of the profile is without a version in 8.0**, so nothing remains to be named. 246 packages carry the signer `openbsd-80-pkg` afterwards.
+
+**The kulea packages (U-9).** `kulea-test-config-80.0.0` and `kulea-test-daemon-0.2.0` were installed by `pkg_add` from the repository of the series 80, with the key of that series that the package of the series 79 had brought; both carry `kuleatest-80-pkg`. **The test daemon that runs is still the program of 0.1.0**: the same process before and after, and the file that it executes is no longer the installed one ([`u8/u8-daemon.txt`](./evidence/u8/u8-daemon.txt)). `pkg_add` restarts no service. In the sequence from `/etc/rc.firsttime` the services of packages start after the script; row U-11 looks at that.
+
+**Configuration, check, and record (U-10).**
+
+- **The next run.** The script added its line to `/etc/rc.firsttime` within the first seconds, before `/usr/local` changed, and the line was gone when the state was `complete`.
+- **The state file** read `armed`, `official-done`, `config-done`, `complete` at the changes that the watcher saw. `kulea-done` lasted less than the interval of the watcher; the output of the script names it ([`u8/u8-run.out`](./evidence/u8/u8-run.out)).
+- **The apply script in the mode `update` runs twice**: at the end of the update of the package in step U7, as [KOS-ARC-08](../../docs/src/architecture/configuration.md), section 6.2, item 4, asks, and again in step U8. The first run replaced the default in `/etc/pf.conf`; the second found every entry in place. The ruleset of the series 80 is therefore in the file before step U8 begins.
+- **`sysmerge -b`** left one file unhandled, `/etc/ssl/cert.pem`. Nobody had edited it in this guest, while section 5.5, item 3, of KOS-ARC-06 reads the list as files that an administrator edited. Why it is listed is not determined here; it is looked at with the rows M.
+- **The check.** `pkg_check -n` ended with status 0 and printed nothing.
+- **The signer check.** 5 packages carry no signer: the installed records of 7.9 name none (row P-1), and `pkg_add` replaces a package only when it differs. **Step U9 as section 5.4, item 6, of KOS-ARC-06 writes it does not pass.** The prototype passes a package without a signer when the path of 8.0 holds the same name.
+
+**One missing file leaves half of the system behind** ([`u8-short`](./evidence/u8-short/)). In an earlier run one file of the release was absent from the path (`py3-urllib3-1.26.20p0`, a version that 7.9 and 8.0 share); the service answered 404. `pkg_add -u` joins the packages that depend on each other into one set, and the set failed as a whole: **113 of 251 official packages stayed at 7.9**, status 1. No message of `pkg_add` names the missing file; the messages speak of libraries, and the file was found in the log of the service. The script kept the state at `armed` with `pending official-packages` and left its line in `/etc/rc.firsttime`. Whether a system in that condition starts and signs in was not tried here.
+
+That run also shows that **the rule for packages without a signer cannot find a rebuild that was left**. 111 packages have the same name in 7.9 and 8.0 and differ. The script of that run listed 46 packages as explained, 41 of them left behind (the other 5 are those that no run replaces); it gave up only because 67 others had a newer name. A system on which only rebuilt packages of unchanged name were left would pass step U9 with this prototype. A check that rests on the signer and the name is not enough for an upgrade from 7.9.
+
+**Defects of the prototype found on the way.** They are corrected, and the states were built again after each.
+
+1. A function was named `stop`, which `ksh(1)` holds as an alias. The script did not parse and did nothing. **A completion script that fails before it schedules itself is not run again**, because the start removes `/etc/rc.firsttime` after its one run, and nothing tells the user. The job that builds the packages now has the shell of the guest read the scripts.
+2. The name of a package was used as a pattern, so that `+` in `gtk+3` and `gtk+4` matched nothing: such a package, when left, was listed as having no version in the target, and passed. The list of the run in [`u8-short`](./evidence/u8-short/) shows the two wrong lines.
+
+**Which states carry which rows.** Rows U-1 to U-7 were observed on states built before these corrections; the completion script did not run in them. Rows U-8 to U-10 are observed on the states built afterwards.
+
+**The local copy** lacked two more files of the release, `py3-cryptodomex-3.23.0` and `py3-urllib3-1.26.20p0`; both were added from the signed list of the release ([`inputs-80.txt`](./evidence/inputs-80.txt)). A medium or mirror of the product must hold every package of its set, also those whose version does not change between the releases.

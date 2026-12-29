@@ -1,0 +1,16 @@
+05:29:05
+  | target 8.0
+  | repository http://10.0.2.100/vt-008/series80/
+  | step armed
+  | pending official-packages
+Filesystem  1K-blocks      Used     Avail Capacity  Mounted on
+/dev/sd0a     1009422    133822    825130    14%    /
+/dev/sd0l     9347374        20   8879986     1%    /home
+/dev/sd0d     2189102        46   2079602     1%    /tmp
+/dev/sd0f     4071582   1694714   2173290    44%    /usr
+/dev/sd0g     1009422    277592    681360    29%    /usr/X11R6
+/dev/sd0h     4894334   2638362   2011256    57%    /usr/local
+/dev/sd0k     9157934         2   8700036     1%    /usr/obj
+/dev/sd0j     2546894         2   2419548     1%    /usr/src
+/dev/sd0e     3438766     18816   3248012     1%    /var
+mfs:51666      506407    150008    331079    32%    /mnt

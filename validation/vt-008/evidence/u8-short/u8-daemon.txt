@@ -1,0 +1,2 @@
+USER     COMMAND
+_kuleate /usr/local/libexec/kulea/kulea-test-daemon

@@ -81,9 +81,10 @@ unschedule() {
 	sync
 }
 
-# stop PENDING MESSAGE: the step stays; the script is scheduled for the next
+# give_up PENDING MESSAGE ("stop" is an alias of ksh(1) and cannot name a
+# function): the step stays; the script is scheduled for the next
 # start, and the system start goes on.
-stop() {
+give_up() {
 	set_state "$step" "$1"
 	say "$2; scheduled for the next start"
 	exit 1
@@ -112,8 +113,11 @@ left_behind() {
 			continue
 		fi
 		_stem=$(echo "$_n" | sed 's/-[0-9][^-]*\(-[a-z][a-z0-9_]*\)*$//')
+		# The stem is compared as a fixed string: names hold "+", as
+		# gtk+3 does.
 		_found=$(PKG_PATH=$KPATH pkg_info -Q "$_stem" 2>/dev/null |
-		    sed 's/ (installed)$//' | grep -E "^$_stem-[0-9]")
+		    sed 's/ (installed)$//' | awk -v s="$_stem-" \
+		    'index($0, s) == 1 && substr($0, length(s) + 1, 1) ~ /[0-9]/')
 		if echo "$_found" | grep -qxF "$_n"; then
 			echo "same name, not updated: $_n" >>$S/upgrade-unchanged
 		elif [ -z "$_found" ]; then
@@ -144,13 +148,13 @@ packages_step() {
 	say "pkg_add ended with status $?; reading back"
 	if [ "$1" = official ]; then
 		_q=$(signers | sed -n 's/^quirks-[0-9][^ ]* //p')
-		[ "$_q" = "$3" ] || stop "$1-packages" "quirks is not of the target (signer $_q)"
+		[ "$_q" = "$3" ] || give_up "$1-packages" "quirks is not of the target (signer $_q)"
 		KPATH=installpath
 	fi
 	_left=$(left_behind "$2" "$3")
 	if [ -n "$_left" ]; then
 		echo "$_left"
-		stop "$1-packages" "packages are left behind"
+		give_up "$1-packages" "packages are left behind"
 	fi
 }
 
@@ -192,7 +196,7 @@ to=default
 _w=0
 until route -n get "$to" >/dev/null 2>&1; do
 	if [ $_w -ge $NETWAIT ]; then
-		stop network "no route to $to after $NETWAIT s"
+		give_up network "no route to $to after $NETWAIT s"
 	fi
 	sleep 1
 	_w=$((_w + 1))
@@ -215,7 +219,7 @@ while :; do
 	kulea-done)
 		say "U8: applying the defaults of the target series"
 		$APPLY update >$S/upgrade-apply 2>&1 ||
-		    { cat $S/upgrade-apply; stop configuration "kulea-apply failed"; }
+		    { cat $S/upgrade-apply; give_up configuration "kulea-apply failed"; }
 		cat $S/upgrade-apply
 		say "U8: sysmerge -b"
 		sysmerge -b >$S/upgrade-sysmerge 2>&1 ||
@@ -238,17 +242,20 @@ while :; do
 		echo "$_bad"
 		while read -r _line; do say "$_line"; done <$S/upgrade-unchanged
 		_unexplained=$(echo "$_bad" | while read -r _n _s; do
-			[ -z "$_n" ] || grep -q ": $_n\$" $S/upgrade-unchanged || echo "$_n"
+			[ -z "$_n" ] ||
+			    grep -qxF -e "same name, not updated: $_n" \
+			    -e "no version in the target: $_n" $S/upgrade-unchanged ||
+			    echo "$_n"
 		done)
 		pkg_check -n -x >$S/upgrade-check 2>&1
 		say "pkg_check -n ended with status $?"
 		cat $S/upgrade-check
 		if grep -Eq 'checksum for .* does not match|missing' $S/upgrade-check; then
-			stop check "the consistency check found a difference"
+			give_up check "the consistency check found a difference"
 		fi
 		if [ -n "$_unexplained" ]; then
 			echo "$_unexplained"
-			stop check "packages without the signer of the target that no list explains"
+			give_up check "packages without the signer of the target that no list explains"
 		fi
 		step=complete
 		set_state $step

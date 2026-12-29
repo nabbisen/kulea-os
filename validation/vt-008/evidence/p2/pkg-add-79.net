@@ -2,8 +2,8 @@
 14400	GET /pub/OpenBSD/7.9/packages-stable/amd64/quirks-7.194.tgz
 825830	GET /pub/OpenBSD/7.9/packages/amd64/
 280	GET /vt-008/series79/
-9701	GET /vt-008/series79/kulea-test-config-79.0.0.tgz
+9846	GET /vt-008/series79/kulea-test-config-79.0.0.tgz
 3862	GET /vt-008/series79/kulea-test-daemon-0.1.0.tgz
 119204	GET /pub/OpenBSD/7.9/packages/amd64/json-c-0.18.tgz
 3862	GET /vt-008/series79/kulea-test-daemon-0.1.0.tgz
-sum: 1027549 bytes in 8 connections
+sum: 1027694 bytes in 8 connections
