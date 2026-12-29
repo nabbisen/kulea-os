@@ -1,0 +1,12 @@
+--- conditions
+2026-12-29T02:33:30Z
+OpenBSD rig.my.domain 8.0 GENERIC.MP#84
+controlling terminal of the job: ??      
+/etc/installurl: http://10.0.2.100/pub/OpenBSD
+Filesystem  1K-blocks      Used     Avail Capacity  Mounted on
+/dev/sd0l     9347374        20   8879986     1%    /home
+files named: 1, verified: 1, failed: 0
+RIGFILE out 9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa job-status
+RIGFILE out a2e29ca6e0fcdfe588c3e68fa172703f9698ee7ed9c799771fc3b77b3732f87c run.tgz
+archive of the results written to /dev/rsd1c
+=== job end 0

@@ -20,6 +20,8 @@ ftp -V -o $W/files.txt "$B/files.txt" </dev/null || end_run 1
 : >"$O/verified.txt"
 : >"$O/signify.txt"
 : >"$O/failed.txt"
+: >"$O/depends.txt"
+: >"$O/pkg-info.txt"
 while read -r key path; do
 	dir=${path%/*}
 	name=${path##*/}
@@ -40,6 +42,12 @@ while read -r key path; do
 		ftp -V -o $d/$name "$B/$path" </dev/null
 		if (cd $d && signify -C -p $k -x SHA256.sig "$name") >>"$O/signify.txt" 2>&1 </dev/null; then
 			echo "verified $(sha256 -q $d/$name) $path" >>"$O/verified.txt"
+			# what a package asks for, from its packing list: the files
+			# that the list of row K-2 does not have yet
+			if [ "$key" = pkg ]; then
+				pkg_info -f $d/$name </dev/null 2>>"$O/pkg-info.txt" |
+				    sed -n "s|^@depend |$name |p" >>"$O/depends.txt"
+			fi
 		else
 			echo "$path" >>"$O/failed.txt"
 			status=1

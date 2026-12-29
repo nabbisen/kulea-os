@@ -2,6 +2,7 @@
 # VT-008, row K-2: the inputs of OpenBSD 7.9.
 #
 # usage: sh validation/vt-008/20-inputs.sh list
+#        sh validation/vt-008/20-inputs.sh add FILE.tgz...
 #        sh validation/vt-008/20-inputs.sh fetch
 #        sh validation/vt-008/20-inputs.sh accept RUNDIR
 #
@@ -9,7 +10,12 @@
 #         7.9 into the work area, and writes evidence/inputs-list.txt: what
 #         is to be retrieved, with the sizes that the mirror states. Nothing
 #         enters the local copy.
-#   fetch retrieves the files of that list into a staging directory of the
+#   add   appends to evidence/inputs-list-added.txt a package that only 7.9
+#         asks for (a dependency read from the packing list of a verified
+#         package, or a package that a guest asked for). The directory of
+#         updated packages is looked at first.
+#   fetch retrieves the files of both lists that the local copy does not have
+#         into a staging directory of the
 #         work area and offers them to the build guest for the verification
 #         (job-k2.sh). Nothing enters the local copy.
 #   accept moves into the local copy the files that the guest of the run
@@ -95,7 +101,36 @@ plain() {
 
 # listed: "PATH SIZE" for each file of the list.
 listed() {
-	awk -F '\t' 'NF == 3 && $3 ~ /^[0-9]+$/ { print $2, $3 }' "$EVID/inputs-list.txt"
+	cat "$EVID/inputs-list.txt" "$EVID/inputs-list-added.txt" 2>/dev/null |
+	    awk -F '\t' 'NF == 3 && $3 ~ /^[0-9]+$/ { print $2, $3 }'
+}
+
+cmd_add() {
+	out=$EVID/inputs-list-added.txt
+	[ -f "$out" ] || {
+		echo "VT-008, row K-2: packages added to the list after the retrieval of it,"
+		echo "because only OpenBSD 7.9 asks for them"
+		echo
+		printf 'kind\tpath below pub/OpenBSD\tsize in bytes\n'
+	} >"$out"
+	for name in "$@"; do
+		found=
+		for d in stable:packages-stable:"updated package" packages:packages:package; do
+			label=${d%%:*} rest=${d#*:}
+			grep -qF "SHA256 ($name) = " "$LISTS/$label.SHA256" || continue
+			size=$(awk -v n="$name" '$NF == n { print $5 }' "$LISTS/$label.index.txt")
+			[ -n "$size" ] || continue
+			found=7.9/${rest%:*}/amd64/$name
+			if listed | grep -q "^$found "; then
+				echo "listed already: $found"
+			else
+				printf '%s\t%s\t%s\n' "${rest#*:}" "$found" "$size" >>"$out"
+				echo "added: $found, $size bytes"
+			fi
+			break
+		done
+		[ -n "$found" ] || die "not in a signed list of the packages of 7.9: $name"
+	done
 }
 
 cmd_fetch() {
@@ -104,8 +139,14 @@ cmd_fetch() {
 	: >"$OFFER/files.txt"
 	listed | while read -r path size; do
 		plain "$path"
+		[ -f "$WORK/mirror/pub/OpenBSD/$path" ] && continue
 		f=$INCOMING/$path
 		mkdir -p "${f%/*}" "$OFFER/${path%/*}"
+		# the signed list of its directory goes with a file to the guest
+		list=${path%/*}/SHA256.sig
+		if [ ! -f "$OFFER/$list" ] && [ -f "$WORK/mirror/pub/OpenBSD/$list" ]; then
+			ln -f "$WORK/mirror/pub/OpenBSD/$list" "$OFFER/$list"
+		fi
 		if [ ! -f "$f" ]; then
 			echo "retrieving $path" >&2
 			fetch "$TOPURL/$path" "$f.part"
@@ -163,7 +204,8 @@ cmd_accept() {
 
 case ${1:-} in
 list) cmd_list ;;
+add) shift; [ $# -gt 0 ] || die "usage: 20-inputs.sh add FILE.tgz..."; cmd_add "$@" ;;
 fetch) cmd_fetch ;;
 accept) [ $# -eq 2 ] || die "usage: 20-inputs.sh accept RUNDIR"; cmd_accept "$2" ;;
-*) die "usage: 20-inputs.sh list | fetch | accept RUNDIR" ;;
+*) die "usage: 20-inputs.sh list | add FILE.tgz... | fetch | accept RUNDIR" ;;
 esac

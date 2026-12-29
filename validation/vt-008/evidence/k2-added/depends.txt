@@ -1,0 +1,7 @@
+yt-dlp-2026.08.19.tgz audio/py-mutagen:py3-mutagen-*:py3-mutagen-1.47.0p2
+yt-dlp-2026.08.19.tgz devel/py-certifi:py3-certifi-*:py3-certifi-2026.1.4
+yt-dlp-2026.08.19.tgz graphics/ffmpeg:ffmpeg-*:ffmpeg-8.0.3v1
+yt-dlp-2026.08.19.tgz lang/python/3,-main:python->=3.13,<3.14:python-3.13.16
+yt-dlp-2026.08.19.tgz security/py-cryptodomex:py3-cryptodomex-*:py3-cryptodomex-3.23.0
+yt-dlp-2026.08.19.tgz www/py-requests:py3-requests-*:py3-requests-2.33.1
+yt-dlp-2026.08.19.tgz www/py-yt-dlp-ejs:py3-yt_dlp_ejs->=0.8.0:py3-yt_dlp_ejs-0.8.0

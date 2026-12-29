@@ -1,0 +1,16 @@
+VT-008, row K-2: packages added to the list after the retrieval of it,
+because only OpenBSD 7.9 asks for them
+
+kind	path below pub/OpenBSD	size in bytes
+updated package	7.9/packages-stable/amd64/yt-dlp-2026.08.19.tgz	9922019
+package	7.9/packages/amd64/py3-certifi-2026.1.4.tgz	6777
+package	7.9/packages/amd64/py3-cryptodomex-3.23.0.tgz	2752723
+package	7.9/packages/amd64/py3-mutagen-1.47.0p2.tgz	655620
+package	7.9/packages/amd64/py3-requests-2.33.1.tgz	200651
+package	7.9/packages/amd64/py3-yt_dlp_ejs-0.8.0.tgz	55625
+package	7.9/packages/amd64/py3-brotli-1.2.0.tgz	431757
+package	7.9/packages/amd64/py3-charset-normalizer-3.4.7.tgz	320473
+package	7.9/packages/amd64/py3-idna-3.11.tgz	233976
+package	7.9/packages/amd64/py3-urllib3-1.26.20p0.tgz	411591
+package	7.9/packages/amd64/deno-2.6.6.tgz	59308623
+package	7.9/packages/amd64/libudev-openbsd-20230921p0.tgz	23085

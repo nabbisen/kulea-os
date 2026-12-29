@@ -1,0 +1,3 @@
+$ (cd 7.9/packages-stable/amd64 && signify -C -p /etc/signify/openbsd-79-pkg.pub -x SHA256.sig yt-dlp-2026.08.19.tgz)
+Signature Verified
+yt-dlp-2026.08.19.tgz: OK

@@ -1,0 +1,15 @@
+$ (cd 7.9/packages/amd64 && signify -C -p /etc/signify/openbsd-79-pkg.pub -x SHA256.sig py3-certifi-2026.1.4.tgz)
+Signature Verified
+py3-certifi-2026.1.4.tgz: OK
+$ (cd 7.9/packages/amd64 && signify -C -p /etc/signify/openbsd-79-pkg.pub -x SHA256.sig py3-cryptodomex-3.23.0.tgz)
+Signature Verified
+py3-cryptodomex-3.23.0.tgz: OK
+$ (cd 7.9/packages/amd64 && signify -C -p /etc/signify/openbsd-79-pkg.pub -x SHA256.sig py3-mutagen-1.47.0p2.tgz)
+Signature Verified
+py3-mutagen-1.47.0p2.tgz: OK
+$ (cd 7.9/packages/amd64 && signify -C -p /etc/signify/openbsd-79-pkg.pub -x SHA256.sig py3-requests-2.33.1.tgz)
+Signature Verified
+py3-requests-2.33.1.tgz: OK
+$ (cd 7.9/packages/amd64 && signify -C -p /etc/signify/openbsd-79-pkg.pub -x SHA256.sig py3-yt_dlp_ejs-0.8.0.tgz)
+Signature Verified
+py3-yt_dlp_ejs-0.8.0.tgz: OK

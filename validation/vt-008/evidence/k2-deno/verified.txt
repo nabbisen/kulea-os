@@ -1,0 +1,5 @@
+verified 58fa8d5a7e901d4432ae1f6494e392e8b42bb71412f7608dcb5babb6808a590c 7.9/packages/amd64/py3-brotli-1.2.0.tgz
+verified 0720a6d09794b3c5bbd0b7877bacd1263c52c75a7c1e97fbf164e91841419ba6 7.9/packages/amd64/py3-charset-normalizer-3.4.7.tgz
+verified ae29c67c481f0cba6a1b429d7f99ac34b8030e5ded1c0ca42ffed45a2cb6c7c6 7.9/packages/amd64/py3-idna-3.11.tgz
+verified 639fa4a24318f9302562805860da555ebb715806c552d5a95639d2c513f203e9 7.9/packages/amd64/py3-urllib3-1.26.20p0.tgz
+verified d1a107f4bd9ee55705a69992e3ba25d77965583d3cbae057b5061edf03cc0f8a 7.9/packages/amd64/deno-2.6.6.tgz

@@ -1,0 +1,997 @@
+$ (cd 7.9 && signify -C -p /etc/signify/openbsd-79-base.pub -x SHA256.sig ports.tar.gz)
+Signature Verified
+ports.tar.gz: OK
+$ signify -V -e -p /etc/signify/openbsd-79-base.pub -x 7.9/SHA256.sig
+Signature Verified
+$ (cd 7.9/amd64 && signify -C -p /etc/signify/openbsd-79-base.pub -x SHA256.sig BUILDINFO)
+Signature Verified
+BUILDINFO: OK
+$ (cd 7.9/amd64 && signify -C -p /etc/signify/openbsd-79-base.pub -x SHA256.sig base79.tgz)
+Signature Verified
+base79.tgz: OK
+$ (cd 7.9/amd64 && signify -C -p /etc/signify/openbsd-79-base.pub -x SHA256.sig bsd)
+Signature Verified
+bsd: OK
+$ (cd 7.9/amd64 && signify -C -p /etc/signify/openbsd-79-base.pub -x SHA256.sig bsd.mp)
+Signature Verified
+bsd.mp: OK
+$ (cd 7.9/amd64 && signify -C -p /etc/signify/openbsd-79-base.pub -x SHA256.sig bsd.rd)
+Signature Verified
+bsd.rd: OK
+$ (cd 7.9/amd64 && signify -C -p /etc/signify/openbsd-79-base.pub -x SHA256.sig comp79.tgz)
+Signature Verified
+comp79.tgz: OK
+$ (cd 7.9/amd64 && signify -C -p /etc/signify/openbsd-79-base.pub -x SHA256.sig game79.tgz)
+Signature Verified
+game79.tgz: OK
+$ (cd 7.9/amd64 && signify -C -p /etc/signify/openbsd-79-base.pub -x SHA256.sig install79.img)
+Signature Verified
+install79.img: OK
+$ (cd 7.9/amd64 && signify -C -p /etc/signify/openbsd-79-base.pub -x SHA256.sig man79.tgz)
+Signature Verified
+man79.tgz: OK
+$ (cd 7.9/amd64 && signify -C -p /etc/signify/openbsd-79-base.pub -x SHA256.sig xbase79.tgz)
+Signature Verified
+xbase79.tgz: OK
+$ (cd 7.9/amd64 && signify -C -p /etc/signify/openbsd-79-base.pub -x SHA256.sig xfont79.tgz)
+Signature Verified
+xfont79.tgz: OK
+$ (cd 7.9/amd64 && signify -C -p /etc/signify/openbsd-79-base.pub -x SHA256.sig xserv79.tgz)
+Signature Verified
+xserv79.tgz: OK
+$ (cd 7.9/amd64 && signify -C -p /etc/signify/openbsd-79-base.pub -x SHA256.sig xshare79.tgz)
+Signature Verified
+xshare79.tgz: OK
+$ signify -V -e -p /etc/signify/openbsd-79-base.pub -x 7.9/amd64/SHA256.sig
+Signature Verified
+$ (cd syspatch/7.9/amd64 && signify -C -p /etc/signify/openbsd-79-syspatch.pub -x SHA256.sig syspatch79-001_xserver.tgz)
+Signature Verified
+syspatch79-001_xserver.tgz: OK
+$ (cd syspatch/7.9/amd64 && signify -C -p /etc/signify/openbsd-79-syspatch.pub -x SHA256.sig syspatch79-002_smtpd.tgz)
+Signature Verified
+syspatch79-002_smtpd.tgz: OK
+$ (cd syspatch/7.9/amd64 && signify -C -p /etc/signify/openbsd-79-syspatch.pub -x SHA256.sig syspatch79-003_vmd.tgz)
+Signature Verified
+syspatch79-003_vmd.tgz: OK
+$ (cd syspatch/7.9/amd64 && signify -C -p /etc/signify/openbsd-79-syspatch.pub -x SHA256.sig syspatch79-004_elf.tgz)
+Signature Verified
+syspatch79-004_elf.tgz: OK
+$ (cd syspatch/7.9/amd64 && signify -C -p /etc/signify/openbsd-79-syspatch.pub -x SHA256.sig syspatch79-005_sysv.tgz)
+Signature Verified
+syspatch79-005_sysv.tgz: OK
+$ (cd syspatch/7.9/amd64 && signify -C -p /etc/signify/openbsd-79-syspatch.pub -x SHA256.sig syspatch79-006_nfs.tgz)
+Signature Verified
+syspatch79-006_nfs.tgz: OK
+$ (cd syspatch/7.9/amd64 && signify -C -p /etc/signify/openbsd-79-syspatch.pub -x SHA256.sig syspatch79-007_ipsec.tgz)
+Signature Verified
+syspatch79-007_ipsec.tgz: OK
+$ (cd syspatch/7.9/amd64 && signify -C -p /etc/signify/openbsd-79-syspatch.pub -x SHA256.sig syspatch79-008_npppd.tgz)
+Signature Verified
+syspatch79-008_npppd.tgz: OK
+$ (cd syspatch/7.9/amd64 && signify -C -p /etc/signify/openbsd-79-syspatch.pub -x SHA256.sig syspatch79-009_iked.tgz)
+Signature Verified
+syspatch79-009_iked.tgz: OK
+$ (cd syspatch/7.9/amd64 && signify -C -p /etc/signify/openbsd-79-syspatch.pub -x SHA256.sig syspatch79-010_ifioctl.tgz)
+Signature Verified
+syspatch79-010_ifioctl.tgz: OK
+$ (cd syspatch/7.9/amd64 && signify -C -p /etc/signify/openbsd-79-syspatch.pub -x SHA256.sig syspatch79-011_nipledge.tgz)
+Signature Verified
+syspatch79-011_nipledge.tgz: OK
+$ (cd syspatch/7.9/amd64 && signify -C -p /etc/signify/openbsd-79-syspatch.pub -x SHA256.sig syspatch79-012_kernproc.tgz)
+Signature Verified
+syspatch79-012_kernproc.tgz: OK
+$ (cd syspatch/7.9/amd64 && signify -C -p /etc/signify/openbsd-79-syspatch.pub -x SHA256.sig syspatch79-013_ttyioctl.tgz)
+Signature Verified
+syspatch79-013_ttyioctl.tgz: OK
+$ (cd syspatch/7.9/amd64 && signify -C -p /etc/signify/openbsd-79-syspatch.pub -x SHA256.sig syspatch79-014_expat.tgz)
+Signature Verified
+syspatch79-014_expat.tgz: OK
+$ (cd syspatch/7.9/amd64 && signify -C -p /etc/signify/openbsd-79-syspatch.pub -x SHA256.sig syspatch79-015_smtpd.tgz)
+Signature Verified
+syspatch79-015_smtpd.tgz: OK
+$ (cd syspatch/7.9/amd64 && signify -C -p /etc/signify/openbsd-79-syspatch.pub -x SHA256.sig syspatch79-016_nfs.tgz)
+Signature Verified
+syspatch79-016_nfs.tgz: OK
+$ (cd syspatch/7.9/amd64 && signify -C -p /etc/signify/openbsd-79-syspatch.pub -x SHA256.sig syspatch79-017_wscons.tgz)
+Signature Verified
+syspatch79-017_wscons.tgz: OK
+$ (cd syspatch/7.9/amd64 && signify -C -p /etc/signify/openbsd-79-syspatch.pub -x SHA256.sig syspatch79-018_shmat.tgz)
+Signature Verified
+syspatch79-018_shmat.tgz: OK
+$ (cd syspatch/7.9/amd64 && signify -C -p /etc/signify/openbsd-79-syspatch.pub -x SHA256.sig syspatch79-019_expat.tgz)
+Signature Verified
+syspatch79-019_expat.tgz: OK
+$ (cd syspatch/7.9/amd64 && signify -C -p /etc/signify/openbsd-79-syspatch.pub -x SHA256.sig syspatch79-020_xserver.tgz)
+Signature Verified
+syspatch79-020_xserver.tgz: OK
+$ (cd syspatch/7.9/amd64 && signify -C -p /etc/signify/openbsd-79-syspatch.pub -x SHA256.sig syspatch79-021_ldapd.tgz)
+Signature Verified
+syspatch79-021_ldapd.tgz: OK
+$ (cd syspatch/7.9/amd64 && signify -C -p /etc/signify/openbsd-79-syspatch.pub -x SHA256.sig syspatch79-022_nsd.tgz)
+Signature Verified
+syspatch79-022_nsd.tgz: OK
+$ (cd syspatch/7.9/amd64 && signify -C -p /etc/signify/openbsd-79-syspatch.pub -x SHA256.sig syspatch79-023_unbound.tgz)
+Signature Verified
+syspatch79-023_unbound.tgz: OK
+$ (cd syspatch/7.9/amd64 && signify -C -p /etc/signify/openbsd-79-syspatch.pub -x SHA256.sig syspatch79-024_libressl.tgz)
+Signature Verified
+syspatch79-024_libressl.tgz: OK
+$ (cd syspatch/7.9/amd64 && signify -C -p /etc/signify/openbsd-79-syspatch.pub -x SHA256.sig syspatch79-025_procargs.tgz)
+Signature Verified
+syspatch79-025_procargs.tgz: OK
+$ (cd syspatch/7.9/amd64 && signify -C -p /etc/signify/openbsd-79-syspatch.pub -x SHA256.sig syspatch79-026_sysvipc.tgz)
+Signature Verified
+syspatch79-026_sysvipc.tgz: OK
+$ (cd syspatch/7.9/amd64 && signify -C -p /etc/signify/openbsd-79-syspatch.pub -x SHA256.sig syspatch79-027_iked.tgz)
+Signature Verified
+syspatch79-027_iked.tgz: OK
+$ (cd syspatch/7.9/amd64 && signify -C -p /etc/signify/openbsd-79-syspatch.pub -x SHA256.sig syspatch79-028_wgbind.tgz)
+Signature Verified
+syspatch79-028_wgbind.tgz: OK
+$ (cd syspatch/7.9/amd64 && signify -C -p /etc/signify/openbsd-79-syspatch.pub -x SHA256.sig syspatch79-029_sysvsem.tgz)
+Signature Verified
+syspatch79-029_sysvsem.tgz: OK
+$ (cd syspatch/7.9/amd64 && signify -C -p /etc/signify/openbsd-79-syspatch.pub -x SHA256.sig syspatch79-030_uidrange.tgz)
+Signature Verified
+syspatch79-030_uidrange.tgz: OK
+$ (cd syspatch/7.9/amd64 && signify -C -p /etc/signify/openbsd-79-syspatch.pub -x SHA256.sig syspatch79-031_isakmpd.tgz)
+Signature Verified
+syspatch79-031_isakmpd.tgz: OK
+$ (cd syspatch/7.9/amd64 && signify -C -p /etc/signify/openbsd-79-syspatch.pub -x SHA256.sig syspatch79-032_xserver.tgz)
+Signature Verified
+syspatch79-032_xserver.tgz: OK
+$ (cd syspatch/7.9/amd64 && signify -C -p /etc/signify/openbsd-79-syspatch.pub -x SHA256.sig syspatch79-033_expat.tgz)
+Signature Verified
+syspatch79-033_expat.tgz: OK
+$ (cd syspatch/7.9/amd64 && signify -C -p /etc/signify/openbsd-79-syspatch.pub -x SHA256.sig syspatch79-034_wsdisplay.tgz)
+Signature Verified
+syspatch79-034_wsdisplay.tgz: OK
+$ (cd syspatch/7.9/amd64 && signify -C -p /etc/signify/openbsd-79-syspatch.pub -x SHA256.sig syspatch79-035_ppp.tgz)
+Signature Verified
+syspatch79-035_ppp.tgz: OK
+$ (cd syspatch/7.9/amd64 && signify -C -p /etc/signify/openbsd-79-syspatch.pub -x SHA256.sig syspatch79-036_isakmpd.tgz)
+Signature Verified
+syspatch79-036_isakmpd.tgz: OK
+$ (cd syspatch/7.9/amd64 && signify -C -p /etc/signify/openbsd-79-syspatch.pub -x SHA256.sig syspatch79-037_nsd.tgz)
+Signature Verified
+syspatch79-037_nsd.tgz: OK
+$ (cd syspatch/7.9/amd64 && signify -C -p /etc/signify/openbsd-79-syspatch.pub -x SHA256.sig syspatch79-038_aesgmac.tgz)
+Signature Verified
+syspatch79-038_aesgmac.tgz: OK
+$ (cd syspatch/7.9/amd64 && signify -C -p /etc/signify/openbsd-79-syspatch.pub -x SHA256.sig syspatch79-039_video.tgz)
+Signature Verified
+syspatch79-039_video.tgz: OK
+$ (cd syspatch/7.9/amd64 && signify -C -p /etc/signify/openbsd-79-syspatch.pub -x SHA256.sig syspatch79-040_dbupdate.tgz)
+Signature Verified
+syspatch79-040_dbupdate.tgz: OK
+$ (cd syspatch/7.9/amd64 && signify -C -p /etc/signify/openbsd-79-syspatch.pub -x SHA256.sig syspatch79-041_isakmpd.tgz)
+Signature Verified
+syspatch79-041_isakmpd.tgz: OK
+$ (cd syspatch/7.9/amd64 && signify -C -p /etc/signify/openbsd-79-syspatch.pub -x SHA256.sig syspatch79-042_xlibs.tgz)
+Signature Verified
+syspatch79-042_xlibs.tgz: OK
+$ (cd syspatch/7.9/amd64 && signify -C -p /etc/signify/openbsd-79-syspatch.pub -x SHA256.sig syspatch79-043_pffq.tgz)
+Signature Verified
+syspatch79-043_pffq.tgz: OK
+$ (cd syspatch/7.9/amd64 && signify -C -p /etc/signify/openbsd-79-syspatch.pub -x SHA256.sig syspatch79-044_unveil.tgz)
+Signature Verified
+syspatch79-044_unveil.tgz: OK
+$ (cd syspatch/7.9/amd64 && signify -C -p /etc/signify/openbsd-79-syspatch.pub -x SHA256.sig syspatch79-045_xserver.tgz)
+Signature Verified
+syspatch79-045_xserver.tgz: OK
+$ (cd syspatch/7.9/amd64 && signify -C -p /etc/signify/openbsd-79-syspatch.pub -x SHA256.sig syspatch79-046_zlib.tgz)
+Signature Verified
+syspatch79-046_zlib.tgz: OK
+$ (cd syspatch/7.9/amd64 && signify -C -p /etc/signify/openbsd-79-syspatch.pub -x SHA256.sig syspatch79-047_syszlib.tgz)
+Signature Verified
+syspatch79-047_syszlib.tgz: OK
+$ (cd syspatch/7.9/amd64 && signify -C -p /etc/signify/openbsd-79-syspatch.pub -x SHA256.sig syspatch79-048_libressl.tgz)
+Signature Verified
+syspatch79-048_libressl.tgz: OK
+$ (cd syspatch/7.9/amd64 && signify -C -p /etc/signify/openbsd-79-syspatch.pub -x SHA256.sig syspatch79-049_kbind.tgz)
+Signature Verified
+syspatch79-049_kbind.tgz: OK
+$ (cd syspatch/7.9/amd64 && signify -C -p /etc/signify/openbsd-79-syspatch.pub -x SHA256.sig syspatch79-050_libcasr.tgz)
+Signature Verified
+syspatch79-050_libcasr.tgz: OK
+$ (cd syspatch/7.9/amd64 && signify -C -p /etc/signify/openbsd-79-syspatch.pub -x SHA256.sig syspatch79-051_tcpsack.tgz)
+Signature Verified
+syspatch79-051_tcpsack.tgz: OK
+$ (cd syspatch/7.9/amd64 && signify -C -p /etc/signify/openbsd-79-syspatch.pub -x SHA256.sig syspatch79-052_tcpsyn.tgz)
+Signature Verified
+syspatch79-052_tcpsyn.tgz: OK
+$ (cd syspatch/7.9/amd64 && signify -C -p /etc/signify/openbsd-79-syspatch.pub -x SHA256.sig syspatch79-053_nd6dad.tgz)
+Signature Verified
+syspatch79-053_nd6dad.tgz: OK
+$ (cd syspatch/7.9/amd64 && signify -C -p /etc/signify/openbsd-79-syspatch.pub -x SHA256.sig syspatch79-054_wscons.tgz)
+Signature Verified
+syspatch79-054_wscons.tgz: OK
+$ (cd syspatch/7.9/amd64 && signify -C -p /etc/signify/openbsd-79-syspatch.pub -x SHA256.sig syspatch79-055_xfontlibs.tgz)
+Signature Verified
+syspatch79-055_xfontlibs.tgz: OK
+$ (cd syspatch/7.9/amd64 && signify -C -p /etc/signify/openbsd-79-syspatch.pub -x SHA256.sig syspatch79-056_pty.tgz)
+Signature Verified
+syspatch79-056_pty.tgz: OK
+$ (cd syspatch/7.9/amd64 && signify -C -p /etc/signify/openbsd-79-syspatch.pub -x SHA256.sig syspatch79-057_kqueue.tgz)
+Signature Verified
+syspatch79-057_kqueue.tgz: OK
+$ (cd syspatch/7.9/amd64 && signify -C -p /etc/signify/openbsd-79-syspatch.pub -x SHA256.sig syspatch79-058_vnode.tgz)
+Signature Verified
+syspatch79-058_vnode.tgz: OK
+$ (cd syspatch/7.9/amd64 && signify -C -p /etc/signify/openbsd-79-syspatch.pub -x SHA256.sig syspatch79-059_mxcsr.tgz)
+Signature Verified
+syspatch79-059_mxcsr.tgz: OK
+$ (cd syspatch/7.9/amd64 && signify -C -p /etc/signify/openbsd-79-syspatch.pub -x SHA256.sig syspatch79-060_wsdelete.tgz)
+Signature Verified
+syspatch79-060_wsdelete.tgz: OK
+$ (cd syspatch/7.9/amd64 && signify -C -p /etc/signify/openbsd-79-syspatch.pub -x SHA256.sig syspatch79-061_sppp.tgz)
+Signature Verified
+syspatch79-061_sppp.tgz: OK
+$ (cd syspatch/7.9/amd64 && signify -C -p /etc/signify/openbsd-79-syspatch.pub -x SHA256.sig syspatch79-062_tcpqlen.tgz)
+Signature Verified
+syspatch79-062_tcpqlen.tgz: OK
+$ (cd syspatch/7.9/amd64 && signify -C -p /etc/signify/openbsd-79-syspatch.pub -x SHA256.sig syspatch79-063_tcpfinwait.tgz)
+Signature Verified
+syspatch79-063_tcpfinwait.tgz: OK
+$ (cd syspatch/7.9/amd64 && signify -C -p /etc/signify/openbsd-79-syspatch.pub -x SHA256.sig syspatch79-064_uvmiomin.tgz)
+Signature Verified
+syspatch79-064_uvmiomin.tgz: OK
+$ (cd syspatch/7.9/amd64 && signify -C -p /etc/signify/openbsd-79-syspatch.pub -x SHA256.sig syspatch79-065_pfkeyunref.tgz)
+Signature Verified
+syspatch79-065_pfkeyunref.tgz: OK
+$ (cd syspatch/7.9/amd64 && signify -C -p /etc/signify/openbsd-79-syspatch.pub -x SHA256.sig syspatch79-066_sysvmin.tgz)
+Signature Verified
+syspatch79-066_sysvmin.tgz: OK
+$ (cd syspatch/7.9/amd64 && signify -C -p /etc/signify/openbsd-79-syspatch.pub -x SHA256.sig syspatch79-067_tcpfinkeep.tgz)
+Signature Verified
+syspatch79-067_tcpfinkeep.tgz: OK
+$ (cd syspatch/7.9/amd64 && signify -C -p /etc/signify/openbsd-79-syspatch.pub -x SHA256.sig syspatch79-068_pfscrub.tgz)
+Signature Verified
+syspatch79-068_pfscrub.tgz: OK
+$ (cd syspatch/7.9/amd64 && signify -C -p /etc/signify/openbsd-79-syspatch.pub -x SHA256.sig syspatch79-069_pfafto.tgz)
+Signature Verified
+syspatch79-069_pfafto.tgz: OK
+$ (cd syspatch/7.9/amd64 && signify -C -p /etc/signify/openbsd-79-syspatch.pub -x SHA256.sig syspatch79-070_expat.tgz)
+Signature Verified
+syspatch79-070_expat.tgz: OK
+$ (cd syspatch/7.9/amd64 && signify -C -p /etc/signify/openbsd-79-syspatch.pub -x SHA256.sig syspatch79-071_syslogd.tgz)
+Signature Verified
+syspatch79-071_syslogd.tgz: OK
+$ (cd syspatch/7.9/amd64 && signify -C -p /etc/signify/openbsd-79-syspatch.pub -x SHA256.sig syspatch79-072_libcauth.tgz)
+Signature Verified
+syspatch79-072_libcauth.tgz: OK
+$ (cd syspatch/7.9/amd64 && signify -C -p /etc/signify/openbsd-79-syspatch.pub -x SHA256.sig syspatch79-073_ldapdauth.tgz)
+Signature Verified
+syspatch79-073_ldapdauth.tgz: OK
+$ (cd syspatch/7.9/amd64 && signify -C -p /etc/signify/openbsd-79-syspatch.pub -x SHA256.sig syspatch79-074_smtpddns.tgz)
+Signature Verified
+syspatch79-074_smtpddns.tgz: OK
+$ (cd syspatch/7.9/amd64 && signify -C -p /etc/signify/openbsd-79-syspatch.pub -x SHA256.sig syspatch79-075_grepipex.tgz)
+Signature Verified
+syspatch79-075_grepipex.tgz: OK
+$ (cd syspatch/7.9/amd64 && signify -C -p /etc/signify/openbsd-79-syspatch.pub -x SHA256.sig syspatch79-076_pfrst.tgz)
+Signature Verified
+syspatch79-076_pfrst.tgz: OK
+$ (cd syspatch/7.9/amd64 && signify -C -p /etc/signify/openbsd-79-syspatch.pub -x SHA256.sig syspatch79-077_unbound1263.tgz)
+Signature Verified
+syspatch79-077_unbound1263.tgz: OK
+$ signify -V -e -p /etc/signify/openbsd-79-syspatch.pub -x syspatch/7.9/amd64/SHA256.sig
+Signature Verified
+$ (cd 7.9/packages/amd64 && signify -C -p /etc/signify/openbsd-79-pkg.pub -x SHA256.sig abseil-cpp-20260107.1.tgz)
+Signature Verified
+abseil-cpp-20260107.1.tgz: OK
+$ (cd 7.9/packages/amd64 && signify -C -p /etc/signify/openbsd-79-pkg.pub -x SHA256.sig adwaita-icon-theme-49.0.tgz)
+Signature Verified
+adwaita-icon-theme-49.0.tgz: OK
+$ (cd 7.9/packages/amd64 && signify -C -p /etc/signify/openbsd-79-pkg.pub -x SHA256.sig adwaita-icon-theme-legacy-46.2p0.tgz)
+Signature Verified
+adwaita-icon-theme-legacy-46.2p0.tgz: OK
+$ (cd 7.9/packages/amd64 && signify -C -p /etc/signify/openbsd-79-pkg.pub -x SHA256.sig aom-3.13.3.tgz)
+Signature Verified
+aom-3.13.3.tgz: OK
+$ (cd 7.9/packages/amd64 && signify -C -p /etc/signify/openbsd-79-pkg.pub -x SHA256.sig aspell-0.60.8.2.tgz)
+Signature Verified
+aspell-0.60.8.2.tgz: OK
+$ (cd 7.9/packages/amd64 && signify -C -p /etc/signify/openbsd-79-pkg.pub -x SHA256.sig at-spi2-core-2.58.5.tgz)
+Signature Verified
+at-spi2-core-2.58.5.tgz: OK
+$ (cd 7.9/packages/amd64 && signify -C -p /etc/signify/openbsd-79-pkg.pub -x SHA256.sig avahi-glib-0.9rc4.tgz)
+Signature Verified
+avahi-glib-0.9rc4.tgz: OK
+$ (cd 7.9/packages/amd64 && signify -C -p /etc/signify/openbsd-79-pkg.pub -x SHA256.sig avahi-libs-0.9rc4.tgz)
+Signature Verified
+avahi-libs-0.9rc4.tgz: OK
+$ (cd 7.9/packages/amd64 && signify -C -p /etc/signify/openbsd-79-pkg.pub -x SHA256.sig boost-1.89.0p1v0.tgz)
+Signature Verified
+boost-1.89.0p1v0.tgz: OK
+$ (cd 7.9/packages/amd64 && signify -C -p /etc/signify/openbsd-79-pkg.pub -x SHA256.sig brotli-1.2.0.tgz)
+Signature Verified
+brotli-1.2.0.tgz: OK
+$ (cd 7.9/packages/amd64 && signify -C -p /etc/signify/openbsd-79-pkg.pub -x SHA256.sig bzip2-1.0.8p0.tgz)
+Signature Verified
+bzip2-1.0.8p0.tgz: OK
+$ (cd 7.9/packages/amd64 && signify -C -p /etc/signify/openbsd-79-pkg.pub -x SHA256.sig cairo-1.18.4.tgz)
+Signature Verified
+cairo-1.18.4.tgz: OK
+$ (cd 7.9/packages/amd64 && signify -C -p /etc/signify/openbsd-79-pkg.pub -x SHA256.sig cdparanoia-3.a9.8p5.tgz)
+Signature Verified
+cdparanoia-3.a9.8p5.tgz: OK
+$ (cd 7.9/packages/amd64 && signify -C -p /etc/signify/openbsd-79-pkg.pub -x SHA256.sig consolekit2-1.2.6p6.tgz)
+Signature Verified
+consolekit2-1.2.6p6.tgz: OK
+$ (cd 7.9/packages/amd64 && signify -C -p /etc/signify/openbsd-79-pkg.pub -x SHA256.sig dav1d-1.5.3.tgz)
+Signature Verified
+dav1d-1.5.3.tgz: OK
+$ (cd 7.9/packages/amd64 && signify -C -p /etc/signify/openbsd-79-pkg.pub -x SHA256.sig dbus-1.16.2p1v0.tgz)
+Signature Verified
+dbus-1.16.2p1v0.tgz: OK
+$ (cd 7.9/packages/amd64 && signify -C -p /etc/signify/openbsd-79-pkg.pub -x SHA256.sig dbus-daemon-launch-helper-1.16.2.tgz)
+Signature Verified
+dbus-daemon-launch-helper-1.16.2.tgz: OK
+$ (cd 7.9/packages/amd64 && signify -C -p /etc/signify/openbsd-79-pkg.pub -x SHA256.sig dbus-glib-0.114v0.tgz)
+Signature Verified
+dbus-glib-0.114v0.tgz: OK
+$ (cd 7.9/packages/amd64 && signify -C -p /etc/signify/openbsd-79-pkg.pub -x SHA256.sig dconf-0.40.0p2.tgz)
+Signature Verified
+dconf-0.40.0p2.tgz: OK
+$ (cd 7.9/packages/amd64 && signify -C -p /etc/signify/openbsd-79-pkg.pub -x SHA256.sig desktop-file-utils-0.28p0.tgz)
+Signature Verified
+desktop-file-utils-0.28p0.tgz: OK
+$ (cd 7.9/packages/amd64 && signify -C -p /etc/signify/openbsd-79-pkg.pub -x SHA256.sig double-conversion-3.3.0.tgz)
+Signature Verified
+double-conversion-3.3.0.tgz: OK
+$ (cd 7.9/packages/amd64 && signify -C -p /etc/signify/openbsd-79-pkg.pub -x SHA256.sig duktape-2.7.0p1.tgz)
+Signature Verified
+duktape-2.7.0p1.tgz: OK
+$ (cd 7.9/packages/amd64 && signify -C -p /etc/signify/openbsd-79-pkg.pub -x SHA256.sig epoll-shim-0.0.20240608.tgz)
+Signature Verified
+epoll-shim-0.0.20240608.tgz: OK
+$ (cd 7.9/packages/amd64 && signify -C -p /etc/signify/openbsd-79-pkg.pub -x SHA256.sig exo-4.20.0p0.tgz)
+Signature Verified
+exo-4.20.0p0.tgz: OK
+$ (cd 7.9/packages/amd64 && signify -C -p /etc/signify/openbsd-79-pkg.pub -x SHA256.sig ffmpegthumbnailer-2.2.2p0.tgz)
+Signature Verified
+ffmpegthumbnailer-2.2.2p0.tgz: OK
+$ (cd 7.9/packages/amd64 && signify -C -p /etc/signify/openbsd-79-pkg.pub -x SHA256.sig flac-1.5.0.tgz)
+Signature Verified
+flac-1.5.0.tgz: OK
+$ (cd 7.9/packages/amd64 && signify -C -p /etc/signify/openbsd-79-pkg.pub -x SHA256.sig fribidi-1.0.16p0.tgz)
+Signature Verified
+fribidi-1.0.16p0.tgz: OK
+$ (cd 7.9/packages/amd64 && signify -C -p /etc/signify/openbsd-79-pkg.pub -x SHA256.sig garcon-4.20.0p0.tgz)
+Signature Verified
+garcon-4.20.0p0.tgz: OK
+$ (cd 7.9/packages/amd64 && signify -C -p /etc/signify/openbsd-79-pkg.pub -x SHA256.sig gcr4-4.4.0.1.tgz)
+Signature Verified
+gcr4-4.4.0.1.tgz: OK
+$ (cd 7.9/packages/amd64 && signify -C -p /etc/signify/openbsd-79-pkg.pub -x SHA256.sig gdk-pixbuf-2.44.6.tgz)
+Signature Verified
+gdk-pixbuf-2.44.6.tgz: OK
+$ (cd 7.9/packages/amd64 && signify -C -p /etc/signify/openbsd-79-pkg.pub -x SHA256.sig gettext-runtime-1.0.tgz)
+Signature Verified
+gettext-runtime-1.0.tgz: OK
+$ (cd 7.9/packages/amd64 && signify -C -p /etc/signify/openbsd-79-pkg.pub -x SHA256.sig giflib-5.2.2p0.tgz)
+Signature Verified
+giflib-5.2.2p0.tgz: OK
+$ (cd 7.9/packages/amd64 && signify -C -p /etc/signify/openbsd-79-pkg.pub -x SHA256.sig glew-2.3.1.tgz)
+Signature Verified
+glew-2.3.1.tgz: OK
+$ (cd 7.9/packages/amd64 && signify -C -p /etc/signify/openbsd-79-pkg.pub -x SHA256.sig glfw-3.4p2.tgz)
+Signature Verified
+glfw-3.4p2.tgz: OK
+$ (cd 7.9/packages/amd64 && signify -C -p /etc/signify/openbsd-79-pkg.pub -x SHA256.sig glib2-2.86.5.tgz)
+Signature Verified
+glib2-2.86.5.tgz: OK
+$ (cd 7.9/packages/amd64 && signify -C -p /etc/signify/openbsd-79-pkg.pub -x SHA256.sig glib2-networking-2.80.1p0.tgz)
+Signature Verified
+glib2-networking-2.80.1p0.tgz: OK
+$ (cd 7.9/packages/amd64 && signify -C -p /etc/signify/openbsd-79-pkg.pub -x SHA256.sig glslang-16.2.0.tgz)
+Signature Verified
+glslang-16.2.0.tgz: OK
+$ (cd 7.9/packages/amd64 && signify -C -p /etc/signify/openbsd-79-pkg.pub -x SHA256.sig gmp-6.3.0p0.tgz)
+Signature Verified
+gmp-6.3.0p0.tgz: OK
+$ (cd 7.9/packages/amd64 && signify -C -p /etc/signify/openbsd-79-pkg.pub -x SHA256.sig gnupg-2.5.18.tgz)
+Signature Verified
+gnupg-2.5.18.tgz: OK
+$ (cd 7.9/packages/amd64 && signify -C -p /etc/signify/openbsd-79-pkg.pub -x SHA256.sig gobject-introspection-1.86.0.tgz)
+Signature Verified
+gobject-introspection-1.86.0.tgz: OK
+$ (cd 7.9/packages/amd64 && signify -C -p /etc/signify/openbsd-79-pkg.pub -x SHA256.sig graphene-1.10.8p1.tgz)
+Signature Verified
+graphene-1.10.8p1.tgz: OK
+$ (cd 7.9/packages/amd64 && signify -C -p /etc/signify/openbsd-79-pkg.pub -x SHA256.sig graphite2-1.3.14.tgz)
+Signature Verified
+graphite2-1.3.14.tgz: OK
+$ (cd 7.9/packages/amd64 && signify -C -p /etc/signify/openbsd-79-pkg.pub -x SHA256.sig greybird-3.23.4p0.tgz)
+Signature Verified
+greybird-3.23.4p0.tgz: OK
+$ (cd 7.9/packages/amd64 && signify -C -p /etc/signify/openbsd-79-pkg.pub -x SHA256.sig gsettings-desktop-schemas-49.1.tgz)
+Signature Verified
+gsettings-desktop-schemas-49.1.tgz: OK
+$ (cd 7.9/packages/amd64 && signify -C -p /etc/signify/openbsd-79-pkg.pub -x SHA256.sig gsm-1.0.24.tgz)
+Signature Verified
+gsm-1.0.24.tgz: OK
+$ (cd 7.9/packages/amd64 && signify -C -p /etc/signify/openbsd-79-pkg.pub -x SHA256.sig gspell-1.14.3.tgz)
+Signature Verified
+gspell-1.14.3.tgz: OK
+$ (cd 7.9/packages/amd64 && signify -C -p /etc/signify/openbsd-79-pkg.pub -x SHA256.sig gst-libav-1.28.2.tgz)
+Signature Verified
+gst-libav-1.28.2.tgz: OK
+$ (cd 7.9/packages/amd64 && signify -C -p /etc/signify/openbsd-79-pkg.pub -x SHA256.sig gst-plugins-bad-1.28.2.tgz)
+Signature Verified
+gst-plugins-bad-1.28.2.tgz: OK
+$ (cd 7.9/packages/amd64 && signify -C -p /etc/signify/openbsd-79-pkg.pub -x SHA256.sig gst-plugins-base-1.28.2.tgz)
+Signature Verified
+gst-plugins-base-1.28.2.tgz: OK
+$ (cd 7.9/packages/amd64 && signify -C -p /etc/signify/openbsd-79-pkg.pub -x SHA256.sig gst-plugins-good-1.28.2.tgz)
+Signature Verified
+gst-plugins-good-1.28.2.tgz: OK
+$ (cd 7.9/packages/amd64 && signify -C -p /etc/signify/openbsd-79-pkg.pub -x SHA256.sig gstreamer1-1.28.2.tgz)
+Signature Verified
+gstreamer1-1.28.2.tgz: OK
+$ (cd 7.9/packages/amd64 && signify -C -p /etc/signify/openbsd-79-pkg.pub -x SHA256.sig gtest-1.15.2.tgz)
+Signature Verified
+gtest-1.15.2.tgz: OK
+$ (cd 7.9/packages/amd64 && signify -C -p /etc/signify/openbsd-79-pkg.pub -x SHA256.sig gtk+3-3.24.52.tgz)
+Signature Verified
+gtk+3-3.24.52.tgz: OK
+$ (cd 7.9/packages/amd64 && signify -C -p /etc/signify/openbsd-79-pkg.pub -x SHA256.sig gtk+4-4.22.3.tgz)
+Signature Verified
+gtk+4-4.22.3.tgz: OK
+$ (cd 7.9/packages/amd64 && signify -C -p /etc/signify/openbsd-79-pkg.pub -x SHA256.sig gtk-layer-shell-0.10.0.tgz)
+Signature Verified
+gtk-layer-shell-0.10.0.tgz: OK
+$ (cd 7.9/packages/amd64 && signify -C -p /etc/signify/openbsd-79-pkg.pub -x SHA256.sig gtk4-update-icon-cache-4.22.3.tgz)
+Signature Verified
+gtk4-update-icon-cache-4.22.3.tgz: OK
+$ (cd 7.9/packages/amd64 && signify -C -p /etc/signify/openbsd-79-pkg.pub -x SHA256.sig gtksourceview4-4.8.4p2.tgz)
+Signature Verified
+gtksourceview4-4.8.4p2.tgz: OK
+$ (cd 7.9/packages/amd64 && signify -C -p /etc/signify/openbsd-79-pkg.pub -x SHA256.sig gvfs-1.58.4.tgz)
+Signature Verified
+gvfs-1.58.4.tgz: OK
+$ (cd 7.9/packages/amd64 && signify -C -p /etc/signify/openbsd-79-pkg.pub -x SHA256.sig harfbuzz-14.1.0.tgz)
+Signature Verified
+harfbuzz-14.1.0.tgz: OK
+$ (cd 7.9/packages/amd64 && signify -C -p /etc/signify/openbsd-79-pkg.pub -x SHA256.sig hicolor-icon-theme-0.18.tgz)
+Signature Verified
+hicolor-icon-theme-0.18.tgz: OK
+$ (cd 7.9/packages/amd64 && signify -C -p /etc/signify/openbsd-79-pkg.pub -x SHA256.sig hunspell-1.7.2.tgz)
+Signature Verified
+hunspell-1.7.2.tgz: OK
+$ (cd 7.9/packages/amd64 && signify -C -p /etc/signify/openbsd-79-pkg.pub -x SHA256.sig icu4c-78.3v0.tgz)
+Signature Verified
+icu4c-78.3v0.tgz: OK
+$ (cd 7.9/packages/amd64 && signify -C -p /etc/signify/openbsd-79-pkg.pub -x SHA256.sig iso-codes-4.20.1.tgz)
+Signature Verified
+iso-codes-4.20.1.tgz: OK
+$ (cd 7.9/packages/amd64 && signify -C -p /etc/signify/openbsd-79-pkg.pub -x SHA256.sig jpeg-3.1.4.1v0.tgz)
+Signature Verified
+jpeg-3.1.4.1v0.tgz: OK
+$ (cd 7.9/packages/amd64 && signify -C -p /etc/signify/openbsd-79-pkg.pub -x SHA256.sig json-c-0.18.tgz)
+Signature Verified
+json-c-0.18.tgz: OK
+$ (cd 7.9/packages/amd64 && signify -C -p /etc/signify/openbsd-79-pkg.pub -x SHA256.sig json-glib-1.10.8p0.tgz)
+Signature Verified
+json-glib-1.10.8p0.tgz: OK
+$ (cd 7.9/packages/amd64 && signify -C -p /etc/signify/openbsd-79-pkg.pub -x SHA256.sig lame-3.101pre6531.tgz)
+Signature Verified
+lame-3.101pre6531.tgz: OK
+$ (cd 7.9/packages/amd64 && signify -C -p /etc/signify/openbsd-79-pkg.pub -x SHA256.sig lcms2-2.18pl20260420.tgz)
+Signature Verified
+lcms2-2.18pl20260420.tgz: OK
+$ (cd 7.9/packages/amd64 && signify -C -p /etc/signify/openbsd-79-pkg.pub -x SHA256.sig lerc-4.1.0.tgz)
+Signature Verified
+lerc-4.1.0.tgz: OK
+$ (cd 7.9/packages/amd64 && signify -C -p /etc/signify/openbsd-79-pkg.pub -x SHA256.sig libass-0.17.3.tgz)
+Signature Verified
+libass-0.17.3.tgz: OK
+$ (cd 7.9/packages/amd64 && signify -C -p /etc/signify/openbsd-79-pkg.pub -x SHA256.sig libassuan-3.0.2p0.tgz)
+Signature Verified
+libassuan-3.0.2p0.tgz: OK
+$ (cd 7.9/packages/amd64 && signify -C -p /etc/signify/openbsd-79-pkg.pub -x SHA256.sig libb2-0.98.1v0.tgz)
+Signature Verified
+libb2-0.98.1v0.tgz: OK
+$ (cd 7.9/packages/amd64 && signify -C -p /etc/signify/openbsd-79-pkg.pub -x SHA256.sig libbluray-1.3.4p1.tgz)
+Signature Verified
+libbluray-1.3.4p1.tgz: OK
+$ (cd 7.9/packages/amd64 && signify -C -p /etc/signify/openbsd-79-pkg.pub -x SHA256.sig libbs2b-3.1.0p6.tgz)
+Signature Verified
+libbs2b-3.1.0p6.tgz: OK
+$ (cd 7.9/packages/amd64 && signify -C -p /etc/signify/openbsd-79-pkg.pub -x SHA256.sig libcddb-1.3.2p1.tgz)
+Signature Verified
+libcddb-1.3.2p1.tgz: OK
+$ (cd 7.9/packages/amd64 && signify -C -p /etc/signify/openbsd-79-pkg.pub -x SHA256.sig libcdio-2.2.0.tgz)
+Signature Verified
+libcdio-2.2.0.tgz: OK
+$ (cd 7.9/packages/amd64 && signify -C -p /etc/signify/openbsd-79-pkg.pub -x SHA256.sig libcdio-paranoia-2.0.2.tgz)
+Signature Verified
+libcdio-paranoia-2.0.2.tgz: OK
+$ (cd 7.9/packages/amd64 && signify -C -p /etc/signify/openbsd-79-pkg.pub -x SHA256.sig libdbusmenu-16.04.0p5.tgz)
+Signature Verified
+libdbusmenu-16.04.0p5.tgz: OK
+$ (cd 7.9/packages/amd64 && signify -C -p /etc/signify/openbsd-79-pkg.pub -x SHA256.sig libdisplay-info-0.3.0.tgz)
+Signature Verified
+libdisplay-info-0.3.0.tgz: OK
+$ (cd 7.9/packages/amd64 && signify -C -p /etc/signify/openbsd-79-pkg.pub -x SHA256.sig libdvbpsi-1.3.3.tgz)
+Signature Verified
+libdvbpsi-1.3.3.tgz: OK
+$ (cd 7.9/packages/amd64 && signify -C -p /etc/signify/openbsd-79-pkg.pub -x SHA256.sig libdvdcss-1.4.3.tgz)
+Signature Verified
+libdvdcss-1.4.3.tgz: OK
+$ (cd 7.9/packages/amd64 && signify -C -p /etc/signify/openbsd-79-pkg.pub -x SHA256.sig libdvdnav-6.1.1v0.tgz)
+Signature Verified
+libdvdnav-6.1.1v0.tgz: OK
+$ (cd 7.9/packages/amd64 && signify -C -p /etc/signify/openbsd-79-pkg.pub -x SHA256.sig libdvdread-6.1.3.tgz)
+Signature Verified
+libdvdread-6.1.3.tgz: OK
+$ (cd 7.9/packages/amd64 && signify -C -p /etc/signify/openbsd-79-pkg.pub -x SHA256.sig libebml-1.4.5.tgz)
+Signature Verified
+libebml-1.4.5.tgz: OK
+$ (cd 7.9/packages/amd64 && signify -C -p /etc/signify/openbsd-79-pkg.pub -x SHA256.sig libevent-2.1.12p3.tgz)
+Signature Verified
+libevent-2.1.12p3.tgz: OK
+$ (cd 7.9/packages/amd64 && signify -C -p /etc/signify/openbsd-79-pkg.pub -x SHA256.sig libffi-3.5.2p0.tgz)
+Signature Verified
+libffi-3.5.2p0.tgz: OK
+$ (cd 7.9/packages/amd64 && signify -C -p /etc/signify/openbsd-79-pkg.pub -x SHA256.sig libgcrypt-1.12.2.tgz)
+Signature Verified
+libgcrypt-1.12.2.tgz: OK
+$ (cd 7.9/packages/amd64 && signify -C -p /etc/signify/openbsd-79-pkg.pub -x SHA256.sig libgpg-error-1.59.tgz)
+Signature Verified
+libgpg-error-1.59.tgz: OK
+$ (cd 7.9/packages/amd64 && signify -C -p /etc/signify/openbsd-79-pkg.pub -x SHA256.sig libgsf-1.14.56.tgz)
+Signature Verified
+libgsf-1.14.56.tgz: OK
+$ (cd 7.9/packages/amd64 && signify -C -p /etc/signify/openbsd-79-pkg.pub -x SHA256.sig libgtop2-2.41.3p3.tgz)
+Signature Verified
+libgtop2-2.41.3p3.tgz: OK
+$ (cd 7.9/packages/amd64 && signify -C -p /etc/signify/openbsd-79-pkg.pub -x SHA256.sig libiconv-1.19.tgz)
+Signature Verified
+libiconv-1.19.tgz: OK
+$ (cd 7.9/packages/amd64 && signify -C -p /etc/signify/openbsd-79-pkg.pub -x SHA256.sig libidn-1.43.tgz)
+Signature Verified
+libidn-1.43.tgz: OK
+$ (cd 7.9/packages/amd64 && signify -C -p /etc/signify/openbsd-79-pkg.pub -x SHA256.sig libidn2-2.3.0p0.tgz)
+Signature Verified
+libidn2-2.3.0p0.tgz: OK
+$ (cd 7.9/packages/amd64 && signify -C -p /etc/signify/openbsd-79-pkg.pub -x SHA256.sig libksba-1.6.8.tgz)
+Signature Verified
+libksba-1.6.8.tgz: OK
+$ (cd 7.9/packages/amd64 && signify -C -p /etc/signify/openbsd-79-pkg.pub -x SHA256.sig libmatroska-1.7.1.tgz)
+Signature Verified
+libmatroska-1.7.1.tgz: OK
+$ (cd 7.9/packages/amd64 && signify -C -p /etc/signify/openbsd-79-pkg.pub -x SHA256.sig libnettle-3.10.2.tgz)
+Signature Verified
+libnettle-3.10.2.tgz: OK
+$ (cd 7.9/packages/amd64 && signify -C -p /etc/signify/openbsd-79-pkg.pub -x SHA256.sig libnfs-5.0.2.tgz)
+Signature Verified
+libnfs-5.0.2.tgz: OK
+$ (cd 7.9/packages/amd64 && signify -C -p /etc/signify/openbsd-79-pkg.pub -x SHA256.sig libnotify-0.8.8p0.tgz)
+Signature Verified
+libnotify-0.8.8p0.tgz: OK
+$ (cd 7.9/packages/amd64 && signify -C -p /etc/signify/openbsd-79-pkg.pub -x SHA256.sig libogg-1.3.6.tgz)
+Signature Verified
+libogg-1.3.6.tgz: OK
+$ (cd 7.9/packages/amd64 && signify -C -p /etc/signify/openbsd-79-pkg.pub -x SHA256.sig libplacebo-7.351.0p0.tgz)
+Signature Verified
+libplacebo-7.351.0p0.tgz: OK
+$ (cd 7.9/packages/amd64 && signify -C -p /etc/signify/openbsd-79-pkg.pub -x SHA256.sig libproxy-0.5.12.tgz)
+Signature Verified
+libproxy-0.5.12.tgz: OK
+$ (cd 7.9/packages/amd64 && signify -C -p /etc/signify/openbsd-79-pkg.pub -x SHA256.sig libpsl-0.21.1p1.tgz)
+Signature Verified
+libpsl-0.21.1p1.tgz: OK
+$ (cd 7.9/packages/amd64 && signify -C -p /etc/signify/openbsd-79-pkg.pub -x SHA256.sig librsvg-2.62.1v0.tgz)
+Signature Verified
+librsvg-2.62.1v0.tgz: OK
+$ (cd 7.9/packages/amd64 && signify -C -p /etc/signify/openbsd-79-pkg.pub -x SHA256.sig libsamplerate-0.2.2p0.tgz)
+Signature Verified
+libsamplerate-0.2.2p0.tgz: OK
+$ (cd 7.9/packages/amd64 && signify -C -p /etc/signify/openbsd-79-pkg.pub -x SHA256.sig libsecret-0.21.7.tgz)
+Signature Verified
+libsecret-0.21.7.tgz: OK
+$ (cd 7.9/packages/amd64 && signify -C -p /etc/signify/openbsd-79-pkg.pub -x SHA256.sig libshout-2.4.5.tgz)
+Signature Verified
+libshout-2.4.5.tgz: OK
+$ (cd 7.9/packages/amd64 && signify -C -p /etc/signify/openbsd-79-pkg.pub -x SHA256.sig libsmb2-6.2.0.tgz)
+Signature Verified
+libsmb2-6.2.0.tgz: OK
+$ (cd 7.9/packages/amd64 && signify -C -p /etc/signify/openbsd-79-pkg.pub -x SHA256.sig libsndfile-1.2.2p0.tgz)
+Signature Verified
+libsndfile-1.2.2p0.tgz: OK
+$ (cd 7.9/packages/amd64 && signify -C -p /etc/signify/openbsd-79-pkg.pub -x SHA256.sig libsoup3-3.6.6.tgz)
+Signature Verified
+libsoup3-3.6.6.tgz: OK
+$ (cd 7.9/packages/amd64 && signify -C -p /etc/signify/openbsd-79-pkg.pub -x SHA256.sig libsoxr-0.1.3p0.tgz)
+Signature Verified
+libsoxr-0.1.3p0.tgz: OK
+$ (cd 7.9/packages/amd64 && signify -C -p /etc/signify/openbsd-79-pkg.pub -x SHA256.sig libtasn1-4.21.0.tgz)
+Signature Verified
+libtasn1-4.21.0.tgz: OK
+$ (cd 7.9/packages/amd64 && signify -C -p /etc/signify/openbsd-79-pkg.pub -x SHA256.sig libtheora-1.2.0v0.tgz)
+Signature Verified
+libtheora-1.2.0v0.tgz: OK
+$ (cd 7.9/packages/amd64 && signify -C -p /etc/signify/openbsd-79-pkg.pub -x SHA256.sig libudfread-1.1.2.tgz)
+Signature Verified
+libudfread-1.1.2.tgz: OK
+$ (cd 7.9/packages/amd64 && signify -C -p /etc/signify/openbsd-79-pkg.pub -x SHA256.sig libunibreak-7.0.tgz)
+Signature Verified
+libunibreak-7.0.tgz: OK
+$ (cd 7.9/packages/amd64 && signify -C -p /etc/signify/openbsd-79-pkg.pub -x SHA256.sig libunistring-0.9.7.tgz)
+Signature Verified
+libunistring-0.9.7.tgz: OK
+$ (cd 7.9/packages/amd64 && signify -C -p /etc/signify/openbsd-79-pkg.pub -x SHA256.sig libupnp-1.14.25.tgz)
+Signature Verified
+libupnp-1.14.25.tgz: OK
+$ (cd 7.9/packages/amd64 && signify -C -p /etc/signify/openbsd-79-pkg.pub -x SHA256.sig libusb1-1.0.29.tgz)
+Signature Verified
+libusb1-1.0.29.tgz: OK
+$ (cd 7.9/packages/amd64 && signify -C -p /etc/signify/openbsd-79-pkg.pub -x SHA256.sig libv4l-1.24.1.tgz)
+Signature Verified
+libv4l-1.24.1.tgz: OK
+$ (cd 7.9/packages/amd64 && signify -C -p /etc/signify/openbsd-79-pkg.pub -x SHA256.sig libvidstab-1.1.0.tgz)
+Signature Verified
+libvidstab-1.1.0.tgz: OK
+$ (cd 7.9/packages/amd64 && signify -C -p /etc/signify/openbsd-79-pkg.pub -x SHA256.sig libvoikko-4.3.3.tgz)
+Signature Verified
+libvoikko-4.3.3.tgz: OK
+$ (cd 7.9/packages/amd64 && signify -C -p /etc/signify/openbsd-79-pkg.pub -x SHA256.sig libvorbis-1.3.7.tgz)
+Signature Verified
+libvorbis-1.3.7.tgz: OK
+$ (cd 7.9/packages/amd64 && signify -C -p /etc/signify/openbsd-79-pkg.pub -x SHA256.sig libwebp-1.6.0p2.tgz)
+Signature Verified
+libwebp-1.6.0p2.tgz: OK
+$ (cd 7.9/packages/amd64 && signify -C -p /etc/signify/openbsd-79-pkg.pub -x SHA256.sig libwnck3-43.3.tgz)
+Signature Verified
+libwnck3-43.3.tgz: OK
+$ (cd 7.9/packages/amd64 && signify -C -p /etc/signify/openbsd-79-pkg.pub -x SHA256.sig libxfce4ui-4.20.2p0.tgz)
+Signature Verified
+libxfce4ui-4.20.2p0.tgz: OK
+$ (cd 7.9/packages/amd64 && signify -C -p /etc/signify/openbsd-79-pkg.pub -x SHA256.sig libxfce4util-4.20.1.tgz)
+Signature Verified
+libxfce4util-4.20.1.tgz: OK
+$ (cd 7.9/packages/amd64 && signify -C -p /etc/signify/openbsd-79-pkg.pub -x SHA256.sig libxfce4windowing-4.20.5.tgz)
+Signature Verified
+libxfce4windowing-4.20.5.tgz: OK
+$ (cd 7.9/packages/amd64 && signify -C -p /etc/signify/openbsd-79-pkg.pub -x SHA256.sig libxkbcommon-1.13.1.tgz)
+Signature Verified
+libxkbcommon-1.13.1.tgz: OK
+$ (cd 7.9/packages/amd64 && signify -C -p /etc/signify/openbsd-79-pkg.pub -x SHA256.sig libxklavier-5.4p2.tgz)
+Signature Verified
+libxklavier-5.4p2.tgz: OK
+$ (cd 7.9/packages/amd64 && signify -C -p /etc/signify/openbsd-79-pkg.pub -x SHA256.sig libxml-2.15.3.tgz)
+Signature Verified
+libxml-2.15.3.tgz: OK
+$ (cd 7.9/packages/amd64 && signify -C -p /etc/signify/openbsd-79-pkg.pub -x SHA256.sig libyaml-0.2.5.tgz)
+Signature Verified
+libyaml-0.2.5.tgz: OK
+$ (cd 7.9/packages/amd64 && signify -C -p /etc/signify/openbsd-79-pkg.pub -x SHA256.sig lua-5.1.5p8.tgz)
+Signature Verified
+lua-5.1.5p8.tgz: OK
+$ (cd 7.9/packages/amd64 && signify -C -p /etc/signify/openbsd-79-pkg.pub -x SHA256.sig lua-5.2.4p2.tgz)
+Signature Verified
+lua-5.2.4p2.tgz: OK
+$ (cd 7.9/packages/amd64 && signify -C -p /etc/signify/openbsd-79-pkg.pub -x SHA256.sig lz4-1.10.0.tgz)
+Signature Verified
+lz4-1.10.0.tgz: OK
+$ (cd 7.9/packages/amd64 && signify -C -p /etc/signify/openbsd-79-pkg.pub -x SHA256.sig lzo2-2.10p2.tgz)
+Signature Verified
+lzo2-2.10p2.tgz: OK
+$ (cd 7.9/packages/amd64 && signify -C -p /etc/signify/openbsd-79-pkg.pub -x SHA256.sig mousepad-0.7.0.tgz)
+Signature Verified
+mousepad-0.7.0.tgz: OK
+$ (cd 7.9/packages/amd64 && signify -C -p /etc/signify/openbsd-79-pkg.pub -x SHA256.sig mozilla-dicts-en-GB-1.3p1.tgz)
+Signature Verified
+mozilla-dicts-en-GB-1.3p1.tgz: OK
+$ (cd 7.9/packages/amd64 && signify -C -p /etc/signify/openbsd-79-pkg.pub -x SHA256.sig mpv-0.41.0p0.tgz)
+Signature Verified
+mpv-0.41.0p0.tgz: OK
+$ (cd 7.9/packages/amd64 && signify -C -p /etc/signify/openbsd-79-pkg.pub -x SHA256.sig nghttp2-1.68.1.tgz)
+Signature Verified
+nghttp2-1.68.1.tgz: OK
+$ (cd 7.9/packages/amd64 && signify -C -p /etc/signify/openbsd-79-pkg.pub -x SHA256.sig nghttp3-1.15.0.tgz)
+Signature Verified
+nghttp3-1.15.0.tgz: OK
+$ (cd 7.9/packages/amd64 && signify -C -p /etc/signify/openbsd-79-pkg.pub -x SHA256.sig ngtcp2-1.22.1.tgz)
+Signature Verified
+ngtcp2-1.22.1.tgz: OK
+$ (cd 7.9/packages/amd64 && signify -C -p /etc/signify/openbsd-79-pkg.pub -x SHA256.sig npth-1.8.tgz)
+Signature Verified
+npth-1.8.tgz: OK
+$ (cd 7.9/packages/amd64 && signify -C -p /etc/signify/openbsd-79-pkg.pub -x SHA256.sig nspr-4.38.2.tgz)
+Signature Verified
+nspr-4.38.2.tgz: OK
+$ (cd 7.9/packages/amd64 && signify -C -p /etc/signify/openbsd-79-pkg.pub -x SHA256.sig nss-3.123.1.tgz)
+Signature Verified
+nss-3.123.1.tgz: OK
+$ (cd 7.9/packages/amd64 && signify -C -p /etc/signify/openbsd-79-pkg.pub -x SHA256.sig opencore-amr-0.1.6.tgz)
+Signature Verified
+opencore-amr-0.1.6.tgz: OK
+$ (cd 7.9/packages/amd64 && signify -C -p /etc/signify/openbsd-79-pkg.pub -x SHA256.sig openjp2-2.5.4.tgz)
+Signature Verified
+openjp2-2.5.4.tgz: OK
+$ (cd 7.9/packages/amd64 && signify -C -p /etc/signify/openbsd-79-pkg.pub -x SHA256.sig opus-1.6.1.tgz)
+Signature Verified
+opus-1.6.1.tgz: OK
+$ (cd 7.9/packages/amd64 && signify -C -p /etc/signify/openbsd-79-pkg.pub -x SHA256.sig orc-0.4.42.tgz)
+Signature Verified
+orc-0.4.42.tgz: OK
+$ (cd 7.9/packages/amd64 && signify -C -p /etc/signify/openbsd-79-pkg.pub -x SHA256.sig p5-MIME-Base32-1.303p0.tgz)
+Signature Verified
+p5-MIME-Base32-1.303p0.tgz: OK
+$ (cd 7.9/packages/amd64 && signify -C -p /etc/signify/openbsd-79-pkg.pub -x SHA256.sig p5-Regexp-IPv6-0.03p0.tgz)
+Signature Verified
+p5-Regexp-IPv6-0.03p0.tgz: OK
+$ (cd 7.9/packages/amd64 && signify -C -p /etc/signify/openbsd-79-pkg.pub -x SHA256.sig p5-URI-5.34p0.tgz)
+Signature Verified
+p5-URI-5.34p0.tgz: OK
+$ (cd 7.9/packages/amd64 && signify -C -p /etc/signify/openbsd-79-pkg.pub -x SHA256.sig pango-1.57.1.tgz)
+Signature Verified
+pango-1.57.1.tgz: OK
+$ (cd 7.9/packages/amd64 && signify -C -p /etc/signify/openbsd-79-pkg.pub -x SHA256.sig parole-4.20.0.tgz)
+Signature Verified
+parole-4.20.0.tgz: OK
+$ (cd 7.9/packages/amd64 && signify -C -p /etc/signify/openbsd-79-pkg.pub -x SHA256.sig pinentry-1.3.2p2.tgz)
+Signature Verified
+pinentry-1.3.2p2.tgz: OK
+$ (cd 7.9/packages/amd64 && signify -C -p /etc/signify/openbsd-79-pkg.pub -x SHA256.sig polkit-127p0.tgz)
+Signature Verified
+polkit-127p0.tgz: OK
+$ (cd 7.9/packages/amd64 && signify -C -p /etc/signify/openbsd-79-pkg.pub -x SHA256.sig poppler-26.04.0.tgz)
+Signature Verified
+poppler-26.04.0.tgz: OK
+$ (cd 7.9/packages/amd64 && signify -C -p /etc/signify/openbsd-79-pkg.pub -x SHA256.sig poppler-data-0.4.12.tgz)
+Signature Verified
+poppler-data-0.4.12.tgz: OK
+$ (cd 7.9/packages/amd64 && signify -C -p /etc/signify/openbsd-79-pkg.pub -x SHA256.sig protobuf-6.34.1.tgz)
+Signature Verified
+protobuf-6.34.1.tgz: OK
+$ (cd 7.9/packages/amd64 && signify -C -p /etc/signify/openbsd-79-pkg.pub -x SHA256.sig py3-MarkupSafe-3.0.3p0.tgz)
+Signature Verified
+py3-MarkupSafe-3.0.3p0.tgz: OK
+$ (cd 7.9/packages/amd64 && signify -C -p /etc/signify/openbsd-79-pkg.pub -x SHA256.sig py3-atspi-2.58.2.tgz)
+Signature Verified
+py3-atspi-2.58.2.tgz: OK
+$ (cd 7.9/packages/amd64 && signify -C -p /etc/signify/openbsd-79-pkg.pub -x SHA256.sig py3-beaker-1.13.0p2.tgz)
+Signature Verified
+py3-beaker-1.13.0p2.tgz: OK
+$ (cd 7.9/packages/amd64 && signify -C -p /etc/signify/openbsd-79-pkg.pub -x SHA256.sig py3-cairo-1.29.0.tgz)
+Signature Verified
+py3-cairo-1.29.0.tgz: OK
+$ (cd 7.9/packages/amd64 && signify -C -p /etc/signify/openbsd-79-pkg.pub -x SHA256.sig py3-cryptodome-3.23.0.tgz)
+Signature Verified
+py3-cryptodome-3.23.0.tgz: OK
+$ (cd 7.9/packages/amd64 && signify -C -p /etc/signify/openbsd-79-pkg.pub -x SHA256.sig py3-gobject3-3.56.2.tgz)
+Signature Verified
+py3-gobject3-3.56.2.tgz: OK
+$ (cd 7.9/packages/amd64 && signify -C -p /etc/signify/openbsd-79-pkg.pub -x SHA256.sig py3-mako-1.3.10p0.tgz)
+Signature Verified
+py3-mako-1.3.10p0.tgz: OK
+$ (cd 7.9/packages/amd64 && signify -C -p /etc/signify/openbsd-79-pkg.pub -x SHA256.sig py3-markdown-3.10.2p0.tgz)
+Signature Verified
+py3-markdown-3.10.2p0.tgz: OK
+$ (cd 7.9/packages/amd64 && signify -C -p /etc/signify/openbsd-79-pkg.pub -x SHA256.sig py3-more-itertools-10.8.0p0.tgz)
+Signature Verified
+py3-more-itertools-10.8.0p0.tgz: OK
+$ (cd 7.9/packages/amd64 && signify -C -p /etc/signify/openbsd-79-pkg.pub -x SHA256.sig py3-packaging-26.0.tgz)
+Signature Verified
+py3-packaging-26.0.tgz: OK
+$ (cd 7.9/packages/amd64 && signify -C -p /etc/signify/openbsd-79-pkg.pub -x SHA256.sig py3-setuptools-80.9.0v0.tgz)
+Signature Verified
+py3-setuptools-80.9.0v0.tgz: OK
+$ (cd 7.9/packages/amd64 && signify -C -p /etc/signify/openbsd-79-pkg.pub -x SHA256.sig py3-wheel-0.46.3p0.tgz)
+Signature Verified
+py3-wheel-0.46.3p0.tgz: OK
+$ (cd 7.9/packages/amd64 && signify -C -p /etc/signify/openbsd-79-pkg.pub -x SHA256.sig qtbase-5.15.18pl109p0.tgz)
+Signature Verified
+qtbase-5.15.18pl109p0.tgz: OK
+$ (cd 7.9/packages/amd64 && signify -C -p /etc/signify/openbsd-79-pkg.pub -x SHA256.sig qtsvg-5.15.18pl5.tgz)
+Signature Verified
+qtsvg-5.15.18pl5.tgz: OK
+$ (cd 7.9/packages/amd64 && signify -C -p /etc/signify/openbsd-79-pkg.pub -x SHA256.sig qtx11extras-5.15.18pl0.tgz)
+Signature Verified
+qtx11extras-5.15.18pl0.tgz: OK
+$ (cd 7.9/packages/amd64 && signify -C -p /etc/signify/openbsd-79-pkg.pub -x SHA256.sig ristretto-0.14.0.tgz)
+Signature Verified
+ristretto-0.14.0.tgz: OK
+$ (cd 7.9/packages/amd64 && signify -C -p /etc/signify/openbsd-79-pkg.pub -x SHA256.sig sdl-1.2.15p12.tgz)
+Signature Verified
+sdl-1.2.15p12.tgz: OK
+$ (cd 7.9/packages/amd64 && signify -C -p /etc/signify/openbsd-79-pkg.pub -x SHA256.sig sdl-image-1.2.12p5.tgz)
+Signature Verified
+sdl-image-1.2.12p5.tgz: OK
+$ (cd 7.9/packages/amd64 && signify -C -p /etc/signify/openbsd-79-pkg.pub -x SHA256.sig sdl2-2.32.10.tgz)
+Signature Verified
+sdl2-2.32.10.tgz: OK
+$ (cd 7.9/packages/amd64 && signify -C -p /etc/signify/openbsd-79-pkg.pub -x SHA256.sig shaderc-2025.5p0.tgz)
+Signature Verified
+shaderc-2025.5p0.tgz: OK
+$ (cd 7.9/packages/amd64 && signify -C -p /etc/signify/openbsd-79-pkg.pub -x SHA256.sig shared-mime-info-2.4p1.tgz)
+Signature Verified
+shared-mime-info-2.4p1.tgz: OK
+$ (cd 7.9/packages/amd64 && signify -C -p /etc/signify/openbsd-79-pkg.pub -x SHA256.sig simdutf-8.2.0.tgz)
+Signature Verified
+simdutf-8.2.0.tgz: OK
+$ (cd 7.9/packages/amd64 && signify -C -p /etc/signify/openbsd-79-pkg.pub -x SHA256.sig soundtouch-2.3.3.tgz)
+Signature Verified
+soundtouch-2.3.3.tgz: OK
+$ (cd 7.9/packages/amd64 && signify -C -p /etc/signify/openbsd-79-pkg.pub -x SHA256.sig speex-1.2.1.tgz)
+Signature Verified
+speex-1.2.1.tgz: OK
+$ (cd 7.9/packages/amd64 && signify -C -p /etc/signify/openbsd-79-pkg.pub -x SHA256.sig speexdsp-1.2.1.tgz)
+Signature Verified
+speexdsp-1.2.1.tgz: OK
+$ (cd 7.9/packages/amd64 && signify -C -p /etc/signify/openbsd-79-pkg.pub -x SHA256.sig sqlite3-3.51.3.tgz)
+Signature Verified
+sqlite3-3.51.3.tgz: OK
+$ (cd 7.9/packages/amd64 && signify -C -p /etc/signify/openbsd-79-pkg.pub -x SHA256.sig startup-notification-0.12p9.tgz)
+Signature Verified
+startup-notification-0.12p9.tgz: OK
+$ (cd 7.9/packages/amd64 && signify -C -p /etc/signify/openbsd-79-pkg.pub -x SHA256.sig svt-av1-4.0.1.tgz)
+Signature Verified
+svt-av1-4.0.1.tgz: OK
+$ (cd 7.9/packages/amd64 && signify -C -p /etc/signify/openbsd-79-pkg.pub -x SHA256.sig taglib-2.0.2.tgz)
+Signature Verified
+taglib-2.0.2.tgz: OK
+$ (cd 7.9/packages/amd64 && signify -C -p /etc/signify/openbsd-79-pkg.pub -x SHA256.sig thunar-4.20.8.tgz)
+Signature Verified
+thunar-4.20.8.tgz: OK
+$ (cd 7.9/packages/amd64 && signify -C -p /etc/signify/openbsd-79-pkg.pub -x SHA256.sig tiff-4.7.1p2.tgz)
+Signature Verified
+tiff-4.7.1p2.tgz: OK
+$ (cd 7.9/packages/amd64 && signify -C -p /etc/signify/openbsd-79-pkg.pub -x SHA256.sig tumbler-4.20.1p0.tgz)
+Signature Verified
+tumbler-4.20.1p0.tgz: OK
+$ (cd 7.9/packages/amd64 && signify -C -p /etc/signify/openbsd-79-pkg.pub -x SHA256.sig twolame-0.4.0p0.tgz)
+Signature Verified
+twolame-0.4.0p0.tgz: OK
+$ (cd 7.9/packages/amd64 && signify -C -p /etc/signify/openbsd-79-pkg.pub -x SHA256.sig updatedb-0p0.tgz)
+Signature Verified
+updatedb-0p0.tgz: OK
+$ (cd 7.9/packages/amd64 && signify -C -p /etc/signify/openbsd-79-pkg.pub -x SHA256.sig upower-1.91.0.tgz)
+Signature Verified
+upower-1.91.0.tgz: OK
+$ (cd 7.9/packages/amd64 && signify -C -p /etc/signify/openbsd-79-pkg.pub -x SHA256.sig vlc-3.0.23p5.tgz)
+Signature Verified
+vlc-3.0.23p5.tgz: OK
+$ (cd 7.9/packages/amd64 && signify -C -p /etc/signify/openbsd-79-pkg.pub -x SHA256.sig vte3-0.82.3.tgz)
+Signature Verified
+vte3-0.82.3.tgz: OK
+$ (cd 7.9/packages/amd64 && signify -C -p /etc/signify/openbsd-79-pkg.pub -x SHA256.sig vte3-common-0.82.3.tgz)
+Signature Verified
+vte3-common-0.82.3.tgz: OK
+$ (cd 7.9/packages/amd64 && signify -C -p /etc/signify/openbsd-79-pkg.pub -x SHA256.sig vulkan-headers-1.4.341.0.tgz)
+Signature Verified
+vulkan-headers-1.4.341.0.tgz: OK
+$ (cd 7.9/packages/amd64 && signify -C -p /etc/signify/openbsd-79-pkg.pub -x SHA256.sig vulkan-loader-1.4.341.0.tgz)
+Signature Verified
+vulkan-loader-1.4.341.0.tgz: OK
+$ (cd 7.9/packages/amd64 && signify -C -p /etc/signify/openbsd-79-pkg.pub -x SHA256.sig wavpack-5.8.1p0.tgz)
+Signature Verified
+wavpack-5.8.1p0.tgz: OK
+$ (cd 7.9/packages/amd64 && signify -C -p /etc/signify/openbsd-79-pkg.pub -x SHA256.sig wayland-1.24.0p2.tgz)
+Signature Verified
+wayland-1.24.0p2.tgz: OK
+$ (cd 7.9/packages/amd64 && signify -C -p /etc/signify/openbsd-79-pkg.pub -x SHA256.sig x264-20250909.tgz)
+Signature Verified
+x264-20250909.tgz: OK
+$ (cd 7.9/packages/amd64 && signify -C -p /etc/signify/openbsd-79-pkg.pub -x SHA256.sig x265-4.1p0.tgz)
+Signature Verified
+x265-4.1p0.tgz: OK
+$ (cd 7.9/packages/amd64 && signify -C -p /etc/signify/openbsd-79-pkg.pub -x SHA256.sig xfce-4.20.0p0.tgz)
+Signature Verified
+xfce-4.20.0p0.tgz: OK
+$ (cd 7.9/packages/amd64 && signify -C -p /etc/signify/openbsd-79-pkg.pub -x SHA256.sig xfce4-appfinder-4.20.0p0.tgz)
+Signature Verified
+xfce4-appfinder-4.20.0p0.tgz: OK
+$ (cd 7.9/packages/amd64 && signify -C -p /etc/signify/openbsd-79-pkg.pub -x SHA256.sig xfce4-mixer-4.20.0p0.tgz)
+Signature Verified
+xfce4-mixer-4.20.0p0.tgz: OK
+$ (cd 7.9/packages/amd64 && signify -C -p /etc/signify/openbsd-79-pkg.pub -x SHA256.sig xfce4-notifyd-0.9.7p0.tgz)
+Signature Verified
+xfce4-notifyd-0.9.7p0.tgz: OK
+$ (cd 7.9/packages/amd64 && signify -C -p /etc/signify/openbsd-79-pkg.pub -x SHA256.sig xfce4-panel-4.20.7.tgz)
+Signature Verified
+xfce4-panel-4.20.7.tgz: OK
+$ (cd 7.9/packages/amd64 && signify -C -p /etc/signify/openbsd-79-pkg.pub -x SHA256.sig xfce4-power-manager-4.20.0p0.tgz)
+Signature Verified
+xfce4-power-manager-4.20.0p0.tgz: OK
+$ (cd 7.9/packages/amd64 && signify -C -p /etc/signify/openbsd-79-pkg.pub -x SHA256.sig xfce4-screensaver-4.20.2p0.tgz)
+Signature Verified
+xfce4-screensaver-4.20.2p0.tgz: OK
+$ (cd 7.9/packages/amd64 && signify -C -p /etc/signify/openbsd-79-pkg.pub -x SHA256.sig xfce4-session-4.20.4.tgz)
+Signature Verified
+xfce4-session-4.20.4.tgz: OK
+$ (cd 7.9/packages/amd64 && signify -C -p /etc/signify/openbsd-79-pkg.pub -x SHA256.sig xfce4-settings-4.20.4.tgz)
+Signature Verified
+xfce4-settings-4.20.4.tgz: OK
+$ (cd 7.9/packages/amd64 && signify -C -p /etc/signify/openbsd-79-pkg.pub -x SHA256.sig xfce4-taskmanager-1.6.0.tgz)
+Signature Verified
+xfce4-taskmanager-1.6.0.tgz: OK
+$ (cd 7.9/packages/amd64 && signify -C -p /etc/signify/openbsd-79-pkg.pub -x SHA256.sig xfce4-terminal-1.2.0.tgz)
+Signature Verified
+xfce4-terminal-1.2.0.tgz: OK
+$ (cd 7.9/packages/amd64 && signify -C -p /etc/signify/openbsd-79-pkg.pub -x SHA256.sig xfce4-xkb-0.9.0p0.tgz)
+Signature Verified
+xfce4-xkb-0.9.0p0.tgz: OK
+$ (cd 7.9/packages/amd64 && signify -C -p /etc/signify/openbsd-79-pkg.pub -x SHA256.sig xfconf-4.20.0.tgz)
+Signature Verified
+xfconf-4.20.0.tgz: OK
+$ (cd 7.9/packages/amd64 && signify -C -p /etc/signify/openbsd-79-pkg.pub -x SHA256.sig xfdesktop-4.20.2.tgz)
+Signature Verified
+xfdesktop-4.20.2.tgz: OK
+$ (cd 7.9/packages/amd64 && signify -C -p /etc/signify/openbsd-79-pkg.pub -x SHA256.sig xfwm4-4.20.0p0.tgz)
+Signature Verified
+xfwm4-4.20.0p0.tgz: OK
+$ (cd 7.9/packages/amd64 && signify -C -p /etc/signify/openbsd-79-pkg.pub -x SHA256.sig xfwm4-themes-4.10.0p0.tgz)
+Signature Verified
+xfwm4-themes-4.10.0p0.tgz: OK
+$ (cd 7.9/packages/amd64 && signify -C -p /etc/signify/openbsd-79-pkg.pub -x SHA256.sig xvidcore-1.3.7.tgz)
+Signature Verified
+xvidcore-1.3.7.tgz: OK
+$ (cd 7.9/packages/amd64 && signify -C -p /etc/signify/openbsd-79-pkg.pub -x SHA256.sig zimg-3.0.6.tgz)
+Signature Verified
+zimg-3.0.6.tgz: OK
+$ (cd 7.9/packages/amd64 && signify -C -p /etc/signify/openbsd-79-pkg.pub -x SHA256.sig zstd-1.5.7p0.tgz)
+Signature Verified
+zstd-1.5.7p0.tgz: OK
+$ (cd 7.9/packages-stable/amd64 && signify -C -p /etc/signify/openbsd-79-pkg.pub -x SHA256.sig cups-libs-2.4.19.tgz)
+Signature Verified
+cups-libs-2.4.19.tgz: OK
+$ (cd 7.9/packages-stable/amd64 && signify -C -p /etc/signify/openbsd-79-pkg.pub -x SHA256.sig curl-8.22.0.tgz)
+Signature Verified
+curl-8.22.0.tgz: OK
+$ (cd 7.9/packages-stable/amd64 && signify -C -p /etc/signify/openbsd-79-pkg.pub -x SHA256.sig enchant2-2.8.16.tgz)
+Signature Verified
+enchant2-2.8.16.tgz: OK
+$ (cd 7.9/packages-stable/amd64 && signify -C -p /etc/signify/openbsd-79-pkg.pub -x SHA256.sig ffmpeg-8.0.3v1.tgz)
+Signature Verified
+ffmpeg-8.0.3v1.tgz: OK
+$ (cd 7.9/packages-stable/amd64 && signify -C -p /etc/signify/openbsd-79-pkg.pub -x SHA256.sig firefox-esr-140.17.0.tgz)
+Signature Verified
+firefox-esr-140.17.0.tgz: OK
+$ (cd 7.9/packages-stable/amd64 && signify -C -p /etc/signify/openbsd-79-pkg.pub -x SHA256.sig gnutls-3.8.13.tgz)
+Signature Verified
+gnutls-3.8.13.tgz: OK
+$ (cd 7.9/packages-stable/amd64 && signify -C -p /etc/signify/openbsd-79-pkg.pub -x SHA256.sig libarchive-3.8.9.tgz)
+Signature Verified
+libarchive-3.8.9.tgz: OK
+$ (cd 7.9/packages-stable/amd64 && signify -C -p /etc/signify/openbsd-79-pkg.pub -x SHA256.sig libexif-0.6.26.tgz)
+Signature Verified
+libexif-0.6.26.tgz: OK
+$ (cd 7.9/packages-stable/amd64 && signify -C -p /etc/signify/openbsd-79-pkg.pub -x SHA256.sig libmagic-5.47p0.tgz)
+Signature Verified
+libmagic-5.47p0.tgz: OK
+$ (cd 7.9/packages-stable/amd64 && signify -C -p /etc/signify/openbsd-79-pkg.pub -x SHA256.sig libunbound-1.26.0.tgz)
+Signature Verified
+libunbound-1.26.0.tgz: OK
+$ (cd 7.9/packages-stable/amd64 && signify -C -p /etc/signify/openbsd-79-pkg.pub -x SHA256.sig libvpx-1.16.0p0v0.tgz)
+Signature Verified
+libvpx-1.16.0p0v0.tgz: OK
+$ (cd 7.9/packages-stable/amd64 && signify -C -p /etc/signify/openbsd-79-pkg.pub -x SHA256.sig mpg123-1.33.7.tgz)
+Signature Verified
+mpg123-1.33.7.tgz: OK
+$ (cd 7.9/packages-stable/amd64 && signify -C -p /etc/signify/openbsd-79-pkg.pub -x SHA256.sig p11-kit-0.26.2p0.tgz)
+Signature Verified
+p11-kit-0.26.2p0.tgz: OK
+$ (cd 7.9/packages-stable/amd64 && signify -C -p /etc/signify/openbsd-79-pkg.pub -x SHA256.sig pcre2-10.48.tgz)
+Signature Verified
+pcre2-10.48.tgz: OK
+$ (cd 7.9/packages-stable/amd64 && signify -C -p /etc/signify/openbsd-79-pkg.pub -x SHA256.sig png-1.6.59.tgz)
+Signature Verified
+png-1.6.59.tgz: OK
+$ (cd 7.9/packages-stable/amd64 && signify -C -p /etc/signify/openbsd-79-pkg.pub -x SHA256.sig python-3.13.16.tgz)
+Signature Verified
+python-3.13.16.tgz: OK
+$ (cd 7.9/packages-stable/amd64 && signify -C -p /etc/signify/openbsd-79-pkg.pub -x SHA256.sig quirks-7.194.tgz)
+Signature Verified
+quirks-7.194.tgz: OK
+$ (cd 7.9/packages-stable/amd64 && signify -C -p /etc/signify/openbsd-79-pkg.pub -x SHA256.sig xz-5.8.4.tgz)
+Signature Verified
+xz-5.8.4.tgz: OK
+$ signify -V -e -p /etc/signify/openbsd-79-pkg.pub -x 7.9/packages/amd64/SHA256.sig
+Signature Verified
+$ signify -V -e -p /etc/signify/openbsd-79-pkg.pub -x 7.9/packages-stable/amd64/SHA256.sig
+Signature Verified

@@ -1,0 +1,12 @@
+py3-certifi-2026.1.4.tgz lang/python/3,-main:python->=3.13,<3.14:python-3.13.13
+py3-cryptodomex-3.23.0.tgz devel/gmp,-main:gmp-*:gmp-6.3.0p0
+py3-cryptodomex-3.23.0.tgz lang/python/3,-main:python->=3.13,<3.14:python-3.13.13
+py3-mutagen-1.47.0p2.tgz lang/python/3,-main:python->=3.13,<3.14:python-3.13.13
+py3-requests-2.33.1.tgz archivers/py-brotli:py3-brotli-*:py3-brotli-1.2.0
+py3-requests-2.33.1.tgz devel/py-certifi:py3-certifi-*:py3-certifi-2026.1.4
+py3-requests-2.33.1.tgz lang/python/3,-main:python->=3.13,<3.14:python-3.13.13
+py3-requests-2.33.1.tgz net/py-idna:py3-idna-*:py3-idna-3.11
+py3-requests-2.33.1.tgz textproc/py-charset-normalizer:py3-charset-normalizer-*:py3-charset-normalizer-3.4.7
+py3-requests-2.33.1.tgz www/py-urllib3:py3-urllib3-*:py3-urllib3-1.26.20p0
+py3-yt_dlp_ejs-0.8.0.tgz lang/deno:deno-*:deno-2.6.6
+py3-yt_dlp_ejs-0.8.0.tgz lang/python/3,-main:python->=3.13,<3.14:python-3.13.13

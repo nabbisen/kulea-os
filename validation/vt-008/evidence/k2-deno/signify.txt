@@ -1,0 +1,15 @@
+$ (cd 7.9/packages/amd64 && signify -C -p /etc/signify/openbsd-79-pkg.pub -x SHA256.sig py3-brotli-1.2.0.tgz)
+Signature Verified
+py3-brotli-1.2.0.tgz: OK
+$ (cd 7.9/packages/amd64 && signify -C -p /etc/signify/openbsd-79-pkg.pub -x SHA256.sig py3-charset-normalizer-3.4.7.tgz)
+Signature Verified
+py3-charset-normalizer-3.4.7.tgz: OK
+$ (cd 7.9/packages/amd64 && signify -C -p /etc/signify/openbsd-79-pkg.pub -x SHA256.sig py3-idna-3.11.tgz)
+Signature Verified
+py3-idna-3.11.tgz: OK
+$ (cd 7.9/packages/amd64 && signify -C -p /etc/signify/openbsd-79-pkg.pub -x SHA256.sig py3-urllib3-1.26.20p0.tgz)
+Signature Verified
+py3-urllib3-1.26.20p0.tgz: OK
+$ (cd 7.9/packages/amd64 && signify -C -p /etc/signify/openbsd-79-pkg.pub -x SHA256.sig deno-2.6.6.tgz)
+Signature Verified
+deno-2.6.6.tgz: OK

@@ -1,0 +1,5 @@
+verified 9be77e706edceab5e3a370323fcd91de450d9ba9e1778538665b4204a55855f0 7.9/packages/amd64/py3-certifi-2026.1.4.tgz
+verified b6c21c6e9e2a31f5200a316ff927ed164d90e1a546092ed11fd87a48fb23ff8e 7.9/packages/amd64/py3-cryptodomex-3.23.0.tgz
+verified 2668949f371b7c08274325a4d2764960d4eae6766824601086f5aeb074aabe56 7.9/packages/amd64/py3-mutagen-1.47.0p2.tgz
+verified 7a1217e174ee49fe16611d4c3ff6a2d6fe411f29316fc991294f3e8eb81542da 7.9/packages/amd64/py3-requests-2.33.1.tgz
+verified e9e2a3b6fade2e669aeb1f3ce81c283b56fcbb6856aec8be06ee671e18feba1a 7.9/packages/amd64/py3-yt_dlp_ejs-0.8.0.tgz

@@ -1,0 +1,7 @@
+py3-brotli-1.2.0.tgz lang/python/3,-main:python->=3.13,<3.14:python-3.13.13
+py3-charset-normalizer-3.4.7.tgz lang/python/3,-main:python->=3.13,<3.14:python-3.13.13
+py3-idna-3.11.tgz lang/python/3,-main:python->=3.13,<3.14:python-3.13.13
+py3-urllib3-1.26.20p0.tgz lang/python/3,-main:python->=3.13,<3.14:python-3.13.13
+deno-2.6.6.tgz archivers/zstd:zstd-*:zstd-1.5.7p0
+deno-2.6.6.tgz devel/libffi:libffi-*:libffi-3.5.2p0
+deno-2.6.6.tgz sysutils/libudev-openbsd:libudev-openbsd-*:libudev-openbsd-20230921p0
