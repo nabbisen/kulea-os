@@ -1,0 +1,330 @@
+--- conditions
+2026-12-29T16:24:52Z
+OpenBSD rig.my.domain 8.0 GENERIC.MP#84
+controlling terminal of the job: ??      
+/etc/installurl: http://10.0.2.100/pub/OpenBSD
+Filesystem  1K-blocks      Used     Avail Capacity  Mounted on
+/dev/sd0h     4894334   4496630    152988    97%    /usr/local
+--- measurement s4-a
+=== measurement end
+lines 95514
+sha256 5aa92b905fc5752d1b09926f6371d50c3cbc672b64e34152722c058b3b40dccc
+--- s4-full: /usr/local/libexec/kulea/kulea-upgrade
+exit status 1 after 54.2 s
+standard output:
+kulea-upgrade: running release 8.0, last completed step: armed
+kulea-upgrade: route to 10.0.2.100 after 0 s
+kulea-upgrade: U6: updating the official packages
+quirks-7.228 signed on 2026-12-20T21:51:59Z
+python-3.13.16->3.14.11 forward dependencies:
+| Dependency of py3-more-itertools-10.8.0p0 on python->=3.13,<3.14 doesn't match
+| Dependency of libproxy-0.5.12 on python->=3.13,<3.14 doesn't match
+| Dependency of py3-charset-normalizer-3.4.7 on python->=3.13,<3.14 doesn't match
+| Dependency of py3-yt_dlp_ejs-0.8.0 on python->=3.13,<3.14 doesn't match
+| Dependency of simdutf-8.2.0 on python->=3.13,<3.14 doesn't match
+| Dependency of libvoikko-4.3.3 on python->=3.13,<3.14 doesn't match
+| Dependency of yt-dlp-2026.08.19 on python->=3.13,<3.14 doesn't match
+| Dependency of xfce4-screensaver-4.20.2p0 on python->=3.13,<3.14 doesn't match
+| Dependency of py3-requests-2.33.1 on python->=3.13,<3.14 doesn't match
+| Dependency of py3-idna-3.11 on python->=3.13,<3.14 doesn't match
+| Dependency of gobject-introspection-1.86.0 on python->=3.13,<3.14 doesn't match
+| Dependency of py3-mutagen-1.47.0p2 on python->=3.13,<3.14 doesn't match
+| Dependency of py3-cryptodome-3.23.0 on python->=3.13,<3.14 doesn't match
+| Dependency of py3-gobject3-3.56.2 on python->=3.13,<3.14 doesn't match
+| Dependency of py3-brotli-1.2.0 on python->=3.13,<3.14 doesn't match
+| Dependency of py3-setuptools-80.9.0v0 on python->=3.13,<3.14 doesn't match
+| Dependency of py3-packaging-26.0 on python->=3.13,<3.14 doesn't match
+| Dependency of glib2-2.86.5 on python->=3.13,<3.14 doesn't match
+| Dependency of py3-mako-1.3.10p0 on python->=3.13,<3.14 doesn't match
+| Dependency of glslang-16.2.0 on python->=3.13,<3.14 doesn't match
+| Dependency of py3-cryptodomex-3.23.0 on python->=3.13,<3.14 doesn't match
+| Dependency of py3-wheel-0.46.3p0 on python->=3.13,<3.14 doesn't match
+| Dependency of py3-atspi-2.58.2 on python->=3.13,<3.14 doesn't match
+| Dependency of py3-certifi-2026.1.4 on python->=3.13,<3.14 doesn't match
+| Dependency of py3-cairo-1.29.0 on python->=3.13,<3.14 doesn't match
+| Dependency of py3-beaker-1.13.0p2 on python->=3.13,<3.14 doesn't match
+| Dependency of py3-MarkupSafe-3.0.3p0 on python->=3.13,<3.14 doesn't match
+| Dependency of py3-markdown-3.10.2p0 on python->=3.13,<3.14 doesn't match
+| Dependency of py3-urllib3-1.26.20p0 on python->=3.13,<3.14 doesn't match
+Merging py3-more-itertools-10.8.0p0->10.8.0p1 (ok)
+Merging libproxy-0.5.12->0.5.12 (ok)
+Merging py3-charset-normalizer-3.4.7->3.4.9 (ok)
+Merging py3-yt_dlp_ejs-0.8.0->0.9.0 (ok)
+Merging simdutf-8.2.0->9.2.1 (ok)
+Merging libvoikko-4.3.3->4.3.3 (ok)
+Merging yt-dlp-2026.08.19->2026.12.06 (ok)
+Merging xfce4-screensaver-4.20.2p0->4.20.2p0 (ok)
+Merging py3-requests-2.33.1->2.34.2 (ok)
+Merging py3-idna-3.11->3.19 (ok)
+Merging gobject-introspection-1.86.0->1.86.0 (ok)
+Merging py3-mutagen-1.47.0p2->1.48.1 (ok)
+Merging py3-cryptodome-3.23.0->3.23.0 (ok)
+Merging py3-gobject3-3.56.2->3.56.3 (ok)
+Merging py3-brotli-1.2.0->1.2.1 (ok)
+Merging py3-setuptools-80.9.0v0->80.9.0v0 (ok)
+Merging py3-packaging-26.0->26.3 (ok)
+Merging glib2-2.86.5->2.88.4 (ok)
+Merging py3-mako-1.3.10p0->1.3.12p0 (ok)
+Merging glslang-16.2.0->16.5.0 (ok)
+Merging py3-cryptodomex-3.23.0->3.23.0 (ok)
+Merging py3-wheel-0.46.3p0->0.48.0 (ok)
+Merging py3-atspi-2.58.2->2.58.2 (ok)
+Merging py3-certifi-2026.1.4->2026.7.22 (ok)
+Merging py3-cairo-1.29.0->1.29.1 (ok)
+Merging py3-beaker-1.13.0p2->1.13.0p3 (ok)
+standard error:
+Error: /dev/sd0h on /usr/local is not large enough (/usr/local/bin/deno)
+Error: /dev/sd0h on /usr/local is not large enough (/usr/local/share/doc/deno/LICENSE.md)
+Error: /dev/sd0h on /usr/local is not large enough (/usr/local/share/doc/deno/README.md)
+Error: ... more files do not fit on /dev/sd0h on /usr/local
+Can't install avahi-glib-0.9rc5p0 because of libraries
+|library glib-2.0.4201.16 not found
+|library gobject-2.0.4200.23 not found
+Can't install polkit-128 because of libraries
+|library gio-2.0.4200.23 not found
+Can't install consolekit2-1.2.7p0 because of libraries
+|library gmodule-2.0.4200.23 not found
+Can't install enchant2-2.8.21 because of libraries
+Can't install exo-4.20.0p0 because of libraries
+|library atk-1.0.21810.5 not found
+|library atk-bridge-2.0.0.5 not found
+|library atspi.1.5 not found
+|library cairo.13.6 not found
+|library gthread-2.0.4200.23 not found
+|library harfbuzz.19.2 not found
+|library pango-1.0.3801.8 not found
+Can't install ffmpegthumbnailer-2.2.2p0 because of libraries
+|library avcodec.28.0 not found
+|library avfilter.14.0 not found
+|library avformat.25.0 not found
+|library avutil.18.0 not found
+Can't install firefox-esr-153.9.0 because of libraries
+Can't install json-glib-1.10.8p0 because of libraries
+Can't install graphene-1.10.8p1 because of libraries
+Can't install glib2-networking-2.90.1 because of libraries
+Can't install libsoup3-3.6.6 because of libraries
+Can't install gstreamer1-1.28.7 because of libraries
+|library ass.3.3 not found
+Can't install gst-libav+gst-plugins-bad+gst-plugins-base+gst-plugins-good-1.28.2->gst-libav-1.28.7+gst-plugins-bad-1.28.7+gst-plugins-base-1.28.7p0+gst-plugins-good-1.28.7: can't resolve gstreamer1-1.28.7
+Can't install gtk+4-4.22.5 because of libraries
+|library harfbuzz-subset.19.2 not found
+Can't install libsecret-0.21.8.2 because of libraries
+Can't install pinentry-1.3.3 because of libraries
+Can't install gcr4-4.4.1 because of libraries
+Can't install gspell-1.14.5 because of libraries
+Can't install gtk-layer-shell-0.10.1 because of libraries
+requests with the bytes received:
+43622	GET /pub/OpenBSD/8.0/packages-stable/amd64/
+11131	GET /pub/OpenBSD/8.0/packages-stable/amd64/quirks-7.228.tgz
+825206	GET /pub/OpenBSD/8.0/packages/amd64/
+983072	GET /pub/OpenBSD/8.0/packages/amd64/updatedb-0p0.tgz
+11131	GET /pub/OpenBSD/8.0/packages-stable/amd64/quirks-7.228.tgz
+527425	GET /pub/OpenBSD/8.0/packages/amd64/gtest-1.18.0.tgz
+2087838	GET /pub/OpenBSD/8.0/packages/amd64/abseil-cpp-20260817.0.tgz
+296380	GET /pub/OpenBSD/8.0/packages-stable/amd64/glib2-2.88.4.tgz
+1794635	GET /pub/OpenBSD/8.0/packages/amd64/libiconv-1.19.tgz
+846105	GET /pub/OpenBSD/8.0/packages/amd64/gettext-runtime-1.0.tgz
+135430	GET /pub/OpenBSD/8.0/packages/amd64/libffi-3.8.0.tgz
+471580	GET /pub/OpenBSD/8.0/packages-stable/amd64/python-3.14.11.tgz
+213035	GET /pub/OpenBSD/8.0/packages/amd64/bzip2-1.0.8p0.tgz
+8160544	GET /pub/OpenBSD/8.0/packages/amd64/sqlite3-3.53.2.tgz
+829436	GET /pub/OpenBSD/8.0/packages-stable/amd64/xz-5.8.5.tgz
+294920	GET /pub/OpenBSD/8.0/packages-stable/amd64/zstd-1.5.7p1.tgz
+608794	GET /pub/OpenBSD/8.0/packages/amd64/lz4-1.10.0.tgz
+2576487	GET /pub/OpenBSD/8.0/packages-stable/amd64/zstd-1.5.7p1.tgz
+50755	GET /pub/OpenBSD/8.0/packages-stable/amd64/py3-yt_dlp_ejs-0.9.0.tgz
+509540	GET /pub/OpenBSD/8.0/packages-stable/amd64/yt-dlp-2026.12.06.tgz
+306600	GET /pub/OpenBSD/8.0/packages-stable/amd64/py3-brotli-1.2.1.tgz
+625525	GET /pub/OpenBSD/8.0/packages/amd64/dbus-1.16.2p1v0.tgz
+335800	GET /pub/OpenBSD/8.0/packages-stable/amd64/deno-2.9.8.tgz
+25695	GET /pub/OpenBSD/8.0/packages/amd64/libudev-openbsd-20260922.tgz
+344560	GET /pub/OpenBSD/8.0/packages-stable/amd64/deno-2.9.8.tgz
+1327534	GET /pub/OpenBSD/8.0/packages/amd64/duktape-2.7.0p1.tgz
+1481841	GET /pub/OpenBSD/8.0/packages/amd64/gmp-6.3.0p0.tgz
+294920	GET /pub/OpenBSD/8.0/packages-stable/amd64/curl-8.24.0.tgz
+516564	GET /pub/OpenBSD/8.0/packages/amd64/nghttp2-1.70.0.tgz
+438856	GET /pub/OpenBSD/8.0/packages/amd64/nghttp3-1.18.0.tgz
+1025975	GET /pub/OpenBSD/8.0/packages/amd64/ngtcp2-1.25.0.tgz
+5137209	GET /pub/OpenBSD/8.0/packages-stable/amd64/curl-8.24.0.tgz
+114748	GET /pub/OpenBSD/8.0/packages/amd64/gsm-1.0.24.tgz
+1234864	GET /pub/OpenBSD/8.0/packages/amd64/mpg123-1.33.7.tgz
+780406	GET /pub/OpenBSD/8.0/packages/amd64/lame-3.101.tgz
+297840	GET /pub/OpenBSD/8.0/packages-stable/amd64/harfbuzz-14.5.1.tgz
+1093552	GET /pub/OpenBSD/8.0/packages/amd64/glew-2.3.1.tgz
+31721	GET /pub/OpenBSD/8.0/packages/amd64/epoll-shim-0.0.20240608.tgz
+797145	GET /pub/OpenBSD/8.0/packages/amd64/libxml-2.15.4.tgz
+250845	GET /pub/OpenBSD/8.0/packages/amd64/wayland-1.26.0.tgz
+467592	GET /pub/OpenBSD/8.0/packages/amd64/libxkbcommon-1.13.2.tgz
+171556	GET /pub/OpenBSD/8.0/packages/amd64/glfw-3.4p2.tgz
+119137	GET /pub/OpenBSD/8.0/packages/amd64/graphite2-1.3.15.tgz
+1890224	GET /pub/OpenBSD/8.0/packages/amd64/dav1d-1.5.4.tgz
+59786	GET /pub/OpenBSD/8.0/packages-stable/amd64/fribidi-1.0.18.tgz
+6537940	GET /pub/OpenBSD/8.0/packages/amd64/aom-3.14.1p0.tgz
+9407036	GET /pub/OpenBSD/8.0/packages/amd64/opus-1.6.1.tgz
+5004131	GET /pub/OpenBSD/8.0/packages-stable/amd64/jpeg-3.2.2v0.tgz
+162398	GET /pub/OpenBSD/8.0/packages/amd64/libv4l-1.24.1.tgz
+64055	GET /pub/OpenBSD/8.0/packages/amd64/libvidstab-1.1.0.tgz
+260640	GET /pub/OpenBSD/8.0/packages/amd64/libogg-1.3.6p0.tgz
+1026269	GET /pub/OpenBSD/8.0/packages/amd64/libvorbis-1.3.7.tgz
+3117949	GET /pub/OpenBSD/8.0/packages/amd64/libvpx-1.16.0p1v0.tgz
+230404	GET /pub/OpenBSD/8.0/packages/amd64/lzo2-2.10p2.tgz
+2754333	GET /pub/OpenBSD/8.0/packages/amd64/libsamplerate-0.2.2p0.tgz
+4693347	GET /pub/OpenBSD/8.0/packages/amd64/sdl2-2.32.10p1.tgz
+172552	GET /pub/OpenBSD/8.0/packages/amd64/giflib-6.1.3p0.tgz
+752907	GET /pub/OpenBSD/8.0/packages/amd64/png-1.6.59.tgz
+226331	GET /pub/OpenBSD/8.0/packages/amd64/lerc-4.2.0.tgz
+1715828	GET /pub/OpenBSD/8.0/packages/amd64/tiff-4.7.2.tgz
+202 packets dropped by kernel
+--- measurement s4-b
+=== measurement end
+lines 96156
+sha256 2446e9659be59413618f856b2322b2e8c0ddb9a4cc076aa5d4d293333911491c
+  | target 8.0
+  | repository http://10.0.2.100/vt-008/series80/
+  | step armed
+  | pending official-packages
+Filesystem  1K-blocks      Used     Avail Capacity  Mounted on
+/dev/sd0h     4894334   4570234     79384    99%    /usr/local
+253
+partial installations: 0
+ 137 openbsd-80-pkg
+rc.firsttime: /usr/local/libexec/kulea/kulea-upgrade
+--- s4-freed: /usr/local/libexec/kulea/kulea-upgrade
+exit status 0 after 72.8 s
+standard output:
+kulea-upgrade: running release 8.0, last completed step: armed
+kulea-upgrade: route to 10.0.2.100 after 0 s
+kulea-upgrade: U6: updating the official packages
+quirks-7.228 signed on 2026-12-20T21:51:59Z
+python-3.13.16->3.14.11 forward dependencies:
+| Dependency of yt-dlp-2026.08.19 on python->=3.13,<3.14 doesn't match
+| Dependency of glib2-2.86.5 on python->=3.13,<3.14 doesn't match
+| Dependency of py3-urllib3-1.26.20p0 on python->=3.13,<3.14 doesn't match
+| Dependency of py3-wheel-0.46.3p0 on python->=3.13,<3.14 doesn't match
+| Dependency of py3-idna-3.11 on python->=3.13,<3.14 doesn't match
+| Dependency of py3-mutagen-1.47.0p2 on python->=3.13,<3.14 doesn't match
+| Dependency of py3-atspi-2.58.2 on python->=3.13,<3.14 doesn't match
+| Dependency of py3-MarkupSafe-3.0.3p0 on python->=3.13,<3.14 doesn't match
+| Dependency of py3-charset-normalizer-3.4.7 on python->=3.13,<3.14 doesn't match
+| Dependency of py3-mako-1.3.10p0 on python->=3.13,<3.14 doesn't match
+| Dependency of py3-requests-2.33.1 on python->=3.13,<3.14 doesn't match
+| Dependency of py3-cairo-1.29.0 on python->=3.13,<3.14 doesn't match
+| Dependency of glslang-16.2.0 on python->=3.13,<3.14 doesn't match
+| Dependency of py3-yt_dlp_ejs-0.8.0 on python->=3.13,<3.14 doesn't match
+| Dependency of py3-cryptodomex-3.23.0 on python->=3.13,<3.14 doesn't match
+| Dependency of simdutf-8.2.0 on python->=3.13,<3.14 doesn't match
+| Dependency of py3-beaker-1.13.0p2 on python->=3.13,<3.14 doesn't match
+| Dependency of xfce4-screensaver-4.20.2p0 on python->=3.13,<3.14 doesn't match
+| Dependency of py3-cryptodome-3.23.0 on python->=3.13,<3.14 doesn't match
+| Dependency of py3-more-itertools-10.8.0p0 on python->=3.13,<3.14 doesn't match
+| Dependency of py3-markdown-3.10.2p0 on python->=3.13,<3.14 doesn't match
+| Dependency of py3-gobject3-3.56.2 on python->=3.13,<3.14 doesn't match
+| Dependency of gobject-introspection-1.86.0 on python->=3.13,<3.14 doesn't match
+| Dependency of py3-brotli-1.2.0 on python->=3.13,<3.14 doesn't match
+| Dependency of py3-certifi-2026.1.4 on python->=3.13,<3.14 doesn't match
+| Dependency of libvoikko-4.3.3 on python->=3.13,<3.14 doesn't match
+| Dependency of libproxy-0.5.12 on python->=3.13,<3.14 doesn't match
+| Dependency of py3-setuptools-80.9.0v0 on python->=3.13,<3.14 doesn't match
+| Dependency of py3-packaging-26.0 on python->=3.13,<3.14 doesn't match
+Merging yt-dlp-2026.08.19->2026.12.06 (ok)
+Merging glib2-2.86.5->2.88.4 (ok)
+Merging py3-urllib3-1.26.20p0->1.26.20p0 (ok)
+Merging py3-wheel-0.46.3p0->0.48.0 (ok)
+Merging py3-idna-3.11->3.19 (ok)
+Merging py3-mutagen-1.47.0p2->1.48.1 (ok)
+Merging py3-atspi-2.58.2->2.58.2 (ok)
+Merging py3-MarkupSafe-3.0.3p0->3.0.3p1 (ok)
+Merging py3-charset-normalizer-3.4.7->3.4.9 (ok)
+Merging py3-mako-1.3.10p0->1.3.12p0 (ok)
+Merging py3-requests-2.33.1->2.34.2 (ok)
+Merging py3-cairo-1.29.0->1.29.1 (ok)
+Merging glslang-16.2.0->16.5.0 (ok)
+Merging py3-yt_dlp_ejs-0.8.0->0.9.0 (ok)
+Merging py3-cryptodomex-3.23.0->3.23.0 (ok)
+Merging simdutf-8.2.0->9.2.1 (ok)
+Merging py3-beaker-1.13.0p2->1.13.0p3 (ok)
+Merging xfce4-screensaver-4.20.2p0->4.20.2p0 (ok)
+Merging py3-cryptodome-3.23.0->3.23.0 (ok)
+Merging py3-more-itertools-10.8.0p0->10.8.0p1 (ok)
+Merging py3-markdown-3.10.2p0->3.10.3p0 (ok)
+Merging py3-gobject3-3.56.2->3.56.3 (ok)
+Merging gobject-introspection-1.86.0->1.86.0 (ok)
+Merging py3-brotli-1.2.0->1.2.1 (ok)
+Merging py3-certifi-2026.1.4->2026.7.22 (ok)
+Merging libvoikko-4.3.3->4.3.3 (ok)
+standard error:
+requests with the bytes received:
+43622	GET /pub/OpenBSD/8.0/packages-stable/amd64/
+11131	GET /pub/OpenBSD/8.0/packages-stable/amd64/quirks-7.228.tgz
+825206	GET /pub/OpenBSD/8.0/packages/amd64/
+294920	GET /pub/OpenBSD/8.0/packages/amd64/updatedb-0p0.tgz
+294920	GET /pub/OpenBSD/8.0/packages-stable/amd64/glib2-2.88.4.tgz
+331420	GET /pub/OpenBSD/8.0/packages-stable/amd64/python-3.14.11.tgz
+305140	GET /pub/OpenBSD/8.0/packages-stable/amd64/xz-5.8.5.tgz
+329960	GET /pub/OpenBSD/8.0/packages-stable/amd64/zstd-1.5.7p1.tgz
+464280	GET /pub/OpenBSD/8.0/packages-stable/amd64/yt-dlp-2026.12.06.tgz
+50755	GET /pub/OpenBSD/8.0/packages-stable/amd64/py3-yt_dlp_ejs-0.9.0.tgz
+294920	GET /pub/OpenBSD/8.0/packages-stable/amd64/py3-brotli-1.2.1.tgz
+308060	GET /pub/OpenBSD/8.0/packages-stable/amd64/curl-8.24.0.tgz
+294920	GET /pub/OpenBSD/8.0/packages-stable/amd64/harfbuzz-14.5.1.tgz
+59786	GET /pub/OpenBSD/8.0/packages-stable/amd64/fribidi-1.0.18.tgz
+65734676	GET /pub/OpenBSD/8.0/packages-stable/amd64/deno-2.9.8.tgz
+344560	GET /pub/OpenBSD/8.0/packages-stable/amd64/jpeg-3.2.2v0.tgz
+102236	GET /pub/OpenBSD/8.0/packages/amd64/py3-atspi-2.58.2.tgz
+23355	GET /pub/OpenBSD/8.0/packages/amd64/py3-MarkupSafe-3.0.3p1.tgz
+200870	GET /pub/OpenBSD/8.0/packages/amd64/libxfce4util-4.20.1.tgz
+299300	GET /pub/OpenBSD/8.0/packages/amd64/py3-urllib3-1.26.20p0.tgz
+302220	GET /pub/OpenBSD/8.0/packages/amd64/glslang-16.5.0.tgz
+308060	GET /pub/OpenBSD/8.0/packages/amd64/py3-cryptodomex-3.23.0.tgz
+308060	GET /pub/OpenBSD/8.0/packages/amd64/shared-mime-info-2.5.1.tgz
+294920	GET /pub/OpenBSD/8.0/packages/amd64/gdk-pixbuf-2.44.8.tgz
+303680	GET /pub/OpenBSD/8.0/packages/amd64/py3-charset-normalizer-3.4.9.tgz
+335800	GET /pub/OpenBSD/8.0/packages/amd64/libwnck3-43.3.tgz
+8946	GET /pub/OpenBSD/8.0/packages/amd64/py3-certifi-2026.7.22.tgz
+436540	GET /pub/OpenBSD/8.0/packages/amd64/adwaita-icon-theme-legacy-46.2p0.tgz
+331420	GET /pub/OpenBSD/8.0/packages/amd64/at-spi2-core-2.60.6.tgz
+17748	GET /pub/OpenBSD/8.0/packages/amd64/gtk4-update-icon-cache-4.22.5.tgz
+190170	GET /pub/OpenBSD/8.0/packages/amd64/py3-idna-3.19.tgz
+334340	GET /pub/OpenBSD/8.0/packages/amd64/adwaita-icon-theme-50.0.tgz
+299300	GET /pub/OpenBSD/8.0/packages/amd64/libgtop2-2.41.3p5.tgz
+305140	GET /pub/OpenBSD/8.0/packages/amd64/libvoikko-4.3.3.tgz
+251405	GET /pub/OpenBSD/8.0/packages/amd64/garcon-4.20.0p0.tgz
+149623	GET /pub/OpenBSD/8.0/packages/amd64/dconf-0.40.0p2.tgz
+305140	GET /pub/OpenBSD/8.0/packages/amd64/py3-setuptools-80.9.0v0.tgz
+296380	GET /pub/OpenBSD/8.0/packages/amd64/libproxy-0.5.12.tgz
+123662	GET /pub/OpenBSD/8.0/packages/amd64/py3-cairo-1.29.1.tgz
+291215	GET /pub/OpenBSD/8.0/packages/amd64/xfconf-4.20.0.tgz
+282741	GET /pub/OpenBSD/8.0/packages/amd64/py3-mako-1.3.12p0.tgz
+297840	GET /pub/OpenBSD/8.0/packages/amd64/py3-gobject3-3.56.3.tgz
+335800	GET /pub/OpenBSD/8.0/packages/amd64/gtk+3-3.24.52.tgz
+308060	GET /pub/OpenBSD/8.0/packages/amd64/py3-markdown-3.10.3p0.tgz
+297840	GET /pub/OpenBSD/8.0/packages/amd64/libxfce4ui-4.20.2p0.tgz
+303680	GET /pub/OpenBSD/8.0/packages/amd64/simdutf-9.2.1.tgz
+92561	GET /pub/OpenBSD/8.0/packages/amd64/py3-wheel-0.48.0.tgz
+173244	GET /pub/OpenBSD/8.0/packages/amd64/py3-beaker-1.13.0p3.tgz
+297840	GET /pub/OpenBSD/8.0/packages/amd64/ffmpeg-9.0.2v1.tgz
+266604	GET /pub/OpenBSD/8.0/packages/amd64/py3-more-itertools-10.8.0p1.tgz
+294920	GET /pub/OpenBSD/8.0/packages/amd64/py3-packaging-26.3.tgz
+303680	GET /pub/OpenBSD/8.0/packages/amd64/librsvg-2.63.2v0.tgz
+303680	GET /pub/OpenBSD/8.0/packages/amd64/xfce4-screensaver-4.20.2p0.tgz
+75708	GET /pub/OpenBSD/8.0/packages/amd64/desktop-file-utils-0.28p0.tgz
+305140	GET /pub/OpenBSD/8.0/packages/amd64/py3-cryptodome-3.23.0.tgz
+263681	GET /pub/OpenBSD/8.0/packages/amd64/py3-requests-2.34.2.tgz
+287296	GET /pub/OpenBSD/8.0/packages/amd64/dbus-glib-0.114v0.tgz
+165707	GET /pub/OpenBSD/8.0/packages/amd64/libxklavier-5.4p2.tgz
+308060	GET /pub/OpenBSD/8.0/packages/amd64/cairo-1.18.6.tgz
+305140	GET /pub/OpenBSD/8.0/packages/amd64/py3-mutagen-1.48.1.tgz
+789 packets dropped by kernel
+  | target 8.0
+  | repository http://10.0.2.100/vt-008/series80/
+  | step complete
+Filesystem  1K-blocks      Used     Avail Capacity  Mounted on
+/dev/sd0h     4894334   3018684   1630934    65%    /usr/local
+253
+partial installations: 0
+   2 kuleatest-80-pkg
+ 246 openbsd-80-pkg
+RIGFILE out 9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa job-status
+RIGFILE out 1d5904eb0d1d8513788a1f02e6b3285d4256cc5e4cf5b331aefc5ae92071fc7a run.tgz
+archive of the results written to /dev/rsd1c
+=== job end 0

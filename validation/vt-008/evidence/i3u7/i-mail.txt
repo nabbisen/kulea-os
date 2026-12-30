@@ -1,0 +1,23 @@
+Subject: rig.my.domain rc.firsttime output
+kulea-upgrade: running release 8.0, last completed step: official-done
+kulea-upgrade: route to 10.0.2.100 after 0 s
+kulea-upgrade: U7: updating the kulea packages
+kulea-upgrade: pkg_add ended with status 0; reading back
+kulea-upgrade: state: step kulea-done
+kulea-upgrade: starting the script of the target series
+kulea-upgrade: running release 8.0, last completed step: kulea-done
+kulea-upgrade: route to 10.0.2.100 after 0 s
+kulea-upgrade: U8: applying the defaults of the target series
+kulea-upgrade: U8: sysmerge -b
+kulea-upgrade: files that were not merged: /etc/ssl/cert.pem 
+kulea-upgrade: state: step config-done
+kulea-upgrade: U9: checking the result
+kulea-upgrade: packages without the signer of the target series: 5
+kulea-upgrade: same name, not updated: hicolor-icon-theme-0.18
+kulea-upgrade: same name, not updated: mozilla-dicts-en-GB-1.3p1
+kulea-upgrade: same name, not updated: p5-MIME-Base32-1.303p0
+kulea-upgrade: same name, not updated: p5-Regexp-IPv6-0.03p0
+kulea-upgrade: same name, not updated: poppler-data-0.4.12
+kulea-upgrade: pkg_check -n ended with status 0
+kulea-upgrade: state: step complete
+kulea-upgrade: complete

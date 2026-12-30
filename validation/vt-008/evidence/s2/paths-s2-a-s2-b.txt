@@ -1,0 +1,8 @@
+Paths that differ between the measurements s2-a (94595 objects) and s2-b (94600 objects): 7
+changed /bsd (size, sha256)
+added   /home/_sysupgrade
+added   /home/_sysupgrade/BUILDINFO
+added   /home/_sysupgrade/INSTALL.amd64
+added   /home/_sysupgrade/SHA256
+added   /home/_sysupgrade/base80.tgz
+changed /var/log/messages (size, sha256)

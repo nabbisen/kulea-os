@@ -1,0 +1,1 @@
+power removed, QEMU ended with SIGKILL, at request 1 for /8\.0/amd64/comp80\.tgz$: /pub/OpenBSD/8.0/amd64/comp80.tgz

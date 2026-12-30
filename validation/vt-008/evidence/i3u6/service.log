@@ -1,0 +1,5 @@
+200 GET /pub/OpenBSD/8.0/packages-stable/amd64/ HTTP/1.1
+200 GET /pub/OpenBSD/8.0/packages-stable/amd64/quirks-7.228.tgz HTTP/1.1
+200 GET /pub/OpenBSD/8.0/packages/amd64/ HTTP/1.1
+200 GET /pub/OpenBSD/8.0/packages/amd64/abseil-cpp-20260817.0.tgz HTTP/1.1
+200 GET /pub/OpenBSD/8.0/packages/amd64/gtest-1.18.0.tgz HTTP/1.1

@@ -1,0 +1,10 @@
+  | target 8.0
+  | repository http://10.0.2.100/vt-008/series80/
+  | step armed
+  | pending official-packages
+Filesystem  1K-blocks      Used     Avail Capacity  Mounted on
+/dev/sd0h     4894334   4570234     79384    99%    /usr/local
+253
+partial installations: 0
+ 137 openbsd-80-pkg
+rc.firsttime: /usr/local/libexec/kulea/kulea-upgrade

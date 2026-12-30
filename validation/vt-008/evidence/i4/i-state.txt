@@ -1,0 +1,10 @@
+release: 7.9
+ls: /etc/rc.firsttime: No such file or directory
+-rw-r--r--  1 root  wheel      141 Dec 29 15:43 /auto_upgrade.conf
+-rw-------  1 root  wheel  4897648 Dec 29 15:43 /bsd.upgrade
+drwxr-xr-x  2 root  wheel      512 Dec 29 15:43 /home/_sysupgrade
+total 0
+  | target 8.0
+  | repository http://10.0.2.100/vt-008/series80/
+  | step not-upgraded
+lines of /etc/rc.firsttime:

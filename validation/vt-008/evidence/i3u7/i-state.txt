@@ -1,0 +1,10 @@
+release: 8.0
+ls: /auto_upgrade.conf: No such file or directory
+ls: /bsd.upgrade: No such file or directory
+ls: /etc/rc.firsttime: No such file or directory
+drwxr-xr-x  2 root  wheel  512 Dec 29 16:10 /home/_sysupgrade
+total 0
+  | target 8.0
+  | repository http://10.0.2.100/vt-008/series80/
+  | step complete
+lines of /etc/rc.firsttime:

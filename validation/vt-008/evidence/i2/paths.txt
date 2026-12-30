@@ -1,0 +1,62 @@
+reference run vt008-p-iread-1: 94594 objects
+run vt008-p-i2-after-1: 94610 objects
+paths that differ: 59
+removed /etc/X11/xenodm/authdir/authfiles/A:0-6oUas4
+added   /etc/X11/xenodm/authdir/authfiles/A:0-YarmYj
+changed /etc/random.seed (sha256)
+added   /home/_sysupgrade
+added   /home/_sysupgrade/BUILDINFO
+added   /home/_sysupgrade/INSTALL.amd64
+added   /home/_sysupgrade/SHA256
+added   /home/_sysupgrade/base80.tgz
+added   /home/_sysupgrade/bsd
+added   /home/_sysupgrade/bsd.mp
+added   /home/_sysupgrade/bsd.rd
+added   /home/_sysupgrade/comp80.tgz
+changed /tmp/.X0-lock (sha256)
+added   /tmp/.ctf.p7lA9TKb9f
+added   /tmp/job.CpEWxJWs
+added   /tmp/job.CpEWxJWs/job-lib.sh
+added   /tmp/job.CpEWxJWs/job.sh
+added   /tmp/job.CpEWxJWs/lib7.sh
+added   /tmp/job.CpEWxJWs/measure.pl
+added   /tmp/job.CpEWxJWs/net.pl
+removed /tmp/job.LV6zYRfP
+removed /tmp/job.LV6zYRfP/job-lib.sh
+removed /tmp/job.LV6zYRfP/job.sh
+removed /tmp/job.LV6zYRfP/lib7.sh
+removed /tmp/job.LV6zYRfP/measure.pl
+removed /tmp/job.LV6zYRfP/net.pl
+changed /tmp/rig-go (sha256)
+changed /usr/bin/ssh-agent (size, sha256)
+changed /usr/lib/libc.so.103.0 (sha256)
+changed /usr/lib/libcrypto.so.57.2 (size, sha256)
+changed /usr/libexec/ld.so (size, sha256)
+changed /usr/libexec/ld.so.save (size, sha256)
+changed /usr/libexec/sshd-auth (sha256)
+changed /usr/libexec/sshd-session (size, sha256)
+added   /usr/lost+found
+added   /usr/lost+found/#181445
+added   /usr/lost+found/#414790
+changed /usr/sbin/sshd (sha256)
+changed /usr/share/relink/kernel/GENERIC.MP/bsd (size, sha256)
+changed /usr/share/relink/kernel/GENERIC.MP/gap.link (size, sha256)
+changed /usr/share/relink/kernel/GENERIC.MP/gap.o (size, sha256)
+changed /usr/share/relink/kernel/GENERIC.MP/lorder (sha256)
+changed /usr/share/relink/kernel/GENERIC.MP/relink.log (sha256)
+changed /var/cron/log (sha256)
+changed /var/db/host.random (sha256)
+changed /var/db/kernel.SHA256 (sha256)
+changed /var/log/Xorg.0.log (sha256)
+added   /var/log/Xorg.0.log.old
+changed /var/log/daemon (size, sha256)
+changed /var/log/maillog (sha256)
+changed /var/log/messages (size, sha256)
+changed /var/log/wtmp (size, sha256)
+changed /var/log/xenodm.log (sha256)
+added   /var/lost+found
+added   /var/lost+found/#388810
+changed /var/run/dbus/pid (sha256)
+changed /var/run/dmesg.boot (size, sha256)
+changed /var/run/syslog.pid (sha256)
+changed content of /var/db/kernel.SHA256

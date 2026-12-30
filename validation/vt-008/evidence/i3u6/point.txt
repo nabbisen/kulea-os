@@ -1,0 +1,2 @@
+power removed, QEMU ended with SIGKILL, at request 150 for /8\.0/packages/amd64/.*\.tgz$: /pub/OpenBSD/8.0/packages/amd64/py3-MarkupSafe-3.0.3p1.tgz
+power removed, QEMU ended with SIGKILL, at request 150 for /8\.0/packages/amd64/.*\.tgz$: /pub/OpenBSD/8.0/packages/amd64/libvoikko-4.3.3.tgz

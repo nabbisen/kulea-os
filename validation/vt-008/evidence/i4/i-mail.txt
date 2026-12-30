@@ -1,0 +1,3 @@
+Subject: rig.my.domain rc.firsttime output
+kulea-upgrade: state: step not-upgraded
+kulea-upgrade: the upgrade to 8.0 did not take place; nothing was changed

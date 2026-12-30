@@ -1,0 +1,511 @@
+reference run vt008-s-iread-1: 96507 objects
+run vt008-a-i3u6-read-2: 95685 objects
+paths that differ: 33565
+
+Paths outside /usr/local and /var/db/pkg: 96
+removed /.cache
+changed /bsd (size, sha256)
+changed /bsd.booted (size, sha256)
+changed /etc/UPower/UPower.conf (size, sha256)
+removed /etc/X11/xenodm/authdir/authfiles/A:0-FzGVOm
+added   /etc/X11/xenodm/authdir/authfiles/A:0-YNQyUx
+changed /etc/dbus-1/session.conf (sha256)
+changed /etc/dbus-1/system.conf (sha256)
+changed /etc/dbus-1/system.d/ConsoleKit.conf (size, sha256)
+changed /etc/firefox-esr/pledge.rdd (sha256)
+changed /etc/firefox-esr/pledge.utility (sha256)
+changed /etc/kulea/test-daemon.conf (sha256)
+changed /etc/pf.conf (size, sha256)
+changed /etc/profile.d/vte.sh (size, sha256)
+changed /etc/random.seed (sha256)
+added   /etc/rc.firsttime
+added   /etc/signify/kuleatest-79-pkg.pub
+removed /etc/signify/kuleatest-81-pkg.pub
+changed /etc/ssh/ssh_host_mldsa44_ed25519_key (sha256)
+changed /etc/ssh/ssh_host_mldsa44_ed25519_key.pub (sha256)
+changed /etc/xdg/autostart/at-spi-dbus-bus.desktop (size, sha256)
+changed /etc/xdg/autostart/xfce4-power-manager.desktop (size, sha256)
+changed /etc/xdg/autostart/xfsettingsd.desktop (size, sha256)
+added   /root/dbus-daemon.core
+changed /tmp/.X0-lock (sha256)
+removed /tmp/job.WgqrfqdW
+removed /tmp/job.WgqrfqdW/job-lib.sh
+removed /tmp/job.WgqrfqdW/job.sh
+removed /tmp/job.WgqrfqdW/lib7.sh
+removed /tmp/job.WgqrfqdW/measure.pl
+removed /tmp/job.WgqrfqdW/net.pl
+added   /tmp/job.jM2LGGEL
+added   /tmp/job.jM2LGGEL/job-lib.sh
+added   /tmp/job.jM2LGGEL/job.sh
+added   /tmp/job.jM2LGGEL/lib7.sh
+added   /tmp/job.jM2LGGEL/measure.pl
+added   /tmp/job.jM2LGGEL/net.pl
+changed /tmp/rig-go (sha256)
+changed /usr/bin/ssh-agent (size, sha256)
+changed /usr/lib/libc.so.104.0 (sha256)
+changed /usr/lib/libcrypto.so.57.2 (size, sha256)
+changed /usr/libexec/ld.so (sha256)
+changed /usr/libexec/ld.so.save (sha256)
+changed /usr/libexec/smtpd-ca (size, sha256)
+changed /usr/libexec/smtpd-control (size, sha256)
+changed /usr/libexec/smtpd-dispatcher (size, sha256)
+changed /usr/libexec/smtpd-lka (size, sha256)
+changed /usr/libexec/smtpd-queue (size, sha256)
+changed /usr/libexec/smtpd-scheduler (sha256)
+changed /usr/libexec/sshd-auth (size, sha256)
+changed /usr/libexec/sshd-session (size, sha256)
+changed /usr/sbin/httpd (sha256)
+changed /usr/sbin/smtpd (size, sha256)
+changed /usr/sbin/sshd (size, sha256)
+changed /usr/share/relink/kernel/GENERIC.MP/bsd (size, sha256)
+changed /usr/share/relink/kernel/GENERIC.MP/gap.link (size, sha256)
+changed /usr/share/relink/kernel/GENERIC.MP/gap.o (size, sha256)
+changed /usr/share/relink/kernel/GENERIC.MP/lorder (sha256)
+changed /usr/share/relink/kernel/GENERIC.MP/relink.log (sha256)
+changed /var/cron/log (sha256)
+changed /var/db/host.random (sha256)
+changed /var/db/kernel.SHA256 (sha256)
+changed /var/db/kulea/defaults/applied (sha256)
+changed /var/db/kulea/helper/upgrade (size, sha256)
+removed /var/db/kulea/helper/upgrade-apply
+removed /var/db/kulea/helper/upgrade-check
+removed /var/db/kulea/helper/upgrade-signers
+removed /var/db/kulea/helper/upgrade-sysmerge
+changed /var/db/kulea/helper/upgrade-unchanged (size, sha256)
+removed /var/db/kulea/helper/upgrade-unmerged
+changed /var/db/kvm_bsd.db (sha256)
+changed /var/log/Xorg.0.log (sha256)
+changed /var/log/Xorg.0.log.old (size, sha256)
+added   /var/log/ai.log.4360
+changed /var/log/daemon (size, sha256)
+changed /var/log/maillog (size, sha256)
+changed /var/log/messages (size, sha256)
+added   /var/log/upgrade.resp.24647
+changed /var/log/wtmp (sha256)
+changed /var/log/xenodm.log (sha256)
+added   /var/lost+found
+added   /var/lost+found/#388810
+changed /var/mail/tester (size, sha256)
+removed /var/run/dbus/pid
+removed /var/run/dbus/system_bus_socket
+changed /var/run/dmesg.boot (sha256)
+changed /var/run/ld.so.hints (size, sha256)
+removed /var/run/rc.d/messagebus
+changed /var/run/syslog.pid (sha256)
+removed /var/spool/smtpd/queue/1d
+removed /var/spool/smtpd/queue/3b
+added   /var/spool/smtpd/queue/75
+removed /var/spool/smtpd/queue/b8
+added   /var/spool/smtpd/queue/c6
+added   /var/spool/smtpd/queue/f2
+changed content of /var/db/kernel.SHA256
+
+Paths inside them: 33469, by directory and kind
+     7 added   /usr/local/bin
+   412 changed /usr/local/bin
+    14 removed /usr/local/bin
+  1410 added   /usr/local/include
+  3533 changed /usr/local/include
+  1761 removed /usr/local/include
+    13 changed /usr/local/info
+  9288 added   /usr/local/lib
+  2131 changed /usr/local/lib
+  9533 removed /usr/local/lib
+    69 changed /usr/local/libdata
+    64 changed /usr/local/libexec
+     1 added   /usr/local/man
+  1050 changed /usr/local/man
+     5 removed /usr/local/man
+    13 changed /usr/local/sbin
+    25 added   /usr/local/share
+  2455 changed /usr/local/share
+   195 removed /usr/local/share
+   107 added   /var/db/pkg
+   123 removed /var/db/pkg
+     1 added   /var/db/pkg/.libs-abseil-cpp-20260107.1
+     2 changed /var/db/pkg/.libs-abseil-cpp-20260107.1
+     2 removed /var/db/pkg/.libs-boost-1.89.0p1v0
+     2 removed /var/db/pkg/.libs-ffmpeg-8.0.3v1
+     2 removed /var/db/pkg/.libs-firefox-esr-140.17.0
+     1 added   /var/db/pkg/.libs-giflib-5.2.2p0
+     2 changed /var/db/pkg/.libs-giflib-5.2.2p0
+     2 removed /var/db/pkg/.libs-glslang-16.2.0
+     1 added   /var/db/pkg/.libs-gtest-1.15.2
+     2 changed /var/db/pkg/.libs-gtest-1.15.2
+     2 removed /var/db/pkg/.libs-harfbuzz-14.1.0
+     2 removed /var/db/pkg/.libs-hunspell-1.7.2
+     1 added   /var/db/pkg/.libs-jpeg-3.1.4.1v0
+     2 changed /var/db/pkg/.libs-jpeg-3.1.4.1v0
+     1 added   /var/db/pkg/.libs-lerc-4.1.0
+     2 changed /var/db/pkg/.libs-lerc-4.1.0
+     2 removed /var/db/pkg/.libs-libnettle-3.10.2
+     2 removed /var/db/pkg/.libs-libnfs-5.0.2
+     2 removed /var/db/pkg/.libs-libplacebo-7.351.0p0
+     2 removed /var/db/pkg/.libs-libsmb2-6.2.0
+     2 removed /var/db/pkg/.libs-orc-0.4.42
+     2 removed /var/db/pkg/.libs-poppler-26.04.0
+     2 removed /var/db/pkg/.libs-protobuf-6.34.1
+     2 removed /var/db/pkg/.libs-python-3.13.16
+     2 removed /var/db/pkg/.libs-qtbase-5.15.18pl109p0
+     1 added   /var/db/pkg/.libs-x265-4.1p0
+     2 changed /var/db/pkg/.libs-x265-4.1p0
+     4 changed /var/db/pkg/abseil-cpp-20260817.0
+     4 added   /var/db/pkg/adwaita-icon-theme-49.0
+     4 removed /var/db/pkg/adwaita-icon-theme-50.0
+     3 changed /var/db/pkg/adwaita-icon-theme-legacy-46.2p0
+     3 changed /var/db/pkg/aom-3.14.1p0
+     2 changed /var/db/pkg/aspell-0.60.8.2
+     4 added   /var/db/pkg/at-spi2-core-2.58.5
+     4 removed /var/db/pkg/at-spi2-core-2.60.6
+     4 added   /var/db/pkg/avahi-glib-0.9rc4
+     4 removed /var/db/pkg/avahi-glib-0.9rc5p0
+     4 added   /var/db/pkg/avahi-libs-0.9rc4
+     4 removed /var/db/pkg/avahi-libs-0.9rc5p0
+     4 added   /var/db/pkg/boost-1.89.0p1v0
+     4 removed /var/db/pkg/boost-1.91.0p1v0
+     3 added   /var/db/pkg/brotli-1.2.0
+     3 removed /var/db/pkg/brotli-1.2.1
+     3 changed /var/db/pkg/bzip2-1.0.8p0
+     4 added   /var/db/pkg/cairo-1.18.4
+     4 removed /var/db/pkg/cairo-1.18.6
+     2 changed /var/db/pkg/cdparanoia-3.a9.8p5
+     4 added   /var/db/pkg/consolekit2-1.2.6p6
+     4 removed /var/db/pkg/consolekit2-1.2.7p0
+     4 added   /var/db/pkg/cups-libs-2.4.19
+     4 removed /var/db/pkg/cups-libs-2.4.21
+     4 changed /var/db/pkg/curl-8.24.0
+     3 changed /var/db/pkg/dav1d-1.5.4
+     3 changed /var/db/pkg/dbus-1.16.2p1v0
+     2 changed /var/db/pkg/dbus-daemon-launch-helper-1.16.2
+     2 changed /var/db/pkg/dbus-glib-0.114v0
+     3 changed /var/db/pkg/dconf-0.40.0p2
+     4 changed /var/db/pkg/deno-2.9.8
+     3 changed /var/db/pkg/desktop-file-utils-0.28p0
+     2 changed /var/db/pkg/double-conversion-3.3.0
+     3 changed /var/db/pkg/duktape-2.7.0p1
+     4 added   /var/db/pkg/enchant2-2.8.16
+     4 removed /var/db/pkg/enchant2-2.8.21
+     3 changed /var/db/pkg/epoll-shim-0.0.20240608
+     3 changed /var/db/pkg/exo-4.20.0p0
+     4 added   /var/db/pkg/ffmpeg-8.0.3v1
+     4 removed /var/db/pkg/ffmpeg-9.0.2v1
+     3 changed /var/db/pkg/ffmpegthumbnailer-2.2.2p0
+     3 added   /var/db/pkg/firefox-esr-140.17.0
+     3 removed /var/db/pkg/firefox-esr-153.9.0
+     3 changed /var/db/pkg/flac-1.5.0
+     3 changed /var/db/pkg/fribidi-1.0.18
+     3 changed /var/db/pkg/garcon-4.20.0p0
+     4 added   /var/db/pkg/gcr4-4.4.0.1
+     4 removed /var/db/pkg/gcr4-4.4.1
+     4 added   /var/db/pkg/gdk-pixbuf-2.44.6
+     4 removed /var/db/pkg/gdk-pixbuf-2.44.8
+     4 changed /var/db/pkg/gettext-runtime-1.0
+     3 changed /var/db/pkg/giflib-6.1.3p0
+     3 changed /var/db/pkg/glew-2.3.1
+     4 changed /var/db/pkg/glfw-3.4p2
+     4 added   /var/db/pkg/glib2-2.86.5
+     4 removed /var/db/pkg/glib2-2.88.4
+     4 added   /var/db/pkg/glib2-networking-2.80.1p0
+     4 removed /var/db/pkg/glib2-networking-2.90.1
+     4 added   /var/db/pkg/glslang-16.2.0
+     4 removed /var/db/pkg/glslang-16.5.0
+     3 changed /var/db/pkg/gmp-6.3.0p0
+     4 added   /var/db/pkg/gnupg-2.5.18
+     4 removed /var/db/pkg/gnupg-2.5.24p0v0
+     4 added   /var/db/pkg/gnutls-3.8.13
+     4 removed /var/db/pkg/gnutls-3.8.13p1
+     3 changed /var/db/pkg/gobject-introspection-1.86.0
+     3 changed /var/db/pkg/graphene-1.10.8p1
+     3 changed /var/db/pkg/graphite2-1.3.15
+     2 changed /var/db/pkg/greybird-3.23.4p0
+     4 added   /var/db/pkg/gsettings-desktop-schemas-49.1
+     4 removed /var/db/pkg/gsettings-desktop-schemas-50.1
+     3 changed /var/db/pkg/gsm-1.0.24
+     4 added   /var/db/pkg/gspell-1.14.3
+     4 removed /var/db/pkg/gspell-1.14.5
+     4 added   /var/db/pkg/gst-libav-1.28.2
+     4 removed /var/db/pkg/gst-libav-1.28.7
+     4 added   /var/db/pkg/gst-plugins-bad-1.28.2
+     4 removed /var/db/pkg/gst-plugins-bad-1.28.7
+     4 added   /var/db/pkg/gst-plugins-base-1.28.2
+     4 removed /var/db/pkg/gst-plugins-base-1.28.7p0
+     4 added   /var/db/pkg/gst-plugins-good-1.28.2
+     4 removed /var/db/pkg/gst-plugins-good-1.28.7
+     4 added   /var/db/pkg/gstreamer1-1.28.2
+     4 removed /var/db/pkg/gstreamer1-1.28.7
+     3 changed /var/db/pkg/gtest-1.18.0
+     3 changed /var/db/pkg/gtk+3-3.24.52
+     4 added   /var/db/pkg/gtk+4-4.22.3
+     4 removed /var/db/pkg/gtk+4-4.22.5
+     4 added   /var/db/pkg/gtk-layer-shell-0.10.0
+     4 removed /var/db/pkg/gtk-layer-shell-0.10.1
+     4 added   /var/db/pkg/gtk4-update-icon-cache-4.22.3
+     4 removed /var/db/pkg/gtk4-update-icon-cache-4.22.5
+     2 changed /var/db/pkg/gtksourceview4-4.8.4p2
+     4 added   /var/db/pkg/gvfs-1.58.4
+     4 removed /var/db/pkg/gvfs-1.60.3
+     4 added   /var/db/pkg/harfbuzz-14.1.0
+     4 removed /var/db/pkg/harfbuzz-14.5.1
+     1 changed /var/db/pkg/hicolor-icon-theme-0.18
+     5 added   /var/db/pkg/hunspell-1.7.2
+     5 removed /var/db/pkg/hunspell-1.7.3
+     2 changed /var/db/pkg/icu4c-78.3v0
+     3 changed /var/db/pkg/iso-codes-4.20.1
+     3 changed /var/db/pkg/jpeg-3.2.2v0
+     3 added   /var/db/pkg/json-c-0.18
+     3 removed /var/db/pkg/json-c-0.19p0
+     3 changed /var/db/pkg/json-glib-1.10.8p0
+     2 added   /var/db/pkg/kulea-test-config-79.0.0
+     2 removed /var/db/pkg/kulea-test-config-80.0.0
+     3 added   /var/db/pkg/kulea-test-daemon-0.1.0
+     3 removed /var/db/pkg/kulea-test-daemon-0.2.0
+     4 changed /var/db/pkg/lame-3.101
+     3 changed /var/db/pkg/lcms2-2.18pl20260420
+     3 changed /var/db/pkg/lerc-4.2.0
+     4 removed /var/db/pkg/libarchive-3.8.11
+     4 added   /var/db/pkg/libarchive-3.8.9
+     4 added   /var/db/pkg/libass-0.17.3
+     4 removed /var/db/pkg/libass-0.17.5
+     3 changed /var/db/pkg/libassuan-3.0.2p0
+     2 changed /var/db/pkg/libb2-0.98.1v0
+     3 changed /var/db/pkg/libbluray-1.3.4p1
+     3 changed /var/db/pkg/libbs2b-3.1.0p6
+     4 added   /var/db/pkg/libcddb-1.3.2p1
+     4 removed /var/db/pkg/libcddb-1.3.2p2
+     3 changed /var/db/pkg/libcdio-2.2.0
+     2 changed /var/db/pkg/libcdio-paranoia-2.0.2
+     3 changed /var/db/pkg/libdbusmenu-16.04.0p5
+     2 changed /var/db/pkg/libdisplay-info-0.3.0
+     2 changed /var/db/pkg/libdvbpsi-1.3.3
+     1 changed /var/db/pkg/libdvdcss-1.4.3
+     2 changed /var/db/pkg/libdvdnav-6.1.1v0
+     2 changed /var/db/pkg/libdvdread-6.1.3
+     3 added   /var/db/pkg/libebml-1.4.5
+     3 removed /var/db/pkg/libebml-1.4.7
+     3 added   /var/db/pkg/libevent-2.1.12p3
+     3 removed /var/db/pkg/libevent-2.1.13
+     2 changed /var/db/pkg/libexif-0.6.26
+     3 changed /var/db/pkg/libffi-3.8.0
+     4 added   /var/db/pkg/libgcrypt-1.12.2
+     4 removed /var/db/pkg/libgcrypt-1.12.4
+     4 added   /var/db/pkg/libgpg-error-1.59
+     4 removed /var/db/pkg/libgpg-error-1.61
+     4 added   /var/db/pkg/libgsf-1.14.56
+     4 removed /var/db/pkg/libgsf-1.14.60
+     4 added   /var/db/pkg/libgtop2-2.41.3p3
+     4 removed /var/db/pkg/libgtop2-2.41.3p5
+     3 changed /var/db/pkg/libiconv-1.19
+     4 added   /var/db/pkg/libidn-1.43
+     4 removed /var/db/pkg/libidn-1.44
+     2 changed /var/db/pkg/libidn2-2.3.0p0
+     4 added   /var/db/pkg/libksba-1.6.8
+     4 removed /var/db/pkg/libksba-1.8.1
+     3 added   /var/db/pkg/libmagic-5.47p0
+     3 removed /var/db/pkg/libmagic-5.48
+     4 added   /var/db/pkg/libmatroska-1.7.1
+     4 removed /var/db/pkg/libmatroska-1.7.2
+     4 added   /var/db/pkg/libnettle-3.10.2
+     3 removed /var/db/pkg/libnettle-3.10.2p0
+     3 added   /var/db/pkg/libnfs-5.0.2
+     3 removed /var/db/pkg/libnfs-7.0.0pl20260825
+     3 changed /var/db/pkg/libnotify-0.8.8p0
+     3 changed /var/db/pkg/libogg-1.3.6p0
+     4 added   /var/db/pkg/libplacebo-7.351.0p0
+     4 removed /var/db/pkg/libplacebo-7.351.0v0
+     3 changed /var/db/pkg/libproxy-0.5.12
+     2 changed /var/db/pkg/libpsl-0.21.1p1
+     4 added   /var/db/pkg/librsvg-2.62.1v0
+     4 removed /var/db/pkg/librsvg-2.63.2v0
+     3 changed /var/db/pkg/libsamplerate-0.2.2p0
+     4 added   /var/db/pkg/libsecret-0.21.7
+     4 removed /var/db/pkg/libsecret-0.21.8.2
+     3 changed /var/db/pkg/libshout-2.4.5
+     3 added   /var/db/pkg/libsmb2-6.2.0
+     3 removed /var/db/pkg/libsmb2-6.2.0pl20260809
+     2 changed /var/db/pkg/libsndfile-1.2.2p0
+     3 changed /var/db/pkg/libsoup3-3.6.6
+     2 changed /var/db/pkg/libsoxr-0.1.3p0
+     2 changed /var/db/pkg/libtasn1-4.21.0
+     4 changed /var/db/pkg/libtheora-1.2.0v0
+     3 changed /var/db/pkg/libudev-openbsd-20260922
+     2 changed /var/db/pkg/libudfread-1.1.2
+     3 added   /var/db/pkg/libunbound-1.26.0
+     3 removed /var/db/pkg/libunbound-1.26.3
+     3 changed /var/db/pkg/libunibreak-7.0
+     2 changed /var/db/pkg/libunistring-0.9.7
+     2 changed /var/db/pkg/libupnp-1.14.25
+     3 added   /var/db/pkg/libusb1-1.0.29
+     3 removed /var/db/pkg/libusb1-1.0.30
+     4 changed /var/db/pkg/libv4l-1.24.1
+     3 changed /var/db/pkg/libvidstab-1.1.0
+     3 changed /var/db/pkg/libvoikko-4.3.3
+     4 changed /var/db/pkg/libvorbis-1.3.7
+     3 changed /var/db/pkg/libvpx-1.16.0p1v0
+     4 changed /var/db/pkg/libwebp-1.6.0p2
+     3 changed /var/db/pkg/libwnck3-43.3
+     3 changed /var/db/pkg/libxfce4ui-4.20.2p0
+     3 changed /var/db/pkg/libxfce4util-4.20.1
+     4 added   /var/db/pkg/libxfce4windowing-4.20.5
+     4 removed /var/db/pkg/libxfce4windowing-4.20.7
+     4 changed /var/db/pkg/libxkbcommon-1.13.2
+     3 changed /var/db/pkg/libxklavier-5.4p2
+     4 changed /var/db/pkg/libxml-2.15.4
+     1 changed /var/db/pkg/libyaml-0.2.5
+     3 added   /var/db/pkg/lua-5.1.5p8
+     3 removed /var/db/pkg/lua-5.1.5p9
+     3 added   /var/db/pkg/lua-5.2.4p2
+     3 removed /var/db/pkg/lua-5.2.4p3
+     3 changed /var/db/pkg/lz4-1.10.0
+     3 changed /var/db/pkg/lzo2-2.10p2
+     2 changed /var/db/pkg/mousepad-0.7.0
+     1 changed /var/db/pkg/mozilla-dicts-en-GB-1.3p1
+     3 changed /var/db/pkg/mpg123-1.33.7
+     3 added   /var/db/pkg/mpv-0.41.0p0
+     3 removed /var/db/pkg/mpv-0.41.0p1
+     4 removed /var/db/pkg/nettle-4.0p0
+     3 changed /var/db/pkg/nghttp2-1.70.0
+     3 changed /var/db/pkg/nghttp3-1.18.0
+     3 changed /var/db/pkg/ngtcp2-1.25.0
+     2 changed /var/db/pkg/npth-1.8
+     3 added   /var/db/pkg/nspr-4.38.2
+     3 removed /var/db/pkg/nspr-4.40
+     4 added   /var/db/pkg/nss-3.123.1
+     4 removed /var/db/pkg/nss-3.130p0
+     2 changed /var/db/pkg/opencore-amr-0.1.6
+     4 added   /var/db/pkg/openjp2-2.5.4
+     4 removed /var/db/pkg/openjp2-2.5.4p0
+     3 changed /var/db/pkg/opus-1.6.1
+     3 added   /var/db/pkg/orc-0.4.42
+     3 removed /var/db/pkg/orc-0.4.44
+     4 added   /var/db/pkg/p11-kit-0.26.2p0
+     4 removed /var/db/pkg/p11-kit-0.26.5
+     1 changed /var/db/pkg/p5-MIME-Base32-1.303p0
+     1 changed /var/db/pkg/p5-Regexp-IPv6-0.03p0
+     4 added   /var/db/pkg/p5-URI-5.34p0
+     4 removed /var/db/pkg/p5-URI-5.37
+     4 added   /var/db/pkg/pango-1.57.1
+     4 removed /var/db/pkg/pango-1.58.2
+     2 changed /var/db/pkg/parole-4.20.0
+     4 changed /var/db/pkg/pcre2-10.48
+     4 added   /var/db/pkg/pinentry-1.3.2p2
+     4 removed /var/db/pkg/pinentry-1.3.3
+     3 changed /var/db/pkg/png-1.6.59
+     4 added   /var/db/pkg/polkit-127p0
+     4 removed /var/db/pkg/polkit-128
+     4 added   /var/db/pkg/poppler-26.04.0
+     4 removed /var/db/pkg/poppler-26.09.0
+     1 changed /var/db/pkg/poppler-data-0.4.12
+     4 added   /var/db/pkg/protobuf-6.34.1
+     4 removed /var/db/pkg/protobuf-7.36.2
+     4 added   /var/db/pkg/py3-MarkupSafe-3.0.3p0
+     4 removed /var/db/pkg/py3-MarkupSafe-3.0.3p1
+     3 changed /var/db/pkg/py3-atspi-2.58.2
+     4 added   /var/db/pkg/py3-beaker-1.13.0p2
+     4 removed /var/db/pkg/py3-beaker-1.13.0p3
+     4 added   /var/db/pkg/py3-brotli-1.2.0
+     4 removed /var/db/pkg/py3-brotli-1.2.1
+     4 added   /var/db/pkg/py3-cairo-1.29.0
+     4 removed /var/db/pkg/py3-cairo-1.29.1
+     4 added   /var/db/pkg/py3-certifi-2026.1.4
+     4 removed /var/db/pkg/py3-certifi-2026.7.22
+     4 added   /var/db/pkg/py3-charset-normalizer-3.4.7
+     4 removed /var/db/pkg/py3-charset-normalizer-3.4.9
+     3 changed /var/db/pkg/py3-cryptodome-3.23.0
+     3 changed /var/db/pkg/py3-cryptodomex-3.23.0
+     4 added   /var/db/pkg/py3-gobject3-3.56.2
+     4 removed /var/db/pkg/py3-gobject3-3.56.3
+     4 added   /var/db/pkg/py3-idna-3.11
+     4 removed /var/db/pkg/py3-idna-3.19
+     4 added   /var/db/pkg/py3-mako-1.3.10p0
+     4 removed /var/db/pkg/py3-mako-1.3.12p0
+     4 added   /var/db/pkg/py3-markdown-3.10.2p0
+     4 removed /var/db/pkg/py3-markdown-3.10.3p0
+     4 added   /var/db/pkg/py3-more-itertools-10.8.0p0
+     4 removed /var/db/pkg/py3-more-itertools-10.8.0p1
+     4 added   /var/db/pkg/py3-mutagen-1.47.0p2
+     4 removed /var/db/pkg/py3-mutagen-1.48.1
+     4 added   /var/db/pkg/py3-packaging-26.0
+     4 removed /var/db/pkg/py3-packaging-26.3
+     4 added   /var/db/pkg/py3-requests-2.33.1
+     4 removed /var/db/pkg/py3-requests-2.34.2
+     2 changed /var/db/pkg/py3-setuptools-80.9.0v0
+     3 changed /var/db/pkg/py3-urllib3-1.26.20p0
+     4 added   /var/db/pkg/py3-wheel-0.46.3p0
+     4 removed /var/db/pkg/py3-wheel-0.48.0
+     4 added   /var/db/pkg/py3-yt_dlp_ejs-0.8.0
+     4 removed /var/db/pkg/py3-yt_dlp_ejs-0.9.0
+     4 added   /var/db/pkg/python-3.13.16
+     4 removed /var/db/pkg/python-3.14.11
+     4 added   /var/db/pkg/qtbase-5.15.18pl109p0
+     4 removed /var/db/pkg/qtbase-5.15.19pl0p0
+     4 added   /var/db/pkg/qtsvg-5.15.18pl5
+     4 removed /var/db/pkg/qtsvg-5.15.19pl0
+     4 added   /var/db/pkg/qtx11extras-5.15.18pl0
+     4 removed /var/db/pkg/qtx11extras-5.15.19pl0
+     3 changed /var/db/pkg/quirks-7.228
+     2 changed /var/db/pkg/ristretto-0.14.0
+     2 changed /var/db/pkg/sdl-1.2.15p12
+     3 changed /var/db/pkg/sdl-image-1.2.12p5
+     4 changed /var/db/pkg/sdl2-2.32.10p1
+     3 changed /var/db/pkg/shaderc-2025.5p0
+     4 added   /var/db/pkg/shared-mime-info-2.4p1
+     4 removed /var/db/pkg/shared-mime-info-2.5.1
+     4 added   /var/db/pkg/simdutf-8.2.0
+     4 removed /var/db/pkg/simdutf-9.2.1
+     2 changed /var/db/pkg/soundtouch-2.3.3
+     4 changed /var/db/pkg/speex-1.2.1
+     3 changed /var/db/pkg/speexdsp-1.2.1
+     3 changed /var/db/pkg/sqlite3-3.53.2
+     3 changed /var/db/pkg/startup-notification-0.12p9
+     3 changed /var/db/pkg/svt-av1-4.0.1
+     2 changed /var/db/pkg/taglib-2.0.2
+     4 removed /var/db/pkg/thunar-4.20.10
+     4 added   /var/db/pkg/thunar-4.20.8
+     4 changed /var/db/pkg/tiff-4.7.2
+     4 added   /var/db/pkg/tumbler-4.20.1p0
+     4 removed /var/db/pkg/tumbler-4.20.2
+     3 changed /var/db/pkg/twolame-0.4.0p0
+     3 changed /var/db/pkg/updatedb-0p0
+     4 added   /var/db/pkg/upower-1.91.0
+     4 removed /var/db/pkg/upower-1.91.3
+     3 added   /var/db/pkg/vlc-3.0.23p5
+     3 removed /var/db/pkg/vlc-3.0.24
+     4 added   /var/db/pkg/vte3-0.82.3
+     4 removed /var/db/pkg/vte3-0.84.1
+     3 added   /var/db/pkg/vte3-common-0.82.3
+     3 removed /var/db/pkg/vte3-common-0.84.1
+     3 added   /var/db/pkg/vulkan-headers-1.4.341.0
+     3 removed /var/db/pkg/vulkan-headers-1.4.357.0
+     4 added   /var/db/pkg/vulkan-loader-1.4.341.0
+     4 removed /var/db/pkg/vulkan-loader-1.4.357.0
+     4 added   /var/db/pkg/wavpack-5.8.1p0
+     4 removed /var/db/pkg/wavpack-5.9.0
+     4 changed /var/db/pkg/wayland-1.26.0
+     3 changed /var/db/pkg/x264-20250909
+     3 changed /var/db/pkg/x265-4.3
+     2 changed /var/db/pkg/xfce-4.20.0p0
+     2 changed /var/db/pkg/xfce4-appfinder-4.20.0p0
+     2 changed /var/db/pkg/xfce4-mixer-4.20.0p0
+     2 changed /var/db/pkg/xfce4-notifyd-0.9.7p0
+     4 added   /var/db/pkg/xfce4-panel-4.20.7
+     4 removed /var/db/pkg/xfce4-panel-4.20.8
+     3 added   /var/db/pkg/xfce4-power-manager-4.20.0p0
+     3 removed /var/db/pkg/xfce4-power-manager-4.20.1
+     2 changed /var/db/pkg/xfce4-screensaver-4.20.2p0
+     2 changed /var/db/pkg/xfce4-session-4.20.4
+     4 added   /var/db/pkg/xfce4-settings-4.20.4
+     4 removed /var/db/pkg/xfce4-settings-4.20.5
+     2 changed /var/db/pkg/xfce4-taskmanager-1.6.0
+     2 changed /var/db/pkg/xfce4-terminal-1.2.0
+     2 changed /var/db/pkg/xfce4-xkb-0.9.0p0
+     3 changed /var/db/pkg/xfconf-4.20.0
+     2 changed /var/db/pkg/xfdesktop-4.20.2
+     4 added   /var/db/pkg/xfwm4-4.20.0p0
+     4 removed /var/db/pkg/xfwm4-4.20.0p2
+     2 changed /var/db/pkg/xfwm4-themes-4.10.0p0
+     3 changed /var/db/pkg/xvidcore-1.3.7
+     3 changed /var/db/pkg/xz-5.8.5
+     4 added   /var/db/pkg/yt-dlp-2026.08.19
+     3 removed /var/db/pkg/yt-dlp-2026.12.06
+     3 changed /var/db/pkg/zimg-3.0.6
+     4 changed /var/db/pkg/zstd-1.5.7p1

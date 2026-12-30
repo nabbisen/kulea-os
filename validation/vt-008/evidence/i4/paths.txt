@@ -1,0 +1,56 @@
+reference run vt008-p-iread-1: 94594 objects
+run vt008-i4-iread-1: 94602 objects
+paths that differ: 53
+added   /auto_upgrade.conf
+changed /bsd (size, sha256)
+changed /bsd.booted (size, sha256)
+added   /bsd.upgrade
+removed /etc/X11/xenodm/authdir/authfiles/A:0-6oUas4
+added   /etc/X11/xenodm/authdir/authfiles/A:0-qGJ1sC
+added   /etc/kulea-vt008-netcheck
+changed /etc/random.seed (sha256)
+added   /home/_sysupgrade
+changed /tmp/.X0-lock (sha256)
+added   /tmp/job.CJ9BJoPG
+added   /tmp/job.CJ9BJoPG/job-lib.sh
+added   /tmp/job.CJ9BJoPG/job.sh
+added   /tmp/job.CJ9BJoPG/lib7.sh
+added   /tmp/job.CJ9BJoPG/measure.pl
+added   /tmp/job.CJ9BJoPG/net.pl
+removed /tmp/job.LV6zYRfP
+removed /tmp/job.LV6zYRfP/job-lib.sh
+removed /tmp/job.LV6zYRfP/job.sh
+removed /tmp/job.LV6zYRfP/lib7.sh
+removed /tmp/job.LV6zYRfP/measure.pl
+removed /tmp/job.LV6zYRfP/net.pl
+changed /usr/bin/ssh-agent (size, sha256)
+changed /usr/lib/libc.so.103.0 (sha256)
+changed /usr/lib/libcrypto.so.57.2 (size, sha256)
+changed /usr/libexec/ld.so (sha256)
+changed /usr/libexec/ld.so.save (sha256)
+changed /usr/libexec/sshd-auth (sha256)
+changed /usr/libexec/sshd-session (size, sha256)
+changed /usr/sbin/sshd (size, sha256)
+changed /usr/share/relink/kernel/GENERIC.MP/bsd (size, sha256)
+changed /usr/share/relink/kernel/GENERIC.MP/gap.link (sha256)
+changed /usr/share/relink/kernel/GENERIC.MP/gap.o (size, sha256)
+changed /usr/share/relink/kernel/GENERIC.MP/lorder (sha256)
+changed /usr/share/relink/kernel/GENERIC.MP/relink.log (sha256)
+changed /var/cron/log (size, sha256)
+changed /var/db/host.random (sha256)
+changed /var/db/kernel.SHA256 (sha256)
+added   /var/db/kulea/helper
+added   /var/db/kulea/helper/upgrade
+changed /var/log/Xorg.0.log (sha256)
+added   /var/log/Xorg.0.log.old
+changed /var/log/daemon (size, sha256)
+changed /var/log/maillog (size, sha256)
+changed /var/log/messages (size, sha256)
+changed /var/log/wtmp (size, sha256)
+changed /var/log/xenodm.log (sha256)
+changed /var/mail/tester (size, sha256)
+changed /var/run/dbus/pid (sha256)
+changed /var/run/dmesg.boot (sha256)
+changed /var/run/syslog.pid (sha256)
+added   /var/spool/smtpd/queue/2a
+changed content of /var/db/kernel.SHA256

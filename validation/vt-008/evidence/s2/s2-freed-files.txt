@@ -1,0 +1,21 @@
+-rw-r--r--  1 root  wheel      141 Dec 29 15:32 /auto_upgrade.conf
+-rwx------  1 root  wheel  4897648 Dec 29 15:32 /bsd.upgrade
+-rw-r--r--  1 root  wheel      167 Dec 29 15:32 /etc/rc.firsttime
+drwxr-xr-x  2 root  wheel      512 Dec 29 15:32 /home/_sysupgrade
+total 1626304
+-rw-r--r--  1 root  wheel         54 Dec 29 15:32 BUILDINFO
+-rw-r--r--  1 root  wheel      44889 Dec 29 15:31 INSTALL.amd64
+-rw-r--r--  1 root  wheel       1992 Dec 29 15:32 SHA256
+-rw-r--r--  1 root  wheel  556114868 Dec 29 15:32 base80.tgz
+-rw-r--r--  1 root  wheel   33274491 Dec 29 15:32 bsd
+-rw-r--r--  1 root  wheel   33437596 Dec 29 15:32 bsd.mp
+-rw-r--r--  1 root  wheel    4897648 Dec 29 15:32 bsd.rd
+-rw-r--r--  1 root  wheel  103842427 Dec 29 15:32 comp80.tgz
+-rw-r--r--  1 root  wheel    2809404 Dec 29 15:32 game80.tgz
+-rw-r--r--  1 root  wheel    8619287 Dec 29 15:32 man80.tgz
+-rw-r--r--  1 root  wheel   48710086 Dec 29 15:32 xbase80.tgz
+-rw-r--r--  1 root  wheel   23575174 Dec 29 15:32 xfont80.tgz
+-rw-r--r--  1 root  wheel   12021505 Dec 29 15:32 xserv80.tgz
+-rw-r--r--  1 root  wheel    4677743 Dec 29 15:32 xshare80.tgz
+Filesystem  1K-blocks      Used     Avail Capacity  Mounted on
+/dev/sd0l     9347374    813172   8066834    10%    /home

@@ -1,0 +1,14 @@
+Subject: rig.my.domain rc.firsttime output
+kulea-upgrade: running release 8.0, last completed step: armed
+kulea-upgrade: route to 10.0.2.100 after 0 s
+kulea-upgrade: U6: updating the official packages
+kulea-upgrade: pkg_add ended with status 1; reading back
+kulea-upgrade: state: step armed, pending official-packages
+kulea-upgrade: quirks is not of the target (signer ); scheduled for the next start
+Subject: rig.my.domain rc.firsttime output
+kulea-upgrade: running release 8.0, last completed step: armed
+kulea-upgrade: route to 10.0.2.100 after 0 s
+kulea-upgrade: U6: updating the official packages
+kulea-upgrade: pkg_add ended with status 1; reading back
+kulea-upgrade: state: step armed, pending official-packages
+kulea-upgrade: quirks is not of the target (signer ); scheduled for the next start

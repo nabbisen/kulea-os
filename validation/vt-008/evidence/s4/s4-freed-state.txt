@@ -1,0 +1,9 @@
+  | target 8.0
+  | repository http://10.0.2.100/vt-008/series80/
+  | step complete
+Filesystem  1K-blocks      Used     Avail Capacity  Mounted on
+/dev/sd0h     4894334   3018684   1630934    65%    /usr/local
+253
+partial installations: 0
+   2 kuleatest-80-pkg
+ 246 openbsd-80-pkg

@@ -1,0 +1,2 @@
+Filesystem  1K-blocks      Used     Avail Capacity  Mounted on
+/dev/sd0f     4071582   3521458    346546    92%    /usr

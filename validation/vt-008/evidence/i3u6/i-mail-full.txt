@@ -1,0 +1,48 @@
+From root@rig.my.domain Tue Dec 29 16:19:15 2026
+Return-Path: <root@rig.my.domain>
+Delivered-To: root@rig.my.domain
+Received: from localhost (rig.my.domain [local])
+	by rig.my.domain (OpenSMTPD) with ESMTPA id 750313d2
+	for <root@rig.my.domain>;
+	Tue, 29 Dec 2026 16:19:15 +0000 (UTC)
+From: Charlie Root <root@rig.my.domain>
+Date: Tue, 29 Dec 2026 16:19:15 +0000 (UTC)
+To: root@rig.my.domain
+Subject: rig.my.domain rc.firsttime output
+Message-ID: <72c2162c47e8820b@rig.my.domain>
+
+kulea-upgrade: running release 8.0, last completed step: armed
+kulea-upgrade: route to 10.0.2.100 after 0 s
+kulea-upgrade: U6: updating the official packages
+Use of uninitialized value in string eq at /usr/libdata/perl5/OpenBSD/Signature.pm line 147.
+Use of uninitialized value $s in hash element at /usr/libdata/perl5/OpenBSD/PackageName.pm line 47.
+Use of uninitialized value $n in pattern match (m//) at /usr/libdata/perl5/OpenBSD/PackageName.pm line 52.
+pkg_add: Can't locate object method "compare" via package "OpenBSD::PackageName::Stem"
+kulea-upgrade: pkg_add ended with status 1; reading back
+kulea-upgrade: state: step armed, pending official-packages
+kulea-upgrade: quirks is not of the target (signer ); scheduled for the next start
+
+From root@rig.my.domain Tue Dec 29 16:22:45 2026
+Return-Path: <root@rig.my.domain>
+Delivered-To: root@rig.my.domain
+Received: from localhost (rig.my.domain [local])
+	by rig.my.domain (OpenSMTPD) with ESMTPA id c65efe16
+	for <root@rig.my.domain>;
+	Tue, 29 Dec 2026 16:22:45 +0000 (UTC)
+From: Charlie Root <root@rig.my.domain>
+Date: Tue, 29 Dec 2026 16:22:45 +0000 (UTC)
+To: root@rig.my.domain
+Subject: rig.my.domain rc.firsttime output
+Message-ID: <6bd82cb239760d1b@rig.my.domain>
+
+kulea-upgrade: running release 8.0, last completed step: armed
+kulea-upgrade: route to 10.0.2.100 after 0 s
+kulea-upgrade: U6: updating the official packages
+Use of uninitialized value in string eq at /usr/libdata/perl5/OpenBSD/Signature.pm line 147.
+Use of uninitialized value $s in hash element at /usr/libdata/perl5/OpenBSD/PackageName.pm line 47.
+Use of uninitialized value $n in pattern match (m//) at /usr/libdata/perl5/OpenBSD/PackageName.pm line 52.
+pkg_add: Can't locate object method "compare" via package "OpenBSD::PackageName::Stem"
+kulea-upgrade: pkg_add ended with status 1; reading back
+kulea-upgrade: state: step armed, pending official-packages
+kulea-upgrade: quirks is not of the target (signer ); scheduled for the next start
+

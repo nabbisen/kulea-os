@@ -1,0 +1,29 @@
+--- conditions
+2026-12-29T15:47:15Z
+OpenBSD rig.my.domain 7.9 GENERIC.MP#43
+controlling terminal of the job: ??      
+/etc/installurl: http://10.0.2.100/pub/OpenBSD
+--- measurement i-end
+=== measurement end
+lines 94612
+sha256 b22db6ab7d003c915538ee360c98fe4d71a50c8e21bbf8ba0a188228920afbb4
+release: 7.9
+ls: /etc/rc.firsttime: No such file or directory
+-rw-r--r--  1 root  wheel      141 Dec 29 15:43 /auto_upgrade.conf
+-rw-------  1 root  wheel  4897648 Dec 29 15:43 /bsd.upgrade
+drwxr-xr-x  2 root  wheel      512 Dec 29 15:43 /home/_sysupgrade
+total 0
+  | target 8.0
+  | repository http://10.0.2.100/vt-008/series80/
+  | step not-upgraded
+lines of /etc/rc.firsttime:
+installed: 252
+partial installations: 0
+ 252 
+Subject: rig.my.domain rc.firsttime output
+kulea-upgrade: state: step not-upgraded
+kulea-upgrade: the upgrade to 8.0 did not take place; nothing was changed
+RIGFILE out 9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa job-status
+RIGFILE out 68867c5259192547c9b2c511f8eb2e28a2633da991def3127a664b6d457998a8 run.tgz
+archive of the results written to /dev/rsd1c
+=== job end 0
