@@ -11,13 +11,13 @@ An RFC plans one unit of work of the kulea OS project. The lifecycle of RFCs, th
 
 ## Accepted
 
-None.
+| ID | Title | Covers | Handoffs |
+|----|-------|--------|----------|
+| 006 | [Installation and storage](./accepted/006-installation-and-storage.md) | VT-001, VT-033, VT-002, VT-003, VT-004, VT-005 | [handoffs](./handoffs/006-installation-and-storage/README.md) |
 
 ## Proposed
 
-| ID | Title | Covers |
-|----|-------|--------|
-| 006 | [Installation and storage](./proposed/006-installation-and-storage.md) | VT-001, VT-033, VT-002, VT-003, VT-004, VT-005 |
+None.
 
 ## Implemented
 

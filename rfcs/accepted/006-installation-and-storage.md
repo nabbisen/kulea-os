@@ -1,6 +1,6 @@
 # RFC 006 — Installation and storage
 
-**Status.** Proposed
+**Status.** Accepted
 **Tracks.** The fourth group of Phase 1 (KOS-PMG-04, section 4.2): validation tasks VT-001, VT-002, VT-003, VT-033, VT-004, and VT-005. Related decisions: ADR-0001, ADR-0003, and ADR-0023 (Accepted); ADR-0007, ADR-0012, ADR-0013, ADR-0017, and ADR-0028 (Proposed).
 **Touches.** New directories under `validation/`, one for each task. After the review of the records: the documents of section 14.
 
@@ -64,7 +64,7 @@ Sections 5.1 and 5.2 of RFC 001 apply: the form of a record, the work area, and 
 
 | Handoff | Task | Guest | Depends on |
 |---|---|---|---|
-| H-006-01 | VT-001 installer prototype: the installation script in a changed root under the standard kernel | An installed guest of OpenBSD 8.0 as the environment, with a second and a third virtual disk as the target and as the disk that must stay unchanged | RFC 005 done |
+| H-006-01 | VT-001 installer prototype: the installation script in a changed root under the standard kernel | An installed guest of OpenBSD 8.0 as the environment, with further virtual disks: the target, the source of the sets, and one that must stay unchanged | RFC 005 done |
 | H-006-02 | VT-033 installation image assembly | The build host | H-006-01 |
 | H-006-03 | VT-002 live installation medium | A guest that starts from the image of H-006-02 | H-006-02 |
 | H-006-04 | VT-003 standard installer path: the text installer with a site set | A guest installed from the same image | H-006-03 |
@@ -79,7 +79,7 @@ VT-001 comes first, because ADR-0012 depends on it most: if the script cannot be
 
 Section 5.2 of RFC 003 applies without change: the coverage table, its four results, and the rule that the Handoff lists the rows. A result names the condition under which it was observed.
 
-The rows come from KOS-PMG-04, section 3, and from these places: ADR-0012, section 8, items 1 to 17; ADR-0013, section 8, items 1 and 2; the verification requirement of ADR-0028 on the root password; the assumptions that KOS-SEC-04 assigns to VT-002 and VT-005 for the workflows WF-01 and WF-02; and the invocations that KOS-OPS-01, section 6, leaves to VT-002 and VT-033.
+The rows come from KOS-PMG-04, section 3, and from these places: ADR-0012, section 8, items 1 to 17; ADR-0013, section 6, rule 11, and section 8, items 1 and 2; KOS-ARC-05, section 5.5, on a volume that an earlier installation left; the entries UI-01 to UI-04 of KOS-ARC-02, section 7.2; the verification requirement of ADR-0028 on the root password; the assumptions that KOS-SEC-04 assigns to VT-002 and VT-005 for the workflows WF-01 and WF-02; and the invocations that KOS-OPS-01, section 6, leaves to VT-002 and VT-033.
 
 ### 5.3 Prototypes
 
@@ -177,7 +177,7 @@ The evidence is the records. The architecture role reviews each one against its 
 | 3 | The installation of packages under the RAM disk kernel may not complete. | One row of VT-003 | ADR-0012, section 8, item 16, names the row that stands in its place. |
 | 4 | The image may exceed 7,000 MiB, or the measured minimum sizes may exceed 32 GB and 4 GB. | A limit of a requirement is not met | Reported to the project owner with the figures. ADR-0013, section 8, item 1, names the two ways out; the choice is the owner's. |
 | 5 | The default application set is not decided. | Sizes of a working set, not of the product | Section 5.3, rule 2. The measurement is repeated when the set is decided. |
-| 6 | KOS-ARC-08, section 6.4, and KOS-ARC-05, section 3.5, name different scripts for the root password and the interface files. | The site set of VT-003 cannot follow both | Settled in the documents, on the results of VT-008, before H-006-04 is issued. |
+| 6 | KOS-ARC-08, section 6.4, and KOS-ARC-05, section 3.5, name different scripts for the root password and the interface files. | The site set of VT-003 cannot follow both | Settled with version 0.20.0 of the project, on the results of VT-008: the apply script does both, and the site script runs it in its step 4 (KOS-ARC-05, section 3.5). VT-003 runs the site script so, and the table of that section is written anew on its result. |
 | 7 | A guest of the rig suspends and hibernates only with the additions that VT-013 found. Whether the key of the volume can be looked for in the memory of a suspended guest is not known. | Rows of VT-005 may be "not observable in the rig" or "not determined" | H-006-06 determines it first and reports before other work on those rows. |
 | 8 | A pause of the heat guard falls into a step that is timed or that waits for input. | A run that is not valid, or a duration that is wrong | The jobs fail when a step did not take place, and a run is judged from its output, not from its exit status. A timed step that a pause touched is taken again. |
 | 9 | The amount of work is not estimated. | The end of the group is not known | The architecture role reports after each Handoff. |
@@ -213,3 +213,4 @@ A change to an Approved document is shown to the project owner before it is made
 | Date | Change |
 |---|---|
 | 2026-12-30 | Proposed. |
+| 2026-12-30 | Accepted by the project owner, with the retrieval of section 4.3. Before the move the architecture role drafted the first Handoff and added from it: the source of the sets among the disks of H-006-01 (section 5.1); the read-back, the volume of an earlier installation, and the entries UI-01 to UI-04 among the places of section 5.2. Risk 6 states what version 0.20.0 has settled. Moved to `accepted/`. |

@@ -20,7 +20,7 @@ As of 2026-12-30: **Phase 1, feasibility validation.** No software has been rele
 | Measure | State |
 |---|---|
 | Validation tasks of priority A, which gate G1 needs | 13 of 31 complete (VT-032, VT-039, VT-027, VT-044, VT-015, VT-013, VT-014, VT-017, VT-012, VT-007, VT-009, VT-010, VT-008). Of VT-007 the results of five rows are withheld for now (KOS-OPS-05, section 5.6) |
-| RFCs | 001 to 005 done |
+| RFCs | 001 to 005 done. RFC 006, for the fourth theme of section 4, is accepted and in work |
 | Decisions | 8 accepted at gate G0; 24 proposed, of which gate G1 decides most |
 
 ## 2. Versions and release units
@@ -79,7 +79,7 @@ The order is that of KOS-PMG-04, section 4.2. One theme is one RFC.
 | Environment, release facts, base conformance | VT-032, VT-039, VT-027, VT-044 | Done (RFC 001, RFC 002) |
 | Desktop profile, session, toolkit, privilege | VT-015, VT-013, VT-014, VT-017, VT-012 | Done (RFC 003) |
 | Updates, release upgrade, package repository, offline packages | VT-007, VT-008, VT-009, VT-010 | Done (RFC 005). The questions of design that they leave open are the matters 8 to 12 and 14 of KOS-PMG-02, section 7. VT-008 found the damage of matter 8 also in the release upgrade. The matters 8 to 10 and 14 are decided before gate G1 |
-| Installation and storage | VT-001, VT-002, VT-003, VT-033, VT-004, VT-005 | Planned |
+| Installation and storage | VT-001, VT-002, VT-003, VT-033, VT-004, VT-005 | In work (RFC 006). VT-001 is the first |
 | Network, firewall, removable media, backup | VT-023, VT-024, VT-021, VT-040 | Planned |
 | Accessibility, localization, applications | VT-018, VT-019, VT-020 | Planned |
 | Verification tools and toolchain | VT-028, VT-029, VT-031 | Planned |
