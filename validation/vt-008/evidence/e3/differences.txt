@@ -1,0 +1,11 @@
+/bsd.sp
+/etc/group
+/etc/master.passwd
+/etc/passwd
+/etc/pf.conf
+/etc/pwd.db
+/etc/spwd.db
+/etc/ssl/cert.pem
+/var/log/secure
+/var/mail/root
+/var/sysmerge/etcsum

@@ -1,0 +1,150 @@
+Judgment VT008-U12 (VT-044)
+
+Measurement: vt044-vt008s-4-S4-1.txt, 96495 objects; reference: 26549 paths
+MAKEDEV: vt044-vt008s-4-S4-dev.txt; answers: vt044-vt008s-4-S4-answers.txt; patch measurements: 0; other start: vt044-vt008s-5-S5-1.txt
+Rules: 86; areas: 26; deviation entries for objects outside the sets: 0
+
+1. Paths of the reference: comparison of VT-027 (70-compare.py, unchanged)
+  Differences: 39
+  Objects that no set contains: 69947 in 4311 directories (not classified)
+  Rules that accepted no difference in this state: I-2, I-3, I-6, I-7, I-8, I-9, I-10, S-1
+  Result: FAILED
+
+2. Objects that the reference does not hold, by result
+  1340	mechanism
+  68607	not explained
+  69947	total
+
+  by mechanism:
+  1244	MAKEDEV
+  21	installer
+  6	kernel relinking
+  1	library relinking
+  23	running program
+  1	sign-in
+  44	start script
+
+  by rule:
+  1244	D-1	MAKEDEV	pattern:makedev
+  0	D-2	sign-in	/dev/ttyC0
+  1	D-3	start script	/dev/rootdisk
+  1	D-4	start script	/dev/rrootdisk
+  1	D-5	running program	/dev/log
+  1	D-6	running program	/dev/dhcpleased.lock
+  1	D-7	running program	/dev/dhcpleased.sock
+  1	D-8	running program	/dev/slaacd.lock
+  1	D-9	running program	/dev/slaacd.sock
+  1	D-10	running program	/dev/resolvd.lock
+  1	I-1	installer	/
+  1	I-2	installer	/etc/fstab
+  1	I-3	installer	/etc/hostname.vio0
+  1	I-4	installer	/etc/hosts
+  0	I-5	installer	/etc/installurl
+  1	I-6	installer	/etc/myname
+  0	I-7	installer	/etc/rc.conf.local
+  1	I-8	installer	/etc/resolv.conf
+  1	I-9	installer	/root/.forward
+  1	I-10	installer	/home/tester
+  1	I-11	installer	/home/tester/.Xdefaults
+  1	I-12	installer	/home/tester/.cshrc
+  1	I-13	installer	/home/tester/.cvsrc
+  1	I-14	installer	/home/tester/.login
+  1	I-15	installer	/home/tester/.mailrc
+  1	I-16	installer	/home/tester/.profile
+  1	I-17	installer	/home/tester/.ssh
+  1	I-18	installer	/home/tester/.ssh/authorized_keys
+  1	I-19	installer	/var/mail/tester
+  1	I-20	installer	/usr/obj
+  1	I-21	installer	/usr/xobj
+  1	I-22	installer	/usr/src
+  1	I-23	installer	/var/db/installed.BUILDINFO
+  0	I-24	installer	/var/db/installed.SHA256
+  1	R-1	start script	/bsd.booted
+  1	R-2	start script	/etc/isakmpd/private/local.key
+  1	R-3	start script	/etc/isakmpd/local.pub
+  1	R-4	start script	/etc/iked/private/local.key
+  1	R-5	start script	/etc/iked/local.pub
+  1	R-6	start script	/etc/ssh/ssh_host_ecdsa_key
+  1	R-7	start script	/etc/ssh/ssh_host_ecdsa_key.pub
+  1	R-8	start script	/etc/ssh/ssh_host_ed25519_key
+  1	R-9	start script	/etc/ssh/ssh_host_ed25519_key.pub
+  1	R-10	start script	/etc/ssh/ssh_host_mldsa44_ed25519_key
+  1	R-11	start script	/etc/ssh/ssh_host_mldsa44_ed25519_key.pub
+  1	R-12	start script	/etc/ssh/ssh_host_rsa_key
+  1	R-13	start script	/etc/ssh/ssh_host_rsa_key.pub
+  1	R-14	start script	/etc/soii.key
+  1	R-15	library relinking	/usr/libexec/ld.so.save
+  8	R-16	start script	pattern:acpi-tables
+  1	R-17	start script	/var/db/kvm_bsd.db
+  1	R-18	start script	/var/run/dev.db
+  1	R-19	start script	/var/run/dmesg.boot
+  1	R-20	start script	/var/run/ld.so.hints
+  1	R-21	start script	/var/run/utmp
+  1	R-22	start script	/var/run/rc.d
+  6	R-23	start script	pattern:rc-runfiles
+  1	R-24	start script	/tmp/.ICE-unix
+  1	R-25	start script	/tmp/.X11-unix
+  1	R-26	start script	/tmp/run
+  1	R-27	start script	/tmp/run/user
+  1	R-28	start script	/tmp/vi.recover
+  1	R-29	start script	/etc/random.seed
+  1	R-30	start script	/var/db/host.random
+  1	R-31	start script	/var/db/acpi/headers
+  1	S-1	sign-in	pattern:xdg-rundir
+  1	P-1	running program	/tmp/sndio
+  1	P-2	running program	/tmp/sndio/sock0
+  1	P-3	running program	/var/run/cron.sock
+  1	P-4	running program	/var/run/ntpd.sock
+  1	P-5	running program	/var/run/smtpd.sock
+  1	P-6	running program	/var/run/syslog.pid
+  1	P-7	running program	/var/log/pflog
+  1	P-8	running program	/var/db/ntpd.drift
+  6	P-9	running program	pattern:smtpd-buckets
+  2	P-10	running program	pattern:smtpd-purge
+  1	P-11	running program	/var/db/dhcpleased/vio0
+  1	K-1	kernel relinking	/usr/share/relink/kernel/GENERIC.MP
+  0	K-2	syspatch	/usr/share/relink/kernel/GENERIC.MP
+  1	K-3	kernel relinking	/usr/share/relink/kernel/GENERIC.MP/bsd
+  1	K-4	kernel relinking	/usr/share/relink/kernel/GENERIC.MP/gap.link
+  1	K-5	kernel relinking	/usr/share/relink/kernel/GENERIC.MP/lorder
+  1	K-6	kernel relinking	/usr/share/relink/kernel/GENERIC.MP/relink.log
+  1	K-7	kernel relinking	/var/db/kernel.SHA256
+  0	Y-1	syspatch	pattern:syspatch-dirs
+  0	Y-2	syspatch	pattern:syspatch-rollback
+
+4. Objects below /dev (E-4): count by type, result, and rule
+  MAKEDEV made 1254 objects below the empty directory; 1244 objects of /dev are as it made them; 0 that it made are not in /dev; 18 objects of /dev are not as it made them (listed below): 10 that it made with other attributes, 8 that it does not make
+  358	b	mechanism	D-1
+  1	b	mechanism	D-3
+  878	c	mechanism	D-1
+  1	c	mechanism	D-4
+  10	c	not explained	-
+  4	d	mechanism	D-1
+  1	f	mechanism	D-10
+  1	f	mechanism	D-6
+  1	f	mechanism	D-8
+  4	l	mechanism	D-1
+  1	s	mechanism	D-5
+  1	s	mechanism	D-7
+  1	s	mechanism	D-9
+
+  every object below /dev that is not as MAKEDEV made it:
+  path	object	result	rule	reason
+  /dev/console	c 0600 1000 1000 0:0	not explained	-	D-1: uid 1000, MAKEDEV made 0
+  /dev/dhcpleased.lock	f 0600 0 0 size 0	mechanism	D-6	
+  /dev/dhcpleased.sock	s 0660 0 0	mechanism	D-7	
+  /dev/dri/card0	c 0600 1000 1000 87:0	not explained	-	D-1: uid 1000, MAKEDEV made 0
+  /dev/dri/renderD128	c 0600 1000 1000 87:128	not explained	-	D-1: uid 1000, MAKEDEV made 0
+  /dev/log	s 0666 0 0	mechanism	D-5	
+  /dev/resolvd.lock	f 0600 0 0 size 0	mechanism	D-10	
+  /dev/rootdisk	b 0600 0 0 4:0	mechanism	D-3	
+  /dev/rrootdisk	c 0600 0 0 13:0	mechanism	D-4	
+  /dev/slaacd.lock	f 0600 0 0 size 0	mechanism	D-8	
+  /dev/slaacd.sock	s 0660 0 0	mechanism	D-9	
+  /dev/ttyC0	c 0600 1000 4 12:0	not explained	-	D-1: uid 1000, MAKEDEV made 0; D-2: owner 1000, the rule requires 0
+  /dev/ttyC4	c 0600 1000 1000 12:4	not explained	-	D-1: uid 1000, MAKEDEV made 0
+  /dev/ttyCcfg	c 0600 1000 1000 12:255	not explained	-	D-1: uid 1000, MAKEDEV made 0
+  /dev/wskbd	c 0600 1000 1000 69:1	not explained	-	D-1: uid 1000, MAKEDEV made 0
+  /dev/wskbd0	c 0600 1000 1000 67:0	not explained	-	D-1: uid 1000, MAKEDEV made 0
+  /dev/wsmouse	c 0600 1000 1000 69:0	not explained	-	D-1: uid 1000, MAKEDEV made 0
+  /dev/wsmouse0	c 0600 1000 1000 68:0	not explained	-	D-1: uid 1000, MAKEDEV made 0
