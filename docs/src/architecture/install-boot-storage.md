@@ -3,9 +3,9 @@
 | Field | Value |
 |---|---|
 | Document ID | KOS-ARC-05 |
-| Version | 1.0.6 |
+| Version | 1.0.7 |
 | Status | Approved by the project owner on 2026-12-08 |
-| Date | 2026-12-29 |
+| Date | 2026-12-30 |
 
 ## 1. Purpose
 
@@ -181,6 +181,8 @@ The back end runs the script in a way that leaves the script and its programs un
 | 6 | Adjust the account that the installer created: login class `kulea`, the groups of an administrator, and home directory mode 0700 ([KOS-SEC-03](../security/privilege-trust.md), NFR-SEC-016). Disable the root password (DEV-08). When the installer created no account, the root password is left as entered, and a notice is written to the output. | Error |
 | 7 | Schedule the first-start script of section 8.1 in `rc.firsttime` and unmount the content filesystem. | Error |
 
+The site script does not write the interface files of step 5 and does not disable the root password of step 6 by commands of its own. Both are work of the apply script that it runs in step 4, in the mode `install` ([KOS-ARC-08](configuration.md), section 6.4), and both therefore take place in step 4, before the account is adjusted. The condition of the apply script for the root password can be evaluated then: the installation script creates the account, as a member of `wheel`, before it runs the site script (ADR-0028, section 1, fact 2).
+
 On an error the site script ends with a non-zero status. The installation script then stops with the message that the site script failed and does not create its completion marker ([S-SRC-INSTALL-SUB]). In the graphical path this is failure F2. In the standard installer path the user sees the message of the installer.
 
 VT-010 installed a working set of 337 packages as step 2 does, on an installed system without a network and in one run of `pkg_add(1)`: the two directories of a medium named in `PKG_PATH`, no listing file, every signature verified, and the installed packages exactly the set that was computed before (record of VT-010, row I-1). The run from the site script in the installation environment is established by VT-001 and VT-003. Four results shape step 2 (rows I-2 to I-4).
@@ -244,7 +246,7 @@ A system is prepared for hibernation when its swap partition is not smaller than
 
 The size table gives, for each partition, the minimum size, the maximum size, and the share of the remaining space, together with the minimum disk size, the minimum memory size, and the disk size classes for which FR-INS-021 is tested.
 
-The values of the size table are not part of this version of the document. They are the result of validation task VT-004, which measures the disk use per filesystem of the default installation after the initial update and the memory use of the default session, and derives the template under the rules of section 4.3. The margin of the swap rule is established by VT-005, and the space used by a release upgrade by VT-008. The table is entered here when these tasks are complete, and it is measured again for every baseline release. The limits within which the result must lie are fixed: the minimum disk size is at most 32 GB and the minimum memory size at most 4 GB (NFR-PRF-001).
+The values of the size table are not part of this version of the document. They are the result of validation task VT-004, which measures the disk use per filesystem of the default installation after the initial update and the memory use of the default session, and derives the template under the rules of section 4.3. The margin of the swap rule is established by VT-005. VT-008 measured the space that a release upgrade used for the sets and for the packages, and not what `/` and `/usr` hold while the upgrade environment writes (header of ADR-0013). The table is entered here when these tasks are complete, and it is measured again for every baseline release. The limits within which the result must lie are fixed: the minimum disk size is at most 32 GB and the minimum memory size at most 4 GB (NFR-PRF-001).
 
 **Guidance:** The layout arithmetic that turns the template, the disk size, the installed memory, and the presence of a battery into the lines given to `disklabel(8)` is a pure function of the core library. Its properties are stated in ADR-0013, section 8.
 

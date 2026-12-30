@@ -7,7 +7,7 @@
 | Date | 2026-12-29 to 2026-12-30. The clock of the guests reads UTC. |
 | Releases | OpenBSD 7.9 with its base patches, upgraded to OpenBSD 8.0, amd64 |
 | Carried out by | The developer role |
-| State | Complete. Every row has a result. Not yet accepted |
+| State | Complete. Every row has a result. Reviewed and accepted on 2026-12-30; the decisions are in section 11 |
 | Result | Partly confirmed |
 
 ## 1. Question
@@ -108,7 +108,7 @@ The test packages `kulea-test-config-79.0.0` and `kulea-test-daemon-0.1.0` insta
 
 The service rules of rule 3 of KOS-ARC-08, section 6.3, are left out of the prototype.
 
-**The mode of an existing interface file.** The script gave the file of the installer the mode 0640. Two documents say different things here: KOS-ARC-05, section 3.5, step 5, gives such a file "the specified mode", while KOS-ARC-08, section 6.4, speaks of missing files only. The script followed the first. This belongs to the contradiction between the two about which script writes these files and disables the password of `root` (DEV-08); the apply script did both, the password under the condition named above, at a time when the administrator account `tester` existed.
+**The mode of an existing interface file.** The script gave the file of the installer the mode 0640. Two documents say different things here: KOS-ARC-05, section 3.5, step 5, gives such a file "the specified mode", while KOS-ARC-08, section 6.4, speaks of missing files only. The script followed the first in that it handled the file. It set 0640, the mode that the file had ([`p2/state-before.txt`](./evidence/p2/state-before.txt)), and not the mode 0600 that KOS-ARC-07, section 4.2, specifies. This belongs to the contradiction between the two about which script writes these files and disables the password of `root` (DEV-08); the apply script did both, the password under the condition named above, at a time when the administrator account `tester` existed.
 
 **What 7.9 records of a signature.** All 252 installed packages have a line `@digital-signature` with a date, and **none has a line `@signer`** ([`p2/signature-record.txt`](./evidence/p2/signature-record.txt)). The signer name is in the installed record of 8.0 (VT-007, O-17). A check of signers therefore cannot tell on 7.9 which key signed an installed package.
 
@@ -586,3 +586,25 @@ A number that is not used was withdrawn.
 
 The choices that the prototypes make where the documents leave a matter open are stated in the head of each ([`kulea-upgrade`](./source/kulea-test-config/kulea-upgrade), [`kulea-apply`](./source/kulea-test-config/kulea-apply)). None of them is a decision of the product.
 
+The architecture role reviewed the proposed consequences on 2026-12-30, and version 0.20.0 of the project enters the result in the documents. No decision on the design of the product is among them (RFC 005, section 3): what stays open is listed as the matters 8, 10, and 14 of KOS-PMG-02, section 7, for gate G1.
+
+In the table, "Taken" means that the document now says what the proposal asks. "Recorded" means that the document states the finding and that the question stays open. "No change" is followed by its reason.
+
+| Proposed consequence | Result |
+|---|---|
+| 1 | Recorded: KOS-ARC-06, sections 5.6, 10.5, and 11, and KOS-SEC-04, section 6.7. FR-UPD-013 is not changed. What the product offers is matter 8. The recovery after an interrupted upgrade is the subject of VT-006 |
+| 2, 3, 4, 5, 12, 24 | Recorded: KOS-ARC-06, section 5.4. Open: matter 14 |
+| 6 | Taken: KOS-ARC-06, section 5.2, and the header of ADR-0013 |
+| 7, 8 | Recorded: KOS-ARC-06, section 5.6. Whether the script removes the two files is left to the specification of the completion script |
+| 9 | Recorded: KOS-ARC-06, section 5.4. Open: matter 10 |
+| 10 | Taken: KOS-ARC-06, section 5.2 |
+| 11 | Recorded: KOS-ARC-06, section 5.5. Open: matter 14 |
+| 13 | Taken: KOS-ARC-02, section 6.3 |
+| 14 | Taken: KOS-ARC-06, sections 5.3 and 5.4 |
+| 16 | Recorded: KOS-ARC-06, section 5.4. The length of the wait is a point of the specification of the completion script |
+| 17 | No change. The path of the documents was not run in an upgrade; the next rehearsal runs it |
+| 18, 19, 20, 22, 27 | No change with this version. They are points of the specification of the apply script, of the completion script, and of the helper, which are written with those components; the validation report (BL-010) lists them |
+| 21 | Recorded: KOS-ARC-08, section 6.4. Open: matter 14. With this version KOS-ARC-05, section 3.5, says that the apply script, which the site script runs, writes the interface files and disables the password of `root` |
+| 23, 25 | Taken: KOS-ARC-06, section 5.5, and KOS-ARC-08, section 6.6 |
+| 26 | Recorded: the header of ADR-0017. The entry DEV-09 stays in the register, and gate G1 decides it with the ADR |
+| 29 | Recorded: KOS-ARC-02, section 5, and the headers of ADR-0001 and ADR-0002. Open: matter 14 |

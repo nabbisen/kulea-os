@@ -3,9 +3,9 @@
 | Field | Value |
 |---|---|
 | Document ID | KOS-PMG-03 |
-| Version | 1.0.3 |
+| Version | 1.0.4 |
 | Status | Approved by the project owner on 2026-12-08 |
-| Date | 2026-12-29 |
+| Date | 2026-12-30 |
 
 ## 1. Purpose
 
@@ -94,7 +94,7 @@ The register is reviewed at every decision gate (KOS-PMG-02, section 5.2), at ev
 | RSK-40 | The team cannot sustain two baseline adoptions per year together with qualification, maintenance, and development. | High | High | Reduce. Scope is limited to one architecture for Tier 1 and Tier 2, one desktop profile, and one additional language in the first general release. Work that scales with the number of machines or packages is automated or declined (RC-1). The project owner controls every addition to scope. | Project owner |
 | RSK-41 | Fewer than two people are available as key custodians, so that the two-person procedure of NFR-SEC-013 cannot be performed. The procedure is needed for every release and, for the renewal of the release descriptor, at least every 60 days while a series is current ([KOS-OPS-05](../operations/maintenance-support.md), section 2.5). | Medium | High | Reduce. The project owner appoints the custodians before gate G2. A general release is not signed outside the procedure. The renewal interval is confirmed after VT-025 has measured the time that a signing session takes. | Project owner |
 | RSK-42 | Knowledge of a component rests with one person. | High | Medium | Reduce. Each component is implemented against a written specification, and specification and implementation change together (NFR-MNT-006). | Architecture |
-| RSK-43 | Reference machines, build hosts, and hosting for the repository and the images are not funded or not available when needed. | Medium | High | Reduce. The needs are stated in [KOS-OPS-03](../operations/hardware-qualification.md) and [KOS-OPS-02](../operations/ci.md). The project owner decides the budget at gate G0. Without three reference machines no model is listed in Tier 1 (KOS-REQ-03, section 6). | Project owner |
+| RSK-43 | Reference machines, build hosts, and hosting for the repository and the images are not funded or not available when needed. | Medium | High | Reduce. The needs are stated in [KOS-OPS-03](../operations/hardware-qualification.md) and [KOS-OPS-02](../operations/ci.md). No budget is decided. On 2026-12-30 the project owner decided that no computer is bought for Phase 1; the rows of its tasks that need a physical computer stay open at gate G1 (`ROADMAP.md`, section 4). The budget for build hosts and hosting is decided before the first development preview, which needs them. Without three reference machines no model is listed in Tier 1 (KOS-REQ-03, section 6); what follows from that is matter 13 of KOS-PMG-02, section 7. | Project owner |
 | RSK-44 | Requests extend the scope with further desktops, architectures, a live system, or rebuilt applications. | High | Medium | Avoid. The non-goals are recorded (KOS-FND-02, section 4). A change requires a change of that document and an ADR. | Project owner |
 | RSK-45 | Specification and implementation diverge during development. | Medium | Medium | Reduce. Changes to behavior are accepted only together with the change to the specification (NFR-MNT-006). Requirements trace to tests (NFR-MNT-007). | Development |
 

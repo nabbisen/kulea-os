@@ -3,9 +3,9 @@
 | Field | Value |
 |---|---|
 | Document ID | KOS-SEC-06 |
-| Version | 1.0.2 |
+| Version | 1.0.3 |
 | Status | Approved by the project owner on 2026-12-08 |
-| Date | 2026-12-29 |
+| Date | 2026-12-30 |
 
 ## 1. Purpose
 
@@ -67,7 +67,7 @@ Two rules follow from these results.
 5. **Comparison.** After every package operation the helper compares the key files of the project in `/etc/signify` with the copies that the installed default configuration package holds: the files whose names begin with `kulea-` are exactly the key files of that package, each equal to its copy. A difference is reported as a failed verification, like a signer that is not expected (KOS-ARC-06, section 3.2, rule 5).
 6. **Protection from removal.** The package of the Privileged Helper declares the default configuration package as a dependency, because the helper reads from it which key is expected. `pkg_delete(1)` then refuses to remove the default configuration package while the helper is installed (record of VT-009, row A-5, for a dependency). The default configuration package depends on no other kulea package, so that no cycle arises.
 
-Not decided with this version: how the key files are put back when they are missing or changed, since the kulea package repository cannot supply them to a system that refuses its packages; and what removes a changed key file of a series that has ended. Both are decided with the design of the release upgrade, which VT-008 rehearses.
+Not decided with this version: how the key files are put back when they are missing or changed, since the kulea package repository cannot supply them to a system that refuses its packages; and what removes a changed key file of a series that has ended. Both are matter 9 of [KOS-PMG-02](../project/decisions.md), section 7. In the rehearsal of VT-008 the update of the package removed the unchanged test key of the series before and added that of the series after the next, as item 3 describes (record of VT-008, row U-13).
 
 ### 3.2 Keys of the project
 

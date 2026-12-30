@@ -3,9 +3,9 @@
 | Field | Value |
 |---|---|
 | Document ID | KOS-OPS-01 |
-| Version | 1.0.5 |
+| Version | 1.0.6 |
 | Status | Approved by the project owner on 2026-12-08 |
-| Date | 2026-12-29 |
+| Date | 2026-12-30 |
 
 ## 1. Purpose
 
@@ -22,7 +22,7 @@ No release infrastructure exists. No package of the product has been built, no i
 | Image assembly without building OpenBSD | VT-033, with VT-002 for the installation environment | Open |
 | Offline package set of the image | VT-010 | Complete, with a working set that is no decision (section 6.4) |
 | Key procedure and signing sessions | VT-025 | Open |
-| Upgrade rehearsal | VT-008 | Open |
+| Upgrade rehearsal | VT-008 | Complete for the procedure, from OpenBSD 7.9 to 8.0. The base conformance test does not pass on the upgraded systems (KOS-ARC-02, section 5) |
 | Source archive of an image | VT-037 | Open |
 | Comparison of two builds | VT-011 | Open |
 

@@ -3,9 +3,9 @@
 | Field | Value |
 |---|---|
 | Document ID | KOS-SEC-04 |
-| Version | 1.0.4 |
+| Version | 1.0.5 |
 | Status | Approved by the project owner on 2026-12-08 |
-| Date | 2026-12-29 |
+| Date | 2026-12-30 |
 
 ## 1. Purpose
 
@@ -680,7 +680,7 @@ The following facts of the baseline release shape the workflow.
 | The check of U9 fails. | ConfigurationDone | The report names the packages concerned. The repair of WF-04 and `Continue` follow. |
 | The graphical session of a partly upgraded system does not start. | The last completed step | The user guide gives the command that runs the completion script from the console. |
 
-**Recovery guarantee.** Before the restart into the upgrade environment, every failure and every interruption leaves the installed system at the previous release, unchanged apart from the staged files. During U4, an interruption can leave a base system that is a mixture of two releases. This is the one state of the workflow that needs a manual procedure: the repetition of the base upgrade from an installation kernel of the target release, because the upgrade environment removes the upgrade kernel from the disk before it extracts the sets (KOS-ARC-05, section 7.5). After U5, every interruption is continued without manual repair, at the next start or from the Update Manager. No step writes to a home directory. The download directory of `sysupgrade(8)` is the only location under `/home` that the workflow uses. The workflow offers no return to the previous release, which is why the confirmation presents the state of the backup before the request is sent (FR-UPD-010).
+**Recovery guarantee.** Before the restart into the upgrade environment, every failure and every interruption leaves the installed system at the previous release, unchanged apart from the staged files. During U4, an interruption can leave a base system that is a mixture of two releases. This is the one state of the workflow that needs a manual procedure: the repetition of the base upgrade from an installation kernel of the target release, because the upgrade environment removes the upgrade kernel from the disk before it extracts the sets (KOS-ARC-05, section 7.5). After U5, every interruption is continued without manual repair, at the next start or from the Update Manager. VT-008 shows that this does not hold after a loss of power in step U6: the repeated step failed on damaged package records, in the two starts that were observed (KOS-ARC-06, section 5.6). Under `PowerLoss` in that step the model does not describe the system, and I8, I13, and L1 are not established for it. What the product offers in that state is not decided ([KOS-PMG-02](../project/decisions.md), section 7, matter 8). No step writes to a home directory. The download directory of `sysupgrade(8)` is the only location under `/home` that the workflow uses. The workflow offers no return to the previous release, which is why the confirmation presents the state of the backup before the request is sent (FR-UPD-010).
 
 **Verification methods.**
 

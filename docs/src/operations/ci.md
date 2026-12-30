@@ -3,9 +3,9 @@
 | Field | Value |
 |---|---|
 | Document ID | KOS-OPS-02 |
-| Version | 1.0.4 |
+| Version | 1.0.5 |
 | Status | Approved by the project owner on 2026-12-08 |
-| Date | 2026-12-29 |
+| Date | 2026-12-30 |
 
 ## 1. Purpose
 
@@ -95,7 +95,7 @@ The package set of OpenBSD 8.0 for amd64 contains job scheduling software: Build
 
 VT-032 evaluated the five candidates against the criteria, from their ports and their documentation, and tried Nomad in a guest. No candidate is shown to meet all seven criteria. Criterion 3 depends on the configuration of the project and is open for all. Buildbot does not meet criteria 4 and 6, Jenkins does not meet criterion 6, the job runner for GitLab does not meet criterion 7, and Rundeck does not meet criterion 2. For Nomad, criteria 5 and 6 are open: its client did not start on OpenBSD 8.0 in the trial, so no job ran, and on OpenBSD it runs jobs only in a way that has no isolation. The record states the license marker of each port; that of Nomad is `BSL-1.1`. The last criterion allows a scheduler outside the lanes, and criterion 5 keeps what a scheduler has to do small.
 
-The product is selected against the criteria as part of BL-020, together with the hosting of the source repository, and the selection is recorded as a change of this section. The project owner decides the budget for the hosts at gate G0 (RSK-43).
+The product is selected against the criteria as part of BL-020, together with the hosting of the source repository, and the selection is recorded as a change of this section. The budget for the hosts is not decided (RSK-43).
 
 ## 3. Pipeline stages and gates
 
@@ -230,7 +230,7 @@ These rules reduce the chance of an altered artifact and limit what a compromise
 
 ### 6.3 Infrastructure needs
 
-The table states what the lanes and the release procedure need, as the basis of the budget decision at gate G0 (RSK-43). Counts are minimums for the first general release, which is built for amd64 only.
+The table states what the lanes and the release procedure need, as the basis of the budget decision (RSK-43). Counts are minimums for the first general release, which is built for amd64 only.
 
 | Need | Minimum | Specified in |
 |---|---|---|

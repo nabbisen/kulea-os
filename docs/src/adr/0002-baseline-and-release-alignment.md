@@ -10,7 +10,8 @@
 | Evidence class | Policy |
 | Decision gate | G0 |
 | Decision date | 2026-12-08 |
-| Conditions | The objectives of 7 and 21 days apply from the first general release. The project owner confirms or changes the values before it, on the intervals measured during the development previews (section 6, rule 7). VT-008 verifies the decided approach after the decision (section 8). |
+| Conditions | The objectives of 7 and 21 days apply from the first general release. The project owner confirms or changes the values before it, on the intervals measured during the development previews (section 7, item 7). VT-008 verifies the decided approach after the decision (section 8). |
+| Result of VT-008 | 2026-12-30 (record of VT-008). Section 8, item 2: the rehearsal procedure exists, and it completed without and with disk encryption on the released artifacts of OpenBSD 7.9 and 8.0. The base conformance test did not pass on the upgraded systems (KOS-ARC-02, section 5), so this rehearsal does not meet the condition of item 2 for the publication of an upgrade path. The rehearsal took about 16 hours of work up to its record, without the work after the review; a second one with its files is estimated at 6 to 8 hours (row T-1). The space is in the header of ADR-0013. |
 
 ## 1. Context
 

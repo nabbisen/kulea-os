@@ -3,9 +3,9 @@
 | Field | Value |
 |---|---|
 | Document ID | KOS-SEC-01 |
-| Version | 1.0.1 |
+| Version | 1.0.2 |
 | Status | Approved by the project owner on 2026-12-08 |
-| Date | 2026-12-29 |
+| Date | 2026-12-30 |
 
 ## 1. Purpose
 
@@ -532,6 +532,10 @@ The following residual risks are stated in the release notes and in the user gui
 | Signature verification establishes origin and not currency. | T-40 |
 | Programs in the session of the local session user perform class A operations without authentication. | T-01 |
 | On arm64, packaged software receives no corrections during a release. | T-05 |
+| A loss of power while packages are replaced can leave a system that does not start without a person at the text console, and files of packages that are neither the old nor the new ones. The package tools do not repair this state. | T-18 |
+| With GTK 4.22.5, a program of a session obtains the content of a hidden password field through the accessibility interface, also when it starts while the password still stands in the field. | T-03 |
+
+The last two rows state the design as it stands after the validation tasks VT-007 and VT-017. Both are subjects of decisions at gate G1 (KOS-ARC-06, section 10.5; KOS-ARC-04, section 10, limitation 15), and the rows are revised with them.
 
 ## 6. Out of scope
 

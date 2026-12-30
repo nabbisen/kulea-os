@@ -8,6 +8,25 @@ The versions 0.2.0 to 0.8.0 were published under the numbers 1.0.0 to 1.0.6 of t
 
 ## Versions
 
+### 0.20.0 (2026-12-30)
+
+Changes after validation task VT-008, the rehearsal of a release upgrade from OpenBSD 7.9 to OpenBSD 8.0 (`validation/vt-008/record.md`), made under RFC 005, and changes that the project owner agreed after the audit of version 0.19.0. All are made with the approval of the project owner. No requirement is changed, and no decision on the design of the product is taken: RFC 005 leaves the decisions to gate G1.
+
+The result of VT-008 in one paragraph: the upgrade with the unmodified `sysupgrade(8)` completes with no input other than the disk passphrase, which the boot loader asks twice on an encrypted system, and a script of the project completes it at the first start. Four findings go against the design or its checks. After a loss of power while the official packages are replaced, the completion did not reach its end in the two starts observed, so the design does not meet the acceptance criterion of FR-UPD-013 in that state. The check of step U9 by signer cannot pass after an upgrade from 7.9. One missing file of the package path left 108 packages at the previous release. The base conformance test does not pass on the upgraded systems.
+
+- KOS-ARC-06 (1.0.7): the figures and refusals of the prerequisites (section 5.2); what the steps need and do not verify a second time (5.3); the results for the completion at the first start (5.4), for the configuration merge (5.5), and for interruptions (5.6); the state of the fault injection and of the open questions after a loss of power (10.2, 10.5); limitation 1 (11).
+- KOS-ARC-02 (1.0.6): the result of step 8 of the baseline adoption procedure (section 5); the entries DEV-05 and DEV-09 (6.2, 6.3). The verifying test of DEV-09 no longer says that `sysmerge(8)` reports no pending file at all; it says that the ruleset is not reported. The entry stays in the register, and gate G1 decides it with ADR-0017.
+- KOS-ARC-08 (1.0.4), sections 6.4 and 6.6, and KOS-ARC-05 (1.0.7), section 3.5: the two documents named different scripts for the interface files and for the password of `root` at installation. KOS-ARC-05 now says that the apply script, which the site script runs in its step 4, does both, as KOS-ARC-08 specifies. KOS-ARC-05, section 4.4: what VT-008 measured of the space of an upgrade.
+- KOS-OPS-01 (1.0.6), KOS-SEC-02 (1.0.4), KOS-SEC-04 (1.0.5), KOS-SEC-06 (1.0.3): the state of the rehearsal, the interruption of step U6, and the keys of the project through an upgrade.
+- KOS-SEC-01 (1.0.2): two residual risks that the records of VT-007 and VT-017 had shown and the list did not hold. KOS-SEC-02: the wording for a loss of power during an update or a release upgrade.
+- ADR-0001, ADR-0002, ADR-0013, ADR-0017: the headers record the results of VT-008. ADR-0009 and ADR-0016: the headers record a condition that is met and a result of VT-010. The text of an Accepted ADR is not changed.
+- KOS-PMG-02 (1.0.2): an evident error of a reference or of spelling in an Accepted ADR is corrected with the approval of the project owner (section 2), and one such reference is corrected in ADR-0002. Section 7: the matters 8, 9, and 10 name what VT-008 added to them, and two matters are new: how hardware support is stated and tested while the project holds no physical computer (13), and the completion of a release upgrade (14).
+- **No computer is bought for Phase 1.** The project owner decided it on 2026-12-30. KOS-PMG-03 (1.0.4, RSK-43) and KOS-OPS-02 (1.0.5) no longer say that a budget is decided at gate G0. No general release is published while no reviewed test record from a physical computer exists; the decision record follows with gate G1.
+- **The schedule has no calendar windows.** `ROADMAP.md`, KOS-PMG-01 (1.0.3), and `rfcs/README.md` state the order of the work and what each thing must come before.
+- `validation/vt-008/record.md`: accepted; section 11 holds what was done with each proposed consequence. Section 2.3: the mode that the prototype gave an interface file is not the specified one.
+
+Of the matters that this version touches, none is decided: the matters 8 to 10, 13, and 14 of KOS-PMG-02, section 7.
+
 ### 0.19.0 (2026-12-29)
 
 Corrections after an audit of the documents against the records of the twelve finished validation tasks, made on the request of the project owner and with the owner's approval. The audit looked for statements that are old, wrong, misleading, or untidy. No requirement, no acceptance criterion, and no decision is changed. No validation task was run for this version. The changes are corrections in the sense of convention 3 of `rfcs/README.md` and are made under no RFC.

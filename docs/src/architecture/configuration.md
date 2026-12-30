@@ -3,9 +3,9 @@
 | Field | Value |
 |---|---|
 | Document ID | KOS-ARC-08 |
-| Version | 1.0.3 |
+| Version | 1.0.4 |
 | Status | Approved by the project owner on 2026-12-08 |
-| Date | 2026-12-29 |
+| Date | 2026-12-30 |
 
 ## 1. Purpose
 
@@ -227,11 +227,13 @@ The record of delivered defaults is the file `/var/db/kulea/defaults/applied`. I
 | DEV-07 scripts in `/etc/hotplug` | As [ADR-0031](../adr/0031-removable-media-handling.md) selects: sample files of the official package of the automounter, or sample files of a kulea package | Not handled by the script | Not handled by the script |
 | DEV-08 root password | The response file of the graphical installation path. The apply script on the standard installer path, under the condition of KOS-ARC-05, section 3.5, step 6. | Disabled when an administrator account exists | Never changed |
 | DEV-09 `/etc/sysmerge.ignore` | Written by the apply script | Created with the line `/etc/pf.conf` when the file is absent. An existing file is left, and `check` reports the missing line. | Never changed |
-| Interface files `/etc/hostname.<interface>` | Written by the apply script (KOS-ARC-07, section 4.2) | Created with automatic configuration for each Ethernet and wireless interface that is present and has no file. The step is repeated once at the first start of the installed system for interfaces that the installing kernel did not attach. | Never changed |
+| Interface files `/etc/hostname.<interface>` | Written by the apply script (KOS-ARC-07, section 4.2) | Created with automatic configuration for each Ethernet and wireless interface that is present and has no file. A file that the installer wrote keeps its content and receives the mode 0600 (KOS-ARC-07, section 4.2; KOS-ARC-05, section 3.5, step 5). The step is repeated once at the first start of the installed system for interfaces that the installing kernel did not attach. | Never changed |
 | `/etc/kulea/xenodm/`, start entries, service scripts | Sample files and service scripts of the packages | Not handled by the script | Not handled by the script |
 | Release file | A file of the package of KC-12 below `/usr/local/share/kulea/` | Not handled by the script | Not handled by the script |
 
 The apply script disables `sshd` and replaces the ruleset whatever the installation script was answered. On the graphical path the response file already answers "no" to the start of `sshd` (KOS-ARC-05, section 3.4).
+
+In VT-008 a prototype of the apply script handled the entry DEV-08 and the interface files on an installed system of OpenBSD 7.9. It disabled the root password on the condition that an account of the group `wheel` other than `root` had a password. It kept the content of the interface file of the installer and set the mode 0640, which the file had already, and not the mode 0600 that KOS-ARC-07, section 4.2, specifies (record of VT-008, row P-2). [KOS-SEC-03](../security/privilege-trust.md), section 2.1, defines an administrator as a member of `wheel`. What the prototype required beyond that, an account other than `root` and with a password, is not specified for the entry DEV-08 (matter 14 of [KOS-PMG-02](../project/decisions.md), section 7).
 
 ### 6.5 Order at installation and at first start
 
@@ -247,10 +249,10 @@ The apply script disables `sshd` and replaces the ruleset whatever the installat
 3. **The ruleset and `sysmerge(8)`.** The comparison of `sysmerge(8)` is specified for each entry in KOS-ARC-02, section 6.3. Entry DEV-09 removes `/etc/pf.conf` from that comparison. The reason was verified in the script. When the reference file of a new release differs from that of the previous release, `sysmerge -b` reports an installed file with local changes as unhandled. It runs at the first start, before `rc.firsttime` and therefore before the apply script can replace the default, and it keeps a file that it once reported in the comparison of every later run until an administrator disposes of it in an interactive run ([S-SRC-SYSMERGE-RUN], [S-SRC-RC]). Without DEV-09, every installed system would carry this pending state after the first change of the reference ruleset.
 4. **Consequence of DEV-09 for a custom ruleset.** With the exclusion in place, `sysmerge(8)` does not tell the administrator of a custom ruleset that the ruleset of the baseline release changed. Rule 4 of section 6.3 takes over this notice: the Update Manager lists `/etc/pf.conf` when the default of the project changed and the installed ruleset is custom. An administrator who prefers the comparison of `sysmerge(8)` removes the line from `/etc/sysmerge.ignore`. The apply script does not restore it.
 5. **The identifier line.** The first line of the default ruleset is the revision identifier of the reference file from which the ruleset of that series was derived (KOS-ARC-07, section 5.2). The review of the deviation register at each baseline adoption compares it with the identifier of the new reference file (KOS-ARC-02, section 5, step 6). On a system without the exclusion, `sysmerge(8)` skips an installed file whose identifier line equals that of a changed reference file, and offers a merge otherwise ([S-MAN-SYSMERGE], [S-SRC-SYSMERGE-RUN]).
-6. **Other files.** The files of the base system that an administrator edited, and that the upgrade could not merge, are taken from the report of `sysmerge -b` by the completion script and listed by the Update Manager with the documented procedure (KOS-ARC-06, section 5.5, FR-UPD-014). A file that the apply script recognizes as a default of the project is not listed.
+6. **Other files.** The files of the base system that the upgrade could not merge, because an administrator edited them or a base patch replaced them (KOS-ARC-06, section 5.5, item 3), are taken from the report of `sysmerge -b` by the completion script and listed by the Update Manager with the documented procedure (KOS-ARC-06, section 5.5, FR-UPD-014). A file that the apply script recognizes as a default of the project is not listed.
 7. **Settings are kept.** `/etc/rc.conf.local` belongs to no file set, and neither `syspatch(8)` nor `sysmerge(8)` replaces it (KOS-ARC-02, section 6.3). The disabled state of `sshd` therefore persists through updates and upgrades (NFR-SEC-003).
 
-The behavior described in items 3 and 5 was read in a revision of the script that is later than the 8.0 release. VT-039 compared it with the release: the script differs, and the claims hold ([KOS-REF-02](../reference/sources.md)). VT-008 observes the behavior of every entry in the upgrade rehearsal, with the exclusion entry and without it.
+The behavior described in items 3 and 5 was read in a revision of the script that is later than the 8.0 release. VT-039 compared it with the release: the script differs, and the claims hold ([KOS-REF-02](../reference/sources.md)). VT-008 observed every entry through the upgrade (record of VT-008, row M-3), and the report on `/etc/pf.conf` with the exclusion entry and without it (rows M-1 and M-2); the two differed in a constructed case only (KOS-ARC-06, section 5.5).
 
 ### 6.7 Failure
 

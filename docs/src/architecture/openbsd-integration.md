@@ -3,9 +3,9 @@
 | Field | Value |
 |---|---|
 | Document ID | KOS-ARC-02 |
-| Version | 1.0.5 |
+| Version | 1.0.6 |
 | Status | Approved by the project owner on 2026-12-08 |
-| Date | 2026-12-29 |
+| Date | 2026-12-30 |
 
 ## 1. Purpose
 
@@ -133,7 +133,7 @@ A baseline adoption moves the project from OpenBSD release N to release N+1. It 
 | 8 | **Rehearse the upgrade.** Upgrade a system of release series N to N+1 with `sysupgrade(8)`, without and with disk encryption, and run the base conformance test on the result. | Upgrade rehearsal record | The rehearsal or the conformance test fails. |
 | 9 | **Rehearse the installation.** Install from candidate media through both installation paths and run the base conformance test and the installation acceptance tests. | Installation rehearsal record | A test fails. |
 
-The procedure of step 8 is first exercised by validation task VT-008. VT-027 and VT-044 established the base conformance test of steps 8 and 9 on a standard installation of OpenBSD 8.0 (section 3.2). NFR-MNT-002 requires steps 4 and 5 for every baseline release and requires every failure to be resolved before a release on that baseline.
+The procedure of step 8 was first exercised by validation task VT-008, from OpenBSD 7.9 to OpenBSD 8.0. The upgrade completed without and with disk encryption. The base conformance test did not pass on the upgraded systems: of 39 differences from the file sets 11 had no rule, 88 files and directories of the previous release stayed below `/usr` and in `/etc/signify`, the test has no rules for the objects of packages and of deviations, and two of its rules take the root disk for `sd0`, so that three more objects had no rule on the encrypted system (record of VT-008, rows U-12 and E-3). What the test requires of an upgraded system is not decided (matter 14 of [KOS-PMG-02](../project/decisions.md), section 7). VT-027 and VT-044 established the base conformance test of steps 8 and 9 on a standard installation of OpenBSD 8.0 (section 3.2). NFR-MNT-002 requires steps 4 and 5 for every baseline release and requires every failure to be resolved before a release on that baseline.
 
 **Guidance:** Steps 4 to 6 are automated wherever the check is mechanical, because every manual step adds to the time between an OpenBSD release and the upgrade path, during which the previous release series receives no application security updates (PC-4, DP-13).
 
@@ -162,7 +162,7 @@ A deviation is a file of the base system whose installed content differs from th
 | DEV-06 | `/etc/apm/suspend`, `/etc/apm/hibernate`, `/etc/apm/resume` | Hook scripts added. | `apmd(8)` runs these files when they exist and are executable. The directory does not exist in the file sets ([S-MAN-APMD]). The hooks lock the session before the system suspends or hibernates and repeat the lock request after resume (KOS-ARC-04, section 5.2). | ADR-0008 | On every path of the default configuration that suspends or hibernates the system, the session is locked before the system sleeps. KOS-ARC-04, sections 5.1 and 5.2, state what VT-013 observed. |
 | DEV-07 | `/etc/hotplug/attach`, `/etc/hotplug/detach` | Scripts added. Subject to the selection of ADR-0031. | `hotplugd(8)` executes these two scripts, and the directory is part of the `base` set ([S-MAN-HOTPLUGD]). | ADR-0031 | Attachment and removal of removable storage produce the specified events, established by VT-021. |
 | DEV-08 | `/etc/master.passwd` and the databases generated from it | The password field of `root` holds a value that matches no password. | The response file interface documents the value of 13 asterisks for disabling password logins of an account ([S-MAN-AUTOINSTALL]). ADR-0028 selects administration through the first account. | ADR-0028 | No password authenticates as `root` at the console, at the sign-in screen, or through `su(1)`. Single-user mode gives a root shell at the console (KOS-ARC-05, section 7). |
-| DEV-09 | `/etc/sysmerge.ignore` | File created. It lists `/etc/pf.conf`. Subject to VT-008. | `sysmerge(8)` leaves the files named in this file out of its comparison ([S-MAN-SYSMERGE]). Without the entry, every release upgrade that changes the shipped ruleset leaves a pending merge on every installed system. The project merges such a change once, in step 6 of section 5. | ADR-0017 | After an upgrade rehearsal, `/etc/pf.conf` is the kulea ruleset of the new release series and `sysmerge(8)` reports no pending file, established by VT-008. |
+| DEV-09 | `/etc/sysmerge.ignore` | File created. It lists `/etc/pf.conf`. VT-008 saw its effect in a constructed case only. The entry stays in the register, and gate G1 decides it with ADR-0017 (header of the ADR). | `sysmerge(8)` leaves the files named in this file out of its comparison ([S-MAN-SYSMERGE]). Without the entry, every release upgrade that changes the shipped ruleset leaves a pending merge on every installed system. The project merges such a change once, in step 6 of section 5. | ADR-0017 | After an upgrade rehearsal, `/etc/pf.conf` is the kulea ruleset of the new release series and `sysmerge(8)` does not report it as pending. VT-008 observed both, with a test ruleset; the run reported another file, which a base patch had replaced (KOS-ARC-06, section 5.5). |
 
 DEV-09 is added by this document to the eight entries that the documentation baseline assigned in advance.
 
@@ -176,13 +176,13 @@ DEV-09 is added by this document to the eight entries that the documentation bas
 | DEV-02 | No | Not compared. | Kept. No file set contains the file. |
 | DEV-03 | No | Not compared. The directory belongs to the `base` set. | Kept. Extraction of the directory entry does not remove files in it. |
 | DEV-04 | No | Not compared. | Kept. |
-| DEV-05 | No | Not compared. | Kept by the upgrade of the base system. The update of the default configuration package then removes the unchanged keys of the previous series and adds those of the series after the next (KOS-SEC-06, section 3.1). The OpenBSD keys of the directory are replaced by those of the new release. `sysupgrade(8)`, `syspatch(8)`, and `fw_update(8)` select their keys by the names `openbsd-NN-base.pub`, `openbsd-NN-syspatch.pub`, and `openbsd-NN-fw.pub` and do not read the kulea keys ([S-SRC-SYSUPGRADE], [S-SRC-SYSPATCH], [S-SRC-FW-UPDATE]). |
+| DEV-05 | No | Not compared. | Kept by the upgrade of the base system. The update of the default configuration package then removes the unchanged keys of the previous series and adds those of the series after the next (KOS-SEC-06, section 3.1). The OpenBSD keys of earlier releases stay, and the upgrade adds those of the release after the new one: after the upgrade of VT-008 to 8.0 the directory held the keys of 7.2 to 8.1 (row U-13). `sysupgrade(8)`, `syspatch(8)`, and `fw_update(8)` select their keys by the names `openbsd-NN-base.pub`, `openbsd-NN-syspatch.pub`, and `openbsd-NN-fw.pub` and do not read the kulea keys ([S-SRC-SYSUPGRADE], [S-SRC-SYSPATCH], [S-SRC-FW-UPDATE]). |
 | DEV-06 | No | Not compared. | Kept. |
 | DEV-07 | No | Not compared. The directory belongs to the `base` set. | Kept. |
 | DEV-08 | Excluded by `sysmerge(8)` | Never processed. | Kept. New system accounts of the release are added by `sysmerge(8)`. |
 | DEV-09 | No | Read as the exclusion list. | Kept. |
 
-The statements of this table follow from the manual and the sources. VT-008 observes the behavior for every entry during the upgrade rehearsal, and FR-UPD-014 specifies what the Update Manager does with files that remain pending.
+The statements of this table follow from the manual and the sources. VT-008 observed the behavior of every entry in the upgrade from 7.9 to 8.0, with test content in the place of the product's, and found it as the table states after the correction of the row DEV-05 (record of VT-008, row M-3). What DEV-09 does was seen in a constructed case only, because the reference of `/etc/pf.conf` is the same file in both releases (KOS-ARC-06, section 5.5). FR-UPD-014 specifies what the Update Manager does with files that remain pending.
 
 The security consequence of DEV-05 is recorded here because it follows from a property of the package tools: `pkg_add(1)` accepts a package signed with any package key present in `/etc/signify`, for any repository ([S-SRC-PKG-ADD]). The kulea package key therefore has the same authority on an installed system as the OpenBSD package key. Its protection is specified in ADR-0020 and KOS-SEC-06.
 
@@ -270,7 +270,7 @@ The platform constraints PC-1 to PC-17 are defined in [KOS-FND-04](../foundation
 | PC-16 | Release interval | R | The publication dates of the last four releases are recorded. |
 | PC-17 | License policy for contributions | R | The policy page is read. |
 
-The result of each row is recorded for the baseline with the date, the revision of the source, and the person or job that executed it. A changed constraint is reported to the owner of every ADR that cites it, and the ADR is reviewed before the release on the new baseline ([KOS-PMG-02](../project/decisions.md)). For the first baseline, the rows marked T are executed for the first time by validation tasks: VT-027 and VT-007, which are complete, and VT-008 and VT-001. The rows marked R were executed during the preparation of this documentation baseline against 8.0-current, and VT-039 checked those of their sources that are manual pages, files of the source tree, or files of the ports tree against the release (section 2.3).
+The result of each row is recorded for the baseline with the date, the revision of the source, and the person or job that executed it. A changed constraint is reported to the owner of every ADR that cites it, and the ADR is reviewed before the release on the new baseline ([KOS-PMG-02](../project/decisions.md)). For the first baseline, the rows marked T are executed for the first time by validation tasks: VT-027, VT-007, and VT-008, which are complete, and VT-001. The rows marked R were executed during the preparation of this documentation baseline against 8.0-current, and VT-039 checked those of their sources that are manual pages, files of the source tree, or files of the ports tree against the release (section 2.3).
 
 ## 9. Upstream relations and contributions
 

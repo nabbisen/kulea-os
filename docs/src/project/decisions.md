@@ -3,9 +3,9 @@
 | Field | Value |
 |---|---|
 | Document ID | KOS-PMG-02 |
-| Version | 1.0.1 |
+| Version | 1.0.2 |
 | Status | Approved by the project owner on 2026-12-08 |
-| Date | 2026-12-29 |
+| Date | 2026-12-30 |
 
 ## 1. Purpose
 
@@ -22,7 +22,7 @@ At the date of this document the eight ADRs with gate G0 are Accepted and the ot
 | Rejected | The project owner declined the proposal. The ADR is kept as the record of the alternatives and the reasons. |
 | Superseded | A later ADR replaces this one. The header of the ADR names the ADR that replaces it. |
 
-An Accepted ADR is not edited, with two exceptions: its status changes to Superseded, and its header records the result of a condition or of a validation task that the ADR names. A change of decision is made by a new ADR.
+An Accepted ADR is not edited, with three exceptions. Its status changes to Superseded. Its header records the result of a condition or of a validation task that the ADR names. An evident error of a reference or of spelling is corrected with the approval of the project owner, and `CHANGELOG.md` names the correction. A change of decision is made by a new ADR.
 
 ## 3. Decision process
 
@@ -143,7 +143,7 @@ The column Conditions repeats the conditions as they were set on the date of the
 | ADR | Decision | Date | Conditions |
 |---|---|---|---|
 | [ADR-0001](../adr/0001-distribution-model.md) | Accepted | 2026-12-08 | None. VT-027 verifies the decided approach after the decision (section 8). |
-| [ADR-0002](../adr/0002-baseline-and-release-alignment.md) | Accepted | 2026-12-08 | The objectives of 7 and 21 days apply from the first general release. The project owner confirms or changes the values before it, on the intervals measured during the development previews (section 6, rule 7). VT-008 verifies the decided approach after the decision (section 8). |
+| [ADR-0002](../adr/0002-baseline-and-release-alignment.md) | Accepted | 2026-12-08 | The objectives of 7 and 21 days apply from the first general release. The project owner confirms or changes the values before it, on the intervals measured during the development previews (section 7, item 7). VT-008 verifies the decided approach after the decision (section 8). |
 | [ADR-0003](../adr/0003-architectures-and-hardware-tiers.md) | Accepted | 2026-12-08 | None. VT-034 and VT-035 follow the decision (section 8). |
 | [ADR-0004](../adr/0004-package-sources-and-application-updates.md) | Accepted | 2026-12-08 | None. VT-007 verifies the decided approach after the decision (section 8). |
 | [ADR-0009](../adr/0009-default-desktop-profile-xfce.md) | Accepted | 2026-12-08 | Accepted on condition of VT-015. A result of VT-013 or VT-015 that contradicts a fact of section 1 reopens this ADR (section 8). The session power design follows section 6, rule 5, on the result of VT-013, which is recorded in this header before gate G1. |
@@ -163,7 +163,7 @@ Development of the distribution layer (Phase 2) starts only when the ADRs with g
 
 ## 7. Matters without a decision record
 
-The documents identify the following matters that need a decision and have no ADR at the date of this document. The matters 8 to 12 arose from the validation tasks of Phase 1. Each is decided by the project owner in the form of section 3, as a new ADR or as a revision of the ADR named.
+The documents identify the following matters that need a decision and have no ADR at the date of this document. The matters 8 to 12 and 14 arose from the validation tasks of Phase 1, and matter 13 from the decision of the project owner on the budget (RSK-43). Each is decided by the project owner in the form of section 3, as a new ADR or as a revision of the ADR named.
 
 | No. | Matter | Where it arises | Needed by |
 |---|---|---|---|
@@ -174,8 +174,10 @@ The documents identify the following matters that need a decision and have no AD
 | 5 | Whether an email client stays in the default application set. The one candidate with updated stable packages is built without the sandbox of the application (KOS-SEC-02, section 5.3). | ADR-0030, FR-APP-001 | G2 |
 | 6 | The periods and thresholds that the operations documents propose: descriptor review and renewal, retention of an ended series, the threshold for a missing application update, the periods for vulnerability reports, the retention of request logs. | KOS-OPS-01, KOS-OPS-05 | Before the first general release |
 | 7 | The contribution terms: inbound license and sign-off. | KOS-OPS-06, section 9, ADR-0022 | Before the first external contribution |
-| 8 | What the product does after a loss of power while packages are replaced. | KOS-ARC-06, section 10.5 | G1 |
-| 9 | How the public keys of the project are put back when they are missing or changed. | KOS-SEC-06, section 3.1 | G1 |
-| 10 | How a daemon of the project is restarted after an update. | KOS-ARC-06, section 4.5 | G1 |
+| 8 | What the product does after a loss of power while packages are replaced, in a routine update and in step U6 of a release upgrade, and what it tells the user before these operations. The recovery after an interrupted upgrade is the subject of VT-006. | KOS-ARC-06, sections 5.6 and 10.5 | G1 |
+| 9 | How the public keys of the project are put back when they are missing or changed, and what removes a changed key file of a series that has ended. | KOS-SEC-06, section 3.1 | G1 |
+| 10 | How a daemon of the project is restarted after an update, and after the package steps of a release upgrade that is completed in a running system. | KOS-ARC-06, sections 4.5 and 5.4 | G1 |
 | 11 | Whether the Installer can tell a changed package from a damaged one (FR-INS-013). | KOS-ARC-05, section 3.5 | G2 |
 | 12 | What follows for the standard installer path from the space that the automatic layout of the baseline release gives `/usr/local`. | KOS-ARC-05, section 10.3; header of ADR-0012 | G2 |
+| 13 | How hardware support is stated and tested while the project holds no physical computer. On 2026-12-30 the project owner decided that no computer is bought for Phase 1, and gave the direction for what follows. Each test that the virtual reference machine can present is run on it. What only a physical computer shows is named and is not counted as passed. Evidence from physical computers comes from records of third parties, reviewed under KOS-OPS-03. No general release is published while no such record exists. A new ADR takes the place of the rules of ADR-0003 on reference machines, and an RFC changes the pass criteria that name a Tier 1 reference machine and the criteria RRC-02, RRC-09, RRC-25, and RRC-30. | ADR-0003; KOS-REQ-03, section 6; KOS-PMG-05, section 4; RSK-43 | G1 |
+| 14 | The completion of a release upgrade, as VT-008 left it: the rule by which step U9 passes; who starts the completion script when it failed before it scheduled itself, and who repeats the lines of the first start that an interruption loses; whether the reason of a pending step is recorded, and what the record of an unmerged file keeps; how a file that a base patch replaced is told from one that a user edited; whether packages that only an upgraded system holds are named or removed; where the product reads the reports of the upgrade; what the base conformance test requires of an upgraded system; which account permits the disabling of the root password. | KOS-ARC-06, sections 5.4 and 5.5; KOS-ARC-02, section 5; KOS-ARC-08, section 6.4 | G1 |

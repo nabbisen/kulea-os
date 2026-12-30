@@ -9,6 +9,7 @@
 | Decision owner | Project owner |
 | Evidence class | Validation pending |
 | Decision gate | G2 |
+| Result of VT-008 | 2026-12-30, in the upgrade from OpenBSD 7.9 to 8.0 in a guest of the test rig, on the automatic layout of the release on a disk of 40 GiB and with a working set of packages (record of VT-008, rows U-1 and S-1 to S-4). Section 8, item 7: `sysupgrade(8)` passed its space check on a system with every base patch of 7.9, with `/usr` at 41 to 47 %; at 92 % it refused. The upgrade used 813,154 KiB of `/home` for the sets and, at its largest, 600,808 KiB of `/usr/local` beside the installed packages. `/usr` held 1,563,596 KiB before the upgrade, 1,937,550 after the first start of 8.0, and 1,694,734 after the completion. What `/` and `/usr` hold while the upgrade environment writes was not measured. |
 | Result of VT-010 | 2026-12-28, on OpenBSD 8.0 in a guest of the test rig (record of VT-010, rows I-1 and I-6). Section 6, rule 4, on `/usr/local`: a working set of 337 packages took 4.46 GiB. The automatic layout of the baseline release on a disk of 40 GB gave `/usr/local` 4.67 GiB, so that the installation ended in the space reserved for `root` and an update was refused for lack of space. The template of VT-004 therefore does not take the size of the automatic layout for this partition. |
 
 ## 1. Context

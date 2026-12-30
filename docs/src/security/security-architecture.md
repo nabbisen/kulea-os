@@ -3,9 +3,9 @@
 | Field | Value |
 |---|---|
 | Document ID | KOS-SEC-02 |
-| Version | 1.0.3 |
+| Version | 1.0.4 |
 | Status | Approved by the project owner on 2026-12-08 |
-| Date | 2026-12-29 |
+| Date | 2026-12-30 |
 
 ## 1. Purpose
 
@@ -285,7 +285,7 @@ Each control is specified in the document named in the table. Section 3.2 states
 
 - **Control:** Installation, disk passphrase change, the start of the system, package operations, updates, upgrades, trust anchor changes, privileged requests, backup, and configuration changes are specified as state machines with invariants and with a defined state after every interruption (WF-01 to WF-10). Configuration files are replaced atomically and restored when the new content cannot be applied.
 - **Protects against:** A system that does not start, or that is left in an unknown state, after an interrupted operation (T-18, T-34).
-- **Assumes:** The tools of the base system behave under interruption as the workflows assume. VT-007 shows that the package tools do not behave so after a loss of power while packages are replaced (KOS-ARC-06, section 10.5); VT-006 and VT-008 record the behavior for installation and upgrade.
+- **Assumes:** The tools of the base system behave under interruption as the workflows assume. VT-007 shows that the package tools do not behave so after a loss of power while packages are replaced (KOS-ARC-06, section 10.5); VT-008 shows the same for step U6 of a release upgrade (KOS-ARC-06, section 5.6). VT-006 records the behavior for the installation and for the upgrade environment.
 - **Does not cover:** Properties of the base system that the workflows cannot change: the filesystem has no journal, and package operations are not transactional (KOS-ARC-06, section 11). A loss of power while packages are replaced, or within a second after the tool has ended: the system can need a manual filesystem check to start, and neither a new run nor the repair restores the packages. What the product does then is not decided (KOS-ARC-06, section 10.5). Hardware failure.
 
 ## 4. OpenBSD mechanisms used and their limits
@@ -499,6 +499,7 @@ The wordings in this table are the reference forms. Material for a release adapt
 | Implementation language | "Components of the project are written in Rust. Code that does not use `unsafe` is free of several classes of memory errors. Logic errors are not excluded." |
 | Formal methods | "The design of the named workflow is model-checked for the stated configuration." Or the corresponding term of KOS-SEC-04, section 3, with its bounds. |
 | Physical access | "A person with physical access to a computer without disk encryption can read and change all data on it. With disk encryption, a person with repeated physical access can change the boot loader." |
+| Loss of power during an update or a release upgrade | "An update of packages and a release upgrade are not protected against a loss of power. If the power is lost while packages are replaced, the computer may not start without a repair at the text console, files of the packages can be damaged, and a release upgrade may not complete by itself." |
 
 ### 8.4 Terms that are not used
 
