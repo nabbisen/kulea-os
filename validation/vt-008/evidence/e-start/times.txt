@@ -1,0 +1,16 @@
+Seconds of running time of the guest from the start of the machine, for the
+start of row E-2. From the clock of the guest and the times of the files that
+the steps wrote (../e13/u11-times.txt); accurate to about 20 s.
+The marks before the first package (start to the second passphrase) are
+from the log of the rig, at the keys that it typed and at the restart of the
+virtual machine, reckoned on the clock of the guest; the later ones are from
+the times of files in the guest.
+
+      0  start
+     18  the passphrase is typed (first start)
+    139  restart out of the upgrade environment
+    157  the passphrase is typed (second start)
+    231  first package written by step U6
+    332  step U6 ended
+    336  steps U7 and U8 ended
+    382  step U9 ended: the state is "complete"

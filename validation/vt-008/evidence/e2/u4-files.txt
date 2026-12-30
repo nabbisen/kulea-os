@@ -1,0 +1,2 @@
+-rwx------  1 root  wheel  4897648 Dec 29 13:50 /bsd.upgrade
+-rwxr-xr-x  1 root  bin       8825 Dec 29 05:36 /usr/local/libexec/kulea/kulea-upgrade

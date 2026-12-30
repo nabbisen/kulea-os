@@ -1,0 +1,5 @@
+installed packages: 252
+with a line @signer: 0
+with a line @digital-signature: 252
+@name quirks-7.194
+@digital-signature signify2:2026-10-08T09:58:52Z:external

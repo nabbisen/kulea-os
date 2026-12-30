@@ -1,0 +1,45 @@
+total 144
+-rw-r--r--  1 root  wheel   99 May  6  2026 openbsd-72-base.pub
+-rw-r--r--  1 root  wheel  108 May  6  2026 openbsd-72-fw.pub
+-rw-r--r--  1 root  wheel  108 May  6  2026 openbsd-72-pkg.pub
+-rw-r--r--  1 root  wheel  108 May  6  2026 openbsd-72-syspatch.pub
+-rw-r--r--  1 root  wheel   99 May  6  2026 openbsd-73-base.pub
+-rw-r--r--  1 root  wheel  108 May  6  2026 openbsd-73-fw.pub
+-rw-r--r--  1 root  wheel  108 May  6  2026 openbsd-73-pkg.pub
+-rw-r--r--  1 root  wheel  108 May  6  2026 openbsd-73-syspatch.pub
+-rw-r--r--  1 root  wheel   99 May  6  2026 openbsd-74-base.pub
+-rw-r--r--  1 root  wheel  108 May  6  2026 openbsd-74-fw.pub
+-rw-r--r--  1 root  wheel  108 May  6  2026 openbsd-74-pkg.pub
+-rw-r--r--  1 root  wheel  108 May  6  2026 openbsd-74-syspatch.pub
+-rw-r--r--  1 root  wheel  104 May  6  2026 openbsd-75-base.pub
+-rw-r--r--  1 root  wheel  108 May  6  2026 openbsd-75-fw.pub
+-rw-r--r--  1 root  wheel  108 May  6  2026 openbsd-75-pkg.pub
+-rw-r--r--  1 root  wheel  108 May  6  2026 openbsd-75-syspatch.pub
+-rw-r--r--  1 root  wheel  104 May  6  2026 openbsd-76-base.pub
+-rw-r--r--  1 root  wheel  108 May  6  2026 openbsd-76-fw.pub
+-rw-r--r--  1 root  wheel  108 May  6  2026 openbsd-76-pkg.pub
+-rw-r--r--  1 root  wheel  108 May  6  2026 openbsd-76-syspatch.pub
+-rw-r--r--  1 root  wheel  104 May  6  2026 openbsd-77-base.pub
+-rw-r--r--  1 root  wheel  108 May  6  2026 openbsd-77-fw.pub
+-rw-r--r--  1 root  wheel  108 May  6  2026 openbsd-77-pkg.pub
+-rw-r--r--  1 root  wheel  108 May  6  2026 openbsd-77-syspatch.pub
+-rw-r--r--  1 root  wheel  104 May  6  2026 openbsd-78-base.pub
+-rw-r--r--  1 root  wheel  108 May  6  2026 openbsd-78-fw.pub
+-rw-r--r--  1 root  wheel  108 May  6  2026 openbsd-78-pkg.pub
+-rw-r--r--  1 root  wheel  108 May  6  2026 openbsd-78-syspatch.pub
+-rw-r--r--  1 root  wheel  104 May  6  2026 openbsd-79-base.pub
+-rw-r--r--  1 root  wheel  108 May  6  2026 openbsd-79-fw.pub
+-rw-r--r--  1 root  wheel  108 May  6  2026 openbsd-79-pkg.pub
+-rw-r--r--  1 root  wheel  108 May  6  2026 openbsd-79-syspatch.pub
+-rw-r--r--  1 root  wheel  104 May  6  2026 openbsd-80-base.pub
+-rw-r--r--  1 root  wheel  108 May  6  2026 openbsd-80-fw.pub
+-rw-r--r--  1 root  wheel  108 May  6  2026 openbsd-80-pkg.pub
+-rw-r--r--  1 root  wheel  108 May  6  2026 openbsd-80-syspatch.pub
+SHA256 (openbsd-79-base.pub) = (not copied)
+SHA256 (openbsd-79-fw.pub) = (not copied)
+SHA256 (openbsd-79-pkg.pub) = (not copied)
+SHA256 (openbsd-79-syspatch.pub) = (not copied)
+SHA256 (openbsd-80-base.pub) = (not copied)
+SHA256 (openbsd-80-fw.pub) = (not copied)
+SHA256 (openbsd-80-pkg.pub) = (not copied)
+SHA256 (openbsd-80-syspatch.pub) = (not copied)

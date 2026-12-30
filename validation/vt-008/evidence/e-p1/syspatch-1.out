@@ -1,0 +1,156 @@
+Get/Verify syspatch79-001_xserver.tgz
+Installing patch 001_xserver
+Get/Verify syspatch79-002_smtpd.tgz
+Installing patch 002_smtpd
+Get/Verify syspatch79-003_vmd.tgz
+Installing patch 003_vmd
+Get/Verify syspatch79-004_elf.tgz
+Installing patch 004_elf
+Get/Verify syspatch79-005_sysv.tgz
+Installing patch 005_sysv
+Get/Verify syspatch79-006_nfs.tgz
+Installing patch 006_nfs
+Get/Verify syspatch79-007_ipsec.tgz
+Installing patch 007_ipsec
+Get/Verify syspatch79-008_npppd.tgz
+Installing patch 008_npppd
+Get/Verify syspatch79-009_iked.tgz
+Installing patch 009_iked
+Get/Verify syspatch79-010_ifioctl.tgz
+Installing patch 010_ifioctl
+Get/Verify syspatch79-011_nipledge.tgz
+Installing patch 011_nipledge
+Get/Verify syspatch79-012_kernproc.tgz
+Installing patch 012_kernproc
+Get/Verify syspatch79-013_ttyioctl.tgz
+Installing patch 013_ttyioctl
+Get/Verify syspatch79-014_expat.tgz
+Installing patch 014_expat
+Get/Verify syspatch79-015_smtpd.tgz
+Installing patch 015_smtpd
+Get/Verify syspatch79-016_nfs.tgz
+Installing patch 016_nfs
+Get/Verify syspatch79-017_wscons.tgz
+Installing patch 017_wscons
+Get/Verify syspatch79-018_shmat.tgz
+Installing patch 018_shmat
+Get/Verify syspatch79-019_expat.tgz
+Installing patch 019_expat
+Get/Verify syspatch79-020_xserver.tgz
+Installing patch 020_xserver
+Get/Verify syspatch79-021_ldapd.tgz
+Installing patch 021_ldapd
+Get/Verify syspatch79-022_nsd.tgz
+Installing patch 022_nsd
+Get/Verify syspatch79-023_unbound.tgz
+Installing patch 023_unbound
+Get/Verify syspatch79-024_libressl.tgz
+Installing patch 024_libressl
+Get/Verify syspatch79-025_procargs.tgz
+Installing patch 025_procargs
+Get/Verify syspatch79-026_sysvipc.tgz
+Installing patch 026_sysvipc
+Get/Verify syspatch79-027_iked.tgz
+Installing patch 027_iked
+Get/Verify syspatch79-028_wgbind.tgz
+Installing patch 028_wgbind
+Get/Verify syspatch79-029_sysvsem.tgz
+Installing patch 029_sysvsem
+Get/Verify syspatch79-030_uidrange.tgz
+Installing patch 030_uidrange
+Get/Verify syspatch79-031_isakmpd.tgz
+Installing patch 031_isakmpd
+Get/Verify syspatch79-032_xserver.tgz
+Installing patch 032_xserver
+Get/Verify syspatch79-033_expat.tgz
+Installing patch 033_expat
+Get/Verify syspatch79-034_wsdisplay.tgz
+Installing patch 034_wsdisplay
+Get/Verify syspatch79-035_ppp.tgz
+Installing patch 035_ppp
+Get/Verify syspatch79-036_isakmpd.tgz
+Installing patch 036_isakmpd
+Get/Verify syspatch79-037_nsd.tgz
+Installing patch 037_nsd
+Get/Verify syspatch79-038_aesgmac.tgz
+Installing patch 038_aesgmac
+Get/Verify syspatch79-039_video.tgz
+Installing patch 039_video
+Get/Verify syspatch79-040_dbupdate.tgz
+Installing patch 040_dbupdate
+Get/Verify syspatch79-041_isakmpd.tgz
+Installing patch 041_isakmpd
+Get/Verify syspatch79-042_xlibs.tgz
+Installing patch 042_xlibs
+Get/Verify syspatch79-043_pffq.tgz
+Installing patch 043_pffq
+Get/Verify syspatch79-044_unveil.tgz
+Installing patch 044_unveil
+Get/Verify syspatch79-045_xserver.tgz
+Installing patch 045_xserver
+Get/Verify syspatch79-046_zlib.tgz
+Installing patch 046_zlib
+Get/Verify syspatch79-047_syszlib.tgz
+Installing patch 047_syszlib
+Get/Verify syspatch79-048_libressl.tgz
+Installing patch 048_libressl
+Get/Verify syspatch79-049_kbind.tgz
+Installing patch 049_kbind
+Get/Verify syspatch79-050_libcasr.tgz
+Installing patch 050_libcasr
+Get/Verify syspatch79-051_tcpsack.tgz
+Installing patch 051_tcpsack
+Get/Verify syspatch79-052_tcpsyn.tgz
+Installing patch 052_tcpsyn
+Get/Verify syspatch79-053_nd6dad.tgz
+Installing patch 053_nd6dad
+Get/Verify syspatch79-054_wscons.tgz
+Installing patch 054_wscons
+Get/Verify syspatch79-055_xfontlibs.tgz
+Installing patch 055_xfontlibs
+Get/Verify syspatch79-056_pty.tgz
+Installing patch 056_pty
+Get/Verify syspatch79-057_kqueue.tgz
+Installing patch 057_kqueue
+Get/Verify syspatch79-058_vnode.tgz
+Installing patch 058_vnode
+Get/Verify syspatch79-059_mxcsr.tgz
+Installing patch 059_mxcsr
+Get/Verify syspatch79-060_wsdelete.tgz
+Installing patch 060_wsdelete
+Get/Verify syspatch79-061_sppp.tgz
+Installing patch 061_sppp
+Get/Verify syspatch79-062_tcpqlen.tgz
+Installing patch 062_tcpqlen
+Get/Verify syspatch79-063_tcpfinwait.tgz
+Installing patch 063_tcpfinwait
+Get/Verify syspatch79-064_uvmiomin.tgz
+Installing patch 064_uvmiomin
+Get/Verify syspatch79-065_pfkeyunref.tgz
+Installing patch 065_pfkeyunref
+Get/Verify syspatch79-066_sysvmin.tgz
+Installing patch 066_sysvmin
+Get/Verify syspatch79-067_tcpfinkeep.tgz
+Installing patch 067_tcpfinkeep
+Get/Verify syspatch79-068_pfscrub.tgz
+Installing patch 068_pfscrub
+Get/Verify syspatch79-069_pfafto.tgz
+Installing patch 069_pfafto
+Get/Verify syspatch79-070_expat.tgz
+Installing patch 070_expat
+Get/Verify syspatch79-071_syslogd.tgz
+Installing patch 071_syslogd
+Get/Verify syspatch79-072_libcauth.tgz
+Installing patch 072_libcauth
+Get/Verify syspatch79-073_ldapdauth.tgz
+Installing patch 073_ldapdauth
+Get/Verify syspatch79-074_smtpddns.tgz
+Installing patch 074_smtpddns
+Get/Verify syspatch79-075_grepipex.tgz
+Installing patch 075_grepipex
+Get/Verify syspatch79-076_pfrst.tgz
+Installing patch 076_pfrst
+Get/Verify syspatch79-077_unbound1263.tgz
+Installing patch 077_unbound1263
+Relinking to create unique kernel... done; reboot to load the new kernel
+Errata can be reviewed under /var/syspatch

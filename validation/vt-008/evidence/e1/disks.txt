@@ -1,0 +1,76 @@
+=== release
+7.9
+=== end
+=== disks
+sd0:edcc18a928d4f78c,sd1:4c0a154492c5ee51,sd2:ce1f1a915cf49208
+Filesystem  1K-blocks      Used     Avail Capacity  Mounted on
+/dev/sd2a     1009422    132666    826286    14%    /
+/dev/sd2l     9246078        18   8783758     1%    /home
+/dev/sd2d     2167774        16   2059370     1%    /tmp
+/dev/sd2f     4044926   1562838   2279842    41%    /usr
+/dev/sd2g     1009422    277644    681308    29%    /usr/X11R6
+/dev/sd2h     4854350       146   4611488     1%    /usr/local
+/dev/sd2k     9147278         2   8689914     1%    /usr/obj
+/dev/sd2j     2541566         2   2414486     1%    /usr/src
+/dev/sd2e     3410638      8234   3231874     1%    /var
+Device      512-blocks     Used    Avail Capacity  Priority
+/dev/sd2b      5455390        0  5455390     0%    0
+=== end
+=== softraid
+Volume      Status               Size Device  
+softraid0 0 Online        42676723200 sd2     CRYPTO
+          0 Online        42676723200 0:0.0   noencl <sd0a>
+=== end
+=== disklabel sd0
+# /dev/rsd0c:
+type: SCSI
+disk: SCSI disk
+label: Block Device    
+duid: edcc18a928d4f78c
+flags:
+bytes/sector: 512
+sectors/track: 63
+tracks/cylinder: 255
+sectors/cylinder: 16065
+cylinders: 5221
+total sectors: 83886080 # total bytes: 40960.0M
+boundstart: 532544
+boundend: 83886047
+
+16 partitions:
+#                size           offset  fstype [fsize bsize   cpg]
+  a:         40700.0M           532544    RAID                    
+  c:         40960.0M                0  unused                    
+  i:           260.0M               64   MSDOS                    
+=== end
+=== disklabel root
+# /dev/rsd2c:
+type: SCSI
+disk: SCSI disk
+label: SR CRYPTO
+duid: ce1f1a915cf49208
+flags:
+bytes/sector: 512
+sectors/track: 63
+tracks/cylinder: 255
+sectors/cylinder: 16065
+cylinders: 5188
+total sectors: 83352975 # total bytes: 40699.7M
+boundstart: 532544
+boundend: 83352942
+
+16 partitions:
+#                size           offset  fstype [fsize bsize   cpg]
+  a:          1024.0M           532544  4.2BSD   2048 16384 12960 # /
+  b:          2663.8M          2629696    swap                    # none
+  c:         40699.7M                0  unused                    
+  d:          2187.0M          8085088  4.2BSD   2048 16384 12960 # /tmp
+  e:          3438.9M         12564064  4.2BSD   2048 16384 12960 # /var
+  f:          4083.8M         19606912  4.2BSD   2048 16384 12960 # /usr
+  g:          1024.0M         27970432  4.2BSD   2048 16384 12960 # /usr/X11R6
+  h:          4899.6M         30067584  4.2BSD   2048 16384 12960 # /usr/local
+  i:           260.0M               64   MSDOS                    
+  j:          2564.8M         40102048  4.2BSD   2048 16384 12960 # /usr/src
+  k:          9225.5M         45354656  4.2BSD   2048 16384 12960 # /usr/obj
+  l:          9328.3M         64248480  4.2BSD   2048 16384 12960 # /home
+=== end

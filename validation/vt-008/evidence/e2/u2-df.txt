@@ -1,0 +1,6 @@
+Filesystem  1K-blocks      Used     Avail Capacity  Mounted on
+/dev/sd2a     1009422    139320    819632    15%    /
+/dev/sd2f     4044926   1563618   2279062    41%    /usr
+/dev/sd2h     4854350   2550054   2061580    56%    /usr/local
+/dev/sd2e     3410638    114250   3125858     4%    /var
+/dev/sd2l     9246078    813172   7970604    10%    /home

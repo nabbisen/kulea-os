@@ -1,0 +1,23 @@
+=== state: after mode install
+-rw------- root wheel 1092fd4b9e133d66e3169157b0bb8694119394e8d270dfc2e69299a7fdf4e58e /etc/pf.conf
+-rw-r--r-- root wheel 01116e301551ef25f5593ca3e8e4a7e69567151a56971f259a9e70a950c6d235 /etc/rc.conf.local
+-rw-r--r-- root wheel 208286a3962df7932ac59a064f9527caebca33d6809f9a841fc6d2fc6e21a5be /etc/login.conf.d/kulea
+-rw-r----- root wheel f7dff6ac70e2fb8080082a733be21bad9d433c0677971e74fb245aab31410024 /etc/doas.conf
+-rw-r--r-- root wheel 28038b45c6e373b7d2ebe6ce58d576e30a4b5b86414d31f0c1e9c32bcd15d9f7 /etc/sysmerge.ignore
+-rw-r----- root wheel d1ca985937141da23f910ba4074e1796204a6f03db7852aad27d94a1ed8b4248 /etc/hostname.vio0
+-rwxr-xr-x root wheel 2a7183ff2bb67b231ce4b0fd8d62608fb1a217534857ee40d7fef66da6cf7df7 /etc/apm/suspend
+-rwxr-xr-x root wheel 3b2320a73d5dcb86671a83be480ba81dc715017aba15ba70f00896204c6d971e /etc/apm/hibernate
+-rwxr-xr-x root wheel c1ab4e304a3cb630cc62163d717e294b1cae161c3d379b8424575b4b51324479 /etc/apm/resume
+-rwxr-xr-x root wheel 0c156f1b11c4ac9b63d6e3257a8b42dd956fb97872182db95d47087c3d6428d5 /etc/hotplug/attach
+-rwxr-xr-x root wheel af606ed5a37e8ff97b3378b0b39faf3bc414903b541276c3d5dc67b4d06eb5d1 /etc/hotplug/detach
+key: kuleatest-79-pkg.pub
+key: kuleatest-80-pkg.pub
+password field of root: 13 asterisks
+wheel:*:0:root,tester
+services on: apmd check_quotas cron dhcpleased kulea_test_daemon library_aslr messagebus ntpd pf pflogd resolvd slaacd smtpd sndiod syslogd xenodm 
+/etc/rc.conf.local: apmd_flags=
+/etc/rc.conf.local: pkg_scripts=messagebus kulea_test_daemon
+/etc/rc.conf.local: sshd_flags=NO
+/etc/rc.conf.local: xenodm_flags=-config /etc/kulea/xenodm/xenodm-config
+/etc/hostname.vio0: inet autoconf
+/etc/hostname.vio0: inet6 autoconf
