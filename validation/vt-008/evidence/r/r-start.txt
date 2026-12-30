@@ -1,0 +1,4 @@
+release: 8.0
+start of this system: 01:48:53
+read at: 01:50:41
+01:50:36 /var/db/kulea/helper/upgrade

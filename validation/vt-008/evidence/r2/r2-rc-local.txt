@@ -1,0 +1,2 @@
+  | echo 'VT-008: /etc/rc.local runs'
+  | sh /root/rig/agent.sh &

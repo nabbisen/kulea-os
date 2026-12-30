@@ -1,0 +1,4 @@
+xenodm info (pid 42793): Starting
+xenodm info (pid 42793): Starting X server on :0
+
+X.Org X Server 1.21.1.24

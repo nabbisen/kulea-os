@@ -1,0 +1,4 @@
+404 GET /vt-007-mark/d-sysmerge-begin HTTP/1.1
+404 GET /vt-007-mark/d-sysmerge-end HTTP/1.1
+404 GET /vt-007-mark/c-sysmerge-tty-begin HTTP/1.1
+404 GET /vt-007-mark/c-sysmerge-tty-end HTTP/1.1

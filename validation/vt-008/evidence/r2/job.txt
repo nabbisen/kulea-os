@@ -1,0 +1,16 @@
+--- conditions
+2026-12-30T03:35:32Z
+OpenBSD rig.my.domain 8.0 GENERIC.MP#84
+controlling terminal of the job: ??      
+/etc/installurl: http://10.0.2.100/pub/OpenBSD
+release: 8.0
+  | target 8.0
+  | repository http://10.0.2.100/vt-008/series80/
+  | step complete
+  | echo 'VT-008: /etc/rc.local runs'
+  | sh /root/rig/agent.sh &
+RIGSIGNAL test console-view
+RIGFILE out 9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa job-status
+RIGFILE out c14fa420831b06ca4884918c48dc7ba68b2b7cd054740cddb2399d2e4711a28b run.tgz
+archive of the results written to /dev/rsd1c
+=== job end 0

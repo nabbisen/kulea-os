@@ -1,0 +1,19 @@
+drwxr-xr-x  2 root  wheel  512 Dec 30 02:00 /home/_sysupgrade
+total 1626304
+-rw-r--r--  1 root  wheel         54 Dec 30 02:00 BUILDINFO
+-rw-r--r--  1 root  wheel      44889 Dec 30 02:00 INSTALL.amd64
+-rw-r--r--  1 root  wheel       1992 Dec 30 02:00 SHA256
+-rw-r--r--  1 root  wheel  556114868 Dec 30 02:00 base80.tgz
+-rw-r--r--  1 root  wheel   33274491 Dec 30 02:00 bsd
+-rw-r--r--  1 root  wheel   33437596 Dec 30 02:00 bsd.mp
+-rw-r--r--  1 root  wheel    4897648 Dec 30 02:00 bsd.rd
+-rw-r--r--  1 root  wheel  103842427 Dec 30 02:00 comp80.tgz
+-rw-r--r--  1 root  wheel    2809404 Dec 30 02:00 game80.tgz
+-rw-r--r--  1 root  wheel    8619287 Dec 30 02:00 man80.tgz
+-rw-r--r--  1 root  wheel   48710086 Dec 30 02:00 xbase80.tgz
+-rw-r--r--  1 root  wheel   23575174 Dec 30 02:00 xfont80.tgz
+-rw-r--r--  1 root  wheel   12021505 Dec 30 02:00 xserv80.tgz
+-rw-r--r--  1 root  wheel    4677743 Dec 30 02:00 xshare80.tgz
+-rw-r--r--  1 root  wheel      141 Dec 30 02:00 /auto_upgrade.conf
+-rwx------  1 root  wheel  4897648 Dec 30 02:00 /bsd.upgrade
+-rw-r--r--  1 root  wheel      167 Dec 30 02:00 /etc/rc.firsttime

@@ -1,0 +1,5 @@
+release: 8.0
+  | target 8.0
+  | repository http://10.0.2.100/vt-008/series80/
+  | step complete
+ls: /etc/rc.firsttime: No such file or directory

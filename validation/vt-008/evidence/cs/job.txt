@@ -1,0 +1,65 @@
+--- conditions
+2026-12-30T01:59:55Z
+OpenBSD rig.my.domain 7.9 GENERIC.MP#43
+controlling terminal of the job: ??      
+/etc/installurl: http://10.0.2.100/pub/OpenBSD
+RIGSIGNAL test console-c-sysupgrade
+CONSOLE-DONE c-sysupgrade
+RIGSIGNAL test console-c-sysupgrade
+ack of the host: console-c-sysupgrade (after 1 s): 1
+--- at the console: sysupgrade -n -R 8.0
+exit status 0
+
+man80.tgz      0% |                                                                      |     0       --:-- ETA
+man80.tgz    100% |**********************************************************************|  8417 KB    00:00    
+
+
+xbase80.tgz    0% |                                                                      |     0       --:-- ETA
+xbase80.tgz  100% |**********************************************************************| 47568 KB    00:00    
+
+
+xfont80.tgz    0% |                                                                      |     0       --:-- ETA
+xfont80.tgz  100% |**********************************************************************| 23022 KB    00:00    
+
+
+xserv80.tgz    0% |                                                                      |     0       --:-- ETA
+xserv80.tgz  100% |**********************************************************************| 11739 KB    00:00    
+
+
+xshare80.tgz   0% |                                                                      |     0       --:-- ETA
+xshare80.tgz 100% |**********************************************************************|  4568 KB    00:00    
+
+Verifying sets.
+
+Fetching updated firmware.
+
+fw_update: add none; update none
+
+Will upgrade on next reboot
+
+
+Script done on Wed Dec 30 02:00:26 2026
+
+drwxr-xr-x  2 root  wheel  512 Dec 30 02:00 /home/_sysupgrade
+total 1626304
+-rw-r--r--  1 root  wheel         54 Dec 30 02:00 BUILDINFO
+-rw-r--r--  1 root  wheel      44889 Dec 30 02:00 INSTALL.amd64
+-rw-r--r--  1 root  wheel       1992 Dec 30 02:00 SHA256
+-rw-r--r--  1 root  wheel  556114868 Dec 30 02:00 base80.tgz
+-rw-r--r--  1 root  wheel   33274491 Dec 30 02:00 bsd
+-rw-r--r--  1 root  wheel   33437596 Dec 30 02:00 bsd.mp
+-rw-r--r--  1 root  wheel    4897648 Dec 30 02:00 bsd.rd
+-rw-r--r--  1 root  wheel  103842427 Dec 30 02:00 comp80.tgz
+-rw-r--r--  1 root  wheel    2809404 Dec 30 02:00 game80.tgz
+-rw-r--r--  1 root  wheel    8619287 Dec 30 02:00 man80.tgz
+-rw-r--r--  1 root  wheel   48710086 Dec 30 02:00 xbase80.tgz
+-rw-r--r--  1 root  wheel   23575174 Dec 30 02:00 xfont80.tgz
+-rw-r--r--  1 root  wheel   12021505 Dec 30 02:00 xserv80.tgz
+-rw-r--r--  1 root  wheel    4677743 Dec 30 02:00 xshare80.tgz
+-rw-r--r--  1 root  wheel      141 Dec 30 02:00 /auto_upgrade.conf
+-rwx------  1 root  wheel  4897648 Dec 30 02:00 /bsd.upgrade
+-rw-r--r--  1 root  wheel      167 Dec 30 02:00 /etc/rc.firsttime
+RIGFILE out 9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa job-status
+RIGFILE out 1bd03906d49050de1c8ca34cf6599ebed0b50ef6667e5ac774d615bb036b86e2 run.tgz
+archive of the results written to /dev/rsd1c
+=== job end 0

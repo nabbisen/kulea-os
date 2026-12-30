@@ -1,0 +1,14 @@
+Subject: rig.my.domain rc.firsttime output
+fw_update: add none; update none
+Checking for available binary patches...
+Subject: rig.my.domain rc.firsttime output
+kulea-upgrade: running release 8.0, last completed step: armed
+kulea-upgrade: route to 10.0.2.100 after 0 s
+kulea-upgrade: U6: updating the official packages
+kulea-upgrade: running release 8.0, last completed step: kulea-done
+kulea-upgrade: route to 10.0.2.100 after 0 s
+kulea-upgrade: state: step complete
+kulea-upgrade: complete
+fw_update: add none; update none
+Checking for available binary patches...
+Run syspatch(8) to install:

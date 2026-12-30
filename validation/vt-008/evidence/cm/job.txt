@@ -1,0 +1,26 @@
+--- conditions
+2026-12-30T03:06:56Z
+OpenBSD rig.my.domain 8.0 GENERIC.MP#84
+controlling terminal of the job: ??      
+/etc/installurl: http://10.0.2.100/pub/OpenBSD
+--- d-sysmerge: sysmerge -b
+exit status 0 after 1.8 s
+standard output:
+---- /etc/ssl/cert.pem unhandled, re-run sysmerge to merge the new version
+standard error:
+RIGSIGNAL test console-c-sysmerge
+CONSOLE-DONE c-sysmerge
+RIGSIGNAL test console-c-sysmerge
+ack of the host: console-c-sysmerge (after 1 s): 1
+--- at the console: sysmerge -b
+exit status 0
+Script started on Wed Dec 30 03:07:24 2026
+---- /etc/ssl/cert.pem unhandled, re-run sysmerge to merge the new version
+
+
+Script done on Wed Dec 30 03:07:25 2026
+
+RIGFILE out 9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa job-status
+RIGFILE out 7f12c842288d457178a4db66fd8ad66d0a6c8555d2f051f0171a562677518946 run.tgz
+archive of the results written to /dev/rsd1c
+=== job end 0

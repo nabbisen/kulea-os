@@ -1,0 +1,12 @@
+289:# Usage: run_upgrade_script firsttime|sysmerge
+391:# - execute the rc.d scripts specified by $pkg_scripts in reverse order
+401:		set -A _d -- $pkg_scripts
+669:run_upgrade_script sysmerge
+671:echo -n 'starting network daemons:'
+680:run_upgrade_script firsttime
+683:if [[ -n $pkg_scripts ]]; then
+684:	echo -n 'starting package daemons:'
+685:	for _daemon in $pkg_scripts; do
+695:[[ -f /etc/rc.local ]] && sh /etc/rc.local
+702:echo -n 'starting local daemons:'
+703:start_daemon apmd sensorsd hotplugd watchdogd cron wsmoused xenodm

@@ -1,0 +1,4 @@
+installed: kulea-test-daemon-0.2.0
+process 39037
+file number of the program it runs: 341572
+file number of the installed program: 341572
