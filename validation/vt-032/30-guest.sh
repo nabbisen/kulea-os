@@ -5,7 +5,7 @@
 # line of the guest is written. It prints the complete command line before
 # it starts QEMU.
 #
-# usage: sh validation/vt-032/30-guest.sh RUNDIR DISK [install] [snapshot] [transfer] [audio-out] [second-disk] [writethrough] [raw] [nested] [keep] [ahci] [acpi-wake] [ps2-kbd]
+# usage: sh validation/vt-032/30-guest.sh RUNDIR DISK [install] [snapshot] [transfer] [audio-out] [second-disk] [writethrough] [raw] [nested] [keep] [ahci] [acpi-wake] [ps2-kbd] [further-disks]
 #
 #   RUNDIR    directory for the control socket and the logs of this run
 #   DISK      image of the target disk (qcow2, or raw with the option raw)
@@ -62,6 +62,10 @@
 #             usb-kbd device: the only keyboard is then a PS/2 keyboard, which
 #             a suspend does not detach (H-003-03, review section 3.3). The
 #             USB tablet stays
+#   further-disks attach DISK without .qcow2, followed by -third.qcow2, and,
+#             when the files exist, by -fourth.qcow2 and -fifth.qcow2, as
+#             further virtio block devices in that order, after the disk of
+#             "second-disk" and before the disk of "transfer" (H-006-01)
 #
 # environment:
 #   KULEA_FW_CODE     firmware image, when it is not at the path below
@@ -88,7 +92,7 @@
 
 . validation/vt-032/lib.sh
 
-[ $# -ge 2 ] || die "usage: 30-guest.sh RUNDIR DISK [install] [snapshot] [transfer] [audio-out] [second-disk] [writethrough] [raw] [nested] [keep] [ahci] [acpi-wake] [ps2-kbd]"
+[ $# -ge 2 ] || die "usage: 30-guest.sh RUNDIR DISK [install] [snapshot] [transfer] [audio-out] [second-disk] [writethrough] [raw] [nested] [keep] [ahci] [acpi-wake] [ps2-kbd] [further-disks]"
 run=$1
 disk=$2
 shift 2
@@ -136,6 +140,7 @@ keep=no
 ahci=no
 acpi_wake=no
 ps2_kbd=no
+further=no
 for opt in "$@"; do
 	case $opt in
 	install) install=yes ;;
@@ -150,6 +155,7 @@ for opt in "$@"; do
 	ahci) ahci=yes ;;
 	acpi-wake) acpi_wake=yes ;;
 	ps2-kbd) ps2_kbd=yes ;;
+	further-disks) further=yes ;;
 	*) die "unknown option $opt" ;;
 	esac
 done
@@ -257,6 +263,17 @@ if [ "$second" = yes ]; then
 	set -- "$@" \
 	    -drive "if=none,id=second,format=qcow2,file=$second_disk" \
 	    -device virtio-blk-pci,drive=second
+fi
+if [ "$further" = yes ]; then
+	third_disk=${disk%.qcow2}-third.qcow2
+	[ -f "$third_disk" ] || die "missing $third_disk"
+	for place in third fourth fifth; do
+		further_disk=${disk%.qcow2}-$place.qcow2
+		[ -f "$further_disk" ] || break
+		set -- "$@" \
+		    -drive "if=none,id=$place,format=qcow2,file=$further_disk" \
+		    -device "virtio-blk-pci,drive=$place"
+	done
 fi
 if [ "$transfer" = yes ]; then
 	[ -f "$run/transfer.img" ] || die "missing $run/transfer.img"
