@@ -6,3 +6,4 @@ The Handoffs are carried out in the order of the RFC, section 5.1. A Handoff is 
 
 | Handoff | Content |
 |---|---|
+| [H-006-01](./H-006-01-installer-prototype.md) | The installer prototype (VT-001) |
