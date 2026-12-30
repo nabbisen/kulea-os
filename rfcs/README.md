@@ -15,7 +15,9 @@ None.
 
 ## Proposed
 
-None.
+| ID | Title | Covers |
+|----|-------|--------|
+| 006 | [Installation and storage](./proposed/006-installation-and-storage.md) | VT-001, VT-033, VT-002, VT-003, VT-004, VT-005 |
 
 ## Implemented
 
@@ -49,7 +51,6 @@ The work below follows from the roadmap, [KOS-PMG-01](../docs/src/project/roadma
 
 | Phase | Theme | Covers |
 |---|---|---|
-| 1 | Installation and storage | VT-001, VT-002, VT-003, VT-033, VT-004, VT-005 |
 | 1 | Network, firewall, removable media, and backup | VT-023, VT-024, VT-021, VT-040 |
 | 1 | Accessibility, localization, and applications | VT-018, VT-019, VT-020 |
 | 1 | Verification tools and toolchain | VT-028, VT-029, VT-031 |
