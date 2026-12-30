@@ -1,0 +1,30 @@
+COMMAND
+xfce4-session
+/usr/local/bin/dbus-launch --sh-syntax --exit-with-x11
+/usr/local/bin/dbus-daemon --syslog --fork --print-pid 5 --print-address 7 --se
+/usr/local/libexec/at-spi-bus-launcher
+/usr/local/bin/dbus-daemon --config-file=/usr/local/share/defaults/at-spi2/acce
+/usr/local/lib/xfce4/xfconf/xfconfd
+/usr/local/libexec/at-spi2-registryd
+/usr/bin/ssh-agent -s
+/usr/local/bin/gpg-agent --sh --daemon
+xfwm4
+/usr/local/libexec/gvfsd
+xfsettingsd
+/usr/local/libexec/dconf-service
+xfce4-panel
+Thunar --daemon (thunar)
+xfdesktop
+/usr/local/lib/xfce4/panel/wrapper-2.0 /usr/local/lib/xfce4/panel/plugins/libsy
+/usr/local/lib/xfce4/panel/wrapper-2.0 /usr/local/lib/xfce4/panel/plugins/libno
+/usr/local/lib/xfce4/panel/wrapper-2.0 /usr/local/lib/xfce4/panel/plugins/libmi
+/usr/local/lib/xfce4/panel/wrapper-2.0 /usr/local/lib/xfce4/panel/plugins/libxk
+/usr/local/lib/xfce4/panel/wrapper-2.0 /usr/local/lib/xfce4/panel/plugins/libxf
+/usr/X11R6/bin/xidle
+/usr/local/lib/xfce4/notifyd/xfce4-notifyd
+xfce4-screensaver
+xfce4-power-manager
+/usr/local/lib/xfce4/panel/wrapper-2.0 /usr/local/lib/xfce4/panel/plugins/libac
+/usr/local/lib/tumbler-1/tumblerd
+/usr/local/libexec/gvfsd-metadata
+/usr/local/libexec/gvfsd-trash --spawner :1.9 /org/gtk/gvfs/exec_spaw/0

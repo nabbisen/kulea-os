@@ -1,0 +1,219 @@
+--- conditions
+2026-12-29T03:49:41Z
+OpenBSD rig.my.domain 8.0 GENERIC.MP#84
+controlling terminal of the job: ??      
+/etc/installurl: http://10.0.2.100/pub/OpenBSD
+release: 8.0
+http://10.0.2.100/pub/OpenBSD
+  | target 8.0
+  | repository http://10.0.2.100/vt-008/series80/
+  | step armed
+Filesystem  1K-blocks      Used     Avail Capacity  Mounted on
+/dev/sd0a     1009422    101164    857788    11%    /
+/dev/sd0l     9347374        20   8879986     1%    /home
+/dev/sd0d     2189102        46   2079602     1%    /tmp
+/dev/sd0f     4071582   1937540   1930464    51%    /usr
+/dev/sd0g     1009422    277592    681360    29%    /usr/X11R6
+/dev/sd0h     4894334   2550054   2099564    55%    /usr/local
+/dev/sd0k     9157934         2   8700036     1%    /usr/obj
+/dev/sd0j     2546894         2   2419548     1%    /usr/src
+/dev/sd0e     3438766     18552   3248276     1%    /var
+mfs:15118      506407         3    481084     1%    /mnt
+--- u8-run: /usr/local/libexec/kulea/kulea-upgrade
+exit status 1 after 0.0 s
+standard output:
+standard error:
+/usr/local/libexec/kulea/kulea-upgrade[86]: syntax error: `(' unexpected
+requests with the bytes received:
+sum: 0 bytes in 0 connections
+0 packets dropped by kernel
+=== read back
+Filesystem  1K-blocks      Used     Avail Capacity  Mounted on
+/dev/sd0a     1009422    133836    825116    14%    /
+/dev/sd0l     9347374        20   8879986     1%    /home
+/dev/sd0d     2189102        46   2079602     1%    /tmp
+/dev/sd0f     4071582   1694724   2173280    44%    /usr
+/dev/sd0g     1009422    277592    681360    29%    /usr/X11R6
+/dev/sd0h     4894334   2550054   2099564    55%    /usr/local
+/dev/sd0k     9157934         2   8700036     1%    /usr/obj
+/dev/sd0j     2546894         2   2419548     1%    /usr/src
+/dev/sd0e     3438766     18552   3248276     1%    /var
+mfs:15118      506407        17    481070     1%    /mnt
+  | target 8.0
+  | repository http://10.0.2.100/vt-008/series80/
+  | step armed
+ls: /etc/rc.firsttime: No such file or directory
+installed: 252
+ 252 
+--- u8-dry: pkg_add -n -u
+exit status 1 after 19.1 s
+standard output:
+quirks-7.228:updatedb-0p0->0p0: ok
+quirks-7.228 signed on 2026-12-20T21:51:59Z
+quirks-7.194->7.228: ok
+abseil-cpp-20260817.0:gtest-1.15.2->1.18.0: ok
+abseil-cpp-20260107.1->20260817.0: ok
+adwaita-icon-theme-50.0:png-1.6.59->1.6.59: ok
+adwaita-icon-theme-50.0:xz-5.8.4->5.8.5: ok
+adwaita-icon-theme-50.0:zstd-1.5.7p0->1.5.7p1: ok
+adwaita-icon-theme-50.0:libffi-3.5.2p0->3.8.0: ok
+adwaita-icon-theme-50.0:sqlite3-3.51.3->3.53.2: ok
+python-3.13.16->3.14.11 forward dependencies:
+| Dependency of py3-certifi-2026.1.4 on python->=3.13,<3.14 doesn't match
+| Dependency of py3-yt_dlp_ejs-0.8.0 on python->=3.13,<3.14 doesn't match
+| Dependency of py3-idna-3.11 on python->=3.13,<3.14 doesn't match
+| Dependency of simdutf-8.2.0 on python->=3.13,<3.14 doesn't match
+| Dependency of py3-setuptools-80.9.0v0 on python->=3.13,<3.14 doesn't match
+| Dependency of gobject-introspection-1.86.0 on python->=3.13,<3.14 doesn't match
+| Dependency of py3-charset-normalizer-3.4.7 on python->=3.13,<3.14 doesn't match
+| Dependency of py3-requests-2.33.1 on python->=3.13,<3.14 doesn't match
+| Dependency of py3-beaker-1.13.0p2 on python->=3.13,<3.14 doesn't match
+| Dependency of xfce4-screensaver-4.20.2p0 on python->=3.13,<3.14 doesn't match
+| Dependency of glib2-2.86.5 on python->=3.13,<3.14 doesn't match
+| Dependency of yt-dlp-2026.08.19 on python->=3.13,<3.14 doesn't match
+| Dependency of libvoikko-4.3.3 on python->=3.13,<3.14 doesn't match
+| Dependency of py3-packaging-26.0 on python->=3.13,<3.14 doesn't match
+| Dependency of py3-cryptodomex-3.23.0 on python->=3.13,<3.14 doesn't match
+| Dependency of py3-markdown-3.10.2p0 on python->=3.13,<3.14 doesn't match
+| Dependency of glslang-16.2.0 on python->=3.13,<3.14 doesn't match
+| Dependency of py3-MarkupSafe-3.0.3p0 on python->=3.13,<3.14 doesn't match
+| Dependency of py3-brotli-1.2.0 on python->=3.13,<3.14 doesn't match
+| Dependency of py3-more-itertools-10.8.0p0 on python->=3.13,<3.14 doesn't match
+| Dependency of py3-cryptodome-3.23.0 on python->=3.13,<3.14 doesn't match
+| Dependency of py3-mako-1.3.10p0 on python->=3.13,<3.14 doesn't match
+| Dependency of py3-urllib3-1.26.20p0 on python->=3.13,<3.14 doesn't match
+| Dependency of py3-cairo-1.29.0 on python->=3.13,<3.14 doesn't match
+| Dependency of py3-wheel-0.46.3p0 on python->=3.13,<3.14 doesn't match
+| Dependency of py3-mutagen-1.47.0p2 on python->=3.13,<3.14 doesn't match
+| Dependency of libproxy-0.5.12 on python->=3.13,<3.14 doesn't match
+| Dependency of py3-atspi-2.58.2 on python->=3.13,<3.14 doesn't match
+| Dependency of py3-gobject3-3.56.2 on python->=3.13,<3.14 doesn't match
+Merging py3-certifi-2026.1.4->2026.7.22 (ok)
+Merging py3-yt_dlp_ejs-0.8.0->0.9.0 (ok)
+Merging py3-idna-3.11->3.19 (ok)
+Merging simdutf-8.2.0->9.2.1 (ok)
+Merging py3-setuptools-80.9.0v0->80.9.0v0 (ok)
+Merging gobject-introspection-1.86.0->1.86.0 (ok)
+Merging py3-charset-normalizer-3.4.7->3.4.9 (ok)
+Merging py3-requests-2.33.1->2.34.2 (ok)
+Merging py3-beaker-1.13.0p2->1.13.0p3 (ok)
+Merging xfce4-screensaver-4.20.2p0->4.20.2p0 (ok)
+Merging glib2-2.86.5->2.88.4 (ok)
+Merging yt-dlp-2026.08.19->2026.12.06 (ok)
+Merging libvoikko-4.3.3->4.3.3 (ok)
+Merging py3-packaging-26.0->26.3 (ok)
+Merging py3-cryptodomex-3.23.0->3.23.0 (ok)
+Merging py3-markdown-3.10.2p0->3.10.3p0 (ok)
+Merging glslang-16.2.0->16.5.0 (ok)
+Merging py3-MarkupSafe-3.0.3p0->3.0.3p1 (ok)
+Merging py3-brotli-1.2.0->1.2.1 (ok)
+Merging py3-more-itertools-10.8.0p0->10.8.0p1 (ok)
+standard error:
+Can't install avahi-glib-0.9rc5p0 because of libraries
+|library glib-2.0.4201.16 not found
+|library gobject-2.0.4200.23 not found
+Can't install polkit-128 because of libraries
+|library gio-2.0.4200.23 not found
+Can't install consolekit2-1.2.7p0 because of libraries
+|library gmodule-2.0.4200.23 not found
+Can't install enchant2-2.8.21 because of libraries
+Can't install exo-4.20.0p0 because of libraries
+|library atk-1.0.21810.5 not found
+|library atk-bridge-2.0.0.5 not found
+|library atspi.1.5 not found
+|library cairo.13.6 not found
+|library gthread-2.0.4200.23 not found
+|library harfbuzz.19.2 not found
+|library pango-1.0.3801.8 not found
+Can't install ffmpegthumbnailer-2.2.2p0 because of libraries
+|library avcodec.28.0 not found
+|library avfilter.14.0 not found
+|library avformat.25.0 not found
+|library avutil.18.0 not found
+Can't install firefox-esr-153.9.0 because of libraries
+Can't install glib2-networking-2.90.1 because of libraries
+Can't install libsoup3-3.6.6 because of libraries
+Can't install gst-plugins-base-1.28.7p0 because of libraries
+|library ass.3.3 not found
+Can't install gst-libav+gst-plugins-bad+gst-plugins-base+gst-plugins-good-1.28.2->gst-libav-1.28.7+gst-plugins-bad-1.28.7+gst-plugins-base-1.28.7p0+gst-plugins-good-1.28.7: can't resolve gstreamer1-1.28.7
+Can't install gtk+4-4.22.5 because of libraries
+|library harfbuzz-subset.19.2 not found
+Can't install libsecret-0.21.8.2 because of libraries
+Can't install pinentry-1.3.3 because of libraries
+Can't install gcr4-4.4.1 because of libraries
+Can't install gspell-1.14.5 because of libraries
+Can't install gtk-layer-shell-0.10.1 because of libraries
+Can't install gtksourceview4-4.8.4p2 because of libraries
+Can't install gvfs-1.60.3 because of libraries
+Can't install libdbusmenu-16.04.0p5 because of libraries
+Can't install libgsf-1.14.60 because of libraries
+Can't install libnotify-0.8.8p0 because of libraries
+Can't install libxfce4windowing-4.20.7 because of libraries
+requests with the bytes received:
+43622	GET /pub/OpenBSD/8.0/packages-stable/amd64/
+11131	GET /pub/OpenBSD/8.0/packages-stable/amd64/quirks-7.228.tgz
+825206	GET /pub/OpenBSD/8.0/packages/amd64/
+983072	GET /pub/OpenBSD/8.0/packages/amd64/updatedb-0p0.tgz
+11131	GET /pub/OpenBSD/8.0/packages-stable/amd64/quirks-7.228.tgz
+308060	GET /pub/OpenBSD/8.0/packages/amd64/abseil-cpp-20260817.0.tgz
+527425	GET /pub/OpenBSD/8.0/packages/amd64/gtest-1.18.0.tgz
+2087838	GET /pub/OpenBSD/8.0/packages/amd64/abseil-cpp-20260817.0.tgz
+296380	GET /pub/OpenBSD/8.0/packages/amd64/adwaita-icon-theme-50.0.tgz
+335800	GET /pub/OpenBSD/8.0/packages/amd64/librsvg-2.63.2v0.tgz
+294920	GET /pub/OpenBSD/8.0/packages/amd64/pango-1.58.2.tgz
+346020	GET /pub/OpenBSD/8.0/packages-stable/amd64/harfbuzz-14.5.1.tgz
+294920	GET /pub/OpenBSD/8.0/packages/amd64/cairo-1.18.6.tgz
+752907	GET /pub/OpenBSD/8.0/packages/amd64/png-1.6.59.tgz
+294920	GET /pub/OpenBSD/8.0/packages-stable/amd64/glib2-2.88.4.tgz
+469496	GET /pub/OpenBSD/8.0/packages-stable/amd64/python-3.14.11.tgz
+829436	GET /pub/OpenBSD/8.0/packages-stable/amd64/xz-5.8.5.tgz
+2576487	GET /pub/OpenBSD/8.0/packages-stable/amd64/zstd-1.5.7p1.tgz
+135430	GET /pub/OpenBSD/8.0/packages/amd64/libffi-3.8.0.tgz
+8160544	GET /pub/OpenBSD/8.0/packages/amd64/sqlite3-3.53.2.tgz
+8946	GET /pub/OpenBSD/8.0/packages/amd64/py3-certifi-2026.7.22.tgz
+50755	GET /pub/OpenBSD/8.0/packages-stable/amd64/py3-yt_dlp_ejs-0.9.0.tgz
+190170	GET /pub/OpenBSD/8.0/packages/amd64/py3-idna-3.19.tgz
+297840	GET /pub/OpenBSD/8.0/packages/amd64/simdutf-9.2.1.tgz
+294920	GET /pub/OpenBSD/8.0/packages/amd64/py3-charset-normalizer-3.4.9.tgz
+263681	GET /pub/OpenBSD/8.0/packages/amd64/py3-requests-2.34.2.tgz
+173244	GET /pub/OpenBSD/8.0/packages/amd64/py3-beaker-1.13.0p3.tgz
+468660	GET /pub/OpenBSD/8.0/packages-stable/amd64/yt-dlp-2026.12.06.tgz
+305140	GET /pub/OpenBSD/8.0/packages/amd64/py3-packaging-26.3.tgz
+327556	GET /pub/OpenBSD/8.0/packages/amd64/py3-markdown-3.10.3p0.tgz
+305140	GET /pub/OpenBSD/8.0/packages/amd64/glslang-16.5.0.tgz
+23355	GET /pub/OpenBSD/8.0/packages/amd64/py3-MarkupSafe-3.0.3p1.tgz
+294920	GET /pub/OpenBSD/8.0/packages-stable/amd64/py3-brotli-1.2.1.tgz
+266604	GET /pub/OpenBSD/8.0/packages/amd64/py3-more-itertools-10.8.0p1.tgz
+282741	GET /pub/OpenBSD/8.0/packages/amd64/py3-mako-1.3.12p0.tgz
+123662	GET /pub/OpenBSD/8.0/packages/amd64/py3-cairo-1.29.1.tgz
+92561	GET /pub/OpenBSD/8.0/packages/amd64/py3-wheel-0.48.0.tgz
+337260	GET /pub/OpenBSD/8.0/packages/amd64/py3-mutagen-1.48.1.tgz
+296380	GET /pub/OpenBSD/8.0/packages/amd64/py3-gobject3-3.56.3.tgz
+1527626	GET /pub/OpenBSD/8.0/packages/amd64/pcre2-10.48.tgz
+250845	GET /pub/OpenBSD/8.0/packages/amd64/wayland-1.26.0.tgz
+797145	GET /pub/OpenBSD/8.0/packages/amd64/libxml-2.15.4.tgz
+250845	GET /pub/OpenBSD/8.0/packages/amd64/wayland-1.26.0.tgz
+467592	GET /pub/OpenBSD/8.0/packages/amd64/libxkbcommon-1.13.2.tgz
+17748	GET /pub/OpenBSD/8.0/packages/amd64/gtk4-update-icon-cache-4.22.5.tgz
+294920	GET /pub/OpenBSD/8.0/packages/amd64/gdk-pixbuf-2.44.8.tgz
+308060	GET /pub/OpenBSD/8.0/packages/amd64/tiff-4.7.2.tgz
+5004131	GET /pub/OpenBSD/8.0/packages-stable/amd64/jpeg-3.2.2v0.tgz
+226331	GET /pub/OpenBSD/8.0/packages/amd64/lerc-4.2.0.tgz
+1715828	GET /pub/OpenBSD/8.0/packages/amd64/tiff-4.7.2.tgz
+294920	GET /pub/OpenBSD/8.0/packages/amd64/shared-mime-info-2.5.1.tgz
+305140	GET /pub/OpenBSD/8.0/packages/amd64/at-spi2-core-2.60.6.tgz
+59786	GET /pub/OpenBSD/8.0/packages-stable/amd64/fribidi-1.0.18.tgz
+331420	GET /pub/OpenBSD/8.0/packages/amd64/libgtop2-2.41.3p5.tgz
+297840	GET /pub/OpenBSD/8.0/packages/amd64/ffmpeg-9.0.2v1.tgz
+162398	GET /pub/OpenBSD/8.0/packages/amd64/libv4l-1.24.1.tgz
+260640	GET /pub/OpenBSD/8.0/packages/amd64/libogg-1.3.6p0.tgz
+3117949	GET /pub/OpenBSD/8.0/packages/amd64/libvpx-1.16.0p1v0.tgz
+172552	GET /pub/OpenBSD/8.0/packages/amd64/giflib-6.1.3p0.tgz
+687675	GET /pub/OpenBSD/8.0/packages/amd64/libwebp-1.6.0p2.tgz
+75 packets dropped by kernel
+ kulea_test_daemonUSER     COMMAND
+_kuleate /usr/local/libexec/kulea/kulea-test-daemon
+RIGFILE out 9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa job-status
+RIGFILE out bd77ed7ea3f486a10413b9d0d9017c04b841257f600dd193beb61122fb18444a run.tgz
+archive of the results written to /dev/rsd1c
+=== job end 0

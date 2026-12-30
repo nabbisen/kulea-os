@@ -1,0 +1,22 @@
+VT-008: the check of the five packages of packages-stable of 8.0 that the
+mirror had built again (section 2.6 of the record).
+
+First check, signify -C on the host against the signed list that the local
+copy holds: its output.
+retrieving deno-2.9.8.tgz
+retrieving json-c-0.19p0.tgz
+retrieving py3-brotli-1.2.1.tgz
+retrieving py3-yt_dlp_ejs-0.9.0.tgz
+retrieving yt-dlp-2026.12.06.tgz
+py3-brotli-1.2.1.tgz: FAIL
+yt-dlp-2026.12.06.tgz: FAIL
+json-c-0.19p0.tgz: FAIL
+py3-yt_dlp_ejs-0.9.0.tgz: FAIL
+deno-2.9.8.tgz: FAIL
+error: a package file does not match the signed list; it stays in .git-exclude/work/phase1/mirror/pub/OpenBSD/8.0/packages-stable/amd64/.incoming
+stable 1
+
+Second check (20-inputs.sh stable80), signify -C -q against the list that the
+mirror served then, after signify -V of that list: it prints nothing when a
+file agrees, and the command stops otherwise. It ran to its end; the files
+are those of inputs-80.txt marked "built again".

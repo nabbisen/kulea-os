@@ -1,0 +1,100 @@
+NOT MERGING: can't find update for [yt-dlp-2026.08.19] (ok)
+NOT MERGING: can't find update for [py3-mutagen-1.47.0p2] (ok)
+NOT MERGING: can't find update for [py3-idna-3.11] (ok)
+NOT MERGING: can't find update for [py3-charset-normalizer-3.4.7] (ok)
+NOT MERGING: can't find update for [py3-requests-2.33.1] (ok)
+NOT MERGING: can't find update for [py3-certifi-2026.1.4] (ok)
+Can't install shared-mime-info-2.5.1 because of libraries
+|library glib-2.0.4201.16 not found
+Can't install gdk-pixbuf-2.44.8 because of libraries
+|library gio-2.0.4200.23 not found
+|library gmodule-2.0.4200.23 not found
+|library gobject-2.0.4200.23 not found
+Can't install gtk4-update-icon-cache-4.22.5 because of libraries
+Can't install cairo-1.18.6 because of libraries
+Can't install harfbuzz-14.5.1 because of libraries
+|library cairo.13.6 not found
+Can't install pango-1.58.2 because of libraries
+|library harfbuzz.19.2 not found
+Can't install librsvg-2.63.2v0 because of libraries
+|library pango-1.0.3801.8 not found
+Can't install at-spi2-core-2.60.6 because of libraries
+Can't install avahi-glib-0.9rc5p0 because of libraries
+Can't install polkit-128 because of libraries
+Can't install consolekit2-1.2.7p0 because of libraries
+Can't install enchant2-2.8.21 because of libraries
+Can't install libgtop2-2.41.3p5 because of libraries
+Can't install gtk+3-3.24.52 because of libraries
+|library atk-1.0.21810.5 not found
+|library atk-bridge-2.0.0.5 not found
+Can't install libxfce4ui-4.20.2p0 because of libraries
+|library atspi.1.5 not found
+|library gthread-2.0.4200.23 not found
+Can't install exo-4.20.0p0 because of libraries
+Can't install libass-0.17.5 because of libraries
+Can't install ffmpeg-9.0.2v1 because of libraries
+|library ass.3.3 not found
+Can't install ffmpegthumbnailer-2.2.2p0 because of libraries
+|library avcodec.28.0 not found
+|library avfilter.14.0 not found
+|library avformat.25.0 not found
+|library avutil.18.0 not found
+Can't install firefox-esr-153.9.0 because of libraries
+Can't install garcon-4.20.0p0 because of libraries
+[libnettle-3.10.2]nettle-4.0p0: internal conflict between nettle-4.0p0 and libnettle-3.10.2
+Can't install gnutls-3.8.13->3.8.13p1: can't resolve nettle-4.0p0
+Can't install libsecret-0.21.8.2 because of libraries
+Can't install pinentry-1.3.3 because of libraries
+Can't install gnupg-2.5.24p0v0 because of libraries
+|library gnutls.47.14 not found
+Can't install glib2-networking-2.90.1 because of libraries
+Can't install gst-libav+gst-plugins-bad+gst-plugins-base+gst-plugins-good+gstreamer1-1.28.2->gst-libav-1.28.7+gst-plugins-bad-1.28.7+gst-plugins-base-1.28.7p0+gst-plugins-good-1.28.7+gstreamer1-1.28.7: can't resolve nettle-4.0p0
+Can't install gst-libav+gst-plugins-bad+gst-plugins-base+gst-plugins-good-1.28.2->gst-libav-1.28.7+gst-plugins-bad-1.28.7+gst-plugins-base-1.28.7p0+gst-plugins-good-1.28.7: can't resolve nettle-4.0p0,gstreamer1-1.28.7
+Can't install gtk+4-4.22.5 because of libraries
+|library harfbuzz-subset.19.2 not found
+Can't install gcr4-4.4.1 because of libraries
+Can't install gspell-1.14.5 because of libraries
+Can't install gtk-layer-shell-0.10.1 because of libraries
+Can't install gtksourceview4-4.8.4p2 because of libraries
+Can't install gvfs-1.60.3 because of libraries
+Can't install libdbusmenu-16.04.0p5 because of libraries
+Can't install libgsf-1.14.60 because of libraries
+Can't install libnotify-0.8.8p0 because of libraries
+Can't install libwnck3-43.3 because of libraries
+Can't install libxfce4windowing-4.20.7 because of libraries
+Can't install mousepad-0.7.0 because of libraries
+Can't install mpv-0.41.0p1 because of libraries
+|library avdevice.16.0 not found
+|library swresample.7.0 not found
+|library swscale.10.0 not found
+Can't install parole-4.20.0 because of libraries
+Can't install poppler-26.09.0 because of libraries
+Can't install qtbase-5.15.19pl0p0 because of libraries
+Can't install qtsvg-5.15.19pl0 because of libraries
+|library Qt5Core.8.0 not found
+|library Qt5Gui.6.0 not found
+|library Qt5Widgets.6.0 not found
+Can't install qtx11extras-5.15.19pl0 because of libraries
+Can't install ristretto-0.14.0 because of libraries
+Can't install xfce4-panel-4.20.8 because of libraries
+|library xfce4windowing-0.0.1 not found
+Can't install thunar-4.20.10 because of libraries
+Can't install tumbler-4.20.2 because of libraries
+|library poppler.106.0 not found
+Can't install upower-1.91.3 because of libraries
+Can't install vlc-3.0.24 because of libraries
+|library hogweed.4.0 not found
+|library nettle.8.0 not found
+Can't install vte3-0.84.1 because of libraries
+|library simdutf.0.7 not found
+Can't install xfce4-session-4.20.4 because of libraries
+Can't install xfce4-settings-4.20.5 because of libraries
+Can't install xfce4-taskmanager-1.6.0 because of libraries
+Can't install xfce4-terminal-1.2.0 because of libraries
+Can't install xfdesktop-4.20.2 because of libraries
+Can't install xfce4-appfinder-4.20.0p0 because of libraries
+Can't install xfce4-mixer-4.20.0p0 because of libraries
+Can't install xfce4-notifyd-0.9.7p0 because of libraries
+Can't install xfwm4-4.20.0p2 because of libraries
+Can't install xfce4-power-manager-4.20.1 because of libraries
+Can't install xfce4-xkb-0.9.0p0 because of libraries

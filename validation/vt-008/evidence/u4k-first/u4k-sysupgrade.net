@@ -1,0 +1,4 @@
+2244	GET /pub/OpenBSD/8.0/amd64/SHA256.sig
+152	GET /pub/OpenBSD/8.0/amd64/BUILDINFO
+64	GET /pub/OpenBSD/8.0/amd64/INSTALL.amd64
+sum: 2460 bytes in 3 connections
