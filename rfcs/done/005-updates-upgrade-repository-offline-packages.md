@@ -1,6 +1,6 @@
 # RFC 005 — Updates, release upgrade, package repository, and offline packages
 
-**Status.** Accepted
+**Status.** Implemented
 **Tracks.** The third group of Phase 1 (KOS-PMG-04, section 4.2): validation tasks VT-007, VT-008, VT-009, and VT-010. Related decisions: ADR-0001, ADR-0002, and ADR-0004 (Accepted); ADR-0005, ADR-0012, ADR-0013, ADR-0017, ADR-0020, ADR-0021, ADR-0030, and ADR-0032 (Proposed).
 **Touches.** New directories under `validation/`, one for each task. After the review of the records: the documents of section 14.
 
@@ -216,3 +216,4 @@ A change to an Approved document is shown to the project owner before it is made
 |---|---|
 | 2026-12-23 | Proposed. |
 | 2026-12-23 | Accepted by the project owner. Before the move the architecture role checked each point of the design once more and added: the conditions of an invocation and what a result tells (section 5.8); the updated packages as an input, and the rule for the directory of `dbupdate(8)` (section 4.3); the statement on points outside the list (section 5.1); the key of the certificate authority (sections 5.4 and 5.6); KOS-PMG-04 in section 14; risks 3 and 4. Moved to `accepted/`. |
+| 2026-12-30 | Implemented. The records of VT-007, VT-008, VT-009, and VT-010 are complete and reviewed, and each proposed consequence is decided or recorded with the versions 0.15.0 to 0.18.0 and 0.20.0 of the project (section 12). Of the record of VT-007 the results of five rows are withheld for now (KOS-OPS-05, section 5.6); they are published in the record when the project owner releases them. No decision is taken (section 3): the questions of design that the records leave open are the matters 8 to 12 and 14 of KOS-PMG-02, section 7. Two wordings that section 14 names stay as they are until the next version: the acceptance criterion of FR-UPD-003 names the task and not the source, which KOS-ARC-06, section 4.2, states since version 0.15.0; and the text of ADR-0032 says "proposed extension of VT-007" for the second part of the task, whose result is in the header of the ADR. Moved to `done/`. |

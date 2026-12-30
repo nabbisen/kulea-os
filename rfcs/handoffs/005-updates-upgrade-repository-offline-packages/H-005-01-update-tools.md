@@ -3,7 +3,7 @@
 | Field | Value |
 |---|---|
 | Handoff | H-005-01 |
-| RFC | [RFC 005](../../accepted/005-updates-upgrade-repository-offline-packages.md), sections 4.3, 5.2, 5.4, 5.7, 5.8, and 7; of [RFC 001](../../done/001-validation-environment-and-baseline-facts.md) the sections 5.1, 5.2, and 7 |
+| RFC | [RFC 005](../../done/005-updates-upgrade-repository-offline-packages.md), sections 4.3, 5.2, 5.4, 5.7, 5.8, and 7; of [RFC 001](../../done/001-validation-environment-and-baseline-facts.md) the sections 5.1, 5.2, and 7 |
 | Validation task | VT-007 ([KOS-PMG-04](../../../docs/src/project/backlog.md), section 3.2), without the loss of power, which is H-005-02 |
 | Issued by | Architecture role, 2026-12-23 |
 | For | Implementation and testing role |

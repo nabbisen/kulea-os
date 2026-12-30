@@ -3,7 +3,7 @@
 | Item | Value |
 |---|---|
 | Task | VT-008 ([KOS-PMG-04](../../docs/src/project/backlog.md), section 3.2) |
-| RFC and Handoff | [RFC 005](../../rfcs/accepted/005-updates-upgrade-repository-offline-packages.md); [H-005-05](../../rfcs/handoffs/005-updates-upgrade-repository-offline-packages/H-005-05-release-upgrade-rehearsal.md) |
+| RFC and Handoff | [RFC 005](../../rfcs/done/005-updates-upgrade-repository-offline-packages.md); [H-005-05](../../rfcs/handoffs/005-updates-upgrade-repository-offline-packages/H-005-05-release-upgrade-rehearsal.md) |
 | Date | 2026-12-29 to 2026-12-30. The clock of the guests reads UTC. |
 | Releases | OpenBSD 7.9 with its base patches, upgraded to OpenBSD 8.0, amd64 |
 | Carried out by | The developer role |

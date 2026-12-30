@@ -3,7 +3,7 @@
 | Item | Value |
 |---|---|
 | Task | VT-009 ([KOS-PMG-04](../../docs/src/project/backlog.md), section 3.2) |
-| RFC and Handoff | [RFC 005](../../rfcs/accepted/005-updates-upgrade-repository-offline-packages.md); [H-005-03](../../rfcs/handoffs/005-updates-upgrade-repository-offline-packages/H-005-03-package-repository.md) |
+| RFC and Handoff | [RFC 005](../../rfcs/done/005-updates-upgrade-repository-offline-packages.md); [H-005-03](../../rfcs/handoffs/005-updates-upgrade-repository-offline-packages/H-005-03-package-repository.md) |
 | Date | 2026-12-27. The clock of the guest reads UTC. |
 | Baseline release | OpenBSD 8.0, amd64, no base patch |
 | Carried out by | The developer role |

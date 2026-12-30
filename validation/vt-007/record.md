@@ -3,7 +3,7 @@
 | Item | Value |
 |---|---|
 | Task | VT-007 ([KOS-PMG-04](../../docs/src/project/backlog.md), section 3.2) |
-| RFC and Handoff | [RFC 005](../../rfcs/accepted/005-updates-upgrade-repository-offline-packages.md); [H-005-01](../../rfcs/handoffs/005-updates-upgrade-repository-offline-packages/H-005-01-update-tools.md) (first part), [H-005-02](../../rfcs/handoffs/005-updates-upgrade-repository-offline-packages/H-005-02-loss-of-power-and-repair.md) (second part) |
+| RFC and Handoff | [RFC 005](../../rfcs/done/005-updates-upgrade-repository-offline-packages.md); [H-005-01](../../rfcs/handoffs/005-updates-upgrade-repository-offline-packages/H-005-01-update-tools.md) (first part), [H-005-02](../../rfcs/handoffs/005-updates-upgrade-repository-offline-packages/H-005-02-loss-of-power-and-repair.md) (second part) |
 | Date | 2026-12-23 and 2026-12-24 (first part), 2026-12-26 and 2026-12-27 (second part). The clock of the guest reads UTC. |
 | Baseline release | OpenBSD 8.0, amd64. The patch level of each guest is stated in section 3 |
 | Carried out by | The developer role |

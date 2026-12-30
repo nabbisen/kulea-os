@@ -11,9 +11,7 @@ An RFC plans one unit of work of the kulea OS project. The lifecycle of RFCs, th
 
 ## Accepted
 
-| ID | Title | Covers | Handoffs |
-|----|-------|--------|----------|
-| 005 | [Updates, release upgrade, package repository, and offline packages](./accepted/005-updates-upgrade-repository-offline-packages.md) | VT-007, VT-008, VT-009, VT-010 | [handoffs](./handoffs/005-updates-upgrade-repository-offline-packages/README.md) |
+None.
 
 ## Proposed
 
@@ -28,6 +26,7 @@ None.
 | 002 | [Classification of the installed objects that no file set contains](./done/002-objects-outside-the-file-sets.md), VT-044, with its [handoffs](./handoffs/002-objects-outside-the-file-sets/README.md) |
 | 003 | [Desktop profile, session, toolkit, and privilege](./done/003-desktop-session-toolkit-and-privilege.md), VT-015, VT-013, VT-014, VT-017, VT-012, and the item of VT-032 on `vmd(8)`, with its [handoffs](./handoffs/003-desktop-session-toolkit-and-privilege/README.md) |
 | 004 | [Publication of the documentation and its consistency checks](./done/004-documentation-publication.md), BL-004 |
+| 005 | [Updates, release upgrade, package repository, and offline packages](./done/005-updates-upgrade-repository-offline-packages.md), VT-007, VT-008, VT-009, VT-010, with its [handoffs](./handoffs/005-updates-upgrade-repository-offline-packages/README.md) |
 
 ## Archive
 
