@@ -1,0 +1,12 @@
+From: Charlie Root <root@rig.my.domain>
+Date: Tue, 29 Dec 2026 12:43:47 +0000 (UTC)
+To: root@rig.my.domain
+Subject: rig.my.domain rc.sysmerge output
+===> Adding the _rtrd group
+===> Adding the _rtrd user
+===> Updating /etc/changelist
+===> Updating /etc/login.conf
+===> Updating /etc/ssh/sshd_config
+===> Updating /var/nsd/etc/nsd.conf
+===> Updating /etc/mail/aliases
+---- /etc/ssl/cert.pem unhandled, re-run sysmerge to merge the new version

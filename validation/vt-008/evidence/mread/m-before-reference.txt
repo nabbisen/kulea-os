@@ -1,0 +1,21 @@
+./etc/pf.conf
+  installed file: 1092fd4b9e133d66e3169157b0bb8694119394e8d270dfc2e69299a7fdf4e58e
+  etcsum:         479bf4f96743322aa7aa914ca0fcaa993347da9fc7bb210c87a8cd7272a3cbaf
+  etc.tgz:        479bf4f96743322aa7aa914ca0fcaa993347da9fc7bb210c87a8cd7272a3cbaf
+  its CVS Id:     #	$OpenBSD: pf.conf,v 1.55 2017/12/03 20:40:04 sthen Exp $
+./etc/ssl/cert.pem
+  installed file: 541a8f9268c8e3d3e8747fba51e92a8bd0aa17aaea72a59f6e81638c55844ff3
+  etcsum:         000413413e2b819465018a74a6a2088c093f32b648da370c758225eaeb218b97
+  etc.tgz:        000413413e2b819465018a74a6a2088c093f32b648da370c758225eaeb218b97
+  its CVS Id:     # $OpenBSD: cert.pem,v 1.34 2026/03/18 21:50:06 sthen Exp $
+./etc/ssh/sshd_config
+  installed file: e47efaced1c84bbecd08496699f8c372a5092e21650c1bb951a429f9331a9f00
+  etcsum:         e47efaced1c84bbecd08496699f8c372a5092e21650c1bb951a429f9331a9f00
+  etc.tgz:        e47efaced1c84bbecd08496699f8c372a5092e21650c1bb951a429f9331a9f00
+  its CVS Id:     #	$OpenBSD: sshd_config,v 1.105 2024/12/03 14:12:47 dtucker Exp $
+./etc/login.conf
+  installed file: 84928e54776e3131b1c04a5dd87750111d0ffee6f07a6e0308403bcba718681f
+  etcsum:         84928e54776e3131b1c04a5dd87750111d0ffee6f07a6e0308403bcba718681f
+  etc.tgz:        84928e54776e3131b1c04a5dd87750111d0ffee6f07a6e0308403bcba718681f
+  its CVS Id:     # $OpenBSD: login.conf,v 1.27 2025/07/17 14:44:42 landry Exp $
+=== backups of sysmerge

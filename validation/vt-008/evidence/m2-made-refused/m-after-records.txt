@@ -1,0 +1,5 @@
+--- /var/db/kulea/helper/upgrade
+  | target 8.0
+  | repository http://10.0.2.100/vt-008/series80/
+  | step armed
+  | pending official-packages

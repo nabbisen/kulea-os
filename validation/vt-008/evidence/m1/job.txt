@@ -1,0 +1,351 @@
+--- conditions
+2026-12-29T12:36:20Z
+OpenBSD rig.my.domain 8.0 GENERIC.MP#84
+controlling terminal of the job: ??      
+/etc/installurl: http://10.0.2.100/pub/OpenBSD
+release: 8.0
+=== DEV-01
+-rw------- root wheel 1092fd4b9e133d66e3169157b0bb8694119394e8d270dfc2e69299a7fdf4e58e /etc/pf.conf
+#	$OpenBSD: pf.conf,v 1.55 2017/12/03 20:40:04 sthen Exp $
+# kulea OS test ruleset of VT-008, series 79. Test content: it is not the
+=== DEV-02
+-rw-r--r-- root wheel 01116e301551ef25f5593ca3e8e4a7e69567151a56971f259a9e70a950c6d235 /etc/rc.conf.local
+  | apmd_flags=
+  | pkg_scripts=messagebus kulea_test_daemon
+  | sshd_flags=NO
+  | xenodm_flags=-config /etc/kulea/xenodm/xenodm-config
+rcctl ls on: apmd check_quotas cron dhcpleased kulea_test_daemon library_aslr messagebus ntpd pf pflogd resolvd slaacd smtpd sndiod syslogd xenodm 
+xenodm flags: -config /etc/kulea/xenodm/xenodm-config
+=== DEV-03
+-rw-r--r-- root wheel 208286a3962df7932ac59a064f9527caebca33d6809f9a841fc6d2fc6e21a5be /etc/login.conf.d/kulea
+=== DEV-04
+-rw-r----- root wheel f7dff6ac70e2fb8080082a733be21bad9d433c0677971e74fb245aab31410024 /etc/doas.conf
+  | permit persist :wheel
+=== DEV-05
+-rw-r--r-- root wheel /etc/signify/kuleatest-79-pkg.pub
+-rw-r--r-- root wheel /etc/signify/kuleatest-80-pkg.pub
+=== DEV-06, DEV-07
+-rwxr-xr-x root wheel 2a7183ff2bb67b231ce4b0fd8d62608fb1a217534857ee40d7fef66da6cf7df7 /etc/apm/suspend
+-rwxr-xr-x root wheel 3b2320a73d5dcb86671a83be480ba81dc715017aba15ba70f00896204c6d971e /etc/apm/hibernate
+-rwxr-xr-x root wheel c1ab4e304a3cb630cc62163d717e294b1cae161c3d379b8424575b4b51324479 /etc/apm/resume
+-rwxr-xr-x root wheel 0c156f1b11c4ac9b63d6e3257a8b42dd956fb97872182db95d47087c3d6428d5 /etc/hotplug/attach
+-rwxr-xr-x root wheel af606ed5a37e8ff97b3378b0b39faf3bc414903b541276c3d5dc67b4d06eb5d1 /etc/hotplug/detach
+=== DEV-08
+the password field of root holds 13 asterisks
+=== DEV-09
+-rw-r--r-- root wheel 28038b45c6e373b7d2ebe6ce58d576e30a4b5b86414d31f0c1e9c32bcd15d9f7 /etc/sysmerge.ignore
+  | /etc/pf.conf
+=== interface files
+-rw-r----- root wheel d1ca985937141da23f910ba4074e1796204a6f03db7852aad27d94a1ed8b4248 /etc/hostname.vio0
+  | inet autoconf
+  | inet6 autoconf
+=== further files of the etc set
+-r--r--r-- root bin 541a8f9268c8e3d3e8747fba51e92a8bd0aa17aaea72a59f6e81638c55844ff3 /etc/ssl/cert.pem
+-rw-r--r-- root wheel be57b39d5e502eb84eaa8b56d18845615625761f513667b790cc99b959e45c6a /etc/ssh/sshd_config
+-rw-r--r-- root wheel 4c3eaa337cf032facabf9fc40c0109a2e472cee880e8e1e1d9fd27555b4e6336 /etc/login.conf
+./etc/pf.conf
+  installed file: 1092fd4b9e133d66e3169157b0bb8694119394e8d270dfc2e69299a7fdf4e58e
+  etcsum:         479bf4f96743322aa7aa914ca0fcaa993347da9fc7bb210c87a8cd7272a3cbaf
+  etc.tgz:        479bf4f96743322aa7aa914ca0fcaa993347da9fc7bb210c87a8cd7272a3cbaf
+  its CVS Id:     #	$OpenBSD: pf.conf,v 1.55 2017/12/03 20:40:04 sthen Exp $
+./etc/ssl/cert.pem
+  installed file: 541a8f9268c8e3d3e8747fba51e92a8bd0aa17aaea72a59f6e81638c55844ff3
+  etcsum:         
+  etc.tgz:        73a5241c2127e15cc6c4465e0c48a22417defaf4e342ce31ab89390750955c50
+  its CVS Id:     # $OpenBSD: cert.pem,v 1.36 2026/08/20 16:22:21 sthen Exp $
+./etc/ssh/sshd_config
+  installed file: be57b39d5e502eb84eaa8b56d18845615625761f513667b790cc99b959e45c6a
+  etcsum:         be57b39d5e502eb84eaa8b56d18845615625761f513667b790cc99b959e45c6a
+  etc.tgz:        be57b39d5e502eb84eaa8b56d18845615625761f513667b790cc99b959e45c6a
+  its CVS Id:     #	$OpenBSD: sshd_config,v 1.106 2026/07/10 17:21:19 naddy Exp $
+./etc/login.conf
+  installed file: 4c3eaa337cf032facabf9fc40c0109a2e472cee880e8e1e1d9fd27555b4e6336
+  etcsum:         4c3eaa337cf032facabf9fc40c0109a2e472cee880e8e1e1d9fd27555b4e6336
+  etc.tgz:        4c3eaa337cf032facabf9fc40c0109a2e472cee880e8e1e1d9fd27555b4e6336
+  its CVS Id:     # $OpenBSD: login.conf,v 1.30 2026/09/17 15:10:24 ajacoutot Exp $
+=== backups of sysmerge
+/var/sysmerge/backups/etc/changelist
+/var/sysmerge/backups/etc/login.conf
+
+/var/sysmerge/backups/etc:
+changelist
+login.conf
+mail
+ssh
+
+/var/sysmerge/backups/etc/mail:
+aliases
+
+/var/sysmerge/backups/etc/ssh:
+sshd_config
+--- /var/db/kulea/helper/upgrade
+  | target 8.0
+  | repository http://10.0.2.100/vt-008/series80/
+  | step armed
+=== the report of the first start
+From: Charlie Root <root@rig.my.domain>
+Date: Tue, 29 Dec 2026 05:43:01 +0000 (UTC)
+To: root@rig.my.domain
+Subject: rig.my.domain rc.sysmerge output
+===> Adding the _rtrd group
+===> Adding the _rtrd user
+===> Updating /etc/changelist
+===> Updating /etc/login.conf
+===> Updating /etc/ssh/sshd_config
+===> Updating /var/nsd/etc/nsd.conf
+===> Updating /etc/mail/aliases
+---- /etc/ssl/cert.pem unhandled, re-run sysmerge to merge the new version
+/root/.forward: tester
+--- m-second-run: sysmerge -b
+exit status 0 after 1.7 s
+standard output:
+---- /etc/ssl/cert.pem unhandled, re-run sysmerge to merge the new version
+standard error:
+  | ---- /etc/ssl/cert.pem unhandled, re-run sysmerge to merge the new version
+=== left for later
+/tmp/sysmerge.XXXXXXXXXX/etc/ssl/cert.pem
+=== lines of /var/sysmerge/etcsum for these files
+./etc/pf.conf: 1
+./etc/ssl/cert.pem: 0
+./etc/ssh/sshd_config: 1
+=== the completion script
+--- m-completion: /usr/local/libexec/kulea/kulea-upgrade
+exit status 0 after 80.1 s
+standard output:
+kulea-upgrade: running release 8.0, last completed step: armed
+kulea-upgrade: route to 10.0.2.100 after 0 s
+kulea-upgrade: U6: updating the official packages
+quirks-7.228 signed on 2026-12-20T21:51:59Z
+python-3.13.16->3.14.11 forward dependencies:
+| Dependency of simdutf-8.2.0 on python->=3.13,<3.14 doesn't match
+| Dependency of xfce4-screensaver-4.20.2p0 on python->=3.13,<3.14 doesn't match
+| Dependency of yt-dlp-2026.08.19 on python->=3.13,<3.14 doesn't match
+| Dependency of py3-more-itertools-10.8.0p0 on python->=3.13,<3.14 doesn't match
+| Dependency of py3-urllib3-1.26.20p0 on python->=3.13,<3.14 doesn't match
+| Dependency of glib2-2.86.5 on python->=3.13,<3.14 doesn't match
+| Dependency of py3-mutagen-1.47.0p2 on python->=3.13,<3.14 doesn't match
+| Dependency of py3-brotli-1.2.0 on python->=3.13,<3.14 doesn't match
+| Dependency of py3-cryptodomex-3.23.0 on python->=3.13,<3.14 doesn't match
+| Dependency of glslang-16.2.0 on python->=3.13,<3.14 doesn't match
+| Dependency of py3-mako-1.3.10p0 on python->=3.13,<3.14 doesn't match
+| Dependency of py3-requests-2.33.1 on python->=3.13,<3.14 doesn't match
+| Dependency of libproxy-0.5.12 on python->=3.13,<3.14 doesn't match
+| Dependency of libvoikko-4.3.3 on python->=3.13,<3.14 doesn't match
+| Dependency of py3-MarkupSafe-3.0.3p0 on python->=3.13,<3.14 doesn't match
+| Dependency of py3-setuptools-80.9.0v0 on python->=3.13,<3.14 doesn't match
+| Dependency of py3-cryptodome-3.23.0 on python->=3.13,<3.14 doesn't match
+| Dependency of py3-gobject3-3.56.2 on python->=3.13,<3.14 doesn't match
+| Dependency of py3-packaging-26.0 on python->=3.13,<3.14 doesn't match
+| Dependency of py3-wheel-0.46.3p0 on python->=3.13,<3.14 doesn't match
+| Dependency of py3-certifi-2026.1.4 on python->=3.13,<3.14 doesn't match
+| Dependency of py3-yt_dlp_ejs-0.8.0 on python->=3.13,<3.14 doesn't match
+| Dependency of py3-charset-normalizer-3.4.7 on python->=3.13,<3.14 doesn't match
+| Dependency of py3-markdown-3.10.2p0 on python->=3.13,<3.14 doesn't match
+| Dependency of gobject-introspection-1.86.0 on python->=3.13,<3.14 doesn't match
+| Dependency of py3-cairo-1.29.0 on python->=3.13,<3.14 doesn't match
+| Dependency of py3-atspi-2.58.2 on python->=3.13,<3.14 doesn't match
+| Dependency of py3-beaker-1.13.0p2 on python->=3.13,<3.14 doesn't match
+| Dependency of py3-idna-3.11 on python->=3.13,<3.14 doesn't match
+Merging simdutf-8.2.0->9.2.1 (ok)
+Merging xfce4-screensaver-4.20.2p0->4.20.2p0 (ok)
+Merging yt-dlp-2026.08.19->2026.12.06 (ok)
+Merging py3-more-itertools-10.8.0p0->10.8.0p1 (ok)
+Merging py3-urllib3-1.26.20p0->1.26.20p0 (ok)
+Merging glib2-2.86.5->2.88.4 (ok)
+Merging py3-mutagen-1.47.0p2->1.48.1 (ok)
+Merging py3-brotli-1.2.0->1.2.1 (ok)
+Merging py3-cryptodomex-3.23.0->3.23.0 (ok)
+Merging glslang-16.2.0->16.5.0 (ok)
+Merging py3-mako-1.3.10p0->1.3.12p0 (ok)
+Merging py3-requests-2.33.1->2.34.2 (ok)
+Merging libproxy-0.5.12->0.5.12 (ok)
+Merging libvoikko-4.3.3->4.3.3 (ok)
+Merging py3-MarkupSafe-3.0.3p0->3.0.3p1 (ok)
+Merging py3-setuptools-80.9.0v0->80.9.0v0 (ok)
+Merging py3-cryptodome-3.23.0->3.23.0 (ok)
+Merging py3-gobject3-3.56.2->3.56.3 (ok)
+Merging py3-packaging-26.0->26.3 (ok)
+Merging py3-wheel-0.46.3p0->0.48.0 (ok)
+Merging py3-certifi-2026.1.4->2026.7.22 (ok)
+Merging py3-yt_dlp_ejs-0.8.0->0.9.0 (ok)
+Merging py3-charset-normalizer-3.4.7->3.4.9 (ok)
+Merging py3-markdown-3.10.2p0->3.10.3p0 (ok)
+Merging gobject-introspection-1.86.0->1.86.0 (ok)
+Merging py3-cairo-1.29.0->1.29.1 (ok)
+standard error:
+requests with the bytes received:
+43622	GET /pub/OpenBSD/8.0/packages-stable/amd64/
+11131	GET /pub/OpenBSD/8.0/packages-stable/amd64/quirks-7.228.tgz
+825206	GET /pub/OpenBSD/8.0/packages/amd64/
+983072	GET /pub/OpenBSD/8.0/packages/amd64/updatedb-0p0.tgz
+11131	GET /pub/OpenBSD/8.0/packages-stable/amd64/quirks-7.228.tgz
+527425	GET /pub/OpenBSD/8.0/packages/amd64/gtest-1.18.0.tgz
+2087838	GET /pub/OpenBSD/8.0/packages/amd64/abseil-cpp-20260817.0.tgz
+1794635	GET /pub/OpenBSD/8.0/packages/amd64/libiconv-1.19.tgz
+797145	GET /pub/OpenBSD/8.0/packages/amd64/libxml-2.15.4.tgz
+309520	GET /pub/OpenBSD/8.0/packages-stable/amd64/glib2-2.88.4.tgz
+213035	GET /pub/OpenBSD/8.0/packages/amd64/bzip2-1.0.8p0.tgz
+1527626	GET /pub/OpenBSD/8.0/packages/amd64/pcre2-10.48.tgz
+334340	GET /pub/OpenBSD/8.0/packages-stable/amd64/python-3.14.11.tgz
+829436	GET /pub/OpenBSD/8.0/packages-stable/amd64/xz-5.8.5.tgz
+296380	GET /pub/OpenBSD/8.0/packages-stable/amd64/zstd-1.5.7p1.tgz
+608794	GET /pub/OpenBSD/8.0/packages/amd64/lz4-1.10.0.tgz
+2576487	GET /pub/OpenBSD/8.0/packages-stable/amd64/zstd-1.5.7p1.tgz
+8160544	GET /pub/OpenBSD/8.0/packages/amd64/sqlite3-3.53.2.tgz
+135430	GET /pub/OpenBSD/8.0/packages/amd64/libffi-3.8.0.tgz
+846105	GET /pub/OpenBSD/8.0/packages/amd64/gettext-runtime-1.0.tgz
+464280	GET /pub/OpenBSD/8.0/packages-stable/amd64/yt-dlp-2026.12.06.tgz
+338720	GET /pub/OpenBSD/8.0/packages-stable/amd64/py3-brotli-1.2.1.tgz
+50755	GET /pub/OpenBSD/8.0/packages-stable/amd64/py3-yt_dlp_ejs-0.9.0.tgz
+46621	GET /pub/OpenBSD/8.0/packages/amd64/startup-notification-0.12p9.tgz
+31721	GET /pub/OpenBSD/8.0/packages/amd64/epoll-shim-0.0.20240608.tgz
+250845	GET /pub/OpenBSD/8.0/packages/amd64/wayland-1.26.0.tgz
+467592	GET /pub/OpenBSD/8.0/packages/amd64/libxkbcommon-1.13.2.tgz
+1481841	GET /pub/OpenBSD/8.0/packages/amd64/gmp-6.3.0p0.tgz
+230404	GET /pub/OpenBSD/8.0/packages/amd64/lzo2-2.10p2.tgz
+752907	GET /pub/OpenBSD/8.0/packages/amd64/png-1.6.59.tgz
+294920	GET /pub/OpenBSD/8.0/packages-stable/amd64/curl-8.24.0.tgz
+516564	GET /pub/OpenBSD/8.0/packages/amd64/nghttp2-1.70.0.tgz
+438856	GET /pub/OpenBSD/8.0/packages/amd64/nghttp3-1.18.0.tgz
+1025975	GET /pub/OpenBSD/8.0/packages/amd64/ngtcp2-1.25.0.tgz
+5137209	GET /pub/OpenBSD/8.0/packages-stable/amd64/curl-8.24.0.tgz
+625525	GET /pub/OpenBSD/8.0/packages/amd64/dbus-1.16.2p1v0.tgz
+226331	GET /pub/OpenBSD/8.0/packages/amd64/lerc-4.2.0.tgz
+5004131	GET /pub/OpenBSD/8.0/packages-stable/amd64/jpeg-3.2.2v0.tgz
+1715828	GET /pub/OpenBSD/8.0/packages/amd64/tiff-4.7.2.tgz
+1890224	GET /pub/OpenBSD/8.0/packages/amd64/dav1d-1.5.4.tgz
+341640	GET /pub/OpenBSD/8.0/packages-stable/amd64/harfbuzz-14.5.1.tgz
+119137	GET /pub/OpenBSD/8.0/packages/amd64/graphite2-1.3.15.tgz
+1093552	GET /pub/OpenBSD/8.0/packages/amd64/glew-2.3.1.tgz
+171556	GET /pub/OpenBSD/8.0/packages/amd64/glfw-3.4p2.tgz
+294920	GET /pub/OpenBSD/8.0/packages/amd64/iso-codes-4.20.1.tgz
+344560	GET /pub/OpenBSD/8.0/packages-stable/amd64/deno-2.9.8.tgz
+25695	GET /pub/OpenBSD/8.0/packages/amd64/libudev-openbsd-20260922.tgz
+65734676	GET /pub/OpenBSD/8.0/packages-stable/amd64/deno-2.9.8.tgz
+1327534	GET /pub/OpenBSD/8.0/packages/amd64/duktape-2.7.0p1.tgz
+645833	GET /pub/OpenBSD/8.0/packages/amd64/xvidcore-1.3.7.tgz
+798183	GET /pub/OpenBSD/8.0/packages/amd64/zimg-3.0.6.tgz
+4341197	GET /pub/OpenBSD/8.0/packages/amd64/x264-20250909.tgz
+2669540	GET /pub/OpenBSD/8.0/packages/amd64/x265-4.3.tgz
+2754333	GET /pub/OpenBSD/8.0/packages/amd64/libsamplerate-0.2.2p0.tgz
+4693347	GET /pub/OpenBSD/8.0/packages/amd64/sdl2-2.32.10p1.tgz
+172552	GET /pub/OpenBSD/8.0/packages/amd64/giflib-6.1.3p0.tgz
+687675	GET /pub/OpenBSD/8.0/packages/amd64/libwebp-1.6.0p2.tgz
+9407036	GET /pub/OpenBSD/8.0/packages/amd64/opus-1.6.1.tgz
+260640	GET /pub/OpenBSD/8.0/packages/amd64/libogg-1.3.6p0.tgz
+636560	GET /pub/OpenBSD/8.0/packages/amd64/speexdsp-1.2.1.tgz
+475 packets dropped by kernel
+=== DEV-01
+-rw------- root wheel a4b4d81304b6f3b9113bd49ed66856697f1a9fae6782f30f600d2142468f5f08 /etc/pf.conf
+#	$OpenBSD: pf.conf,v 1.55 2017/12/03 20:40:04 sthen Exp $
+# kulea OS test ruleset of VT-008, series 80. Test content: it is not the
+10:block in proto udp to port 9
+=== DEV-02
+-rw-r--r-- root wheel 01116e301551ef25f5593ca3e8e4a7e69567151a56971f259a9e70a950c6d235 /etc/rc.conf.local
+  | apmd_flags=
+  | pkg_scripts=messagebus kulea_test_daemon
+  | sshd_flags=NO
+  | xenodm_flags=-config /etc/kulea/xenodm/xenodm-config
+rcctl ls on: apmd check_quotas cron dhcpleased kulea_test_daemon library_aslr messagebus ntpd pf pflogd resolvd slaacd smtpd sndiod syslogd xenodm 
+xenodm flags: -config /etc/kulea/xenodm/xenodm-config
+=== DEV-03
+-rw-r--r-- root wheel 208286a3962df7932ac59a064f9527caebca33d6809f9a841fc6d2fc6e21a5be /etc/login.conf.d/kulea
+=== DEV-04
+-rw-r----- root wheel f7dff6ac70e2fb8080082a733be21bad9d433c0677971e74fb245aab31410024 /etc/doas.conf
+  | permit persist :wheel
+=== DEV-05
+-rw-r--r-- root wheel /etc/signify/kuleatest-80-pkg.pub
+-rw-r--r-- root wheel /etc/signify/kuleatest-81-pkg.pub
+=== DEV-06, DEV-07
+-rwxr-xr-x root wheel 2a7183ff2bb67b231ce4b0fd8d62608fb1a217534857ee40d7fef66da6cf7df7 /etc/apm/suspend
+-rwxr-xr-x root wheel 3b2320a73d5dcb86671a83be480ba81dc715017aba15ba70f00896204c6d971e /etc/apm/hibernate
+-rwxr-xr-x root wheel c1ab4e304a3cb630cc62163d717e294b1cae161c3d379b8424575b4b51324479 /etc/apm/resume
+-rwxr-xr-x root wheel 0c156f1b11c4ac9b63d6e3257a8b42dd956fb97872182db95d47087c3d6428d5 /etc/hotplug/attach
+-rwxr-xr-x root wheel af606ed5a37e8ff97b3378b0b39faf3bc414903b541276c3d5dc67b4d06eb5d1 /etc/hotplug/detach
+=== DEV-08
+the password field of root holds 13 asterisks
+=== DEV-09
+-rw-r--r-- root wheel 28038b45c6e373b7d2ebe6ce58d576e30a4b5b86414d31f0c1e9c32bcd15d9f7 /etc/sysmerge.ignore
+  | /etc/pf.conf
+=== interface files
+-rw-r----- root wheel d1ca985937141da23f910ba4074e1796204a6f03db7852aad27d94a1ed8b4248 /etc/hostname.vio0
+  | inet autoconf
+  | inet6 autoconf
+=== further files of the etc set
+-r--r--r-- root bin 541a8f9268c8e3d3e8747fba51e92a8bd0aa17aaea72a59f6e81638c55844ff3 /etc/ssl/cert.pem
+-rw-r--r-- root wheel be57b39d5e502eb84eaa8b56d18845615625761f513667b790cc99b959e45c6a /etc/ssh/sshd_config
+-rw-r--r-- root wheel 4c3eaa337cf032facabf9fc40c0109a2e472cee880e8e1e1d9fd27555b4e6336 /etc/login.conf
+./etc/pf.conf
+  installed file: a4b4d81304b6f3b9113bd49ed66856697f1a9fae6782f30f600d2142468f5f08
+  etcsum:         479bf4f96743322aa7aa914ca0fcaa993347da9fc7bb210c87a8cd7272a3cbaf
+  etc.tgz:        479bf4f96743322aa7aa914ca0fcaa993347da9fc7bb210c87a8cd7272a3cbaf
+  its CVS Id:     #	$OpenBSD: pf.conf,v 1.55 2017/12/03 20:40:04 sthen Exp $
+./etc/ssl/cert.pem
+  installed file: 541a8f9268c8e3d3e8747fba51e92a8bd0aa17aaea72a59f6e81638c55844ff3
+  etcsum:         
+  etc.tgz:        73a5241c2127e15cc6c4465e0c48a22417defaf4e342ce31ab89390750955c50
+  its CVS Id:     # $OpenBSD: cert.pem,v 1.36 2026/08/20 16:22:21 sthen Exp $
+./etc/ssh/sshd_config
+  installed file: be57b39d5e502eb84eaa8b56d18845615625761f513667b790cc99b959e45c6a
+  etcsum:         be57b39d5e502eb84eaa8b56d18845615625761f513667b790cc99b959e45c6a
+  etc.tgz:        be57b39d5e502eb84eaa8b56d18845615625761f513667b790cc99b959e45c6a
+  its CVS Id:     #	$OpenBSD: sshd_config,v 1.106 2026/07/10 17:21:19 naddy Exp $
+./etc/login.conf
+  installed file: 4c3eaa337cf032facabf9fc40c0109a2e472cee880e8e1e1d9fd27555b4e6336
+  etcsum:         4c3eaa337cf032facabf9fc40c0109a2e472cee880e8e1e1d9fd27555b4e6336
+  etc.tgz:        4c3eaa337cf032facabf9fc40c0109a2e472cee880e8e1e1d9fd27555b4e6336
+  its CVS Id:     # $OpenBSD: login.conf,v 1.30 2026/09/17 15:10:24 ajacoutot Exp $
+=== backups of sysmerge
+/var/sysmerge/backups/etc/changelist
+/var/sysmerge/backups/etc/login.conf
+
+/var/sysmerge/backups/etc:
+changelist
+login.conf
+mail
+ssh
+
+/var/sysmerge/backups/etc/mail:
+aliases
+
+/var/sysmerge/backups/etc/ssh:
+sshd_config
+--- /var/db/kulea/helper/upgrade
+  | target 8.0
+  | repository http://10.0.2.100/vt-008/series80/
+  | step complete
+--- /var/db/kulea/helper/upgrade-unmerged
+  | /etc/ssl/cert.pem
+--- /var/db/kulea/helper/upgrade-apply
+  | kulea-apply update: DEV-01: /etc/pf.conf holds the present default; left
+  | kulea-apply update: DEV-02/sshd: sshd is in the record; not changed
+  | kulea-apply update: DEV-02/apmd: apmd is in the record; not changed
+  | kulea-apply update: DEV-02/messagebus: messagebus is in the record; not changed
+  | kulea-apply update: DEV-02/xenodm: xenodm is in the record; not changed
+  | kulea-apply update: DEV-02/helper: kulea_test_daemon is in the record; not changed
+  | kulea-apply update: DEV-02/xenodm-flags: in the record; not changed
+  | kulea-apply update: DEV-03: /etc/login.conf.d/kulea holds the present default; left
+  | kulea-apply update: DEV-04: /etc/doas.conf holds the present default; left
+  | kulea-apply update: DEV-08: never changed
+  | kulea-apply update: DEV-09: never changed
+  | kulea-apply update: IFACE: /etc/hostname.vio0: never changed
+  | kulea-apply update: all: done
+--- /var/db/kulea/helper/upgrade-sysmerge
+  | ---- /etc/ssl/cert.pem unhandled, re-run sysmerge to merge the new version
+--- m-run-after: sysmerge -b
+exit status 0 after 0.4 s
+standard output:
+---- /etc/ssl/cert.pem unhandled, re-run sysmerge to merge the new version
+standard error:
+  | ---- /etc/ssl/cert.pem unhandled, re-run sysmerge to merge the new version
+=== left for later
+/tmp/sysmerge.XXXXXXXXXX/etc/ssl/cert.pem
+/tmp/sysmerge.XXXXXXXXXX/etc/ssl/cert.pem
+=== lines of /var/sysmerge/etcsum for these files
+./etc/pf.conf: 1
+./etc/ssl/cert.pem: 0
+./etc/ssh/sshd_config: 1
+RIGFILE out 9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa job-status
+RIGFILE out fb3e9839e8d1d9068caaa1590c331242067f3daaf583606d43b04ca1c91b463d run.tgz
+archive of the results written to /dev/rsd1c
+=== job end 0

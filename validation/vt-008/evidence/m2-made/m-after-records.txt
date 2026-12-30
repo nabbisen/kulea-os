@@ -1,0 +1,24 @@
+--- /var/db/kulea/helper/upgrade
+  | target 8.0
+  | repository http://10.0.2.100/vt-008/series80/
+  | step complete
+--- /var/db/kulea/helper/upgrade-unmerged
+  | /etc/pf.conf
+  | /etc/ssl/cert.pem
+--- /var/db/kulea/helper/upgrade-apply
+  | kulea-apply update: DEV-01: /etc/pf.conf holds the present default; left
+  | kulea-apply update: DEV-02/sshd: sshd is in the record; not changed
+  | kulea-apply update: DEV-02/apmd: apmd is in the record; not changed
+  | kulea-apply update: DEV-02/messagebus: messagebus is in the record; not changed
+  | kulea-apply update: DEV-02/xenodm: xenodm is in the record; not changed
+  | kulea-apply update: DEV-02/helper: kulea_test_daemon is in the record; not changed
+  | kulea-apply update: DEV-02/xenodm-flags: in the record; not changed
+  | kulea-apply update: DEV-03: /etc/login.conf.d/kulea holds the present default; left
+  | kulea-apply update: DEV-04: /etc/doas.conf holds the present default; left
+  | kulea-apply update: DEV-08: never changed
+  | kulea-apply update: DEV-09: never changed
+  | kulea-apply update: IFACE: /etc/hostname.vio0: never changed
+  | kulea-apply update: all: done
+--- /var/db/kulea/helper/upgrade-sysmerge
+  | ---- /etc/pf.conf unhandled, re-run sysmerge to merge the new version
+  | ---- /etc/ssl/cert.pem unhandled, re-run sysmerge to merge the new version

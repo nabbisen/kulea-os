@@ -1,0 +1,35 @@
+./etc/pf.conf
+  installed file: 1092fd4b9e133d66e3169157b0bb8694119394e8d270dfc2e69299a7fdf4e58e
+  etcsum:         479bf4f96743322aa7aa914ca0fcaa993347da9fc7bb210c87a8cd7272a3cbaf
+  etc.tgz:        479bf4f96743322aa7aa914ca0fcaa993347da9fc7bb210c87a8cd7272a3cbaf
+  its CVS Id:     #	$OpenBSD: pf.conf,v 1.55 2017/12/03 20:40:04 sthen Exp $
+./etc/ssl/cert.pem
+  installed file: 541a8f9268c8e3d3e8747fba51e92a8bd0aa17aaea72a59f6e81638c55844ff3
+  etcsum:         
+  etc.tgz:        73a5241c2127e15cc6c4465e0c48a22417defaf4e342ce31ab89390750955c50
+  its CVS Id:     # $OpenBSD: cert.pem,v 1.36 2026/08/20 16:22:21 sthen Exp $
+./etc/ssh/sshd_config
+  installed file: be57b39d5e502eb84eaa8b56d18845615625761f513667b790cc99b959e45c6a
+  etcsum:         be57b39d5e502eb84eaa8b56d18845615625761f513667b790cc99b959e45c6a
+  etc.tgz:        be57b39d5e502eb84eaa8b56d18845615625761f513667b790cc99b959e45c6a
+  its CVS Id:     #	$OpenBSD: sshd_config,v 1.106 2026/07/10 17:21:19 naddy Exp $
+./etc/login.conf
+  installed file: 4c3eaa337cf032facabf9fc40c0109a2e472cee880e8e1e1d9fd27555b4e6336
+  etcsum:         4c3eaa337cf032facabf9fc40c0109a2e472cee880e8e1e1d9fd27555b4e6336
+  etc.tgz:        4c3eaa337cf032facabf9fc40c0109a2e472cee880e8e1e1d9fd27555b4e6336
+  its CVS Id:     # $OpenBSD: login.conf,v 1.30 2026/09/17 15:10:24 ajacoutot Exp $
+=== backups of sysmerge
+/var/sysmerge/backups/etc/changelist
+/var/sysmerge/backups/etc/login.conf
+
+/var/sysmerge/backups/etc:
+changelist
+login.conf
+mail
+ssh
+
+/var/sysmerge/backups/etc/mail:
+aliases
+
+/var/sysmerge/backups/etc/ssh:
+sshd_config

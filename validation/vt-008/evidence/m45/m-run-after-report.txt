@@ -1,0 +1,11 @@
+  | ---- /etc/ssh/sshd_config unhandled, re-run sysmerge to merge the new version
+  | ---- /etc/ssl/cert.pem unhandled, re-run sysmerge to merge the new version
+=== left for later
+/tmp/sysmerge.XXXXXXXXXX/etc/ssh/sshd_config
+/tmp/sysmerge.XXXXXXXXXX/etc/ssl/cert.pem
+/tmp/sysmerge.XXXXXXXXXX/etc/ssh/sshd_config
+/tmp/sysmerge.XXXXXXXXXX/etc/ssl/cert.pem
+=== lines of /var/sysmerge/etcsum for these files
+./etc/pf.conf: 1
+./etc/ssl/cert.pem: 0
+./etc/ssh/sshd_config: 0

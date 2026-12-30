@@ -1,0 +1,38 @@
+=== DEV-01
+-rw------- root wheel 1092fd4b9e133d66e3169157b0bb8694119394e8d270dfc2e69299a7fdf4e58e /etc/pf.conf
+#	$OpenBSD: pf.conf,v 1.55 2017/12/03 20:40:04 sthen Exp $
+# kulea OS test ruleset of VT-008, series 79. Test content: it is not the
+=== DEV-02
+-rw-r--r-- root wheel 01116e301551ef25f5593ca3e8e4a7e69567151a56971f259a9e70a950c6d235 /etc/rc.conf.local
+  | apmd_flags=
+  | pkg_scripts=messagebus kulea_test_daemon
+  | sshd_flags=NO
+  | xenodm_flags=-config /etc/kulea/xenodm/xenodm-config
+rcctl ls on: apmd check_quotas cron dhcpleased kulea_test_daemon library_aslr messagebus ntpd pf pflogd resolvd slaacd smtpd sndiod syslogd xenodm 
+xenodm flags: -config /etc/kulea/xenodm/xenodm-config
+=== DEV-03
+-rw-r--r-- root wheel 208286a3962df7932ac59a064f9527caebca33d6809f9a841fc6d2fc6e21a5be /etc/login.conf.d/kulea
+=== DEV-04
+-rw-r----- root wheel f7dff6ac70e2fb8080082a733be21bad9d433c0677971e74fb245aab31410024 /etc/doas.conf
+  | permit persist :wheel
+=== DEV-05
+-rw-r--r-- root wheel /etc/signify/kuleatest-79-pkg.pub
+-rw-r--r-- root wheel /etc/signify/kuleatest-80-pkg.pub
+=== DEV-06, DEV-07
+-rwxr-xr-x root wheel 2a7183ff2bb67b231ce4b0fd8d62608fb1a217534857ee40d7fef66da6cf7df7 /etc/apm/suspend
+-rwxr-xr-x root wheel 3b2320a73d5dcb86671a83be480ba81dc715017aba15ba70f00896204c6d971e /etc/apm/hibernate
+-rwxr-xr-x root wheel c1ab4e304a3cb630cc62163d717e294b1cae161c3d379b8424575b4b51324479 /etc/apm/resume
+-rwxr-xr-x root wheel 0c156f1b11c4ac9b63d6e3257a8b42dd956fb97872182db95d47087c3d6428d5 /etc/hotplug/attach
+-rwxr-xr-x root wheel af606ed5a37e8ff97b3378b0b39faf3bc414903b541276c3d5dc67b4d06eb5d1 /etc/hotplug/detach
+=== DEV-08
+the password field of root holds 13 asterisks
+=== DEV-09
+absent /etc/sysmerge.ignore
+=== interface files
+-rw-r----- root wheel d1ca985937141da23f910ba4074e1796204a6f03db7852aad27d94a1ed8b4248 /etc/hostname.vio0
+  | inet autoconf
+  | inet6 autoconf
+=== further files of the etc set
+-r--r--r-- root bin 541a8f9268c8e3d3e8747fba51e92a8bd0aa17aaea72a59f6e81638c55844ff3 /etc/ssl/cert.pem
+-rw-r--r-- root wheel be57b39d5e502eb84eaa8b56d18845615625761f513667b790cc99b959e45c6a /etc/ssh/sshd_config
+-rw-r--r-- root wheel 4c3eaa337cf032facabf9fc40c0109a2e472cee880e8e1e1d9fd27555b4e6336 /etc/login.conf
