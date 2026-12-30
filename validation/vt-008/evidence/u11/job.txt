@@ -1,0 +1,231 @@
+--- conditions
+2026-12-29T06:02:31Z
+OpenBSD rig.my.domain 8.0 GENERIC.MP#84
+controlling terminal of the job: ??      
+/etc/installurl: http://10.0.2.100/pub/OpenBSD
+release: 8.0
+start of this system: 06:02:14
+=== the state of the upgrade
+  | target 8.0
+  | repository http://10.0.2.100/vt-008/series80/
+  | step complete
+ls: /bsd.upgrade: No such file or directory
+ls: /etc/rc.firsttime: No such file or directory
+ls: /etc/rc.firsttime.run: No such file or directory
+ls: /etc/rc.sysmerge: No such file or directory
+/home/_sysupgrade:
+total 0
+05:55:25 /var/db/pkg/quirks-7.228/+CONTENTS
+05:56:02 /var/db/pkg/nettle-4.0p0/+CONTENTS
+05:56:18 /var/db/kulea/helper/upgrade-unchanged
+05:56:19 /var/db/pkg/kulea-test-config-80.0.0/+CONTENTS
+05:56:20 /var/db/kulea/helper/upgrade-apply
+05:56:20 /var/db/pkg/kulea-test-daemon-0.2.0/+CONTENTS
+05:56:21 /var/db/kulea/helper/upgrade-check
+05:56:21 /var/db/kulea/helper/upgrade-signers
+05:56:21 /var/db/kulea/helper/upgrade-sysmerge
+05:56:21 /var/db/kulea/helper/upgrade-unmerged
+05:56:37 /var/db/kulea/helper/upgrade
+=== the mail of the first account, the messages of the upgrade
+Date: Tue, 29 Dec 2026 05:55:24 +0000 (UTC)
+Subject: rig.my.domain rc.sysmerge output
+Date: Tue, 29 Dec 2026 05:56:39 +0000 (UTC)
+Subject: rig.my.domain upgrade response file
+Date: Tue, 29 Dec 2026 05:56:39 +0000 (UTC)
+Subject: rig.my.domain upgrade log
+Date: Tue, 29 Dec 2026 05:56:39 +0000 (UTC)
+Subject: rig.my.domain rc.firsttime output
+614
+=== packages
+installed: 253
+   5 
+   2 kuleatest-80-pkg
+ 246 openbsd-80-pkg
+=== the test daemon, started by this start
+installed: kulea-test-daemon-0.2.0
+process 25461
+file number of the program it runs: 341572
+file number of the installed program: 341572
+=== U-13: the keys, and the check for base patches
+kuleatest-80-pkg.pub
+kuleatest-81-pkg.pub
+openbsd-72-base.pub
+openbsd-72-fw.pub
+openbsd-72-pkg.pub
+openbsd-72-syspatch.pub
+openbsd-73-base.pub
+openbsd-73-fw.pub
+openbsd-73-pkg.pub
+openbsd-73-syspatch.pub
+openbsd-74-base.pub
+openbsd-74-fw.pub
+openbsd-74-pkg.pub
+openbsd-74-syspatch.pub
+openbsd-75-base.pub
+openbsd-75-fw.pub
+openbsd-75-pkg.pub
+openbsd-75-syspatch.pub
+openbsd-76-base.pub
+openbsd-76-fw.pub
+openbsd-76-pkg.pub
+openbsd-76-syspatch.pub
+openbsd-77-base.pub
+openbsd-77-fw.pub
+openbsd-77-pkg.pub
+openbsd-77-syspatch.pub
+openbsd-78-base.pub
+openbsd-78-fw.pub
+openbsd-78-pkg.pub
+openbsd-78-syspatch.pub
+openbsd-79-base.pub
+openbsd-79-fw.pub
+openbsd-79-pkg.pub
+openbsd-79-syspatch.pub
+openbsd-80-base.pub
+openbsd-80-fw.pub
+openbsd-80-pkg.pub
+openbsd-80-syspatch.pub
+openbsd-81-base.pub
+openbsd-81-fw.pub
+openbsd-81-pkg.pub
+openbsd-81-syspatch.pub
+http://10.0.2.100/pub/OpenBSD
+--- u13-syspatch: syspatch -c
+exit status 0 after 1.2 s
+standard output:
+001_ppp
+002_nsd
+003_aesgmac
+004_video
+005_dbupdate
+006_isakmpd
+007_xlibs
+008_pffq
+009_unveil
+010_xserver
+011_zlib
+012_syszlib
+013_libressl
+014_kbind
+015_libcasr
+016_tcpsack
+017_tcpsyn
+018_nd6dad
+019_wscons
+020_xfontlibs
+021_pty
+022_kqueue
+023_vnode
+024_swpgonly
+025_mxcsr
+026_wsdelete
+027_sppp
+028_tcpqlen
+029_tcpfinwait
+030_uvmiomin
+031_pfkeyunref
+032_sysvmin
+033_tcpfinkeep
+034_pfscrub
+035_pfafto
+standard error:
+requests with the bytes received:
+3840	GET /pub/OpenBSD/syspatch/8.0/amd64/SHA256.sig
+38035	GET /pub/OpenBSD/syspatch/8.0/amd64/syspatch80-001_ppp.tgz
+2226098	GET /pub/OpenBSD/syspatch/8.0/amd64/syspatch80-002_nsd.tgz
+50354	GET /pub/OpenBSD/syspatch/8.0/amd64/syspatch80-003_aesgmac.tgz
+268640	GET /pub/OpenBSD/syspatch/8.0/amd64/syspatch80-004_video.tgz
+156628	GET /pub/OpenBSD/syspatch/8.0/amd64/syspatch80-005_dbupdate.tgz
+190850	GET /pub/OpenBSD/syspatch/8.0/amd64/syspatch80-006_isakmpd.tgz
+294920	GET /pub/OpenBSD/syspatch/8.0/amd64/syspatch80-007_xlibs.tgz
+60106	GET /pub/OpenBSD/syspatch/8.0/amd64/syspatch80-008_pffq.tgz
+76659	GET /pub/OpenBSD/syspatch/8.0/amd64/syspatch80-009_unveil.tgz
+382520	GET /pub/OpenBSD/syspatch/8.0/amd64/syspatch80-010_xserver.tgz
+292000	GET /pub/OpenBSD/syspatch/8.0/amd64/syspatch80-011_zlib.tgz
+138813	GET /pub/OpenBSD/syspatch/8.0/amd64/syspatch80-012_syszlib.tgz
+2741142	GET /pub/OpenBSD/syspatch/8.0/amd64/syspatch80-013_libressl.tgz
+77170	GET /pub/OpenBSD/syspatch/8.0/amd64/syspatch80-014_kbind.tgz
+338720	GET /pub/OpenBSD/syspatch/8.0/amd64/syspatch80-015_libcasr.tgz
+85704	GET /pub/OpenBSD/syspatch/8.0/amd64/syspatch80-016_tcpsack.tgz
+173542	GET /pub/OpenBSD/syspatch/8.0/amd64/syspatch80-017_tcpsyn.tgz
+65162	GET /pub/OpenBSD/syspatch/8.0/amd64/syspatch80-018_nd6dad.tgz
+73473	GET /pub/OpenBSD/syspatch/8.0/amd64/syspatch80-019_wscons.tgz
+198560	GET /pub/OpenBSD/syspatch/8.0/amd64/syspatch80-020_xfontlibs.tgz
+91833	GET /pub/OpenBSD/syspatch/8.0/amd64/syspatch80-021_pty.tgz
+144779	GET /pub/OpenBSD/syspatch/8.0/amd64/syspatch80-022_kqueue.tgz
+257805	GET /pub/OpenBSD/syspatch/8.0/amd64/syspatch80-023_vnode.tgz
+51319	GET /pub/OpenBSD/syspatch/8.0/amd64/syspatch80-024_swpgonly.tgz
+43858	GET /pub/OpenBSD/syspatch/8.0/amd64/syspatch80-025_mxcsr.tgz
+134893	GET /pub/OpenBSD/syspatch/8.0/amd64/syspatch80-026_wsdelete.tgz
+171546	GET /pub/OpenBSD/syspatch/8.0/amd64/syspatch80-027_sppp.tgz
+316820	GET /pub/OpenBSD/syspatch/8.0/amd64/syspatch80-028_tcpqlen.tgz
+272663	GET /pub/OpenBSD/syspatch/8.0/amd64/syspatch80-029_tcpfinwait.tgz
+17172	GET /pub/OpenBSD/syspatch/8.0/amd64/syspatch80-030_uvmiomin.tgz
+378140	GET /pub/OpenBSD/syspatch/8.0/amd64/syspatch80-031_pfkeyunref.tgz
+204611	GET /pub/OpenBSD/syspatch/8.0/amd64/syspatch80-032_sysvmin.tgz
+55516	GET /pub/OpenBSD/syspatch/8.0/amd64/syspatch80-033_tcpfinkeep.tgz
+315360	GET /pub/OpenBSD/syspatch/8.0/amd64/syspatch80-034_pfscrub.tgz
+350400	GET /pub/OpenBSD/syspatch/8.0/amd64/syspatch80-035_pfafto.tgz
+sum: 10739651 bytes in 36 connections
+0 packets dropped by kernel
+=== U-13: the session that xenodm starts
+xenodm runs
+RIGSIGNAL test sign-in
+RIGSIGNAL signed-in tester
+ack of the host: sign-in (after 20 s): 1
+xfce4-session of tester runs after 0 s
+COMMAND
+xfce4-session
+/usr/local/bin/dbus-launch --sh-syntax --exit-with-x11
+/usr/local/bin/dbus-daemon --syslog --fork --print-pid 5 --print-address 7 --se
+/usr/local/libexec/at-spi-bus-launcher
+/usr/local/bin/dbus-daemon --config-file=/usr/local/share/defaults/at-spi2/acce
+/usr/local/lib/xfce4/xfconf/xfconfd
+/usr/local/libexec/at-spi2-registryd
+/usr/bin/ssh-agent -s
+/usr/local/bin/gpg-agent --sh --daemon
+xfwm4
+/usr/local/libexec/gvfsd
+xfsettingsd
+/usr/local/libexec/dconf-service
+xfce4-panel
+Thunar --daemon (thunar)
+xfdesktop
+/usr/local/lib/xfce4/panel/wrapper-2.0 /usr/local/lib/xfce4/panel/plugins/libsy
+/usr/local/lib/xfce4/panel/wrapper-2.0 /usr/local/lib/xfce4/panel/plugins/libno
+/usr/local/lib/xfce4/panel/wrapper-2.0 /usr/local/lib/xfce4/panel/plugins/libmi
+/usr/local/lib/xfce4/panel/wrapper-2.0 /usr/local/lib/xfce4/panel/plugins/libxk
+/usr/local/lib/xfce4/panel/wrapper-2.0 /usr/local/lib/xfce4/panel/plugins/libxf
+/usr/X11R6/bin/xidle
+/usr/local/lib/xfce4/notifyd/xfce4-notifyd
+xfce4-screensaver
+xfce4-power-manager
+/usr/local/lib/tumbler-1/tumblerd
+/usr/local/lib/xfce4/panel/wrapper-2.0 /usr/local/lib/xfce4/panel/plugins/libac
+/usr/local/libexec/gvfsd-metadata
+/usr/local/libexec/gvfsd-trash --spawner :1.9 /org/gtk/gvfs/exec_spaw/0
+RIGSIGNAL test capture-session
+gpg-agent[81049]: directory '/home/tester/.gnupg/private-keys-v1.d' created
+gpg-agent[3782]: gpg-agent (GnuPG) 2.5.24 started
+** Message: 06:02:55.548: Failed to fetch _NET_CURRENT_DESKTOP; assuming 0
+
+(xfwm4:38112): xfwm4-WARNING **: 06:02:55.872: Another compositing manager is running on screen 0
+
+(xfsettingsd:73638): xfsettingsd-WARNING **: 06:02:56.064: Stored Xfconf properties disable all outputs, aborting.
+Xlib:  extension "DPMS" missing on display ":0.0".
+
+(xfce4-power-manager:96841): xfce4-power-manager-WARNING **: 06:02:56.668: Display is not DPMS capable
+
+** (xfdesktop:85343): CRITICAL **: 06:02:56.732: xfdesktop_regular_file_icon_new: assertion 'G_IS_FILE_INFO(file_info)' failed
+
+(xfdesktop:85343): GLib-GObject-CRITICAL **: 06:02:56.732: g_object_unref: assertion 'G_IS_OBJECT (object)' failed
+
+** (xfpm-power-backlight-helper:8579): WARNING **: 06:02:56.802: failed to find any devices: Error opening directory “/sys/class/backlight”: No such file or directory
+
+** (xfpm-power-backlight-helper:32636): WARNING **: 06:02:57.262: failed to find any devices: Error opening directory “/sys/class/backlight”: No such file or directory
+
+(wrapper-2.0:51308): xfce4-power-manager-plugin-WARNING **: 06:02:57.288: Xfce4-power-manager: The panel plugin is present, so the tray icon gets disabled.
+RIGFILE out 9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa job-status
+RIGFILE out 9e474c7acdee54ccc25df56c3823012083e69840827add2727fbf4d6a351a1f9 run.tgz
+archive of the results written to /dev/rsd1c
+=== job end 0

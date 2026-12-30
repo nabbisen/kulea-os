@@ -1,0 +1,5 @@
+same name, not updated: hicolor-icon-theme-0.18
+same name, not updated: mozilla-dicts-en-GB-1.3p1
+same name, not updated: p5-MIME-Base32-1.303p0
+same name, not updated: p5-Regexp-IPv6-0.03p0
+same name, not updated: poppler-data-0.4.12

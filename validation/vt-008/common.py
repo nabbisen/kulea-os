@@ -24,6 +24,7 @@ import flows  # noqa: E402  (procedure files of VT-015 and of the rig, unchanged
 import rig  # noqa: E402
 
 ROOT_PASSWORD = "rig-root-password"     # test account of the guests, as in install.conf
+PASSPHRASE = "rig-disk-passphrase"      # test data, stated in the record
 WORK = os.path.join(rig.WORK, "vt-008")             # state of the task
 SERVED = os.path.join(rig.WORK, "served", "vt-008")  # offered to the guests only
 
@@ -37,6 +38,23 @@ def load(name, path):
 
 
 common7 = load("common007", os.path.join(TOP, "vt-007", "common.py"))
+
+
+def ask_passphrase_at_start():
+    """The boot loader of an encrypted guest (vt008-e...) asks for the
+    passphrase before it loads the kernel. After this call, every start of
+    such a guest by the rig types it once, when the display has not changed for
+    15 s. Not for 60-boot.py, which does so itself."""
+    plain = rig.Guest.start
+
+    def start(guest):
+        plain(guest)
+        if os.path.basename(guest.disk).startswith("vt008-e"):
+            guest.wait_still(15, 180, "passphrase prompt")
+            guest.capture("passphrase.png")
+            guest.type(PASSPHRASE + "\n", show="(passphrase of the disk)")
+
+    rig.Guest.start = start
 
 
 def read(path):
@@ -79,11 +97,12 @@ def job_files(job, extra=()):
     return files
 
 
-def run_job(name, label, job, actions=None, limit=3600, options=("snapshot",), extra=()):
+def run_job(name, label, job, actions=None, limit=3600, options=("snapshot",), extra=(),
+            disk=None):
     """One run of job-JOB.sh in the guest NAME. Return the Run, or None when
     the rig failed. The limit is in seconds of the clock of the rig."""
     result = flows.run_job(name, label, job_files(job, extra), mode="agent", actions=actions or {},
-                           limit=limit, options=list(options), start_limit=1800)
+                           limit=limit, options=list(options), start_limit=1800, disk=disk)
     if result is None:
         return None
     try:

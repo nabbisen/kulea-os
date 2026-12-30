@@ -50,8 +50,10 @@ def extras(job_name):
     if job_name == "p2":
         key = "kuleatest-79-pkg.pub"       # public test key, from the work area
         return [(key, common.read(os.path.join(common.WORK, "keys", key)))]
-    if job_name == "u2h":
+    if job_name in ("u2h", "m2arm", "m45arm"):
         return [("job-u2.sh", common.read(os.path.join(HERE, "job-u2.sh")))]
+    if job_name in ("mread", "mmade"):
+        return [("job-m.sh", common.read(os.path.join(HERE, "job-m.sh")))]
     return []
 
 
@@ -60,7 +62,7 @@ LIST80 = os.path.join(rig.WORK, "served", "pub", "OpenBSD", "8.0", "amd64", "SHA
 
 def actions(job_name):
     """What the host does at a signal of a job."""
-    if job_name == "u7":
+    if job_name in ("u7", "u11"):
         return {"sign-in": sign_in}
     if job_name != "u3":
         return None
@@ -136,6 +138,7 @@ def stage(name, job_name, limit):
 
 
 def main():
+    common.ask_passphrase_at_start()
     a = sys.argv[1:]
     if a == ["make-b"]:
         return make_b()

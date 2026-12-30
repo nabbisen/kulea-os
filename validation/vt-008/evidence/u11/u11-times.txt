@@ -1,0 +1,11 @@
+05:55:25 /var/db/pkg/quirks-7.228/+CONTENTS
+05:56:02 /var/db/pkg/nettle-4.0p0/+CONTENTS
+05:56:18 /var/db/kulea/helper/upgrade-unchanged
+05:56:19 /var/db/pkg/kulea-test-config-80.0.0/+CONTENTS
+05:56:20 /var/db/kulea/helper/upgrade-apply
+05:56:20 /var/db/pkg/kulea-test-daemon-0.2.0/+CONTENTS
+05:56:21 /var/db/kulea/helper/upgrade-check
+05:56:21 /var/db/kulea/helper/upgrade-signers
+05:56:21 /var/db/kulea/helper/upgrade-sysmerge
+05:56:21 /var/db/kulea/helper/upgrade-unmerged
+05:56:37 /var/db/kulea/helper/upgrade

@@ -1,0 +1,616 @@
+Subject: rig.my.domain rc.firsttime output
+Message-ID: <8a12367aa880a4ea@rig.my.domain>
+
+kulea-upgrade: running release 8.0, last completed step: armed
+kulea-upgrade: route to 10.0.2.100 after 0 s
+kulea-upgrade: U6: updating the official packages
+quirks-7.228 signed on 2026-12-20T21:51:59Z
+python-3.13.16->3.14.11 forward dependencies:
+| Dependency of py3-wheel-0.46.3p0 on python->=3D3.13,<3.14 doesn't match
+| Dependency of py3-atspi-2.58.2 on python->=3D3.13,<3.14 doesn't match
+| Dependency of py3-requests-2.33.1 on python->=3D3.13,<3.14 doesn't match
+| Dependency of glib2-2.86.5 on python->=3D3.13,<3.14 doesn't match
+| Dependency of py3-gobject3-3.56.2 on python->=3D3.13,<3.14 doesn't match
+| Dependency of py3-markdown-3.10.2p0 on python->=3D3.13,<3.14 doesn't matc=
+h
+| Dependency of py3-beaker-1.13.0p2 on python->=3D3.13,<3.14 doesn't match
+| Dependency of py3-idna-3.11 on python->=3D3.13,<3.14 doesn't match
+| Dependency of simdutf-8.2.0 on python->=3D3.13,<3.14 doesn't match
+| Dependency of libproxy-0.5.12 on python->=3D3.13,<3.14 doesn't match
+| Dependency of py3-brotli-1.2.0 on python->=3D3.13,<3.14 doesn't match
+| Dependency of py3-cryptodome-3.23.0 on python->=3D3.13,<3.14 doesn't matc=
+h
+| Dependency of py3-packaging-26.0 on python->=3D3.13,<3.14 doesn't match
+| Dependency of py3-mutagen-1.47.0p2 on python->=3D3.13,<3.14 doesn't match
+| Dependency of yt-dlp-2026.08.19 on python->=3D3.13,<3.14 doesn't match
+| Dependency of py3-yt_dlp_ejs-0.8.0 on python->=3D3.13,<3.14 doesn't match
+| Dependency of gobject-introspection-1.86.0 on python->=3D3.13,<3.14 doesn=
+'t match
+| Dependency of py3-MarkupSafe-3.0.3p0 on python->=3D3.13,<3.14 doesn't mat=
+ch
+| Dependency of glslang-16.2.0 on python->=3D3.13,<3.14 doesn't match
+| Dependency of py3-setuptools-80.9.0v0 on python->=3D3.13,<3.14 doesn't ma=
+tch
+| Dependency of py3-more-itertools-10.8.0p0 on python->=3D3.13,<3.14 doesn'=
+t match
+| Dependency of py3-cryptodomex-3.23.0 on python->=3D3.13,<3.14 doesn't mat=
+ch
+| Dependency of py3-urllib3-1.26.20p0 on python->=3D3.13,<3.14 doesn't matc=
+h
+| Dependency of xfce4-screensaver-4.20.2p0 on python->=3D3.13,<3.14 doesn't=
+ match
+| Dependency of py3-mako-1.3.10p0 on python->=3D3.13,<3.14 doesn't match
+| Dependency of py3-certifi-2026.1.4 on python->=3D3.13,<3.14 doesn't match
+| Dependency of py3-cairo-1.29.0 on python->=3D3.13,<3.14 doesn't match
+| Dependency of py3-charset-normalizer-3.4.7 on python->=3D3.13,<3.14 doesn=
+'t match
+| Dependency of libvoikko-4.3.3 on python->=3D3.13,<3.14 doesn't match
+Merging py3-wheel-0.46.3p0->0.48.0 (ok)
+Merging py3-atspi-2.58.2->2.58.2 (ok)
+Merging py3-requests-2.33.1->2.34.2 (ok)
+Merging glib2-2.86.5->2.88.4 (ok)
+Merging py3-gobject3-3.56.2->3.56.3 (ok)
+Merging py3-markdown-3.10.2p0->3.10.3p0 (ok)
+Merging py3-beaker-1.13.0p2->1.13.0p3 (ok)
+Merging py3-idna-3.11->3.19 (ok)
+Merging simdutf-8.2.0->9.2.1 (ok)
+Merging libproxy-0.5.12->0.5.12 (ok)
+Merging py3-brotli-1.2.0->1.2.1 (ok)
+Merging py3-cryptodome-3.23.0->3.23.0 (ok)
+Merging py3-packaging-26.0->26.3 (ok)
+Merging py3-mutagen-1.47.0p2->1.48.1 (ok)
+Merging yt-dlp-2026.08.19->2026.12.06 (ok)
+Merging py3-yt_dlp_ejs-0.8.0->0.9.0 (ok)
+Merging gobject-introspection-1.86.0->1.86.0 (ok)
+Merging py3-MarkupSafe-3.0.3p0->3.0.3p1 (ok)
+Merging glslang-16.2.0->16.5.0 (ok)
+Merging py3-setuptools-80.9.0v0->80.9.0v0 (ok)
+Merging py3-more-itertools-10.8.0p0->10.8.0p1 (ok)
+Merging py3-cryptodomex-3.23.0->3.23.0 (ok)
+Merging py3-urllib3-1.26.20p0->1.26.20p0 (ok)
+Merging xfce4-screensaver-4.20.2p0->4.20.2p0 (ok)
+Merging py3-mako-1.3.10p0->1.3.12p0 (ok)
+Merging py3-certifi-2026.1.4->2026.7.22 (ok)
+Merging py3-cairo-1.29.0->1.29.1 (ok)
+Merging py3-charset-normalizer-3.4.7->3.4.9 (ok)
+Merging libvoikko-4.3.3->4.3.3 (ok)
+Detected loop, merging sets ok
+| libxfce4util-4.20.1->4.20.1
+| xfconf-4.20.0->4.20.0
+| glib2-2.86.5+glslang-16.2.0+gobject-introspection-1.86.0+libproxy-0.5.12+=
+libvoikko-4.3.3+py3-MarkupSafe-3.0.3p0+py3-atspi-2.58.2+py3-beaker-1.13.0p2=
++py3-brotli-1.2.0+py3-cairo-1.29.0+py3-certifi-2026.1.4+py3-charset-normali=
+zer-3.4.7+py3-cryptodome-3.23.0+py3-cryptodomex-3.23.0+py3-gobject3-3.56.2+=
+py3-idna-3.11+py3-mako-1.3.10p0+py3-markdown-3.10.2p0+py3-more-itertools-10=
+.8.0p0+py3-mutagen-1.47.0p2+py3-packaging-26.0+py3-requests-2.33.1+py3-setu=
+ptools-80.9.0v0+py3-urllib3-1.26.20p0+py3-wheel-0.46.3p0+py3-yt_dlp_ejs-0.8=
+.0+python-3.13.16+simdutf-8.2.0+xfce4-screensaver-4.20.2p0+yt-dlp-2026.08.1=
+9->glib2-2.88.4+glslang-16.5.0+gobject-introspection-1.86.0+libproxy-0.5.12=
++libvoikko-4.3.3+py3-MarkupSafe-3.0.3p1+py3-atspi-2.58.2+py3-beaker-1.13.0p=
+3+py3-brotli-1.2.1+py3-cairo-1.29.1+py3-certifi-2026.7.22+py3-charset-norma=
+lizer-3.4.9+py3-cryptodome-3.23.0+py3-cryptodomex-3.23.0+py3-gobject3-3.56.=
+3+py3-idna-3.19+py3-mako-1.3.12p0+py3-markdown-3.10.3p0+py3-more-itertools-=
+10.8.0p1+py3-mutagen-1.48.1+py3-packaging-26.3+py3-requests-2.34.2+py3-setu=
+ptools-80.9.0v0+py3-urllib3-1.26.20p0+py3-wheel-0.48.0+py3-yt_dlp_ejs-0.9.0=
++python-3.14.11+simdutf-9.2.1+xfce4-screensaver-4.20.2p0+yt-dlp-2026.12.06
+Detected loop, merging sets ok
+| gtk+3-3.24.52->3.24.52
+| libwnck3-43.3->43.3
+| glib2-2.86.5+glslang-16.2.0+gobject-introspection-1.86.0+libproxy-0.5.12+=
+libvoikko-4.3.3+libxfce4util-4.20.1+py3-MarkupSafe-3.0.3p0+py3-atspi-2.58.2=
++py3-beaker-1.13.0p2+py3-brotli-1.2.0+py3-cairo-1.29.0+py3-certifi-2026.1.4=
++py3-charset-normalizer-3.4.7+py3-cryptodome-3.23.0+py3-cryptodomex-3.23.0+=
+py3-gobject3-3.56.2+py3-idna-3.11+py3-mako-1.3.10p0+py3-markdown-3.10.2p0+p=
+y3-more-itertools-10.8.0p0+py3-mutagen-1.47.0p2+py3-packaging-26.0+py3-requ=
+ests-2.33.1+py3-setuptools-80.9.0v0+py3-urllib3-1.26.20p0+py3-wheel-0.46.3p=
+0+py3-yt_dlp_ejs-0.8.0+python-3.13.16+simdutf-8.2.0+xfce4-screensaver-4.20.=
+2p0+xfconf-4.20.0+yt-dlp-2026.08.19->glib2-2.88.4+glslang-16.5.0+gobject-in=
+trospection-1.86.0+libproxy-0.5.12+libvoikko-4.3.3+libxfce4util-4.20.1+py3-=
+MarkupSafe-3.0.3p1+py3-atspi-2.58.2+py3-beaker-1.13.0p3+py3-brotli-1.2.1+py=
+3-cairo-1.29.1+py3-certifi-2026.7.22+py3-charset-normalizer-3.4.9+py3-crypt=
+odome-3.23.0+py3-cryptodomex-3.23.0+py3-gobject3-3.56.3+py3-idna-3.19+py3-m=
+ako-1.3.12p0+py3-markdown-3.10.3p0+py3-more-itertools-10.8.0p1+py3-mutagen-=
+1.48.1+py3-packaging-26.3+py3-requests-2.34.2+py3-setuptools-80.9.0v0+py3-u=
+rllib3-1.26.20p0+py3-wheel-0.48.0+py3-yt_dlp_ejs-0.9.0+python-3.14.11+simdu=
+tf-9.2.1+xfce4-screensaver-4.20.2p0+xfconf-4.20.0+yt-dlp-2026.12.06
+Detected loop, merging sets ok
+| libxklavier-5.4p2->5.4p2
+| glib2-2.86.5+glslang-16.2.0+gobject-introspection-1.86.0+gtk+3-3.24.52+li=
+bproxy-0.5.12+libvoikko-4.3.3+libwnck3-43.3+libxfce4util-4.20.1+py3-MarkupS=
+afe-3.0.3p0+py3-atspi-2.58.2+py3-beaker-1.13.0p2+py3-brotli-1.2.0+py3-cairo=
+-1.29.0+py3-certifi-2026.1.4+py3-charset-normalizer-3.4.7+py3-cryptodome-3.=
+23.0+py3-cryptodomex-3.23.0+py3-gobject3-3.56.2+py3-idna-3.11+py3-mako-1.3.=
+10p0+py3-markdown-3.10.2p0+py3-more-itertools-10.8.0p0+py3-mutagen-1.47.0p2=
++py3-packaging-26.0+py3-requests-2.33.1+py3-setuptools-80.9.0v0+py3-urllib3=
+-1.26.20p0+py3-wheel-0.46.3p0+py3-yt_dlp_ejs-0.8.0+python-3.13.16+simdutf-8=
+.2.0+xfce4-screensaver-4.20.2p0+xfconf-4.20.0+yt-dlp-2026.08.19->glib2-2.88=
+.4+glslang-16.5.0+gobject-introspection-1.86.0+gtk+3-3.24.52+libproxy-0.5.1=
+2+libvoikko-4.3.3+libwnck3-43.3+libxfce4util-4.20.1+py3-MarkupSafe-3.0.3p1+=
+py3-atspi-2.58.2+py3-beaker-1.13.0p3+py3-brotli-1.2.1+py3-cairo-1.29.1+py3-=
+certifi-2026.7.22+py3-charset-normalizer-3.4.9+py3-cryptodome-3.23.0+py3-cr=
+yptodomex-3.23.0+py3-gobject3-3.56.3+py3-idna-3.19+py3-mako-1.3.12p0+py3-ma=
+rkdown-3.10.3p0+py3-more-itertools-10.8.0p1+py3-mutagen-1.48.1+py3-packagin=
+g-26.3+py3-requests-2.34.2+py3-setuptools-80.9.0v0+py3-urllib3-1.26.20p0+py=
+3-wheel-0.48.0+py3-yt_dlp_ejs-0.9.0+python-3.14.11+simdutf-9.2.1+xfce4-scre=
+ensaver-4.20.2p0+xfconf-4.20.0+yt-dlp-2026.12.06
+Detected loop, merging sets ok
+| pango-1.57.1->1.58.2
+| glib2-2.86.5+glslang-16.2.0+gobject-introspection-1.86.0+gtk+3-3.24.52+li=
+bproxy-0.5.12+libvoikko-4.3.3+libwnck3-43.3+libxfce4util-4.20.1+libxklavier=
+-5.4p2+py3-MarkupSafe-3.0.3p0+py3-atspi-2.58.2+py3-beaker-1.13.0p2+py3-brot=
+li-1.2.0+py3-cairo-1.29.0+py3-certifi-2026.1.4+py3-charset-normalizer-3.4.7=
++py3-cryptodome-3.23.0+py3-cryptodomex-3.23.0+py3-gobject3-3.56.2+py3-idna-=
+3.11+py3-mako-1.3.10p0+py3-markdown-3.10.2p0+py3-more-itertools-10.8.0p0+py=
+3-mutagen-1.47.0p2+py3-packaging-26.0+py3-requests-2.33.1+py3-setuptools-80=
+.9.0v0+py3-urllib3-1.26.20p0+py3-wheel-0.46.3p0+py3-yt_dlp_ejs-0.8.0+python=
+-3.13.16+simdutf-8.2.0+xfce4-screensaver-4.20.2p0+xfconf-4.20.0+yt-dlp-2026=
+.08.19->glib2-2.88.4+glslang-16.5.0+gobject-introspection-1.86.0+gtk+3-3.24=
+.52+libproxy-0.5.12+libvoikko-4.3.3+libwnck3-43.3+libxfce4util-4.20.1+libxk=
+lavier-5.4p2+py3-MarkupSafe-3.0.3p1+py3-atspi-2.58.2+py3-beaker-1.13.0p3+py=
+3-brotli-1.2.1+py3-cairo-1.29.1+py3-certifi-2026.7.22+py3-charset-normalize=
+r-3.4.9+py3-cryptodome-3.23.0+py3-cryptodomex-3.23.0+py3-gobject3-3.56.3+py=
+3-idna-3.19+py3-mako-1.3.12p0+py3-markdown-3.10.3p0+py3-more-itertools-10.8=
+.0p1+py3-mutagen-1.48.1+py3-packaging-26.3+py3-requests-2.34.2+py3-setuptoo=
+ls-80.9.0v0+py3-urllib3-1.26.20p0+py3-wheel-0.48.0+py3-yt_dlp_ejs-0.9.0+pyt=
+hon-3.14.11+simdutf-9.2.1+xfce4-screensaver-4.20.2p0+xfconf-4.20.0+yt-dlp-2=
+026.12.06
+| librsvg-2.62.1v0->2.63.2v0
+| adwaita-icon-theme-49.0->50.0
+Detected loop, merging sets ok
+| gdk-pixbuf-2.44.6->2.44.8
+| adwaita-icon-theme-49.0+glib2-2.86.5+glslang-16.2.0+gobject-introspection=
+-1.86.0+gtk+3-3.24.52+libproxy-0.5.12+librsvg-2.62.1v0+libvoikko-4.3.3+libw=
+nck3-43.3+libxfce4util-4.20.1+libxklavier-5.4p2+pango-1.57.1+py3-MarkupSafe=
+-3.0.3p0+py3-atspi-2.58.2+py3-beaker-1.13.0p2+py3-brotli-1.2.0+py3-cairo-1.=
+29.0+py3-certifi-2026.1.4+py3-charset-normalizer-3.4.7+py3-cryptodome-3.23.=
+0+py3-cryptodomex-3.23.0+py3-gobject3-3.56.2+py3-idna-3.11+py3-mako-1.3.10p=
+0+py3-markdown-3.10.2p0+py3-more-itertools-10.8.0p0+py3-mutagen-1.47.0p2+py=
+3-packaging-26.0+py3-requests-2.33.1+py3-setuptools-80.9.0v0+py3-urllib3-1.=
+26.20p0+py3-wheel-0.46.3p0+py3-yt_dlp_ejs-0.8.0+python-3.13.16+simdutf-8.2.=
+0+xfce4-screensaver-4.20.2p0+xfconf-4.20.0+yt-dlp-2026.08.19->adwaita-icon-=
+theme-50.0+glib2-2.88.4+glslang-16.5.0+gobject-introspection-1.86.0+gtk+3-3=
+.24.52+libproxy-0.5.12+librsvg-2.63.2v0+libvoikko-4.3.3+libwnck3-43.3+libxf=
+ce4util-4.20.1+libxklavier-5.4p2+pango-1.58.2+py3-MarkupSafe-3.0.3p1+py3-at=
+spi-2.58.2+py3-beaker-1.13.0p3+py3-brotli-1.2.1+py3-cairo-1.29.1+py3-certif=
+i-2026.7.22+py3-charset-normalizer-3.4.9+py3-cryptodome-3.23.0+py3-cryptodo=
+mex-3.23.0+py3-gobject3-3.56.3+py3-idna-3.19+py3-mako-1.3.12p0+py3-markdown=
+-3.10.3p0+py3-more-itertools-10.8.0p1+py3-mutagen-1.48.1+py3-packaging-26.3=
++py3-requests-2.34.2+py3-setuptools-80.9.0v0+py3-urllib3-1.26.20p0+py3-whee=
+l-0.48.0+py3-yt_dlp_ejs-0.9.0+python-3.14.11+simdutf-9.2.1+xfce4-screensave=
+r-4.20.2p0+xfconf-4.20.0+yt-dlp-2026.12.06
+Detected loop, merging sets ok
+| adwaita-icon-theme-49.0+gdk-pixbuf-2.44.6+glib2-2.86.5+glslang-16.2.0+gob=
+ject-introspection-1.86.0+gtk+3-3.24.52+libproxy-0.5.12+librsvg-2.62.1v0+li=
+bvoikko-4.3.3+libwnck3-43.3+libxfce4util-4.20.1+libxklavier-5.4p2+pango-1.5=
+7.1+py3-MarkupSafe-3.0.3p0+py3-atspi-2.58.2+py3-beaker-1.13.0p2+py3-brotli-=
+1.2.0+py3-cairo-1.29.0+py3-certifi-2026.1.4+py3-charset-normalizer-3.4.7+py=
+3-cryptodome-3.23.0+py3-cryptodomex-3.23.0+py3-gobject3-3.56.2+py3-idna-3.1=
+1+py3-mako-1.3.10p0+py3-markdown-3.10.2p0+py3-more-itertools-10.8.0p0+py3-m=
+utagen-1.47.0p2+py3-packaging-26.0+py3-requests-2.33.1+py3-setuptools-80.9.=
+0v0+py3-urllib3-1.26.20p0+py3-wheel-0.46.3p0+py3-yt_dlp_ejs-0.8.0+python-3.=
+13.16+simdutf-8.2.0+xfce4-screensaver-4.20.2p0+xfconf-4.20.0+yt-dlp-2026.08=
+.19->adwaita-icon-theme-50.0+gdk-pixbuf-2.44.8+glib2-2.88.4+glslang-16.5.0+=
+gobject-introspection-1.86.0+gtk+3-3.24.52+libproxy-0.5.12+librsvg-2.63.2v0=
++libvoikko-4.3.3+libwnck3-43.3+libxfce4util-4.20.1+libxklavier-5.4p2+pango-=
+1.58.2+py3-MarkupSafe-3.0.3p1+py3-atspi-2.58.2+py3-beaker-1.13.0p3+py3-brot=
+li-1.2.1+py3-cairo-1.29.1+py3-certifi-2026.7.22+py3-charset-normalizer-3.4.=
+9+py3-cryptodome-3.23.0+py3-cryptodomex-3.23.0+py3-gobject3-3.56.3+py3-idna=
+-3.19+py3-mako-1.3.12p0+py3-markdown-3.10.3p0+py3-more-itertools-10.8.0p1+p=
+y3-mutagen-1.48.1+py3-packaging-26.3+py3-requests-2.34.2+py3-setuptools-80.=
+9.0v0+py3-urllib3-1.26.20p0+py3-wheel-0.48.0+py3-yt_dlp_ejs-0.9.0+python-3.=
+14.11+simdutf-9.2.1+xfce4-screensaver-4.20.2p0+xfconf-4.20.0+yt-dlp-2026.12=
+.06
+| shared-mime-info-2.4p1->2.5.1
+Detected loop, merging sets ok
+| gtk4-update-icon-cache-4.22.3->4.22.5
+| adwaita-icon-theme-49.0+gdk-pixbuf-2.44.6+glib2-2.86.5+glslang-16.2.0+gob=
+ject-introspection-1.86.0+gtk+3-3.24.52+libproxy-0.5.12+librsvg-2.62.1v0+li=
+bvoikko-4.3.3+libwnck3-43.3+libxfce4util-4.20.1+libxklavier-5.4p2+pango-1.5=
+7.1+py3-MarkupSafe-3.0.3p0+py3-atspi-2.58.2+py3-beaker-1.13.0p2+py3-brotli-=
+1.2.0+py3-cairo-1.29.0+py3-certifi-2026.1.4+py3-charset-normalizer-3.4.7+py=
+3-cryptodome-3.23.0+py3-cryptodomex-3.23.0+py3-gobject3-3.56.2+py3-idna-3.1=
+1+py3-mako-1.3.10p0+py3-markdown-3.10.2p0+py3-more-itertools-10.8.0p0+py3-m=
+utagen-1.47.0p2+py3-packaging-26.0+py3-requests-2.33.1+py3-setuptools-80.9.=
+0v0+py3-urllib3-1.26.20p0+py3-wheel-0.46.3p0+py3-yt_dlp_ejs-0.8.0+python-3.=
+13.16+shared-mime-info-2.4p1+simdutf-8.2.0+xfce4-screensaver-4.20.2p0+xfcon=
+f-4.20.0+yt-dlp-2026.08.19->adwaita-icon-theme-50.0+gdk-pixbuf-2.44.8+glib2=
+-2.88.4+glslang-16.5.0+gobject-introspection-1.86.0+gtk+3-3.24.52+libproxy-=
+0.5.12+librsvg-2.63.2v0+libvoikko-4.3.3+libwnck3-43.3+libxfce4util-4.20.1+l=
+ibxklavier-5.4p2+pango-1.58.2+py3-MarkupSafe-3.0.3p1+py3-atspi-2.58.2+py3-b=
+eaker-1.13.0p3+py3-brotli-1.2.1+py3-cairo-1.29.1+py3-certifi-2026.7.22+py3-=
+charset-normalizer-3.4.9+py3-cryptodome-3.23.0+py3-cryptodomex-3.23.0+py3-g=
+object3-3.56.3+py3-idna-3.19+py3-mako-1.3.12p0+py3-markdown-3.10.3p0+py3-mo=
+re-itertools-10.8.0p1+py3-mutagen-1.48.1+py3-packaging-26.3+py3-requests-2.=
+34.2+py3-setuptools-80.9.0v0+py3-urllib3-1.26.20p0+py3-wheel-0.48.0+py3-yt_=
+dlp_ejs-0.9.0+python-3.14.11+shared-mime-info-2.5.1+simdutf-9.2.1+xfce4-scr=
+eensaver-4.20.2p0+xfconf-4.20.0+yt-dlp-2026.12.06
+Detected loop, merging sets ok
+| gsettings-desktop-schemas-49.1->50.1
+| adwaita-icon-theme-49.0+gdk-pixbuf-2.44.6+glib2-2.86.5+glslang-16.2.0+gob=
+ject-introspection-1.86.0+gtk+3-3.24.52+gtk4-update-icon-cache-4.22.3+libpr=
+oxy-0.5.12+librsvg-2.62.1v0+libvoikko-4.3.3+libwnck3-43.3+libxfce4util-4.20=
+.1+libxklavier-5.4p2+pango-1.57.1+py3-MarkupSafe-3.0.3p0+py3-atspi-2.58.2+p=
+y3-beaker-1.13.0p2+py3-brotli-1.2.0+py3-cairo-1.29.0+py3-certifi-2026.1.4+p=
+y3-charset-normalizer-3.4.7+py3-cryptodome-3.23.0+py3-cryptodomex-3.23.0+py=
+3-gobject3-3.56.2+py3-idna-3.11+py3-mako-1.3.10p0+py3-markdown-3.10.2p0+py3=
+-more-itertools-10.8.0p0+py3-mutagen-1.47.0p2+py3-packaging-26.0+py3-reques=
+ts-2.33.1+py3-setuptools-80.9.0v0+py3-urllib3-1.26.20p0+py3-wheel-0.46.3p0+=
+py3-yt_dlp_ejs-0.8.0+python-3.13.16+shared-mime-info-2.4p1+simdutf-8.2.0+xf=
+ce4-screensaver-4.20.2p0+xfconf-4.20.0+yt-dlp-2026.08.19->adwaita-icon-them=
+e-50.0+gdk-pixbuf-2.44.8+glib2-2.88.4+glslang-16.5.0+gobject-introspection-=
+1.86.0+gtk+3-3.24.52+gtk4-update-icon-cache-4.22.5+libproxy-0.5.12+librsvg-=
+2.63.2v0+libvoikko-4.3.3+libwnck3-43.3+libxfce4util-4.20.1+libxklavier-5.4p=
+2+pango-1.58.2+py3-MarkupSafe-3.0.3p1+py3-atspi-2.58.2+py3-beaker-1.13.0p3+=
+py3-brotli-1.2.1+py3-cairo-1.29.1+py3-certifi-2026.7.22+py3-charset-normali=
+zer-3.4.9+py3-cryptodome-3.23.0+py3-cryptodomex-3.23.0+py3-gobject3-3.56.3+=
+py3-idna-3.19+py3-mako-1.3.12p0+py3-markdown-3.10.3p0+py3-more-itertools-10=
+.8.0p1+py3-mutagen-1.48.1+py3-packaging-26.3+py3-requests-2.34.2+py3-setupt=
+ools-80.9.0v0+py3-urllib3-1.26.20p0+py3-wheel-0.48.0+py3-yt_dlp_ejs-0.9.0+p=
+ython-3.14.11+shared-mime-info-2.5.1+simdutf-9.2.1+xfce4-screensaver-4.20.2=
+p0+xfconf-4.20.0+yt-dlp-2026.12.06
+Detected loop, merging sets ok
+| dbus-glib-0.114v0->0.114v0
+| adwaita-icon-theme-49.0+gdk-pixbuf-2.44.6+glib2-2.86.5+glslang-16.2.0+gob=
+ject-introspection-1.86.0+gsettings-desktop-schemas-49.1+gtk+3-3.24.52+gtk4=
+-update-icon-cache-4.22.3+libproxy-0.5.12+librsvg-2.62.1v0+libvoikko-4.3.3+=
+libwnck3-43.3+libxfce4util-4.20.1+libxklavier-5.4p2+pango-1.57.1+py3-Markup=
+Safe-3.0.3p0+py3-atspi-2.58.2+py3-beaker-1.13.0p2+py3-brotli-1.2.0+py3-cair=
+o-1.29.0+py3-certifi-2026.1.4+py3-charset-normalizer-3.4.7+py3-cryptodome-3=
+.23.0+py3-cryptodomex-3.23.0+py3-gobject3-3.56.2+py3-idna-3.11+py3-mako-1.3=
+.10p0+py3-markdown-3.10.2p0+py3-more-itertools-10.8.0p0+py3-mutagen-1.47.0p=
+2+py3-packaging-26.0+py3-requests-2.33.1+py3-setuptools-80.9.0v0+py3-urllib=
+3-1.26.20p0+py3-wheel-0.46.3p0+py3-yt_dlp_ejs-0.8.0+python-3.13.16+shared-m=
+ime-info-2.4p1+simdutf-8.2.0+xfce4-screensaver-4.20.2p0+xfconf-4.20.0+yt-dl=
+p-2026.08.19->adwaita-icon-theme-50.0+gdk-pixbuf-2.44.8+glib2-2.88.4+glslan=
+g-16.5.0+gobject-introspection-1.86.0+gsettings-desktop-schemas-50.1+gtk+3-=
+3.24.52+gtk4-update-icon-cache-4.22.5+libproxy-0.5.12+librsvg-2.63.2v0+libv=
+oikko-4.3.3+libwnck3-43.3+libxfce4util-4.20.1+libxklavier-5.4p2+pango-1.58.=
+2+py3-MarkupSafe-3.0.3p1+py3-atspi-2.58.2+py3-beaker-1.13.0p3+py3-brotli-1.=
+2.1+py3-cairo-1.29.1+py3-certifi-2026.7.22+py3-charset-normalizer-3.4.9+py3=
+-cryptodome-3.23.0+py3-cryptodomex-3.23.0+py3-gobject3-3.56.3+py3-idna-3.19=
++py3-mako-1.3.12p0+py3-markdown-3.10.3p0+py3-more-itertools-10.8.0p1+py3-mu=
+tagen-1.48.1+py3-packaging-26.3+py3-requests-2.34.2+py3-setuptools-80.9.0v0=
++py3-urllib3-1.26.20p0+py3-wheel-0.48.0+py3-yt_dlp_ejs-0.9.0+python-3.14.11=
++shared-mime-info-2.5.1+simdutf-9.2.1+xfce4-screensaver-4.20.2p0+xfconf-4.2=
+0.0+yt-dlp-2026.12.06
+Detected loop, merging sets ok
+| dconf-0.40.0p2->0.40.0p2
+| adwaita-icon-theme-49.0+dbus-glib-0.114v0+gdk-pixbuf-2.44.6+glib2-2.86.5+=
+glslang-16.2.0+gobject-introspection-1.86.0+gsettings-desktop-schemas-49.1+=
+gtk+3-3.24.52+gtk4-update-icon-cache-4.22.3+libproxy-0.5.12+librsvg-2.62.1v=
+0+libvoikko-4.3.3+libwnck3-43.3+libxfce4util-4.20.1+libxklavier-5.4p2+pango=
+-1.57.1+py3-MarkupSafe-3.0.3p0+py3-atspi-2.58.2+py3-beaker-1.13.0p2+py3-bro=
+tli-1.2.0+py3-cairo-1.29.0+py3-certifi-2026.1.4+py3-charset-normalizer-3.4.=
+7+py3-cryptodome-3.23.0+py3-cryptodomex-3.23.0+py3-gobject3-3.56.2+py3-idna=
+-3.11+py3-mako-1.3.10p0+py3-markdown-3.10.2p0+py3-more-itertools-10.8.0p0+p=
+y3-mutagen-1.47.0p2+py3-packaging-26.0+py3-requests-2.33.1+py3-setuptools-8=
+0.9.0v0+py3-urllib3-1.26.20p0+py3-wheel-0.46.3p0+py3-yt_dlp_ejs-0.8.0+pytho=
+n-3.13.16+shared-mime-info-2.4p1+simdutf-8.2.0+xfce4-screensaver-4.20.2p0+x=
+fconf-4.20.0+yt-dlp-2026.08.19->adwaita-icon-theme-50.0+dbus-glib-0.114v0+g=
+dk-pixbuf-2.44.8+glib2-2.88.4+glslang-16.5.0+gobject-introspection-1.86.0+g=
+settings-desktop-schemas-50.1+gtk+3-3.24.52+gtk4-update-icon-cache-4.22.5+l=
+ibproxy-0.5.12+librsvg-2.63.2v0+libvoikko-4.3.3+libwnck3-43.3+libxfce4util-=
+4.20.1+libxklavier-5.4p2+pango-1.58.2+py3-MarkupSafe-3.0.3p1+py3-atspi-2.58=
+.2+py3-beaker-1.13.0p3+py3-brotli-1.2.1+py3-cairo-1.29.1+py3-certifi-2026.7=
+.22+py3-charset-normalizer-3.4.9+py3-cryptodome-3.23.0+py3-cryptodomex-3.23=
+.0+py3-gobject3-3.56.3+py3-idna-3.19+py3-mako-1.3.12p0+py3-markdown-3.10.3p=
+0+py3-more-itertools-10.8.0p1+py3-mutagen-1.48.1+py3-packaging-26.3+py3-req=
+uests-2.34.2+py3-setuptools-80.9.0v0+py3-urllib3-1.26.20p0+py3-wheel-0.48.0=
++py3-yt_dlp_ejs-0.9.0+python-3.14.11+shared-mime-info-2.5.1+simdutf-9.2.1+x=
+fce4-screensaver-4.20.2p0+xfconf-4.20.0+yt-dlp-2026.12.06
+Detected loop, merging sets ok
+| desktop-file-utils-0.28p0->0.28p0
+| adwaita-icon-theme-49.0+dbus-glib-0.114v0+dconf-0.40.0p2+gdk-pixbuf-2.44.=
+6+glib2-2.86.5+glslang-16.2.0+gobject-introspection-1.86.0+gsettings-deskto=
+p-schemas-49.1+gtk+3-3.24.52+gtk4-update-icon-cache-4.22.3+libproxy-0.5.12+=
+librsvg-2.62.1v0+libvoikko-4.3.3+libwnck3-43.3+libxfce4util-4.20.1+libxklav=
+ier-5.4p2+pango-1.57.1+py3-MarkupSafe-3.0.3p0+py3-atspi-2.58.2+py3-beaker-1=
+.13.0p2+py3-brotli-1.2.0+py3-cairo-1.29.0+py3-certifi-2026.1.4+py3-charset-=
+normalizer-3.4.7+py3-cryptodome-3.23.0+py3-cryptodomex-3.23.0+py3-gobject3-=
+3.56.2+py3-idna-3.11+py3-mako-1.3.10p0+py3-markdown-3.10.2p0+py3-more-itert=
+ools-10.8.0p0+py3-mutagen-1.47.0p2+py3-packaging-26.0+py3-requests-2.33.1+p=
+y3-setuptools-80.9.0v0+py3-urllib3-1.26.20p0+py3-wheel-0.46.3p0+py3-yt_dlp_=
+ejs-0.8.0+python-3.13.16+shared-mime-info-2.4p1+simdutf-8.2.0+xfce4-screens=
+aver-4.20.2p0+xfconf-4.20.0+yt-dlp-2026.08.19->adwaita-icon-theme-50.0+dbus=
+-glib-0.114v0+dconf-0.40.0p2+gdk-pixbuf-2.44.8+glib2-2.88.4+glslang-16.5.0+=
+gobject-introspection-1.86.0+gsettings-desktop-schemas-50.1+gtk+3-3.24.52+g=
+tk4-update-icon-cache-4.22.5+libproxy-0.5.12+librsvg-2.63.2v0+libvoikko-4.3=
+.3+libwnck3-43.3+libxfce4util-4.20.1+libxklavier-5.4p2+pango-1.58.2+py3-Mar=
+kupSafe-3.0.3p1+py3-atspi-2.58.2+py3-beaker-1.13.0p3+py3-brotli-1.2.1+py3-c=
+airo-1.29.1+py3-certifi-2026.7.22+py3-charset-normalizer-3.4.9+py3-cryptodo=
+me-3.23.0+py3-cryptodomex-3.23.0+py3-gobject3-3.56.3+py3-idna-3.19+py3-mako=
+-1.3.12p0+py3-markdown-3.10.3p0+py3-more-itertools-10.8.0p1+py3-mutagen-1.4=
+8.1+py3-packaging-26.3+py3-requests-2.34.2+py3-setuptools-80.9.0v0+py3-urll=
+ib3-1.26.20p0+py3-wheel-0.48.0+py3-yt_dlp_ejs-0.9.0+python-3.14.11+shared-m=
+ime-info-2.5.1+simdutf-9.2.1+xfce4-screensaver-4.20.2p0+xfconf-4.20.0+yt-dl=
+p-2026.12.06
+Detected loop, merging sets ok
+| cairo-1.18.4->1.18.6
+| adwaita-icon-theme-49.0+dbus-glib-0.114v0+dconf-0.40.0p2+desktop-file-uti=
+ls-0.28p0+gdk-pixbuf-2.44.6+glib2-2.86.5+glslang-16.2.0+gobject-introspecti=
+on-1.86.0+gsettings-desktop-schemas-49.1+gtk+3-3.24.52+gtk4-update-icon-cac=
+he-4.22.3+libproxy-0.5.12+librsvg-2.62.1v0+libvoikko-4.3.3+libwnck3-43.3+li=
+bxfce4util-4.20.1+libxklavier-5.4p2+pango-1.57.1+py3-MarkupSafe-3.0.3p0+py3=
+-atspi-2.58.2+py3-beaker-1.13.0p2+py3-brotli-1.2.0+py3-cairo-1.29.0+py3-cer=
+tifi-2026.1.4+py3-charset-normalizer-3.4.7+py3-cryptodome-3.23.0+py3-crypto=
+domex-3.23.0+py3-gobject3-3.56.2+py3-idna-3.11+py3-mako-1.3.10p0+py3-markdo=
+wn-3.10.2p0+py3-more-itertools-10.8.0p0+py3-mutagen-1.47.0p2+py3-packaging-=
+26.0+py3-requests-2.33.1+py3-setuptools-80.9.0v0+py3-urllib3-1.26.20p0+py3-=
+wheel-0.46.3p0+py3-yt_dlp_ejs-0.8.0+python-3.13.16+shared-mime-info-2.4p1+s=
+imdutf-8.2.0+xfce4-screensaver-4.20.2p0+xfconf-4.20.0+yt-dlp-2026.08.19->ad=
+waita-icon-theme-50.0+dbus-glib-0.114v0+dconf-0.40.0p2+desktop-file-utils-0=
+.28p0+gdk-pixbuf-2.44.8+glib2-2.88.4+glslang-16.5.0+gobject-introspection-1=
+.86.0+gsettings-desktop-schemas-50.1+gtk+3-3.24.52+gtk4-update-icon-cache-4=
+.22.5+libproxy-0.5.12+librsvg-2.63.2v0+libvoikko-4.3.3+libwnck3-43.3+libxfc=
+e4util-4.20.1+libxklavier-5.4p2+pango-1.58.2+py3-MarkupSafe-3.0.3p1+py3-ats=
+pi-2.58.2+py3-beaker-1.13.0p3+py3-brotli-1.2.1+py3-cairo-1.29.1+py3-certifi=
+-2026.7.22+py3-charset-normalizer-3.4.9+py3-cryptodome-3.23.0+py3-cryptodom=
+ex-3.23.0+py3-gobject3-3.56.3+py3-idna-3.19+py3-mako-1.3.12p0+py3-markdown-=
+3.10.3p0+py3-more-itertools-10.8.0p1+py3-mutagen-1.48.1+py3-packaging-26.3+=
+py3-requests-2.34.2+py3-setuptools-80.9.0v0+py3-urllib3-1.26.20p0+py3-wheel=
+-0.48.0+py3-yt_dlp_ejs-0.9.0+python-3.14.11+shared-mime-info-2.5.1+simdutf-=
+9.2.1+xfce4-screensaver-4.20.2p0+xfconf-4.20.0+yt-dlp-2026.12.06
+| harfbuzz-14.1.0->14.5.1
+Detected loop, merging sets ok
+| adwaita-icon-theme-legacy-46.2p0->46.2p0
+| adwaita-icon-theme-49.0+cairo-1.18.4+dbus-glib-0.114v0+dconf-0.40.0p2+des=
+ktop-file-utils-0.28p0+gdk-pixbuf-2.44.6+glib2-2.86.5+glslang-16.2.0+gobjec=
+t-introspection-1.86.0+gsettings-desktop-schemas-49.1+gtk+3-3.24.52+gtk4-up=
+date-icon-cache-4.22.3+harfbuzz-14.1.0+libproxy-0.5.12+librsvg-2.62.1v0+lib=
+voikko-4.3.3+libwnck3-43.3+libxfce4util-4.20.1+libxklavier-5.4p2+pango-1.57=
+.1+py3-MarkupSafe-3.0.3p0+py3-atspi-2.58.2+py3-beaker-1.13.0p2+py3-brotli-1=
+.2.0+py3-cairo-1.29.0+py3-certifi-2026.1.4+py3-charset-normalizer-3.4.7+py3=
+-cryptodome-3.23.0+py3-cryptodomex-3.23.0+py3-gobject3-3.56.2+py3-idna-3.11=
++py3-mako-1.3.10p0+py3-markdown-3.10.2p0+py3-more-itertools-10.8.0p0+py3-mu=
+tagen-1.47.0p2+py3-packaging-26.0+py3-requests-2.33.1+py3-setuptools-80.9.0=
+v0+py3-urllib3-1.26.20p0+py3-wheel-0.46.3p0+py3-yt_dlp_ejs-0.8.0+python-3.1=
+3.16+shared-mime-info-2.4p1+simdutf-8.2.0+xfce4-screensaver-4.20.2p0+xfconf=
+-4.20.0+yt-dlp-2026.08.19->adwaita-icon-theme-50.0+cairo-1.18.6+dbus-glib-0=
+.114v0+dconf-0.40.0p2+desktop-file-utils-0.28p0+gdk-pixbuf-2.44.8+glib2-2.8=
+8.4+glslang-16.5.0+gobject-introspection-1.86.0+gsettings-desktop-schemas-5=
+0.1+gtk+3-3.24.52+gtk4-update-icon-cache-4.22.5+harfbuzz-14.5.1+libproxy-0.=
+5.12+librsvg-2.63.2v0+libvoikko-4.3.3+libwnck3-43.3+libxfce4util-4.20.1+lib=
+xklavier-5.4p2+pango-1.58.2+py3-MarkupSafe-3.0.3p1+py3-atspi-2.58.2+py3-bea=
+ker-1.13.0p3+py3-brotli-1.2.1+py3-cairo-1.29.1+py3-certifi-2026.7.22+py3-ch=
+arset-normalizer-3.4.9+py3-cryptodome-3.23.0+py3-cryptodomex-3.23.0+py3-gob=
+ject3-3.56.3+py3-idna-3.19+py3-mako-1.3.12p0+py3-markdown-3.10.3p0+py3-more=
+-itertools-10.8.0p1+py3-mutagen-1.48.1+py3-packaging-26.3+py3-requests-2.34=
+.2+py3-setuptools-80.9.0v0+py3-urllib3-1.26.20p0+py3-wheel-0.48.0+py3-yt_dl=
+p_ejs-0.9.0+python-3.14.11+shared-mime-info-2.5.1+simdutf-9.2.1+xfce4-scree=
+nsaver-4.20.2p0+xfconf-4.20.0+yt-dlp-2026.12.06
+Detected loop, merging sets ok
+| at-spi2-core-2.58.5->2.60.6
+| adwaita-icon-theme-49.0+adwaita-icon-theme-legacy-46.2p0+cairo-1.18.4+dbu=
+s-glib-0.114v0+dconf-0.40.0p2+desktop-file-utils-0.28p0+gdk-pixbuf-2.44.6+g=
+lib2-2.86.5+glslang-16.2.0+gobject-introspection-1.86.0+gsettings-desktop-s=
+chemas-49.1+gtk+3-3.24.52+gtk4-update-icon-cache-4.22.3+harfbuzz-14.1.0+lib=
+proxy-0.5.12+librsvg-2.62.1v0+libvoikko-4.3.3+libwnck3-43.3+libxfce4util-4.=
+20.1+libxklavier-5.4p2+pango-1.57.1+py3-MarkupSafe-3.0.3p0+py3-atspi-2.58.2=
++py3-beaker-1.13.0p2+py3-brotli-1.2.0+py3-cairo-1.29.0+py3-certifi-2026.1.4=
++py3-charset-normalizer-3.4.7+py3-cryptodome-3.23.0+py3-cryptodomex-3.23.0+=
+py3-gobject3-3.56.2+py3-idna-3.11+py3-mako-1.3.10p0+py3-markdown-3.10.2p0+p=
+y3-more-itertools-10.8.0p0+py3-mutagen-1.47.0p2+py3-packaging-26.0+py3-requ=
+ests-2.33.1+py3-setuptools-80.9.0v0+py3-urllib3-1.26.20p0+py3-wheel-0.46.3p=
+0+py3-yt_dlp_ejs-0.8.0+python-3.13.16+shared-mime-info-2.4p1+simdutf-8.2.0+=
+xfce4-screensaver-4.20.2p0+xfconf-4.20.0+yt-dlp-2026.08.19->adwaita-icon-th=
+eme-50.0+adwaita-icon-theme-legacy-46.2p0+cairo-1.18.6+dbus-glib-0.114v0+dc=
+onf-0.40.0p2+desktop-file-utils-0.28p0+gdk-pixbuf-2.44.8+glib2-2.88.4+glsla=
+ng-16.5.0+gobject-introspection-1.86.0+gsettings-desktop-schemas-50.1+gtk+3=
+-3.24.52+gtk4-update-icon-cache-4.22.5+harfbuzz-14.5.1+libproxy-0.5.12+libr=
+svg-2.63.2v0+libvoikko-4.3.3+libwnck3-43.3+libxfce4util-4.20.1+libxklavier-=
+5.4p2+pango-1.58.2+py3-MarkupSafe-3.0.3p1+py3-atspi-2.58.2+py3-beaker-1.13.=
+0p3+py3-brotli-1.2.1+py3-cairo-1.29.1+py3-certifi-2026.7.22+py3-charset-nor=
+malizer-3.4.9+py3-cryptodome-3.23.0+py3-cryptodomex-3.23.0+py3-gobject3-3.5=
+6.3+py3-idna-3.19+py3-mako-1.3.12p0+py3-markdown-3.10.3p0+py3-more-itertool=
+s-10.8.0p1+py3-mutagen-1.48.1+py3-packaging-26.3+py3-requests-2.34.2+py3-se=
+tuptools-80.9.0v0+py3-urllib3-1.26.20p0+py3-wheel-0.48.0+py3-yt_dlp_ejs-0.9=
+.0+python-3.14.11+shared-mime-info-2.5.1+simdutf-9.2.1+xfce4-screensaver-4.=
+20.2p0+xfconf-4.20.0+yt-dlp-2026.12.06
+Detected loop, merging sets ok
+| ffmpeg-8.0.3v1->9.0.2v1
+| adwaita-icon-theme-49.0+adwaita-icon-theme-legacy-46.2p0+at-spi2-core-2.5=
+8.5+cairo-1.18.4+dbus-glib-0.114v0+dconf-0.40.0p2+desktop-file-utils-0.28p0=
++gdk-pixbuf-2.44.6+glib2-2.86.5+glslang-16.2.0+gobject-introspection-1.86.0=
++gsettings-desktop-schemas-49.1+gtk+3-3.24.52+gtk4-update-icon-cache-4.22.3=
++harfbuzz-14.1.0+libproxy-0.5.12+librsvg-2.62.1v0+libvoikko-4.3.3+libwnck3-=
+43.3+libxfce4util-4.20.1+libxklavier-5.4p2+pango-1.57.1+py3-MarkupSafe-3.0.=
+3p0+py3-atspi-2.58.2+py3-beaker-1.13.0p2+py3-brotli-1.2.0+py3-cairo-1.29.0+=
+py3-certifi-2026.1.4+py3-charset-normalizer-3.4.7+py3-cryptodome-3.23.0+py3=
+-cryptodomex-3.23.0+py3-gobject3-3.56.2+py3-idna-3.11+py3-mako-1.3.10p0+py3=
+-markdown-3.10.2p0+py3-more-itertools-10.8.0p0+py3-mutagen-1.47.0p2+py3-pac=
+kaging-26.0+py3-requests-2.33.1+py3-setuptools-80.9.0v0+py3-urllib3-1.26.20=
+p0+py3-wheel-0.46.3p0+py3-yt_dlp_ejs-0.8.0+python-3.13.16+shared-mime-info-=
+2.4p1+simdutf-8.2.0+xfce4-screensaver-4.20.2p0+xfconf-4.20.0+yt-dlp-2026.08=
+.19->adwaita-icon-theme-50.0+adwaita-icon-theme-legacy-46.2p0+at-spi2-core-=
+2.60.6+cairo-1.18.6+dbus-glib-0.114v0+dconf-0.40.0p2+desktop-file-utils-0.2=
+8p0+gdk-pixbuf-2.44.8+glib2-2.88.4+glslang-16.5.0+gobject-introspection-1.8=
+6.0+gsettings-desktop-schemas-50.1+gtk+3-3.24.52+gtk4-update-icon-cache-4.2=
+2.5+harfbuzz-14.5.1+libproxy-0.5.12+librsvg-2.63.2v0+libvoikko-4.3.3+libwnc=
+k3-43.3+libxfce4util-4.20.1+libxklavier-5.4p2+pango-1.58.2+py3-MarkupSafe-3=
+.0.3p1+py3-atspi-2.58.2+py3-beaker-1.13.0p3+py3-brotli-1.2.1+py3-cairo-1.29=
+.1+py3-certifi-2026.7.22+py3-charset-normalizer-3.4.9+py3-cryptodome-3.23.0=
++py3-cryptodomex-3.23.0+py3-gobject3-3.56.3+py3-idna-3.19+py3-mako-1.3.12p0=
++py3-markdown-3.10.3p0+py3-more-itertools-10.8.0p1+py3-mutagen-1.48.1+py3-p=
+ackaging-26.3+py3-requests-2.34.2+py3-setuptools-80.9.0v0+py3-urllib3-1.26.=
+20p0+py3-wheel-0.48.0+py3-yt_dlp_ejs-0.9.0+python-3.14.11+shared-mime-info-=
+2.5.1+simdutf-9.2.1+xfce4-screensaver-4.20.2p0+xfconf-4.20.0+yt-dlp-2026.12=
+.06
+Detected loop, merging sets ok
+| adwaita-icon-theme-49.0+adwaita-icon-theme-legacy-46.2p0+at-spi2-core-2.5=
+8.5+cairo-1.18.4+dbus-glib-0.114v0+dconf-0.40.0p2+desktop-file-utils-0.28p0=
++ffmpeg-8.0.3v1+gdk-pixbuf-2.44.6+glib2-2.86.5+glslang-16.2.0+gobject-intro=
+spection-1.86.0+gsettings-desktop-schemas-49.1+gtk+3-3.24.52+gtk4-update-ic=
+on-cache-4.22.3+harfbuzz-14.1.0+libproxy-0.5.12+librsvg-2.62.1v0+libvoikko-=
+4.3.3+libwnck3-43.3+libxfce4util-4.20.1+libxklavier-5.4p2+pango-1.57.1+py3-=
+MarkupSafe-3.0.3p0+py3-atspi-2.58.2+py3-beaker-1.13.0p2+py3-brotli-1.2.0+py=
+3-cairo-1.29.0+py3-certifi-2026.1.4+py3-charset-normalizer-3.4.7+py3-crypto=
+dome-3.23.0+py3-cryptodomex-3.23.0+py3-gobject3-3.56.2+py3-idna-3.11+py3-ma=
+ko-1.3.10p0+py3-markdown-3.10.2p0+py3-more-itertools-10.8.0p0+py3-mutagen-1=
+.47.0p2+py3-packaging-26.0+py3-requests-2.33.1+py3-setuptools-80.9.0v0+py3-=
+urllib3-1.26.20p0+py3-wheel-0.46.3p0+py3-yt_dlp_ejs-0.8.0+python-3.13.16+sh=
+ared-mime-info-2.4p1+simdutf-8.2.0+xfce4-screensaver-4.20.2p0+xfconf-4.20.0=
++yt-dlp-2026.08.19->adwaita-icon-theme-50.0+adwaita-icon-theme-legacy-46.2p=
+0+at-spi2-core-2.60.6+cairo-1.18.6+dbus-glib-0.114v0+dconf-0.40.0p2+desktop=
+-file-utils-0.28p0+ffmpeg-9.0.2v1+gdk-pixbuf-2.44.8+glib2-2.88.4+glslang-16=
+.5.0+gobject-introspection-1.86.0+gsettings-desktop-schemas-50.1+gtk+3-3.24=
+.52+gtk4-update-icon-cache-4.22.5+harfbuzz-14.5.1+libproxy-0.5.12+librsvg-2=
+.63.2v0+libvoikko-4.3.3+libwnck3-43.3+libxfce4util-4.20.1+libxklavier-5.4p2=
++pango-1.58.2+py3-MarkupSafe-3.0.3p1+py3-atspi-2.58.2+py3-beaker-1.13.0p3+p=
+y3-brotli-1.2.1+py3-cairo-1.29.1+py3-certifi-2026.7.22+py3-charset-normaliz=
+er-3.4.9+py3-cryptodome-3.23.0+py3-cryptodomex-3.23.0+py3-gobject3-3.56.3+p=
+y3-idna-3.19+py3-mako-1.3.12p0+py3-markdown-3.10.3p0+py3-more-itertools-10.=
+8.0p1+py3-mutagen-1.48.1+py3-packaging-26.3+py3-requests-2.34.2+py3-setupto=
+ols-80.9.0v0+py3-urllib3-1.26.20p0+py3-wheel-0.48.0+py3-yt_dlp_ejs-0.9.0+py=
+thon-3.14.11+shared-mime-info-2.5.1+simdutf-9.2.1+xfce4-screensaver-4.20.2p=
+0+xfconf-4.20.0+yt-dlp-2026.12.06
+| libass-0.17.3->0.17.5
+Detected loop, merging sets ok
+| garcon-4.20.0p0->4.20.0p0
+| adwaita-icon-theme-49.0+adwaita-icon-theme-legacy-46.2p0+at-spi2-core-2.5=
+8.5+cairo-1.18.4+dbus-glib-0.114v0+dconf-0.40.0p2+desktop-file-utils-0.28p0=
++ffmpeg-8.0.3v1+gdk-pixbuf-2.44.6+glib2-2.86.5+glslang-16.2.0+gobject-intro=
+spection-1.86.0+gsettings-desktop-schemas-49.1+gtk+3-3.24.52+gtk4-update-ic=
+on-cache-4.22.3+harfbuzz-14.1.0+libass-0.17.3+libproxy-0.5.12+librsvg-2.62.=
+1v0+libvoikko-4.3.3+libwnck3-43.3+libxfce4util-4.20.1+libxklavier-5.4p2+pan=
+go-1.57.1+py3-MarkupSafe-3.0.3p0+py3-atspi-2.58.2+py3-beaker-1.13.0p2+py3-b=
+rotli-1.2.0+py3-cairo-1.29.0+py3-certifi-2026.1.4+py3-charset-normalizer-3.=
+4.7+py3-cryptodome-3.23.0+py3-cryptodomex-3.23.0+py3-gobject3-3.56.2+py3-id=
+na-3.11+py3-mako-1.3.10p0+py3-markdown-3.10.2p0+py3-more-itertools-10.8.0p0=
++py3-mutagen-1.47.0p2+py3-packaging-26.0+py3-requests-2.33.1+py3-setuptools=
+-80.9.0v0+py3-urllib3-1.26.20p0+py3-wheel-0.46.3p0+py3-yt_dlp_ejs-0.8.0+pyt=
+hon-3.13.16+shared-mime-info-2.4p1+simdutf-8.2.0+xfce4-screensaver-4.20.2p0=
++xfconf-4.20.0+yt-dlp-2026.08.19->adwaita-icon-theme-50.0+adwaita-icon-them=
+e-legacy-46.2p0+at-spi2-core-2.60.6+cairo-1.18.6+dbus-glib-0.114v0+dconf-0.=
+40.0p2+desktop-file-utils-0.28p0+ffmpeg-9.0.2v1+gdk-pixbuf-2.44.8+glib2-2.8=
+8.4+glslang-16.5.0+gobject-introspection-1.86.0+gsettings-desktop-schemas-5=
+0.1+gtk+3-3.24.52+gtk4-update-icon-cache-4.22.5+harfbuzz-14.5.1+libass-0.17=
+.5+libproxy-0.5.12+librsvg-2.63.2v0+libvoikko-4.3.3+libwnck3-43.3+libxfce4u=
+til-4.20.1+libxklavier-5.4p2+pango-1.58.2+py3-MarkupSafe-3.0.3p1+py3-atspi-=
+2.58.2+py3-beaker-1.13.0p3+py3-brotli-1.2.1+py3-cairo-1.29.1+py3-certifi-20=
+26.7.22+py3-charset-normalizer-3.4.9+py3-cryptodome-3.23.0+py3-cryptodomex-=
+3.23.0+py3-gobject3-3.56.3+py3-idna-3.19+py3-mako-1.3.12p0+py3-markdown-3.1=
+0.3p0+py3-more-itertools-10.8.0p1+py3-mutagen-1.48.1+py3-packaging-26.3+py3=
+-requests-2.34.2+py3-setuptools-80.9.0v0+py3-urllib3-1.26.20p0+py3-wheel-0.=
+48.0+py3-yt_dlp_ejs-0.9.0+python-3.14.11+shared-mime-info-2.5.1+simdutf-9.2=
+.1+xfce4-screensaver-4.20.2p0+xfconf-4.20.0+yt-dlp-2026.12.06
+Detected loop, merging sets ok
+| adwaita-icon-theme-49.0+adwaita-icon-theme-legacy-46.2p0+at-spi2-core-2.5=
+8.5+cairo-1.18.4+dbus-glib-0.114v0+dconf-0.40.0p2+desktop-file-utils-0.28p0=
++ffmpeg-8.0.3v1+garcon-4.20.0p0+gdk-pixbuf-2.44.6+glib2-2.86.5+glslang-16.2=
+.0+gobject-introspection-1.86.0+gsettings-desktop-schemas-49.1+gtk+3-3.24.5=
+2+gtk4-update-icon-cache-4.22.3+harfbuzz-14.1.0+libass-0.17.3+libproxy-0.5.=
+12+librsvg-2.62.1v0+libvoikko-4.3.3+libwnck3-43.3+libxfce4util-4.20.1+libxk=
+lavier-5.4p2+pango-1.57.1+py3-MarkupSafe-3.0.3p0+py3-atspi-2.58.2+py3-beake=
+r-1.13.0p2+py3-brotli-1.2.0+py3-cairo-1.29.0+py3-certifi-2026.1.4+py3-chars=
+et-normalizer-3.4.7+py3-cryptodome-3.23.0+py3-cryptodomex-3.23.0+py3-gobjec=
+t3-3.56.2+py3-idna-3.11+py3-mako-1.3.10p0+py3-markdown-3.10.2p0+py3-more-it=
+ertools-10.8.0p0+py3-mutagen-1.47.0p2+py3-packaging-26.0+py3-requests-2.33.=
+1+py3-setuptools-80.9.0v0+py3-urllib3-1.26.20p0+py3-wheel-0.46.3p0+py3-yt_d=
+lp_ejs-0.8.0+python-3.13.16+shared-mime-info-2.4p1+simdutf-8.2.0+xfce4-scre=
+ensaver-4.20.2p0+xfconf-4.20.0+yt-dlp-2026.08.19->adwaita-icon-theme-50.0+a=
+dwaita-icon-theme-legacy-46.2p0+at-spi2-core-2.60.6+cairo-1.18.6+dbus-glib-=
+0.114v0+dconf-0.40.0p2+desktop-file-utils-0.28p0+ffmpeg-9.0.2v1+garcon-4.20=
+.0p0+gdk-pixbuf-2.44.8+glib2-2.88.4+glslang-16.5.0+gobject-introspection-1.=
+86.0+gsettings-desktop-schemas-50.1+gtk+3-3.24.52+gtk4-update-icon-cache-4.=
+22.5+harfbuzz-14.5.1+libass-0.17.5+libproxy-0.5.12+librsvg-2.63.2v0+libvoik=
+ko-4.3.3+libwnck3-43.3+libxfce4util-4.20.1+libxklavier-5.4p2+pango-1.58.2+p=
+y3-MarkupSafe-3.0.3p1+py3-atspi-2.58.2+py3-beaker-1.13.0p3+py3-brotli-1.2.1=
++py3-cairo-1.29.1+py3-certifi-2026.7.22+py3-charset-normalizer-3.4.9+py3-cr=
+yptodome-3.23.0+py3-cryptodomex-3.23.0+py3-gobject3-3.56.3+py3-idna-3.19+py=
+3-mako-1.3.12p0+py3-markdown-3.10.3p0+py3-more-itertools-10.8.0p1+py3-mutag=
+en-1.48.1+py3-packaging-26.3+py3-requests-2.34.2+py3-setuptools-80.9.0v0+py=
+3-urllib3-1.26.20p0+py3-wheel-0.48.0+py3-yt_dlp_ejs-0.9.0+python-3.14.11+sh=
+ared-mime-info-2.5.1+simdutf-9.2.1+xfce4-screensaver-4.20.2p0+xfconf-4.20.0=
++yt-dlp-2026.12.06
+| libxfce4ui-4.20.2p0->4.20.2p0
+| libgtop2-2.41.3p3->2.41.3p5
+gstreamer1-1.28.2->1.28.7 forward dependencies:
+| Dependency of gst-plugins-base-1.28.2 on gstreamer1-=3D1.28.2 doesn't mat=
+ch
+Merging gst-plugins-base-1.28.2->1.28.7p0 (ok)
+gst-plugins-base+gstreamer1-1.28.2->gst-plugins-base-1.28.7p0+gstreamer1-1.=
+28.7 forward dependencies:
+| Dependency of gst-plugins-good-1.28.2 on gst-plugins-base-=3D1.28.2 doesn=
+'t match
+| Dependency of gst-libav-1.28.2 on gst-plugins-base-=3D1.28.2 doesn't matc=
+h
+| Dependency of gst-plugins-bad-1.28.2 on gst-plugins-base-=3D1.28.2 doesn'=
+t match
+Merging gst-plugins-good-1.28.2->1.28.7 (ok)
+Merging gst-libav-1.28.2->1.28.7 (ok)
+Merging gst-plugins-bad-1.28.2->1.28.7 (ok)
+Updating font cache: ok
+New and changed readme(s):
+	/usr/local/share/doc/pkg-readmes/deno
+kulea-upgrade: pkg_add ended with status 0; reading back
+kulea-upgrade: state: step official-done
+kulea-upgrade: U7: updating the kulea packages
+quirks-7.228 signed on 2026-12-20T21:51:59Z
+kulea-apply update: DEV-01: replaced the earlier default in /etc/pf.conf
+kulea-apply update: DEV-02/sshd: sshd is in the record; not changed
+kulea-apply update: DEV-02/apmd: apmd is in the record; not changed
+kulea-apply update: DEV-02/messagebus: messagebus is in the record; not cha=
+nged
+kulea-apply update: DEV-02/xenodm: xenodm is in the record; not changed
+kulea-apply update: DEV-02/helper: kulea_test_daemon is in the record; not =
+changed
+kulea-apply update: DEV-02/xenodm-flags: in the record; not changed
+kulea-apply update: DEV-03: /etc/login.conf.d/kulea holds the present defau=
+lt; left
+kulea-apply update: DEV-04: /etc/doas.conf holds the present default; left
+kulea-apply update: DEV-08: never changed
+kulea-apply update: DEV-09: never changed
+kulea-apply update: IFACE: /etc/hostname.vio0: never changed
+kulea-apply update: all: done
+kulea-upgrade: pkg_add ended with status 0; reading back
+kulea-upgrade: state: step kulea-done
+kulea-upgrade: starting the script of the target series
+kulea-upgrade: running release 8.0, last completed step: kulea-done
+kulea-upgrade: route to 10.0.2.100 after 0 s
+kulea-upgrade: U8: applying the defaults of the target series
+kulea-apply update: DEV-01: /etc/pf.conf holds the present default; left
+kulea-apply update: DEV-02/sshd: sshd is in the record; not changed
+kulea-apply update: DEV-02/apmd: apmd is in the record; not changed
+kulea-apply update: DEV-02/messagebus: messagebus is in the record; not cha=
+nged
+kulea-apply update: DEV-02/xenodm: xenodm is in the record; not changed
+kulea-apply update: DEV-02/helper: kulea_test_daemon is in the record; not =
+changed
+kulea-apply update: DEV-02/xenodm-flags: in the record; not changed
+kulea-apply update: DEV-03: /etc/login.conf.d/kulea holds the present defau=
+lt; left
+kulea-apply update: DEV-04: /etc/doas.conf holds the present default; left
+kulea-apply update: DEV-08: never changed
+kulea-apply update: DEV-09: never changed
+kulea-apply update: IFACE: /etc/hostname.vio0: never changed
+kulea-apply update: all: done
+kulea-upgrade: U8: sysmerge -b
+---- /etc/ssl/cert.pem unhandled, re-run sysmerge to merge the new version
+kulea-upgrade: files that were not merged: /etc/ssl/cert.pem=20
+kulea-upgrade: state: step config-done
+kulea-upgrade: U9: checking the result
+kulea-upgrade: packages without the signer of the target series: 5
+hicolor-icon-theme-0.18=20
+mozilla-dicts-en-GB-1.3p1=20
+p5-MIME-Base32-1.303p0=20
+p5-Regexp-IPv6-0.03p0=20
+poppler-data-0.4.12=20
+kulea-upgrade: same name, not updated: hicolor-icon-theme-0.18
+kulea-upgrade: same name, not updated: mozilla-dicts-en-GB-1.3p1
+kulea-upgrade: same name, not updated: p5-MIME-Base32-1.303p0
+kulea-upgrade: same name, not updated: p5-Regexp-IPv6-0.03p0
+kulea-upgrade: same name, not updated: poppler-data-0.4.12
+kulea-upgrade: pkg_check -n ended with status 0
+kulea-upgrade: state: step complete
+kulea-upgrade: complete
+fw_update: add none; update none
+Checking for available binary patches...
+Run syspatch(8) to install:
+001_ppp		002_nsd		003_aesgmac	004_video	005_dbupdate
+006_isakmpd	007_xlibs	008_pffq	009_unveil	010_xserver
+011_zlib	012_syszlib	013_libressl	014_kbind	015_libcasr
+016_tcpsack	017_tcpsyn	018_nd6dad	019_wscons	020_xfontlibs
+021_pty		022_kqueue	023_vnode	024_swpgonly	025_mxcsr
+026_wsdelete	027_sppp	028_tcpqlen	029_tcpfinwait	030_uvmiomin
+031_pfkeyunref	032_sysvmin	033_tcpfinkeep	034_pfscrub	035_pfafto
+

@@ -1,0 +1,20 @@
+gpg-agent[81049]: directory '/home/tester/.gnupg/private-keys-v1.d' created
+gpg-agent[3782]: gpg-agent (GnuPG) 2.5.24 started
+** Message: 06:02:55.548: Failed to fetch _NET_CURRENT_DESKTOP; assuming 0
+
+(xfwm4:38112): xfwm4-WARNING **: 06:02:55.872: Another compositing manager is running on screen 0
+
+(xfsettingsd:73638): xfsettingsd-WARNING **: 06:02:56.064: Stored Xfconf properties disable all outputs, aborting.
+Xlib:  extension "DPMS" missing on display ":0.0".
+
+(xfce4-power-manager:96841): xfce4-power-manager-WARNING **: 06:02:56.668: Display is not DPMS capable
+
+** (xfdesktop:85343): CRITICAL **: 06:02:56.732: xfdesktop_regular_file_icon_new: assertion 'G_IS_FILE_INFO(file_info)' failed
+
+(xfdesktop:85343): GLib-GObject-CRITICAL **: 06:02:56.732: g_object_unref: assertion 'G_IS_OBJECT (object)' failed
+
+** (xfpm-power-backlight-helper:8579): WARNING **: 06:02:56.802: failed to find any devices: Error opening directory “/sys/class/backlight”: No such file or directory
+
+** (xfpm-power-backlight-helper:32636): WARNING **: 06:02:57.262: failed to find any devices: Error opening directory “/sys/class/backlight”: No such file or directory
+
+(wrapper-2.0:51308): xfce4-power-manager-plugin-WARNING **: 06:02:57.288: Xfce4-power-manager: The panel plugin is present, so the tray icon gets disabled.
