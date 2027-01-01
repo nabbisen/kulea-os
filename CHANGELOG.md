@@ -8,6 +8,25 @@ The versions 0.2.0 to 0.8.0 were published under the numbers 1.0.0 to 1.0.6 of t
 
 ## Versions
 
+### 0.21.0 (2027-01-01)
+
+Changes after validation task VT-001, the installer prototype (`validation/vt-001/record.md`), made under RFC 006 and with the approval of the project owner. No requirement, no acceptance criterion, and no Accepted ADR is changed. No decision on the design of the product is taken (RFC 006, section 3).
+
+The result of VT-001 in one paragraph: the installation script of OpenBSD 8.0, unmodified, does not complete in a changed root under the standard kernel, because the kernel refuses a device node to a process whose root directory was changed. With one program of the installer file tree replaced, so that the prototype makes the device nodes outside the changed root, it installs a disk without and with disk encryption, the installed systems start, and they differ from a system of the standard installer only by identifiers, random data, and the relinked kernel. The graphical installation path is therefore not confirmed as ADR-0012 words it, and whether the design takes the replacement over is a new matter for gate G2.
+
+- ADR-0012 and ADR-0013: the headers record the results of VT-001. Both stay Proposed, and their text is as it was proposed.
+- KOS-ARC-05 (1.0.8), section 3.3: after a completed installation the volume of the installed system stays assembled until the restart. The document had it detached, and the run showed that an encrypted system then does not start by itself. After a failure the release also unmounts what else the script has left mounted.
+- KOS-ARC-05, section 3.4: what VT-001 observed of the questions, the durations of the steps, the files with answers, which are five and not two, and the assumptions of the script; and a new item 10 on the device nodes, which states the finding and the replacement of the prototype as an open point.
+- KOS-ARC-05, sections 5.5, 6.1, 7.4, 10.2, and 11: what the script does when a `softraid(4)` volume is assembled, and what follows for the text installer, which by the source of the script then does not ask about encryption; and that `installboot(8)` writes no boot entry to the firmware at the securelevel of a running system.
+- KOS-ARC-05, sections 1, 3.5, and 5.3: the state of the graphical path after VT-001; that VT-001 installed no package from its site script, which VT-003 examines; and that the question of a blank inside a passphrase passes to VT-005.
+- KOS-SEC-04 (1.0.6), section 6.2: the model of the installation workflow keeps the volume assembled in the state Complete, and its postcondition names the response file and the passphrase, because the kernel holds the key of the volume until the restart. The assumptions name what VT-001 observed, and a new assumption A6, on the device nodes, is stated as one that does not hold in a changed root.
+- KOS-ARC-02 (1.0.7), entries UI-02, UI-03, and UI-09; KOS-SEC-02 (1.0.5); KOS-SEC-03 (1.0.8); KOS-PMG-03 (1.0.5, RSK-10): the same results where these documents named the task. KOS-SEC-02, sections 6.2 and 6.3, said that the response file exists until the installation environment ends; it exists until the script has ended, as KOS-ARC-05 specifies and VT-001 observed.
+- KOS-PMG-02 (1.0.3), section 7: two new matters. Matter 15: whether the graphical installation path is built with one program of the installer file tree replaced. Matter 16: whether an installed disk starts on a real computer without a boot entry in the firmware. The rationale of FR-INS-007 says that the script records such an entry; the requirement is not changed, and the matter names it.
+- ADR-0032 (Proposed): two sentences name the second part of VT-007 by what it is.
+- `validation/vt-001/record.md`: section 10 holds what was done with each proposed consequence, and the row of the dates includes the day of the last run. RFC 006: its history records the result, that the later tasks keep their rows for the graphical path, and the questions that pass to later tasks.
+
+Not decided with this version: the matters 15 and 16 of KOS-PMG-02, section 7.
+
 ### 0.20.0 (2026-12-30)
 
 Changes after validation task VT-008, the rehearsal of a release upgrade from OpenBSD 7.9 to OpenBSD 8.0 (`validation/vt-008/record.md`), made under RFC 005, and changes that the project owner agreed after the audit of version 0.19.0. All are made with the approval of the project owner. No requirement is changed, and no decision on the design of the product is taken: RFC 005 leaves the decisions to gate G1.

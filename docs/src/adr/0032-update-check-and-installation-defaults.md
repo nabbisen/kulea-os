@@ -72,7 +72,7 @@ The following facts bear on the choice.
 1. Every change in the operation catalog is authorized by an administrator at the time of the change (fact 4). An unattended installation needs a stored authorization, a further operation or class of the Privileged Helper, and a setting that only a class C operation turns on.
 2. An unattended run replaces the files of applications that are running in a session. The result names the applications to restart (FR-UPD-006), and nobody is present to act on it.
 3. A kernel patch takes effect only after a restart (fact 5). An unattended restart of a desktop computer ends the work of the person who uses it. Automatic installation therefore shortens the delay for packages and for patches of programs, and not for the kernel.
-4. An interruption by a shutdown, a closed lid, or a loss of power leaves a package operation that an administrator has to repair (fact 5). The behavior of the manual workflow under interruption is established first, by the proposed extension of VT-007 and by VT-006.
+4. An interruption by a shutdown, a closed lid, or a loss of power leaves a package operation that an administrator has to repair (fact 5). The behavior of the manual workflow under interruption is established first, by the second part of VT-007 and by VT-006.
 
 **System job.** Alternative E differs from alternative A only on a system on which nobody is signed in, and on such a system there is nobody to notify. Under alternative A the Session Agent requests a check at the start of a session when the last completed check is older than 24 hours, so the notice follows the sign-in after the duration of one check. Alternative E pays for this small difference with network activity of an unattended system and with one of two additional mechanisms: an entry in the crontab of root, which would be a further entry of the deviation register, or a timer in the helper, which would make the helper act without a request of a client.
 
@@ -145,7 +145,7 @@ The approach is alternative A. Its rules are:
 5. The capture of VT-026 MUST contain the connections of section 4 and no other connection of the update check, and the requests of two separately installed systems MUST differ only in the fields that NFR-PRV-005 names.
 6. An inspection of every release candidate MUST confirm that no component installs updates, restarts the system, or requests OP-10 without an action of a user in the Update Manager, and that the operation catalog contains no operation for automatic installation.
 7. An inspection of every release candidate MUST confirm that the user guide lists the four destinations with their purpose, their data, and the switch (NFR-PRV-002).
-8. The behavior of the update workflow under interruption SHOULD be established by the proposed extension of VT-007 before FR-UPD-019 is scheduled.
+8. The behavior of the update workflow under interruption SHOULD be established by the second part of VT-007 before FR-UPD-019 is scheduled.
 
 ## 9. Supporting references
 

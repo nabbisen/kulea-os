@@ -3,9 +3,9 @@
 | Field | Value |
 |---|---|
 | Document ID | KOS-PMG-02 |
-| Version | 1.0.2 |
+| Version | 1.0.3 |
 | Status | Approved by the project owner on 2026-12-08 |
-| Date | 2026-12-30 |
+| Date | 2027-01-01 |
 
 ## 1. Purpose
 
@@ -163,7 +163,7 @@ Development of the distribution layer (Phase 2) starts only when the ADRs with g
 
 ## 7. Matters without a decision record
 
-The documents identify the following matters that need a decision and have no ADR at the date of this document. The matters 8 to 12 and 14 arose from the validation tasks of Phase 1, and matter 13 from the decision of the project owner on the budget (RSK-43). Each is decided by the project owner in the form of section 3, as a new ADR or as a revision of the ADR named.
+The documents identify the following matters that need a decision and have no ADR at the date of this document. The matters 8 to 12 and 14 to 16 arose from the validation tasks of Phase 1, and matter 13 from the decision of the project owner on the budget (RSK-43). Each is decided by the project owner in the form of section 3, as a new ADR or as a revision of the ADR named.
 
 | No. | Matter | Where it arises | Needed by |
 |---|---|---|---|
@@ -181,3 +181,5 @@ The documents identify the following matters that need a decision and have no AD
 | 12 | What follows for the standard installer path from the space that the automatic layout of the baseline release gives `/usr/local`. | KOS-ARC-05, section 10.3; header of ADR-0012 | G2 |
 | 13 | How hardware support is stated and tested while the project holds no physical computer. On 2026-12-30 the project owner decided that no computer is bought for Phase 1, and gave the direction for what follows. Each test that the virtual reference machine can present is run on it. What only a physical computer shows is named and is not counted as passed. Evidence from physical computers comes from records of third parties, reviewed under KOS-OPS-03. No general release is published while no such record exists. A new ADR takes the place of the rules of ADR-0003 on reference machines, and an RFC changes the pass criteria that name a Tier 1 reference machine and the criteria RRC-02, RRC-09, RRC-25, and RRC-30. | ADR-0003; KOS-REQ-03, section 6; KOS-PMG-05, section 4; RSK-43 | G1 |
 | 14 | The completion of a release upgrade, as VT-008 left it: the rule by which step U9 passes; who starts the completion script when it failed before it scheduled itself, and who repeats the lines of the first start that an interruption loses; whether the reason of a pending step is recorded, and what the record of an unmerged file keeps; how a file that a base patch replaced is told from one that a user edited; whether packages that only an upgraded system holds are named or removed; where the product reads the reports of the upgrade; what the base conformance test requires of an upgraded system; which account permits the disabling of the root password. | KOS-ARC-06, sections 5.4 and 5.5; KOS-ARC-02, section 5; KOS-ARC-08, section 6.4 | G1 |
+| 15 | Whether the graphical installation path is built with one program of the installer file tree replaced, as the prototype of VT-001 did, or with another way of running the script, of which none is known that works, or the outcome of ADR-0012, section 6, rule 12, is taken. The unmodified installation script does not complete in a changed root, and rule 12 names a change of the script, not of a program beside it. With the decision: the text of ADR-0012 (section 1, fact 7; section 6, rules 3 and 8; section 8, item 1), the check that the back end applies to a request for a device node, how the back end discards the memory filesystem while the volume of the installed system stays assembled, and whether it restores the host name and the keyboard encoding of the installation environment. | Header of ADR-0012; KOS-ARC-05, section 3.4, item 10 | G2 |
+| 16 | Whether an installed disk starts on a real computer when `installboot(8)` has written no boot entry to the firmware. It writes none at the securelevel of a running system. And at which securelevel the installation environment runs. The second is examined with VT-002. The first needs a physical computer (matter 13). The rationale of FR-INS-007 says that the installation script records a boot entry; the requirement and its acceptance criterion hold in both cases. | KOS-ARC-05, sections 6.1 and 7.4; KOS-ARC-02, UI-09; FR-INS-007 | G2 |

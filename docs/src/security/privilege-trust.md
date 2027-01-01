@@ -3,9 +3,9 @@
 | Field | Value |
 |---|---|
 | Document ID | KOS-SEC-03 |
-| Version | 1.0.7 |
+| Version | 1.0.8 |
 | Status | Approved by the project owner on 2026-12-08 |
-| Date | 2026-12-29 |
+| Date | 2027-01-01 |
 
 ## 1. Purpose
 
@@ -413,7 +413,7 @@ The installation environment is the system that the amd64 media start by default
 6. **No authentication.** The installation environment authenticates nobody. Whoever starts a computer from the installation media has full control of that computer. The separation between the Installer and the back end limits the consequences of a defect in the graphical program. It is not a protection against the person at the keyboard.
 7. **Network.** No network interface is configured in the installation environment, and it runs no network service (KOS-ARC-05, section 2.2). On the standard installer path, the installer of the baseline release configures a network when the user chooses so.
 
-The feasibility of this structure is established by VT-001 and VT-002.
+VT-001 examined the feasibility of this structure for the back end and the installation script. The script did not complete with its file tree unchanged. It completed with one program of the tree replaced, through which the back end makes device nodes on request (KOS-ARC-05, section 3.4, item 10). That is a way from the changed root to the root process of the back end which the structure above does not have, and whether the design takes it over is matter 15 of [KOS-PMG-02](../project/decisions.md), section 7. The installation environment is the subject of VT-002.
 
 ## 8. What never runs as root
 

@@ -4,7 +4,7 @@
 |---|---|
 | Task | VT-001 ([KOS-PMG-04](../../docs/src/project/backlog.md), section 3.1) |
 | RFC and Handoff | [RFC 006](../../rfcs/accepted/006-installation-and-storage.md); [H-006-01](../../rfcs/handoffs/006-installation-and-storage/H-006-01-installer-prototype.md) |
-| Date | 2026-12-30 and 2026-12-31. The clock of the guest reads UTC. |
+| Date | 2026-12-30 to 2027-01-01. The clock of the guest reads UTC. |
 | Baseline release | OpenBSD 8.0, amd64, no base patch |
 | Carried out by | The developer role |
 | State | Complete |
@@ -537,3 +537,25 @@ Each section was read in its present state.
 | KOS-ARC-05, section 5.5, last sentence | Whether a volume of an earlier installation is assembled at the start is established by VT-001 | With a passphrase it is not, and the installation on that disk completes (O-29). With a key disk that is attached it is, and the prototype refuses (O-30) | Replace the sentence with the two observations |
 | KOS-ARC-05, section 10.2 and section 11, item 17 | A computer with an assembled volume is installed through the standard installer path | That path runs the same script: by its source the installer asks nothing about encryption there either (observed only unattended, O-28) | The procedure of section 10.2 says that the volume is detached, or the key disk removed, before the installation, and that the absence of the question on encryption means that the disk will not be encrypted |
 | KOS-ARC-02, UI-02 | Effects on the running system | Also: the ends of processes (`doas ... kill`), which did nothing because the tree has no `kill`; the names under which the mounts are recorded; the swap under the node of the tree | Add them |
+
+## 10. Decisions
+
+The choices that the prototype makes where the documents leave a matter open are stated in its head ([`prototype/backend.sh`](./prototype/backend.sh)) and in section 7. None of them is a decision of the product.
+
+The architecture role reviewed the proposed consequences of section 9 on 2027-01-01, and version 0.21.0 of the project enters the result in the documents. No decision on the design of the product is among them (RFC 006, section 3): what stays open is listed as the matters 15 and 16 of KOS-PMG-02, section 7, for gate G2.
+
+In the table, "Taken" means that the document now says what the proposal asks. "Recorded" means that the document states the finding and that the question stays open. "No change" is followed by its reason. The rows are those of section 9, in their order.
+
+| Row of section 9 | Result |
+|---|---|
+| 1, the file tree is not unchanged | Recorded: the header of ADR-0012; KOS-ARC-05, section 1 and section 3.4, item 10; KOS-SEC-03, section 7; KOS-SEC-04, section 6.2, assumption A6. Open: matter 15, which holds the three ways of the proposal. The text of ADR-0012 stays as it was proposed until that matter is decided |
+| 2, fact 7 of ADR-0012 | Recorded in the same places. Matter 15 names the fact among the text of ADR-0012 that is decided with it |
+| 3, the volume after a completed installation | Taken: KOS-ARC-05, section 3.3, states S9 and S10; KOS-SEC-04, section 6.2. The forced unmount of the memory filesystem is recorded in KOS-ARC-05, section 3.4, item 8, and is open with matter 15 |
+| 4, what else the script has mounted | Taken: KOS-ARC-05, section 3.3, state F2; KOS-SEC-04, section 6.2 |
+| 5, the files with answers | Taken: KOS-ARC-05, section 3.4, item 8. Rule 8 of ADR-0012 stays as it was proposed, and matter 15 names it |
+| 6, the assumptions of the script | Taken: KOS-ARC-05, section 3.4, item 9. Whether the back end restores the host name and the keyboard encoding of the environment is not decided: matter 15 |
+| 7, the boot entry | Recorded: KOS-ARC-05, sections 6.1, 7.4, and 11; KOS-ARC-02, entry UI-09. Open: matter 16 |
+| 8, both checks against an omitted encryption | Taken: KOS-ARC-05, section 5.5; the header of ADR-0013 |
+| 9, a volume of an earlier installation | Taken: KOS-ARC-05, section 5.5 |
+| 10, the standard installer path beside an assembled volume | Taken, except for the detach: KOS-ARC-05, sections 10.2 and 11. The procedure does not tell the user to detach a volume, because a detach clears the mark by which a system on that volume starts (O-16) |
+| 11, the effects on the running system | Taken for the attempt to end processes, and the entry now names the device nodes as well: KOS-ARC-02, entry UI-02. No change for the names of the mounts and for the swap: they are effects of the kernel that concern the release of the disk, and section 6.4 of this record states them |

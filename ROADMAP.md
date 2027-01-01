@@ -15,11 +15,11 @@ The schedule is an order of work. It holds no calendar date. A phase ends when i
 
 ## 1. Where the project is
 
-As of 2026-12-30: **Phase 1, feasibility validation.** No software has been released.
+As of 2027-01-01: **Phase 1, feasibility validation.** No software has been released.
 
 | Measure | State |
 |---|---|
-| Validation tasks of priority A, which gate G1 needs | 13 of 31 complete (VT-032, VT-039, VT-027, VT-044, VT-015, VT-013, VT-014, VT-017, VT-012, VT-007, VT-009, VT-010, VT-008). Of VT-007 the results of five rows are withheld for now (KOS-OPS-05, section 5.6) |
+| Validation tasks of priority A, which gate G1 needs | 14 of 31 complete (VT-032, VT-039, VT-027, VT-044, VT-015, VT-013, VT-014, VT-017, VT-012, VT-007, VT-009, VT-010, VT-008, VT-001). Of VT-007 the results of five rows are withheld for now (KOS-OPS-05, section 5.6) |
 | RFCs | 001 to 005 done. RFC 006, for the fourth theme of section 4, is accepted and in work |
 | Decisions | 8 accepted at gate G0; 24 proposed, of which gate G1 decides most |
 
@@ -52,7 +52,8 @@ The release unit of the present phase is one reviewed unit of work whose result 
 | 0.18.0 | Results of VT-010 entered in the documents | 2026-12-29 |
 | 0.19.0 | Corrections after an audit of the documents against the records of the finished validation tasks | 2026-12-29 |
 | 0.20.0 | Results of VT-008 entered in the documents; the schedule as an order of work, without calendar windows; no computer is bought for Phase 1 | 2026-12-30 |
-| 0.21.0 | The next version: the first results of the tasks on installation and storage | — |
+| 0.21.0 | Results of VT-001, the installer prototype, entered in the documents | 2027-01-01 |
+| 0.22.0 | The next version: the results of the next task on installation and storage | — |
 
 The versions 0.2.0 to 0.8.0 were first published under the numbers 1.0.0 to 1.0.6. [`CHANGELOG.md`](CHANGELOG.md) names both numbers for each.
 
@@ -79,7 +80,7 @@ The order is that of KOS-PMG-04, section 4.2. One theme is one RFC.
 | Environment, release facts, base conformance | VT-032, VT-039, VT-027, VT-044 | Done (RFC 001, RFC 002) |
 | Desktop profile, session, toolkit, privilege | VT-015, VT-013, VT-014, VT-017, VT-012 | Done (RFC 003) |
 | Updates, release upgrade, package repository, offline packages | VT-007, VT-008, VT-009, VT-010 | Done (RFC 005). The questions of design that they leave open are the matters 8 to 12 and 14 of KOS-PMG-02, section 7. VT-008 found the damage of matter 8 also in the release upgrade. The matters 8 to 10 and 14 are decided before gate G1 |
-| Installation and storage | VT-001, VT-002, VT-003, VT-033, VT-004, VT-005 | In work (RFC 006). VT-001 is the first |
+| Installation and storage | VT-001, VT-002, VT-003, VT-033, VT-004, VT-005 | In work (RFC 006). VT-001 is recorded: the installation script does not complete in a changed root with its file tree unchanged, and completes with one program of the tree replaced; whether the design takes that over is matter 15 of KOS-PMG-02, section 7. VT-033 is next |
 | Network, firewall, removable media, backup | VT-023, VT-024, VT-021, VT-040 | Planned |
 | Accessibility, localization, applications | VT-018, VT-019, VT-020 | Planned |
 | Verification tools and toolchain | VT-028, VT-029, VT-031 | Planned |

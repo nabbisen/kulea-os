@@ -8,7 +8,7 @@ This book is the documentation baseline of the project. It specifies the product
 
 | Item | State |
 |---|---|
-| Documentation baseline | Version 0.20.0 of the project, of 2026-12-30. The project owner approved the baseline on 2026-12-08, as version 0.2.0. The later versions record the results of the validation tasks and correct the documents. `ROADMAP.md` at the top of the repository defines the versions, and `CHANGELOG.md` lists the changes of each. The published book is built from the trunk of the repository: it shows the newest state of the documents, which can be later than the last version. |
+| Documentation baseline | Version 0.21.0 of the project, of 2027-01-01. The project owner approved the baseline on 2026-12-08, as version 0.2.0. The later versions record the results of the validation tasks and correct the documents. `ROADMAP.md` at the top of the repository defines the versions, and `CHANGELOG.md` lists the changes of each. The published book is built from the trunk of the repository: it shows the newest state of the documents, which can be later than the last version. |
 | Baseline OpenBSD release | OpenBSD 8.0 |
 | Architecture decisions | 32 Architecture Decision Records: 8 Accepted, 24 Proposed |
 | Software | No kulea OS software has been released |

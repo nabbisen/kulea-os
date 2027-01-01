@@ -3,9 +3,9 @@
 | Field | Value |
 |---|---|
 | Document ID | KOS-SEC-04 |
-| Version | 1.0.5 |
+| Version | 1.0.6 |
 | Status | Approved by the project owner on 2026-12-08 |
-| Date | 2026-12-30 |
+| Date | 2027-01-01 |
 
 ## 1. Purpose
 
@@ -155,7 +155,7 @@ Each specification has the same parts: scope, state variables, permitted transit
 
 ### 6.2 WF-01 Installation
 
-**Scope.** The graphical installation path of ADR-0012: the Installer (KC-01), which runs without privilege, and the installation back end (KC-02), which runs as root in the installation environment and runs the unmodified installation script of the baseline release. The trust boundary is TB-6. The stated target is the disk that the user selected and confirmed. All data on that disk are destroyed by design (DA-01). The standard installer path is the installer of the baseline release, is not modeled, and is covered by acceptance tests.
+**Scope.** The graphical installation path of ADR-0012: the Installer (KC-01), which runs without privilege, and the installation back end (KC-02), which runs as root in the installation environment and runs the unmodified installation script of the baseline release. VT-001 showed that the script does not complete in this arrangement with its file tree unchanged, and that it completes with one program of the tree replaced (assumption A6). The trust boundary is TB-6. The stated target is the disk that the user selected and confirmed. All data on that disk are destroyed by design (DA-01). The standard installer path is the installer of the baseline release, is not modeled, and is covered by acceptance tests.
 
 **State variables.**
 
@@ -188,8 +188,8 @@ Each specification has the same parts: scope, state variables, permitted transit
 | `StopRun` | Running | The script has produced no output for longer than the limit of its current step, and the user requests the stop ([KOS-ARC-05](../architecture/install-boot-storage.md), section 3.4). | Failed, with the step in which the script was stopped. The back end ends the script and its child processes and overwrites and removes the response file. `secret` is Absent. |
 | `MarkerAbsent` | Checking | The completion marker is absent. | Failed, with the step derived from the output of the script |
 | `ReadBackDiffers` | Checking | The marker is present, and the state read back differs from the plan. | Failed, with the step "check of the result" |
-| `ReadBackMatches` | Checking | The marker is present. The mounted filesystems equal the specified layout. With encryption on, the root filesystem is on a CRYPTO volume whose chunk is on the target disk. With encryption off, it is on the target disk itself. | Complete. `report` is Success. |
-| `Release` | Failed | None | Released. `report` is Failure. The back end unmounts the filesystems of the target and detaches the volume. |
+| `ReadBackMatches` | Checking | The marker is present. The mounted filesystems equal the specified layout. With encryption on, the root filesystem is on a CRYPTO volume whose chunk is on the target disk. With encryption off, it is on the target disk itself. | Complete. `report` is Success. The back end removes the swap partition of the target from use and unmounts its filesystems, so that `mounted` is false. With encryption on, `volume` stays Assembled until the computer restarts: a detach would clear the mark by which the boot loader starts from the volume (record of VT-001). |
+| `Release` | Failed | None | Released. `report` is Failure. The back end unmounts the filesystems of the target and what else the script has left mounted, and detaches the volume. |
 | `StartAgain` | Released | The user chooses a new installation. | Collecting. `confirmed` is None. |
 | `PowerLoss` | Any | None | Collecting, after the installation environment has started again. `secret` is Absent, `volume` is Detached, `mounted` is false. `content` and `written` keep their values. |
 
@@ -209,7 +209,7 @@ Each specification has the same parts: scope, state variables, permitted transit
 | L1 | Every behavior without further `PowerLoss` in which the script terminates or is stopped reaches Complete or Released. | FR-INS-016 |
 | L2 | From Released, and from the state that follows `PowerLoss`, a behavior to Complete exists. | FR-INS-017 |
 
-**Preconditions and postconditions.** The preconditions are the guards of `Confirm` and `Prepare`. In the state Complete, the following hold: the filesystems equal the specified layout, the encryption state is the confirmed one, the completion marker is present, no secret remains in the installation environment, and no disk other than the target was written. In the state Released, the target disk is unmounted and detached, and the report names the failed step and states whether the disk was modified.
+**Preconditions and postconditions.** The preconditions are the guards of `Confirm` and `Prepare`. In the state Complete, the following hold: the filesystems equal the specified layout, the encryption state is the confirmed one, the completion marker is present, neither the response file nor the passphrase remains in the installation environment, and no disk other than the target was written. With encryption on, the volume stays assembled until the restart, and the kernel holds its key as it does for every assembled volume. In the state Released, the target disk is unmounted and detached, and the report names the failed step and states whether the disk was modified.
 
 **Failure conditions.**
 
@@ -246,9 +246,10 @@ Each specification has the same parts: scope, state variables, permitted transit
 
 - A1. The installation script writes only to the disk that the response file names. Observed by VT-001 and tested for every release with the two-disk variant.
 - A2. The script does not extract a file set whose checksum differs from the signed list ([S-SRC-INSTALL-SUB]). Observed by VT-001.
-- A3. The script completes on a disk in any state that a failed or interrupted run has left. Established by VT-001 and VT-006.
+- A3. The script completes on a disk in any state that a failed or interrupted run has left. VT-001 observed it for a failure or a stop in each of five phases of the script, and for a disk that holds the volume of an earlier installation. An interruption by a loss of power is the subject of VT-006.
 - A4. A session does not change the installation media. Established by VT-002.
-- A5. The script terminates, or the user stops it through `StopRun`. The back end does not end a running script on its own (KOS-ARC-05, section 3.4, and ADR-0012, section 6, rule 9). The limit of each step is established by VT-001.
+- A5. The script terminates, or the user stops it through `StopRun`. The back end does not end a running script on its own (KOS-ARC-05, section 3.4, and ADR-0012, section 6, rule 9). VT-001 recorded the duration of each step in the test rig; the limits are not set yet.
+- A6. The script can make the device nodes that it needs. VT-001 showed that this does not hold in a changed root: the kernel refuses a device node to such a process, and the script ends. In the prototype the back end made the nodes on request, and the observations of A1 to A3 were made with that replacement (KOS-ARC-05, section 3.4, item 10). Whether the design takes it over is matter 15 of [KOS-PMG-02](../project/decisions.md), section 7. When it does, the check of such a request enters the model as a guard.
 
 ### 6.3 WF-02 Disk passphrase change
 

@@ -3,9 +3,9 @@
 | Field | Value |
 |---|---|
 | Document ID | KOS-SEC-02 |
-| Version | 1.0.4 |
+| Version | 1.0.5 |
 | Status | Approved by the project owner on 2026-12-08 |
-| Date | 2026-12-30 |
+| Date | 2027-01-01 |
 
 ## 1. Purpose
 
@@ -250,7 +250,7 @@ Each control is specified in the document named in the table. Section 3.2 states
 
 - **Control:** The graphical Installer runs without root privilege. The installation back end accepts one validated installation plan, compares the target disk with the hardware, and changes nothing before the confirmation of data destruction. Secrets are held in memory only (KOS-SEC-03, section 7).
 - **Protects against:** Destruction of data on a disk that the user did not select or confirm (T-46). Secrets left on the installed system or on the media (T-47). Escalation through a defect of the graphical program (T-48).
-- **Assumes:** The installation media are authentic (SCN-04). The installation script of the baseline release behaves as its source states, established by VT-001 and VT-002.
+- **Assumes:** The installation media are authentic (SCN-04). The installation script of the baseline release behaves as its source states. VT-001 observed it in a changed root, with one program of its file tree replaced (KOS-ARC-05, section 3.4, item 10). The installation environment is the subject of VT-002.
 - **Does not cover:** The person at the keyboard, who has full control of the computer. A user who confirms the wrong disk. Hostile installation media.
 
 #### SCN-24 Privacy by default
@@ -404,7 +404,7 @@ The column "Only permitted destinations" is the list against which the acceptanc
 |---|---|---|---|
 | Password of the first account, at installation | Installer | Hashed by the Installer in memory with the password hashing function of the base system. The installation plan and the response file carry the hash, which the installation script accepts in place of a password ([KOS-ARC-05](../architecture/install-boot-storage.md), section 3.2, [S-SRC-INSTALL-SUB]). | The password database of the installed system, as a hash. The response file in memory-backed storage holds the hash until the installation environment ends. |
 | Root password | Not typed. No root password exists. | The response file contains the value that disables password sign-in for root ([S-MAN-AUTOINSTALL]). | None. |
-| Disk passphrase, at installation | Installer | In the installation plan to the installation back end, then as plain text in the response file in memory-backed storage, from which the installation script passes it to `bioctl(8)` on standard input ([S-SRC-INSTALL-SUB], [S-SRC-BIOCTL], PC-8). | None. The passphrase is stored nowhere. The disk holds the volume key in a form protected by a key derived from the passphrase. The response file exists in memory until the installation environment ends. |
+| Disk passphrase, at installation | Installer | In the installation plan to the installation back end, then as plain text in the response file in memory-backed storage, from which the installation script passes it to `bioctl(8)` on standard input ([S-SRC-INSTALL-SUB], [S-SRC-BIOCTL], PC-8). | None. The passphrase is stored nowhere. The disk holds the volume key in a form protected by a key derived from the passphrase. The response file exists in memory until the installation script has ended and the back end has overwritten and removed it (KOS-ARC-05, section 3.4, item 8). |
 | Disk passphrase, at startup and at resume from hibernation | Boot loader of the base system | Inside the boot loader and the kernel. No kulea OS component takes part. | None. |
 | Disk passphrase, current and new, at a change | Settings | Secret fields of the request for OP-36 to the helper, then to `bioctl -s -P` on standard input ([S-SRC-BIOCTL]). The sequence is established by VT-005. | None. |
 | Account password, to authorize a class B or class C operation | Authentication dialog of the requesting component | Authentication message to the helper, then to `auth_userokay(3)`, which overwrites the value before it returns ([S-MAN-BSDAUTH]). | None. |
@@ -423,7 +423,7 @@ The following exposures are properties of the specified design. They are publish
 1. **Observation in the session.** A password typed into a dialog of an X11 session can be observed by any other program connected to the same display (section 4.3, T-03). With GTK 4.22.5, a program of the session obtains the content of a hidden password field through the accessibility interface, and so does a program that starts while the password still stands in the field (KOS-ARC-04, section 10, limitation 15).
 2. **Wi-Fi keys at rest.** Wireless keys are stored in clear text in a file that root can read. Disk encryption protects the file on a powered-off computer. A person who obtains root privilege reads all stored keys (T-19).
 3. **Wi-Fi keys in the process table.** While the network start script applies an interface configuration, the key is visible in the argument list of `ifconfig(8)` to every local account for the duration of that command ([S-SRC-NETSTART], [S-SRC-KERN-SYSCTL]). This is the behavior of the baseline release and is not changed.
-4. **Disk passphrase during installation.** The passphrase exists as plain text in the memory-backed response file until the installation environment is shut down. A person with access to the running installation environment reads it.
+4. **Disk passphrase during installation.** The passphrase exists as plain text in the memory-backed response file until the installation script has ended and the back end has overwritten and removed the file. A person with access to the running installation environment reads it until then. Whether a copy stays in the memory of the environment after that was not examined. After a completed installation with encryption, the kernel holds the key of the volume until the restart (KOS-ARC-05, section 3.3).
 5. **Memory.** The disk key, and the secrets of running applications, are in the memory of a running or suspended computer (T-23). A hibernation image contains memory contents. It is written to the encrypted volume when disk encryption is in use, and to an unencrypted disk when it is not ([S-SRC-SOFTRAID]).
 6. **Password hashes.** The password database is readable by root only. A person who obtains it, from a system without disk encryption or with root privilege, can test guesses against the hashes without limit.
 
