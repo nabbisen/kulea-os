@@ -5,7 +5,7 @@
 # line of the guest is written. It prints the complete command line before
 # it starts QEMU.
 #
-# usage: sh validation/vt-032/30-guest.sh RUNDIR DISK [install] [snapshot] [transfer] [audio-out] [second-disk] [writethrough] [raw] [nested] [keep] [ahci] [acpi-wake] [ps2-kbd] [further-disks]
+# usage: sh validation/vt-032/30-guest.sh RUNDIR DISK [install] [snapshot] [transfer] [audio-out] [second-disk] [writethrough] [raw] [nested] [keep] [ahci] [acpi-wake] [ps2-kbd] [further-disks] [bios]
 #
 #   RUNDIR    directory for the control socket and the logs of this run
 #   DISK      image of the target disk (qcow2, or raw with the option raw)
@@ -66,6 +66,9 @@
 #             when the files exist, by -fourth.qcow2 and -fifth.qcow2, as
 #             further virtio block devices in that order, after the disk of
 #             "second-disk" and before the disk of "transfer" (H-006-01)
+#   bios      legacy BIOS firmware: the two firmware drives of UEFI are left
+#             out, and the machine starts the firmware that QEMU loads for it
+#             by itself. No firmware variable store is used (H-006-02)
 #
 # environment:
 #   KULEA_FW_CODE     firmware image, when it is not at the path below
@@ -92,7 +95,7 @@
 
 . validation/vt-032/lib.sh
 
-[ $# -ge 2 ] || die "usage: 30-guest.sh RUNDIR DISK [install] [snapshot] [transfer] [audio-out] [second-disk] [writethrough] [raw] [nested] [keep] [ahci] [acpi-wake] [ps2-kbd] [further-disks]"
+[ $# -ge 2 ] || die "usage: 30-guest.sh RUNDIR DISK [install] [snapshot] [transfer] [audio-out] [second-disk] [writethrough] [raw] [nested] [keep] [ahci] [acpi-wake] [ps2-kbd] [further-disks] [bios]"
 run=$1
 disk=$2
 shift 2
@@ -119,7 +122,6 @@ esac
 
 [ -d "$run" ] || die "missing directory $run"
 [ -f "$disk" ] || die "missing disk image $disk"
-[ -f "$FW_VARS" ] || die "missing firmware variable store $FW_VARS"
 [ -d "$SERVED" ] || die "missing directory $SERVED"
 
 # QEMU separates the parts of an option with commas and starts serve.py from
@@ -141,6 +143,7 @@ ahci=no
 acpi_wake=no
 ps2_kbd=no
 further=no
+bios=no
 for opt in "$@"; do
 	case $opt in
 	install) install=yes ;;
@@ -156,9 +159,13 @@ for opt in "$@"; do
 	acpi-wake) acpi_wake=yes ;;
 	ps2-kbd) ps2_kbd=yes ;;
 	further-disks) further=yes ;;
+	bios) bios=yes ;;
 	*) die "unknown option $opt" ;;
 	esac
 done
+
+[ "$bios" = yes ] || [ -f "$FW_VARS" ] ||
+	die "missing firmware variable store $FW_VARS"
 
 # The processor. With "nested", the model stays qemu64 and gets the
 # virtualization extension that the host offers, with its paging feature.
@@ -212,9 +219,14 @@ set -- \
     -nodefaults -no-user-config \
     -machine "$machine" \
     -cpu "$cpu" -smp 2 -m "$MEMORY" \
-    -rtc base=utc \
-    -drive "if=pflash,unit=0,format=raw,readonly=on,file=$FW_CODE" \
-    -drive "if=pflash,unit=1,format=raw,file=$FW_VARS" \
+    -rtc base=utc
+# The firmware: the two drives of UEFI, or with "bios" none.
+if [ "$bios" != yes ]; then
+	set -- "$@" \
+	    -drive "if=pflash,unit=0,format=raw,readonly=on,file=$FW_CODE" \
+	    -drive "if=pflash,unit=1,format=raw,file=$FW_VARS"
+fi
+set -- "$@" \
     -drive "if=none,id=target,format=$format,file=$disk$cache" \
     -device "$target_dev" \
     -device qemu-xhci,id=usb
