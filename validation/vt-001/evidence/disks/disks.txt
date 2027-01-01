@@ -1,0 +1,119 @@
+--- disks
+hw.disknames=sd0:DUID,sd1:DUID,sd2:DUID,sd3:DUID,sd4:DUID
+/dev/rsd2a: 3072.0MB in 6291392 sectors of 512 bytes
+16 cylinder groups of 202.50MB, 12960 blocks, 25920 inodes each
+BUILDINFO    100% |*************************************|    54
+INSTALL.amd64 100% |************************************| 44889
+SHA256.sig   100% |*************************************|  2144
+bsd          100% |*************************************| 32494 KB
+bsd.mp       100% |*************************************| 32653 KB
+bsd.rd       100% |*************************************|  4782 KB
+base80.tgz   100% |*************************************|   530 MB
+comp80.tgz   100% |*************************************|    99 MB
+game80.tgz   100% |*************************************|  2743 KB
+man80.tgz    100% |*************************************|  8417 KB
+xbase80.tgz  100% |*************************************| 47568 KB
+xfont80.tgz  100% |*************************************| 23022 KB
+xserv80.tgz  100% |*************************************| 11739 KB
+xshare80.tgz 100% |*************************************|  4568 KB
+--- verification of the files of the set directory against the signed list
+Signature Verified
+BUILDINFO: OK
+INSTALL.amd64: OK
+base80.tgz: OK
+bsd: OK
+bsd.mp: OK
+bsd.rd: OK
+comp80.tgz: OK
+game80.tgz: OK
+man80.tgz: OK
+xbase80.tgz: OK
+xfont80.tgz: OK
+xserv80.tgz: OK
+xshare80.tgz: OK
+--- the test site set
+-rwxr-xr-x  1 root     wheel          371 Dec 30 09:18 install.site
+SHA256 (/vt001-source/8.0/amd64/site80.tgz) = 45a4632109a1b5ed04b573631a37beeeef61c1303a5b77b96ea9c1e2b0dae3c7
+total 1626312
+-rw-r--r--  1 0  0         54 Dec 30 09:18 BUILDINFO
+-rw-r--r--  1 0  0      44889 Dec 30 09:18 INSTALL.amd64
+-rw-r--r--  1 0  0       2144 Dec 30 09:18 SHA256.sig
+-rw-r--r--  1 0  0  556114868 Dec 30 09:18 base80.tgz
+-rw-r--r--  1 0  0   33274491 Dec 30 09:18 bsd
+-rw-r--r--  1 0  0   33437596 Dec 30 09:18 bsd.mp
+-rw-r--r--  1 0  0    4897648 Dec 30 09:18 bsd.rd
+-rw-r--r--  1 0  0  103842427 Dec 30 09:18 comp80.tgz
+-rw-r--r--  1 0  0    2809404 Dec 30 09:18 game80.tgz
+-rw-r--r--  1 0  0    8619287 Dec 30 09:18 man80.tgz
+-rw-r--r--  1 0  0        410 Dec 30 09:18 site80.tgz
+-rw-r--r--  1 0  0   48710086 Dec 30 09:18 xbase80.tgz
+-rw-r--r--  1 0  0   23575174 Dec 30 09:18 xfont80.tgz
+-rw-r--r--  1 0  0   12021505 Dec 30 09:18 xserv80.tgz
+-rw-r--r--  1 0  0    4677743 Dec 30 09:18 xshare80.tgz
+Filesystem  1K-blocks      Used     Avail Capacity  Mounted on
+/dev/sd2a     3041422    813162   2076190    29%    /vt001-source
+--- the further disk
+/dev/rsd3a: 1024.0MB in 2097088 sectors of 512 bytes
+6 cylinder groups of 202.50MB, 12960 blocks, 25920 inodes each
+SHA256 (./kept/airport) = ee344e328fe6dd55647eae53fe600eed4bf66ed1e21911b56dc762c8c3baf09d
+SHA256 (./kept/note) = 7a3abdd80b785de0ad629491b1ccf29aa57f1a3249f0e84f2544d2f65841da8e
+SHA256 (./kept/protocols) = 1603859cac8a15a39b62d69a7835501d00f95ab6ae5c970fdddacfc8ad05e2fc
+SHA256 (./kept/services) = 469d28e72ed0e0994d31b555cc1bed7bc95a23fd1beeb30062affb64db0dd44a
+--- sd2
+Disk: sd2	geometry: 391/255/63 [6291456 Sectors]
+Offset: 0	Signature: 0xAA55
+            Starting         Ending         LBA Info:
+ #: id      C   H   S -      C   H   S [       start:        size ]
+-------------------------------------------------------------------------------
+ 0: 00      0   0   0 -      0   0   0 [           0:           0 ] Unused
+ 1: 00      0   0   0 -      0   0   0 [           0:           0 ] Unused
+ 2: 00      0   0   0 -      0   0   0 [           0:           0 ] Unused
+*3: A6      0   1   2 -    391 159  24 [          64:     6291392 ] OpenBSD
+# /dev/rsd2c:
+type: SCSI
+disk: SCSI disk
+label: Block Device    
+duid: a0c330ce05d4c400
+flags:
+bytes/sector: 512
+sectors/track: 63
+tracks/cylinder: 255
+sectors/cylinder: 16065
+cylinders: 391
+total sectors: 6291456
+boundstart: 64
+boundend: 6291456
+
+16 partitions:
+#                size           offset  fstype [fsize bsize   cpg]
+  a:          6291392               64  4.2BSD   2048 16384 12960 
+  c:          6291456                0  unused                    
+--- sd3
+Disk: sd3	geometry: 130/255/63 [2097152 Sectors]
+Offset: 0	Signature: 0xAA55
+            Starting         Ending         LBA Info:
+ #: id      C   H   S -      C   H   S [       start:        size ]
+-------------------------------------------------------------------------------
+ 0: 00      0   0   0 -      0   0   0 [           0:           0 ] Unused
+ 1: 00      0   0   0 -      0   0   0 [           0:           0 ] Unused
+ 2: 00      0   0   0 -      0   0   0 [           0:           0 ] Unused
+*3: A6      0   1   2 -    130 138   8 [          64:     2097088 ] OpenBSD
+# /dev/rsd3c:
+type: SCSI
+disk: SCSI disk
+label: Block Device    
+duid: 89b44e914ff84ae3
+flags:
+bytes/sector: 512
+sectors/track: 63
+tracks/cylinder: 255
+sectors/cylinder: 16065
+cylinders: 130
+total sectors: 2097152
+boundstart: 64
+boundend: 2097152
+
+16 partitions:
+#                size           offset  fstype [fsize bsize   cpg]
+  a:          2097088               64  4.2BSD   2048 16384 12960 
+  c:          2097152                0  unused                    

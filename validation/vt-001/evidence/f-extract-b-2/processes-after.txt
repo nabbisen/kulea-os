@@ -1,0 +1,44 @@
+USER     COMMAND
+_dhcp    dhcpleased: engine (dhcpleased)
+_dhcp    dhcpleased: frontend (dhcpleased)
+_ntp     ntpd: dns engine (ntpd)
+_ntp     ntpd: ntp engine (ntpd)
+_pflogd  pflogd: [running] -s 160 -i pflog0 -f /var/log/pflog (pflogd)
+_slaacd  slaacd: engine (slaacd)
+_slaacd  slaacd: frontend (slaacd)
+_smtpd   smtpd: control (smtpd-control)
+_smtpd   smtpd: crypto (smtpd-ca)
+_smtpd   smtpd: dispatcher (smtpd-dispatcher)
+_smtpd   smtpd: lookup (smtpd-lka)
+_smtpd   smtpd: scheduler (smtpd-scheduler)
+_smtpq   smtpd: queue (smtpd-queue)
+_sndio   /usr/bin/sndiod
+_sndiop  sndiod: helper (sndiod)
+_syslogd /usr/sbin/syslogd
+_tcpdump tcpdump -n -s 256 -i vio0 -w /mnt/net.pcap
+_tcpdump tcpdump: [priv] (tcpdump)
+root     /sbin/dhcpleased
+root     /sbin/init
+root     /sbin/resolvd
+root     /sbin/slaacd
+root     /usr/libexec/getty std.9600 ttyC0
+root     /usr/libexec/getty std.9600 ttyC1
+root     /usr/libexec/getty std.9600 ttyC2
+root     /usr/libexec/getty std.9600 ttyC3
+root     /usr/libexec/getty std.9600 ttyC5
+root     /usr/sbin/cron
+root     /usr/sbin/ntpd
+root     /usr/sbin/smtpd
+root     ksh /mnt/in/backend.sh install sd2a 8.0/amd64 /mnt/in/response.conf /m
+root     mount_mfs -s 128m swap /vt001/tree
+root     mount_mfs -s 256m swap /vt001
+root     mount_mfs -s 512m swap /mnt
+root     pflogd: [priv] (pflogd)
+root     ps -axo user
+root     sh -c ktrace -i -t xX -f /mnt/ktrace.out ksh /mnt/in/backend.sh instal
+root     sh /root/rig/agent.sh
+root     sh /tmp/job.Kw2eiIjr/job.sh /tmp/job.Kw2eiIjr /dev/rsd4c
+root     sh /tmp/job.Kw2eiIjr/job.sh /tmp/job.Kw2eiIjr /dev/rsd4c
+root     sleep 1
+root     sort
+root     syslogd-parent: [priv] (syslogd-parent)

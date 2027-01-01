@@ -1,0 +1,29 @@
+--- softraid volumes when this system had started
+--- disklabel of sd1
+type: SCSI
+disk: SCSI disk
+label: Block Device    
+duid: fd5c2a32afd9d892
+flags:
+bytes/sector: 512
+sectors/track: 63
+tracks/cylinder: 255
+sectors/cylinder: 16065
+cylinders: 5221
+total sectors: 83886080 # total bytes: 40960.0M
+boundstart: 532544
+boundend: 83886047
+
+16 partitions:
+  a:         40700.0M           532544    RAID                    
+  c:         40960.0M                0  unused                    
+  i:           260.0M               64   MSDOS                    
+--- the metadata of softraid(4) on sd1a
+absent: there is no volume on sd1a
+--- the filesystem on sd1i
+mount_msdos: /dev/sd1i on /mnt/left: not an MSDOS filesystem
+not mounted: sd1i
+RIGFILE out 9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa job-status
+RIGFILE out e8126fadaa7bc51ca21bb5928313550eaf083f1ce3a03e77c0db12a3e99420e3 left.txt
+archive of the results written to /dev/rsd4c
+=== job end 0

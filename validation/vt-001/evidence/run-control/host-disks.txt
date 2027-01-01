@@ -1,0 +1,3 @@
+source: unchanged (whole disk, qemu-img compare)
+further: unchanged (whole disk, qemu-img compare)
+target: still blank (whole disk, qemu-img compare)

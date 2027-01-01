@@ -1,0 +1,17 @@
+Do you expect to run the X Window System
+What timezone are you in
+Encrypt the root disk with a (p)assphrase or (k)eydisk
+Use (W)hole disk MBR, whole disk (G)PT or (E)dit
+Use (W)hole disk MBR, whole disk (G)PT, (O)penBSD area or (E)dit
+URL to autopartitioning template for disklabel
+Which disk do you wish to initialize
+Location of sets
+Is the disk partition already mounted
+Which disk contains the install media
+Which sd2 partition has the install sets
+Pathname to the sets
+Set name(s)
+Set name(s)
+Checksum test for site80.tgz failed. Continue anyway
+Unverified sets: site80.tgz. Continue without verification
+Location of sets

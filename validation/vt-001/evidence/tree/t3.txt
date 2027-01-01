@@ -1,0 +1,235 @@
+--- the variables of the profile, and what they are under this kernel
+VNAME=8.0 VERSION=80 ARCH=amd64 OBSD=OpenBSD/amd64 8.0 PATH=/sbin:/bin:/usr/bin:/usr/sbin:/
+--- the directories that the script writes to
+drwxr-xr-x  11 root  wheel   512 Oct  7 05:24 /
+drwxr-xr-x   2 root  wheel  2048 Oct  7 05:24 /dev
+drwxr-xr-x   5 root  wheel   512 Oct  7 05:24 /etc
+drwxr-xr-x   2 root  wheel   512 Oct  7 05:24 /mnt
+drwxr-xr-x   2 root  wheel   512 Oct  7 05:24 /mnt2
+drwxrwxrwt   4 root  wheel   512 Dec 30 10:49 /tmp
+drwxr-xr-x   2 root  wheel   512 Dec 30 10:49 /tmp/ai
+drwxr-xr-x   2 root  wheel   512 Dec 30 10:49 /tmp/i
+drwxr-xr-x   6 root  wheel   512 Oct  7 05:24 /var
+drwxr-xr-x   2 root  wheel   512 Oct  7 05:24 /var/run
+drwxrwxrwt   2 root  wheel   512 Oct  7 05:24 /var/tmp
+--- names of the files of /etc
+total 174
+drwxr-xr-x  2 root  wheel     1024 Oct  7 05:24 firmware
+lrwxr-xr-x  1 root  wheel       19 Oct  7 05:24 fstab -> /tmp/i/fstab.shadow
+-rw-r--r--  1 root  wheel      261 Oct  7 05:24 group
+lrwxr-xr-x  1 root  wheel       12 Oct  7 05:24 hosts -> /tmp/i/hosts
+-rw-r--r--  1 root  wheel      665 Oct  7 05:24 passwd
+-rw-r--r--  1 root  wheel       41 Oct  7 05:24 protocols
+-rw-r--r--  1 root  wheel    40960 Oct  7 05:24 pwd.db
+-rw-r--r--  1 root  wheel      110 Oct  7 05:24 services
+drwxr-xr-x  2 root  wheel      512 Oct  7 05:24 signify
+-rw-r-----  1 root  _shadow  40960 Oct  7 05:24 spwd.db
+drwxr-xr-x  2 root  wheel      512 Oct  7 05:24 ssl
+--- the device nodes
+total 18
+-rw-r--r--  1 root  wheel        9141 Oct  7 05:24 MAKEDEV
+crw-------  1 root  wheel     79,   0 Oct  7 05:24 bio
+crw-------  1 root  wheel     23,   0 Oct  7 05:24 bpf
+crw-------  1 root  wheel     23,   0 Oct  7 05:24 bpf0
+brw-r-----  1 root  operator   6,   0 Oct  7 05:24 cd0a
+brw-r-----  1 root  operator   6,   2 Oct  7 05:24 cd0c
+crw-------  1 root  wheel      0,   0 Oct  7 05:24 console
+crw-rw----  1 root  dialer     8, 128 Oct  7 05:24 cua00
+crw-rw----  1 root  dialer     8, 129 Oct  7 05:24 cua01
+crw-r-----  1 root  operator  90,   0 Oct  7 05:24 diskmap
+crw-------  1 root  wheel     84,   0 Oct  7 05:24 efi
+crw-rw----  1 root  operator  14,   3 Oct  7 05:24 enrst0
+crw-rw----  1 root  operator  14,   2 Oct  7 05:24 erst0
+brw-r-----  1 root  operator   2,   0 Oct  7 05:24 fd0a
+brw-r-----  1 root  operator   2,   1 Oct  7 05:24 fd0b
+brw-r-----  1 root  operator   2,   2 Oct  7 05:24 fd0c
+brw-r-----  1 root  operator   2,   8 Oct  7 05:24 fd0i
+crw-------  1 root  wheel      7,   0 Oct  7 05:24 klog
+crw-r-----  1 root  kmem       2,   1 Oct  7 05:24 kmem
+crw-r-----  1 root  kmem      50,   0 Oct  7 05:24 ksyms
+crw-r-----  1 root  kmem       2,   0 Oct  7 05:24 mem
+crw-rw----  1 root  operator  14,   1 Oct  7 05:24 nrst0
+crw-rw-rw-  1 root  wheel      2,   2 Oct  7 05:24 null
+lrwxr-xr-x  1 root  wheel           7 Oct  7 05:24 random -> urandom
+crw-r-----  1 root  operator  15,   0 Oct  7 05:24 rcd0a
+crw-r-----  1 root  operator  15,   2 Oct  7 05:24 rcd0c
+brw-r-----  1 root  operator  17,   0 Oct  7 05:24 rd0a
+brw-r-----  1 root  operator  17,   2 Oct  7 05:24 rd0c
+crw-r-----  1 root  operator   9,   0 Oct  7 05:24 rfd0a
+crw-r-----  1 root  operator   9,   1 Oct  7 05:24 rfd0b
+crw-r-----  1 root  operator   9,   2 Oct  7 05:24 rfd0c
+crw-r-----  1 root  operator   9,   8 Oct  7 05:24 rfd0i
+crw-r-----  1 root  operator  47,   0 Oct  7 05:24 rrd0a
+crw-r-----  1 root  operator  47,   2 Oct  7 05:24 rrd0c
+crw-r-----  1 root  operator  13,   0 Oct  7 05:24 rsd0a
+crw-r-----  1 root  operator  13,   1 Oct  7 05:24 rsd0b
+crw-r-----  1 root  operator  13,   2 Oct  7 05:24 rsd0c
+crw-r-----  1 root  operator  13,   3 Oct  7 05:24 rsd0d
+crw-r-----  1 root  operator  13,   4 Oct  7 05:24 rsd0e
+crw-r-----  1 root  operator  13,   5 Oct  7 05:24 rsd0f
+crw-r-----  1 root  operator  13,   6 Oct  7 05:24 rsd0g
+crw-r-----  1 root  operator  13,   7 Oct  7 05:24 rsd0h
+crw-r-----  1 root  operator  13,   8 Oct  7 05:24 rsd0i
+crw-r-----  1 root  operator  13,   9 Oct  7 05:24 rsd0j
+crw-r-----  1 root  operator  13,  10 Oct  7 05:24 rsd0k
+crw-r-----  1 root  operator  13,  11 Oct  7 05:24 rsd0l
+crw-r-----  1 root  operator  13,  12 Oct  7 05:24 rsd0m
+crw-r-----  1 root  operator  13,  13 Oct  7 05:24 rsd0n
+crw-r-----  1 root  operator  13,  14 Oct  7 05:24 rsd0o
+crw-r-----  1 root  operator  13,  15 Oct  7 05:24 rsd0p
+crw-rw----  1 root  operator  14,   0 Oct  7 05:24 rst0
+crw-r-----  1 root  operator   3,   0 Oct  7 05:24 rwd0a
+crw-r-----  1 root  operator   3,   1 Oct  7 05:24 rwd0b
+crw-r-----  1 root  operator   3,   2 Oct  7 05:24 rwd0c
+crw-r-----  1 root  operator   3,   3 Oct  7 05:24 rwd0d
+crw-r-----  1 root  operator   3,   4 Oct  7 05:24 rwd0e
+crw-r-----  1 root  operator   3,   5 Oct  7 05:24 rwd0f
+crw-r-----  1 root  operator   3,   6 Oct  7 05:24 rwd0g
+crw-r-----  1 root  operator   3,   7 Oct  7 05:24 rwd0h
+crw-r-----  1 root  operator   3,   8 Oct  7 05:24 rwd0i
+crw-r-----  1 root  operator   3,   9 Oct  7 05:24 rwd0j
+crw-r-----  1 root  operator   3,  10 Oct  7 05:24 rwd0k
+crw-r-----  1 root  operator   3,  11 Oct  7 05:24 rwd0l
+crw-r-----  1 root  operator   3,  12 Oct  7 05:24 rwd0m
+crw-r-----  1 root  operator   3,  13 Oct  7 05:24 rwd0n
+crw-r-----  1 root  operator   3,  14 Oct  7 05:24 rwd0o
+crw-r-----  1 root  operator   3,  15 Oct  7 05:24 rwd0p
+brw-r-----  1 root  operator   4,   0 Oct  7 05:24 sd0a
+brw-r-----  1 root  operator   4,   1 Oct  7 05:24 sd0b
+brw-r-----  1 root  operator   4,   2 Oct  7 05:24 sd0c
+brw-r-----  1 root  operator   4,   3 Oct  7 05:24 sd0d
+brw-r-----  1 root  operator   4,   4 Oct  7 05:24 sd0e
+brw-r-----  1 root  operator   4,   5 Oct  7 05:24 sd0f
+brw-r-----  1 root  operator   4,   6 Oct  7 05:24 sd0g
+brw-r-----  1 root  operator   4,   7 Oct  7 05:24 sd0h
+brw-r-----  1 root  operator   4,   8 Oct  7 05:24 sd0i
+brw-r-----  1 root  operator   4,   9 Oct  7 05:24 sd0j
+brw-r-----  1 root  operator   4,  10 Oct  7 05:24 sd0k
+brw-r-----  1 root  operator   4,  11 Oct  7 05:24 sd0l
+brw-r-----  1 root  operator   4,  12 Oct  7 05:24 sd0m
+brw-r-----  1 root  operator   4,  13 Oct  7 05:24 sd0n
+brw-r-----  1 root  operator   4,  14 Oct  7 05:24 sd0o
+brw-r-----  1 root  operator   4,  15 Oct  7 05:24 sd0p
+crw-rw-rw-  1 root  wheel     22,   2 Oct  7 05:24 stderr
+crw-rw-rw-  1 root  wheel     22,   0 Oct  7 05:24 stdin
+crw-rw-rw-  1 root  wheel     22,   1 Oct  7 05:24 stdout
+crw-rw-rw-  1 root  wheel      1,   0 Oct  7 05:24 tty
+crw-rw----  1 root  dialer     8,   0 Oct  7 05:24 tty00
+crw-rw----  1 root  dialer     8,   1 Oct  7 05:24 tty01
+crw-------  1 root  wheel     12,   0 Oct  7 05:24 ttyC0
+crw-r--r--  1 root  wheel     45,   0 Oct  7 05:24 urandom
+brw-r-----  1 root  operator   0,   0 Oct  7 05:24 wd0a
+brw-r-----  1 root  operator   0,   1 Oct  7 05:24 wd0b
+brw-r-----  1 root  operator   0,   2 Oct  7 05:24 wd0c
+brw-r-----  1 root  operator   0,   3 Oct  7 05:24 wd0d
+brw-r-----  1 root  operator   0,   4 Oct  7 05:24 wd0e
+brw-r-----  1 root  operator   0,   5 Oct  7 05:24 wd0f
+brw-r-----  1 root  operator   0,   6 Oct  7 05:24 wd0g
+brw-r-----  1 root  operator   0,   7 Oct  7 05:24 wd0h
+brw-r-----  1 root  operator   0,   8 Oct  7 05:24 wd0i
+brw-r-----  1 root  operator   0,   9 Oct  7 05:24 wd0j
+brw-r-----  1 root  operator   0,  10 Oct  7 05:24 wd0k
+brw-r-----  1 root  operator   0,  11 Oct  7 05:24 wd0l
+brw-r-----  1 root  operator   0,  12 Oct  7 05:24 wd0m
+brw-r-----  1 root  operator   0,  13 Oct  7 05:24 wd0n
+brw-r-----  1 root  operator   0,  14 Oct  7 05:24 wd0o
+brw-r-----  1 root  operator   0,  15 Oct  7 05:24 wd0p
+crw-------  1 root  wheel     67,   0 Oct  7 05:24 wskbd0
+crw-------  1 root  wheel     67,   1 Oct  7 05:24 wskbd1
+crw-------  1 root  wheel     67,   2 Oct  7 05:24 wskbd2
+crw-------  1 root  wheel      2,   4 Oct  7 05:24 xf86
+crw-rw-rw-  1 root  wheel      2,  12 Oct  7 05:24 zero
+--- the console, as the script reads it
+speed 9600 baud; 32 rows; 113 columns;
+--- the disks that the script finds
+sd0:DUID,sd1:DUID,sd2:DUID,sd3:DUID,sd4:DUID
+--- softraid and the bio device
+status 0
+--- the network interfaces
+lo0: flags=2008049<UP,LOOPBACK,RUNNING,MULTICAST,LRO> mtu 32768
+	llprio 3
+	groups: lo
+	inet6 ::1 prefixlen 128
+	inet6 fe80::1%lo0 prefixlen 64 scopeid 0x3
+	inet 127.0.0.1 netmask 0xff000000
+vio0: flags=4a48843<UP,BROADCAST,RUNNING,SIMPLEX,MULTICAST,AUTOCONF6TEMP,AUTOCONF6,AUTOCONF4> mtu 1500
+	lladdr (of the guest)
+	llprio 3
+	groups: egress
+	media: Ethernet autoselect
+	status: active
+	inet6 fe80::5054:ff:fe12:3456%vio0 prefixlen 64 scopeid 0x1
+	inet 10.0.2.15 netmask 0xffffff00 broadcast 10.0.2.255
+	inet6 fec0::78fa:4099:f1b5:6fec prefixlen 64 autoconf pltime 14381 vltime 86381
+	inet6 fec0::4e69:b86f:7803:4ddf prefixlen 64 autoconf temporary pltime 14381 vltime 86381
+enc0: flags=0<>
+	llprio 3
+	groups: enc
+	status: active
+pflog0: flags=141<UP,RUNNING,PROMISC> mtu 33136
+	llprio 3
+	groups: pflog
+--- the list of mounted filesystems, as seen from inside
+/dev/sd0a on / type ffs (local)
+/dev/sd0l on /home type ffs (local, nodev, nosuid)
+/dev/sd0d on /tmp type ffs (local, nodev, nosuid)
+/dev/sd0f on /usr type ffs (local, nodev)
+/dev/sd0g on /usr/X11R6 type ffs (local, nodev)
+/dev/sd0h on /usr/local type ffs (local, nodev, wxallowed)
+/dev/sd0k on /usr/obj type ffs (local, nodev, nosuid)
+/dev/sd0j on /usr/src type ffs (local, nodev, nosuid)
+/dev/sd0e on /var type ffs (local, nodev, nosuid)
+mfs:75429 on /vt001 type mfs (asynchronous, local)
+mfs:83324 on /vt001/tree type mfs (asynchronous, local)
+--- the messages of the kernel: the lines that the script searches for
+OpenBSD 8.0 (GENERIC.MP)
+efi0 at bios0: UEFI 2.7
+com0 at acpi0 COM1 addr 0x3f8/0x8 irq 4: ns16550a, 16 byte fifo
+wsdisplay0 at efifb0 mux 1: console (std, vt100 emulation)
+wskbd0 at ukbd0: console keyboard, using wsdisplay0
+root on sd0a (7308ee2616c63b74.a) swap on sd0b dump on sd0b
+--- a device node made with MAKEDEV inside
+ls: /dev/sd1c: No such file or directory
+mknod: sd1a: Invalid argument
+mknod: rsd1a: Invalid argument
+mknod: sd1b: Invalid argument
+mknod: rsd1b: Invalid argument
+mknod: sd1c: Invalid argument
+mknod: rsd1c: Invalid argument
+mknod: sd1d: Invalid argument
+mknod: rsd1d: Invalid argument
+mknod: sd1e: Invalid argument
+mknod: rsd1e: Invalid argument
+mknod: sd1f: Invalid argument
+mknod: rsd1f: Invalid argument
+mknod: sd1g: Invalid argument
+mknod: rsd1g: Invalid argument
+mknod: sd1h: Invalid argument
+mknod: rsd1h: Invalid argument
+mknod: sd1i: Invalid argument
+mknod: rsd1i: Invalid argument
+mknod: sd1j: Invalid argument
+mknod: rsd1j: Invalid argument
+mknod: sd1k: Invalid argument
+mknod: rsd1k: Invalid argument
+mknod: sd1l: Invalid argument
+mknod: rsd1l: Invalid argument
+mknod: sd1m: Invalid argument
+mknod: rsd1m: Invalid argument
+mknod: sd1n: Invalid argument
+mknod: rsd1n: Invalid argument
+mknod: sd1o: Invalid argument
+mknod: rsd1o: Invalid argument
+mknod: sd1p: Invalid argument
+mknod: rsd1p: Invalid argument
+status 1
+ls: /dev/sd1c: No such file or directory
+--- the same call on the same directory from outside the changed root
+status 0
+brw-r-----  1 root  operator  4, 66 Dec 30 10:49 sd1c
+--- the call inside again, with the nodes there already
+brw-r-----  1 root  operator  4, 66 Dec 30 10:49 /dev/sd1c
+status 1
+ls: /dev/sd1c: No such file or directory
+--- the file transfer program with a file of the tree, as the script uses it
+vt001 probe

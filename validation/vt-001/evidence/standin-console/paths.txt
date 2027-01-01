@@ -1,0 +1,10 @@
+Paths of the environment guest, outside the changed root, that differ between
+the measurement before the run (27920 objects) and after it (27922 objects).
+
+changed /dev/ttyp0 (mode, gid)
+added   /tmp/rig-ack
+added   /tmp/run/user/0
+changed /var/log/authlog (size, sha256)
+changed /var/log/lastlog (sha256)
+changed /var/log/wtmp (size, sha256)
+changed /var/run/utmp (size, sha256)

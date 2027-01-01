@@ -1,0 +1,66 @@
+--- conditions
+2026-12-31T09:07:29Z
+OpenBSD rig.my.domain 8.0 GENERIC.MP#84
+controlling terminal of the job: ??      
+/etc/installurl: https://cdn.openbsd.org/pub/OpenBSD
+relinking of the kernel: ended (waited 10 s)
+=== part daemon, cipher encrypt, stand-in: standin
+securelevel: 1
+softraid0: CRYPTO volume attached as sd5
+assembled before the run:
+Volume      Status               Size Device  
+softraid0 0 Online        42676723200 sd5     CRYPTO
+          0 Online        42676723200 0:0.0   noencl <sd1a>
+--- measurement before
+=== measurement end
+lines 27929
+sha256 cf88a346d219e8467ee7a6fbc73466faabceb0b493a4466b561e31f7cfa41ec6
+--- install: env VT001_ANYWAY=1 ktrace -i -t xX -f /mnt/ktrace.out ksh /mnt/in/backend.sh install sd2a 8.0/amd64 /mnt/in/response.conf /mnt/in/template sd1 encrypt /mnt/res standin
+exit status 3
+standard output:
+backend: a softraid volume is assembled; the script is started all the same (row E-4)
+Signature Verified
+bsd.rd: OK
+backend: size of bsd.rd: 4897648
+backend: size of the kernel in it: 11005898
+backend: size of the RAM disk image: 3768320
+backend: the script is started
+backend: step questions
+backend: step partitioning
+backend: step filesystems
+backend: the script ended with status 1
+outcome: ended without the completion marker
+exit status of the script: 1
+completion marker: absent
+last step: filesystems
+target written: yes, in whole or in part
+read-back: not done
+disk released: yes
+backend: /vt001/tree is busy. Open files below it (fstat -f):
+USER     CMD          PID   FD MOUNT        INUM  MODE          R/W    SZ|DV
+root     grep       60917    4 /vt001/tree     8193  -rwxr-xr-x     rp  2370568
+/dev/sd0a on / type ffs (local)
+/dev/sd0l on /home type ffs (local, nodev, nosuid)
+/dev/sd0d on /tmp type ffs (local, nodev, nosuid)
+/dev/sd0f on /usr type ffs (local, nodev)
+/dev/sd0g on /usr/X11R6 type ffs (local, nodev)
+/dev/sd0h on /usr/local type ffs (local, nodev, wxallowed)
+/dev/sd0k on /usr/obj type ffs (local, nodev, nosuid)
+/dev/sd0j on /usr/src type ffs (local, nodev, nosuid)
+/dev/sd0e on /var type ffs (local, nodev, nosuid)
+mfs:32253 on /mnt type mfs (asynchronous, local, size=1048576 512-blocks)
+mfs:6664 on /vt001 type mfs (asynchronous, local, size=524288 512-blocks)
+mfs:81693 on /vt001/tree type mfs (local, size=262144 512-blocks)
+Device      512-blocks     Used    Avail Capacity  Priority
+/dev/sd0b      5508700        0  5508700     0%    0
+backend: /vt001/tree unmounted on the second try, 30 s later
+standard error:
+umount: /vt001/tree: Device busy
+--- measurement after
+=== measurement end
+lines 27929
+sha256 ec98be59e542964a2adc2f3eb6eef86602a7235b653bf0c508e3ccd0f02571af
+RIGFILE out 4355a46b19d348dc2f57c046f8ef63d4538ebb936000f3c9ee954a27460dd865 job-status
+RIGFILE out d123691ae9c109a2372343f1a7d652067e83fd811d8d0d4252931b0b23373d49 run.tgz
+archive of the results written to /dev/rsd4c
+=== job end 1

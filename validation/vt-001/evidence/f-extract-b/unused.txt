@@ -1,0 +1,6 @@
+Do you expect to run the X Window System
+What timezone are you in
+Use (W)hole disk MBR, whole disk (G)PT, (O)penBSD area or (E)dit
+Use (W)hole disk MBR, whole disk (G)PT, (O)penBSD area or (E)dit
+Which sd2 partition has the install sets
+Location of sets

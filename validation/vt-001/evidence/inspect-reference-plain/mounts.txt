@@ -1,0 +1,7 @@
+--- the disk that is read: sd1
+/dev/sd1a on /mnt type ffs (local, read-only)
+/dev/sd1h on /mnt/home type ffs (local, nodev, nosuid, read-only)
+/dev/sd1d on /mnt/tmp type ffs (local, nodev, nosuid, read-only)
+/dev/sd1f on /mnt/usr type ffs (local, nodev, nosuid, read-only)
+/dev/sd1g on /mnt/usr/local type ffs (local, nodev, nosuid, read-only)
+/dev/sd1e on /mnt/var type ffs (local, nodev, nosuid, read-only)

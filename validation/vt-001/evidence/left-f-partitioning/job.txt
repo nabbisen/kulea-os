@@ -1,0 +1,50 @@
+--- softraid volumes when this system had started
+--- disklabel of sd1
+type: SCSI
+disk: SCSI disk
+label: Block Device    
+duid: 8ae2aaf83ec0637c
+flags:
+bytes/sector: 512
+sectors/track: 63
+tracks/cylinder: 255
+sectors/cylinder: 16065
+cylinders: 5221
+total sectors: 83886080 # total bytes: 40960.0M
+boundstart: 532544
+boundend: 83886047
+
+16 partitions:
+  a:         40700.0M           532544    RAID                    
+  c:         40960.0M                0  unused                    
+  i:           260.0M               64   MSDOS                    
+--- the volume, attached with the test passphrase
+softraid0: CRYPTO volume attached as sd5
+status of bioctl: 0
+Volume      Status               Size Device  
+softraid0 0 Online        42676723200 sd5     CRYPTO
+          0 Online        42676723200 0:0.0   noencl <sd1a>
+--- disklabel of the volume sd5
+type: SCSI
+disk: SCSI disk
+label: SR CRYPTO
+duid: 0000000000000000
+flags:
+bytes/sector: 512
+sectors/track: 63
+tracks/cylinder: 255
+sectors/cylinder: 16065
+cylinders: 5188
+total sectors: 83352975 # total bytes: 40699.7M
+boundstart: 0
+boundend: 83352975
+
+16 partitions:
+  c:         40699.7M                0  unused                    
+--- the filesystem on sd1i
+mount_msdos: /dev/sd1i on /mnt/left: not an MSDOS filesystem
+not mounted: sd1i
+RIGFILE out 9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa job-status
+RIGFILE out 0028cf86c92f27e8498106b6a9c32544bf0c7d616d05cdbae43f845cce9a05ff left.txt
+archive of the results written to /dev/rsd4c
+=== job end 0

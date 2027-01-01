@@ -1,0 +1,6 @@
+RIGFILE out 41105adbb306ac72ddae47528f68f331cc9cc678033cba55be20a836c5223f54 diffs.txt
+RIGFILE out fa909b12b47c83b764ce13860900a89563226a43523524ce02421024a78b4e3d files.txt
+RIGFILE out 9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa job-status
+RIGFILE out b17b3a391fdb7054770dd5d288450c2e7c99b4c58c6e587c02dc760da27c7283 mounts.txt
+archive of the results written to /dev/rsd4c
+=== job end 0

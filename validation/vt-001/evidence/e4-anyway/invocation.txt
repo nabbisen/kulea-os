@@ -1,0 +1,41 @@
+--- install: env VT001_ANYWAY=1 ktrace -i -t xX -f /mnt/ktrace.out ksh /mnt/in/backend.sh install sd2a 8.0/amd64 /mnt/in/response.conf /mnt/in/template sd1 encrypt /mnt/res standin
+exit status 3
+standard output:
+backend: a softraid volume is assembled; the script is started all the same (row E-4)
+Signature Verified
+bsd.rd: OK
+backend: size of bsd.rd: 4897648
+backend: size of the kernel in it: 11005898
+backend: size of the RAM disk image: 3768320
+backend: the script is started
+backend: step questions
+backend: step partitioning
+backend: step filesystems
+backend: the script ended with status 1
+outcome: ended without the completion marker
+exit status of the script: 1
+completion marker: absent
+last step: filesystems
+target written: yes, in whole or in part
+read-back: not done
+disk released: yes
+backend: /vt001/tree is busy. Open files below it (fstat -f):
+USER     CMD          PID   FD MOUNT        INUM  MODE          R/W    SZ|DV
+root     grep       60917    4 /vt001/tree     8193  -rwxr-xr-x     rp  2370568
+/dev/sd0a on / type ffs (local)
+/dev/sd0l on /home type ffs (local, nodev, nosuid)
+/dev/sd0d on /tmp type ffs (local, nodev, nosuid)
+/dev/sd0f on /usr type ffs (local, nodev)
+/dev/sd0g on /usr/X11R6 type ffs (local, nodev)
+/dev/sd0h on /usr/local type ffs (local, nodev, wxallowed)
+/dev/sd0k on /usr/obj type ffs (local, nodev, nosuid)
+/dev/sd0j on /usr/src type ffs (local, nodev, nosuid)
+/dev/sd0e on /var type ffs (local, nodev, nosuid)
+mfs:32253 on /mnt type mfs (asynchronous, local, size=1048576 512-blocks)
+mfs:6664 on /vt001 type mfs (asynchronous, local, size=524288 512-blocks)
+mfs:81693 on /vt001/tree type mfs (local, size=262144 512-blocks)
+Device      512-blocks     Used    Avail Capacity  Priority
+/dev/sd0b      5508700        0  5508700     0%    0
+backend: /vt001/tree unmounted on the second try, 30 s later
+standard error:
+umount: /vt001/tree: Device busy

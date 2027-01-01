@@ -1,0 +1,80 @@
+--- softraid volumes when this system had started
+--- disklabel of sd1
+type: SCSI
+disk: SCSI disk
+label: Block Device    
+duid: 4a43a10064ad6ae8
+flags:
+bytes/sector: 512
+sectors/track: 63
+tracks/cylinder: 255
+sectors/cylinder: 16065
+cylinders: 5221
+total sectors: 83886080 # total bytes: 40960.0M
+boundstart: 532544
+boundend: 83886047
+
+16 partitions:
+  a:         40700.0M           532544    RAID                    
+  c:         40960.0M                0  unused                    
+  i:           260.0M               64   MSDOS                    
+--- the metadata of softraid(4) on sd1a
+present
+--- the volume, attached with the test passphrase
+softraid0: CRYPTO volume attached as sd5
+status of bioctl: 0
+Volume      Status               Size Device  
+softraid0 0 Online        42676723200 sd5     CRYPTO
+          0 Online        42676723200 0:0.0   noencl <sd1a>
+--- disklabel of the volume sd5
+type: SCSI
+disk: SCSI disk
+label: SR CRYPTO
+duid: cae6869723cd0804
+flags:
+bytes/sector: 512
+sectors/track: 63
+tracks/cylinder: 255
+sectors/cylinder: 16065
+cylinders: 5188
+total sectors: 83352975 # total bytes: 40699.7M
+boundstart: 532544
+boundend: 83352942
+
+16 partitions:
+  a:          1024.0M           532544  4.2BSD   2048 16384 12960 
+  b:          1024.0M          2629696    swap                    
+  c:         40699.7M                0  unused                    
+  d:          1024.0M          4726848  4.2BSD   2048 16384 12960 
+  e:          4096.0M          6824000  4.2BSD   2048 16384 12960 
+  f:          8192.0M         15212608  4.2BSD   2048 16384 12960 
+  g:         10240.0M         31989824  4.2BSD   2048 16384 12960 
+  h:         14839.6M         52961344  4.2BSD   2048 16384 12960 
+  i:           260.0M               64   MSDOS                    
+--- the filesystem on sd1i
+mount_msdos: /dev/sd1i on /mnt/left: not an MSDOS filesystem
+not mounted: sd1i
+--- the filesystem on sd5a
+objects: 8
+regular files: 3
+in its root directory: bsd bsd.mp bsd.rd home tmp usr var 
+--- the filesystem on sd5d
+objects: 1
+regular files: 0
+in its root directory: 
+--- the filesystem on sd5e
+objects: 1
+regular files: 0
+in its root directory: 
+--- the filesystem on sd5f
+objects: 4
+regular files: 1
+in its root directory: lib local 
+--- the filesystem on sd5g
+objects: 1
+regular files: 0
+in its root directory: 
+--- the filesystem on sd5h
+objects: 1
+regular files: 0
+in its root directory: 

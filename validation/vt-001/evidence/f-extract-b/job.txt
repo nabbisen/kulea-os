@@ -1,0 +1,51 @@
+--- conditions
+2026-12-31T07:04:35Z
+OpenBSD rig.my.domain 8.0 GENERIC.MP#84
+controlling terminal of the job: ??      
+/etc/installurl: https://cdn.openbsd.org/pub/OpenBSD
+relinking of the kernel: ended (waited 10 s)
+=== part daemon, cipher encrypt, stand-in: standin
+securelevel: 1
+--- measurement before
+=== measurement end
+lines 27927
+sha256 bba4c26546aa763b62fa69c2752f60024e86928973abb8ab4a5cb90f62eb458d
+--- install: env VT001_STOP_AT=extract-base80.tgz ktrace -i -t xX -f /mnt/ktrace.out ksh /mnt/in/backend.sh install sd2a 8.0/amd64 /mnt/in/response.conf /mnt/in/template sd1 encrypt /mnt/res standin
+exit status 4
+standard output:
+Signature Verified
+bsd.rd: OK
+backend: size of bsd.rd: 4897648
+backend: size of the kernel in it: 11005898
+backend: size of the RAM disk image: 3768320
+backend: the script is started
+backend: step questions
+backend: step volume
+backend: step partitioning
+backend: step filesystems
+backend: step sets
+backend: step verification
+backend: step extract-bsd
+backend: step extract-bsd.mp
+backend: step extract-bsd.rd
+backend: step extract-base80.tgz
+backend: the request to stop is sent at the step extract-base80.tgz
+backend: stopping the script on request
+backend: the script ended with status 143
+outcome: stopped on request
+exit status of the script: 143
+completion marker: absent
+last step: extract-base80.tgz
+target written: yes, in whole or in part
+read-back: not done
+disk released: yes
+standard error:
+Terminated 
+--- measurement after
+=== measurement end
+lines 27927
+sha256 59dff34be3fa4058766ea5f97f3c8e3a7141dd6c4ddfc75fb18555841f7d11fa
+RIGFILE out 4355a46b19d348dc2f57c046f8ef63d4538ebb936000f3c9ee954a27460dd865 job-status
+RIGFILE out 83d48c1b55b806e09fabf939ce3f68949453955201cd3808d2cfc07bc682c995 run.tgz
+archive of the results written to /dev/rsd4c
+=== job end 1

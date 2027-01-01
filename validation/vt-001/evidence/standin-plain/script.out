@@ -1,0 +1,79 @@
+Choose your keyboard layout ('?' or 'L' for list) [default] default
+System hostname? (short form, e.g. 'foo') [rig] vt001
+
+Available network interfaces are: vio0 vlan0.
+Network interface to configure? (name, lladdr, '?', or 'done') [vio0] done
+DNS domain name? (e.g. 'example.com') [my.domain] my.domain
+DNS nameservers? (IP address list or 'none') [none] none
+
+Password for root account? <provided>
+Public ssh key for root account? [none] none
+Start sshd(8) by default? [yes] no
+Do you want the X Window System to be started by xenodm(1)? [no] no
+Change the default console to com0? [no] no
+Setup a user? (enter a lower-case loginname, or 'no') [no] vt001user
+Full name for user vt001user? [vt001user] VT001 Test User
+Password for user vt001user? <provided>
+Public ssh key for user vt001user [none] none
+
+Available disks are: sd0 sd1 sd2 sd3 sd4.
+Which disk is the root disk? ('?' for details) [sd0] sd1
+Encrypt the root disk with a (p)assphrase or (k)eydisk? [no] no
+No valid MBR or GPT.
+Use (W)hole disk MBR, whole disk (G)PT or (E)dit? [gpt] gpt
+Setting OpenBSD GPT partition to whole sd1...done.
+URL to autopartitioning template for disklabel? [none] file:///tmp/vt001/template
+Fetching file:///tmp/vt001/template
+/dev/rsd1a: 1024.0MB in 2097152 sectors of 512 bytes
+6 cylinder groups of 202.50MB, 12960 blocks, 25920 inodes each
+/dev/rsd1h: 15099.9MB in 30924672 sectors of 512 bytes
+75 cylinder groups of 202.50MB, 12960 blocks, 25920 inodes each
+/dev/rsd1d: 1024.0MB in 2097152 sectors of 512 bytes
+6 cylinder groups of 202.50MB, 12960 blocks, 25920 inodes each
+/dev/rsd1f: 8192.0MB in 16777216 sectors of 512 bytes
+41 cylinder groups of 202.50MB, 12960 blocks, 25920 inodes each
+/dev/rsd1g: 10240.0MB in 20971520 sectors of 512 bytes
+51 cylinder groups of 202.50MB, 12960 blocks, 25920 inodes each
+/dev/rsd1e: 4096.0MB in 8388608 sectors of 512 bytes
+21 cylinder groups of 202.50MB, 12960 blocks, 25920 inodes each
+Available disks are: sd0 sd2 sd3 sd4.
+Which disk do you wish to initialize? (or 'done') [done] done
+/dev/sd1a (d1e395ac03d2ea3c.a) on /mnt type ffs (rw, asynchronous, local)
+/dev/sd1h (d1e395ac03d2ea3c.h) on /mnt/home type ffs (rw, asynchronous, local, nodev, nosuid)
+/dev/sd1d (d1e395ac03d2ea3c.d) on /mnt/tmp type ffs (rw, asynchronous, local, nodev, nosuid)
+/dev/sd1f (d1e395ac03d2ea3c.f) on /mnt/usr type ffs (rw, asynchronous, local, nodev)
+/dev/sd1g (d1e395ac03d2ea3c.g) on /mnt/usr/local type ffs (rw, asynchronous, local, nodev)
+/dev/sd1e (d1e395ac03d2ea3c.e) on /mnt/var type ffs (rw, asynchronous, local, nodev, nosuid)
+
+Let's install the sets!
+Location of sets? (disk http nfs or 'done') [http] disk
+Is the disk partition already mounted? [no] no
+Available disks are: sd0 sd1 sd2 sd3 sd4.
+Which disk contains the install media? (or 'done') [sd0] sd2
+Pathname to the sets? (or 'done') [8.0/amd64] 8.0/amd64
+
+Select sets by entering a set name, a file name pattern or 'all'. De-select
+sets by prepending a '-', e.g.: '-game*'. Selected sets are labelled '[X]'.
+    [X] bsd          [X] bsd.rd       [X] comp80.tgz   [X] game80.tgz   [X] xshare80.tgz [X] xserv80.tgz
+    [X] bsd.mp       [X] base80.tgz   [X] man80.tgz    [X] xbase80.tgz  [X] xfont80.tgz  [ ] site80.tgz
+Set name(s)? (or 'abort' or 'done') [done] +site80.tgz
+    [X] bsd          [X] bsd.rd       [X] comp80.tgz   [X] game80.tgz   [X] xshare80.tgz [X] xserv80.tgz
+    [X] bsd.mp       [X] base80.tgz   [X] man80.tgz    [X] xbase80.tgz  [X] xfont80.tgz  [X] site80.tgz
+Set name(s)? (or 'abort' or 'done') [done] done
+Signature Verified
+Checksum test for site80.tgz failed. Continue anyway? [no] yes
+Unverified sets: site80.tgz. Continue without verification? [no] yes
+Location of sets? (disk http nfs or 'done') [done] done
+
+What timezone are you in? ('?' for list) [Canada/Mountain] UTC
+Saving configuration files... done.
+Making all device nodes... done.
+Multiprocessor machine; using bsd.mp instead of bsd.
+fw_update: add none; update none
+Relinking to create unique kernel... done.
+
+CONGRATULATIONS! Your OpenBSD install has been successfully completed!
+
+When you login to your new system the first time, please read your mail
+using the 'mail' command.
+

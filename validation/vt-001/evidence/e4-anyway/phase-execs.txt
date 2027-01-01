@@ -1,0 +1,2 @@
+bioctl -d sd5
+fdisk -gy -b 532480 sd1

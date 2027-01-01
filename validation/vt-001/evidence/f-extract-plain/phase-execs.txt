@@ -1,0 +1,8 @@
+fdisk -gy -b 532480 sd1
+newfs -q -O2 e8ce819db0b5ad79.a
+newfs -q -O2 e8ce819db0b5ad79.d
+newfs -q -O2 e8ce819db0b5ad79.e
+newfs -q -O2 e8ce819db0b5ad79.f
+newfs -q -O2 e8ce819db0b5ad79.g
+newfs -q -O2 e8ce819db0b5ad79.h
+tar -zxphf - -C /mnt

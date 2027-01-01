@@ -1,0 +1,27 @@
+--- conditions
+2026-12-31T04:19:45Z
+OpenBSD rig.my.domain 8.0 GENERIC.MP#84
+controlling terminal of the job: ??      
+/etc/installurl: https://cdn.openbsd.org/pub/OpenBSD
+relinking of the kernel: ended (waited 10 s)
+=== part daemon, cipher plain, stand-in: standin
+securelevel: 1
+--- measurement before
+=== measurement end
+lines 27929
+sha256 4cbe726f80555ef7b644f9668d60d4d42fdfc138bccfa533c8f3c631a6770587
+--- install: ktrace -i -t xX -f /mnt/ktrace.out ksh /mnt/in/backend.sh install sd2a 8.0/amd64 /mnt/in/response.conf /mnt/in/template sd1 plain /mnt/res standin
+exit status 1
+standard output:
+standard error:
+signify: signature verification failed
+backend: bsd.rd does not verify
+--- measurement after
+=== measurement end
+lines 27930
+sha256 a3e1dc3dc70d2b2a4f4462c8ca6cfbbba66ef2053cf8f4e19cc6e862543962db
+grep: /mnt/o/report.txt: No such file or directory
+RIGFILE out 4355a46b19d348dc2f57c046f8ef63d4538ebb936000f3c9ee954a27460dd865 job-status
+RIGFILE out cc0e5574515af2a61e3efdd4fd9a9e4b53e242cc89f4ed31a3b43920a26da81e run.tgz
+archive of the results written to /dev/rsd4c
+=== job end 1

@@ -1,0 +1,87 @@
+--- conditions
+2026-12-31T22:25:19Z
+OpenBSD rig.my.domain 8.0 GENERIC.MP#84
+controlling terminal of the job: ??      
+/etc/installurl: https://cdn.openbsd.org/pub/OpenBSD
+relinking of the kernel: ended (waited 5 s)
+=== part daemon, cipher encrypt, stand-in: standin
+securelevel: 1
+--- measurement before
+=== measurement end
+lines 27927
+sha256 3566f884bf1d5f7e9567bbdc49d50a82273914c5983b4a58ff3614cc1eefff07
+--- install: ktrace -i -t xX -f /mnt/ktrace.out ksh /mnt/in/backend.sh install sd2a 8.0/amd64 /mnt/in/response.conf /mnt/in/template sd1 encrypt /mnt/res standin
+exit status 1
+standard output:
+Signature Verified
+bsd.rd: OK
+backend: size of bsd.rd: 4897648
+backend: size of the kernel in it: 11005898
+backend: size of the RAM disk image: 3768320
+backend: the script is started
+backend: step questions
+backend: step volume
+backend: step partitioning
+backend: step filesystems
+backend: step sets
+backend: step verification
+backend: step extract-bsd
+backend: step extract-bsd.mp
+backend: step extract-bsd.rd
+backend: step extract-base80.tgz
+backend: step extract-comp80.tgz
+backend: step extract-man80.tgz
+backend: step extract-game80.tgz
+backend: step extract-xbase80.tgz
+backend: step extract-xshare80.tgz
+backend: step extract-xfont80.tgz
+backend: step extract-xserv80.tgz
+backend: step extract-site80.tgz
+backend: step extract-BUILDINFO
+backend: step configuration
+backend: step devices
+backend: step bootloader
+backend: step relink
+backend: step sitescript
+backend: step end
+backend: the script ended with status 0
+outcome: completed
+exit status of the script: 0
+completion marker: present
+last step: end
+target written: yes, in whole or in part
+read-back: holds
+disk released: yes
+volume left assembled for the restart: sd5
+backend: /vt001/tree is busy. Open files below it (fstat -f):
+USER     CMD          PID   FD MOUNT        INUM  MODE          R/W    SZ|DV
+root     grep       22233    4 /vt001/tree     8193  -rwxr-xr-x     rp  2370568
+/dev/sd0a on / type ffs (local)
+/dev/sd0l on /home type ffs (local, nodev, nosuid)
+/dev/sd0d on /tmp type ffs (local, nodev, nosuid)
+/dev/sd0f on /usr type ffs (local, nodev)
+/dev/sd0g on /usr/X11R6 type ffs (local, nodev)
+/dev/sd0h on /usr/local type ffs (local, nodev, wxallowed)
+/dev/sd0k on /usr/obj type ffs (local, nodev, nosuid)
+/dev/sd0j on /usr/src type ffs (local, nodev, nosuid)
+/dev/sd0e on /var type ffs (local, nodev, nosuid)
+mfs:55054 on /mnt type mfs (asynchronous, local, size=1048576 512-blocks)
+mfs:71496 on /vt001 type mfs (asynchronous, local, size=524288 512-blocks)
+mfs:38993 on /vt001/tree type mfs (local, size=262144 512-blocks)
+Device      512-blocks     Used    Avail Capacity  Priority
+/dev/sd0b      5508700        0  5508700     0%    0
+Volume      Status               Size Device  
+softraid0 0 Online        42676723200 sd5     CRYPTO
+          0 Online        42676723200 0:0.0   noencl <sd1a>
+standard error:
+umount: /vt001/tree: Device busy
+umount: /vt001/tree: Device busy
+backend: /vt001/tree not unmounted
+--- measurement after
+=== measurement end
+lines 27928
+sha256 fd896137fefe73c9e5122fe0f3e3997ba30a4117f873669696de90fb8e5367bc
+RIGFILE out 9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa job-status
+RIGFILE out 4a402c34d347c12f6b425cb2ec35b91eeac4890f6baa32bda8e5b412beb0357b run.tgz
+archive of the results written to /dev/rsd4c
+=== job end 0

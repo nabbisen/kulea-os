@@ -1,0 +1,14 @@
+overwritten and removed: tmp/vt001/response (1416 bytes)
+overwritten and removed: tmp/ai/ai.conf (348 bytes)
+overwritten and removed: tmp/ai/ai.conf.tmp (345 bytes)
+overwritten and removed: tmp/vt001/template (68 bytes)
+overwritten and removed: tmp/i/disklabel.auto (68 bytes)
+processes with files open on the mounted filesystems of sd1:
+mounted: sd1e on /mnt/var of the changed root: umount
+mounted: sd1g on /mnt/usr/local of the changed root: umount
+mounted: sd1f on /mnt/usr of the changed root: umount
+mounted: sd1d on /mnt/tmp of the changed root: umount
+mounted: sd1h on /mnt/home of the changed root: umount
+mounted: sd1a on /mnt of the changed root: umount
+released
+mounted by the script: /mnt2 of the changed root: umount

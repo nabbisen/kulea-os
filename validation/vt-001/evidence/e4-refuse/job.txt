@@ -1,0 +1,30 @@
+--- conditions
+2026-12-31T09:05:26Z
+OpenBSD rig.my.domain 8.0 GENERIC.MP#84
+controlling terminal of the job: ??      
+/etc/installurl: https://cdn.openbsd.org/pub/OpenBSD
+relinking of the kernel: ended (waited 15 s)
+=== part daemon, cipher encrypt, stand-in: standin
+securelevel: 1
+softraid0: CRYPTO volume attached as sd5
+assembled before the run:
+Volume      Status               Size Device  
+softraid0 0 Online        42676723200 sd5     CRYPTO
+          0 Online        42676723200 0:0.0   noencl <sd1a>
+--- measurement before
+=== measurement end
+lines 27929
+sha256 42c5a52bad73255dfae99be72b15d4d60b54c9ab49474dc959a96b62eb6827eb
+--- install: ktrace -i -t xX -f /mnt/ktrace.out ksh /mnt/in/backend.sh install sd2a 8.0/amd64 /mnt/in/response.conf /mnt/in/template sd1 encrypt /mnt/res standin
+exit status 2
+standard output:
+backend: refused: a softraid volume is assembled: the script would not ask for the encryption
+standard error:
+--- measurement after
+=== measurement end
+lines 27929
+sha256 42c5a52bad73255dfae99be72b15d4d60b54c9ab49474dc959a96b62eb6827eb
+RIGFILE out 4355a46b19d348dc2f57c046f8ef63d4538ebb936000f3c9ee954a27460dd865 job-status
+RIGFILE out ce714611d6253f210dee07ea411e4c3b5d1d344bf10ac0e6e888e0581f250f29 run.tgz
+archive of the results written to /dev/rsd4c
+=== job end 1

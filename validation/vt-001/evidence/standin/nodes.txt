@@ -1,0 +1,39 @@
+request: in /dev
+arguments: -m 640 sd1a b 4 64 -m 640 rsd1a c 13 64 -m 640 sd1b b 4 65 -m 640 rsd1b c 13 65 -m 640 sd1c b 4 66 -m 640 rsd1c c 13 66 -m 640 sd1d b 4 67 -m 640 rsd1d c 13 67 -m 640 sd1e b 4 68 -m 640 rsd1e c 13 68 -m 640 sd1f b 4 69 -m 640 rsd1f c 13 69 -m 640 sd1g b 4 70 -m 640 rsd1g c 13 70 -m 640 sd1h b 4 71 -m 640 rsd1h c 13 71 -m 640 sd1i b 4 72 -m 640 rsd1i c 13 72 -m 640 sd1j b 4 73 -m 640 rsd1j c 13 73 -m 640 sd1k b 4 74 -m 640 rsd1k c 13 74 -m 640 sd1l b 4 75 -m 640 rsd1l c 13 75 -m 640 sd1m b 4 76 -m 640 rsd1m c 13 76 -m 640 sd1n b 4 77 -m 640 rsd1n c 13 77 -m 640 sd1o b 4 78 -m 640 rsd1o c 13 78 -m 640 sd1p b 4 79 -m 640 rsd1p c 13 79
+verdict: accepted
+nodes asked for: 32
+status: 0
+output:
+request: in /dev
+arguments: -m 640 sd1a b 4 64 -m 640 rsd1a c 13 64 -m 640 sd1b b 4 65 -m 640 rsd1b c 13 65 -m 640 sd1c b 4 66 -m 640 rsd1c c 13 66 -m 640 sd1d b 4 67 -m 640 rsd1d c 13 67 -m 640 sd1e b 4 68 -m 640 rsd1e c 13 68 -m 640 sd1f b 4 69 -m 640 rsd1f c 13 69 -m 640 sd1g b 4 70 -m 640 rsd1g c 13 70 -m 640 sd1h b 4 71 -m 640 rsd1h c 13 71 -m 640 sd1i b 4 72 -m 640 rsd1i c 13 72 -m 640 sd1j b 4 73 -m 640 rsd1j c 13 73 -m 640 sd1k b 4 74 -m 640 rsd1k c 13 74 -m 640 sd1l b 4 75 -m 640 rsd1l c 13 75 -m 640 sd1m b 4 76 -m 640 rsd1m c 13 76 -m 640 sd1n b 4 77 -m 640 rsd1n c 13 77 -m 640 sd1o b 4 78 -m 640 rsd1o c 13 78 -m 640 sd1p b 4 79 -m 640 rsd1p c 13 79
+verdict: accepted
+nodes asked for: 32
+status: 0
+output:
+request: in /tmp
+arguments: -m 600 vt001-outside c 2 2
+verdict: refused: the working directory is not /dev or /mnt/dev of the tree
+nodes asked for: 1
+status: 1
+output:
+  mknod refused by the prototype: the working directory is not /dev or /mnt/dev of the tree: mknod -m 600 vt001-outside c 2 2 in /tmp
+request: in /dev
+arguments: -m 600 /tmp/vt001-absolute c 2 2
+verdict: refused: the argument '/tmp/vt001-absolute' is absolute or holds '..'
+nodes asked for: 1
+status: 1
+output:
+  mknod refused by the prototype: the argument '/tmp/vt001-absolute' is absolute or holds '..': mknod -m 600 /tmp/vt001-absolute c 2 2 in /dev
+request: in /dev
+arguments: -m 600 ../tmp/vt001-up c 2 2
+verdict: refused: the argument '../tmp/vt001-up' is absolute or holds '..'
+nodes asked for: 1
+status: 1
+output:
+  mknod refused by the prototype: the argument '../tmp/vt001-up' is absolute or holds '..': mknod -m 600 ../tmp/vt001-up c 2 2 in /dev
+request: in /mnt/dev
+arguments: -m 600 vt001-mnt c 2 2
+verdict: accepted
+nodes asked for: 1
+status: 0
+output:

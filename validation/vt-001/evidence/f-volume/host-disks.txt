@@ -1,0 +1,4 @@
+source: unchanged (whole disk, qemu-img compare)
+further: unchanged (whole disk, qemu-img compare)
+target: written (whole disk, qemu-img compare)
+firmware variables of the environment guest, path of a boot entry of OpenBSD: 1 before, 1 after

@@ -1,0 +1,7 @@
+fdisk -gy -b 532480 sd1
+newfs -q -O2 3c918b22d43c9cf4.a
+newfs -q -O2 3c918b22d43c9cf4.d
+newfs -q -O2 3c918b22d43c9cf4.e
+newfs -q -O2 3c918b22d43c9cf4.f
+newfs -q -O2 3c918b22d43c9cf4.g
+newfs -q -O2 3c918b22d43c9cf4.h

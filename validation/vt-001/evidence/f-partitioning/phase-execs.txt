@@ -1,0 +1,4 @@
+bioctl -Cforce -cC -lsd1a -s softraid0
+bioctl -d sd5
+disklabel -w -A -T- sd1
+fdisk -gy -b 532480 sd1

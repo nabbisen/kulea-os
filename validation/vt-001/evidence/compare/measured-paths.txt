@@ -1,0 +1,18 @@
+Paths that are not in all of the measurements named here, with the type of
+each and the measurements that hold it.
+
+ref-plain: 27894 objects
+ref-encrypt: 27896 objects
+standin-plain-3: 27894 objects
+standin-encrypt-2: 27894 objects
+paths in all of them: 27892
+
+/var/spool/smtpd/purge/3999924075  d  ref-encrypt
+/var/spool/smtpd/purge/893512619  d  ref-encrypt
+/var/spool/smtpd/queue/14  d  standin-plain-3
+/var/spool/smtpd/queue/1f  d  ref-plain
+/var/spool/smtpd/queue/52  d  ref-encrypt
+/var/spool/smtpd/queue/9f  d  standin-plain-3
+/var/spool/smtpd/queue/aa  d  ref-plain ref-encrypt
+/var/spool/smtpd/queue/ce  d  standin-encrypt-2
+/var/spool/smtpd/queue/d1  d  standin-encrypt-2

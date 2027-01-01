@@ -1,0 +1,26 @@
+--- the call of row T-3 inside the changed root, with the stand-in
+ls: /dev/sd1c: No such file or directory
+status 0
+crw-r-----  1 root  operator  13, 66 Dec 30 12:39 /dev/rsd1c
+brw-r-----  1 root  operator   4, 64 Dec 30 12:39 /dev/sd1a
+brw-r-----  1 root  operator   4, 66 Dec 30 12:39 /dev/sd1c
+--- the same call again, with the nodes there already
+status 0
+crw-r-----  1 root  operator  13, 66 Dec 30 12:39 /dev/rsd1c
+brw-r-----  1 root  operator   4, 64 Dec 30 12:39 /dev/sd1a
+brw-r-----  1 root  operator   4, 66 Dec 30 12:39 /dev/sd1c
+--- a request from a directory outside the two
+mknod refused by the prototype: the working directory is not /dev or /mnt/dev of the tree: mknod -m 600 vt001-outside c 2 2 in /tmp
+status 1
+ls: /tmp/vt001-outside: No such file or directory
+--- a request with an absolute name
+mknod refused by the prototype: the argument '/tmp/vt001-absolute' is absolute or holds '..': mknod -m 600 /tmp/vt001-absolute c 2 2 in /dev
+status 1
+ls: /tmp/vt001-absolute: No such file or directory
+--- a request with a name that holds ..
+mknod refused by the prototype: the argument '../tmp/vt001-up' is absolute or holds '..': mknod -m 600 ../tmp/vt001-up c 2 2 in /dev
+status 1
+ls: /tmp/vt001-up: No such file or directory
+--- a request from /mnt/dev of the tree
+status 0
+crw-------  1 root  wheel  2, 2 Dec 30 12:39 vt001-mnt

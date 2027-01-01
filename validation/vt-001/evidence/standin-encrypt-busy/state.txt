@@ -1,0 +1,743 @@
+--- before the start of the script
+host name: rig.my.domain
+mounted:
+/dev/sd0a on / type ffs (local)
+/dev/sd0l on /home type ffs (local, nodev, nosuid)
+/dev/sd0d on /tmp type ffs (local, nodev, nosuid)
+/dev/sd0f on /usr type ffs (local, nodev)
+/dev/sd0g on /usr/X11R6 type ffs (local, nodev)
+/dev/sd0h on /usr/local type ffs (local, nodev, wxallowed)
+/dev/sd0k on /usr/obj type ffs (local, nodev, nosuid)
+/dev/sd0j on /usr/src type ffs (local, nodev, nosuid)
+/dev/sd0e on /var type ffs (local, nodev, nosuid)
+mfs:66507 on /mnt type mfs (asynchronous, local, size=1048576 512-blocks)
+mfs:79410 on /vt001 type mfs (asynchronous, local, size=524288 512-blocks)
+mfs:95208 on /vt001/tree type mfs (asynchronous, local, size=262144 512-blocks)
+swap:
+Device      512-blocks     Used    Avail Capacity  Priority
+/dev/sd0b      5508700        0  5508700     0%    0
+softraid volumes (volume chunk):
+vnd devices in use:
+--- at the step questions
+host name: vt001.my.domain
+mounted:
+/dev/sd0a on / type ffs (local)
+/dev/sd0l on /home type ffs (local, nodev, nosuid)
+/dev/sd0d on /tmp type ffs (local, nodev, nosuid)
+/dev/sd0f on /usr type ffs (local, nodev)
+/dev/sd0g on /usr/X11R6 type ffs (local, nodev)
+/dev/sd0h on /usr/local type ffs (local, nodev, wxallowed)
+/dev/sd0k on /usr/obj type ffs (local, nodev, nosuid)
+/dev/sd0j on /usr/src type ffs (local, nodev, nosuid)
+/dev/sd0e on /var type ffs (local, nodev, nosuid)
+mfs:66507 on /mnt type mfs (asynchronous, local, size=1048576 512-blocks)
+mfs:79410 on /vt001 type mfs (asynchronous, local, size=524288 512-blocks)
+mfs:95208 on /vt001/tree type mfs (asynchronous, local, size=262144 512-blocks)
+swap:
+Device      512-blocks     Used    Avail Capacity  Priority
+/dev/sd0b      5508700        0  5508700     0%    0
+softraid volumes (volume chunk):
+vnd devices in use:
+--- at the step volume
+host name: vt001.my.domain
+mounted:
+/dev/sd0a on / type ffs (local)
+/dev/sd0l on /home type ffs (local, nodev, nosuid)
+/dev/sd0d on /tmp type ffs (local, nodev, nosuid)
+/dev/sd0f on /usr type ffs (local, nodev)
+/dev/sd0g on /usr/X11R6 type ffs (local, nodev)
+/dev/sd0h on /usr/local type ffs (local, nodev, wxallowed)
+/dev/sd0k on /usr/obj type ffs (local, nodev, nosuid)
+/dev/sd0j on /usr/src type ffs (local, nodev, nosuid)
+/dev/sd0e on /var type ffs (local, nodev, nosuid)
+mfs:66507 on /mnt type mfs (asynchronous, local, size=1048576 512-blocks)
+mfs:79410 on /vt001 type mfs (asynchronous, local, size=524288 512-blocks)
+mfs:95208 on /vt001/tree type mfs (asynchronous, local, size=262144 512-blocks)
+swap:
+Device      512-blocks     Used    Avail Capacity  Priority
+/dev/sd0b      5508700        0  5508700     0%    0
+softraid volumes (volume chunk):
+vnd devices in use:
+--- at the step partitioning
+host name: vt001.my.domain
+mounted:
+/dev/sd0a on / type ffs (local)
+/dev/sd0l on /home type ffs (local, nodev, nosuid)
+/dev/sd0d on /tmp type ffs (local, nodev, nosuid)
+/dev/sd0f on /usr type ffs (local, nodev)
+/dev/sd0g on /usr/X11R6 type ffs (local, nodev)
+/dev/sd0h on /usr/local type ffs (local, nodev, wxallowed)
+/dev/sd0k on /usr/obj type ffs (local, nodev, nosuid)
+/dev/sd0j on /usr/src type ffs (local, nodev, nosuid)
+/dev/sd0e on /var type ffs (local, nodev, nosuid)
+mfs:66507 on /mnt type mfs (asynchronous, local, size=1048576 512-blocks)
+mfs:79410 on /vt001 type mfs (asynchronous, local, size=524288 512-blocks)
+mfs:95208 on /vt001/tree type mfs (asynchronous, local, size=262144 512-blocks)
+swap:
+Device      512-blocks     Used    Avail Capacity  Priority
+/dev/sd0b      5508700        0  5508700     0%    0
+softraid volumes (volume chunk):
+sd5 sd1a
+vnd devices in use:
+--- at the step filesystems
+host name: vt001.my.domain
+mounted:
+/dev/sd0a on / type ffs (local)
+/dev/sd0l on /home type ffs (local, nodev, nosuid)
+/dev/sd0d on /tmp type ffs (local, nodev, nosuid)
+/dev/sd0f on /usr type ffs (local, nodev)
+/dev/sd0g on /usr/X11R6 type ffs (local, nodev)
+/dev/sd0h on /usr/local type ffs (local, nodev, wxallowed)
+/dev/sd0k on /usr/obj type ffs (local, nodev, nosuid)
+/dev/sd0j on /usr/src type ffs (local, nodev, nosuid)
+/dev/sd0e on /var type ffs (local, nodev, nosuid)
+mfs:66507 on /mnt type mfs (asynchronous, local, size=1048576 512-blocks)
+mfs:79410 on /vt001 type mfs (asynchronous, local, size=524288 512-blocks)
+mfs:95208 on /vt001/tree type mfs (asynchronous, local, size=262144 512-blocks)
+swap:
+Device      512-blocks     Used    Avail Capacity  Priority
+/dev/sd0b      5508700        0  5508700     0%    0
+softraid volumes (volume chunk):
+sd5 sd1a
+vnd devices in use:
+--- at the step sets
+host name: vt001.my.domain
+mounted:
+/dev/sd0a on / type ffs (local)
+/dev/sd0l on /home type ffs (local, nodev, nosuid)
+/dev/sd0d on /tmp type ffs (local, nodev, nosuid)
+/dev/sd0f on /usr type ffs (local, nodev)
+/dev/sd0g on /usr/X11R6 type ffs (local, nodev)
+/dev/sd0h on /usr/local type ffs (local, nodev, wxallowed)
+/dev/sd0k on /usr/obj type ffs (local, nodev, nosuid)
+/dev/sd0j on /usr/src type ffs (local, nodev, nosuid)
+/dev/sd0e on /var type ffs (local, nodev, nosuid)
+mfs:66507 on /mnt type mfs (asynchronous, local, size=1048576 512-blocks)
+mfs:79410 on /vt001 type mfs (asynchronous, local, size=524288 512-blocks)
+mfs:95208 on /vt001/tree type mfs (asynchronous, local, size=262144 512-blocks)
+/dev/sd5a on /mnt type ffs (asynchronous, local)
+/dev/sd5h on /mnt/home type ffs (asynchronous, local, nodev, nosuid)
+/dev/sd5d on /mnt/tmp type ffs (asynchronous, local, nodev, nosuid)
+/dev/sd5f on /mnt/usr type ffs (asynchronous, local, nodev)
+/dev/sd5g on /mnt/usr/local type ffs (asynchronous, local, nodev)
+/dev/sd5e on /mnt/var type ffs (asynchronous, local, nodev, nosuid)
+swap:
+Device      512-blocks     Used    Avail Capacity  Priority
+/dev/sd0b      5508700        0  5508700     0%    0
+softraid volumes (volume chunk):
+sd5 sd1a
+vnd devices in use:
+--- at the step verification
+host name: vt001.my.domain
+mounted:
+/dev/sd0a on / type ffs (local)
+/dev/sd0l on /home type ffs (local, nodev, nosuid)
+/dev/sd0d on /tmp type ffs (local, nodev, nosuid)
+/dev/sd0f on /usr type ffs (local, nodev)
+/dev/sd0g on /usr/X11R6 type ffs (local, nodev)
+/dev/sd0h on /usr/local type ffs (local, nodev, wxallowed)
+/dev/sd0k on /usr/obj type ffs (local, nodev, nosuid)
+/dev/sd0j on /usr/src type ffs (local, nodev, nosuid)
+/dev/sd0e on /var type ffs (local, nodev, nosuid)
+mfs:66507 on /mnt type mfs (asynchronous, local, size=1048576 512-blocks)
+mfs:79410 on /vt001 type mfs (asynchronous, local, size=524288 512-blocks)
+mfs:95208 on /vt001/tree type mfs (asynchronous, local, size=262144 512-blocks)
+/dev/sd5a on /mnt type ffs (asynchronous, local)
+/dev/sd5h on /mnt/home type ffs (asynchronous, local, nodev, nosuid)
+/dev/sd5d on /mnt/tmp type ffs (asynchronous, local, nodev, nosuid)
+/dev/sd5f on /mnt/usr type ffs (asynchronous, local, nodev)
+/dev/sd5g on /mnt/usr/local type ffs (asynchronous, local, nodev)
+/dev/sd5e on /mnt/var type ffs (asynchronous, local, nodev, nosuid)
+/dev/sd2a on /mnt2 type ffs (local, read-only)
+swap:
+Device      512-blocks     Used    Avail Capacity  Priority
+/dev/sd0b      5508700        0  5508700     0%    0
+softraid volumes (volume chunk):
+sd5 sd1a
+vnd devices in use:
+--- at the step extract-bsd
+host name: vt001.my.domain
+mounted:
+/dev/sd0a on / type ffs (local)
+/dev/sd0l on /home type ffs (local, nodev, nosuid)
+/dev/sd0d on /tmp type ffs (local, nodev, nosuid)
+/dev/sd0f on /usr type ffs (local, nodev)
+/dev/sd0g on /usr/X11R6 type ffs (local, nodev)
+/dev/sd0h on /usr/local type ffs (local, nodev, wxallowed)
+/dev/sd0k on /usr/obj type ffs (local, nodev, nosuid)
+/dev/sd0j on /usr/src type ffs (local, nodev, nosuid)
+/dev/sd0e on /var type ffs (local, nodev, nosuid)
+mfs:66507 on /mnt type mfs (asynchronous, local, size=1048576 512-blocks)
+mfs:79410 on /vt001 type mfs (asynchronous, local, size=524288 512-blocks)
+mfs:95208 on /vt001/tree type mfs (asynchronous, local, size=262144 512-blocks)
+/dev/sd5a on /mnt type ffs (asynchronous, local)
+/dev/sd5h on /mnt/home type ffs (asynchronous, local, nodev, nosuid)
+/dev/sd5d on /mnt/tmp type ffs (asynchronous, local, nodev, nosuid)
+/dev/sd5f on /mnt/usr type ffs (asynchronous, local, nodev)
+/dev/sd5g on /mnt/usr/local type ffs (asynchronous, local, nodev)
+/dev/sd5e on /mnt/var type ffs (asynchronous, local, nodev, nosuid)
+/dev/sd2a on /mnt2 type ffs (local, read-only)
+swap:
+Device      512-blocks     Used    Avail Capacity  Priority
+/dev/sd0b      5508700        0  5508700     0%    0
+softraid volumes (volume chunk):
+sd5 sd1a
+vnd devices in use:
+--- at the step extract-bsd.mp
+host name: vt001.my.domain
+mounted:
+/dev/sd0a on / type ffs (local)
+/dev/sd0l on /home type ffs (local, nodev, nosuid)
+/dev/sd0d on /tmp type ffs (local, nodev, nosuid)
+/dev/sd0f on /usr type ffs (local, nodev)
+/dev/sd0g on /usr/X11R6 type ffs (local, nodev)
+/dev/sd0h on /usr/local type ffs (local, nodev, wxallowed)
+/dev/sd0k on /usr/obj type ffs (local, nodev, nosuid)
+/dev/sd0j on /usr/src type ffs (local, nodev, nosuid)
+/dev/sd0e on /var type ffs (local, nodev, nosuid)
+mfs:66507 on /mnt type mfs (asynchronous, local, size=1048576 512-blocks)
+mfs:79410 on /vt001 type mfs (asynchronous, local, size=524288 512-blocks)
+mfs:95208 on /vt001/tree type mfs (asynchronous, local, size=262144 512-blocks)
+/dev/sd5a on /mnt type ffs (asynchronous, local)
+/dev/sd5h on /mnt/home type ffs (asynchronous, local, nodev, nosuid)
+/dev/sd5d on /mnt/tmp type ffs (asynchronous, local, nodev, nosuid)
+/dev/sd5f on /mnt/usr type ffs (asynchronous, local, nodev)
+/dev/sd5g on /mnt/usr/local type ffs (asynchronous, local, nodev)
+/dev/sd5e on /mnt/var type ffs (asynchronous, local, nodev, nosuid)
+/dev/sd2a on /mnt2 type ffs (local, read-only)
+swap:
+Device      512-blocks     Used    Avail Capacity  Priority
+/dev/sd0b      5508700        0  5508700     0%    0
+softraid volumes (volume chunk):
+sd5 sd1a
+vnd devices in use:
+--- at the step extract-bsd.rd
+host name: vt001.my.domain
+mounted:
+/dev/sd0a on / type ffs (local)
+/dev/sd0l on /home type ffs (local, nodev, nosuid)
+/dev/sd0d on /tmp type ffs (local, nodev, nosuid)
+/dev/sd0f on /usr type ffs (local, nodev)
+/dev/sd0g on /usr/X11R6 type ffs (local, nodev)
+/dev/sd0h on /usr/local type ffs (local, nodev, wxallowed)
+/dev/sd0k on /usr/obj type ffs (local, nodev, nosuid)
+/dev/sd0j on /usr/src type ffs (local, nodev, nosuid)
+/dev/sd0e on /var type ffs (local, nodev, nosuid)
+mfs:66507 on /mnt type mfs (asynchronous, local, size=1048576 512-blocks)
+mfs:79410 on /vt001 type mfs (asynchronous, local, size=524288 512-blocks)
+mfs:95208 on /vt001/tree type mfs (asynchronous, local, size=262144 512-blocks)
+/dev/sd5a on /mnt type ffs (asynchronous, local)
+/dev/sd5h on /mnt/home type ffs (asynchronous, local, nodev, nosuid)
+/dev/sd5d on /mnt/tmp type ffs (asynchronous, local, nodev, nosuid)
+/dev/sd5f on /mnt/usr type ffs (asynchronous, local, nodev)
+/dev/sd5g on /mnt/usr/local type ffs (asynchronous, local, nodev)
+/dev/sd5e on /mnt/var type ffs (asynchronous, local, nodev, nosuid)
+/dev/sd2a on /mnt2 type ffs (local, read-only)
+swap:
+Device      512-blocks     Used    Avail Capacity  Priority
+/dev/sd0b      5508700        0  5508700     0%    0
+softraid volumes (volume chunk):
+sd5 sd1a
+vnd devices in use:
+--- at the step extract-base80.tgz
+host name: vt001.my.domain
+mounted:
+/dev/sd0a on / type ffs (local)
+/dev/sd0l on /home type ffs (local, nodev, nosuid)
+/dev/sd0d on /tmp type ffs (local, nodev, nosuid)
+/dev/sd0f on /usr type ffs (local, nodev)
+/dev/sd0g on /usr/X11R6 type ffs (local, nodev)
+/dev/sd0h on /usr/local type ffs (local, nodev, wxallowed)
+/dev/sd0k on /usr/obj type ffs (local, nodev, nosuid)
+/dev/sd0j on /usr/src type ffs (local, nodev, nosuid)
+/dev/sd0e on /var type ffs (local, nodev, nosuid)
+mfs:66507 on /mnt type mfs (asynchronous, local, size=1048576 512-blocks)
+mfs:79410 on /vt001 type mfs (asynchronous, local, size=524288 512-blocks)
+mfs:95208 on /vt001/tree type mfs (asynchronous, local, size=262144 512-blocks)
+/dev/sd5a on /mnt type ffs (asynchronous, local)
+/dev/sd5h on /mnt/home type ffs (asynchronous, local, nodev, nosuid)
+/dev/sd5d on /mnt/tmp type ffs (asynchronous, local, nodev, nosuid)
+/dev/sd5f on /mnt/usr type ffs (asynchronous, local, nodev)
+/dev/sd5g on /mnt/usr/local type ffs (asynchronous, local, nodev)
+/dev/sd5e on /mnt/var type ffs (asynchronous, local, nodev, nosuid)
+/dev/sd2a on /mnt2 type ffs (local, read-only)
+swap:
+Device      512-blocks     Used    Avail Capacity  Priority
+/dev/sd0b      5508700        0  5508700     0%    0
+softraid volumes (volume chunk):
+sd5 sd1a
+vnd devices in use:
+--- at the step extract-comp80.tgz
+host name: vt001.my.domain
+mounted:
+/dev/sd0a on / type ffs (local)
+/dev/sd0l on /home type ffs (local, nodev, nosuid)
+/dev/sd0d on /tmp type ffs (local, nodev, nosuid)
+/dev/sd0f on /usr type ffs (local, nodev)
+/dev/sd0g on /usr/X11R6 type ffs (local, nodev)
+/dev/sd0h on /usr/local type ffs (local, nodev, wxallowed)
+/dev/sd0k on /usr/obj type ffs (local, nodev, nosuid)
+/dev/sd0j on /usr/src type ffs (local, nodev, nosuid)
+/dev/sd0e on /var type ffs (local, nodev, nosuid)
+mfs:66507 on /mnt type mfs (asynchronous, local, size=1048576 512-blocks)
+mfs:79410 on /vt001 type mfs (asynchronous, local, size=524288 512-blocks)
+mfs:95208 on /vt001/tree type mfs (asynchronous, local, size=262144 512-blocks)
+/dev/sd5a on /mnt type ffs (asynchronous, local)
+/dev/sd5h on /mnt/home type ffs (asynchronous, local, nodev, nosuid)
+/dev/sd5d on /mnt/tmp type ffs (asynchronous, local, nodev, nosuid)
+/dev/sd5f on /mnt/usr type ffs (asynchronous, local, nodev)
+/dev/sd5g on /mnt/usr/local type ffs (asynchronous, local, nodev)
+/dev/sd5e on /mnt/var type ffs (asynchronous, local, nodev, nosuid)
+/dev/sd2a on /mnt2 type ffs (local, read-only)
+swap:
+Device      512-blocks     Used    Avail Capacity  Priority
+/dev/sd0b      5508700        0  5508700     0%    0
+softraid volumes (volume chunk):
+sd5 sd1a
+vnd devices in use:
+--- at the step extract-man80.tgz
+host name: vt001.my.domain
+mounted:
+/dev/sd0a on / type ffs (local)
+/dev/sd0l on /home type ffs (local, nodev, nosuid)
+/dev/sd0d on /tmp type ffs (local, nodev, nosuid)
+/dev/sd0f on /usr type ffs (local, nodev)
+/dev/sd0g on /usr/X11R6 type ffs (local, nodev)
+/dev/sd0h on /usr/local type ffs (local, nodev, wxallowed)
+/dev/sd0k on /usr/obj type ffs (local, nodev, nosuid)
+/dev/sd0j on /usr/src type ffs (local, nodev, nosuid)
+/dev/sd0e on /var type ffs (local, nodev, nosuid)
+mfs:66507 on /mnt type mfs (asynchronous, local, size=1048576 512-blocks)
+mfs:79410 on /vt001 type mfs (asynchronous, local, size=524288 512-blocks)
+mfs:95208 on /vt001/tree type mfs (asynchronous, local, size=262144 512-blocks)
+/dev/sd5a on /mnt type ffs (asynchronous, local)
+/dev/sd5h on /mnt/home type ffs (asynchronous, local, nodev, nosuid)
+/dev/sd5d on /mnt/tmp type ffs (asynchronous, local, nodev, nosuid)
+/dev/sd5f on /mnt/usr type ffs (asynchronous, local, nodev)
+/dev/sd5g on /mnt/usr/local type ffs (asynchronous, local, nodev)
+/dev/sd5e on /mnt/var type ffs (asynchronous, local, nodev, nosuid)
+/dev/sd2a on /mnt2 type ffs (local, read-only)
+swap:
+Device      512-blocks     Used    Avail Capacity  Priority
+/dev/sd0b      5508700        0  5508700     0%    0
+softraid volumes (volume chunk):
+sd5 sd1a
+vnd devices in use:
+--- at the step extract-game80.tgz
+host name: vt001.my.domain
+mounted:
+/dev/sd0a on / type ffs (local)
+/dev/sd0l on /home type ffs (local, nodev, nosuid)
+/dev/sd0d on /tmp type ffs (local, nodev, nosuid)
+/dev/sd0f on /usr type ffs (local, nodev)
+/dev/sd0g on /usr/X11R6 type ffs (local, nodev)
+/dev/sd0h on /usr/local type ffs (local, nodev, wxallowed)
+/dev/sd0k on /usr/obj type ffs (local, nodev, nosuid)
+/dev/sd0j on /usr/src type ffs (local, nodev, nosuid)
+/dev/sd0e on /var type ffs (local, nodev, nosuid)
+mfs:66507 on /mnt type mfs (asynchronous, local, size=1048576 512-blocks)
+mfs:79410 on /vt001 type mfs (asynchronous, local, size=524288 512-blocks)
+mfs:95208 on /vt001/tree type mfs (asynchronous, local, size=262144 512-blocks)
+/dev/sd5a on /mnt type ffs (asynchronous, local)
+/dev/sd5h on /mnt/home type ffs (asynchronous, local, nodev, nosuid)
+/dev/sd5d on /mnt/tmp type ffs (asynchronous, local, nodev, nosuid)
+/dev/sd5f on /mnt/usr type ffs (asynchronous, local, nodev)
+/dev/sd5g on /mnt/usr/local type ffs (asynchronous, local, nodev)
+/dev/sd5e on /mnt/var type ffs (asynchronous, local, nodev, nosuid)
+/dev/sd2a on /mnt2 type ffs (local, read-only)
+swap:
+Device      512-blocks     Used    Avail Capacity  Priority
+/dev/sd0b      5508700        0  5508700     0%    0
+softraid volumes (volume chunk):
+sd5 sd1a
+vnd devices in use:
+--- at the step extract-xbase80.tgz
+host name: vt001.my.domain
+mounted:
+/dev/sd0a on / type ffs (local)
+/dev/sd0l on /home type ffs (local, nodev, nosuid)
+/dev/sd0d on /tmp type ffs (local, nodev, nosuid)
+/dev/sd0f on /usr type ffs (local, nodev)
+/dev/sd0g on /usr/X11R6 type ffs (local, nodev)
+/dev/sd0h on /usr/local type ffs (local, nodev, wxallowed)
+/dev/sd0k on /usr/obj type ffs (local, nodev, nosuid)
+/dev/sd0j on /usr/src type ffs (local, nodev, nosuid)
+/dev/sd0e on /var type ffs (local, nodev, nosuid)
+mfs:66507 on /mnt type mfs (asynchronous, local, size=1048576 512-blocks)
+mfs:79410 on /vt001 type mfs (asynchronous, local, size=524288 512-blocks)
+mfs:95208 on /vt001/tree type mfs (asynchronous, local, size=262144 512-blocks)
+/dev/sd5a on /mnt type ffs (asynchronous, local)
+/dev/sd5h on /mnt/home type ffs (asynchronous, local, nodev, nosuid)
+/dev/sd5d on /mnt/tmp type ffs (asynchronous, local, nodev, nosuid)
+/dev/sd5f on /mnt/usr type ffs (asynchronous, local, nodev)
+/dev/sd5g on /mnt/usr/local type ffs (asynchronous, local, nodev)
+/dev/sd5e on /mnt/var type ffs (asynchronous, local, nodev, nosuid)
+/dev/sd2a on /mnt2 type ffs (local, read-only)
+swap:
+Device      512-blocks     Used    Avail Capacity  Priority
+/dev/sd0b      5508700        0  5508700     0%    0
+softraid volumes (volume chunk):
+sd5 sd1a
+vnd devices in use:
+--- at the step extract-xshare80.tgz
+host name: vt001.my.domain
+mounted:
+/dev/sd0a on / type ffs (local)
+/dev/sd0l on /home type ffs (local, nodev, nosuid)
+/dev/sd0d on /tmp type ffs (local, nodev, nosuid)
+/dev/sd0f on /usr type ffs (local, nodev)
+/dev/sd0g on /usr/X11R6 type ffs (local, nodev)
+/dev/sd0h on /usr/local type ffs (local, nodev, wxallowed)
+/dev/sd0k on /usr/obj type ffs (local, nodev, nosuid)
+/dev/sd0j on /usr/src type ffs (local, nodev, nosuid)
+/dev/sd0e on /var type ffs (local, nodev, nosuid)
+mfs:66507 on /mnt type mfs (asynchronous, local, size=1048576 512-blocks)
+mfs:79410 on /vt001 type mfs (asynchronous, local, size=524288 512-blocks)
+mfs:95208 on /vt001/tree type mfs (asynchronous, local, size=262144 512-blocks)
+/dev/sd5a on /mnt type ffs (asynchronous, local)
+/dev/sd5h on /mnt/home type ffs (asynchronous, local, nodev, nosuid)
+/dev/sd5d on /mnt/tmp type ffs (asynchronous, local, nodev, nosuid)
+/dev/sd5f on /mnt/usr type ffs (asynchronous, local, nodev)
+/dev/sd5g on /mnt/usr/local type ffs (asynchronous, local, nodev)
+/dev/sd5e on /mnt/var type ffs (asynchronous, local, nodev, nosuid)
+/dev/sd2a on /mnt2 type ffs (local, read-only)
+swap:
+Device      512-blocks     Used    Avail Capacity  Priority
+/dev/sd0b      5508700        0  5508700     0%    0
+softraid volumes (volume chunk):
+sd5 sd1a
+vnd devices in use:
+--- at the step extract-xfont80.tgz
+host name: vt001.my.domain
+mounted:
+/dev/sd0a on / type ffs (local)
+/dev/sd0l on /home type ffs (local, nodev, nosuid)
+/dev/sd0d on /tmp type ffs (local, nodev, nosuid)
+/dev/sd0f on /usr type ffs (local, nodev)
+/dev/sd0g on /usr/X11R6 type ffs (local, nodev)
+/dev/sd0h on /usr/local type ffs (local, nodev, wxallowed)
+/dev/sd0k on /usr/obj type ffs (local, nodev, nosuid)
+/dev/sd0j on /usr/src type ffs (local, nodev, nosuid)
+/dev/sd0e on /var type ffs (local, nodev, nosuid)
+mfs:66507 on /mnt type mfs (asynchronous, local, size=1048576 512-blocks)
+mfs:79410 on /vt001 type mfs (asynchronous, local, size=524288 512-blocks)
+mfs:95208 on /vt001/tree type mfs (asynchronous, local, size=262144 512-blocks)
+/dev/sd5a on /mnt type ffs (asynchronous, local)
+/dev/sd5h on /mnt/home type ffs (asynchronous, local, nodev, nosuid)
+/dev/sd5d on /mnt/tmp type ffs (asynchronous, local, nodev, nosuid)
+/dev/sd5f on /mnt/usr type ffs (asynchronous, local, nodev)
+/dev/sd5g on /mnt/usr/local type ffs (asynchronous, local, nodev)
+/dev/sd5e on /mnt/var type ffs (asynchronous, local, nodev, nosuid)
+/dev/sd2a on /mnt2 type ffs (local, read-only)
+swap:
+Device      512-blocks     Used    Avail Capacity  Priority
+/dev/sd0b      5508700        0  5508700     0%    0
+softraid volumes (volume chunk):
+sd5 sd1a
+vnd devices in use:
+--- at the step extract-xserv80.tgz
+host name: vt001.my.domain
+mounted:
+/dev/sd0a on / type ffs (local)
+/dev/sd0l on /home type ffs (local, nodev, nosuid)
+/dev/sd0d on /tmp type ffs (local, nodev, nosuid)
+/dev/sd0f on /usr type ffs (local, nodev)
+/dev/sd0g on /usr/X11R6 type ffs (local, nodev)
+/dev/sd0h on /usr/local type ffs (local, nodev, wxallowed)
+/dev/sd0k on /usr/obj type ffs (local, nodev, nosuid)
+/dev/sd0j on /usr/src type ffs (local, nodev, nosuid)
+/dev/sd0e on /var type ffs (local, nodev, nosuid)
+mfs:66507 on /mnt type mfs (asynchronous, local, size=1048576 512-blocks)
+mfs:79410 on /vt001 type mfs (asynchronous, local, size=524288 512-blocks)
+mfs:95208 on /vt001/tree type mfs (asynchronous, local, size=262144 512-blocks)
+/dev/sd5a on /mnt type ffs (asynchronous, local)
+/dev/sd5h on /mnt/home type ffs (asynchronous, local, nodev, nosuid)
+/dev/sd5d on /mnt/tmp type ffs (asynchronous, local, nodev, nosuid)
+/dev/sd5f on /mnt/usr type ffs (asynchronous, local, nodev)
+/dev/sd5g on /mnt/usr/local type ffs (asynchronous, local, nodev)
+/dev/sd5e on /mnt/var type ffs (asynchronous, local, nodev, nosuid)
+/dev/sd2a on /mnt2 type ffs (local, read-only)
+swap:
+Device      512-blocks     Used    Avail Capacity  Priority
+/dev/sd0b      5508700        0  5508700     0%    0
+softraid volumes (volume chunk):
+sd5 sd1a
+vnd devices in use:
+--- at the step extract-site80.tgz
+host name: vt001.my.domain
+mounted:
+/dev/sd0a on / type ffs (local)
+/dev/sd0l on /home type ffs (local, nodev, nosuid)
+/dev/sd0d on /tmp type ffs (local, nodev, nosuid)
+/dev/sd0f on /usr type ffs (local, nodev)
+/dev/sd0g on /usr/X11R6 type ffs (local, nodev)
+/dev/sd0h on /usr/local type ffs (local, nodev, wxallowed)
+/dev/sd0k on /usr/obj type ffs (local, nodev, nosuid)
+/dev/sd0j on /usr/src type ffs (local, nodev, nosuid)
+/dev/sd0e on /var type ffs (local, nodev, nosuid)
+mfs:66507 on /mnt type mfs (asynchronous, local, size=1048576 512-blocks)
+mfs:79410 on /vt001 type mfs (asynchronous, local, size=524288 512-blocks)
+mfs:95208 on /vt001/tree type mfs (asynchronous, local, size=262144 512-blocks)
+/dev/sd5a on /mnt type ffs (asynchronous, local)
+/dev/sd5h on /mnt/home type ffs (asynchronous, local, nodev, nosuid)
+/dev/sd5d on /mnt/tmp type ffs (asynchronous, local, nodev, nosuid)
+/dev/sd5f on /mnt/usr type ffs (asynchronous, local, nodev)
+/dev/sd5g on /mnt/usr/local type ffs (asynchronous, local, nodev)
+/dev/sd5e on /mnt/var type ffs (asynchronous, local, nodev, nosuid)
+swap:
+Device      512-blocks     Used    Avail Capacity  Priority
+/dev/sd0b      5508700        0  5508700     0%    0
+softraid volumes (volume chunk):
+sd5 sd1a
+vnd devices in use:
+--- at the step extract-BUILDINFO
+host name: vt001.my.domain
+mounted:
+/dev/sd0a on / type ffs (local)
+/dev/sd0l on /home type ffs (local, nodev, nosuid)
+/dev/sd0d on /tmp type ffs (local, nodev, nosuid)
+/dev/sd0f on /usr type ffs (local, nodev)
+/dev/sd0g on /usr/X11R6 type ffs (local, nodev)
+/dev/sd0h on /usr/local type ffs (local, nodev, wxallowed)
+/dev/sd0k on /usr/obj type ffs (local, nodev, nosuid)
+/dev/sd0j on /usr/src type ffs (local, nodev, nosuid)
+/dev/sd0e on /var type ffs (local, nodev, nosuid)
+mfs:66507 on /mnt type mfs (asynchronous, local, size=1048576 512-blocks)
+mfs:79410 on /vt001 type mfs (asynchronous, local, size=524288 512-blocks)
+mfs:95208 on /vt001/tree type mfs (asynchronous, local, size=262144 512-blocks)
+/dev/sd5a on /mnt type ffs (asynchronous, local)
+/dev/sd5h on /mnt/home type ffs (asynchronous, local, nodev, nosuid)
+/dev/sd5d on /mnt/tmp type ffs (asynchronous, local, nodev, nosuid)
+/dev/sd5f on /mnt/usr type ffs (asynchronous, local, nodev)
+/dev/sd5g on /mnt/usr/local type ffs (asynchronous, local, nodev)
+/dev/sd5e on /mnt/var type ffs (asynchronous, local, nodev, nosuid)
+swap:
+Device      512-blocks     Used    Avail Capacity  Priority
+/dev/sd0b      5508700        0  5508700     0%    0
+softraid volumes (volume chunk):
+sd5 sd1a
+vnd devices in use:
+--- at the step configuration
+host name: vt001.my.domain
+mounted:
+/dev/sd0a on / type ffs (local)
+/dev/sd0l on /home type ffs (local, nodev, nosuid)
+/dev/sd0d on /tmp type ffs (local, nodev, nosuid)
+/dev/sd0f on /usr type ffs (local, nodev)
+/dev/sd0g on /usr/X11R6 type ffs (local, nodev)
+/dev/sd0h on /usr/local type ffs (local, nodev, wxallowed)
+/dev/sd0k on /usr/obj type ffs (local, nodev, nosuid)
+/dev/sd0j on /usr/src type ffs (local, nodev, nosuid)
+/dev/sd0e on /var type ffs (local, nodev, nosuid)
+mfs:66507 on /mnt type mfs (asynchronous, local, size=1048576 512-blocks)
+mfs:79410 on /vt001 type mfs (asynchronous, local, size=524288 512-blocks)
+mfs:95208 on /vt001/tree type mfs (asynchronous, local, size=262144 512-blocks)
+/dev/sd5a on /mnt type ffs (asynchronous, local)
+/dev/sd5h on /mnt/home type ffs (asynchronous, local, nodev, nosuid)
+/dev/sd5d on /mnt/tmp type ffs (asynchronous, local, nodev, nosuid)
+/dev/sd5f on /mnt/usr type ffs (asynchronous, local, nodev)
+/dev/sd5g on /mnt/usr/local type ffs (asynchronous, local, nodev)
+/dev/sd5e on /mnt/var type ffs (asynchronous, local, nodev, nosuid)
+swap:
+Device      512-blocks     Used    Avail Capacity  Priority
+/dev/sd0b      5508700        0  5508700     0%    0
+/dev/sd5b      2097152        0  2097152     0%    0
+Total          7605852        0  7605852     0%
+softraid volumes (volume chunk):
+sd5 sd1a
+vnd devices in use:
+--- at the step devices
+host name: vt001.my.domain
+mounted:
+/dev/sd0a on / type ffs (local)
+/dev/sd0l on /home type ffs (local, nodev, nosuid)
+/dev/sd0d on /tmp type ffs (local, nodev, nosuid)
+/dev/sd0f on /usr type ffs (local, nodev)
+/dev/sd0g on /usr/X11R6 type ffs (local, nodev)
+/dev/sd0h on /usr/local type ffs (local, nodev, wxallowed)
+/dev/sd0k on /usr/obj type ffs (local, nodev, nosuid)
+/dev/sd0j on /usr/src type ffs (local, nodev, nosuid)
+/dev/sd0e on /var type ffs (local, nodev, nosuid)
+mfs:66507 on /mnt type mfs (asynchronous, local, size=1048576 512-blocks)
+mfs:79410 on /vt001 type mfs (asynchronous, local, size=524288 512-blocks)
+mfs:95208 on /vt001/tree type mfs (asynchronous, local, size=262144 512-blocks)
+/dev/sd5a on /mnt type ffs (asynchronous, local)
+/dev/sd5h on /mnt/home type ffs (asynchronous, local, nodev, nosuid)
+/dev/sd5d on /mnt/tmp type ffs (asynchronous, local, nodev, nosuid)
+/dev/sd5f on /mnt/usr type ffs (asynchronous, local, nodev)
+/dev/sd5g on /mnt/usr/local type ffs (asynchronous, local, nodev)
+/dev/sd5e on /mnt/var type ffs (asynchronous, local, nodev, nosuid)
+swap:
+Device      512-blocks     Used    Avail Capacity  Priority
+/dev/sd0b      5508700        0  5508700     0%    0
+/dev/sd5b      2097152        0  2097152     0%    0
+Total          7605852        0  7605852     0%
+softraid volumes (volume chunk):
+sd5 sd1a
+vnd devices in use:
+--- at the step bootloader
+host name: vt001.my.domain
+mounted:
+/dev/sd0a on / type ffs (local)
+/dev/sd0l on /home type ffs (local, nodev, nosuid)
+/dev/sd0d on /tmp type ffs (local, nodev, nosuid)
+/dev/sd0f on /usr type ffs (local, nodev)
+/dev/sd0g on /usr/X11R6 type ffs (local, nodev)
+/dev/sd0h on /usr/local type ffs (local, nodev, wxallowed)
+/dev/sd0k on /usr/obj type ffs (local, nodev, nosuid)
+/dev/sd0j on /usr/src type ffs (local, nodev, nosuid)
+/dev/sd0e on /var type ffs (local, nodev, nosuid)
+mfs:66507 on /mnt type mfs (asynchronous, local, size=1048576 512-blocks)
+mfs:79410 on /vt001 type mfs (asynchronous, local, size=524288 512-blocks)
+mfs:95208 on /vt001/tree type mfs (asynchronous, local, size=262144 512-blocks)
+/dev/sd5a on /mnt type ffs (asynchronous, local)
+/dev/sd5h on /mnt/home type ffs (asynchronous, local, nodev, nosuid)
+/dev/sd5d on /mnt/tmp type ffs (asynchronous, local, nodev, nosuid)
+/dev/sd5f on /mnt/usr type ffs (asynchronous, local, nodev)
+/dev/sd5g on /mnt/usr/local type ffs (asynchronous, local, nodev)
+/dev/sd5e on /mnt/var type ffs (asynchronous, local, nodev, nosuid)
+swap:
+Device      512-blocks     Used    Avail Capacity  Priority
+/dev/sd0b      5508700        0  5508700     0%    0
+/dev/sd5b      2097152        0  2097152     0%    0
+Total          7605852        0  7605852     0%
+softraid volumes (volume chunk):
+sd5 sd1a
+vnd devices in use:
+--- at the step relink
+host name: vt001.my.domain
+mounted:
+/dev/sd0a on / type ffs (local)
+/dev/sd0l on /home type ffs (local, nodev, nosuid)
+/dev/sd0d on /tmp type ffs (local, nodev, nosuid)
+/dev/sd0f on /usr type ffs (local, nodev)
+/dev/sd0g on /usr/X11R6 type ffs (local, nodev)
+/dev/sd0h on /usr/local type ffs (local, nodev, wxallowed)
+/dev/sd0k on /usr/obj type ffs (local, nodev, nosuid)
+/dev/sd0j on /usr/src type ffs (local, nodev, nosuid)
+/dev/sd0e on /var type ffs (local, nodev, nosuid)
+mfs:66507 on /mnt type mfs (asynchronous, local, size=1048576 512-blocks)
+mfs:79410 on /vt001 type mfs (asynchronous, local, size=524288 512-blocks)
+mfs:95208 on /vt001/tree type mfs (asynchronous, local, size=262144 512-blocks)
+/dev/sd5a on /mnt type ffs (asynchronous, local)
+/dev/sd5h on /mnt/home type ffs (asynchronous, local, nodev, nosuid)
+/dev/sd5d on /mnt/tmp type ffs (asynchronous, local, nodev, nosuid)
+/dev/sd5f on /mnt/usr type ffs (asynchronous, local, nodev)
+/dev/sd5g on /mnt/usr/local type ffs (asynchronous, local, nodev)
+/dev/sd5e on /mnt/var type ffs (asynchronous, local, nodev, nosuid)
+swap:
+Device      512-blocks     Used    Avail Capacity  Priority
+/dev/sd0b      5508700        0  5508700     0%    0
+/dev/sd5b      2097152        0  2097152     0%    0
+Total          7605852        0  7605852     0%
+softraid volumes (volume chunk):
+sd5 sd1a
+vnd devices in use:
+--- at the step sitescript
+host name: vt001.my.domain
+mounted:
+/dev/sd0a on / type ffs (local)
+/dev/sd0l on /home type ffs (local, nodev, nosuid)
+/dev/sd0d on /tmp type ffs (local, nodev, nosuid)
+/dev/sd0f on /usr type ffs (local, nodev)
+/dev/sd0g on /usr/X11R6 type ffs (local, nodev)
+/dev/sd0h on /usr/local type ffs (local, nodev, wxallowed)
+/dev/sd0k on /usr/obj type ffs (local, nodev, nosuid)
+/dev/sd0j on /usr/src type ffs (local, nodev, nosuid)
+/dev/sd0e on /var type ffs (local, nodev, nosuid)
+mfs:66507 on /mnt type mfs (asynchronous, local, size=1048576 512-blocks)
+mfs:79410 on /vt001 type mfs (asynchronous, local, size=524288 512-blocks)
+mfs:95208 on /vt001/tree type mfs (asynchronous, local, size=262144 512-blocks)
+/dev/sd5a on /mnt type ffs (asynchronous, local)
+/dev/sd5h on /mnt/home type ffs (asynchronous, local, nodev, nosuid)
+/dev/sd5d on /mnt/tmp type ffs (asynchronous, local, nodev, nosuid)
+/dev/sd5f on /mnt/usr type ffs (asynchronous, local, nodev)
+/dev/sd5g on /mnt/usr/local type ffs (asynchronous, local, nodev)
+/dev/sd5e on /mnt/var type ffs (asynchronous, local, nodev, nosuid)
+swap:
+Device      512-blocks     Used    Avail Capacity  Priority
+/dev/sd0b      5508700        0  5508700     0%    0
+/dev/sd5b      2097152        0  2097152     0%    0
+Total          7605852        0  7605852     0%
+softraid volumes (volume chunk):
+sd5 sd1a
+vnd devices in use:
+--- at the step end
+host name: vt001.my.domain
+mounted:
+/dev/sd0a on / type ffs (local)
+/dev/sd0l on /home type ffs (local, nodev, nosuid)
+/dev/sd0d on /tmp type ffs (local, nodev, nosuid)
+/dev/sd0f on /usr type ffs (local, nodev)
+/dev/sd0g on /usr/X11R6 type ffs (local, nodev)
+/dev/sd0h on /usr/local type ffs (local, nodev, wxallowed)
+/dev/sd0k on /usr/obj type ffs (local, nodev, nosuid)
+/dev/sd0j on /usr/src type ffs (local, nodev, nosuid)
+/dev/sd0e on /var type ffs (local, nodev, nosuid)
+mfs:66507 on /mnt type mfs (asynchronous, local, size=1048576 512-blocks)
+mfs:79410 on /vt001 type mfs (asynchronous, local, size=524288 512-blocks)
+mfs:95208 on /vt001/tree type mfs (asynchronous, local, size=262144 512-blocks)
+/dev/sd5a on /mnt type ffs (asynchronous, local)
+/dev/sd5h on /mnt/home type ffs (asynchronous, local, nodev, nosuid)
+/dev/sd5d on /mnt/tmp type ffs (asynchronous, local, nodev, nosuid)
+/dev/sd5f on /mnt/usr type ffs (asynchronous, local, nodev)
+/dev/sd5g on /mnt/usr/local type ffs (asynchronous, local, nodev)
+/dev/sd5e on /mnt/var type ffs (asynchronous, local, nodev, nosuid)
+swap:
+Device      512-blocks     Used    Avail Capacity  Priority
+/dev/sd0b      5508700        0  5508700     0%    0
+/dev/sd5b      2097152        0  2097152     0%    0
+Total          7605852        0  7605852     0%
+softraid volumes (volume chunk):
+sd5 sd1a
+vnd devices in use:
+--- after the script ended
+host name: vt001.my.domain
+mounted:
+/dev/sd0a on / type ffs (local)
+/dev/sd0l on /home type ffs (local, nodev, nosuid)
+/dev/sd0d on /tmp type ffs (local, nodev, nosuid)
+/dev/sd0f on /usr type ffs (local, nodev)
+/dev/sd0g on /usr/X11R6 type ffs (local, nodev)
+/dev/sd0h on /usr/local type ffs (local, nodev, wxallowed)
+/dev/sd0k on /usr/obj type ffs (local, nodev, nosuid)
+/dev/sd0j on /usr/src type ffs (local, nodev, nosuid)
+/dev/sd0e on /var type ffs (local, nodev, nosuid)
+mfs:66507 on /mnt type mfs (asynchronous, local, size=1048576 512-blocks)
+mfs:79410 on /vt001 type mfs (asynchronous, local, size=524288 512-blocks)
+mfs:95208 on /vt001/tree type mfs (asynchronous, local, size=262144 512-blocks)
+/dev/sd5a on /mnt type ffs (asynchronous, local)
+/dev/sd5h on /mnt/home type ffs (asynchronous, local, nodev, nosuid)
+/dev/sd5d on /mnt/tmp type ffs (asynchronous, local, nodev, nosuid)
+/dev/sd5f on /mnt/usr type ffs (asynchronous, local, nodev)
+/dev/sd5g on /mnt/usr/local type ffs (asynchronous, local, nodev)
+/dev/sd5e on /mnt/var type ffs (asynchronous, local, nodev, nosuid)
+swap:
+Device      512-blocks     Used    Avail Capacity  Priority
+/dev/sd0b      5508700        0  5508700     0%    0
+/dev/sd5b      2097152        0  2097152     0%    0
+Total          7605852        0  7605852     0%
+softraid volumes (volume chunk):
+sd5 sd1a
+vnd devices in use:
+processes with files open in the changed root:
+--- after the release
+host name: vt001.my.domain
+mounted:
+/dev/sd0a on / type ffs (local)
+/dev/sd0l on /home type ffs (local, nodev, nosuid)
+/dev/sd0d on /tmp type ffs (local, nodev, nosuid)
+/dev/sd0f on /usr type ffs (local, nodev)
+/dev/sd0g on /usr/X11R6 type ffs (local, nodev)
+/dev/sd0h on /usr/local type ffs (local, nodev, wxallowed)
+/dev/sd0k on /usr/obj type ffs (local, nodev, nosuid)
+/dev/sd0j on /usr/src type ffs (local, nodev, nosuid)
+/dev/sd0e on /var type ffs (local, nodev, nosuid)
+mfs:66507 on /mnt type mfs (asynchronous, local, size=1048576 512-blocks)
+mfs:79410 on /vt001 type mfs (asynchronous, local, size=524288 512-blocks)
+mfs:95208 on /vt001/tree type mfs (asynchronous, local, size=262144 512-blocks)
+swap:
+Device      512-blocks     Used    Avail Capacity  Priority
+/dev/sd0b      5508700        0  5508700     0%    0
+softraid volumes (volume chunk):
+vnd devices in use:

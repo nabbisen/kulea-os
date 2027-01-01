@@ -1,0 +1,7 @@
+softraid0: volume sd6 is roaming, it used to be sd3, updating metadata
+RIGFILE out 42a00535b393c7713c90f73190a3a87ef70aad14893423174faea13d1b5e5194 diffs.txt
+RIGFILE out 41d9a3c7132c1910c6ee575231af3686cbe1120e548cf2341976bfdedcf24d8a files.txt
+RIGFILE out 9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa job-status
+RIGFILE out 52ebf55e86d97feb51e613e7d40b0f80454e676e7bb62e41c9cf7e6c741f2635 mounts.txt
+archive of the results written to /dev/rsd4c
+=== job end 0

@@ -1,0 +1,31 @@
+--- fstab, DUID masked
+DUID.b none swap sw
+DUID.a / ffs rw 1 1
+DUID.h /home ffs rw,nodev,nosuid 1 2
+DUID.d /tmp ffs rw,nodev,nosuid 1 2
+DUID.f /usr ffs rw,nodev 1 2
+DUID.g /usr/local ffs rw,wxallowed,nodev 1 2
+DUID.e /var ffs rw,nodev,nosuid 1 2
+--- the file of the site script
+-rw-r--r--  1 root  wheel  23 Dec 30 14:55 /mnt/root/vt001-site.txt
+vt001 install.site ran
+--- the scripts of the installation that are left
+ls: /mnt/etc/rc.firsttime: No such file or directory
+-rwxr-xr-x  1 root  wheel  371 Dec 30 09:18 /mnt/install.site
+--- the sets that the system records
+/mnt/var/db/installed.BUILDINFO
+/mnt/var/db/installed.SHA256
+--- interface files and names
+== /etc/myname
+vt001.my.domain
+== /etc/hosts
+127.0.0.1	localhost
+::1		localhost
+--- the accounts that the installation added
+root:*:0:0:Charlie &:/root:/bin/ksh
+vt001user:*:1000:1000:VT001 Test User:/home/vt001user:/bin/ksh
+wheel:*:0:root,vt001user
+--- what the first start of the installed system is to run
+--- keyboard and time zone
+cat: /mnt/etc/kbdtype: No such file or directory
+lrwxr-xr-x  1 root  wheel  23 Dec 30 14:54 /mnt/etc/localtime -> /usr/share/zoneinfo/UTC

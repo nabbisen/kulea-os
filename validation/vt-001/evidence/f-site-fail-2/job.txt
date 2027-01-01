@@ -1,0 +1,63 @@
+--- conditions
+2026-12-31T05:51:00Z
+OpenBSD rig.my.domain 8.0 GENERIC.MP#84
+controlling terminal of the job: ??      
+/etc/installurl: https://cdn.openbsd.org/pub/OpenBSD
+relinking of the kernel: ended (waited 5 s)
+=== part daemon, cipher encrypt, stand-in: standin
+securelevel: 1
+--- measurement before
+=== measurement end
+lines 27929
+sha256 d83e8545e8dd22e8deb1a576cadbfd876bff9303b51d4f4ffb894ab523a4f000
+--- install: ktrace -i -t xX -f /mnt/ktrace.out ksh /mnt/in/backend.sh install sd2a 8.0/amd64 /mnt/in/response.conf /mnt/in/template sd1 encrypt /mnt/res standin
+exit status 0
+standard output:
+Signature Verified
+bsd.rd: OK
+backend: size of bsd.rd: 4897648
+backend: size of the kernel in it: 11005898
+backend: size of the RAM disk image: 3768320
+backend: the script is started
+backend: step questions
+backend: step volume
+backend: step partitioning
+backend: step filesystems
+backend: step sets
+backend: step verification
+backend: step extract-bsd
+backend: step extract-bsd.mp
+backend: step extract-bsd.rd
+backend: step extract-base80.tgz
+backend: step extract-comp80.tgz
+backend: step extract-man80.tgz
+backend: step extract-game80.tgz
+backend: step extract-xbase80.tgz
+backend: step extract-xshare80.tgz
+backend: step extract-xfont80.tgz
+backend: step extract-xserv80.tgz
+backend: step extract-site80.tgz
+backend: step extract-BUILDINFO
+backend: step configuration
+backend: step devices
+backend: step bootloader
+backend: step relink
+backend: step sitescript
+backend: step end
+backend: the script ended with status 0
+outcome: completed
+exit status of the script: 0
+completion marker: present
+last step: end
+target written: yes, in whole or in part
+read-back: holds
+disk released: yes
+standard error:
+--- measurement after
+=== measurement end
+lines 27929
+sha256 c79c557d6e1aea04d075401b6d2c234ddcf5a1212c00c545389951d3d8b86e92
+RIGFILE out 9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa job-status
+RIGFILE out b6bc00bd25680c1594f5da63692a92cd44d1b21a4078e20af026863261b5706a run.tgz
+archive of the results written to /dev/rsd4c
+=== job end 0

@@ -1,0 +1,57 @@
+--- softraid volumes when this system had started
+--- disklabel of sd1
+type: SCSI
+disk: SCSI disk
+label: Block Device    
+duid: 3c918b22d43c9cf4
+flags:
+bytes/sector: 512
+sectors/track: 63
+tracks/cylinder: 255
+sectors/cylinder: 16065
+cylinders: 5221
+total sectors: 83886080 # total bytes: 40960.0M
+boundstart: 532544
+boundend: 83886047
+
+16 partitions:
+  a:          1024.0M           532544  4.2BSD   2048 16384 12960 
+  b:          1024.0M          2629696    swap                    
+  c:         40960.0M                0  unused                    
+  d:          1024.0M          4726848  4.2BSD   2048 16384 12960 
+  e:          4096.0M          6824000  4.2BSD   2048 16384 12960 
+  f:          8192.0M         15212608  4.2BSD   2048 16384 12960 
+  g:         10240.0M         31989824  4.2BSD   2048 16384 12960 
+  h:         15099.9M         52961344  4.2BSD   2048 16384 12960 
+  i:           260.0M               64   MSDOS                    
+--- the filesystem on sd1i
+mount_msdos: /dev/sd1i on /mnt/left: not an MSDOS filesystem
+not mounted: sd1i
+--- the filesystem on sd1a
+objects: 5
+regular files: 0
+in its root directory: home tmp usr var 
+--- the filesystem on sd1d
+objects: 1
+regular files: 0
+in its root directory: 
+--- the filesystem on sd1e
+objects: 1
+regular files: 0
+in its root directory: 
+--- the filesystem on sd1f
+objects: 2
+regular files: 0
+in its root directory: local 
+--- the filesystem on sd1g
+objects: 1
+regular files: 0
+in its root directory: 
+--- the filesystem on sd1h
+objects: 1
+regular files: 0
+in its root directory: 
+RIGFILE out 9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa job-status
+RIGFILE out 37012cfab37231d2b5bf9e530db5d60e7a71fc2fd24bb313a63651c6bba6fd31 left.txt
+archive of the results written to /dev/rsd4c
+=== job end 0

@@ -1,0 +1,61 @@
+root filesystem on: sd5
+chunk of sd5: sd1a
+Volume      Status               Size Device  
+softraid0 0 Online        42676723200 sd5     CRYPTO
+          0 Online        42676723200 0:0.0   noencl <sd1a>
+disklabel of sd1:
+# /dev/rsd1c:
+type: SCSI
+disk: SCSI disk
+label: Block Device    
+duid: a344666cb3318d38
+flags:
+bytes/sector: 512
+sectors/track: 63
+tracks/cylinder: 255
+sectors/cylinder: 16065
+cylinders: 5221
+total sectors: 83886080 # total bytes: 40960.0M
+boundstart: 532544
+boundend: 83886047
+
+16 partitions:
+#                size           offset  fstype [fsize bsize   cpg]
+  a:         40700.0M           532544    RAID                    
+  c:         40960.0M                0  unused                    
+  i:           260.0M               64   MSDOS                    
+disklabel of sd5:
+# /dev/rsd5c:
+type: SCSI
+disk: SCSI disk
+label: SR CRYPTO
+duid: 55f553a03520321b
+flags:
+bytes/sector: 512
+sectors/track: 63
+tracks/cylinder: 255
+sectors/cylinder: 16065
+cylinders: 5188
+total sectors: 83352975 # total bytes: 40699.7M
+boundstart: 532544
+boundend: 83352942
+
+16 partitions:
+#                size           offset  fstype [fsize bsize   cpg]
+  a:          1024.0M           532544  4.2BSD   2048 16384 12960 
+  b:          1024.0M          2629696    swap                    
+  c:         40699.7M                0  unused                    
+  d:          1024.0M          4726848  4.2BSD   2048 16384 12960 
+  e:          4096.0M          6824000  4.2BSD   2048 16384 12960 
+  f:          8192.0M         15212608  4.2BSD   2048 16384 12960 
+  g:         10240.0M         31989824  4.2BSD   2048 16384 12960 
+  h:         14839.6M         52961344  4.2BSD   2048 16384 12960 
+  i:           260.0M               64   MSDOS                    
+/ 1G: sd5a, 1024 MB, holds
+swap 1G: sd5b, 1024 MB, holds
+/tmp 1G: sd5d, 1024 MB, holds
+/var 4G: sd5e, 4096 MB, holds
+/usr 8G: sd5f, 8192 MB, holds
+/usr/local 10G: sd5g, 10240 MB, holds
+/home 1G-*: sd5h, 14839 MB, holds
+filesystems mounted under /vt001/tree/mnt that the template does not name:

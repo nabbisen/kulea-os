@@ -1,0 +1,44 @@
+--- conditions
+2026-12-31T04:26:41Z
+OpenBSD rig.my.domain 8.0 GENERIC.MP#84
+controlling terminal of the job: ??      
+/etc/installurl: https://cdn.openbsd.org/pub/OpenBSD
+relinking of the kernel: ended (waited 10 s)
+=== part daemon, cipher encrypt, stand-in: standin
+securelevel: 1
+--- measurement before
+=== measurement end
+lines 27929
+sha256 4b1d34c33c3d72d7f76f6f811b75aff1bbbcad6b839039ccf88d1ab53368fb39
+--- install: env VT001_STOP_AT=partitioning ktrace -i -t xX -f /mnt/ktrace.out ksh /mnt/in/backend.sh install sd2a 8.0/amd64 /mnt/in/response.conf /mnt/in/template sd1 encrypt /mnt/res standin
+exit status 4
+standard output:
+Signature Verified
+bsd.rd: OK
+backend: size of bsd.rd: 4897648
+backend: size of the kernel in it: 11005898
+backend: size of the RAM disk image: 3768320
+backend: the script is started
+backend: step questions
+backend: step volume
+backend: step partitioning
+backend: the request to stop is sent at the step partitioning
+backend: stopping the script on request
+backend: the script ended with status 143
+outcome: stopped on request
+exit status of the script: 143
+completion marker: absent
+last step: partitioning
+target written: yes, in whole or in part
+read-back: not done
+disk released: yes
+standard error:
+Terminated 
+--- measurement after
+=== measurement end
+lines 27929
+sha256 2d3945411321bb21208cb824a67d9fe566221226d04efe765b319b50746c18d6
+RIGFILE out 4355a46b19d348dc2f57c046f8ef63d4538ebb936000f3c9ee954a27460dd865 job-status
+RIGFILE out 181db63f2bdbee11a0dedadc20c07f2a9f0453358c4153788d6ef2c823a4a699 run.tgz
+archive of the results written to /dev/rsd4c
+=== job end 1

@@ -1,0 +1,47 @@
+--- conditions
+OpenBSD rig.my.domain 8.0 GENERIC.MP#84
+--- mounts before
+/dev/sd0a on / type ffs (local)
+/dev/sd0l on /home type ffs (local, nodev, nosuid)
+/dev/sd0d on /tmp type ffs (local, nodev, nosuid)
+/dev/sd0f on /usr type ffs (local, nodev)
+/dev/sd0g on /usr/X11R6 type ffs (local, nodev)
+/dev/sd0h on /usr/local type ffs (local, nodev, wxallowed)
+/dev/sd0k on /usr/obj type ffs (local, nodev, nosuid)
+/dev/sd0j on /usr/src type ffs (local, nodev, nosuid)
+/dev/sd0e on /var type ffs (local, nodev, nosuid)
+--- vnd devices before
+vnd0: not in use
+vnd1: not in use
+vnd2: not in use
+vnd3: not in use
+--- the preparation by the prototype
+Signature Verified
+bsd.rd: OK
+backend: size of bsd.rd: 4897648
+backend: size of the kernel in it: 11005898
+backend: size of the RAM disk image: 3768320
+backend: the changed root is prepared in /vt001/tree
+--- mounts with the changed root prepared
+/dev/sd0a on / type ffs (local)
+/dev/sd0l on /home type ffs (local, nodev, nosuid)
+/dev/sd0d on /tmp type ffs (local, nodev, nosuid)
+/dev/sd0f on /usr type ffs (local, nodev)
+/dev/sd0g on /usr/X11R6 type ffs (local, nodev)
+/dev/sd0h on /usr/local type ffs (local, nodev, wxallowed)
+/dev/sd0k on /usr/obj type ffs (local, nodev, nosuid)
+/dev/sd0j on /usr/src type ffs (local, nodev, nosuid)
+/dev/sd0e on /var type ffs (local, nodev, nosuid)
+mfs:75429 on /vt001 type mfs (asynchronous, local, size=524288 512-blocks)
+mfs:83324 on /vt001/tree type mfs (asynchronous, local, size=262144 512-blocks)
+--- vnd devices after the preparation
+vnd0: not in use
+vnd1: not in use
+vnd2: not in use
+vnd3: not in use
+--- the programs used for the preparation
+-r-xr-xr-x  3 root  bin  465432 Oct  7 04:40 /bin/pax
+-r-xr-xr-x  2 root  bin  248184 Oct  7 04:40 /sbin/mount_mfs
+-r-xr-xr-x  1 root  bin  227648 Oct  7 04:40 /sbin/vnconfig
+-r-xr-xr-x  1 root  bin  162112 Oct  7 04:40 /usr/bin/signify
+-r-xr-xr-x  1 root  bin   11824 Oct  7 04:41 /usr/sbin/rdsetroot

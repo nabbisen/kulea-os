@@ -1,0 +1,15 @@
+/bin/sh /install.site
+bioctl -Cforce -cC -lsd1a -s softraid0
+bioctl -d sd5
+chroot /mnt /install.site
+disklabel -w -A -T- sd1
+fdisk -gy -b 532480 sd1
+fdisk -gy -b 532480 sd5
+installboot -cr /mnt sd5
+newfs -q -O2 d434789a153c77ad.a
+newfs -q -O2 d434789a153c77ad.d
+newfs -q -O2 d434789a153c77ad.e
+newfs -q -O2 d434789a153c77ad.f
+newfs -q -O2 d434789a153c77ad.g
+newfs -q -O2 d434789a153c77ad.h
+tar -zxphf - -C /mnt

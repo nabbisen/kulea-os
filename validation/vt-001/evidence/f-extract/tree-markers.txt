@@ -1,0 +1,24 @@
+--- at the step questions
+vt001-passphrase-marker-Kq7 in /tmp/ai/ai.conf
+vt001-passphrase-marker-Kq7 in /tmp/ai/ai.conf.tmp
+vt001-passphrase-marker-Kq7 in /tmp/vt001/response
+the hash in /tmp/vt001/response
+--- at the step volume
+vt001-passphrase-marker-Kq7 in /tmp/vt001/response
+the hash in /tmp/vt001/response
+--- at the step partitioning
+vt001-passphrase-marker-Kq7 in /tmp/vt001/response
+the hash in /tmp/vt001/response
+--- at the step filesystems
+vt001-passphrase-marker-Kq7 in /tmp/vt001/response
+the hash in /tmp/vt001/response
+--- at the step sets
+vt001-passphrase-marker-Kq7 in /tmp/vt001/response
+the hash in /tmp/vt001/response
+--- at the step verification
+vt001-passphrase-marker-Kq7 in /tmp/vt001/response
+the hash in /tmp/vt001/response
+--- at the step extract-bsd
+--- at the step extract-bsd.mp
+--- at the step extract-bsd.rd
+--- at the step extract-base80.tgz

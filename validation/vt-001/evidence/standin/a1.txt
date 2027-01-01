@@ -1,0 +1,30 @@
+--- conditions
+OpenBSD rig.my.domain 8.0 GENERIC.MP#84
+--- the preparation by the prototype
+Signature Verified
+bsd.rd: OK
+backend: size of bsd.rd: 4897648
+backend: size of the kernel in it: 11005898
+backend: size of the RAM disk image: 3768320
+backend: the changed root is prepared in /vt001/tree
+--- what differs from the copy of the image, link counts left aside
+205c205
+< ./sbin/mknod|Regular File|-rwxr-xr-x|root|wheel|-|ca3d0e8a6f29b380f3b33eb6053289447bf09f9139b36403bbec752ea267ba96
+---
+> ./sbin/mknod|Regular File|-rwxr-xr-x|root|wheel|-|c52f022fbec0f2f16f1162444da4a168cf4ef3e59bf9c1872b89b1487224df2c
+224a225,228
+> ./tmp/ai|Directory|drwxr-xr-x|root|wheel|-|
+> ./tmp/i|Directory|drwxr-xr-x|root|wheel|-|
+> ./tmp/vt001|Directory|drwxr-xr-x|root|wheel|-|
+> ./tmp/vt001/mknod|Directory|drwx------|root|wheel|-|
+--- the file that was sbin/mknod: SHA-256 ca3d0e8a6f29b380f3b33eb6053289447bf09f9139b36403bbec752ea267ba96
+names of it in the image: 76
+names of it in the prepared tree: 75
+their link counts in the image:
+  76 76
+their link counts in the prepared tree:
+  75 75
+--- the new file
+-rwxr-xr-x  1 root  wheel  1395 Dec 30 12:39 /vt001/tree/sbin/mknod
+SHA-256 c52f022fbec0f2f16f1162444da4a168cf4ef3e59bf9c1872b89b1487224df2c
+SHA-256 of the file of the task c52f022fbec0f2f16f1162444da4a168cf4ef3e59bf9c1872b89b1487224df2c

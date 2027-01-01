@@ -1,0 +1,12 @@
+bioctl -Cforce -cC -lsd1a -s softraid0
+bioctl -d sd5
+disklabel -w -A -T- sd1
+fdisk -gy -b 532480 sd1
+fdisk -gy -b 532480 sd5
+newfs -q -O2 f16f6ff716d8bf3a.a
+newfs -q -O2 f16f6ff716d8bf3a.d
+newfs -q -O2 f16f6ff716d8bf3a.e
+newfs -q -O2 f16f6ff716d8bf3a.f
+newfs -q -O2 f16f6ff716d8bf3a.g
+newfs -q -O2 f16f6ff716d8bf3a.h
+tar -zxphf - -C /mnt

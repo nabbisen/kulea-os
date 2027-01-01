@@ -1,0 +1,27 @@
+--- conditions
+2026-12-31T04:21:48Z
+OpenBSD rig.my.domain 8.0 GENERIC.MP#84
+controlling terminal of the job: ??      
+/etc/installurl: https://cdn.openbsd.org/pub/OpenBSD
+relinking of the kernel: ended (waited 10 s)
+=== part daemon, cipher plain, stand-in: standin
+securelevel: 1
+--- measurement before
+=== measurement end
+lines 27927
+sha256 db9a6a6ad806d96409aadf1613dd5fb56134f6b77db186641acaddf19d83ad37
+--- install: ktrace -i -t xX -f /mnt/ktrace.out ksh /mnt/in/backend.sh install sd2a 8.0/amd64 /mnt/in/response.conf /mnt/in/template sd1 plain /mnt/res standin
+exit status 1
+standard output:
+standard error:
+signify: can't open SHA256.sig for reading: No such file or directory
+backend: bsd.rd does not verify
+--- measurement after
+=== measurement end
+lines 27928
+sha256 13ef7647451141d7f7c46e1b58dac8a2a923910950ed8bebf79ef0c43d57c77c
+grep: /mnt/o/report.txt: No such file or directory
+RIGFILE out 4355a46b19d348dc2f57c046f8ef63d4538ebb936000f3c9ee954a27460dd865 job-status
+RIGFILE out a96b17aff4311cfe85920a875f6464829073e146b7daec132b7dd52fb4bb7b08 run.tgz
+archive of the results written to /dev/rsd4c
+=== job end 1

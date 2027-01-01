@@ -1,0 +1,12 @@
+/bin/sh /install.site
+chroot /mnt /install.site
+fdisk -gy -b 532480 sd1
+installboot -cr /mnt sd1
+newfs -q -O2 e3bdf3f06f453bc3.a
+newfs -q -O2 e3bdf3f06f453bc3.d
+newfs -q -O2 e3bdf3f06f453bc3.e
+newfs -q -O2 e3bdf3f06f453bc3.f
+newfs -q -O2 e3bdf3f06f453bc3.g
+newfs -q -O2 e3bdf3f06f453bc3.h
+newfs_msdos -t msdos e3bdf3f06f453bc3.i
+tar -zxphf - -C /mnt

@@ -1,0 +1,11 @@
+python3 -I -B validation/vt-001/65-sectors.py e5-keydisk/env-second e5-make/env-second
+
+e5-keydisk/env-second against e5-make/env-second
+held by the overlay: offset 0 length 65536
+held by the overlay: offset 524288 length 65536
+held by the overlay: offset 42949607424 length 65536
+sectors of 512 bytes that differ: 1040
+
+The volume is on sd1a, which begins at sector 1024; the metadata of softraid(4)
+lie 16 sectors into a chunk. The guest had the volume assembled; the script was
+not started.

@@ -1,0 +1,7 @@
+Paths of the environment guest, outside the changed root, that differ between
+the measurement before the run (27920 objects) and after it (27921 objects).
+
+changed /var/cron/log (size, sha256)
+changed /var/log/maillog (size, sha256)
+added   /var/log/maillog.0.gz
+changed /var/log/messages (size, sha256)

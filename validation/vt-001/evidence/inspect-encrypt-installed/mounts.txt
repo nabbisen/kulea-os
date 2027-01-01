@@ -1,0 +1,7 @@
+--- the disk that is read: sd5
+/dev/sd5a on /mnt type ffs (local, read-only)
+/dev/sd5h on /mnt/home type ffs (local, nodev, nosuid, read-only)
+/dev/sd5d on /mnt/tmp type ffs (local, nodev, nosuid, read-only)
+/dev/sd5f on /mnt/usr type ffs (local, nodev, nosuid, read-only)
+/dev/sd5g on /mnt/usr/local type ffs (local, nodev, nosuid, read-only)
+/dev/sd5e on /mnt/var type ffs (local, nodev, nosuid, read-only)

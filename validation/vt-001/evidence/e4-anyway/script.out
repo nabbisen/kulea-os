@@ -1,0 +1,30 @@
+Choose your keyboard layout ('?' or 'L' for list) [default] default
+System hostname? (short form, e.g. 'foo') [rig] vt001
+
+Available network interfaces are: vio0 vlan0.
+Network interface to configure? (name, lladdr, '?', or 'done') [vio0] done
+DNS domain name? (e.g. 'example.com') [my.domain] my.domain
+DNS nameservers? (IP address list or 'none') [none] none
+
+Password for root account? <provided>
+Public ssh key for root account? [none] none
+Start sshd(8) by default? [yes] no
+Do you want the X Window System to be started by xenodm(1)? [no] no
+Change the default console to com0? [no] no
+Setup a user? (enter a lower-case loginname, or 'no') [no] vt001user
+Full name for user vt001user? [vt001user] VT001 Test User
+Password for user vt001user? <provided>
+Public ssh key for user vt001user [none] none
+
+Available disks are: sd0 sd1 sd2 sd3 sd4 sd5.
+Which disk is the root disk? ('?' for details) [sd0] sd1
+Disk: sd1	Usable LBA: 34 to 83886046 [83886080 Sectors]
+   #: type                                 [       start:         size ]
+------------------------------------------------------------------------
+    : Free                                 [          34:           30 ]
+   0: EFI Sys                              [          64:       532480 ]
+   1: OpenBSD                              [      532544:     83353503 ]
+Use (W)hole disk MBR, whole disk (G)PT, (O)penBSD area or (E)dit? [OpenBSD] gpt
+Setting OpenBSD GPT partition to whole sd1...done.
+URL to autopartitioning template for disklabel? [none] file:///tmp/vt001/template
+Fetching file:///tmp/vt001/template

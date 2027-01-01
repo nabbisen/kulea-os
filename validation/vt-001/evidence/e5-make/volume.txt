@@ -1,0 +1,20 @@
+--- before
+sd0:DUID,sd1:DUID,sd2:DUID,sd3:DUID,sd4:DUID
+--- the partitions
+Writing GPT.
+Label editor (enter '?' for help at any prompt)
+sd1> offset: [1024] size: [83885023] FS type: [4.2BSD] sd1*> sd1> No label changes.
+Writing MBR at offset 0.
+Label editor (enter '?' for help at any prompt)
+sd3> sd3*> offset: [64] size: [2097088] FS type: [4.2BSD] sd3*> sd3> No label changes.
+--- the volume
+softraid0: CRYPTO volume attached as sd5
+Volume      Status               Size Device  
+softraid0 0 Online        42948861440 sd5     CRYPTO
+          0 Online        42948861440 0:0.0   noencl <sd1a>
+          1 Online           key disk 0:1.0   noencl <sd3a>
+  a:         83885023             1024    RAID                    
+  c:         83886080                0  unused                    
+  i:              960               64   MSDOS                    
+  a:            16001               64    RAID                    
+  c:          2097152                0  unused                    

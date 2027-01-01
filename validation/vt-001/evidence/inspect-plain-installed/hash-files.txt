@@ -1,0 +1,3 @@
+/etc/master.passwd
+/etc/spwd.db
+files searched: 25292

@@ -1,0 +1,7 @@
+outcome: stopped on request
+exit status of the script: 143
+completion marker: absent
+last step: extract-base80.tgz
+target written: yes, in whole or in part
+read-back: not done
+disk released: yes

@@ -1,0 +1,11 @@
+--- the copy against the image (no line: no difference)
+--- what the prototype adds to the tree
+224c224,226
+< ./tmp|Directory|drwxrwxrwt|root|wheel|2|
+---
+> ./tmp|Directory|drwxrwxrwt|root|wheel|4|
+> ./tmp/ai|Directory|drwxr-xr-x|root|wheel|2|
+> ./tmp/i|Directory|drwxr-xr-x|root|wheel|2|
+--- size of the tree
+Filesystem  1K-blocks      Used     Avail Capacity  Mounted on
+mfs:83324      126895      3264    117287     3%    /vt001/tree

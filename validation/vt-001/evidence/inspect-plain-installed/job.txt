@@ -1,0 +1,9 @@
+RIGFILE out b4b27a542e3612b8b79c0abd03cf766c7a3fda8755e085fa891a6d1864f3161f dev.list
+RIGFILE out d956de4a86731d4a8dc0d709fea38886b96f487d3cf2e90596c2c1e7a2dad6bc env-interfaces.txt
+RIGFILE out 6e66448bbdc6339eb346a291b4b709c0d4a329194a3f32254b6d307c2875f00f hash-files.txt
+RIGFILE out 9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa job-status
+RIGFILE out 2885ed48d8ecb02424d1c4e79fa5cbd739c0caa55395642b8094da8c84bf2b16 mail-root.txt
+RIGFILE out e7e0cc4439f0c8058cea915f6702f1b7378e2c4beccb119908bd7175a9a832d2 mounts.txt
+RIGFILE out 5b4c8269a67a399199f7e93537c2cb232d5fbdcc84f2b8afe92901de1509b6a1 system.txt
+archive of the results written to /dev/rsd4c
+=== job end 0

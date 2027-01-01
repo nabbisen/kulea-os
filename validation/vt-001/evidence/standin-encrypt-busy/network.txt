@@ -1,0 +1,4 @@
+packets captured on vio0 during the invocation: 271
+--- of them, those that are not with the service of the rig
+fe80::2 > ff02::1: icmp6: router advertisement
+--- end

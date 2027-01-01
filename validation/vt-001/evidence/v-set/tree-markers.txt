@@ -1,0 +1,10 @@
+--- at the step questions
+the hash in /tmp/vt001/response
+--- at the step partitioning
+the hash in /tmp/vt001/response
+--- at the step filesystems
+the hash in /tmp/vt001/response
+--- at the step sets
+the hash in /tmp/vt001/response
+--- at the step verification
+the hash in /tmp/vt001/response

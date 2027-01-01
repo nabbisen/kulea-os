@@ -1,0 +1,13 @@
+--- the disk of the run: sd5; the reference: sd6
+/dev/sd5a on /mnt/run type ffs (local, read-only)
+/dev/sd5h on /mnt/run/home type ffs (local, nodev, nosuid, read-only)
+/dev/sd5d on /mnt/run/tmp type ffs (local, nodev, nosuid, read-only)
+/dev/sd5f on /mnt/run/usr type ffs (local, nodev, nosuid, read-only)
+/dev/sd5g on /mnt/run/usr/local type ffs (local, nodev, nosuid, read-only)
+/dev/sd5e on /mnt/run/var type ffs (local, nodev, nosuid, read-only)
+/dev/sd6a on /mnt/ref type ffs (local, read-only)
+/dev/sd6h on /mnt/ref/home type ffs (local, nodev, nosuid, read-only)
+/dev/sd6d on /mnt/ref/tmp type ffs (local, nodev, nosuid, read-only)
+/dev/sd6f on /mnt/ref/usr type ffs (local, nodev, nosuid, read-only)
+/dev/sd6g on /mnt/ref/usr/local type ffs (local, nodev, nosuid, read-only)
+/dev/sd6e on /mnt/ref/var type ffs (local, nodev, nosuid, read-only)

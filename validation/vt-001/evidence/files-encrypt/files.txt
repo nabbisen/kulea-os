@@ -1,0 +1,17 @@
+objects of the run: 26579
+objects of the reference: 26579
+--- only in the installation of the run
+/var/log/install.resp.13975
+--- only in the reference
+/var/log/install.resp.20468
+--- in both, and different
+content /bsd
+content /etc/fstab
+content /etc/random.seed
+content /etc/rc.firsttime
+content /usr/share/relink/kernel/GENERIC.MP/bsd
+content /usr/share/relink/kernel/GENERIC.MP/gap.link
+content /usr/share/relink/kernel/GENERIC.MP/gap.o
+content /usr/share/relink/kernel/GENERIC.MP/lorder
+content /var/db/host.random
+content /var/db/kernel.SHA256

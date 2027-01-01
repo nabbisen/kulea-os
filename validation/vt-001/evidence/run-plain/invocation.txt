@@ -1,0 +1,19 @@
+--- install: ksh /mnt/in/backend.sh install sd2a 8.0/amd64 /mnt/in/response.conf /mnt/in/template sd1 plain /mnt/res
+exit status 3
+standard output:
+Signature Verified
+bsd.rd: OK
+backend: size of bsd.rd: 4897648
+backend: size of the kernel in it: 11005898
+backend: size of the RAM disk image: 3768320
+backend: the script is started
+backend: step questions
+backend: the script ended with status 1
+outcome: ended without the completion marker
+exit status of the script: 1
+completion marker: absent
+last step: questions
+target written: no
+read-back: not done
+disk released: yes
+standard error:

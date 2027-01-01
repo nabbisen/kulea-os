@@ -1,0 +1,7 @@
+outcome: completed
+exit status of the script: 0
+completion marker: present
+last step: end
+target written: yes, in whole or in part
+read-back: holds
+disk released: yes

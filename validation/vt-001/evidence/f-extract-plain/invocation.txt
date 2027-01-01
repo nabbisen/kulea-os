@@ -1,0 +1,50 @@
+--- install: env VT001_STOP_AT=extract-base80.tgz ktrace -i -t xX -f /mnt/ktrace.out ksh /mnt/in/backend.sh install sd2a 8.0/amd64 /mnt/in/response.conf /mnt/in/template sd1 plain /mnt/res standin
+exit status 1
+standard output:
+Signature Verified
+bsd.rd: OK
+backend: size of bsd.rd: 4897648
+backend: size of the kernel in it: 11005898
+backend: size of the RAM disk image: 3768320
+backend: the script is started
+backend: step questions
+backend: step partitioning
+backend: step filesystems
+backend: step sets
+backend: step verification
+backend: step extract-bsd
+backend: step extract-bsd.mp
+backend: step extract-bsd.rd
+backend: step extract-base80.tgz
+backend: the request to stop is sent at the step extract-base80.tgz
+backend: stopping the script on request
+backend: the script ended with status 143
+outcome: stopped on request
+exit status of the script: 143
+completion marker: absent
+last step: extract-base80.tgz
+target written: yes, in whole or in part
+read-back: not done
+disk released: yes
+backend: /vt001/tree is busy. Open files below it (fstat -f):
+USER     CMD          PID   FD MOUNT        INUM  MODE          R/W    SZ|DV
+/dev/sd0a on / type ffs (local)
+/dev/sd0l on /home type ffs (local, nodev, nosuid)
+/dev/sd0d on /tmp type ffs (local, nodev, nosuid)
+/dev/sd0f on /usr type ffs (local, nodev)
+/dev/sd0g on /usr/X11R6 type ffs (local, nodev)
+/dev/sd0h on /usr/local type ffs (local, nodev, wxallowed)
+/dev/sd0k on /usr/obj type ffs (local, nodev, nosuid)
+/dev/sd0j on /usr/src type ffs (local, nodev, nosuid)
+/dev/sd0e on /var type ffs (local, nodev, nosuid)
+mfs:33881 on /mnt type mfs (asynchronous, local, size=1048576 512-blocks)
+mfs:85760 on /vt001 type mfs (asynchronous, local, size=524288 512-blocks)
+mfs:68885 on /vt001/tree type mfs (asynchronous, local, size=262144 512-blocks)
+/dev/sd2a on /mnt2 type ffs (local, read-only)
+Device      512-blocks     Used    Avail Capacity  Priority
+/dev/sd0b      5508700        0  5508700     0%    0
+standard error:
+Terminated 
+umount: /vt001/tree: Device busy
+umount: /vt001/tree: Device busy
+backend: /vt001/tree not unmounted

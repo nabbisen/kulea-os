@@ -1,0 +1,72 @@
+--- at the step questions
+vt001-passphrase-marker-Kq7 in /tmp/ai/ai.conf
+vt001-passphrase-marker-Kq7 in /tmp/ai/ai.conf.tmp
+vt001-passphrase-marker-Kq7 in /tmp/vt001/response
+the hash in /tmp/vt001/response
+--- at the step volume
+vt001-passphrase-marker-Kq7 in /tmp/vt001/response
+the hash in /tmp/vt001/response
+--- at the step partitioning
+vt001-passphrase-marker-Kq7 in /tmp/vt001/response
+the hash in /tmp/vt001/response
+--- at the step filesystems
+vt001-passphrase-marker-Kq7 in /tmp/vt001/response
+the hash in /tmp/vt001/response
+--- at the step sets
+vt001-passphrase-marker-Kq7 in /tmp/vt001/response
+the hash in /tmp/vt001/response
+--- at the step verification
+vt001-passphrase-marker-Kq7 in /tmp/vt001/response
+the hash in /tmp/vt001/response
+--- at the step extract-bsd
+vt001-passphrase-marker-Kq7 in /tmp/vt001/response
+the hash in /tmp/vt001/response
+--- at the step extract-bsd.mp
+vt001-passphrase-marker-Kq7 in /tmp/vt001/response
+the hash in /tmp/vt001/response
+--- at the step extract-bsd.rd
+vt001-passphrase-marker-Kq7 in /tmp/vt001/response
+the hash in /tmp/vt001/response
+--- at the step extract-base80.tgz
+vt001-passphrase-marker-Kq7 in /tmp/vt001/response
+the hash in /tmp/vt001/response
+--- at the step extract-comp80.tgz
+vt001-passphrase-marker-Kq7 in /tmp/vt001/response
+the hash in /tmp/vt001/response
+--- at the step extract-man80.tgz
+vt001-passphrase-marker-Kq7 in /tmp/vt001/response
+the hash in /tmp/vt001/response
+--- at the step extract-game80.tgz
+vt001-passphrase-marker-Kq7 in /tmp/vt001/response
+the hash in /tmp/vt001/response
+--- at the step extract-xbase80.tgz
+vt001-passphrase-marker-Kq7 in /tmp/vt001/response
+the hash in /tmp/vt001/response
+--- at the step extract-xshare80.tgz
+vt001-passphrase-marker-Kq7 in /tmp/vt001/response
+the hash in /tmp/vt001/response
+--- at the step extract-xfont80.tgz
+vt001-passphrase-marker-Kq7 in /tmp/vt001/response
+the hash in /tmp/vt001/response
+--- at the step extract-xserv80.tgz
+vt001-passphrase-marker-Kq7 in /tmp/vt001/response
+the hash in /tmp/vt001/response
+--- at the step extract-site80.tgz
+vt001-passphrase-marker-Kq7 in /tmp/vt001/response
+the hash in /tmp/vt001/response
+--- at the step extract-BUILDINFO
+vt001-passphrase-marker-Kq7 in /tmp/vt001/response
+the hash in /tmp/vt001/response
+--- at the step configuration
+vt001-passphrase-marker-Kq7 in /tmp/vt001/response
+the hash in /tmp/vt001/response
+--- at the step devices
+vt001-passphrase-marker-Kq7 in /tmp/vt001/response
+the hash in /tmp/vt001/response
+--- at the step bootloader
+vt001-passphrase-marker-Kq7 in /tmp/vt001/response
+the hash in /tmp/vt001/response
+--- at the step relink
+vt001-passphrase-marker-Kq7 in /tmp/vt001/response
+the hash in /tmp/vt001/response
+--- at the step sitescript

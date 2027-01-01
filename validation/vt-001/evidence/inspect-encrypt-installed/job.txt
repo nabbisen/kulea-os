@@ -1,0 +1,10 @@
+umount: /mnt: Device busy
+RIGFILE out b4b27a542e3612b8b79c0abd03cf766c7a3fda8755e085fa891a6d1864f3161f dev.list
+RIGFILE out d956de4a86731d4a8dc0d709fea38886b96f487d3cf2e90596c2c1e7a2dad6bc env-interfaces.txt
+RIGFILE out 6e66448bbdc6339eb346a291b4b709c0d4a329194a3f32254b6d307c2875f00f hash-files.txt
+RIGFILE out 4355a46b19d348dc2f57c046f8ef63d4538ebb936000f3c9ee954a27460dd865 job-status
+RIGFILE out 2885ed48d8ecb02424d1c4e79fa5cbd739c0caa55395642b8094da8c84bf2b16 mail-root.txt
+RIGFILE out 1c47a614e09707a174f18999756fbe44b08bf0ae3d9827bb82fb0a55e5bc1bfb mounts.txt
+RIGFILE out 8075af4740eacd0be90a01b2f6d2b1b44e8604dd1622c633efc3084a927617e9 system.txt
+archive of the results written to /dev/rsd4c
+=== job end 1

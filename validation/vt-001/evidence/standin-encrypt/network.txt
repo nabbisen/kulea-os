@@ -1,0 +1,3 @@
+packets captured on vio0 during the invocation: 270
+--- of them, those that are not with the service of the rig
+--- end

@@ -1,0 +1,7 @@
+#!/bin/sh
+# VT-001: the test site script (H-006-01, design item 5). The installation
+# script runs it with the installed system as its root. It writes one line to
+# one file and ends with the status of the variant that the builder of the
+# source of the sets put here. It is not the site script of the product.
+echo "vt001 install.site ran" >>/root/vt001-site.txt
+exit 0

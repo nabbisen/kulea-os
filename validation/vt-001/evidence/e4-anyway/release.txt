@@ -1,0 +1,8 @@
+overwritten and removed: tmp/vt001/response (1586 bytes)
+overwritten and removed: tmp/ai/ai.conf (795 bytes)
+overwritten and removed: tmp/ai/ai.conf.tmp (869 bytes)
+overwritten and removed: tmp/vt001/template (68 bytes)
+overwritten and removed: tmp/i/disklabel.auto (68 bytes)
+processes with files open on the mounted filesystems of sd1:
+volume sd5 assembled on sd1: bioctl -d
+released

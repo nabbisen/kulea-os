@@ -1,0 +1,20 @@
+=== /etc/fstab
+< 89d00621155d219e.b none swap sw
+< 89d00621155d219e.a / ffs rw 1 1
+< 89d00621155d219e.h /home ffs rw,nodev,nosuid 1 2
+< 89d00621155d219e.d /tmp ffs rw,nodev,nosuid 1 2
+< 89d00621155d219e.f /usr ffs rw,nodev 1 2
+< 89d00621155d219e.g /usr/local ffs rw,wxallowed,nodev 1 2
+< 89d00621155d219e.e /var ffs rw,nodev,nosuid 1 2
+> 3cbb7531ff59cdfc.b none swap sw
+> 3cbb7531ff59cdfc.a / ffs rw 1 1
+> 3cbb7531ff59cdfc.h /home ffs rw,nodev,nosuid 1 2
+> 3cbb7531ff59cdfc.d /tmp ffs rw,nodev,nosuid 1 2
+> 3cbb7531ff59cdfc.f /usr ffs rw,nodev 1 2
+> 3cbb7531ff59cdfc.g /usr/local ffs rw,wxallowed,nodev 1 2
+> 3cbb7531ff59cdfc.e /var ffs rw,nodev,nosuid 1 2
+=== /etc/random.seed
+(a key or a seed: not shown)
+=== /etc/rc.firsttime
+< ( /usr/bin/mail -s 'vt001.my.domain install response file' root </var/log/install.resp.20468 && rm /var/log/install.resp.20468 ) >/dev/null 2>&1 &
+> ( /usr/bin/mail -s 'vt001.my.domain install response file' root </var/log/install.resp.13975 && rm /var/log/install.resp.13975 ) >/dev/null 2>&1 &

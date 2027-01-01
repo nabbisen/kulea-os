@@ -1,0 +1,19 @@
+--- conditions
+2026-12-30T09:23:47Z
+OpenBSD rig.my.domain 8.0 GENERIC.MP#84
+controlling terminal of the job: ??      
+/etc/installurl: https://cdn.openbsd.org/pub/OpenBSD
+relinking of the kernel: ended (waited 15 s)
+=== part control, cipher plain
+--- measurement before
+=== measurement end
+lines 27927
+sha256 ed4fe13d98194fd46c999073a9046c1b6e62107932fd22ba1001837513e09cf4
+--- measurement after
+=== measurement end
+lines 27927
+sha256 ed4fe13d98194fd46c999073a9046c1b6e62107932fd22ba1001837513e09cf4
+RIGFILE out 9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa job-status
+RIGFILE out 53f0e0774d843c718b4359455bb1e48f9a15896de8e940d2ee01545961e14262 run.tgz
+archive of the results written to /dev/rsd4c
+=== job end 0

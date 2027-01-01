@@ -1,0 +1,87 @@
+--- softraid volumes when this system had started
+--- disklabel of sd1
+type: SCSI
+disk: SCSI disk
+label: Block Device    
+duid: 2160b9eb8f2cedaa
+flags:
+bytes/sector: 512
+sectors/track: 63
+tracks/cylinder: 255
+sectors/cylinder: 16065
+cylinders: 5221
+total sectors: 83886080 # total bytes: 40960.0M
+boundstart: 532544
+boundend: 83886047
+
+16 partitions:
+  a:         40700.0M           532544    RAID                    
+  c:         40960.0M                0  unused                    
+  i:           260.0M               64   MSDOS                    
+--- the volume, attached with the test passphrase
+softraid0: CRYPTO volume attached as sd5
+status of bioctl: 0
+Volume      Status               Size Device  
+softraid0 0 Online        42676723200 sd5     CRYPTO
+          0 Online        42676723200 0:0.0   noencl <sd1a>
+--- disklabel of the volume sd5
+type: SCSI
+disk: SCSI disk
+label: SR CRYPTO
+duid: 38c426fd65e878c0
+flags:
+bytes/sector: 512
+sectors/track: 63
+tracks/cylinder: 255
+sectors/cylinder: 16065
+cylinders: 5188
+total sectors: 83352975 # total bytes: 40699.7M
+boundstart: 532544
+boundend: 83352942
+
+16 partitions:
+  a:          1024.0M           532544  4.2BSD   2048 16384 12960 
+  b:          1024.0M          2629696    swap                    
+  c:         40699.7M                0  unused                    
+  d:          1024.0M          4726848  4.2BSD   2048 16384 12960 
+  e:          4096.0M          6824000  4.2BSD   2048 16384 12960 
+  f:          8192.0M         15212608  4.2BSD   2048 16384 12960 
+  g:         10240.0M         31989824  4.2BSD   2048 16384 12960 
+  h:         14839.6M         52961344  4.2BSD   2048 16384 12960 
+  i:           260.0M               64   MSDOS                    
+--- the filesystem on sd1i
+objects: 7
+regular files: 3
+in its root directory: efi 
+./efi/BOOT/BOOTIA32.EFI
+./efi/BOOT/BOOTX64.EFI
+./efi/openbsd/BOOTX64.EFI
+--- the filesystem on sd5a
+objects: 1862
+regular files: 513
+in its root directory: .cshrc .profile altroot bin bsd bsd.rd bsd.sp dev etc home install.site mnt root sbin sys tmp usr var 
+umount: /mnt/left: Device busy
+--- the filesystem on sd5d
+objects: 1
+regular files: 0
+in its root directory: 
+--- the filesystem on sd5e
+objects: 141
+regular files: 69
+in its root directory: account agentx audit authpf backups cache crash cron db empty games log mail nsd quotas run spool sysmerge syspatch tmp unbound www yp 
+--- the filesystem on sd5f
+objects: 25750
+regular files: 24701
+in its root directory: X11R6 bin games include lib libdata libexec local mdec obj sbin share src xobj 
+--- the filesystem on sd5g
+objects: 74
+regular files: 0
+in its root directory: bin include info lib libdata libexec man sbin share 
+--- the filesystem on sd5h
+objects: 10
+regular files: 7
+in its root directory: vt001user 
+RIGFILE out 4355a46b19d348dc2f57c046f8ef63d4538ebb936000f3c9ee954a27460dd865 job-status
+RIGFILE out c2e496be96619653e316ced00fe3c570415629eb0ca7c62e1067728c0b7b9ce6 left.txt
+archive of the results written to /dev/rsd4c
+=== job end 1

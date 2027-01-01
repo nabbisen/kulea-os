@@ -1,0 +1,263 @@
+.|Directory|drwxr-xr-x|root|wheel|11|
+./.profile|Regular File|-rw-r--r--|root|wheel|1|c06ce29bd3420600ba9d61365846790b73ddf7ffe7a409fce2560cca779ba015
+./autoinstall|Symbolic Link|lrwxr-xr-x|root|wheel|1|-> install.sub
+./bin|Directory|drwxr-xr-x|root|wheel|2|
+./bin/arch|Regular File|-rwxr-xr-x|root|wheel|76|ca3d0e8a6f29b380f3b33eb6053289447bf09f9139b36403bbec752ea267ba96
+./bin/cat|Regular File|-rwxr-xr-x|root|wheel|76|ca3d0e8a6f29b380f3b33eb6053289447bf09f9139b36403bbec752ea267ba96
+./bin/chgrp|Regular File|-rwxr-xr-x|root|wheel|76|ca3d0e8a6f29b380f3b33eb6053289447bf09f9139b36403bbec752ea267ba96
+./bin/chmod|Regular File|-rwxr-xr-x|root|wheel|76|ca3d0e8a6f29b380f3b33eb6053289447bf09f9139b36403bbec752ea267ba96
+./bin/cp|Regular File|-rwxr-xr-x|root|wheel|76|ca3d0e8a6f29b380f3b33eb6053289447bf09f9139b36403bbec752ea267ba96
+./bin/date|Regular File|-rwxr-xr-x|root|wheel|76|ca3d0e8a6f29b380f3b33eb6053289447bf09f9139b36403bbec752ea267ba96
+./bin/dd|Regular File|-rwxr-xr-x|root|wheel|76|ca3d0e8a6f29b380f3b33eb6053289447bf09f9139b36403bbec752ea267ba96
+./bin/df|Regular File|-rwxr-xr-x|root|wheel|76|ca3d0e8a6f29b380f3b33eb6053289447bf09f9139b36403bbec752ea267ba96
+./bin/ed|Regular File|-rwxr-xr-x|root|wheel|76|ca3d0e8a6f29b380f3b33eb6053289447bf09f9139b36403bbec752ea267ba96
+./bin/eject|Regular File|-rwxr-xr-x|root|wheel|76|ca3d0e8a6f29b380f3b33eb6053289447bf09f9139b36403bbec752ea267ba96
+./bin/hostname|Regular File|-rwxr-xr-x|root|wheel|76|ca3d0e8a6f29b380f3b33eb6053289447bf09f9139b36403bbec752ea267ba96
+./bin/ksh|Regular File|-rwxr-xr-x|root|wheel|76|ca3d0e8a6f29b380f3b33eb6053289447bf09f9139b36403bbec752ea267ba96
+./bin/ln|Regular File|-rwxr-xr-x|root|wheel|76|ca3d0e8a6f29b380f3b33eb6053289447bf09f9139b36403bbec752ea267ba96
+./bin/ls|Regular File|-rwxr-xr-x|root|wheel|76|ca3d0e8a6f29b380f3b33eb6053289447bf09f9139b36403bbec752ea267ba96
+./bin/mkdir|Regular File|-rwxr-xr-x|root|wheel|76|ca3d0e8a6f29b380f3b33eb6053289447bf09f9139b36403bbec752ea267ba96
+./bin/mt|Regular File|-rwxr-xr-x|root|wheel|76|ca3d0e8a6f29b380f3b33eb6053289447bf09f9139b36403bbec752ea267ba96
+./bin/mv|Regular File|-rwxr-xr-x|root|wheel|76|ca3d0e8a6f29b380f3b33eb6053289447bf09f9139b36403bbec752ea267ba96
+./bin/pax|Regular File|-rwxr-xr-x|root|wheel|76|ca3d0e8a6f29b380f3b33eb6053289447bf09f9139b36403bbec752ea267ba96
+./bin/rm|Regular File|-rwxr-xr-x|root|wheel|76|ca3d0e8a6f29b380f3b33eb6053289447bf09f9139b36403bbec752ea267ba96
+./bin/sh|Regular File|-rwxr-xr-x|root|wheel|76|ca3d0e8a6f29b380f3b33eb6053289447bf09f9139b36403bbec752ea267ba96
+./bin/sha256|Regular File|-rwxr-xr-x|root|wheel|76|ca3d0e8a6f29b380f3b33eb6053289447bf09f9139b36403bbec752ea267ba96
+./bin/sha512|Regular File|-rwxr-xr-x|root|wheel|76|ca3d0e8a6f29b380f3b33eb6053289447bf09f9139b36403bbec752ea267ba96
+./bin/sleep|Regular File|-rwxr-xr-x|root|wheel|76|ca3d0e8a6f29b380f3b33eb6053289447bf09f9139b36403bbec752ea267ba96
+./bin/stty|Regular File|-rwxr-xr-x|root|wheel|76|ca3d0e8a6f29b380f3b33eb6053289447bf09f9139b36403bbec752ea267ba96
+./bin/sync|Regular File|-rwxr-xr-x|root|wheel|76|ca3d0e8a6f29b380f3b33eb6053289447bf09f9139b36403bbec752ea267ba96
+./bin/tar|Regular File|-rwxr-xr-x|root|wheel|76|ca3d0e8a6f29b380f3b33eb6053289447bf09f9139b36403bbec752ea267ba96
+./dev|Directory|drwxr-xr-x|root|wheel|2|
+./dev/MAKEDEV|Regular File|-rw-r--r--|root|wheel|1|497bb03c46ec25797ee05a8809fac34cf10f7bdf2c02a09999754f62ef20f63d
+./dev/bio|Character Device|crw-------|root|wheel|1|79,0
+./dev/bpf|Character Device|crw-------|root|wheel|1|23,0
+./dev/bpf0|Character Device|crw-------|root|wheel|1|23,0
+./dev/cd0a|Block Device|brw-r-----|root|operator|1|6,0
+./dev/cd0c|Block Device|brw-r-----|root|operator|1|6,2
+./dev/console|Character Device|crw-------|root|wheel|1|0,0
+./dev/cua00|Character Device|crw-rw----|root|dialer|1|8,128
+./dev/cua01|Character Device|crw-rw----|root|dialer|1|8,129
+./dev/diskmap|Character Device|crw-r-----|root|operator|1|90,0
+./dev/efi|Character Device|crw-------|root|wheel|1|84,0
+./dev/enrst0|Character Device|crw-rw----|root|operator|1|14,3
+./dev/erst0|Character Device|crw-rw----|root|operator|1|14,2
+./dev/fd0a|Block Device|brw-r-----|root|operator|1|2,0
+./dev/fd0b|Block Device|brw-r-----|root|operator|1|2,1
+./dev/fd0c|Block Device|brw-r-----|root|operator|1|2,2
+./dev/fd0i|Block Device|brw-r-----|root|operator|1|2,8
+./dev/klog|Character Device|crw-------|root|wheel|1|7,0
+./dev/kmem|Character Device|crw-r-----|root|kmem|1|2,1
+./dev/ksyms|Character Device|crw-r-----|root|kmem|1|50,0
+./dev/mem|Character Device|crw-r-----|root|kmem|1|2,0
+./dev/nrst0|Character Device|crw-rw----|root|operator|1|14,1
+./dev/null|Character Device|crw-rw-rw-|root|wheel|1|2,2
+./dev/random|Symbolic Link|lrwxr-xr-x|root|wheel|1|-> urandom
+./dev/rcd0a|Character Device|crw-r-----|root|operator|1|15,0
+./dev/rcd0c|Character Device|crw-r-----|root|operator|1|15,2
+./dev/rd0a|Block Device|brw-r-----|root|operator|1|17,0
+./dev/rd0c|Block Device|brw-r-----|root|operator|1|17,2
+./dev/rfd0a|Character Device|crw-r-----|root|operator|1|9,0
+./dev/rfd0b|Character Device|crw-r-----|root|operator|1|9,1
+./dev/rfd0c|Character Device|crw-r-----|root|operator|1|9,2
+./dev/rfd0i|Character Device|crw-r-----|root|operator|1|9,8
+./dev/rrd0a|Character Device|crw-r-----|root|operator|1|47,0
+./dev/rrd0c|Character Device|crw-r-----|root|operator|1|47,2
+./dev/rsd0a|Character Device|crw-r-----|root|operator|1|13,0
+./dev/rsd0b|Character Device|crw-r-----|root|operator|1|13,1
+./dev/rsd0c|Character Device|crw-r-----|root|operator|1|13,2
+./dev/rsd0d|Character Device|crw-r-----|root|operator|1|13,3
+./dev/rsd0e|Character Device|crw-r-----|root|operator|1|13,4
+./dev/rsd0f|Character Device|crw-r-----|root|operator|1|13,5
+./dev/rsd0g|Character Device|crw-r-----|root|operator|1|13,6
+./dev/rsd0h|Character Device|crw-r-----|root|operator|1|13,7
+./dev/rsd0i|Character Device|crw-r-----|root|operator|1|13,8
+./dev/rsd0j|Character Device|crw-r-----|root|operator|1|13,9
+./dev/rsd0k|Character Device|crw-r-----|root|operator|1|13,10
+./dev/rsd0l|Character Device|crw-r-----|root|operator|1|13,11
+./dev/rsd0m|Character Device|crw-r-----|root|operator|1|13,12
+./dev/rsd0n|Character Device|crw-r-----|root|operator|1|13,13
+./dev/rsd0o|Character Device|crw-r-----|root|operator|1|13,14
+./dev/rsd0p|Character Device|crw-r-----|root|operator|1|13,15
+./dev/rst0|Character Device|crw-rw----|root|operator|1|14,0
+./dev/rwd0a|Character Device|crw-r-----|root|operator|1|3,0
+./dev/rwd0b|Character Device|crw-r-----|root|operator|1|3,1
+./dev/rwd0c|Character Device|crw-r-----|root|operator|1|3,2
+./dev/rwd0d|Character Device|crw-r-----|root|operator|1|3,3
+./dev/rwd0e|Character Device|crw-r-----|root|operator|1|3,4
+./dev/rwd0f|Character Device|crw-r-----|root|operator|1|3,5
+./dev/rwd0g|Character Device|crw-r-----|root|operator|1|3,6
+./dev/rwd0h|Character Device|crw-r-----|root|operator|1|3,7
+./dev/rwd0i|Character Device|crw-r-----|root|operator|1|3,8
+./dev/rwd0j|Character Device|crw-r-----|root|operator|1|3,9
+./dev/rwd0k|Character Device|crw-r-----|root|operator|1|3,10
+./dev/rwd0l|Character Device|crw-r-----|root|operator|1|3,11
+./dev/rwd0m|Character Device|crw-r-----|root|operator|1|3,12
+./dev/rwd0n|Character Device|crw-r-----|root|operator|1|3,13
+./dev/rwd0o|Character Device|crw-r-----|root|operator|1|3,14
+./dev/rwd0p|Character Device|crw-r-----|root|operator|1|3,15
+./dev/sd0a|Block Device|brw-r-----|root|operator|1|4,0
+./dev/sd0b|Block Device|brw-r-----|root|operator|1|4,1
+./dev/sd0c|Block Device|brw-r-----|root|operator|1|4,2
+./dev/sd0d|Block Device|brw-r-----|root|operator|1|4,3
+./dev/sd0e|Block Device|brw-r-----|root|operator|1|4,4
+./dev/sd0f|Block Device|brw-r-----|root|operator|1|4,5
+./dev/sd0g|Block Device|brw-r-----|root|operator|1|4,6
+./dev/sd0h|Block Device|brw-r-----|root|operator|1|4,7
+./dev/sd0i|Block Device|brw-r-----|root|operator|1|4,8
+./dev/sd0j|Block Device|brw-r-----|root|operator|1|4,9
+./dev/sd0k|Block Device|brw-r-----|root|operator|1|4,10
+./dev/sd0l|Block Device|brw-r-----|root|operator|1|4,11
+./dev/sd0m|Block Device|brw-r-----|root|operator|1|4,12
+./dev/sd0n|Block Device|brw-r-----|root|operator|1|4,13
+./dev/sd0o|Block Device|brw-r-----|root|operator|1|4,14
+./dev/sd0p|Block Device|brw-r-----|root|operator|1|4,15
+./dev/stderr|Character Device|crw-rw-rw-|root|wheel|1|22,2
+./dev/stdin|Character Device|crw-rw-rw-|root|wheel|1|22,0
+./dev/stdout|Character Device|crw-rw-rw-|root|wheel|1|22,1
+./dev/tty|Character Device|crw-rw-rw-|root|wheel|1|1,0
+./dev/tty00|Character Device|crw-rw----|root|dialer|1|8,0
+./dev/tty01|Character Device|crw-rw----|root|dialer|1|8,1
+./dev/ttyC0|Character Device|crw-------|root|wheel|1|12,0
+./dev/urandom|Character Device|crw-r--r--|root|wheel|1|45,0
+./dev/wd0a|Block Device|brw-r-----|root|operator|1|0,0
+./dev/wd0b|Block Device|brw-r-----|root|operator|1|0,1
+./dev/wd0c|Block Device|brw-r-----|root|operator|1|0,2
+./dev/wd0d|Block Device|brw-r-----|root|operator|1|0,3
+./dev/wd0e|Block Device|brw-r-----|root|operator|1|0,4
+./dev/wd0f|Block Device|brw-r-----|root|operator|1|0,5
+./dev/wd0g|Block Device|brw-r-----|root|operator|1|0,6
+./dev/wd0h|Block Device|brw-r-----|root|operator|1|0,7
+./dev/wd0i|Block Device|brw-r-----|root|operator|1|0,8
+./dev/wd0j|Block Device|brw-r-----|root|operator|1|0,9
+./dev/wd0k|Block Device|brw-r-----|root|operator|1|0,10
+./dev/wd0l|Block Device|brw-r-----|root|operator|1|0,11
+./dev/wd0m|Block Device|brw-r-----|root|operator|1|0,12
+./dev/wd0n|Block Device|brw-r-----|root|operator|1|0,13
+./dev/wd0o|Block Device|brw-r-----|root|operator|1|0,14
+./dev/wd0p|Block Device|brw-r-----|root|operator|1|0,15
+./dev/wskbd0|Character Device|crw-------|root|wheel|1|67,0
+./dev/wskbd1|Character Device|crw-------|root|wheel|1|67,1
+./dev/wskbd2|Character Device|crw-------|root|wheel|1|67,2
+./dev/xf86|Character Device|crw-------|root|wheel|1|2,4
+./dev/zero|Character Device|crw-rw-rw-|root|wheel|1|2,12
+./etc|Directory|drwxr-xr-x|root|wheel|5|
+./etc/firmware|Directory|drwxr-xr-x|root|wheel|2|
+./etc/firmware/bnx-b06|Regular File|-rw-r--r--|root|wheel|1|2c3c636f48344be4da22e137634407965c457d8fe2b4fc0d4240cdb0d237d84e
+./etc/firmware/bnx-b09|Regular File|-rw-r--r--|root|wheel|1|bb9791864e4e9cb48fed9f81a18fb0bf12f0d21fddec938353328fa77b88a279
+./etc/firmware/bnx-rv2p|Regular File|-rw-r--r--|root|wheel|1|42d30222d37c597c47d727a4dc76432a355359d38266e676473016ad8e017f3e
+./etc/firmware/bnx-xi-rv2p|Regular File|-rw-r--r--|root|wheel|1|b9cc21e013a2aa7f93592a6e40f8c0e17a03e62dfdf96ae50dead988ac17edf2
+./etc/firmware/bnx-xi90-rv2p|Regular File|-rw-r--r--|root|wheel|1|fb62c01b0e866a2c796fc3b9ff649bdd4b8868fb3bf64b133d9f54add40d5b27
+./etc/firmware/kue|Regular File|-rw-r--r--|root|wheel|1|5c705f64cf3dd416cbc9dffb9b1f047ff946896d6e2e658b001598bda1ff347c
+./etc/firmware/ral-rt2561|Regular File|-rw-r--r--|root|wheel|1|955792180c61929abc63b8b01cc1eb67f75f67e3b4f4fc4c9b29ee74f7e029b7
+./etc/firmware/ral-rt2561s|Regular File|-rw-r--r--|root|wheel|1|248154ae562ea7e310aac323baa5c9ee723709848ae8e88650f15b43f85a6165
+./etc/firmware/ral-rt2661|Regular File|-rw-r--r--|root|wheel|1|b01b17c7ec9832567a4a23abe750e66b339636a5eccf1e596ee780e479aa3b7f
+./etc/firmware/ral-rt2860|Regular File|-rw-r--r--|root|wheel|1|ed78c156deb42da92f84181dfd6e0c3148efd89c4212521c4349d879496d1c1e
+./etc/firmware/ral-rt3290|Regular File|-rw-r--r--|root|wheel|1|9e8e2b0228dac355af7002048d4706b562979d208b11389bcf6ac28f83f676c2
+./etc/firmware/rsu-rtl8712|Regular File|-rw-r--r--|root|wheel|1|6e84ec69c300b0182c9bc8fa41e88281eeb04013c4a34c341748052c3c6a9d3d
+./etc/firmware/rtwn-rtl8188e|Regular File|-rw-r--r--|root|wheel|1|ca778610db58042c395141918b319c76df10a83dbd0aa9b3db6a9bb01c477cce
+./etc/firmware/rtwn-rtl8192cU|Regular File|-rw-r--r--|root|wheel|1|2d6ad600581c5792d2de9c2bd31617563dbbe50f2ba709acf35ea36158586f01
+./etc/firmware/rtwn-rtl8192cU_B|Regular File|-rw-r--r--|root|wheel|1|a5a32fcb5c9876b63472aafaab4b6ec37104f23c48becb52e0b57c7a326d755b
+./etc/firmware/rtwn-rtl8723|Regular File|-rw-r--r--|root|wheel|1|9b6d8f2546834b69abc675fe4450e5d92f6ecbeaa22619d9047b8e5f27909d4e
+./etc/firmware/rtwn-rtl8723_B|Regular File|-rw-r--r--|root|wheel|1|a8d1b37e7585445f599de24f4b655b194857e2c836f450798be04f67b3898305
+./etc/firmware/rum-rt2573|Regular File|-rw-r--r--|root|wheel|1|a57745fa55b7700ff410bc69f3630c889e46d771ac17f6c48bda1c02908116bc
+./etc/firmware/run-rt2870|Regular File|-rw-r--r--|root|wheel|1|38975a6cfb7cdc5c45275d6533dbc5802b99a43a174acde255aaf1de41354fe3
+./etc/firmware/run-rt3071|Regular File|-rw-r--r--|root|wheel|1|29dde613c43531d153840a1529c017d150e590329b8ed58efcfee9974ddb512d
+./etc/firmware/urtwn-rtl8188eu|Regular File|-rw-r--r--|root|wheel|1|1241ddbfc87f0495e0bf09d8b94c94680b60a3d8eeab89462b3c4d8d3e8a1ee0
+./etc/firmware/urtwn-rtl8188ftv|Regular File|-rw-r--r--|root|wheel|1|e6189d6d7032b83f0ed4284629c43db66262449a866f33fd329e611239f62e1f
+./etc/firmware/urtwn-rtl8192cT|Regular File|-rw-r--r--|root|wheel|1|da7c57ce4426864c7ff2e417373098046a9454f7b8108ed42210209bfa9d07bc
+./etc/firmware/urtwn-rtl8192cU|Regular File|-rw-r--r--|root|wheel|1|99c540f91f473829b67840395f74e9d8caeb06b9f0c430872473ff5357fa3bb1
+./etc/firmware/urtwn-rtl8192eu|Regular File|-rw-r--r--|root|wheel|1|c6e5beeeb2a716ce417a9ede5974d0876b18ebf0368c195da8a181f6ba6d9b4b
+./etc/firmware/zd1211|Regular File|-rw-r--r--|root|wheel|1|1fce695719db781e6df983111309284703f96c73896cf092a4b1edbee1611fe5
+./etc/firmware/zd1211b|Regular File|-rw-r--r--|root|wheel|1|c2589e2d761a72a88fda208a255bc9eeb6fab35b9f9127165cfb3290b9ede104
+./etc/fstab|Symbolic Link|lrwxr-xr-x|root|wheel|1|-> /tmp/i/fstab.shadow
+./etc/group|Regular File|-rw-r--r--|root|wheel|1|c039f20b8f70ada2602f7bb9c6e7b2a8d22a24b7a5c5b161f7c4d872596692e2
+./etc/hosts|Symbolic Link|lrwxr-xr-x|root|wheel|1|-> /tmp/i/hosts
+./etc/passwd|Regular File|-rw-r--r--|root|wheel|1|e18be9ab50193962e045641951b897623c823719760284f96814d4a169ba882f
+./etc/protocols|Regular File|-rw-r--r--|root|wheel|1|dd97f28220a7ffcb51b258c08c9dfa74f675d98a7566e361e5d97d4b5e2746fe
+./etc/pwd.db|Regular File|-rw-r--r--|root|wheel|1|b543f28836b313e2a1113d6669ef540da2a02141c6063deafed0cb56f7f0c7cb
+./etc/services|Regular File|-rw-r--r--|root|wheel|1|5d18d5946ad4081480a252a189fcd1dadab127a0968d41ab21401591c1f92a5d
+./etc/signify|Directory|drwxr-xr-x|root|wheel|2|
+./etc/signify/openbsd-80-base.pub|Regular File|-rw-r--r--|root|wheel|1|fd6c45a7d0ff1755b56cb4964464ea8a8368523da0025e875c4cfe4e46c0fdd3
+./etc/spwd.db|Regular File|-rw-r-----|root|_shadow|1|d8d42b91968cda682daf522c8a1f49962a7c3436640d97e5379fd5d78579139f
+./etc/ssl|Directory|drwxr-xr-x|root|wheel|2|
+./etc/ssl/cert.pem|Regular File|-r--r--r--|root|bin|1|cad94f6b9a764435298bce92fe63eb99b2dd43db2fbff5b6ff891eb193878215
+./install|Symbolic Link|lrwxr-xr-x|root|wheel|1|-> install.sub
+./install.md|Regular File|-rw-r--r--|root|wheel|1|081b3a929db705833dd9024fb3dcd7bd503ffa3241e26cfa7a0fbfec47048d93
+./install.sub|Regular File|-rwxr-xr-x|root|wheel|1|9e0244de4115a571aa91ea81c340f09d916f3467cda8d055033ec09bcc769d60
+./mnt|Directory|drwxr-xr-x|root|wheel|2|
+./mnt2|Directory|drwxr-xr-x|root|wheel|2|
+./sbin|Directory|drwxr-xr-x|root|wheel|2|
+./sbin/bioctl|Regular File|-rwxr-xr-x|root|wheel|76|ca3d0e8a6f29b380f3b33eb6053289447bf09f9139b36403bbec752ea267ba96
+./sbin/chown|Regular File|-rwxr-xr-x|root|wheel|76|ca3d0e8a6f29b380f3b33eb6053289447bf09f9139b36403bbec752ea267ba96
+./sbin/dhcpleased|Regular File|-rwxr-xr-x|root|wheel|76|ca3d0e8a6f29b380f3b33eb6053289447bf09f9139b36403bbec752ea267ba96
+./sbin/disklabel|Regular File|-rwxr-xr-x|root|wheel|76|ca3d0e8a6f29b380f3b33eb6053289447bf09f9139b36403bbec752ea267ba96
+./sbin/dmesg|Regular File|-rwxr-xr-x|root|wheel|76|ca3d0e8a6f29b380f3b33eb6053289447bf09f9139b36403bbec752ea267ba96
+./sbin/fdisk|Regular File|-rwxr-xr-x|root|wheel|76|ca3d0e8a6f29b380f3b33eb6053289447bf09f9139b36403bbec752ea267ba96
+./sbin/fsck|Regular File|-rwxr-xr-x|root|wheel|76|ca3d0e8a6f29b380f3b33eb6053289447bf09f9139b36403bbec752ea267ba96
+./sbin/fsck_ffs|Regular File|-rwxr-xr-x|root|wheel|76|ca3d0e8a6f29b380f3b33eb6053289447bf09f9139b36403bbec752ea267ba96
+./sbin/fsck_msdos|Regular File|-rwxr-xr-x|root|wheel|76|ca3d0e8a6f29b380f3b33eb6053289447bf09f9139b36403bbec752ea267ba96
+./sbin/growfs|Regular File|-rwxr-xr-x|root|wheel|76|ca3d0e8a6f29b380f3b33eb6053289447bf09f9139b36403bbec752ea267ba96
+./sbin/halt|Regular File|-rwxr-xr-x|root|wheel|76|ca3d0e8a6f29b380f3b33eb6053289447bf09f9139b36403bbec752ea267ba96
+./sbin/ifconfig|Regular File|-rwxr-xr-x|root|wheel|76|ca3d0e8a6f29b380f3b33eb6053289447bf09f9139b36403bbec752ea267ba96
+./sbin/init|Regular File|-rwxr-xr-x|root|wheel|76|ca3d0e8a6f29b380f3b33eb6053289447bf09f9139b36403bbec752ea267ba96
+./sbin/kbd|Regular File|-rwxr-xr-x|root|wheel|76|ca3d0e8a6f29b380f3b33eb6053289447bf09f9139b36403bbec752ea267ba96
+./sbin/mknod|Regular File|-rwxr-xr-x|root|wheel|76|ca3d0e8a6f29b380f3b33eb6053289447bf09f9139b36403bbec752ea267ba96
+./sbin/mount|Regular File|-rwxr-xr-x|root|wheel|76|ca3d0e8a6f29b380f3b33eb6053289447bf09f9139b36403bbec752ea267ba96
+./sbin/mount_cd9660|Regular File|-rwxr-xr-x|root|wheel|76|ca3d0e8a6f29b380f3b33eb6053289447bf09f9139b36403bbec752ea267ba96
+./sbin/mount_ext2fs|Regular File|-rwxr-xr-x|root|wheel|76|ca3d0e8a6f29b380f3b33eb6053289447bf09f9139b36403bbec752ea267ba96
+./sbin/mount_ffs|Regular File|-rwxr-xr-x|root|wheel|76|ca3d0e8a6f29b380f3b33eb6053289447bf09f9139b36403bbec752ea267ba96
+./sbin/mount_msdos|Regular File|-rwxr-xr-x|root|wheel|76|ca3d0e8a6f29b380f3b33eb6053289447bf09f9139b36403bbec752ea267ba96
+./sbin/mount_nfs|Regular File|-rwxr-xr-x|root|wheel|76|ca3d0e8a6f29b380f3b33eb6053289447bf09f9139b36403bbec752ea267ba96
+./sbin/mount_udf|Regular File|-rwxr-xr-x|root|wheel|76|ca3d0e8a6f29b380f3b33eb6053289447bf09f9139b36403bbec752ea267ba96
+./sbin/newfs|Regular File|-rwxr-xr-x|root|wheel|76|ca3d0e8a6f29b380f3b33eb6053289447bf09f9139b36403bbec752ea267ba96
+./sbin/newfs_msdos|Regular File|-rwxr-xr-x|root|wheel|76|ca3d0e8a6f29b380f3b33eb6053289447bf09f9139b36403bbec752ea267ba96
+./sbin/ping|Regular File|-rwxr-xr-x|root|wheel|76|ca3d0e8a6f29b380f3b33eb6053289447bf09f9139b36403bbec752ea267ba96
+./sbin/ping6|Regular File|-rwxr-xr-x|root|wheel|76|ca3d0e8a6f29b380f3b33eb6053289447bf09f9139b36403bbec752ea267ba96
+./sbin/reboot|Regular File|-rwxr-xr-x|root|wheel|76|ca3d0e8a6f29b380f3b33eb6053289447bf09f9139b36403bbec752ea267ba96
+./sbin/resolvd|Regular File|-rwxr-xr-x|root|wheel|76|ca3d0e8a6f29b380f3b33eb6053289447bf09f9139b36403bbec752ea267ba96
+./sbin/restore|Regular File|-rwxr-xr-x|root|wheel|76|ca3d0e8a6f29b380f3b33eb6053289447bf09f9139b36403bbec752ea267ba96
+./sbin/route|Regular File|-rwxr-xr-x|root|wheel|76|ca3d0e8a6f29b380f3b33eb6053289447bf09f9139b36403bbec752ea267ba96
+./sbin/slaacd|Regular File|-rwxr-xr-x|root|wheel|76|ca3d0e8a6f29b380f3b33eb6053289447bf09f9139b36403bbec752ea267ba96
+./sbin/sysctl|Regular File|-rwxr-xr-x|root|wheel|76|ca3d0e8a6f29b380f3b33eb6053289447bf09f9139b36403bbec752ea267ba96
+./sbin/umount|Regular File|-rwxr-xr-x|root|wheel|76|ca3d0e8a6f29b380f3b33eb6053289447bf09f9139b36403bbec752ea267ba96
+./tmp|Directory|drwxrwxrwt|root|wheel|5|
+./tmp/ai|Directory|drwxr-xr-x|root|wheel|2|
+./tmp/i|Directory|drwxr-xr-x|root|wheel|2|
+./tmp/vt001|Directory|drwxr-xr-x|root|wheel|2|
+./tmp/vt001/response|Regular File|-rw-------|root|wheel|1|64be9f18ff389ead17fe7547a1dc73f8389cf7339106925b9c745c3c133aa35b
+./tmp/vt001/template|Regular File|-rw-r--r--|root|wheel|1|aaf0edfda4faea6761974930ffaca3d5e3f5218dceb5222572e3e2369e8bb0e1
+./upgrade|Symbolic Link|lrwxr-xr-x|root|wheel|1|-> install.sub
+./usr|Directory|drwxr-xr-x|root|wheel|6|
+./usr/bin|Directory|drwxr-xr-x|root|wheel|2|
+./usr/bin/doas|Regular File|-rwxr-xr-x|root|wheel|76|ca3d0e8a6f29b380f3b33eb6053289447bf09f9139b36403bbec752ea267ba96
+./usr/bin/egrep|Regular File|-rwxr-xr-x|root|wheel|76|ca3d0e8a6f29b380f3b33eb6053289447bf09f9139b36403bbec752ea267ba96
+./usr/bin/encrypt|Regular File|-rwxr-xr-x|root|wheel|76|ca3d0e8a6f29b380f3b33eb6053289447bf09f9139b36403bbec752ea267ba96
+./usr/bin/fgrep|Regular File|-rwxr-xr-x|root|wheel|76|ca3d0e8a6f29b380f3b33eb6053289447bf09f9139b36403bbec752ea267ba96
+./usr/bin/ftp|Regular File|-rwxr-xr-x|root|wheel|76|ca3d0e8a6f29b380f3b33eb6053289447bf09f9139b36403bbec752ea267ba96
+./usr/bin/grep|Regular File|-rwxr-xr-x|root|wheel|76|ca3d0e8a6f29b380f3b33eb6053289447bf09f9139b36403bbec752ea267ba96
+./usr/bin/gunzip|Regular File|-rwxr-xr-x|root|wheel|76|ca3d0e8a6f29b380f3b33eb6053289447bf09f9139b36403bbec752ea267ba96
+./usr/bin/gzcat|Regular File|-rwxr-xr-x|root|wheel|76|ca3d0e8a6f29b380f3b33eb6053289447bf09f9139b36403bbec752ea267ba96
+./usr/bin/gzip|Regular File|-rwxr-xr-x|root|wheel|76|ca3d0e8a6f29b380f3b33eb6053289447bf09f9139b36403bbec752ea267ba96
+./usr/bin/less|Regular File|-rwxr-xr-x|root|wheel|76|ca3d0e8a6f29b380f3b33eb6053289447bf09f9139b36403bbec752ea267ba96
+./usr/bin/more|Regular File|-rwxr-xr-x|root|wheel|76|ca3d0e8a6f29b380f3b33eb6053289447bf09f9139b36403bbec752ea267ba96
+./usr/bin/sed|Regular File|-rwxr-xr-x|root|wheel|76|ca3d0e8a6f29b380f3b33eb6053289447bf09f9139b36403bbec752ea267ba96
+./usr/bin/signify|Regular File|-rwxr-xr-x|root|wheel|76|ca3d0e8a6f29b380f3b33eb6053289447bf09f9139b36403bbec752ea267ba96
+./usr/bin/tee|Regular File|-rwxr-xr-x|root|wheel|76|ca3d0e8a6f29b380f3b33eb6053289447bf09f9139b36403bbec752ea267ba96
+./usr/mdec|Directory|drwxr-xr-x|root|wheel|2|
+./usr/mdec/mbr|Regular File|-r-xr-xr-x|root|wheel|1|e1ad3a9ad2be3c3d07025d8fb4820ecfd6122568f1f401cd6057c1bef68fc382
+./usr/sbin|Directory|drwxr-xr-x|root|wheel|2|
+./usr/sbin/chroot|Regular File|-rwxr-xr-x|root|wheel|76|ca3d0e8a6f29b380f3b33eb6053289447bf09f9139b36403bbec752ea267ba96
+./usr/sbin/installboot|Regular File|-rwxr-xr-x|root|wheel|76|ca3d0e8a6f29b380f3b33eb6053289447bf09f9139b36403bbec752ea267ba96
+./usr/sbin/pwd_mkdb|Regular File|-rwxr-xr-x|root|wheel|76|ca3d0e8a6f29b380f3b33eb6053289447bf09f9139b36403bbec752ea267ba96
+./usr/share|Directory|drwxr-xr-x|root|wheel|4|
+./usr/share/keymaps|Directory|drwxr-xr-x|root|wheel|2|
+./usr/share/misc|Directory|drwxr-xr-x|root|wheel|2|
+./usr/share/misc/termcap|Regular File|-rw-r--r--|root|wheel|1|7688b82356053b57a3c25b2ea5bbf781a5c99c8f4278b7366dce1481f05b067e
+./var|Directory|drwxr-xr-x|root|wheel|6|
+./var/db|Directory|drwxr-xr-x|root|wheel|3|
+./var/db/dhcpleased|Directory|drwxr-xr-x|root|wheel|2|
+./var/empty|Directory|drwxr-xr-x|root|wheel|2|
+./var/run|Directory|drwxr-xr-x|root|wheel|2|
+./var/tmp|Directory|drwxrwxrwt|root|wheel|2|
+./var/tzlist|Regular File|-rw-r--r--|root|wheel|1|40d4edb5390a10375922dbe2f8e41c145ac63a9bb4b7606db83fa9aa3ed1e28d

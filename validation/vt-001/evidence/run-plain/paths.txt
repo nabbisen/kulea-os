@@ -1,0 +1,4 @@
+Paths of the environment guest, outside the changed root, that differ between
+the measurement before the run (27916 objects) and after it (27916 objects).
+
+(none)

@@ -1,0 +1,3 @@
+/bsd: sd5 at scsibus8 targ 1 lun 0: <OPENBSD, SR CRYPTO, 006>
+/bsd: sd5: 40699MB, 512 bytes/sector, 83352975 sectors
+/bsd: sd5 detached

@@ -1,0 +1,6 @@
+--- install: ktrace -i -t xX -f /mnt/ktrace.out ksh /mnt/in/backend.sh install sd2a 8.0/amd64 /mnt/in/response.conf /mnt/in/template sd1 plain /mnt/res standin
+exit status 1
+standard output:
+standard error:
+signify: can't open SHA256.sig for reading: No such file or directory
+backend: bsd.rd does not verify

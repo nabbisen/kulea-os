@@ -1,0 +1,7 @@
+outcome: ended without the completion marker
+exit status of the script: 1
+completion marker: absent
+last step: filesystems
+target written: yes, in whole or in part
+read-back: not done
+disk released: yes

@@ -1,0 +1,46 @@
+--- at the step questions
+the hash in /tmp/vt001/response
+--- at the step partitioning
+the hash in /tmp/vt001/response
+--- at the step filesystems
+the hash in /tmp/vt001/response
+--- at the step sets
+the hash in /tmp/vt001/response
+--- at the step verification
+the hash in /tmp/vt001/response
+--- at the step extract-bsd
+the hash in /tmp/vt001/response
+--- at the step extract-bsd.mp
+the hash in /tmp/vt001/response
+--- at the step extract-bsd.rd
+the hash in /tmp/vt001/response
+--- at the step extract-base80.tgz
+the hash in /tmp/vt001/response
+--- at the step extract-comp80.tgz
+the hash in /tmp/vt001/response
+--- at the step extract-man80.tgz
+the hash in /tmp/vt001/response
+--- at the step extract-game80.tgz
+the hash in /tmp/vt001/response
+--- at the step extract-xbase80.tgz
+the hash in /tmp/vt001/response
+--- at the step extract-xshare80.tgz
+the hash in /tmp/vt001/response
+--- at the step extract-xfont80.tgz
+the hash in /tmp/vt001/response
+--- at the step extract-xserv80.tgz
+the hash in /tmp/vt001/response
+--- at the step extract-site80.tgz
+the hash in /tmp/vt001/response
+--- at the step extract-BUILDINFO
+the hash in /tmp/vt001/response
+--- at the step devices
+the hash in /tmp/vt001/response
+--- at the step configuration
+the hash in /tmp/vt001/response
+--- at the step bootloader
+the hash in /tmp/vt001/response
+--- at the step relink
+the hash in /tmp/vt001/response
+--- at the step sitescript
+--- at the step end

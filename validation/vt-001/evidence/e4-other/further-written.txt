@@ -1,0 +1,9 @@
+python3 -I -B validation/vt-001/65-sectors.py e4-other/env-fourth standin-encrypt-2/env-second
+
+e4-other/env-fourth against standin-encrypt-2/env-second
+held by the overlay: offset 272629760 length 131072
+sectors of 512 bytes that differ: 532560 532561 532562 532563 532564 532565
+
+The volume is on sd3a, which begins at sector 532544; the metadata of
+softraid(4) lie 16 sectors into a chunk. Attaching the volume, which the job did
+before the script, writes there.
