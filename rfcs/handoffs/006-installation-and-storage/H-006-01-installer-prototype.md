@@ -208,3 +208,12 @@ Write the question at the top of the review request, with: what you were doing, 
    - Part 4: WP-4.
    - Part 5: WP-5, with the record complete.
 6. Delete files by name. `git clean` is not used in the shared working tree.
+
+## 14. Changes after the review
+
+Two instructions of this Handoff were changed during the task. The text above is left as it was issued.
+
+1. **Section 9, item 1, and design item 3** (section 5): no file of the tree is changed, and no program of the tree is replaced. With the tree unchanged the installation script cannot complete in a changed root: the kernel refuses a device node to a process whose root directory was changed (record of VT-001, sections 2, 6.1, and 6.2). The Handoff had taken over from ADR-0012 that it completes. The project owner decided on 2026-12-30 that one replacement is tried. The name `sbin/mknod` of the tree is a stand-in that passes each call to the prototype outside the changed root; the prototype makes a node only in `/dev` and `/mnt/dev` of the tree and records every request. Nothing else of the tree is changed, and the rest of item 1 stands. The rows A-1 to A-4 were added for it.
+2. **Design item 8** (section 5), the release of the disk. After a completed installation, that is, when the completion marker exists and the read-back holds, the release leaves the volume of the target assembled for the restart. After every other outcome it detaches the volume as before. A detach clears the flag by which the boot loader starts from the volume, and an encrypted system that was released with a detach did not start by itself.
+
+The record of VT-001 holds what followed: its section 2, sections 6.3 and 6.13, and section 7, items 1 and 17. Whether the design keeps the stand-in is decided with the text of ADR-0012, and not by this Handoff.
