@@ -1,0 +1,3 @@
+# TEST file of VT-033: this is no release of kulea OS.
+version=0.1.0
+baseline=8.0

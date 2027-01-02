@@ -1,0 +1,5 @@
+#!/bin/sh
+# VT-033: the test site script (H-006-02, design item 7). The installation
+# script runs it with the installed system as its root. It writes one line. It
+# is not the site script of the product.
+echo "vt033 test install.site ran" >>/root/vt033-site.txt
