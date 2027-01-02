@@ -1,0 +1,4 @@
+assemble: step: verify the set directory
++ signify -C -p /etc/signify/openbsd-80-base.pub -x SHA256.sig BUILDINFO INSTALL.amd64 bsd bsd.mp bsd.rd base80.tgz comp80.tgz game80.tgz man80.tgz xbase80.tgz xfont80.tgz xserv80.tgz xshare80.tgz
+signify: signature verification failed
+assemble: STOPPED: the set directory does not verify (status 1)

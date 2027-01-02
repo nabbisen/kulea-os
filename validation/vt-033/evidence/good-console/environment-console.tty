@@ -1,0 +1,12 @@
+HOME=/root
+LOGNAME=root
+MAIL=/var/mail/root
+OLDPWD=/root
+PATH=/sbin:/usr/sbin:/bin:/usr/bin:/usr/X11R6/bin:/usr/local/sbin:/usr/local/bin
+PWD=/root
+SHELL=/bin/ksh
+TERM=vt220
+USER=root
+XDG_RUNTIME_DIR=/tmp/run/user/0
+_=/bin/sh
+

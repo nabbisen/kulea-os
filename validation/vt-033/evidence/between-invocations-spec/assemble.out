@@ -1,0 +1,14 @@
+assemble: step: verify the signed checksum list of the project content
++ signify -C -p /etc/signify/kuleatest-80-media.pub -x ../content.list.sig
+Signature Verified
+8.0/amd64/site80.tgz: OK
+8.0/packages/amd64/kulea-test-config-0.1.0.tgz: OK
+8.0/packages/amd64/kulea-test-daemon-0.1.0.tgz: OK
+8.0/packages/amd64/kulea-test-same-0.1.0.tgz: OK
+kulea/inputs: OK
+kulea/media.spec: OK
+kulea/notice: OK
+kulea/release: OK
+kulea/release-notes: OK
++ diff /tmp/assemble.eBmVrtywQs/listed /tmp/assemble.eBmVrtywQs/present
+assemble: STOPPED: the specification is not the one of the first invocation

@@ -1,0 +1,25 @@
+--- the two files, as this guest reads them
+SHA256.sig: 2144 bytes, SHA-256 b7198db42d4bcc1ad99116ce8a6c72f770f7cc7f8b6f65481f885d21096aba1b
+bsd.rd: 4957867 bytes, SHA-256 7dcc740a51425054fd26fc20ca9854bf1a13ee71243acaeae8f30256b17d3edc
+--- the public base keys of /etc/signify, and the signature of the list
+openbsd-73-base.pub: does not verify: signify: verification failed: checked against wrong key
+openbsd-74-base.pub: does not verify: signify: verification failed: checked against wrong key
+openbsd-75-base.pub: does not verify: signify: verification failed: checked against wrong key
+openbsd-76-base.pub: does not verify: signify: verification failed: checked against wrong key
+openbsd-77-base.pub: does not verify: signify: verification failed: checked against wrong key
+openbsd-78-base.pub: does not verify: signify: verification failed: checked against wrong key
+openbsd-79-base.pub: does not verify: signify: verification failed: checked against wrong key
+openbsd-80-base.pub: verifies
+openbsd-81-base.pub: does not verify: signify: verification failed: checked against wrong key
+--- the kernel against the list
++ signify -C -p /etc/signify/openbsd-80-base.pub -x SHA256.sig bsd.rd
+Signature Verified
+bsd.rd: OK
+status 0
++ signify -C -p /etc/signify/openbsd-81-base.pub -x SHA256.sig bsd.rd
+signify: verification failed: checked against wrong key
+status 1
+--- the version string, and the rule
++ sh assemble.sh kernel media.spec bsd.rd
+assemble: STOPPED: the version rule refuses /mnt/snapshot/bsd.rd: OpenBSD 8.0-current (RAMDISK_CD) #224: Fri Jan  1 01:43:03 CST 2027
+status 2

@@ -1,0 +1,6 @@
+--- the directory of the copy
+./kulea-os-0.1.0-amd64-test.img
+--- mounts of the copy
+0
+--- vnd devices in use
+none

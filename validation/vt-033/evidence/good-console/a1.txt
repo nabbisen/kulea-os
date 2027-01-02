@@ -1,0 +1,148 @@
+=== the image of this task
+--- fdisk vnd0
+Disk: vnd0	geometry: 53749/1/100 [5374976 Sectors]
+Offset: 0	Signature: 0xAA55
+            Starting         Ending         LBA Info:
+ #: id      C   H   S -      C   H   S [       start:        size ]
+-------------------------------------------------------------------------------
+ 0: EF      0   0  65 -     10   0  24 [          64:         960 ] EFI Sys
+ 1: 00      0   0   0 -      0   0   0 [           0:           0 ] Unused
+ 2: 00      0   0   0 -      0   0   0 [           0:           0 ] Unused
+*3: A6     10   0  25 -  53749   0  76 [        1024:     5373952 ] OpenBSD
+--- disklabel vnd0
+# /dev/rvnd0c:
+type: vnd
+disk: vnd device
+label: fictitious
+duid: 60f994e3e173a543
+flags:
+bytes/sector: 512
+sectors/track: 100
+tracks/cylinder: 1
+sectors/cylinder: 100
+cylinders: 53749
+total sectors: 5374976
+boundstart: 1024
+boundend: 5374976
+
+16 partitions:
+#                size           offset  fstype [fsize bsize   cpg]
+  a:           131072             1024  4.2BSD   2048 16384  4096 
+  c:          5374976                0  unused                    
+  d:          5242880           132096  4.2BSD   2048 16384 16142 
+  i:              960               64   MSDOS                    
+--- superblock of vnd0a
+magic	11954 (FFS1)	
+id	[ (time) 6bfb2862 ]
+cylgrp	dynamic	inodes	4.4BSD	fslevel 3
+ncg	1	ncyl	1	size	32768	blocks	32735
+bsize	16384	shift	14	mask	0xffffc000
+fsize	2048	shift	11	mask	0xfffff800
+frag	8	shift	3	fsbtodb	2
+minfree	0%	optim	space	symlinklen 60
+maxbpg	4096	maxcontig 1	contigsumsize 0
+nbfree	3785	ndir	2	nifree	121	nffree	8
+cpg	1	bpg	4096	fpg	32768	ipg	128
+nindir	4096	inopb	128	nspf	4	maxfilesize	1126174852055039
+--- superblock of vnd0d
+magic	11954 (FFS1)	
+id	[ (time) f598d783 ]
+cylgrp	dynamic	inodes	4.4BSD	fslevel 3
+ncg	11	ncyl	11	size	1310720	blocks	1310183
+bsize	16384	shift	14	mask	0xffffc000
+fsize	2048	shift	11	mask	0xfffff800
+frag	8	shift	3	fsbtodb	2
+minfree	0%	optim	space	symlinklen 60
+maxbpg	4096	maxcontig 1	contigsumsize 0
+nbfree	24733	ndir	8	nifree	5262	nffree	48
+cpg	1	bpg	16142	fpg	129136	ipg	512
+nindir	4096	inopb	128	nspf	4	maxfilesize	1126174852055039
+--- mounted
+/dev/vnd0i on /vt033/read/esp type msdos (local, read-only)
+/dev/vnd0a on /vt033/read/env type ffs (local, read-only)
+/dev/vnd0d on /vt033/read/content type ffs (local, read-only)
+vnd1: 839352320 bytes on /vt033/release-copy.img
+=== the installation image of the release (install80.img)
+size: 839352320 bytes
+--- fdisk vnd1
+Disk: vnd1	geometry: 16393/1/100 [1639360 Sectors]
+Offset: 0	Signature: 0xAA55
+            Starting         Ending         LBA Info:
+ #: id      C   H   S -      C   H   S [       start:        size ]
+-------------------------------------------------------------------------------
+ 0: EF      0   0  65 -     10   0  24 [          64:         960 ] EFI Sys
+ 1: 00      0   0   0 -      0   0   0 [           0:           0 ] Unused
+ 2: 00      0   0   0 -      0   0   0 [           0:           0 ] Unused
+*3: A6     10   0  25 -  16383   0 100 [        1024:     1637376 ] OpenBSD
+--- disklabel vnd1
+# /dev/rvnd1c:
+type: vnd
+disk: vnd device
+label: fictitious
+duid: 18e69ddac8e35f6e
+flags:
+bytes/sector: 512
+sectors/track: 100
+tracks/cylinder: 1
+sectors/cylinder: 100
+cylinders: 16393
+total sectors: 1639360
+boundstart: 1024
+boundend: 1638400
+
+16 partitions:
+#                size           offset  fstype [fsize bsize   cpg]
+  a:          1637376             1024  4.2BSD   2048 16384 16142 
+  c:          1639360                0  unused                    
+  i:              960               64   MSDOS                    
+--- superblock of vnd1a
+magic	11954 (FFS1)	
+id	[ (time) f79098db ]
+cylgrp	dynamic	inodes	4.4BSD	fslevel 3
+ncg	4	ncyl	4	size	409344	blocks	409143
+bsize	16384	shift	14	mask	0xffffc000
+fsize	2048	shift	11	mask	0xfffff800
+frag	8	shift	3	fsbtodb	2
+minfree	0%	optim	space	symlinklen 60
+maxbpg	4096	maxcontig 1	contigsumsize 0
+nbfree	24	ndir	4	nifree	2025	nffree	22
+cpg	1	bpg	16142	fpg	129136	ipg	512
+nindir	4096	inopb	128	nspf	4	maxfilesize	1126174852055039
+--- files of its EFI system partition
+./efi/boot/BOOTIA32.EFI
+./efi/boot/BOOTX64.EFI
+--- files of its filesystem, outside the set directory
+.
+8.0
+8.0/amd64
+boot
+bsd
+bsd.rd
+etc
+etc/boot.conf
+--- its set directory
+BUILDINFO
+INSTALL.amd64
+SHA256
+base80.tgz
+bsd
+bsd.mp
+bsd.rd
+comp80.tgz
+game80.tgz
+man80.tgz
+xbase80.tgz
+xfont80.tgz
+xserv80.tgz
+xshare80.tgz
+--- its boot.conf
+set image /8.0/amd64/bsd.rd
+--- checksums of its boot files
+27a02946524d756d24608b27984cca9f925a46ff0bc0b55e5147c9a1d9863488 efi/boot/BOOTIA32.EFI
+b110a5559d79a1a2da89b57a60ead8da2e763f1b2d07ad32e76edcde6d1261b1 efi/boot/BOOTX64.EFI
+31ae2113b4a89dee2f00831e0f64afdcf221c1951b0fc9a8112b0780e7e6da85 boot
+40cddcb7a5f4320588c4ec7f49ae28702e400fe49c8c78d94f40ddf76e1e45ce bsd
+40cddcb7a5f4320588c4ec7f49ae28702e400fe49c8c78d94f40ddf76e1e45ce bsd.rd
+Filesystem  1K-blocks      Used     Avail Capacity  Mounted on
+/dev/vnd1a     818286    817858       428   100%    /vt033/read/rel-a
+/dev/vnd1i        460       292       168    64%    /vt033/read/rel-esp

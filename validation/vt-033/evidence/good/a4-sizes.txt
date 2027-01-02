@@ -1,0 +1,13 @@
+image: 2751987712 bytes, 2624.5 MiB
+#                size           offset  fstype [fsize bsize   cpg]
+  a:           131072             1024  4.2BSD   2048 16384  4096 
+  c:          5374976                0  unused                    
+  d:          5242880           132096  4.2BSD   2048 16384 16142 
+  i:              960               64   MSDOS                    
+Filesystem  1K-blocks      Used     Avail Capacity  Mounted on
+/dev/vnd0i        460       292       168    64%    /vt033/read/esp
+/dev/vnd0a      65470      4894     60576     8%    /vt033/read/env
+/dev/vnd0d    2620366   2224542    395824    85%    /vt033/read/content
+Filesystem  512-blocks      Used     Avail Capacity  iused    ifree %iused  Mounted on
+/dev/vnd0a      130940      9788    121152     8%        5      121    4%   /vt033/read/env
+/dev/vnd0d     5240732   4449084    791648    85%      368     5262    7%   /vt033/read/content

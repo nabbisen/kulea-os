@@ -1,0 +1,19 @@
+--- the work directory
+.
+./content
+./content.list
+./content.list.sig
+./kulea-os-0.1.0-amd64-test.img
+./mnt
+./site
+./stage
+./steps.times
+--- image files, with their sizes
+2751987712 /vt033/work/kulea-os-0.1.0-amd64-test.img
+--- mounts below the work directory
+0
+--- vnd devices in use
+none
+--- the disk of the work
+Filesystem  1K-blocks      Used     Avail Capacity  Mounted on
+/dev/sd2a    12185566   2694266   8882022    24%    /vt033

@@ -1,0 +1,858 @@
+assemble: step: verify the signed checksum list of the project content
++ signify -C -p /etc/signify/kuleatest-80-media.pub -x ../content.list.sig
+Signature Verified
+8.0/amd64/site80.tgz: OK
+8.0/packages/amd64/kulea-test-config-0.1.0.tgz: OK
+8.0/packages/amd64/kulea-test-daemon-0.1.0.tgz: OK
+8.0/packages/amd64/kulea-test-same-0.1.0.tgz: OK
+kulea/inputs: OK
+kulea/media.spec: OK
+kulea/notice: OK
+kulea/release: OK
+kulea/release-notes: OK
++ diff /tmp/assemble.ilj7SmraTG/listed /tmp/assemble.ilj7SmraTG/present
+assemble: step: verify the set directory
++ signify -C -p /etc/signify/openbsd-80-base.pub -x SHA256.sig BUILDINFO INSTALL.amd64 bsd bsd.mp bsd.rd base80.tgz comp80.tgz game80.tgz man80.tgz xbase80.tgz xfont80.tgz xserv80.tgz xshare80.tgz
+Signature Verified
+BUILDINFO: OK
+INSTALL.amd64: OK
+base80.tgz: OK
+bsd: OK
+bsd.mp: OK
+bsd.rd: OK
+comp80.tgz: OK
+game80.tgz: OK
+man80.tgz: OK
+xbase80.tgz: OK
+xfont80.tgz: OK
+xserv80.tgz: OK
+xshare80.tgz: OK
+assemble: kernel /vt033-inputs/release/bsd: accepted: OpenBSD 8.0 (GENERIC) #82: Tue Oct  6 22:58:03 MDT 2026
+assemble: kernel /vt033-inputs/release/bsd.mp: accepted: OpenBSD 8.0 (GENERIC.MP) #84: Tue Oct  6 23:13:49 MDT 2026
+assemble: kernel /vt033-inputs/release/bsd.rd: accepted: OpenBSD 8.0 (RAMDISK_CD) #79: Tue Oct  6 23:24:34 MDT 2026
+assemble: step: verify the official packages
++ signify -Vz -p PACKAGE-KEY -x PACKAGE -m /dev/null
+verified 7zip-26.03 openbsd-80-pkg
+verified adwaita-icon-theme-50.0 openbsd-80-pkg
+verified adwaita-icon-theme-legacy-46.2p0 openbsd-80-pkg
+verified anthy-9100hp3 openbsd-80-pkg
+verified aom-3.14.1p0 openbsd-80-pkg
+verified appstream-1.2.0 openbsd-80-pkg
+verified aspell-0.60.8.2 openbsd-80-pkg
+verified at-spi2-core-2.60.6 openbsd-80-pkg
+verified atril-1.28.6 openbsd-80-pkg
+verified avahi-glib-0.9rc5p0 openbsd-80-pkg
+verified avahi-libs-0.9rc5p0 openbsd-80-pkg
+verified bash-5.3.20 openbsd-80-pkg
+verified boost-1.91.0p1v0 openbsd-80-pkg
+verified botan2-2.19.5p2 openbsd-80-pkg
+verified brotli-1.2.1 openbsd-80-pkg
+verified bzip2-1.0.8p0 openbsd-80-pkg
+verified cairo-1.18.6 openbsd-80-pkg
+verified caja-1.29.1 openbsd-80-pkg
+verified cdparanoia-3.a9.8p5 openbsd-80-pkg
+verified cgif-0.3.2 openbsd-80-pkg
+verified clucene-core-2.3.3.4p5 openbsd-80-pkg
+verified consolekit2-1.2.7p0 openbsd-80-pkg
+verified cups-libs-2.4.21 openbsd-80-pkg
+verified curl-8.24.0 openbsd-80-pkg
+verified cyrus-sasl-2.1.28p3 openbsd-80-pkg
+verified dav1d-1.5.4 openbsd-80-pkg
+verified dbus-1.16.2p1v0 openbsd-80-pkg
+verified dbus-daemon-launch-helper-1.16.2 openbsd-80-pkg
+verified dbus-glib-0.114v0 openbsd-80-pkg
+verified dconf-0.40.0p2 openbsd-80-pkg
+verified desktop-file-utils-0.28p0 openbsd-80-pkg
+verified djvulibre-3.5.28p5 openbsd-80-pkg
+verified dotconf-1.3p0 openbsd-80-pkg
+verified duktape-2.7.0p1 openbsd-80-pkg
+verified e2fsprogs-1.47.3 openbsd-80-pkg
+verified enchant2-2.8.21 openbsd-80-pkg
+verified epoll-shim-0.0.20240608 openbsd-80-pkg
+verified espeak-1.52.0 openbsd-80-pkg
+verified exempi-2.6.3 openbsd-80-pkg
+verified exo-4.20.0p0 openbsd-80-pkg
+verified fcitx-5.1.11p1 openbsd-80-pkg
+verified fcitx-anthy-5.1.5p1 openbsd-80-pkg
+verified fcitx-gtk-5.1.3p1 openbsd-80-pkg
+verified ffmpeg-9.0.2v1 openbsd-80-pkg
+verified ffmpegthumbnailer-2.2.2p0 openbsd-80-pkg
+verified firefox-esr-153.9.0 openbsd-80-pkg
+verified firefox-esr-i18n-ja-153.4.0 openbsd-80-pkg
+verified flac-1.5.0 openbsd-80-pkg
+verified fribidi-1.0.18 openbsd-80-pkg
+verified galculator-2.1.4p9 openbsd-80-pkg
+verified garcon-4.20.0p0 openbsd-80-pkg
+verified gcr4-4.4.1 openbsd-80-pkg
+verified gdk-pixbuf-2.44.8 openbsd-80-pkg
+verified geoclue2-2.8.2p0 openbsd-80-pkg
+verified gettext-runtime-1.0 openbsd-80-pkg
+verified ghostscript-10.08.0 openbsd-80-pkg
+verified ghostscript-fonts-8.11p3 openbsd-80-pkg
+verified giflib-6.1.3p0 openbsd-80-pkg
+verified glew-2.3.1 openbsd-80-pkg
+verified glfw-3.4p2 openbsd-80-pkg
+verified glib2-2.88.4 openbsd-80-pkg
+verified glib2-networking-2.90.1 openbsd-80-pkg
+verified glslang-16.5.0 openbsd-80-pkg
+verified gmp-6.3.0p0 openbsd-80-pkg
+verified gnupg-2.5.24p0v0 openbsd-80-pkg
+verified gnutls-3.8.13p1 openbsd-80-pkg
+verified gobject-introspection-1.86.0 openbsd-80-pkg
+verified graphene-1.10.8p1 openbsd-80-pkg
+verified graphite2-1.3.15 openbsd-80-pkg
+verified greybird-3.23.4p0 openbsd-80-pkg
+verified gsettings-desktop-schemas-50.1 openbsd-80-pkg
+verified gsm-1.0.24 openbsd-80-pkg
+verified gspell-1.14.5 openbsd-80-pkg
+verified gst-plugins-bad-1.28.7 openbsd-80-pkg
+verified gst-plugins-base-1.28.7p0 openbsd-80-pkg
+verified gst-plugins-good-1.28.7 openbsd-80-pkg
+verified gstreamer1-1.28.7 openbsd-80-pkg
+verified gtar-1.35p1 openbsd-80-pkg
+verified gtk+3-3.24.52 openbsd-80-pkg
+verified gtk+4-4.22.5 openbsd-80-pkg
+verified gtk-layer-shell-0.10.1 openbsd-80-pkg
+verified gtk4-update-icon-cache-4.22.5 openbsd-80-pkg
+verified gtksourceview4-4.8.4p2 openbsd-80-pkg
+verified gvfs-1.60.3 openbsd-80-pkg
+verified harfbuzz-14.5.0 openbsd-80-pkg
+verified harfbuzz-icu-14.5.0 openbsd-80-pkg
+verified hicolor-icon-theme-0.18 openbsd-80-pkg
+verified highway-1.4.0p0 openbsd-80-pkg
+verified hunspell-1.7.3 openbsd-80-pkg
+verified hyphen-2.8.8p0 openbsd-80-pkg
+verified ibus-1.5.34 openbsd-80-pkg
+verified ibus-anthy-1.5.17 openbsd-80-pkg
+verified ibus-gtk4-1.5.34 openbsd-80-pkg
+verified icu4c-78.3v0 openbsd-80-pkg
+verified ijs-0.35p3 openbsd-80-pkg
+verified iso-codes-4.20.1 openbsd-80-pkg
+verified jbig2dec-0.19p0 openbsd-80-pkg
+verified jpeg-3.2.2v0 openbsd-80-pkg
+verified json-c-0.19 openbsd-80-pkg
+verified json-glib-1.10.8p0 openbsd-80-pkg
+verified lame-3.101 openbsd-80-pkg
+verified lcms2-2.18pl20260420 openbsd-80-pkg
+verified lerc-4.2.0 openbsd-80-pkg
+verified libadwaita-1.9.4v0 openbsd-80-pkg
+verified libao-1.2.0p2 openbsd-80-pkg
+verified libarchive-3.8.11 openbsd-80-pkg
+verified libass-0.17.5 openbsd-80-pkg
+verified libassuan-3.0.2p0 openbsd-80-pkg
+verified libavif-1.4.0p0 openbsd-80-pkg
+verified libb2-0.98.1v0 openbsd-80-pkg
+verified libbluray-1.3.4p1 openbsd-80-pkg
+verified libbs2b-3.1.0p6 openbsd-80-pkg
+verified libcddb-1.3.2p2 openbsd-80-pkg
+verified libcdio-2.2.0 openbsd-80-pkg
+verified libcdio-paranoia-2.0.2 openbsd-80-pkg
+verified libdbusmenu-16.04.0p5 openbsd-80-pkg
+verified libdisplay-info-0.3.0 openbsd-80-pkg
+verified libdvdcss-1.4.3 openbsd-80-pkg
+verified libdvdnav-6.1.1v0 openbsd-80-pkg
+verified libdvdread-6.1.3 openbsd-80-pkg
+verified libevent-2.1.13 openbsd-80-pkg
+verified libexif-0.6.26 openbsd-80-pkg
+verified libffi-3.8.0 openbsd-80-pkg
+verified libfyaml-0.9.6p0 openbsd-80-pkg
+verified libgcrypt-1.12.4 openbsd-80-pkg
+verified libgpg-error-1.61 openbsd-80-pkg
+verified libgsf-1.14.60 openbsd-80-pkg
+verified libgtop2-2.41.3p5 openbsd-80-pkg
+verified libgxps-0.3.2p1 openbsd-80-pkg
+verified libiconv-1.19 openbsd-80-pkg
+verified libidn-1.44 openbsd-80-pkg
+verified libidn2-2.3.0p0 openbsd-80-pkg
+verified libimagequant-2.18.0 openbsd-80-pkg
+verified libjxl-0.12.0 openbsd-80-pkg
+verified libksba-1.8.1 openbsd-80-pkg
+verified libltdl-2.4.2p3 openbsd-80-pkg
+verified libmagic-5.48 openbsd-80-pkg
+verified libnotify-0.8.8p0 openbsd-80-pkg
+verified libogg-1.3.6p0 openbsd-80-pkg
+verified libpaper-2.3.0 openbsd-80-pkg
+verified libplacebo-7.351.0v0 openbsd-80-pkg
+verified libproxy-0.5.12 openbsd-80-pkg
+verified libpsl-0.21.1p1 openbsd-80-pkg
+verified libreoffice-26.8.0.3v0 openbsd-80-pkg
+verified libreoffice-i18n-ja-26.8.0.3v0 openbsd-80-pkg
+verified librevenge-0.0.6 openbsd-80-pkg
+verified librsvg-2.63.2v0 openbsd-80-pkg
+verified libsamplerate-0.2.2p0 openbsd-80-pkg
+verified libsecret-0.21.8.2 openbsd-80-pkg
+verified libshout-2.4.5 openbsd-80-pkg
+verified libsndfile-1.2.2p0 openbsd-80-pkg
+verified libsoup3-3.6.6 openbsd-80-pkg
+verified libspectre-0.2.12p2 openbsd-80-pkg
+verified libstemmer-2.2.0 openbsd-80-pkg
+verified libtasn1-4.21.0 openbsd-80-pkg
+verified libtheora-1.2.0v0 openbsd-80-pkg
+verified libudfread-1.1.2 openbsd-80-pkg
+verified libunbound-1.26.3 openbsd-80-pkg
+verified libunibreak-7.0 openbsd-80-pkg
+verified libunistring-0.9.7 openbsd-80-pkg
+verified libusb1-1.0.30 openbsd-80-pkg
+verified libuv-1.52.1p0 openbsd-80-pkg
+verified libv4l-1.24.1 openbsd-80-pkg
+verified libvidstab-1.1.0 openbsd-80-pkg
+verified libvips-8.18.6 openbsd-80-pkg
+verified libvoikko-4.3.3 openbsd-80-pkg
+verified libvorbis-1.3.7 openbsd-80-pkg
+verified libvpx-1.16.0p1v0 openbsd-80-pkg
+verified libwebp-1.6.0p2 openbsd-80-pkg
+verified libwnck3-43.3 openbsd-80-pkg
+verified libwpd-0.10.3p0 openbsd-80-pkg
+verified libxfce4ui-4.20.2p0 openbsd-80-pkg
+verified libxfce4util-4.20.1 openbsd-80-pkg
+verified libxfce4windowing-4.20.7 openbsd-80-pkg
+verified libxkbcommon-1.13.2 openbsd-80-pkg
+verified libxklavier-5.4p2 openbsd-80-pkg
+verified libxml-2.15.4 openbsd-80-pkg
+verified libxmlb-0.3.29 openbsd-80-pkg
+verified libxslt-1.1.45 openbsd-80-pkg
+verified libyajl-2.1.0p0 openbsd-80-pkg
+verified libyaml-0.2.5 openbsd-80-pkg
+verified lua-5.1.5p9 openbsd-80-pkg
+verified lz4-1.10.0 openbsd-80-pkg
+verified lzo2-2.10p2 openbsd-80-pkg
+verified mariadb-client-12.3.3p2v1 openbsd-80-pkg
+verified mate-desktop-1.28.2p1 openbsd-80-pkg
+verified mousepad-0.7.0 openbsd-80-pkg
+verified mozilla-dicts-en-GB-1.3p1 openbsd-80-pkg
+verified mpfr-4.2.2 openbsd-80-pkg
+verified mpg123-1.33.7 openbsd-80-pkg
+verified mpv-0.41.0p1 openbsd-80-pkg
+verified nettle-4.0p0 openbsd-80-pkg
+verified nghttp2-1.70.0 openbsd-80-pkg
+verified nghttp3-1.18.0 openbsd-80-pkg
+verified ngtcp2-1.25.0 openbsd-80-pkg
+verified noto-cjk-20240730p0 openbsd-80-pkg
+verified npth-1.8 openbsd-80-pkg
+verified nspr-4.40 openbsd-80-pkg
+verified nss-3.130p0 openbsd-80-pkg
+verified opencore-amr-0.1.6 openbsd-80-pkg
+verified openjp2-2.5.4p0 openbsd-80-pkg
+verified openldap-client-2.6.15v0 openbsd-80-pkg
+verified opus-1.6.1 openbsd-80-pkg
+verified orc-0.4.44 openbsd-80-pkg
+verified orca-50.2 openbsd-80-pkg
+verified p11-kit-0.26.5 openbsd-80-pkg
+verified p5-Class-Inspector-1.36p0 openbsd-80-pkg
+verified p5-Clone-0.50 openbsd-80-pkg
+verified p5-Encode-Locale-1.05p0 openbsd-80-pkg
+verified p5-File-Listing-6.16 openbsd-80-pkg
+verified p5-File-ShareDir-1.118 openbsd-80-pkg
+verified p5-File-ShareDir-Install-0.14 openbsd-80-pkg
+verified p5-HTML-Parser-3.86 openbsd-80-pkg
+verified p5-HTML-Tagset-3.24 openbsd-80-pkg
+verified p5-HTML-Tidy-1.60p2 openbsd-80-pkg
+verified p5-HTML-Tree-5.07p0 openbsd-80-pkg
+verified p5-HTTP-Cookies-6.12 openbsd-80-pkg
+verified p5-HTTP-Date-6.08 openbsd-80-pkg
+verified p5-HTTP-Message-7.04 openbsd-80-pkg
+verified p5-HTTP-Negotiate-6.01p0 openbsd-80-pkg
+verified p5-IO-HTML-1.004 openbsd-80-pkg
+verified p5-LWP-MediaTypes-6.05 openbsd-80-pkg
+verified p5-MIME-Base32-1.303p0 openbsd-80-pkg
+verified p5-Net-DBus-1.2.0p0 openbsd-80-pkg
+verified p5-Net-HTTP-6.24 openbsd-80-pkg
+verified p5-Regexp-IPv6-0.03p0 openbsd-80-pkg
+verified p5-Sub-Name-0.28 openbsd-80-pkg
+verified p5-Tie-IxHash-1.23p0 openbsd-80-pkg
+verified p5-Time-TimeDate-2.35 openbsd-80-pkg
+verified p5-Try-Tiny-0.32 openbsd-80-pkg
+verified p5-URI-5.37 openbsd-80-pkg
+verified p5-WWW-RobotRules-6.03 openbsd-80-pkg
+verified p5-XML-Parser-2.59 openbsd-80-pkg
+verified p5-XML-Twig-3.54 openbsd-80-pkg
+verified p5-XML-XPathEngine-0.14p0 openbsd-80-pkg
+verified p5-libwww-6.83 openbsd-80-pkg
+verified pango-1.58.2 openbsd-80-pkg
+verified pcaudiolib-1.3 openbsd-80-pkg
+verified pcre-8.45 openbsd-80-pkg
+verified pcre2-10.48 openbsd-80-pkg
+verified pinentry-1.3.3 openbsd-80-pkg
+verified png-1.6.59 openbsd-80-pkg
+verified polkit-128 openbsd-80-pkg
+verified poppler-26.09.0 openbsd-80-pkg
+verified poppler-data-0.4.12 openbsd-80-pkg
+verified postgresql-client-18.6 openbsd-80-pkg
+verified pulseaudio-17.0p4 openbsd-80-pkg
+verified py3-MarkupSafe-3.0.3p1 openbsd-80-pkg
+verified py3-atspi-2.58.2 openbsd-80-pkg
+verified py3-beaker-1.13.0p3 openbsd-80-pkg
+verified py3-cairo-1.29.1 openbsd-80-pkg
+verified py3-cryptodome-3.23.0 openbsd-80-pkg
+verified py3-dasbus-1.7 openbsd-80-pkg
+verified py3-gobject3-3.56.3 openbsd-80-pkg
+verified py3-mako-1.3.12p0 openbsd-80-pkg
+verified py3-markdown-3.10.3p0 openbsd-80-pkg
+verified py3-more-itertools-10.8.0p1 openbsd-80-pkg
+verified py3-packaging-26.3 openbsd-80-pkg
+verified py3-psutil-7.2.2p0 openbsd-80-pkg
+verified py3-setproctitle-1.3.7 openbsd-80-pkg
+verified py3-setuptools-80.9.0v0 openbsd-80-pkg
+verified py3-wheel-0.48.0 openbsd-80-pkg
+verified py3-xdg-0.28p5 openbsd-80-pkg
+verified python-3.14.11 openbsd-80-pkg
+verified quirks-7.228 openbsd-80-pkg
+verified raptor-2.0.16p3 openbsd-80-pkg
+verified rasqal-0.9.33p6 openbsd-80-pkg
+verified redland-1.0.17p13 openbsd-80-pkg
+verified ristretto-0.14.0 openbsd-80-pkg
+verified rnp-0.18.1 openbsd-80-pkg
+verified sdl2-2.32.10p1 openbsd-80-pkg
+verified shaderc-2025.5p0 openbsd-80-pkg
+verified shared-mime-info-2.5.1 openbsd-80-pkg
+verified simdutf-9.2.1 openbsd-80-pkg
+verified soundtouch-2.3.3 openbsd-80-pkg
+verified speech-dispatcher-0.12.1p0 openbsd-80-pkg
+verified speex-1.2.1 openbsd-80-pkg
+verified speexdsp-1.2.1 openbsd-80-pkg
+verified sqlite3-3.53.2 openbsd-80-pkg
+verified startup-notification-0.12p9 openbsd-80-pkg
+verified svt-av1-4.0.1 openbsd-80-pkg
+verified taglib-2.0.2 openbsd-80-pkg
+verified tdb-1.4.15 openbsd-80-pkg
+verified texlive_mktexlsr-2026 openbsd-80-pkg
+verified texlive_synctex-2026 openbsd-80-pkg
+verified thunar-4.20.10 openbsd-80-pkg
+verified thunderbird-153.4.0 openbsd-80-pkg
+verified thunderbird-i18n-ja-153.4.0 openbsd-80-pkg
+verified tidyp-1.04p3v0 openbsd-80-pkg
+verified tiff-4.7.2 openbsd-80-pkg
+verified toad-1.15 openbsd-80-pkg
+verified tumbler-4.20.2 openbsd-80-pkg
+verified twolame-0.4.0p0 openbsd-80-pkg
+verified unzip-6.0p18 openbsd-80-pkg
+verified updatedb-0p0 openbsd-80-pkg
+verified upower-1.91.3 openbsd-80-pkg
+verified vte3-0.84.1 openbsd-80-pkg
+verified vte3-common-0.84.1 openbsd-80-pkg
+verified vulkan-headers-1.4.357.0 openbsd-80-pkg
+verified vulkan-loader-1.4.357.0 openbsd-80-pkg
+verified wavpack-5.9.0 openbsd-80-pkg
+verified wayland-1.26.0 openbsd-80-pkg
+verified webkitgtk41-2.54.0p0 openbsd-80-pkg
+verified webkitgtk60-2.54.0p0 openbsd-80-pkg
+verified woff2-1.0.2p1 openbsd-80-pkg
+verified x264-20250909 openbsd-80-pkg
+verified x265-4.3 openbsd-80-pkg
+verified xarchiver-0.5.4.23p0 openbsd-80-pkg
+verified xcb-imdkit-1.0.9p2 openbsd-80-pkg
+verified xdg-utils-1.2.1 openbsd-80-pkg
+verified xfce-4.20.0p0 openbsd-80-pkg
+verified xfce4-appfinder-4.20.0p0 openbsd-80-pkg
+verified xfce4-mixer-4.20.0p0 openbsd-80-pkg
+verified xfce4-notifyd-0.9.7p0 openbsd-80-pkg
+verified xfce4-panel-4.20.8 openbsd-80-pkg
+verified xfce4-power-manager-4.20.1 openbsd-80-pkg
+verified xfce4-screensaver-4.20.2p0 openbsd-80-pkg
+verified xfce4-screenshooter-1.11.3 openbsd-80-pkg
+verified xfce4-session-4.20.4 openbsd-80-pkg
+verified xfce4-settings-4.20.5 openbsd-80-pkg
+verified xfce4-taskmanager-1.6.0 openbsd-80-pkg
+verified xfce4-terminal-1.2.0 openbsd-80-pkg
+verified xfce4-xkb-0.9.0p0 openbsd-80-pkg
+verified xfconf-4.20.0 openbsd-80-pkg
+verified xfdesktop-4.20.2 openbsd-80-pkg
+verified xfwm4-4.20.0p2 openbsd-80-pkg
+verified xfwm4-themes-4.10.0p0 openbsd-80-pkg
+verified xvidcore-1.3.7 openbsd-80-pkg
+verified xz-5.8.5 openbsd-80-pkg
+verified yelp-49.2 openbsd-80-pkg
+verified yelp-xsl-49.0 openbsd-80-pkg
+verified zimg-3.0.6 openbsd-80-pkg
+verified zip-3.0p3 openbsd-80-pkg
+verified zstd-1.5.7p1 openbsd-80-pkg
+assemble: 334 packages verified
+assemble: step: verify the kulea packages
+verified kulea-test-config-0.1.0 kuleatest-80-pkg
+verified kulea-test-daemon-0.1.0 kuleatest-80-pkg
+verified kulea-test-same-0.1.0 kuleatest-80-pkg
+assemble: 3 packages verified
+assemble: step: verify the firmware directory
++ signify -C -p /etc/signify/openbsd-80-fw.pub -x SHA256.sig vmm-firmware-1.16.3p12.tgz
+Signature Verified
+vmm-firmware-1.16.3p12.tgz: OK
+assemble: step: extract the boot programs from the base set
++ tar -xzf /vt033-inputs/release/base80.tgz ./usr/mdec/mbr ./usr/mdec/biosboot ./usr/mdec/boot ./usr/mdec/BOOTX64.EFI ./usr/mdec/BOOTIA32.EFI
+assemble: step: make the image file and its partitions
++ dd if=/dev/zero of=/vt033/work/kulea-os-0.1.0-amd64-test.img.part bs=512k count=5249
+5249+0 records in
+5249+0 records out
++ vnconfig -v /vt033/work/kulea-os-0.1.0-amd64-test.img.part
+vnd0: 2751987712 bytes on /vt033/work/kulea-os-0.1.0-amd64-test.img.part
+vnd0
++ fdisk -yi -l 5374976 -b 960 -f /vt033/work/stage/usr/mdec/mbr vnd0
+Writing MBR at offset 0.
++ disklabel -R vnd0, with the lines:
+  a: 131072 1024 4.2BSD 2048 16384 1
+  d: 5242880 132096 4.2BSD 2048 16384 1
++ disklabel -R vnd0 /tmp/assemble.ilj7SmraTG/label
++ disklabel vnd0
+# /dev/rvnd0c:
+type: vnd
+disk: vnd device
+label: fictitious
+duid: b60732f22bbe8120
+flags:
+bytes/sector: 512
+sectors/track: 100
+tracks/cylinder: 1
+sectors/cylinder: 100
+cylinders: 53749
+total sectors: 5374976
+boundstart: 1024
+boundend: 5374976
+
+16 partitions:
+#                size           offset  fstype [fsize bsize   cpg]
+  a:           131072             1024  4.2BSD   2048 16384     1 
+  c:          5374976                0  unused                    
+  d:          5242880           132096  4.2BSD   2048 16384     1 
+  i:              960               64   MSDOS                    
+assemble: step: make the filesystems
++ newfs -t msdos /dev/rvnd0i
+/dev/rvnd0i: 920 sectors in 115 FAT12 clusters (4096 bytes/cluster)
+bps=512 spc=8 res=1 nft=2 rde=512 sec=960 mid=0xf8 spf=1 spt=63 hds=1 hid=64
++ newfs -O 1 -m 0 -o space -i 524288 /dev/rvnd0a
+/dev/rvnd0a: 64.0MB in 131072 sectors of 512 bytes
+1 cylinder groups of 64.00MB, 4096 blocks, 128 inodes each
+super-block backups (for fsck -b #) at:
+ 32,
++ newfs -O 1 -m 0 -o space -i 524288 /dev/rvnd0d
+/dev/rvnd0d: 2560.0MB in 5242880 sectors of 512 bytes
+11 cylinder groups of 252.22MB, 16142 blocks, 512 inodes each
+super-block backups (for fsck -b #) at:
+ 32, 516576, 1033120, 1549664, 2066208, 2582752, 3099296, 3615840, 4132384,
+ 4648928, 5165472,
+assemble: step: EFI system partition
++ mount /dev/vnd0i /vt033/work/mnt/esp
++ mkdir -p /vt033/work/mnt/esp/efi/boot
++ cp /vt033/work/stage/usr/mdec/BOOTX64.EFI /vt033/work/stage/usr/mdec/BOOTIA32.EFI /vt033/work/mnt/esp/efi/boot/
++ umount /vt033/work/mnt/esp
+assemble: step: environment filesystem
++ mount /dev/vnd0a /vt033/work/mnt/env
++ mkdir -p /vt033/work/mnt/env/etc
++ echo set image /bsd.rd >/vt033/work/mnt/env/etc/boot.conf
++ install -m 555 -o root -g wheel /vt033-inputs/release/bsd.rd /vt033/work/mnt/env/bsd.rd
+assemble: step: content filesystem
++ mount /dev/vnd0d /vt033/work/mnt/content
+assemble: copy 1: the set directory
+assemble: copy 2: the site set
+assemble: copy 3: the official packages
+assemble: copy 4: the kulea packages
+assemble: copy 5: the firmware directory
+assemble: copy 6: the release file, the notes, the records
+assemble: step: install the boot programs
++ installboot -v -r /vt033/work/mnt/env vnd0 /vt033/work/stage/usr/mdec/biosboot /vt033/work/stage/usr/mdec/boot
+Using /vt033/work/mnt/env as root
+installing bootstrap on /dev/rvnd0c
+using first-stage /vt033/work/stage/usr/mdec/biosboot, second-stage /vt033/work/stage/usr/mdec/boot
+copying /vt033/work/stage/usr/mdec/boot to /vt033/work/mnt/env/boot
+looking for superblock at 65536
+bad superblock magic 0x0
+looking for superblock at 8192
+found valid ffs1 superblock
+/vt033/work/mnt/env/boot is 6 blocks x 16384 bytes
+fs block shift 2; part offset 1024; inode block 24, offset 1320
+expecting 32-bit fs blocks (incr 0)
+master boot record (MBR) at sector 0
+	partition 0: type 0xEF offset 64 size 960
+	partition 3: type 0xA6 offset 1024 size 5373952
+/vt033/work/stage/usr/mdec/biosboot will be written at sector 1024
++ umount /vt033/work/mnt/content
++ umount /vt033/work/mnt/env
++ vnconfig -u vnd0
+assemble: step: read the finished image again
++ vnconfig -v /vt033/work/kulea-os-0.1.0-amd64-test.img.part
+vnd0: 2751987712 bytes on /vt033/work/kulea-os-0.1.0-amd64-test.img.part
+vnd0
++ mount -r /dev/vnd0i /vt033/work/mnt/esp
++ mount -r /dev/vnd0a /vt033/work/mnt/env
++ mount -r /dev/vnd0d /vt033/work/mnt/content
+assemble: check 1: the set directory against its signed list
++ signify -C -p /etc/signify/openbsd-80-base.pub -x SHA256.sig BUILDINFO INSTALL.amd64 bsd bsd.mp bsd.rd base80.tgz comp80.tgz game80.tgz man80.tgz xbase80.tgz xfont80.tgz xserv80.tgz xshare80.tgz
+Signature Verified
+BUILDINFO: OK
+INSTALL.amd64: OK
+base80.tgz: OK
+bsd: OK
+bsd.mp: OK
+bsd.rd: OK
+comp80.tgz: OK
+game80.tgz: OK
+man80.tgz: OK
+xbase80.tgz: OK
+xfont80.tgz: OK
+xserv80.tgz: OK
+xshare80.tgz: OK
+assemble: check 6: the files of the environment filesystem and of the EFI system partition
+equal: bsd.rd of the environment filesystem
+equal: boot of the environment filesystem
+equal: BOOTX64.EFI of the EFI system partition
+equal: BOOTIA32.EFI of the EFI system partition
+equal: etc/boot.conf
++ diff /tmp/assemble.ilj7SmraTG/expected /tmp/assemble.ilj7SmraTG/found
+assemble: check 2: the version string of each kernel
+assemble: kernel /vt033/work/mnt/content/8.0/amd64/bsd: accepted: OpenBSD 8.0 (GENERIC) #82: Tue Oct  6 22:58:03 MDT 2026
+assemble: kernel /vt033/work/mnt/content/8.0/amd64/bsd.mp: accepted: OpenBSD 8.0 (GENERIC.MP) #84: Tue Oct  6 23:13:49 MDT 2026
+assemble: kernel /vt033/work/mnt/content/8.0/amd64/bsd.rd: accepted: OpenBSD 8.0 (RAMDISK_CD) #79: Tue Oct  6 23:24:34 MDT 2026
+assemble: kernel /vt033/work/mnt/env/bsd.rd: accepted: OpenBSD 8.0 (RAMDISK_CD) #79: Tue Oct  6 23:24:34 MDT 2026
+assemble: check 3: the packages and their signers
+verified 7zip-26.03 openbsd-80-pkg
+verified adwaita-icon-theme-50.0 openbsd-80-pkg
+verified adwaita-icon-theme-legacy-46.2p0 openbsd-80-pkg
+verified anthy-9100hp3 openbsd-80-pkg
+verified aom-3.14.1p0 openbsd-80-pkg
+verified appstream-1.2.0 openbsd-80-pkg
+verified aspell-0.60.8.2 openbsd-80-pkg
+verified at-spi2-core-2.60.6 openbsd-80-pkg
+verified atril-1.28.6 openbsd-80-pkg
+verified avahi-glib-0.9rc5p0 openbsd-80-pkg
+verified avahi-libs-0.9rc5p0 openbsd-80-pkg
+verified bash-5.3.20 openbsd-80-pkg
+verified boost-1.91.0p1v0 openbsd-80-pkg
+verified botan2-2.19.5p2 openbsd-80-pkg
+verified brotli-1.2.1 openbsd-80-pkg
+verified bzip2-1.0.8p0 openbsd-80-pkg
+verified cairo-1.18.6 openbsd-80-pkg
+verified caja-1.29.1 openbsd-80-pkg
+verified cdparanoia-3.a9.8p5 openbsd-80-pkg
+verified cgif-0.3.2 openbsd-80-pkg
+verified clucene-core-2.3.3.4p5 openbsd-80-pkg
+verified consolekit2-1.2.7p0 openbsd-80-pkg
+verified cups-libs-2.4.21 openbsd-80-pkg
+verified curl-8.24.0 openbsd-80-pkg
+verified cyrus-sasl-2.1.28p3 openbsd-80-pkg
+verified dav1d-1.5.4 openbsd-80-pkg
+verified dbus-1.16.2p1v0 openbsd-80-pkg
+verified dbus-daemon-launch-helper-1.16.2 openbsd-80-pkg
+verified dbus-glib-0.114v0 openbsd-80-pkg
+verified dconf-0.40.0p2 openbsd-80-pkg
+verified desktop-file-utils-0.28p0 openbsd-80-pkg
+verified djvulibre-3.5.28p5 openbsd-80-pkg
+verified dotconf-1.3p0 openbsd-80-pkg
+verified duktape-2.7.0p1 openbsd-80-pkg
+verified e2fsprogs-1.47.3 openbsd-80-pkg
+verified enchant2-2.8.21 openbsd-80-pkg
+verified epoll-shim-0.0.20240608 openbsd-80-pkg
+verified espeak-1.52.0 openbsd-80-pkg
+verified exempi-2.6.3 openbsd-80-pkg
+verified exo-4.20.0p0 openbsd-80-pkg
+verified fcitx-5.1.11p1 openbsd-80-pkg
+verified fcitx-anthy-5.1.5p1 openbsd-80-pkg
+verified fcitx-gtk-5.1.3p1 openbsd-80-pkg
+verified ffmpeg-9.0.2v1 openbsd-80-pkg
+verified ffmpegthumbnailer-2.2.2p0 openbsd-80-pkg
+verified firefox-esr-153.9.0 openbsd-80-pkg
+verified firefox-esr-i18n-ja-153.4.0 openbsd-80-pkg
+verified flac-1.5.0 openbsd-80-pkg
+verified fribidi-1.0.18 openbsd-80-pkg
+verified galculator-2.1.4p9 openbsd-80-pkg
+verified garcon-4.20.0p0 openbsd-80-pkg
+verified gcr4-4.4.1 openbsd-80-pkg
+verified gdk-pixbuf-2.44.8 openbsd-80-pkg
+verified geoclue2-2.8.2p0 openbsd-80-pkg
+verified gettext-runtime-1.0 openbsd-80-pkg
+verified ghostscript-10.08.0 openbsd-80-pkg
+verified ghostscript-fonts-8.11p3 openbsd-80-pkg
+verified giflib-6.1.3p0 openbsd-80-pkg
+verified glew-2.3.1 openbsd-80-pkg
+verified glfw-3.4p2 openbsd-80-pkg
+verified glib2-2.88.4 openbsd-80-pkg
+verified glib2-networking-2.90.1 openbsd-80-pkg
+verified glslang-16.5.0 openbsd-80-pkg
+verified gmp-6.3.0p0 openbsd-80-pkg
+verified gnupg-2.5.24p0v0 openbsd-80-pkg
+verified gnutls-3.8.13p1 openbsd-80-pkg
+verified gobject-introspection-1.86.0 openbsd-80-pkg
+verified graphene-1.10.8p1 openbsd-80-pkg
+verified graphite2-1.3.15 openbsd-80-pkg
+verified greybird-3.23.4p0 openbsd-80-pkg
+verified gsettings-desktop-schemas-50.1 openbsd-80-pkg
+verified gsm-1.0.24 openbsd-80-pkg
+verified gspell-1.14.5 openbsd-80-pkg
+verified gst-plugins-bad-1.28.7 openbsd-80-pkg
+verified gst-plugins-base-1.28.7p0 openbsd-80-pkg
+verified gst-plugins-good-1.28.7 openbsd-80-pkg
+verified gstreamer1-1.28.7 openbsd-80-pkg
+verified gtar-1.35p1 openbsd-80-pkg
+verified gtk+3-3.24.52 openbsd-80-pkg
+verified gtk+4-4.22.5 openbsd-80-pkg
+verified gtk-layer-shell-0.10.1 openbsd-80-pkg
+verified gtk4-update-icon-cache-4.22.5 openbsd-80-pkg
+verified gtksourceview4-4.8.4p2 openbsd-80-pkg
+verified gvfs-1.60.3 openbsd-80-pkg
+verified harfbuzz-14.5.0 openbsd-80-pkg
+verified harfbuzz-icu-14.5.0 openbsd-80-pkg
+verified hicolor-icon-theme-0.18 openbsd-80-pkg
+verified highway-1.4.0p0 openbsd-80-pkg
+verified hunspell-1.7.3 openbsd-80-pkg
+verified hyphen-2.8.8p0 openbsd-80-pkg
+verified ibus-1.5.34 openbsd-80-pkg
+verified ibus-anthy-1.5.17 openbsd-80-pkg
+verified ibus-gtk4-1.5.34 openbsd-80-pkg
+verified icu4c-78.3v0 openbsd-80-pkg
+verified ijs-0.35p3 openbsd-80-pkg
+verified iso-codes-4.20.1 openbsd-80-pkg
+verified jbig2dec-0.19p0 openbsd-80-pkg
+verified jpeg-3.2.2v0 openbsd-80-pkg
+verified json-c-0.19 openbsd-80-pkg
+verified json-glib-1.10.8p0 openbsd-80-pkg
+verified kulea-test-config-0.1.0 kuleatest-80-pkg
+verified kulea-test-daemon-0.1.0 kuleatest-80-pkg
+verified kulea-test-same-0.1.0 kuleatest-80-pkg
+verified lame-3.101 openbsd-80-pkg
+verified lcms2-2.18pl20260420 openbsd-80-pkg
+verified lerc-4.2.0 openbsd-80-pkg
+verified libadwaita-1.9.4v0 openbsd-80-pkg
+verified libao-1.2.0p2 openbsd-80-pkg
+verified libarchive-3.8.11 openbsd-80-pkg
+verified libass-0.17.5 openbsd-80-pkg
+verified libassuan-3.0.2p0 openbsd-80-pkg
+verified libavif-1.4.0p0 openbsd-80-pkg
+verified libb2-0.98.1v0 openbsd-80-pkg
+verified libbluray-1.3.4p1 openbsd-80-pkg
+verified libbs2b-3.1.0p6 openbsd-80-pkg
+verified libcddb-1.3.2p2 openbsd-80-pkg
+verified libcdio-2.2.0 openbsd-80-pkg
+verified libcdio-paranoia-2.0.2 openbsd-80-pkg
+verified libdbusmenu-16.04.0p5 openbsd-80-pkg
+verified libdisplay-info-0.3.0 openbsd-80-pkg
+verified libdvdcss-1.4.3 openbsd-80-pkg
+verified libdvdnav-6.1.1v0 openbsd-80-pkg
+verified libdvdread-6.1.3 openbsd-80-pkg
+verified libevent-2.1.13 openbsd-80-pkg
+verified libexif-0.6.26 openbsd-80-pkg
+verified libffi-3.8.0 openbsd-80-pkg
+verified libfyaml-0.9.6p0 openbsd-80-pkg
+verified libgcrypt-1.12.4 openbsd-80-pkg
+verified libgpg-error-1.61 openbsd-80-pkg
+verified libgsf-1.14.60 openbsd-80-pkg
+verified libgtop2-2.41.3p5 openbsd-80-pkg
+verified libgxps-0.3.2p1 openbsd-80-pkg
+verified libiconv-1.19 openbsd-80-pkg
+verified libidn-1.44 openbsd-80-pkg
+verified libidn2-2.3.0p0 openbsd-80-pkg
+verified libimagequant-2.18.0 openbsd-80-pkg
+verified libjxl-0.12.0 openbsd-80-pkg
+verified libksba-1.8.1 openbsd-80-pkg
+verified libltdl-2.4.2p3 openbsd-80-pkg
+verified libmagic-5.48 openbsd-80-pkg
+verified libnotify-0.8.8p0 openbsd-80-pkg
+verified libogg-1.3.6p0 openbsd-80-pkg
+verified libpaper-2.3.0 openbsd-80-pkg
+verified libplacebo-7.351.0v0 openbsd-80-pkg
+verified libproxy-0.5.12 openbsd-80-pkg
+verified libpsl-0.21.1p1 openbsd-80-pkg
+verified libreoffice-26.8.0.3v0 openbsd-80-pkg
+verified libreoffice-i18n-ja-26.8.0.3v0 openbsd-80-pkg
+verified librevenge-0.0.6 openbsd-80-pkg
+verified librsvg-2.63.2v0 openbsd-80-pkg
+verified libsamplerate-0.2.2p0 openbsd-80-pkg
+verified libsecret-0.21.8.2 openbsd-80-pkg
+verified libshout-2.4.5 openbsd-80-pkg
+verified libsndfile-1.2.2p0 openbsd-80-pkg
+verified libsoup3-3.6.6 openbsd-80-pkg
+verified libspectre-0.2.12p2 openbsd-80-pkg
+verified libstemmer-2.2.0 openbsd-80-pkg
+verified libtasn1-4.21.0 openbsd-80-pkg
+verified libtheora-1.2.0v0 openbsd-80-pkg
+verified libudfread-1.1.2 openbsd-80-pkg
+verified libunbound-1.26.3 openbsd-80-pkg
+verified libunibreak-7.0 openbsd-80-pkg
+verified libunistring-0.9.7 openbsd-80-pkg
+verified libusb1-1.0.30 openbsd-80-pkg
+verified libuv-1.52.1p0 openbsd-80-pkg
+verified libv4l-1.24.1 openbsd-80-pkg
+verified libvidstab-1.1.0 openbsd-80-pkg
+verified libvips-8.18.6 openbsd-80-pkg
+verified libvoikko-4.3.3 openbsd-80-pkg
+verified libvorbis-1.3.7 openbsd-80-pkg
+verified libvpx-1.16.0p1v0 openbsd-80-pkg
+verified libwebp-1.6.0p2 openbsd-80-pkg
+verified libwnck3-43.3 openbsd-80-pkg
+verified libwpd-0.10.3p0 openbsd-80-pkg
+verified libxfce4ui-4.20.2p0 openbsd-80-pkg
+verified libxfce4util-4.20.1 openbsd-80-pkg
+verified libxfce4windowing-4.20.7 openbsd-80-pkg
+verified libxkbcommon-1.13.2 openbsd-80-pkg
+verified libxklavier-5.4p2 openbsd-80-pkg
+verified libxml-2.15.4 openbsd-80-pkg
+verified libxmlb-0.3.29 openbsd-80-pkg
+verified libxslt-1.1.45 openbsd-80-pkg
+verified libyajl-2.1.0p0 openbsd-80-pkg
+verified libyaml-0.2.5 openbsd-80-pkg
+verified lua-5.1.5p9 openbsd-80-pkg
+verified lz4-1.10.0 openbsd-80-pkg
+verified lzo2-2.10p2 openbsd-80-pkg
+verified mariadb-client-12.3.3p2v1 openbsd-80-pkg
+verified mate-desktop-1.28.2p1 openbsd-80-pkg
+verified mousepad-0.7.0 openbsd-80-pkg
+verified mozilla-dicts-en-GB-1.3p1 openbsd-80-pkg
+verified mpfr-4.2.2 openbsd-80-pkg
+verified mpg123-1.33.7 openbsd-80-pkg
+verified mpv-0.41.0p1 openbsd-80-pkg
+verified nettle-4.0p0 openbsd-80-pkg
+verified nghttp2-1.70.0 openbsd-80-pkg
+verified nghttp3-1.18.0 openbsd-80-pkg
+verified ngtcp2-1.25.0 openbsd-80-pkg
+verified noto-cjk-20240730p0 openbsd-80-pkg
+verified npth-1.8 openbsd-80-pkg
+verified nspr-4.40 openbsd-80-pkg
+verified nss-3.130p0 openbsd-80-pkg
+verified opencore-amr-0.1.6 openbsd-80-pkg
+verified openjp2-2.5.4p0 openbsd-80-pkg
+verified openldap-client-2.6.15v0 openbsd-80-pkg
+verified opus-1.6.1 openbsd-80-pkg
+verified orc-0.4.44 openbsd-80-pkg
+verified orca-50.2 openbsd-80-pkg
+verified p11-kit-0.26.5 openbsd-80-pkg
+verified p5-Class-Inspector-1.36p0 openbsd-80-pkg
+verified p5-Clone-0.50 openbsd-80-pkg
+verified p5-Encode-Locale-1.05p0 openbsd-80-pkg
+verified p5-File-Listing-6.16 openbsd-80-pkg
+verified p5-File-ShareDir-1.118 openbsd-80-pkg
+verified p5-File-ShareDir-Install-0.14 openbsd-80-pkg
+verified p5-HTML-Parser-3.86 openbsd-80-pkg
+verified p5-HTML-Tagset-3.24 openbsd-80-pkg
+verified p5-HTML-Tidy-1.60p2 openbsd-80-pkg
+verified p5-HTML-Tree-5.07p0 openbsd-80-pkg
+verified p5-HTTP-Cookies-6.12 openbsd-80-pkg
+verified p5-HTTP-Date-6.08 openbsd-80-pkg
+verified p5-HTTP-Message-7.04 openbsd-80-pkg
+verified p5-HTTP-Negotiate-6.01p0 openbsd-80-pkg
+verified p5-IO-HTML-1.004 openbsd-80-pkg
+verified p5-LWP-MediaTypes-6.05 openbsd-80-pkg
+verified p5-MIME-Base32-1.303p0 openbsd-80-pkg
+verified p5-Net-DBus-1.2.0p0 openbsd-80-pkg
+verified p5-Net-HTTP-6.24 openbsd-80-pkg
+verified p5-Regexp-IPv6-0.03p0 openbsd-80-pkg
+verified p5-Sub-Name-0.28 openbsd-80-pkg
+verified p5-Tie-IxHash-1.23p0 openbsd-80-pkg
+verified p5-Time-TimeDate-2.35 openbsd-80-pkg
+verified p5-Try-Tiny-0.32 openbsd-80-pkg
+verified p5-URI-5.37 openbsd-80-pkg
+verified p5-WWW-RobotRules-6.03 openbsd-80-pkg
+verified p5-XML-Parser-2.59 openbsd-80-pkg
+verified p5-XML-Twig-3.54 openbsd-80-pkg
+verified p5-XML-XPathEngine-0.14p0 openbsd-80-pkg
+verified p5-libwww-6.83 openbsd-80-pkg
+verified pango-1.58.2 openbsd-80-pkg
+verified pcaudiolib-1.3 openbsd-80-pkg
+verified pcre-8.45 openbsd-80-pkg
+verified pcre2-10.48 openbsd-80-pkg
+verified pinentry-1.3.3 openbsd-80-pkg
+verified png-1.6.59 openbsd-80-pkg
+verified polkit-128 openbsd-80-pkg
+verified poppler-26.09.0 openbsd-80-pkg
+verified poppler-data-0.4.12 openbsd-80-pkg
+verified postgresql-client-18.6 openbsd-80-pkg
+verified pulseaudio-17.0p4 openbsd-80-pkg
+verified py3-MarkupSafe-3.0.3p1 openbsd-80-pkg
+verified py3-atspi-2.58.2 openbsd-80-pkg
+verified py3-beaker-1.13.0p3 openbsd-80-pkg
+verified py3-cairo-1.29.1 openbsd-80-pkg
+verified py3-cryptodome-3.23.0 openbsd-80-pkg
+verified py3-dasbus-1.7 openbsd-80-pkg
+verified py3-gobject3-3.56.3 openbsd-80-pkg
+verified py3-mako-1.3.12p0 openbsd-80-pkg
+verified py3-markdown-3.10.3p0 openbsd-80-pkg
+verified py3-more-itertools-10.8.0p1 openbsd-80-pkg
+verified py3-packaging-26.3 openbsd-80-pkg
+verified py3-psutil-7.2.2p0 openbsd-80-pkg
+verified py3-setproctitle-1.3.7 openbsd-80-pkg
+verified py3-setuptools-80.9.0v0 openbsd-80-pkg
+verified py3-wheel-0.48.0 openbsd-80-pkg
+verified py3-xdg-0.28p5 openbsd-80-pkg
+verified python-3.14.11 openbsd-80-pkg
+verified quirks-7.228 openbsd-80-pkg
+verified raptor-2.0.16p3 openbsd-80-pkg
+verified rasqal-0.9.33p6 openbsd-80-pkg
+verified redland-1.0.17p13 openbsd-80-pkg
+verified ristretto-0.14.0 openbsd-80-pkg
+verified rnp-0.18.1 openbsd-80-pkg
+verified sdl2-2.32.10p1 openbsd-80-pkg
+verified shaderc-2025.5p0 openbsd-80-pkg
+verified shared-mime-info-2.5.1 openbsd-80-pkg
+verified simdutf-9.2.1 openbsd-80-pkg
+verified soundtouch-2.3.3 openbsd-80-pkg
+verified speech-dispatcher-0.12.1p0 openbsd-80-pkg
+verified speex-1.2.1 openbsd-80-pkg
+verified speexdsp-1.2.1 openbsd-80-pkg
+verified sqlite3-3.53.2 openbsd-80-pkg
+verified startup-notification-0.12p9 openbsd-80-pkg
+verified svt-av1-4.0.1 openbsd-80-pkg
+verified taglib-2.0.2 openbsd-80-pkg
+verified tdb-1.4.15 openbsd-80-pkg
+verified texlive_mktexlsr-2026 openbsd-80-pkg
+verified texlive_synctex-2026 openbsd-80-pkg
+verified thunar-4.20.10 openbsd-80-pkg
+verified thunderbird-153.4.0 openbsd-80-pkg
+verified thunderbird-i18n-ja-153.4.0 openbsd-80-pkg
+verified tidyp-1.04p3v0 openbsd-80-pkg
+verified tiff-4.7.2 openbsd-80-pkg
+verified toad-1.15 openbsd-80-pkg
+verified tumbler-4.20.2 openbsd-80-pkg
+verified twolame-0.4.0p0 openbsd-80-pkg
+verified unzip-6.0p18 openbsd-80-pkg
+verified updatedb-0p0 openbsd-80-pkg
+verified upower-1.91.3 openbsd-80-pkg
+verified vte3-0.84.1 openbsd-80-pkg
+verified vte3-common-0.84.1 openbsd-80-pkg
+verified vulkan-headers-1.4.357.0 openbsd-80-pkg
+verified vulkan-loader-1.4.357.0 openbsd-80-pkg
+verified wavpack-5.9.0 openbsd-80-pkg
+verified wayland-1.26.0 openbsd-80-pkg
+verified webkitgtk41-2.54.0p0 openbsd-80-pkg
+verified webkitgtk60-2.54.0p0 openbsd-80-pkg
+verified woff2-1.0.2p1 openbsd-80-pkg
+verified x264-20250909 openbsd-80-pkg
+verified x265-4.3 openbsd-80-pkg
+verified xarchiver-0.5.4.23p0 openbsd-80-pkg
+verified xcb-imdkit-1.0.9p2 openbsd-80-pkg
+verified xdg-utils-1.2.1 openbsd-80-pkg
+verified xfce-4.20.0p0 openbsd-80-pkg
+verified xfce4-appfinder-4.20.0p0 openbsd-80-pkg
+verified xfce4-mixer-4.20.0p0 openbsd-80-pkg
+verified xfce4-notifyd-0.9.7p0 openbsd-80-pkg
+verified xfce4-panel-4.20.8 openbsd-80-pkg
+verified xfce4-power-manager-4.20.1 openbsd-80-pkg
+verified xfce4-screensaver-4.20.2p0 openbsd-80-pkg
+verified xfce4-screenshooter-1.11.3 openbsd-80-pkg
+verified xfce4-session-4.20.4 openbsd-80-pkg
+verified xfce4-settings-4.20.5 openbsd-80-pkg
+verified xfce4-taskmanager-1.6.0 openbsd-80-pkg
+verified xfce4-terminal-1.2.0 openbsd-80-pkg
+verified xfce4-xkb-0.9.0p0 openbsd-80-pkg
+verified xfconf-4.20.0 openbsd-80-pkg
+verified xfdesktop-4.20.2 openbsd-80-pkg
+verified xfwm4-4.20.0p2 openbsd-80-pkg
+verified xfwm4-themes-4.10.0p0 openbsd-80-pkg
+verified xvidcore-1.3.7 openbsd-80-pkg
+verified xz-5.8.5 openbsd-80-pkg
+verified yelp-49.2 openbsd-80-pkg
+verified yelp-xsl-49.0 openbsd-80-pkg
+verified zimg-3.0.6 openbsd-80-pkg
+verified zip-3.0p3 openbsd-80-pkg
+verified zstd-1.5.7p1 openbsd-80-pkg
+assemble: 337 packages verified
+assemble: check 4: the firmware directory
++ signify -C -p /etc/signify/openbsd-80-fw.pub -x SHA256.sig vmm-firmware-1.16.3p12.tgz
+Signature Verified
+vmm-firmware-1.16.3p12.tgz: OK
+assemble: check 5: the public keys of the project on the image
+key ./kulea-test-config-0.1.0/share/examples/kulea-test-config/kuleatest-80-media.pub: kuleatest-80-media
+key ./kulea-test-config-0.1.0/share/examples/kulea-test-config/kuleatest-80-pkg.pub: kuleatest-80-pkg
+key ./kulea-test-config-0.1.0/share/examples/kulea-test-config/kuleatest-81-media.pub: kuleatest-81-media
+key ./kulea-test-config-0.1.0/share/examples/kulea-test-config/kuleatest-81-pkg.pub: kuleatest-81-pkg
+key ./site/etc/signify/kuleatest-80-media.pub: kuleatest-80-media
+key ./site/etc/signify/kuleatest-80-pkg.pub: kuleatest-80-pkg
+key ./site/etc/signify/kuleatest-81-media.pub: kuleatest-81-media
+key ./site/etc/signify/kuleatest-81-pkg.pub: kuleatest-81-pkg
+assemble: check 7: the versions agree
+release file: 0.2.0; specification: 0.1.0; image name: kulea-os-0.1.0-amd64-test.img
+assemble: STOPPED: check 7: the release file names 0.2.0

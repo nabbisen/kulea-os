@@ -1,0 +1,15 @@
+--- the work directory
+.
+./content
+./content.list
+./content.list.sig
+./site
+./steps.times
+--- image files, with their sizes
+--- mounts below the work directory
+0
+--- vnd devices in use
+none
+--- the disk of the work
+Filesystem  1K-blocks      Used     Avail Capacity  Mounted on
+/dev/sd2a    12185566      5042  11571246     1%    /vt033

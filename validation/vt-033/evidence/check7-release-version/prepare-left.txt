@@ -1,0 +1,8 @@
+--- the work directory
+.
+./content
+./content.list
+./site
+./steps.times
+--- images
+none

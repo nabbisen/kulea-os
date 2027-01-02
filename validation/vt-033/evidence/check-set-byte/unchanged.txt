@@ -1,0 +1,1 @@
+check: the file read is unchanged (SHA-256 c97402ef3cb148e251e7faa8ed6659e9d87891fbf06d99e381fb74d9f1cc079e before, c97402ef3cb148e251e7faa8ed6659e9d87891fbf06d99e381fb74d9f1cc079e after)

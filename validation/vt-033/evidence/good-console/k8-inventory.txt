@@ -1,0 +1,10 @@
+--- names in the list of inputs and not on the image
+install.site
+kuleatest-80-media.pub
+kuleatest-80-pkg.pub
+kuleatest-81-media.pub
+kuleatest-81-pkg.pub
+--- names on the image and not in the list of inputs
+content.SHA256.sig
+inputs
+site80.tgz

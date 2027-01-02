@@ -1,0 +1,12 @@
+=== messages
+bios0 at mainbus0: SMBIOS rev. 2.8 @ 0xf6500 (10 entries)
+bios0: QEMU Standard PC (Q35 + ICH9, 2009)
+sd0 at scsibus0 targ 0 lun 0: <VirtIO, Block Device, >
+sd0: 800MB, 512 bytes/sector, 1639360 sectors
+vga1 at pci0 dev 5 function 0 "Bochs VGA" rev 0x02
+vga1: aperture needed
+wsdisplay0 at vga1 mux 1: console (80x25, vt100 emulation)
+root on rd0a swap on rd0b dump on rd0b
+end-of-messages
+hw.disknames=sd0:18e69ddac8e35f6e,rd0:5f8870ce5f72fcfb
+end-of-sysctl

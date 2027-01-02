@@ -1,0 +1,45 @@
+assemble: step: verify the signed checksum list of the project content
++ signify -C -p /etc/signify/kuleatest-80-media.pub -x ../content.list.sig
+Signature Verified
+8.0/amd64/site80.tgz: OK
+8.0/packages/amd64/kulea-test-config-0.1.0.tgz: OK
+8.0/packages/amd64/kulea-test-daemon-0.1.0.tgz: OK
+8.0/packages/amd64/kulea-test-same-0.1.0.tgz: OK
+kulea/inputs: OK
+kulea/media.spec: OK
+kulea/notice: OK
+kulea/release: OK
+kulea/release-notes: OK
++ diff /tmp/assemble.p1YTH286zF/listed /tmp/assemble.p1YTH286zF/present
+assemble: step: verify the set directory
++ signify -C -p /etc/signify/openbsd-80-base.pub -x SHA256.sig BUILDINFO INSTALL.amd64 bsd bsd.mp bsd.rd base80.tgz comp80.tgz game80.tgz man80.tgz xbase80.tgz xfont80.tgz xserv80.tgz xshare80.tgz
+Signature Verified
+BUILDINFO: OK
+INSTALL.amd64: OK
+base80.tgz: OK
+bsd: OK
+bsd.mp: OK
+bsd.rd: OK
+comp80.tgz: OK
+game80.tgz: OK
+man80.tgz: OK
+xbase80.tgz: OK
+xfont80.tgz: OK
+xserv80.tgz: OK
+xshare80.tgz: OK
+assemble: kernel /vt033-inputs/release/bsd: accepted: OpenBSD 8.0 (GENERIC) #82: Tue Oct  6 22:58:03 MDT 2026
+assemble: kernel /vt033-inputs/release/bsd.mp: accepted: OpenBSD 8.0 (GENERIC.MP) #84: Tue Oct  6 23:13:49 MDT 2026
+assemble: kernel /vt033-inputs/release/bsd.rd: accepted: OpenBSD 8.0 (RAMDISK_CD) #79: Tue Oct  6 23:24:34 MDT 2026
+assemble: step: verify the official packages
++ signify -Vz -p PACKAGE-KEY -x PACKAGE -m /dev/null
+verified 7zip-26.03 openbsd-80-pkg
+verified adwaita-icon-theme-50.0 openbsd-80-pkg
+verified adwaita-icon-theme-legacy-46.2p0 openbsd-80-pkg
+verified anthy-9100hp3 openbsd-80-pkg
+verified aom-3.14.1p0 openbsd-80-pkg
+verified appstream-1.2.0 openbsd-80-pkg
+verified aspell-0.60.8.2 openbsd-80-pkg
+verified at-spi2-core-2.60.6 openbsd-80-pkg
++ signify -Vz -p /etc/signify/openbsd-80-pkg.pub -x /vt033-inputs/packages/atril-1.28.6.tgz -m /dev/null
+signify: signature mismatch
+assemble: STOPPED: package atril-1.28.6 does not verify with openbsd-80-pkg.pub (status 4)

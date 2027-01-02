@@ -1,0 +1,21 @@
+--- files of the base set base80.tgz, ./usr/mdec
+27a02946524d756d24608b27984cca9f925a46ff0bc0b55e5147c9a1d9863488 BOOTIA32.EFI
+b110a5559d79a1a2da89b57a60ead8da2e763f1b2d07ad32e76edcde6d1261b1 BOOTX64.EFI
+d35aa766be9ac0ef2c2847856edd9a3ab574611719218ac030d01d3404e158df biosboot
+6f960d114d5794c39ae84b51d312250f04b25d6ba3096e26b2300b3528e15d1a boot
+e1ad3a9ad2be3c3d07025d8fb4820ecfd6122568f1f401cd6057c1bef68fc382 mbr
+--- files of the EFI system partition
+27a02946524d756d24608b27984cca9f925a46ff0bc0b55e5147c9a1d9863488 efi/boot/BOOTIA32.EFI
+b110a5559d79a1a2da89b57a60ead8da2e763f1b2d07ad32e76edcde6d1261b1 efi/boot/BOOTX64.EFI
+--- files of the environment filesystem
+6f960d114d5794c39ae84b51d312250f04b25d6ba3096e26b2300b3528e15d1a boot
+40cddcb7a5f4320588c4ec7f49ae28702e400fe49c8c78d94f40ddf76e1e45ce bsd.rd
+3ae8a07d1fd76628baf11986cf52be7971718b61816084a034bdc59e467ae593 etc/boot.conf
+--- /etc/boot.conf
+set image /bsd.rd
+--- the boot code of sector 0, its first 440 bytes, against /usr/mdec/mbr
+equal
+--- the same bytes of the installation image of the release
+equal
+--- the first sector of the OpenBSD area against that of the release image: the offsets of the bytes that differ
+163 164 (2 bytes)

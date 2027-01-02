@@ -1,0 +1,1 @@
+one byte of bsd.rd at offset 100000: was 105, is 106 (decimal)

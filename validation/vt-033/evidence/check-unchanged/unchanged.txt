@@ -1,0 +1,5 @@
+check: the file read is unchanged (SHA-256 05e919d1d22e0428b6600a431a8e84be44f318018c3ad8d067c63deb0ae42b3b before, 05e919d1d22e0428b6600a431a8e84be44f318018c3ad8d067c63deb0ae42b3b after)
+check-console: the file read is unchanged (SHA-256 05e919d1d22e0428b6600a431a8e84be44f318018c3ad8d067c63deb0ae42b3b before, 05e919d1d22e0428b6600a431a8e84be44f318018c3ad8d067c63deb0ae42b3b after)
+check-part: the file read is unchanged (SHA-256 05e919d1d22e0428b6600a431a8e84be44f318018c3ad8d067c63deb0ae42b3b before, 05e919d1d22e0428b6600a431a8e84be44f318018c3ad8d067c63deb0ae42b3b after)
+kernel: the file read is unchanged (SHA-256 40cddcb7a5f4320588c4ec7f49ae28702e400fe49c8c78d94f40ddf76e1e45ce before, 40cddcb7a5f4320588c4ec7f49ae28702e400fe49c8c78d94f40ddf76e1e45ce after)
+kernel-console: the file read is unchanged (SHA-256 40cddcb7a5f4320588c4ec7f49ae28702e400fe49c8c78d94f40ddf76e1e45ce before, 40cddcb7a5f4320588c4ec7f49ae28702e400fe49c8c78d94f40ddf76e1e45ce after)

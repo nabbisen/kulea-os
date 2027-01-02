@@ -1,0 +1,24 @@
+assemble: step: read the finished image again
++ vnconfig -v /vt033/copy/kulea-os-0.1.0-amd64-test.img
+vnd0: 2751987712 bytes on /vt033/copy/kulea-os-0.1.0-amd64-test.img
+vnd0
++ mount -r /dev/vnd0i /tmp/assemble.JIjFbLBowN/mnt/esp
++ mount -r /dev/vnd0a /tmp/assemble.JIjFbLBowN/mnt/env
++ mount -r /dev/vnd0d /tmp/assemble.JIjFbLBowN/mnt/content
+assemble: check 1: the set directory against its signed list
++ signify -C -p /etc/signify/openbsd-80-base.pub -x SHA256.sig BUILDINFO INSTALL.amd64 bsd bsd.mp bsd.rd base80.tgz comp80.tgz game80.tgz man80.tgz xbase80.tgz xfont80.tgz xserv80.tgz xshare80.tgz
+Signature Verified
+BUILDINFO: OK
+INSTALL.amd64: OK
+bsd: OK
+bsd.mp: OK
+bsd.rd: OK
+comp80.tgz: OK
+game80.tgz: OK
+man80.tgz: OK
+xbase80.tgz: OK
+xfont80.tgz: OK
+xserv80.tgz: OK
+xshare80.tgz: OK
+base80.tgz: FAIL
+assemble: STOPPED: check 1 (status 1)

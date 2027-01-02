@@ -1,0 +1,6 @@
+prepare 0
+sign 0
+assemble 0
+image size 2751987712
+image sha256 in the guest 05e919d1d22e0428b6600a431a8e84be44f318018c3ad8d067c63deb0ae42b3b
+image sha256 on the host  05e919d1d22e0428b6600a431a8e84be44f318018c3ad8d067c63deb0ae42b3b

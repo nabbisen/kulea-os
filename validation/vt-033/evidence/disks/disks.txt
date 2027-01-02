@@ -1,0 +1,27 @@
+/dev/rsd1a: 5120.0MB in 10485696 sectors of 512 bytes
+26 cylinder groups of 202.50MB, 12960 blocks, 25920 inodes each
+--- the set directory and the firmware directory against their signed lists
+Signature Verified
+BUILDINFO: OK
+INSTALL.amd64: OK
+base80.tgz: OK
+bsd: OK
+bsd.mp: OK
+bsd.rd: OK
+comp80.tgz: OK
+game80.tgz: OK
+install80.img: OK
+man80.tgz: OK
+xbase80.tgz: OK
+xfont80.tgz: OK
+xserv80.tgz: OK
+xshare80.tgz: OK
+Signature Verified
+vmm-firmware-1.16.3p12.tgz: OK
+release: 15 files
+packages: 334 files
+kulea: 3 files
+firmware: 2 files
+variants/*: 3 files
+Filesystem  1K-blocks      Used     Avail Capacity  Mounted on
+/dev/sd1a     5073454   3050062   1769720    64%    /vt033-inputs

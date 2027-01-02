@@ -1,0 +1,4 @@
+set: 337 packages; installed: 337
+--- in the set and not installed
+--- installed and not in the set
+--- end

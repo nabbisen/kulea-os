@@ -1,0 +1,47 @@
+assemble: step: read the finished image again
++ vnconfig -v /vt033/copy/kulea-os-0.1.0-amd64-test.img
+vnd0: 2751987712 bytes on /vt033/copy/kulea-os-0.1.0-amd64-test.img
+vnd0
++ mount -r /dev/vnd0i /tmp/assemble.wE085yA0Pc/mnt/esp
++ mount -r /dev/vnd0a /tmp/assemble.wE085yA0Pc/mnt/env
++ mount -r /dev/vnd0d /tmp/assemble.wE085yA0Pc/mnt/content
+assemble: check 1: the set directory against its signed list
++ signify -C -p /etc/signify/openbsd-80-base.pub -x SHA256.sig BUILDINFO INSTALL.amd64 bsd bsd.mp bsd.rd base80.tgz comp80.tgz game80.tgz man80.tgz xbase80.tgz xfont80.tgz xserv80.tgz xshare80.tgz
+Signature Verified
+BUILDINFO: OK
+INSTALL.amd64: OK
+base80.tgz: OK
+bsd: OK
+bsd.mp: OK
+bsd.rd: OK
+comp80.tgz: OK
+game80.tgz: OK
+man80.tgz: OK
+xbase80.tgz: OK
+xfont80.tgz: OK
+xserv80.tgz: OK
+xshare80.tgz: OK
+assemble: check 6: the files of the environment filesystem and of the EFI system partition
+equal: bsd.rd of the environment filesystem
+equal: boot of the environment filesystem
+equal: BOOTX64.EFI of the EFI system partition
+equal: BOOTIA32.EFI of the EFI system partition
+equal: etc/boot.conf
++ diff /tmp/assemble.wE085yA0Pc/expected /tmp/assemble.wE085yA0Pc/found
+assemble: check 2: the version string of each kernel
+assemble: kernel /tmp/assemble.wE085yA0Pc/mnt/content/8.0/amd64/bsd: accepted: OpenBSD 8.0 (GENERIC) #82: Tue Oct  6 22:58:03 MDT 2026
+assemble: kernel /tmp/assemble.wE085yA0Pc/mnt/content/8.0/amd64/bsd.mp: accepted: OpenBSD 8.0 (GENERIC.MP) #84: Tue Oct  6 23:13:49 MDT 2026
+assemble: kernel /tmp/assemble.wE085yA0Pc/mnt/content/8.0/amd64/bsd.rd: accepted: OpenBSD 8.0 (RAMDISK_CD) #79: Tue Oct  6 23:24:34 MDT 2026
+assemble: kernel /tmp/assemble.wE085yA0Pc/mnt/env/bsd.rd: accepted: OpenBSD 8.0 (RAMDISK_CD) #79: Tue Oct  6 23:24:34 MDT 2026
+assemble: check 3: the packages and their signers
+verified 7zip-26.03 openbsd-80-pkg
+verified adwaita-icon-theme-50.0 openbsd-80-pkg
+verified adwaita-icon-theme-legacy-46.2p0 openbsd-80-pkg
+verified anthy-9100hp3 openbsd-80-pkg
+verified aom-3.14.1p0 openbsd-80-pkg
+verified appstream-1.2.0 openbsd-80-pkg
+verified aspell-0.60.8.2 openbsd-80-pkg
+verified at-spi2-core-2.60.6 openbsd-80-pkg
++ signify -Vz -p /etc/signify/openbsd-80-pkg.pub -x /tmp/assemble.wE085yA0Pc/mnt/content/8.0/packages/amd64/atril-1.28.6.tgz -m /dev/null
+signify: signature mismatch
+assemble: STOPPED: package atril-1.28.6 does not verify with openbsd-80-pkg.pub (status 4)

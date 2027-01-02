@@ -1,0 +1,6 @@
+HOME=/root
+LOGNAME=root
+PATH=/usr/bin:/bin:/usr/sbin:/sbin:/usr/X11R6/bin:/usr/local/bin:/usr/local/sbin
+PWD=/root
+SHELL=/bin/sh
+USER=root

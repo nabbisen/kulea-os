@@ -1,0 +1,5 @@
+assemble: step: verify the set directory
++ signify -C -p /etc/signify/openbsd-80-base.pub -x SHA256.sig bsd.rd
+Signature Verified
+bsd.rd: OK
+assemble: STOPPED: the version rule refuses /vt033-inputs/release/bsd.rd: OpenBSD 8.0-current (RAMDISK_CD) #224: Fri Jan  1 01:43:03 CST 2027

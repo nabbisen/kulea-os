@@ -1,0 +1,2 @@
+bsd.rd and SHA256.sig replaced
+release/bsd.rd after the change: 4957867 bytes, SHA-256 7dcc740a51425054fd26fc20ca9854bf1a13ee71243acaeae8f30256b17d3edc
