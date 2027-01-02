@@ -8,6 +8,20 @@ The versions 0.2.0 to 0.8.0 were published under the numbers 1.0.0 to 1.0.6 of t
 
 ## Versions
 
+### 0.22.0 (2027-01-02)
+
+Changes after validation task VT-033, the assembly of the installation image (`validation/vt-033/record.md`), made under RFC 006 and with the approval of the project owner. No requirement, no acceptance criterion, and no Accepted ADR is changed. No decision on the design of the product is taken (RFC 006, section 3).
+
+The result of VT-033 in one paragraph: a prototype assembled a test installation image of 2,624.5 MiB on OpenBSD 8.0 with the tools of the base system alone, without compiling anything, from file sets, official packages, and firmware that it verified against the keys of the assembly machine, and from test packages and test content. Each wrong input that was tried, a missing package, a file of a snapshot directory, and too little space stopped the assembly before an image had its name, and every check on the finished image but one was seen to fail on a change made for it; the rule of that one, on the version string of a kernel, refused a kernel file. The image starts the installer of the release through UEFI and through legacy BIOS firmware in the test rig. It is a test image: it holds a working set of packages and test keys, and no installation environment.
+
+- KOS-OPS-01 (1.0.7), section 6: the results of VT-033. Section 6.5 records the invocations of steps 1 and 6 as the prototype ran them. Section 6.3 says what each of the two parts of an assembly verifies. Section 6.6 says how far each check was made and how the version string of a kernel is read without starting it. Sections 6.4, 6.5, and 7.1 state two findings and leave them open: the checksum list of the project content is signed between two parts of an assembly, for which the signing sessions have no place, and nothing but the name binds a file of OpenBSD in an assembly to the file of its acquisition.
+- KOS-ARC-05 (1.0.9), section 2.1: the letters that the two filesystems had in the disklabel of the test image, which the document does not name for the product, and the sizes of the test image. Section 6.1: the start of the test image through legacy BIOS firmware in the test rig.
+- ADR-0012: the header records the result of VT-033 for the sentence on legacy BIOS firmware. The ADR stays Proposed, and its text is as it was proposed.
+- KOS-PMG-02 (1.0.4), section 7: a new matter 17, the assembly of an installation image as VT-033 left it.
+- `validation/vt-033/record.md`: section 12 holds what was done with each proposed consequence. RFC 006: its history records the result and the one retrieval from the snapshot directory that the RFC authorized.
+
+Not decided with this version: the matters 15, 16, and 17 of KOS-PMG-02, section 7.
+
 ### 0.21.0 (2027-01-01)
 
 Changes after validation task VT-001, the installer prototype (`validation/vt-001/record.md`), made under RFC 006 and with the approval of the project owner. No requirement, no acceptance criterion, and no Accepted ADR is changed. No decision on the design of the product is taken (RFC 006, section 3).

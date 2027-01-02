@@ -3,9 +3,9 @@
 | Field | Value |
 |---|---|
 | Document ID | KOS-ARC-05 |
-| Version | 1.0.8 |
+| Version | 1.0.9 |
 | Status | Approved by the project owner on 2026-12-08 |
-| Date | 2027-01-01 |
+| Date | 2027-01-02 |
 
 ## 1. Purpose
 
@@ -37,9 +37,11 @@ The official installation image of OpenBSD carries the file sets without the sig
 
 The firmware archives are kept in a directory of their own and not at the top level of the content filesystem. The installation script installs firmware archives that it finds at that top level by naming the files to `fw_update(8)`, and `fw_update(8)` does not verify files named as arguments. With a source directory given by the option `-p`, it verifies the signed checksum list of the directory and each archive ([S-SRC-INSTALL-SUB], [S-SRC-FW-UPDATE]).
 
-The checksum list of the project content covers every file of the content filesystem that is not covered by a signature of OpenBSD. The sizes of the partitions and the assembly procedure of the image are established by VT-033.
+The checksum list of the project content covers every file of the content filesystem that is not covered by a signature of OpenBSD. VT-033 assembled a test image of this form with the tools of the base system and started it (record of VT-033). In the disklabel of that test image the environment filesystem is partition `a` and the content filesystem is partition `d`. The prototype left the letter `b` free, because by the convention of OpenBSD the partition `b` of the disk that a system starts from is its swap partition ([S-MAN-DISKLABEL]). This document does not name the letters for the image of the product; that is part of matter 17 of [KOS-PMG-02](../project/decisions.md), section 7. The EFI system partition has the 960 sectors that it has in the installation image of the baseline release. The size of the environment filesystem follows from VT-002, because the test image held no installation environment. The assembly procedure is specified in KOS-OPS-01, section 6.
 
 VT-010 measured the package set with a working set, because the default application set is decided at gate G2 (record of VT-010, rows C-1 to C-3). The working set holds the packages of the profile, one candidate for each open function of ADR-0030, both candidate frameworks of the input method, and three test packages. It is 337 package files of 1,370.6 MiB. With the smallest candidates of the open functions the sum is 1,059.9 MiB, and with the largest 2,069.2 MiB. The file sets of the release are 793.4 MiB. Between 4,137 and 5,147 MiB of the limit therefore remain for the installation environment, the firmware, the kulea packages, and the filesystems of the image, which VT-002 and VT-033 measure. These are sums of package files in the versions that the local copy of the test rig held; an image holds the versions of its acquisition.
+
+VT-033 assembled the working set, the file sets, one firmware archive, and test content into an image of 2,624.5 MiB, which is 4,375.5 MiB below the limit and holds no installation environment. Its content filesystem of 2,560 MiB held 2,172.4 MiB, of which the filesystem itself took 6.1 MiB. Its environment filesystem of 64 MiB held the installation kernel, the boot loader, and the start configuration alone (record of VT-033, row A-4). These are sizes of a test image and no sizes of the product.
 
 ### 2.2 Installation environment
 
@@ -309,7 +311,7 @@ The graphical Installer supports whole-disk installation only. The selected disk
 | Another operating system on the selected disk | Erased with the disk. |
 | Another operating system on a different disk of the same computer | Its disk is not modified (FR-INS-007). The firmware boot settings are modified when `installboot(8)`, as the installation script calls it, records a boot entry for the kulea OS disk and places it in the boot order ([S-MAN-INSTALLBOOT]). The text below the table states when it does. The other system remains startable through the boot menu of the firmware. kulea OS provides no boot menu for other operating systems. |
 | Installation into free space or beside another system on the same disk | Not offered by the graphical Installer. FR-INS-024 is an optional requirement of priority P3 and is not scheduled. |
-| Computer that starts only through legacy BIOS firmware | Not served by the graphical path, which is specified for UEFI firmware (HW-001), and not qualified in any tier (ADR-0003). The installation image of the baseline release also carries the boot programs for legacy BIOS firmware ([S-SRC-IMG-AMD64]). Whether the kulea OS image starts the standard installer path through such firmware is recorded by VT-033, and the project makes no statement about such computers before that record exists. |
+| Computer that starts only through legacy BIOS firmware | Not served by the graphical path, which is specified for UEFI firmware (HW-001), and not qualified in any tier (ADR-0003). The installation image of the baseline release also carries the boot programs for legacy BIOS firmware ([S-SRC-IMG-AMD64]). In the test rig the test image of VT-033 started through legacy BIOS firmware and reached the first question of the installer of the baseline release (record of VT-033, rows M-2 and S-2). No physical computer was tried, and nothing was installed in that way. The project makes no further statement about such computers. |
 
 The text installer of the standard installer path offers what the OpenBSD installer offers, including the use of an existing OpenBSD partition and manual editing of the partition table ([S-SRC-INSTALL-MD-AMD64]). An installation made with these functions is outside the qualified configurations of the first general release.
 

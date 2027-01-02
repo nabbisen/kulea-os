@@ -439,3 +439,25 @@ Each is a choice of the prototype or a gap; none is a change of a document.
 ## 11. Decisions of the task
 
 The choices of section 7, items 2 to 6 and 9 to 11, and the rule for the size of the content partition (row A-4), were the developer role's; the Handoff leaves them to the prototype. The set directory follows KOS-ARC-05, section 2.1, with `INSTALL.amd64` and `BUILDINFO`. The form of the media specification is that of row M-3.
+
+## 12. Decisions
+
+None of the choices of section 11 is a decision of the product.
+
+The architecture role reviewed the proposed consequences of section 9 on 2027-01-02, and version 0.22.0 of the project enters the result in the documents. No decision on the design of the product is among them (RFC 006, section 3): what stays open is matter 17 of KOS-PMG-02, section 7.
+
+In the table, "Taken" means that the document now says what the proposal asks. "Recorded" means that the document states the finding and that the question stays open. "No change" is followed by its reason.
+
+| Row of section 9, or item of section 7 | Result |
+|---|---|
+| 1, the list of the project content and its signing | Recorded: KOS-OPS-01, sections 6.5 and 7.1. The steps of section 6.5 and the sessions of section 7.2 stay as they were. Open: matter 17. Taken: what each of the two parts verifies (KOS-OPS-01, section 6.3) |
+| 2, the invocations | Taken: KOS-OPS-01, section 6.5 |
+| 3, the letters of the partitions | Recorded: KOS-ARC-05, section 2.1. Open: matter 17 |
+| 4, how the version string is read | Taken: KOS-OPS-01, section 6.6 |
+| 5, the set against the list of the acquisition | Recorded: KOS-OPS-01, section 6.4. Open: matter 17 |
+| Section 8, what the prototype does not see | Recorded for the first and the third point: KOS-OPS-01, sections 6.4 and 6.6, and matter 17. All eight points pass to H-006-03, which extends the prototype |
+| Section 7, item 1, no file `SHA256` | No change: KOS-ARC-05, section 2.1, names the files as OpenBSD publishes them, and the acquisition of a release retrieves that file. The local copy of the rig was made without it |
+| Section 7, items 2 to 4 | No change: they are choices for a test image without an installation environment. The kernels and the start configuration of the environment filesystem are the subject of VT-002 |
+| Section 7, items 7 and 8 | No change: the installation environment comes with VT-002, and the inventory, the license texts, and the source archives with KOS-OPS-06 and VT-037. KOS-OPS-01, section 6.6, states how far checks 5, 6, and 8 were made |
+| The start through legacy BIOS firmware (rows M-2, S-2, S-4) | Recorded: the header of ADR-0012; KOS-ARC-05, section 6.1 |
+| The boot loader asks for `/etc/random.seed` (section 6.7) | No change: the installation image of the release holds no such file either. It passes to VT-002 with section 10, item 7 |

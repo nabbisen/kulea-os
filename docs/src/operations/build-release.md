@@ -3,9 +3,9 @@
 | Field | Value |
 |---|---|
 | Document ID | KOS-OPS-01 |
-| Version | 1.0.6 |
+| Version | 1.0.7 |
 | Status | Approved by the project owner on 2026-12-08 |
-| Date | 2026-12-30 |
+| Date | 2027-01-02 |
 
 ## 1. Purpose
 
@@ -19,7 +19,7 @@ No release infrastructure exists. No package of the product has been built, no i
 |---|---|---|
 | Build hosts, isolation, and build through the ports framework | VT-032, VT-031 | VT-032 is complete (sections 4.2 and 5.2). VT-031 is open |
 | kulea package repository and the behavior of the package tools with it | VT-009 | Complete (section 5.2; KOS-ARC-06, section 6) |
-| Image assembly without building OpenBSD | VT-033, with VT-002 for the installation environment | Open |
+| Image assembly without building OpenBSD | VT-033, with VT-002 for the installation environment | VT-033 is complete, with a test image that holds no installation environment (section 6). VT-002 is open |
 | Offline package set of the image | VT-010 | Complete, with a working set that is no decision (section 6.4) |
 | Key procedure and signing sessions | VT-025 | Open |
 | Upgrade rehearsal | VT-008 | Complete for the procedure, from OpenBSD 7.9 to 8.0. The base conformance test does not pass on the upgraded systems (KOS-ARC-02, section 5) |
@@ -101,7 +101,7 @@ Three rules keep the preparation apart from a release.
 
 1. A result obtained on a snapshot prepares a release. It is not evidence for a criterion (KOS-PMG-05, section 3).
 2. Nothing that was built on a snapshot is signed with a key of a release series or published as a release or as an update. Snapshots are never delivered to users (NG-5).
-3. File sets are taken from the release directory of the baseline release only, and the release build stops when the version string of the kernel of the build host, or of a kernel placed on an image, carries a suffix after the release number. `pkg_add(1)` reads the same string and selects the snapshot directories of a mirror when the suffix is `-current` or `-beta` ([S-SRC-PKG-ADD]). A signature check alone does not make this distinction: on 2026-12-08 the checksum list of the snapshot directory for amd64 was signed with the base key of OpenBSD 8.0 and named its file sets as the release does ([S-MIR-SNAPSHOTS]).
+3. File sets are taken from the release directory of the baseline release only, and the release build stops when the version string of the kernel of the build host, or of a kernel placed on an image, carries a suffix after the release number. `pkg_add(1)` reads the same string and selects the snapshot directories of a mirror when the suffix is `-current` or `-beta` ([S-SRC-PKG-ADD]). A signature check alone does not make this distinction: on 2026-12-08 the checksum list of the snapshot directory for amd64 was signed with the base key of OpenBSD 8.0 and named its file sets as the release does ([S-MIR-SNAPSHOTS]). VT-033 observed the same with the signed list and the installation kernel of that directory as they were on 2027-01-01: beside that list the kernel passed the signature check with the base key of OpenBSD 8.0, and the rule on the version string refused it (record of VT-033, row R-6).
 
 ### 3.6 Sequence after day 0
 
@@ -212,7 +212,7 @@ The packages into which the components are divided, and their names, are decided
 
 OpenBSD creates its installation images as a step of its release build from source. The makefiles of that step create a disk image with `vnconfig(8)`, `fdisk(8)`, `newfs(8)`, `mount(8)`, and `installboot(8)`, and therefore run as root ([S-MAN-RELEASE8], [S-SRC-IMG-AMD64]). The release build writes a checksum file and creates no signature ([S-SRC-ETC-MAKEFILE]).
 
-kulea OS does not build OpenBSD (ADR-0001). The Media builder assembles the image from artifacts that OpenBSD published and signed, from the signed kulea packages of the version, and from the project content of the repository. It compiles nothing. That an image can be assembled in this way is established by VT-033, and the installation environment on the image by VT-002.
+kulea OS does not build OpenBSD (ADR-0001). The Media builder assembles the image from artifacts that OpenBSD published and signed, from the signed kulea packages of the version, and from the project content of the repository. It compiles nothing. VT-033 assembled a test image in this way, on an installation of OpenBSD 8.0 without a package, and started it through UEFI and through legacy BIOS firmware in the test rig (record of VT-033). The test image held a working set of packages, test packages signed with test keys, and test content, and no installation environment. The installation environment on the image is established by VT-002.
 
 The content and the arrangement of the media are specified in [KOS-ARC-05](../architecture/install-boot-storage.md), section 2, and in ADR-0012. This section specifies the assembly.
 
@@ -242,6 +242,8 @@ Every input is verified in the assembly stage, on the assembly machine, whatever
 
 The public keys of OpenBSD that these verifications use are those in `/etc/signify` of the assembly machine, which was itself installed from verified file sets. A failed verification stops the assembly. No option of the builder continues after a failure.
 
+In the prototype of VT-033 an assembly has two parts, with the signing of the checksum list of the project content between them (section 6.5), and the inputs lie unwatched in that time. The first part verifies every input. The second part verifies the signed list, compares the media specification with the copy that the list covers, and verifies the inputs again before it reads the file sets, the official packages, and the firmware from them. The kulea packages that it places on the image are the copies of its work directory, which the signed list covers. A package and a specification that were changed between the two parts each stopped the second part before an image file existed (record of VT-033, section 6.6).
+
 ### 6.4 Selection of package versions
 
 The media specification names packages without versions. `pkg_add(1)` selects the versions in the acquisition stage under the package path of the baseline release, so that the image carries, for each name, the updated stable package where OpenBSD has published one and the release package otherwise. `pkg_add(1)` copies every package that it retrieves into a cache directory when one is set, also in the mode that installs nothing ([S-MAN-PKG-ADD]). The builder records the date of the acquisition and the listing of both directories.
@@ -254,6 +256,8 @@ The package set of the image is closed: the default installation succeeds from t
 4. The builder installs the set from its directories on a system without a network and compares the installed packages with the set. This installation is the test of the closure. The exit status of `pkg_add(1)` is not: without `quirks` it was 0 (rows I-1 and I-2).
 5. A closure that is computed beforehand from the database of the official package `sqlports` reads the table of the dependencies. A view of that database loses the dependencies that name a port by a path other than its canonical one (row C-1).
 
+VT-033 adds a limit, which was read from its prototype and not tried. The verifications of section 6.3 accept every file that OpenBSD signed: a package of another version verifies as the selected one does, and so does another signed list of the same base key with its own file sets, against which only the rule on the version string of the kernels stands. The prototype took the name of a package from the name of its file. What binds the files of an assembly to those of its acquisition is not specified (matter 17 of KOS-PMG-02, section 7).
+
 ### 6.5 Assembly steps
 
 1. Create the image file and its partitions and filesystems with the tools of the base system, as the media specification states.
@@ -265,7 +269,26 @@ The package set of the image is closed: the default installation succeeds from t
 7. Detach the image and run the checks of section 6.6 on the finished file.
 8. Generate the inventory of the image (section 10.3), compute the SHA-256 checksum of the image, and complete the assembly record.
 
-The exact invocations of steps 1, 2, and 6 are results of VT-002 and VT-033 and are then recorded in the specification of the Media builder.
+The invocations of step 2 are a result of VT-002. For steps 1 and 6 the prototype of VT-033 ran the following for its test image (record of VT-033, rows A-1 and A-2). `NAME` is the image file, `COUNT`, `SECTORS`, and the 960 sectors of the EFI system partition follow from the sizes of the media specification, `LINES` are the two lines of the disklabel for the partitions `a` and `d` (KOS-ARC-05, section 2.1), `ESP` is the mounted EFI system partition, and `ENV` the mounted environment filesystem.
+
+```sh
+dd if=/dev/zero of=NAME.part bs=512k count=COUNT
+vnconfig -v NAME.part
+fdisk -yi -l SECTORS -b 960 -f mbr vnd0
+disklabel -R vnd0 LINES
+newfs -t msdos /dev/rvnd0i
+newfs -O 1 -m 0 -o space -i 524288 /dev/rvnd0a
+newfs -O 1 -m 0 -o space -i 524288 /dev/rvnd0d
+
+tar -xzf base80.tgz ./usr/mdec/mbr ./usr/mdec/biosboot ./usr/mdec/boot \
+    ./usr/mdec/BOOTX64.EFI ./usr/mdec/BOOTIA32.EFI
+cp BOOTX64.EFI BOOTIA32.EFI ESP/efi/boot/
+installboot -v -r ENV vnd0 biosboot boot
+```
+
+The boot programs are those of the verified base file set. `installboot(8)` installs the boot programs for legacy BIOS firmware. On a disk with an MBR it writes nothing to the EFI system partition, by its source and by what the run showed, so that the two files for UEFI firmware are copied there, as the release build of OpenBSD copies them ([S-SRC-IMG-AMD64]). The file carries the suffix `.part` until the checks of section 6.6 have passed, and receives the name of the image only then.
+
+VT-033 found a step that the list above does not have. The checksum list of the project content (section 7.1) is made when the project content exists. It is signed with the media key on another machine, because the assembly machine holds no private key (section 7.3, rule 1), and it is placed on the image before step 7. The prototype therefore runs in two parts with that signing between them. It keeps its work directory from the first part to the second, because the list belongs to one assembly: the site set is packed anew each time. Where this step and its signing stand in the procedure is matter 17 of KOS-PMG-02, section 7.
 
 ### 6.6 Checks on the assembled image
 
@@ -280,6 +303,8 @@ The builder reads the finished image again and stops when one of the following d
 7. The version in the release file, the name of the image, and the versions of the kulea packages agree (ADR-0026).
 8. The inventory generated from the image equals the list of inputs, and every license statement maps to a license class (KOS-OPS-06, section 5.2).
 9. The size of the image does not exceed 7,000 MiB (NFR-PRF-003).
+
+The prototype of VT-033 made these checks on its test image, as far as that image has their subject (record of VT-033, section 6.4). Checks 1, 3, 4, 5, 6, 8, and 9 each stopped on a copy of the image that was changed for the check, and check 7 on an image that was assembled with a release file of another version. The rule of check 2 refused the installation kernel of a snapshot directory as a file (section 3.5); no finished image held such a kernel. The version string is read without starting the kernel, with `what(1)`, after `gzip -dc` for a compressed kernel. For check 5 the prototype looked for keys in the site set and in the kulea packages. A reading outside the prototype looked through the file sets, the packages, the firmware archive, the RAM disk of the installation kernel, and the files of the image for the names under which keys are kept: besides the four test keys it found the keys of OpenBSD in the base file set and the base key in the RAM disk, each equal to the key of that name on the assembly machine (row K-5). A key inside a file of another name was not looked for. Of check 6 the test image has little subject: it holds no installation environment. The installation kernel and the files of the boot loader were compared with the verified files that they come from, and the start configuration with the text that the prototype writes. Of check 8 the prototype made one part: it compared the names of the list of inputs with the names of the regular files on the image, and not their sizes and checksums. The test image holds no inventory and no license text. A file that was missing, changed, or added stopped the prototype. Two limits were read from its source and not tried: a file that OpenBSD signed passes under the name of another, on a finished image as among the inputs, and a symbolic link, a directory, or a special file that is added to the image is not seen (record of VT-033, section 8).
 
 ### 6.7 Assembly record
 
@@ -299,7 +324,7 @@ The project signs what it has built or assembled, with the keys and under the tw
 
 The checksum list of an image names the image file and the files that are published with it: the inventory, the manifest of the source archive, the release notes, and the notice document. One signature therefore covers the image and its accompanying records.
 
-KOS-SEC-06, section 4.5, and KOS-ARC-05, section 2.1, name a fourth signed artifact: the checksum list of the project content on an image, signed with the media key. Its place in the assembly steps and in the signing sessions is not specified in this document yet.
+KOS-SEC-06, section 4.5, and KOS-ARC-05, section 2.1, name a fourth signed artifact: the checksum list of the project content on an image, signed with the media key. Its place in the assembly steps and in the signing sessions is not specified in this document yet. VT-033 found that the list is signed between two parts of an assembly, before the image exists (section 6.5), while the image session of section 7.2 follows the assembly. This is matter 17 of KOS-PMG-02, section 7.
 
 ### 7.2 Signing sessions of a release
 
