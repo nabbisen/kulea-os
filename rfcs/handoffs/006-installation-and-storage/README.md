@@ -8,3 +8,4 @@ The Handoffs are carried out in the order of the RFC, section 5.1. A Handoff is 
 |---|---|
 | [H-006-01](./H-006-01-installer-prototype.md) | The installer prototype (VT-001) |
 | [H-006-02](./H-006-02-image-assembly.md) | The assembly of the installation image (VT-033) |
+| [H-006-03](./H-006-03-live-medium.md) | The installation environment on the image (VT-002) |
