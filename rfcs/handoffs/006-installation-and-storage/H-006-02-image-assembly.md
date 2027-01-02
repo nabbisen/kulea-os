@@ -219,3 +219,14 @@ Write the question at the top of the review request, with: what you were doing, 
    - Part 3: WP-4 and WP-5.
    - Part 4: WP-6, with the record complete.
 6. Delete files by name. `git clean` is not used in the shared working tree.
+
+## 14. Changes after the review
+
+Three instructions of this Handoff were changed during the task, and one row was read more closely. The text above is left as it was issued.
+
+1. **Design item 6** (section 5), the set directory. The item asks for every file that the local copy holds of the release directory for amd64. That was an error of the Handoff: the local copy also holds the installation image of the release, `install80.img`, which is no file of a set directory. The set directory of the test image holds the files that KOS-ARC-05, section 2.1, names, as far as the local copy holds them, and `INSTALL.amd64` and `BUILDINFO`. The local copy holds no file `SHA256`; none is on the image, and none was retrieved or made.
+2. **Section 9, item 2.** The item excludes a decision of trust that the prototype computes in the place of `signify(1)` or of the package tools. A comparison byte for byte with a file that `signify(1)` has verified in the same run is no such decision. The prototype makes it for check 6, and it compares the names of its list of inputs with the names on the image for check 8.
+3. **Rows K-1 to K-6 and O-1.** A check that only passed is not shown. The prototype has an action `check`, which makes the checks on an image file and names nothing, and the cases change a copy of a finished image for a check. Every check but check 2 was seen to fail in this way or in an assembly; the rule of check 2 refused a kernel file (row R-6). The second invocation verifies the inputs again before it reads them and compares the media specification with that of the first invocation, because the inputs lie unwatched between the two.
+4. **Row K-5,** the keys "elsewhere" on the image: they are looked for outside the prototype, by name, in the file sets, the packages, the firmware archive, the RAM disk of the installation kernel, and the files of the three filesystems.
+
+The record of VT-033 holds what followed: its sections 6.4 to 6.6, 7, and 8. What was read from the source of the prototype and not tried (section 8 of the record) passes to H-006-03, which extends the prototype.
