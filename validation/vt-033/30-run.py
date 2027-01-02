@@ -20,6 +20,8 @@ the files that the jobs wrote, and "outcome" with the status of each stage. A
 case that has results is skipped, so that the command can be given again.
 The run disks of a case are removed when its results are stored.
 
+The case "k5-keys" (row K-5) is one job that reads the public keys on the
+image of the case "good", outside the prototype (job-keys.sh).
 The cases "check-..." (rows K and O-1) are one job each: a copy of the image of
 the case "good", changed or not, and the action "check" of the prototype on it
 (job-check.sh). The cases "closure" (row A-6) and "snapshot" (row R-6, first
@@ -336,6 +338,18 @@ def check(name):
     results.close()
 
 
+def keys(name):
+    """Row K-5: the public keys elsewhere on the image of the case "good"."""
+    image = os.path.join(IMAGES, "good.img")
+    results = Results(name)
+    directory, env = run_disks(name, second=image, second_format="raw")
+    files = common.job_files("keys", [("finished.sha256", (finished("good") + "\n").encode())])
+    results.take("keys", common.run_job(ASM, name, files, disk=env,
+                                        options=["second-disk"], limit=3600))
+    shutil.rmtree(directory)
+    results.close()
+
+
 def closure(name):
     """Row A-6, on the image of the case "good"."""
     image = os.path.join(IMAGES, "good.img")
@@ -371,7 +385,7 @@ def snapshot(name):
 
 def main():
     a = sys.argv[1:]
-    special = {"closure": closure, "snapshot": snapshot}
+    special = {"closure": closure, "snapshot": snapshot, "k5-keys": keys}
     if a == ["list"]:
         print(" ".join([*CASES, *CHECKS, *special]))
         return 0

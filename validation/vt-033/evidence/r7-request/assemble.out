@@ -10,7 +10,7 @@ kulea/media.spec: OK
 kulea/notice: OK
 kulea/release: OK
 kulea/release-notes: OK
-+ diff /tmp/assemble.VgxAh7hCCD/listed /tmp/assemble.VgxAh7hCCD/present
++ diff /tmp/assemble.MxeyD51xXU/listed /tmp/assemble.MxeyD51xXU/present
 assemble: step: verify the set directory
 + signify -C -p /etc/signify/openbsd-80-base.pub -x SHA256.sig BUILDINFO INSTALL.amd64 bsd bsd.mp bsd.rd base80.tgz comp80.tgz game80.tgz man80.tgz xbase80.tgz xfont80.tgz xserv80.tgz xshare80.tgz
 Signature Verified
@@ -390,13 +390,13 @@ Writing MBR at offset 0.
 + disklabel -R vnd0, with the lines:
   a: 131072 1024 4.2BSD 2048 16384 1
   d: 5242880 132096 4.2BSD 2048 16384 1
-+ disklabel -R vnd0 /tmp/assemble.VgxAh7hCCD/label
++ disklabel -R vnd0 /tmp/assemble.MxeyD51xXU/label
 + disklabel vnd0
 # /dev/rvnd0c:
 type: vnd
 disk: vnd device
 label: fictitious
-duid: ec14e7e463e712db
+duid: 347a6ddcacf23891
 flags:
 bytes/sector: 512
 sectors/track: 100

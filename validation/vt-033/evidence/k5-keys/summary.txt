@@ -1,0 +1,5 @@
+names in question: 46
+equal to the file of that name in /etc/signify: 46
+differing from it: 0
+without a file of that name: 0
+archives and files not read: 0

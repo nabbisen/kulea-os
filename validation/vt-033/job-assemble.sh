@@ -57,18 +57,8 @@ else
 fi
 [ -f "$O/during.txt" ] && cat "$O/during.txt"
 [ -f /vt033/work/steps.times ] && cp /vt033/work/steps.times "$O/assemble.times"
-if [ -f "$DIR/again" ]; then
-	# row R-7: a second invocation beside the .part file of the first; the
-	# file is read before and after
-	part=$(ls /vt033/work/*.part 2>/dev/null)
-	[ -f "$part" ] || end_run 9
-	echo "before: $(stat -f %z "$part") bytes, SHA-256 $(sha256 -q "$part")" >"$O/again.txt"
-	inv assemble-again "$run"
-	cat "$O/assemble-again.out" "$O/assemble-again.err"
-	echo "after:  $(stat -f %z "$part") bytes, SHA-256 $(sha256 -q "$part")" >>"$O/again.txt"
-	cat "$O/again.txt"
-fi
-{
+# what an invocation of assemble left: the work directory, mounts, devices
+left() {
 	echo "--- the work directory"
 	(cd /vt033/work && find . -maxdepth 1 | sort)
 	echo "--- image files, with their sizes"
@@ -81,8 +71,24 @@ fi
 	vnconfig -l | grep -v 'not in use' || echo "none"
 	echo "--- the disk of the work"
 	df -k /vt033
-} >"$O/assemble-left.txt"
+}
+left >"$O/assemble-left.txt"
 cat "$O/assemble-left.txt"
+if [ -f "$DIR/again" ]; then
+	# row R-7: a second invocation beside the .part file of the first. The
+	# listing above is of what the first left: the second unmounts on its
+	# way out what it finds below the same directory. The file is read before
+	# and after, and the listing is taken again.
+	part=$(ls /vt033/work/*.part 2>/dev/null)
+	[ -f "$part" ] || end_run 9
+	echo "before: $(stat -f %z "$part") bytes, SHA-256 $(sha256 -q "$part")" >"$O/again.txt"
+	inv assemble-again "$run"
+	cat "$O/assemble-again.out" "$O/assemble-again.err"
+	echo "after:  $(stat -f %z "$part") bytes, SHA-256 $(sha256 -q "$part")" >>"$O/again.txt"
+	cat "$O/again.txt"
+	left >"$O/assemble-again-left.txt"
+	cat "$O/assemble-again-left.txt"
+fi
 status=$(cat "$O/assemble.status")
 IMAGE=$(ls /vt033/work/*.img 2>/dev/null)
 if [ "$status" = 0 ] && [ -f "$IMAGE" ] && [ -f "$DIR/lib-read.sh" ]; then

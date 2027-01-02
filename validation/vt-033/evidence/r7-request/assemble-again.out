@@ -10,7 +10,7 @@ kulea/media.spec: OK
 kulea/notice: OK
 kulea/release: OK
 kulea/release-notes: OK
-+ diff /tmp/assemble.Q9xj59jiDi/listed /tmp/assemble.Q9xj59jiDi/present
++ diff /tmp/assemble.MoUPvI84qV/listed /tmp/assemble.MoUPvI84qV/present
 assemble: step: verify the set directory
 + signify -C -p /etc/signify/openbsd-80-base.pub -x SHA256.sig BUILDINFO INSTALL.amd64 bsd bsd.mp bsd.rd base80.tgz comp80.tgz game80.tgz man80.tgz xbase80.tgz xfont80.tgz xserv80.tgz xshare80.tgz
 Signature Verified
